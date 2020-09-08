@@ -61,13 +61,13 @@ codeunit 5407735 "Collective Invoice List Mgt."
         CustLedgerEntry_LT.SetFilter("Document Type", '%1 | %2', CustLedgerEntry_LT."Document Type"::Invoice, CustLedgerEntry_LT."Document Type"::"Credit Memo");
 
         // beterna CLI 02.10.19...
-        // IF InvoiceListHeader_PT."Association No." <> '' THEN BEGIN
-        //  CustLedgerEntry_LT.SETCURRENTKEY("OPP Association No.",Open,"Document Date");
-        //  CustLedgerEntry_LT.SETRANGE("OPP Association No.",InvoiceListHeader_PT."Association No.");
-        // END ELSE BEGIN
-        //  CustLedgerEntry_LT.SETCURRENTKEY("Customer No.",Open,"Document Date");
-        //  CustLedgerEntry_LT.SETRANGE("Customer No.",InvoiceListHeader_PT."Bill-to Customer No.");
-        // END;
+        // IF InvoiceListHeader_PT."Association No." <> '' then begin
+        //  CustLedgerEntry_LT.SetCurrentKey("OPP Association No.",Open,"Document Date");
+        //  CustLedgerEntry_LT.SetRange("OPP Association No.",InvoiceListHeader_PT."Association No.");
+        // end else begin
+        //  CustLedgerEntry_LT.SetCurrentKey("Customer No.",Open,"Document Date");
+        //  CustLedgerEntry_LT.SetRange("Customer No.",InvoiceListHeader_PT."Bill-to Customer No.");
+        // end;
         CustLedgerEntry_LT.SetCurrentKey("Customer No.", Open, "Document Date");
         CustLedgerEntry_LT.SetRange("Customer No.", InvoiceListHeader_PT."Bill-to Customer No.");
         // ...beterna CLI 02.10.19
@@ -166,9 +166,9 @@ codeunit 5407735 "Collective Invoice List Mgt."
             // beterna CLI 02.10.19...
             //  InvoiceListHeader_PT."Association No." <> '' :
             //    BEGIN
-            //      Association_LT.GET(Association_LT.Type::Customer,InvoiceListHeader_PT."Association No.");
-            //      Customer_LT.GET(Association_LT."Leading Account No.");
-            //    END;
+            //      Association_LT.Get(Association_LT.Type::Customer,InvoiceListHeader_PT."Association No.");
+            //      Customer_LT.Get(Association_LT."Leading Account No.");
+            //    end;
             // ...beterna CLI 02.10.19
             InvoiceListHeader_PT."Bill-to Customer No." <> '':
                 Customer_LT.Get(InvoiceListHeader_PT."Bill-to Customer No.");

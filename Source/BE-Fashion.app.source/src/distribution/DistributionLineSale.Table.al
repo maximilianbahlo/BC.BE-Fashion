@@ -69,7 +69,7 @@ table 5079292 "Distribution Line Sale"
         field(10; "Ranking Total"; Decimal)
         {
 
-            CalcFormula = Sum ("Distribution Line Sale".Ranking WHERE("Allocation Type" = FIELD("Allocation Type"),
+            CalcFormula = Sum("Distribution Line Sale".Ranking WHERE("Allocation Type" = FIELD("Allocation Type"),
                                                                       "Distribution No." = FIELD("Distribution No."),
                                                                       "Line Type" = FILTER(Branch),
                                                                       "Attached to" = FIELD("Attached to")));
@@ -824,7 +824,7 @@ table 5079292 "Distribution Line Sale"
         BelongsTo_G: Integer;
         LineNo_G: Integer;
         NotEnoughInventoryErr: Label 'Not enough inventory.';
-        
+
     [Scope('OnPrem')]
     procedure CalculateBranchLineLotQty(BranchLine_PT: Record "Distribution Line Sale"; ToChange_P: Boolean)
     var
@@ -841,7 +841,7 @@ table 5079292 "Distribution Line Sale"
                 BranchLine_PT."Field 1" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 1" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 2") then
                 BranchLine_PT."Field 2" := Format(LM_L * BranchLine_PT."Packing Units")
             else
@@ -866,92 +866,92 @@ table 5079292 "Distribution Line Sale"
                 BranchLine_PT."Field 6" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 6" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 7") then
                 BranchLine_PT."Field 7" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 7" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 8") then
                 BranchLine_PT."Field 8" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 8" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 9") then
                 BranchLine_PT."Field 9" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 9" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 10") then
                 BranchLine_PT."Field 10" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 10" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 11") then
                 BranchLine_PT."Field 11" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 11" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 12") then
                 BranchLine_PT."Field 12" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 12" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 13") then
                 BranchLine_PT."Field 13" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 13" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 14") then
                 BranchLine_PT."Field 14" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 14" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 15") then
                 BranchLine_PT."Field 15" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 15" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 16") then
                 BranchLine_PT."Field 16" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 16" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 17") then
                 BranchLine_PT."Field 17" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 17" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 18") then
                 BranchLine_PT."Field 18" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 18" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 19") then
                 BranchLine_PT."Field 19" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 19" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 20") then
                 BranchLine_PT."Field 20" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 20" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 21") then
                 BranchLine_PT."Field 21" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 21" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 22") then
                 BranchLine_PT."Field 22" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 22" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 23") then
                 BranchLine_PT."Field 23" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 23" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 24") then
                 BranchLine_PT."Field 24" := Format(LM_L * BranchLine_PT."Packing Units")
             else
@@ -971,22 +971,22 @@ table 5079292 "Distribution Line Sale"
                 BranchLine_PT."Field 27" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 27" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 28") then
                 BranchLine_PT."Field 28" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 28" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 29") then
                 BranchLine_PT."Field 29" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 29" := '';
-            
+
             if Evaluate(LM_L, LotLine_LT."Field 30") then
                 BranchLine_PT."Field 30" := Format(LM_L * BranchLine_PT."Packing Units")
             else
                 BranchLine_PT."Field 30" := '';
-            
+
             if BranchLine_PT."Field 1" = '0' then
                 BranchLine_PT."Field 1" := '';
             if BranchLine_PT."Field 2" = '0' then
@@ -3058,7 +3058,7 @@ table 5079292 "Distribution Line Sale"
                             DistributionLine_LT.Sorting := DistributionLine_LT."Line No." * (-1);
                             DistributionLine_LT.Insert();
                         end;
-                    
+
                     Location_GT.Reset();
                     Location_GT.SetCurrentKey(Ranking, Sequence);
                     Location_GT.SetRange(Location_GT.Active, true);
@@ -3731,7 +3731,7 @@ table 5079292 "Distribution Line Sale"
         Recref_LTR.GetTable(DistribLineBranch_LT);
 
         // BEDAV DAN #790 Wenn nur eine Filiale vorhanden, dann würde der Block übersprungen werden..
-        //IF Recref1_LTR.FIND('-') AND Recref2_LTR.FIND('-') AND Recref_LTR.FIND('-') THEN BEGIN
+        //IF Recref1_LTR.Find('-') AND Recref2_LTR.Find('-') AND Recref_LTR.Find('-') then begin
         if Recref1_LTR.Find('-') and Recref2_LTR.Find('-') then begin
             // ..BEDAV DAN #790
             // Abrufmenge, jedoch nur, wenn der Rec keine Abrufzeile ist, da in dieser alter Wert noch drin steht
@@ -3779,7 +3779,7 @@ table 5079292 "Distribution Line Sale"
                 Error('%1 not found.', DistribLineActualQty_LT.TableCaption());
             if DistribLineActualQty_LT.IsEmpty() then
                 Error('%1 not found.', DistribLineActualQty_LT.TableCaption());
-            //DistribLineBranch_LT.FIND('-');  // BEDAV DAN #790 auskommentiert, nicht notwendig, würde Fehler werfen, wenn nur 1 Filiale im Verteiler
+            //DistribLineBranch_LT.Find('-');  // BEDAV DAN #790 auskommentiert, nicht notwendig, würde Fehler werfen, wenn nur 1 Filiale im Verteiler
         end;
     end;
 

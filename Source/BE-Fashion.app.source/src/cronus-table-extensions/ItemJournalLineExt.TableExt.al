@@ -301,7 +301,7 @@ tableextension 5079201 "Item Journal Line Ext" extends "Item Journal Line"
                     Item_LT.Get("Item No.");
                     Item_LT.TestField(Blocked, false);
 
-                    // IF Item_LT."Price Includes VAT" THEN BEGIN  // BEDAV TK 06.07.2015
+                    // IF Item_LT."Price Includes VAT" then begin  // BEDAV TK 06.07.2015
                     TestField("VAT Prod. Posting Group");
                     TestField("VAT Bus. Posting Gr. (Price)");  // BEDAV TK 06.07.2015
                     VATPostingSetup_LT.Get("VAT Bus. Posting Gr. (Price)", "VAT Prod. Posting Group");
@@ -322,7 +322,7 @@ tableextension 5079201 "Item Journal Line Ext" extends "Item Journal Line"
                           ("Ident Numbers Type" = "Ident Numbers Type"::Default)
                         then
                             "Unit Cost" := Round(("Gross Sales Price (LCY)" / ((1 + ItemCat_LT."Def. Calculation %" / 100))));
-                    // END;  // BEDAV TK 06.07.2015
+                    // end;  // BEDAV TK 06.07.2015
                 end;
                 if ("Realized Gross Sales Price (L." = 0) and ("Entry Type" = "Entry Type"::Sale) then
                     "Realized Gross Sales Price (L." := "Gross Sales Price (LCY)";
@@ -354,7 +354,7 @@ tableextension 5079201 "Item Journal Line Ext" extends "Item Journal Line"
                         Item_LT.TestField("Price Includes VAT", true);
                     Item_LT.TestField(Blocked, false);
 
-                    // IF Item_LT."Price Includes VAT" THEN BEGIN  // BEDAV TK 06.07.2015
+                    // IF Item_LT."Price Includes VAT" then begin  // BEDAV TK 06.07.2015
                     TestField("VAT Prod. Posting Group");
                     TestField("VAT Bus. Posting Gr. (Price)");  // BEDAV TK 06.07.2015
                     VATPostingSetup_LT.Get("VAT Bus. Posting Gr. (Price)", "VAT Prod. Posting Group");
@@ -381,7 +381,7 @@ tableextension 5079201 "Item Journal Line Ext" extends "Item Journal Line"
                     // statt:
                     // IF ("Realized Gross Sales Price (L." <> 0) AND
                     //("Realized Gross Sales Price (L." <> "Gross Sales Price (LCY)")
-                    // THEN BEGIN
+                    // then begin
                     if ("Realized Gross Sales Price (L." <> "Gross Sales Price (LCY)") then begin
                         // ..BEDAV AxS 12.05.14
 
@@ -408,7 +408,7 @@ tableextension 5079201 "Item Journal Line Ext" extends "Item Journal Line"
                             "Unit Cost" := Round(("Gross Sales Price (LCY)" / ((1 + ItemCat_LT."Def. Calculation %" / 100))));
 
                     Validate("Unit Amount");
-                    // END;  // BEDAV TK 06.07.2015
+                    // end;  // BEDAV TK 06.07.2015
                 end;
             end;
         }

@@ -22,7 +22,7 @@ codeunit 5407553 "Webshop Contact Import Mgt."
         WebshopContact_LT.SetCurrentKey("Has Error", "Contact Created", Skip);
         WebshopContact_LT.SetRange("Has Error", false);
         WebshopContact_LT.SetRange("Contact Created", false);
-        //WebshopContact_LT.SETRANGE(Skip,FALSE);
+        //WebshopContact_LT.SetRange(Skip,FALSE);
         if WebshopContact_LT.FindSet(true, false) then
             repeat
                 WebshopContactMod_LT.Get(WebshopContact_LT."No.");//Fashion beterna SFI 06.07.18 darauffolgende Variablen WebshopContactMod_LT statt WebshopContact_LT
@@ -89,7 +89,7 @@ codeunit 5407553 "Webshop Contact Import Mgt."
             if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
                 //Kein Kunden gefunden, muss dieser angelegt werden!!!!
                 // beterna CLI 05.08.19...
-                // Contact_LT.SetNoMessage_FN(TRUE);
+                // Contact_LT.SetNoMessage_FN(true);
                 Contact_LT.SetHideValidationDialog(true);
                 // ...beterna CLI 05.08.19
                 Contact_LT.CreateCustomer('');
@@ -99,7 +99,7 @@ codeunit 5407553 "Webshop Contact Import Mgt."
 
             /*BEDAV SF 15.02.16  Änderung kommen durch Shop --> Shop führend!
             //wenn im Nachgang Änderung direkt auf Customer gemacht werden sollte Kontakt geupdate werden
-            CLEAR(CustContUpdate_LC);
+            Clear(CustContUpdate_LC);
             CustContUpdate_LC.OnModify(Customer_LT);
             */
 
@@ -163,7 +163,7 @@ codeunit 5407553 "Webshop Contact Import Mgt."
             if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
                 //Kein Kunden gefunden, muss dieser angelegt werden!!!!
                 // beterna CLI 05.08.19...
-                // Contact_LT.SetNoMessage_FN(TRUE);
+                // Contact_LT.SetNoMessage_FN(true);
                 Contact_LT.SetHideValidationDialog(true);
                 // ...beterna CLI 05.08.19
                 Contact_LT.CreateCustomer('');
@@ -173,7 +173,7 @@ codeunit 5407553 "Webshop Contact Import Mgt."
 
             /* BEDAV SF 15.02.16 Änderung kommen durch Shop --> Shop führend!
             //wenn im Nachgang Änderung direkt auf Customer gemacht werden sollte Kontakt geupdate werden
-            CLEAR(CustContUpdate_LC);
+            Clear(CustContUpdate_LC);
             CustContUpdate_LC.OnModify(Customer_LT);
             */
 
@@ -346,9 +346,9 @@ codeunit 5407553 "Webshop Contact Import Mgt."
             exit(false);
 
         // bei Bedarf auf Sperrland prüfen
-        //IF CheckBlocked_P AND CountryRegion_LT.Blocked THEN BEGIN
-        //  EXIT(FALSE);
-        //END;
+        //IF CheckBlocked_P AND CountryRegion_LT.Blocked then begin
+        //  exit(false);
+        //end;
 
         Country_P := CountryRegion_LT.Code;
 
@@ -411,7 +411,7 @@ codeunit 5407553 "Webshop Contact Import Mgt."
         WebshopContactArchivedMsg: Label 'webshop Contact was archived.';
     begin
         WebshopContact_PT.TestField("Has Error", true);
-        //WebshopDocumentHeader_LT.TESTFIELD(Skip,TRUE);
+        //WebshopDocumentHeader_LT.TestField(Skip,TRUE);
         if not Confirm(ArchiveWebshopContactQst, false) then
             Error(CancelledByUserErr);
 
@@ -445,7 +445,7 @@ codeunit 5407553 "Webshop Contact Import Mgt."
                     exit(false);
                 end;
 
-                //Customer_LT.GET(WebshopContact_PT."Customer No.");
+                //Customer_LT.Get(WebshopContact_PT."Customer No.");
                 WebshopContactLine_LT."Contact No." := WebshopContact_PT."Contact No.";
                 //WebshopContactLine_LT."Customer No." := Customer_LT."No.";
 

@@ -675,13 +675,13 @@ page 5232691 "Advanced InventoryInformation"
             exit('');
 
 
-        // IF ItemSizeRatio_LT.GET(ItemNo_P,VariantCode_P) THEN BEGIN
-        //  IF SizeRunsTotal_LT.GET(ItemSizeRatio_LT."Size Run") THEN
-        //    EXIT(ItemSizeRatio_LT.Size + SizeRunsTotal_LT.Cup)
+        // IF ItemSizeRatio_LT.Get(ItemNo_P,VariantCode_P) then begin
+        //  IF SizeRunsTotal_LT.Get(ItemSizeRatio_LT."Size Run") THEN
+        //    exit(ItemSizeRatio_LT.Size + SizeRunsTotal_LT.Cup)
         //  ELSE
-        //    EXIT(ItemSizeRatio_LT.Size);
+        //    exit(ItemSizeRatio_LT.Size);
         // END ELSE
-        //  EXIT('');
+        //  exit('');
         //### ...BEDAV SCH ASH 150930
     end;
 

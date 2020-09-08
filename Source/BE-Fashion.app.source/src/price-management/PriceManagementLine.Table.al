@@ -326,7 +326,7 @@ table 5079252 "Price Management Line"
                 PriceMgtDetailLine_LT: Record "Price Management Detail Line";
                 PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
                 Notification_L: Notification;
-                ItemAlreadyRecordedMsg: Label 'Item %1 is already recorded in Price Management %2.';
+                ItemAlreadyRecordedMsg: Label 'Item %1 is already recorded in Price Management %2.', Comment = '%1 %2';
             begin
                 //BEDAV FD 18.12.15...
                 FashionSetup_LT.Get();
@@ -499,7 +499,7 @@ table 5079252 "Price Management Line"
         PriceManagement_LT: Record "Price Management";
         PriceManagementLine_LT: Record "Price Management Line";
         PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
-        ItemAlreadyExistsErr: Label 'The Item %1 does already exist in this document.';
+        ItemAlreadyExistsErr: Label 'The Item %1 does already exist in this document.', Comment = '%1';
     begin
         FashionSetup_LT.Get(); //BEDAV FD 18.12.15
         Prepared := true;

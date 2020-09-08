@@ -233,7 +233,7 @@ report 5079351 "Calculate Stockt. Depreciation"
 
                 trigger OnPreDataItem()
                 var
-                    CreateStocktDepreciationLbl: Label 'Create Stockt. Depreciation\               Item Category    #2########\             Location      #8########\            Season          #1########\            Item No.            #3########\             Material         #4########\             Colour            #5########\             Size Run         #6########\             Size             #7########\             Identno.          #10##################\            @11@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\             @12@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+                    CreateStocktDepreciationLbl: Label 'Create Stockt. Depreciation\               Item Category    #2########\             Location      #8########\            Season          #1########\            Item No.            #3########\             Material         #4########\             Colour            #5########\             Size Run         #6########\             Size             #7########\             Identno.          #10##################\            @11@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\             @12@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2 %3 %4 %5 %6 %7 %8 %9 %10 %11 %12';
                 begin
                     Window_G.Open(CreateStocktDepreciationLbl);
 

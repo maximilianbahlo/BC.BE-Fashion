@@ -108,7 +108,7 @@ tableextension 5407857 "Item Ext" extends Item
 
             trigger OnValidate()
             begin
-                OnAfterValidateSeason(Rec, xRec, CurrFieldNo);
+                OnAfterValidateSeason(Rec);
             end;
         }
         field(5079231; "Sales Zone"; Code[10])
@@ -149,7 +149,7 @@ tableextension 5407857 "Item Ext" extends Item
 
             trigger OnValidate()
             begin
-                OnAfterValidateReplenishmentBy(Rec, xRec, CurrFieldNo);
+                OnAfterValidateReplenishmentBy(Rec);
             end;
         }
         field(5079267; "Brand Description"; Text[30])
@@ -180,7 +180,7 @@ tableextension 5407857 "Item Ext" extends Item
 
             trigger OnValidate()
             begin
-                OnAfterValidateDivision(Rec, xRec, CurrFieldNo);
+                OnAfterValidateDivision(Rec);
             end;
         }
         field(5079281; "Main Waregroup"; Code[10])
@@ -1010,7 +1010,7 @@ tableextension 5407857 "Item Ext" extends Item
         CorrectionMgtItem_LC.CreateCorrectionEntryLineForBrand(Rec, xRec, CurrFieldNo);
     end;
 
-    local procedure OnAfterValidateSeason(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateSeason(var Rec: Record Item)
     var
         CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
     begin
@@ -1018,7 +1018,7 @@ tableextension 5407857 "Item Ext" extends Item
         CorrectionMgtItem_LC.CreateCorrectionEntryLineForSeason(Rec, xRec, CurrFieldNo);
     end;
 
-    local procedure OnAfterValidateReplenishmentBy(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateReplenishmentBy(var Rec: Record Item)
     var
         ReplenishmentMgt_LC: Codeunit "Replenishment Mgt.";
     begin
@@ -1026,7 +1026,7 @@ tableextension 5407857 "Item Ext" extends Item
         ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Rec, Rec.FieldNo("Replenishment by"));
     end;
 
-    local procedure OnAfterValidateDivision(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
+    local procedure OnAfterValidateDivision(var Rec: Record Item)
     var
         CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
     begin

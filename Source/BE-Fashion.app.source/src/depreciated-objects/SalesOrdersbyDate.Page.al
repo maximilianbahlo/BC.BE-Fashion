@@ -113,7 +113,7 @@ page 5079319 "Sales Orders by Date"
         CaptionFieldNo: Integer;
         CurrentMatrixRecordOrdinal: Integer;
     begin
-        // MatrixRecord.SETRANGE("Use As In-Transit",ShowInTransit);
+        // MatrixRecord.SetRange("Use As In-Transit",ShowInTransit);
 
         Clear(MATRIX_CaptionSet);
         Clear(MatrixRecords);

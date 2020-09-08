@@ -889,7 +889,7 @@ report 5079401 "Sales - Invoice FN"
                         CrossReferenceNoCaption_G := FormatDocument.SetText("Cross-Reference No." <> '', YourRefLbl);
                         //...beterna LS 18.06.2018 statt:
                         // IF "Cross-Reference No." = '' THEN
-                        //  CLEAR(CrossReferenceNoCaption_G)
+                        //  Clear(CrossReferenceNoCaption_G)
                         // ELSE
                         //  CrossReferenceNoCaption_G := Text5079211_G;
 
@@ -1093,25 +1093,25 @@ report 5079401 "Sales - Invoice FN"
                                 PayDate1_G := CalcDate("Discount Date Calculation", "Sales Invoice Header"."Document Date");
                                 LastLine_PaymentTerms_G += 1;
                                 // beterna CLI 02.10.19...
-                                //    IF ("Payment Terms"."OPP Discount % 2" > 0) THEN BEGIN
+                                //    IF ("Payment Terms"."OPP Discount % 2" > 0) then begin
                                 //      PayDate2_G := CALCDATE("OPP Discount Date Calc. 2","Sales Invoice Header"."Document Date");
                                 //      LastLine_PaymentTerms_G += 1;
                                 //
-                                //      IF ("Payment Terms"."OPP Discount % 3" > 0) THEN BEGIN
+                                //      IF ("Payment Terms"."OPP Discount % 3" > 0) then begin
                                 //        PayDate3_G := CALCDATE("OPP Discount Date Calc. 3","Sales Invoice Header"."Document Date");
                                 //        LastLine_PaymentTerms_G += 1;
                                 //
-                                //        IF ("Payment Terms"."OPP Discount % 4" > 0) THEN BEGIN
+                                //        IF ("Payment Terms"."OPP Discount % 4" > 0) then begin
                                 //          PayDate4_G := CALCDATE("OPP Discount Date Calc. 4","Sales Invoice Header"."Document Date");
                                 //          LastLine_PaymentTerms_G += 1;
                                 //
-                                //          IF ("Payment Terms"."OPP Discount % 5" > 0) THEN BEGIN
+                                //          IF ("Payment Terms"."OPP Discount % 5" > 0) then begin
                                 //            PayDate5_G := CALCDATE("OPP Discount Date Calc. 5","Sales Invoice Header"."Document Date");
                                 //            LastLine_PaymentTerms_G += 1;
-                                //          END;
-                                //        END;
-                                //      END;
-                                //    END;
+                                //          end;
+                                //        end;
+                                //      end;
+                                //    end;
                                 // ...beterna CLI 02.10.19
                             end;
                         end else
@@ -2196,7 +2196,7 @@ report 5079401 "Sales - Invoice FN"
                 FormatAddressFields("Sales Invoice Header");
                 FormatDocumentFields("Sales Invoice Header");
                 //...beterna LS 18.06.2018 statt:
-                // IF RespCenter.GET("Responsibility Center") THEN BEGIN
+                // IF RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
@@ -2214,13 +2214,13 @@ report 5079401 "Sales - Invoice FN"
                 //  OrderNoText := Text5079223_G;
                 //  //... FN CLI 15.03.18
                 //
-                // IF "Salesperson Code" = '' THEN BEGIN
-                //  SalesPurchPerson.INIT;
+                // IF "Salesperson Code" = '' then begin
+                //  SalesPurchPerson.Init();
                 //  SalesPersonText := '';
-                // END ELSE BEGIN
-                //  SalesPurchPerson.GET("Salesperson Code");
+                // end else begin
+                //  SalesPurchPerson.Get("Salesperson Code");
                 //  SalesPersonText := Text000;
-                // END;
+                // end;
                 //
                 // IF "Your Reference" = '' THEN
                 //  ReferenceText := ''
@@ -2238,18 +2238,18 @@ report 5079401 "Sales - Invoice FN"
                 //  VATNoText := Text5079225_G;
                 //  //... FN CLI 15.03.18
                 //
-                // IF "Currency Code" = '' THEN BEGIN
-                //  GLSetup.TESTFIELD("LCY Code");
+                // IF "Currency Code" = '' then begin
+                //  GLSetup.TestField("LCY Code");
                 //  TotalText := STRSUBSTNO(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := STRSUBSTNO(Text002,GLSetup."LCY Code");
                 //  TotalExclVATText := STRSUBSTNO(Text006,GLSetup."LCY Code");
                 //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 02.06.14
-                // END ELSE BEGIN
+                // end else begin
                 //  TotalText := STRSUBSTNO(Text001,"Currency Code");
                 //  TotalInclVATText := STRSUBSTNO(Text002,"Currency Code");
                 //  TotalExclVATText := STRSUBSTNO(Text006,"Currency Code");
                 //  CurrencyCode_G := "Currency Code"; // FN TB 02.06.14
-                // END;
+                // end;
                 //
                 // FormatAddr.SalesInvBillTo(CustAddr,"Sales Invoice Header");
                 // //beterna LS 13.06.2018...
@@ -2258,18 +2258,18 @@ report 5079401 "Sales - Invoice FN"
                 // //...beterna LS 13.06.2018
                 //
                 // IF "Payment Terms Code" = '' THEN
-                //  PaymentTerms.INIT
+                //  PaymentTerms.Init()
                 // ELSE BEGIN
-                //  PaymentTerms.GET("Payment Terms Code");
+                //  PaymentTerms.Get("Payment Terms Code");
                 //  PaymentTerms.TranslateDescription(PaymentTerms,"Language Code");
-                // END;
+                // end;
                 //
                 // IF "Shipment Method Code" = '' THEN
-                //  ShipmentMethod.INIT
+                //  ShipmentMethod.Init()
                 // ELSE BEGIN
-                //  ShipmentMethod.GET("Shipment Method Code");
+                //  ShipmentMethod.Get("Shipment Method Code");
                 //  ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code");
-                // END;
+                // end;
                 //
                 // FormatAddr.SalesInvShipTo(ShipToAddr,CustAddr,"Sales Invoice Header"); //BEDAV HW 09.09.16 +CustAddr
                 // ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
@@ -2293,7 +2293,7 @@ report 5079401 "Sales - Invoice FN"
                 // IF "External Document No." <> '' THEN
                 //  ExternalDocumentNoCaption_G := Text5079209_G
                 // ELSE
-                //  CLEAR(ExternalDocumentNoCaption_G);
+                //  Clear(ExternalDocumentNoCaption_G);
 
                 //beterna LS 25.06.2018...
                 if PrintTarifInfo_G then begin
@@ -2507,18 +2507,18 @@ report 5079401 "Sales - Invoice FN"
         //      BEGIN
         //        CompanyInfo3.GET;
         //        CompanyInfo3.CALCFIELDS(Picture);
-        //      END;
+        //      end;
         //    SalesSetup."Logo Position on Documents"::Center:
         //      BEGIN
         //        CompanyInfo1.GET;
         //        CompanyInfo1.CALCFIELDS(Picture);
-        //      END;
+        //      end;
         //    SalesSetup."Logo Position on Documents"::Right:
         //      BEGIN
         //        CompanyInfo2.GET;
         //        CompanyInfo2.CALCFIELDS(Picture);
-        //      END;
-        //  END;
+        //      end;
+        //  end;
         // ... FN TB 02.06.14
 
         if not CurrReport.UseRequestPage() then

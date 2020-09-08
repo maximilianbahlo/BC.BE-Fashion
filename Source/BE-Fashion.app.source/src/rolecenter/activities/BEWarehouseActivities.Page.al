@@ -16,11 +16,13 @@ page 5232653 "BE.Warehouse Activities"
                 Caption = 'Orders & Advices';
                 field("Purchase Orders"; "Purchase Orders")
                 {
+                    Tooltip = 'Specifies the value of the Purchase Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
                 field(Advices; Advices)
                 {
+                    Tooltip = 'Specifies the value of the Advices field.';
                     ApplicationArea = All;
                 }
 
@@ -30,6 +32,7 @@ page 5232653 "BE.Warehouse Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Advic';
+                        Tooltip = 'New Advic';
                         RunObject = Page Advice;
                         RunPageMode = Create;
                     }
@@ -40,6 +43,7 @@ page 5232653 "BE.Warehouse Activities"
                 Caption = 'Warehouse Receipt';
                 field("Whse. Receipt Documents"; "Whse. Receipt Documents")
                 {
+                    Tooltip = 'Specifies the value of the Whse. Receipt Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Receipts";
                 }
@@ -49,6 +53,7 @@ page 5232653 "BE.Warehouse Activities"
                 Caption = 'Warehouse Shipment';
                 field("Whse. Shipments Documents"; "Whse. Shipments Documents")
                 {
+                    Tooltip = 'Specifies the value of the Whse. Shipments Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                 }
@@ -58,16 +63,19 @@ page 5232653 "BE.Warehouse Activities"
                 Caption = 'Transfers';
                 field("From Transfer Orders"; "From Transfer Orders")
                 {
+                    Tooltip = 'Specifies the value of the From Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }
                 field("To Transfer Orders"; "To Transfer Orders")
                 {
+                    Tooltip = 'Specifies the value of the To Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }
                 field("Whse. Activities"; "Whse. Activities")
                 {
+                    Tooltip = 'Specifies the value of the Whse. Activities field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Movements";
                 }
@@ -78,6 +86,7 @@ page 5232653 "BE.Warehouse Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Transfer Document';
+                        Tooltip = 'New Transfer Document';
                         RunObject = Page "Transfer Order";
                         RunPageMode = Create;
                     }
@@ -85,6 +94,7 @@ page 5232653 "BE.Warehouse Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Activity Document';
+                        Tooltip = 'New Activity Document';
                         RunObject = Page "Warehouse Movement";
                         RunPageMode = Create;
                     }

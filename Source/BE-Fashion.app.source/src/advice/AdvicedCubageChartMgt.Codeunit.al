@@ -142,6 +142,7 @@ codeunit 5407514 "Adviced Cubage Chart Mgt."
     local procedure GetChartSetupForCurrentUser()
     begin
         if not UserChartPeriodSetup_GT.Get(UserId()) then begin
+            UserChartPeriodSetup_GT.Init();
             UserChartPeriodSetup_GT."User ID" := UserId();
             UserChartPeriodSetup_GT."Start Date" := WorkDate();
             UserChartPeriodSetup_GT."Period Length" := UserChartPeriodSetup_GT."Period Length"::Week;

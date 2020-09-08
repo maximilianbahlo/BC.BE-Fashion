@@ -243,6 +243,7 @@ report 5079352 "Stocktaking by Valuation"
                     {
                         ApplicationArea = All;
                         Caption = 'Only Item Categories';
+                        ToolTip = 'Specifies the Only Item Categories.';
                     }
                 }
             }

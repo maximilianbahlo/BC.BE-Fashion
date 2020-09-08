@@ -756,6 +756,7 @@ codeunit 92003 "FN Sales Documents"
 
 
         LibrarySales_GC.SetStockoutWarning(TRUE);
+        InitializeBeFashion_LC.DisableInitQtyToShipInWhseShipment();
     end;
 
     [Test]
@@ -2722,6 +2723,9 @@ codeunit 92003 "FN Sales Documents"
         // FN Standardeinrichtung aktivieren
         InitializeBeFashion_LC.EnableDefaultFNChecks();
         InitializeBeFashion_LC.DisableInitQtyToShipInWhseShipment();
+
+        // No unique bin codes
+        InitializeBeFashion_LC.DisableUniqueBinCode();
 
         FashionSetup_LT.Get(); // #todo refactoring als fkt. in InitializeBeFashion_LC
         FashionSetup_LT."Complete Whse. Shipment" := false;

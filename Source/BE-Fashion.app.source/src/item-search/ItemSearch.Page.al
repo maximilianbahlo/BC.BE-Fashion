@@ -133,16 +133,16 @@ page 5407520 "Item Search"
                         begin
                             //BEDAV CLI 17.12.15 ...
                             /*
-                            Item_LT.RESET;
-                            IF Page.RunModal(0,Item_LT) = Action::LookupOK THEN BEGIN
-                              IF (STRPOS(ItemSearch_GT."Vendor Item No. Filter",'..') <> 0) OR
-                                 (STRPOS(ItemSearch_GT."Vendor Item No. Filter",'|') <> 0) OR
-                                 (STRPOS(ItemSearch_GT."Vendor Item No. Filter",'&') <> 0)
+                            Item_LT.Reset();
+                            IF Page.RunModal(0,Item_LT) = Action::LookupOK then begin
+                              IF (StrPos(ItemSearch_GT."Vendor Item No. Filter",'..') <> 0) OR
+                                 (StrPos(ItemSearch_GT."Vendor Item No. Filter",'|') <> 0) OR
+                                 (StrPos(ItemSearch_GT."Vendor Item No. Filter",'&') <> 0)
                               THEN
                                 ItemSearch_GT."Vendor Item No. Filter" := ItemSearch_GT."Vendor Item No. Filter" + Item_LT."Vendor Item No."
                               ELSE
                                 ItemSearch_GT."Vendor Item No. Filter" := Item_LT."Vendor Item No.";
-                            END;
+                            end;
                             */
 
                             ItemSelectionList_LP.LookupMode(true);

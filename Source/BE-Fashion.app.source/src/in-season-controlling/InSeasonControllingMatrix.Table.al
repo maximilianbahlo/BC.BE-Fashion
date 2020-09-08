@@ -249,7 +249,7 @@ table 5407606 "In-Season Controlling Matrix"
                 if "Item No." <> '' then begin
                     Item_LT.Reset();
                     Item_LT.Get("Item No.");
-                    //TODO Item_LT.VALIDATE("In-Season Show Item Tracking",NOT "Ignore Item");
+                    //TODO Item_LT.Validate("In-Season Show Item Tracking",NOT "Ignore Item");
                     Item_LT.Modify();
                 end;
             end;
@@ -820,7 +820,7 @@ table 5407606 "In-Season Controlling Matrix"
         field(523; "Campaign Description"; Text[100])
         {
 
-            CalcFormula = Lookup (Campaign.Description WHERE("No." = FIELD("Campaign No.")));
+            CalcFormula = Lookup(Campaign.Description WHERE("No." = FIELD("Campaign No.")));
             Caption = 'Description';
             Description = 'beterna FD 04.09.18';
             Editable = false;

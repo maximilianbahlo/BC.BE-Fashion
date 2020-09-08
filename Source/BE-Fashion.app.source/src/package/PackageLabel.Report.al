@@ -124,7 +124,7 @@ report 5407507 "Package Label"
                 PackageNoOutStream_L: OutStream;
                 PackageNoInStream_L: InStream;
                 VatIdNoLbl: Label 'VAT-ID No.: ';
-                PackageFromLbl: Label 'Package %1 from %2', Comment = '%1';
+                PackageFromLbl: Label 'Package %1 from %2', Comment = '%1 %2';
             begin
                 WhseShipmentHeader_GT.Get("Shipment No.");
 
@@ -138,7 +138,7 @@ report 5407507 "Package Label"
                 CustomerNo_G := WhseShipmentHeader_GT."Destination No.";
 
                 //BEDAV LT 09.07.15...
-                //Customer_GT.GET(WhseShipmentHeader_GT."Destination No.");
+                //Customer_GT.Get(WhseShipmentHeader_GT."Destination No.");
                 case WhseShipmentHeader_GT."Destination Type" of
                     WhseShipmentHeader_GT."Destination Type"::Customer:
                         begin

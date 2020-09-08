@@ -74,7 +74,7 @@ codeunit 5079327 "Replenishment Mgt."
             ReplenishmentHeader_PT.TestField("Create Type of Purchase Order");
         end;
 
-        //ReplenishmentHeader_PT.TESTFIELD("Turnover Time Calc. Formula");    //beterna MTH 15.02.17 Nur relevant wenn Nachsortierung über Abverkauf
+        //ReplenishmentHeader_PT.TestField("Turnover Time Calc. Formula");    //beterna MTH 15.02.17 Nur relevant wenn Nachsortierung über Abverkauf
 
         //temp. Tabelle füllen mit notwendigen Werten u. anschließend entsprechend des Rankings über Tabelle zu laufen u. die Werte zu berechnen
         CalcReplenishmentBuffer(ReplenishmentHeader_PT, ReplenishmentLineBuffer_LTT, ColoursAssigned_LT);
@@ -812,7 +812,7 @@ codeunit 5079327 "Replenishment Mgt."
         TransferHeader_PT.SetRange("Source No.", ReplenishmentLine_PT."Document No.");
         // ...BE.Terna FN FL 20.03.17
         // statt:
-        //!!TransferHeader_PT.SETRANGE("From Replenishment Doc.-No.",ReplenishmentLine_PT."Document No.");
+        //!!TransferHeader_PT.SetRange("From Replenishment Doc.-No.",ReplenishmentLine_PT."Document No.");
 
         TransferHeader_PT.SetRange("Transfer-from Code", ReplenishmentLine_PT."Replenishment from Location");
         TransferHeader_PT.SetRange("Transfer-to Code", ReplenishmentLine_PT."Location Code");

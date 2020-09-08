@@ -135,8 +135,8 @@ codeunit 5079229 "Keep In Stock Mgt."
             if not Evaluate(DoNotDeleteExistingKeepInStockQty_L, DistributionHeaderPurchase_PT.GetFilter(DistributionHeaderPurchase_PT."Delete ex. Keep in Stock Qty")) then
                 exit;
 
-        // MESSAGE(DistributionHeaderPurchase_PT.GETVIEW);
-        // MESSAGE('1 ----- Beleg Nr. %1 - Datum %2 - Löschen %3',DistributionHeaderPurchase_PT."No.",StartDate_L,DoNotDeleteExistingKeepInStockQty_L);
+        // Message(DistributionHeaderPurchase_PT.GETVIEW);
+        // Message('1 ----- Beleg Nr. %1 - Datum %2 - Löschen %3',DistributionHeaderPurchase_PT."No.",StartDate_L,DoNotDeleteExistingKeepInStockQty_L);
 
         CreateKeepInStockQtyFromDistribPurchase(DistributionHeaderPurchase_PT, StartDate_L, not DoNotDeleteExistingKeepInStockQty_L);
     end;

@@ -229,22 +229,22 @@ table 5079305 "Product Planning"
 
         // beterna CLI 09.12.2018...
         // // Produktgruppe
-        // IF NOT Found_L THEN BEGIN
-        //  IF (ProdGroupCode_P <>'') AND (ItemCatCode_P <> '') THEN BEGIN
-        //    ItemCat_LT.GET(ItemCatCode_P);
-        //    ProdGroup_LT.GET(ItemCatCode_P,ProdGroupCode_P);
-        //    Plan_LT.SETRANGE("Plan Type",Plan_LT."Plan Type"::"Product Group");
-        //    Plan_LT.SETRANGE("Product Group Code",ProdGroupCode_P);
-        //    Plan_LT.SETRANGE("Item Category Code",ItemCatCode_P);
-        //    IF NOT Plan_LT.ISEMPTY THEN BEGIN
+        // if not Found_L then begin
+        //  IF (ProdGroupCode_P <>'') AND (ItemCatCode_P <> '') then begin
+        //    ItemCat_LT.Get(ItemCatCode_P);
+        //    ProdGroup_LT.Get(ItemCatCode_P,ProdGroupCode_P);
+        //    Plan_LT.SetRange("Plan Type",Plan_LT."Plan Type"::"Product Group");
+        //    Plan_LT.SetRange("Product Group Code",ProdGroupCode_P);
+        //    Plan_LT.SetRange("Item Category Code",ItemCatCode_P);
+        //    if not Plan_LT.IsEmpty() then begin
         //      Found_L := TRUE;
-        //      Plan_LT.FIND('-');
-        //    END ELSE BEGIN
-        //      Plan_LT.SETRANGE("Product Group Code");
-        //      Plan_LT.SETRANGE("Item Category Code");
-        //    END;
-        //  END;
-        // END;
+        //      Plan_LT.Find('-');
+        //    end else begin
+        //      Plan_LT.SetRange("Product Group Code");
+        //      Plan_LT.SetRange("Item Category Code");
+        //    end;
+        //  end;
+        // end;
         // ...beterna CLI 09.12.2018
 
         // Warengruppe
@@ -372,19 +372,19 @@ table 5079305 "Product Planning"
         // Product Group
         if not Found then begin
             // beterna CLI 09.12.2018...
-            //  IF (Item_PT."Product Group Code" <> '') AND (Item_PT."Item Category Code" <> '') THEN BEGIN
-            //    ProdPlanning_PT.SETRANGE("Plan Type",ProdPlanning_PT."Plan Type"::"Product Group");
-            //    ProdPlanning_PT.SETRANGE("Product Group Code",Item_PT."Product Group Code");
-            //    ProdPlanning_PT.SETRANGE("Item Category Code",Item_PT."Item Category Code");
-            //    IF ProdPlanning_PT.FIND('-') THEN BEGIN
+            //  IF (Item_PT."Product Group Code" <> '') AND (Item_PT."Item Category Code" <> '') then begin
+            //    ProdPlanning_PT.SetRange("Plan Type",ProdPlanning_PT."Plan Type"::"Product Group");
+            //    ProdPlanning_PT.SetRange("Product Group Code",Item_PT."Product Group Code");
+            //    ProdPlanning_PT.SetRange("Item Category Code",Item_PT."Item Category Code");
+            //    IF ProdPlanning_PT.Find('-') then begin
             //      Found := TRUE;
             //      REPEAT
-            //        ProdPlanning_PT.MARK(TRUE);
-            //      UNTIL ProdPlanning_PT.Next() = 0;
-            //    END;
-            //    ProdPlanning_PT.SETRANGE("Product Group Code");
-            //    ProdPlanning_PT.SETRANGE("Item Category Code");
-            //  END;
+            //        ProdPlanning_PT.MARK(true);
+            //      until ProdPlanning_PT.Next() = 0;
+            //    end;
+            //    ProdPlanning_PT.SetRange("Product Group Code");
+            //    ProdPlanning_PT.SetRange("Item Category Code");
+            //  end;
             // ...beterna CLI 09.12.2018
 
             // Item Category
@@ -416,7 +416,7 @@ table 5079305 "Product Planning"
 
         if Found then begin
             ProdPlanning_PT.SetRange("Plan Type");
-            // ProdPlanning_PT.SETRANGE("Product Group Code");  //beterna CLI 09.12.2018
+            // ProdPlanning_PT.SetRange("Product Group Code");  //beterna CLI 09.12.2018
             ProdPlanning_PT.SetRange("Item Category Code");
             ProdPlanning_PT.SetRange(Division);
             ProdPlanning_PT.MarkedOnly(true);

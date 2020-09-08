@@ -158,6 +158,7 @@ report 5079467 "Create Quote as PRICAT Catalog"
                     {
                         ApplicationArea = All;
                         Caption = 'Create OUT PRICAT';
+                        ToolTip = 'Specifies the Create OUT PRICAT.';
 
                         trigger OnValidate()
                         begin
@@ -169,6 +170,7 @@ report 5079467 "Create Quote as PRICAT Catalog"
                         ApplicationArea = All;
                         Caption = 'Export to file';
                         Editable = ExportToFileEditable;
+                        ToolTip = 'Specifies the Export to file.';
                     }
                 }
             }
@@ -223,12 +225,12 @@ report 5079467 "Create Quote as PRICAT Catalog"
                             EDIExportMgt_LC.ProcessEntryForExport(EDIExportHandler_LT);
                     end;
                 /*statt:
-                IF SaleLine_LT.FINDFIRST THEN BEGIN
-                  SalesHeader_LT.GET(TempSalesHeader_GT."Document Type",TempSalesHeader_GT."No.");
+                IF SaleLine_LT.FindFirst() then begin
+                  SalesHeader_LT.Get(TempSalesHeader_GT."Document Type",TempSalesHeader_GT."No.");
                   OUTPRICATMgt_LC.CreatePRICATFromSalesQuote(SalesHeader_LT,OUTPRICATHeader_LT);
                   IF ExportToFile_G THEN
                     OUTPRICATMgt_LC.AddPRICATToGlobalTempRec(OUTPRICATHeader_LT);
-                END;
+                end;
                 */
                 // ... BEDAV BL 14.03.2016
                 until TempSalesHeader_GT.Next() = 0;
@@ -263,7 +265,7 @@ report 5079467 "Create Quote as PRICAT Catalog"
     begin
         SalesHeader_GT.Get(SalesHeader_PT."Document Type", SalesHeader_PT."No.");
         SalesHeader_GT.TestField("Document Type", SalesHeader_GT."Document Type"::Quote);
-        //SalesHeader_GT.TESTFIELD("PRICAT Catalog",FALSE); //BEDAV BL 14.03.2016
+        //SalesHeader_GT.TestField("PRICAT Catalog",FALSE); //BEDAV BL 14.03.2016
         NoHeaderCreation_G := true;
     end;
 

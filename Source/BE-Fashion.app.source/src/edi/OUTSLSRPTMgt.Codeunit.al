@@ -449,8 +449,8 @@ codeunit 5079469 "OUT SLSRPT Mgt."
 
         EDISetup_LT.Get();
         // beterna CLI 30.04.2020 #1259...
-        // statt: EDISetup_LT.TESTFIELD(EDISetup_LT."ORDERS Message name");
-        EDISetup_LT.TESTFIELD(EDISetup_LT."SLSRPT Message name");
+        // statt: EDISetup_LT.TestField(EDISetup_LT."ORDERS Message name");
+        EDISetup_LT.TestField(EDISetup_LT."SLSRPT Message name");
         // ...beterna CLI 30.04.2020
 
         OUTSLSRPTHeader_PT.Init();
@@ -618,22 +618,22 @@ codeunit 5079469 "OUT SLSRPT Mgt."
             repeat
                 /*
                 // EAN Prüfen, ob gefüllt !!
-                IF EDIExportLine_LT.EAN = '' THEN BEGIN
+                IF EDIExportLine_LT.EAN = '' then begin
                   EDIExportHandler_PT."Has Error" := TRUE;
                   ErrorText_L := STRSUBSTNO(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION(EAN));
                   EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
                                                       EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION(EAN));
-                END;
+                end;
                 */
 
                 // EAN darf nicht mit 2* beginnen
                 /*
-                IF COPYSTR(EDIExportLine_LT.EAN,1,1) = '2' THEN BEGIN
+                IF COPYSTR(EDIExportLine_LT.EAN,1,1) = '2' then begin
                   EDIExportHandler_PT."Has Error" := TRUE;
                   ErrorText_L := Text004_L;
                   EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
                                                       EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION(EAN));
-                END;
+                end;
                 */
 
                 // VK-Menge prüfen !!
@@ -646,12 +646,12 @@ codeunit 5079469 "OUT SLSRPT Mgt."
 
             // erz. VK prüfen !!
             /*
-            IF EDIExportLine_LT."Realized Gross Sales Price" = 0 THEN BEGIN
+            IF EDIExportLine_LT."Realized Gross Sales Price" = 0 then begin
               EDIExportHandler_PT."Has Error" := TRUE;
               ErrorText_L := STRSUBSTNO(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
               EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
                                                   EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
-            END;
+            end;
             */
 
             until EDIExportLine_LT.Next() = 0;

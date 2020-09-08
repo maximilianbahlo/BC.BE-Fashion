@@ -1008,7 +1008,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
         ColoursAssigned_LT.Get(SalesInvoiceLine_PT."No.", SalesInvoiceLine_PT.Colour);
 
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
-        OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: FORMAT(SalesInvoiceLine_PT."Line No.");
+        OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: Format(SalesInvoiceLine_PT."Line No.");
         OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
         OUTINVOICLine_LT.EAN := SalesInvoiceLine_PT."EAN-Code";
         OUTINVOICLine_LT."Vendor Item No." := SalesInvoiceLine_PT."No.";
@@ -1458,7 +1458,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
         ColoursAssigned_LT.Get(SalesCreditMemoLine_PT."No.", SalesCreditMemoLine_PT.Colour);
 
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
-        OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: FORMAT(SalesCreditMemoLine_PT."Line No.");
+        OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: Format(SalesCreditMemoLine_PT."Line No.");
         OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
         OUTINVOICLine_LT.EAN := SalesCreditMemoLine_PT."EAN-Code";
         OUTINVOICLine_LT."Vendor Item No." := SalesCreditMemoLine_PT."No.";
@@ -1829,7 +1829,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
                                     ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(SalesShipmentLine_LT."Posting Date");
                             end;
                     /*statt:
-                    PostedWhseShipmentLine_LT.GET(SalesInvoiceLine_LT."Posted Whs. Shipm. No.",SalesInvoiceLine_LT."Posted Whs. Shipm. Line No.");
+                    PostedWhseShipmentLine_LT.Get(SalesInvoiceLine_LT."Posted Whs. Shipm. No.",SalesInvoiceLine_LT."Posted Whs. Shipm. Line No.");
                     ShipmentNo_P := PostedWhseShipmentLine_LT."No.";
                     ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(PostedWhseShipmentLine_LT."Posting Date");
                     */
@@ -1838,7 +1838,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
                     ELSE BEGIN
                       ShipmentNo_P := SalesInvoiceLine_LT."Shipment No.";
                       ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(SalesInvoiceLine_LT."Posting Date");
-                    END;
+                    end;
                     */
                     end;
                 end;
@@ -1850,7 +1850,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
                     if ReturnReceiptLine_LT.Get(SalesCrMemoLine_LT."Return Receipt No.", SalesCrMemoLine_LT."Return Receipt Line No.") then
                         ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(ReturnReceiptLine_LT."Shipment Date");
                     /*statt:
-                    ReturnReceiptLine_LT.GET(SalesCrMemoLine_LT."Return Receipt No.",SalesCrMemoLine_LT."Return Receipt Line No.");
+                    ReturnReceiptLine_LT.Get(SalesCrMemoLine_LT."Return Receipt No.",SalesCrMemoLine_LT."Return Receipt Line No.");
                     ShipmentNo_P := ReturnReceiptLine_LT."Document No.";
                     ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(ReturnReceiptLine_LT."Shipment Date");
                     */

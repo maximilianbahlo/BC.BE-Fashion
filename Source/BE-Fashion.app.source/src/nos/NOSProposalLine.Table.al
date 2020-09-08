@@ -964,7 +964,7 @@ table 5079375 "NOS Proposal Line"
         Quantity_G: array[40] of Integer;
         NewQty_G: Integer;
         LineNo_G: Integer;
-        
+
     [Scope('OnPrem')]
     procedure FillSizes()
     begin
@@ -1034,7 +1034,7 @@ table 5079375 "NOS Proposal Line"
         //   for Counter1_G := 1 to 40 do
         for Counter_G := 1 to 40 do
             for Counter1_G := 1 to 40 do
-        // ...beterna CLI 19.05.20
+                // ...beterna CLI 19.05.20
                 if Size_G[Counter_G] = LotSize_G[Counter1_G] then
                     Quantity_G[Counter_G] := LotQty_G[Counter1_G];
         if "Line Type" <> "Line Type"::Lot then begin
@@ -1126,83 +1126,83 @@ table 5079375 "NOS Proposal Line"
             "Field 20" := '';
         // beterna CLI 19.05.20 #1405...
         IF Quantity_G[21] <> 0 THEN
-            "Field 21" := FORMAT(Quantity_G[21])
+            "Field 21" := Format(Quantity_G[21])
         ELSE
             "Field 21" := '';
         IF Quantity_G[22] <> 0 THEN
-            "Field 22" := FORMAT(Quantity_G[22])
+            "Field 22" := Format(Quantity_G[22])
         ELSE
             "Field 22" := '';
         IF Quantity_G[23] <> 0 THEN
-            "Field 23" := FORMAT(Quantity_G[23])
+            "Field 23" := Format(Quantity_G[23])
         ELSE
             "Field 23" := '';
         IF Quantity_G[24] <> 0 THEN
-            "Field 24" := FORMAT(Quantity_G[24])
+            "Field 24" := Format(Quantity_G[24])
         ELSE
             "Field 24" := '';
         IF Quantity_G[25] <> 0 THEN
-            "Field 25" := FORMAT(Quantity_G[25])
+            "Field 25" := Format(Quantity_G[25])
         ELSE
             "Field 25" := '';
         IF Quantity_G[26] <> 0 THEN
-            "Field 26" := FORMAT(Quantity_G[26])
+            "Field 26" := Format(Quantity_G[26])
         ELSE
             "Field 26" := '';
         IF Quantity_G[27] <> 0 THEN
-            "Field 27" := FORMAT(Quantity_G[27])
+            "Field 27" := Format(Quantity_G[27])
         ELSE
             "Field 27" := '';
         IF Quantity_G[28] <> 0 THEN
-            "Field 28" := FORMAT(Quantity_G[28])
+            "Field 28" := Format(Quantity_G[28])
         ELSE
             "Field 28" := '';
         IF Quantity_G[29] <> 0 THEN
-            "Field 29" := FORMAT(Quantity_G[29])
+            "Field 29" := Format(Quantity_G[29])
         ELSE
             "Field 29" := '';
         IF Quantity_G[30] <> 0 THEN
-            "Field 30" := FORMAT(Quantity_G[30])
+            "Field 30" := Format(Quantity_G[30])
         ELSE
             "Field 30" := '';
         IF Quantity_G[31] <> 0 THEN
-            "Field 31" := FORMAT(Quantity_G[31])
+            "Field 31" := Format(Quantity_G[31])
         ELSE
             "Field 31" := '';
         IF Quantity_G[32] <> 0 THEN
-            "Field 32" := FORMAT(Quantity_G[32])
+            "Field 32" := Format(Quantity_G[32])
         ELSE
             "Field 32" := '';
         IF Quantity_G[33] <> 0 THEN
-            "Field 33" := FORMAT(Quantity_G[33])
+            "Field 33" := Format(Quantity_G[33])
         ELSE
             "Field 33" := '';
         IF Quantity_G[34] <> 0 THEN
-            "Field 34" := FORMAT(Quantity_G[34])
+            "Field 34" := Format(Quantity_G[34])
         ELSE
             "Field 34" := '';
         IF Quantity_G[35] <> 0 THEN
-            "Field 35" := FORMAT(Quantity_G[35])
+            "Field 35" := Format(Quantity_G[35])
         ELSE
             "Field 35" := '';
         IF Quantity_G[36] <> 0 THEN
-            "Field 36" := FORMAT(Quantity_G[36])
+            "Field 36" := Format(Quantity_G[36])
         ELSE
             "Field 36" := '';
         IF Quantity_G[37] <> 0 THEN
-            "Field 37" := FORMAT(Quantity_G[37])
+            "Field 37" := Format(Quantity_G[37])
         ELSE
             "Field 37" := '';
         IF Quantity_G[38] <> 0 THEN
-            "Field 38" := FORMAT(Quantity_G[38])
+            "Field 38" := Format(Quantity_G[38])
         ELSE
             "Field 38" := '';
         IF Quantity_G[39] <> 0 THEN
-            "Field 39" := FORMAT(Quantity_G[39])
+            "Field 39" := Format(Quantity_G[39])
         ELSE
             "Field 39" := '';
         IF Quantity_G[40] <> 0 THEN
-            "Field 40" := FORMAT(Quantity_G[40])
+            "Field 40" := Format(Quantity_G[40])
         ELSE
             "Field 40" := '';
         // ...beterna CLI 19.05.20
@@ -1371,97 +1371,97 @@ table 5079375 "NOS Proposal Line"
             LotSize_G[21] := LotLine_GT."Field 21";
             Counter_G := 0;
             IF LotLine1_GT."Field 21" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 21");
+                EVALUATE(Counter_G, LotLine1_GT."Field 21");
             LotQty_G[21] := Counter_G;
             LotSize_G[22] := LotLine_GT."Field 22";
             Counter_G := 0;
             IF LotLine1_GT."Field 22" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 22");
+                EVALUATE(Counter_G, LotLine1_GT."Field 22");
             LotQty_G[22] := Counter_G;
             LotSize_G[23] := LotLine_GT."Field 23";
             Counter_G := 0;
             IF LotLine1_GT."Field 23" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 23");
+                EVALUATE(Counter_G, LotLine1_GT."Field 23");
             LotQty_G[23] := Counter_G;
             LotSize_G[24] := LotLine_GT."Field 24";
             Counter_G := 0;
             IF LotLine1_GT."Field 24" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 24");
+                EVALUATE(Counter_G, LotLine1_GT."Field 24");
             LotQty_G[25] := Counter_G;
             LotSize_G[26] := LotLine_GT."Field 26";
             Counter_G := 0;
             IF LotLine1_GT."Field 26" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 26");
+                EVALUATE(Counter_G, LotLine1_GT."Field 26");
             LotQty_G[26] := Counter_G;
             LotSize_G[27] := LotLine_GT."Field 27";
             Counter_G := 0;
             IF LotLine1_GT."Field 27" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 27");
+                EVALUATE(Counter_G, LotLine1_GT."Field 27");
             LotQty_G[27] := Counter_G;
             LotSize_G[28] := LotLine_GT."Field 28";
             Counter_G := 0;
             IF LotLine1_GT."Field 28" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 28");
+                EVALUATE(Counter_G, LotLine1_GT."Field 28");
             LotQty_G[28] := Counter_G;
             LotSize_G[29] := LotLine_GT."Field 29";
             Counter_G := 0;
             IF LotLine1_GT."Field 29" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 29");
+                EVALUATE(Counter_G, LotLine1_GT."Field 29");
             LotQty_G[29] := Counter_G;
             LotSize_G[30] := LotLine_GT."Field 30";
             Counter_G := 0;
             IF LotLine1_GT."Field 30" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 30");
+                EVALUATE(Counter_G, LotLine1_GT."Field 30");
             LotQty_G[30] := Counter_G;
             LotSize_G[31] := LotLine_GT."Field 31";
             Counter_G := 0;
             IF LotLine1_GT."Field 31" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 31");
+                EVALUATE(Counter_G, LotLine1_GT."Field 31");
             LotQty_G[31] := Counter_G;
             LotSize_G[32] := LotLine_GT."Field 32";
             Counter_G := 0;
             IF LotLine1_GT."Field 32" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 32");
+                EVALUATE(Counter_G, LotLine1_GT."Field 32");
             LotQty_G[32] := Counter_G;
             LotSize_G[33] := LotLine_GT."Field 33";
             Counter_G := 0;
             IF LotLine1_GT."Field 33" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 33");
+                EVALUATE(Counter_G, LotLine1_GT."Field 33");
             LotQty_G[33] := Counter_G;
             LotSize_G[34] := LotLine_GT."Field 34";
             Counter_G := 0;
             IF LotLine1_GT."Field 34" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 34");
+                EVALUATE(Counter_G, LotLine1_GT."Field 34");
             LotQty_G[34] := Counter_G;
             LotSize_G[35] := LotLine_GT."Field 35";
             Counter_G := 0;
             IF LotLine1_GT."Field 35" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 35");
+                EVALUATE(Counter_G, LotLine1_GT."Field 35");
             LotQty_G[35] := Counter_G;
             LotSize_G[36] := LotLine_GT."Field 36";
             Counter_G := 0;
             IF LotLine1_GT."Field 36" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 36");
+                EVALUATE(Counter_G, LotLine1_GT."Field 36");
             LotQty_G[36] := Counter_G;
             LotSize_G[37] := LotLine_GT."Field 37";
             Counter_G := 0;
             IF LotLine1_GT."Field 37" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 37");
+                EVALUATE(Counter_G, LotLine1_GT."Field 37");
             LotQty_G[37] := Counter_G;
             LotSize_G[38] := LotLine_GT."Field 38";
             Counter_G := 0;
             IF LotLine1_GT."Field 38" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 38");
+                EVALUATE(Counter_G, LotLine1_GT."Field 38");
             LotQty_G[38] := Counter_G;
             LotSize_G[39] := LotLine_GT."Field 39";
             Counter_G := 0;
             IF LotLine1_GT."Field 39" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 39");
+                EVALUATE(Counter_G, LotLine1_GT."Field 39");
             LotQty_G[39] := Counter_G;
             LotSize_G[40] := LotLine_GT."Field 40";
             Counter_G := 0;
             IF LotLine1_GT."Field 40" <> '' THEN
-                EVALUATE(Counter_G,LotLine1_GT."Field 40");
+                EVALUATE(Counter_G, LotLine1_GT."Field 40");
             LotQty_G[40] := Counter_G;
             // ...beterna CLI 19.05.20
         end;
@@ -1586,45 +1586,45 @@ table 5079375 "NOS Proposal Line"
         if Evaluate(S_L, LotLine_PT."Field 20") then
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
         // beterna CLI 19.05.20 #1405...
-        IF EVALUATE(S_L,LotLine_PT."Field 21") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 21") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 22") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 22") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 23") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 23") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 24") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 24") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 25") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 25") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 26") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 26") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 27") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 27") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 28") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 28") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 29") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 29") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 30") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 30") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 31") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 31") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 32") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 32") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 33") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 33") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 34") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 34") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 35") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 35") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 36") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 36") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 37") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 37") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 38") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 38") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 39") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 39") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
-        IF EVALUATE(S_L,LotLine_PT."Field 40") THEN
+        IF EVALUATE(S_L, LotLine_PT."Field 40") THEN
             LotLine_PT."Total Quantity" := LotLine_PT."Total Quantity" + S_L;
         // ...beterna CLI 19.05.20
         LotLine_PT.Validate("Total Quantity");

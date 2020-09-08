@@ -59,11 +59,11 @@ codeunit 5079459 "EDI Mgt."
         end;
 
         // beterna SKe 19.07.2019 ... auskommentiert für Business Central
-        // IF GUIALLOWED THEN BEGIN
+        // IF GUIALLOWED then begin
         // //  DotNetFunctions_LC.GetFileListClient(ImportPath_L,File_LTT);
-        // END ELSE BEGIN
+        // end else begin
         // //  DotNetFunctions_LC.GetFileListServer(ImportPath_L,File_LTT);
-        // END;
+        // end;
         // ... beterna SKe 19.07.2019
 
         File_LTT.Reset();
@@ -2039,7 +2039,7 @@ codeunit 5079459 "EDI Mgt."
     begin
         //Importiert EDI Nachrichten auf Basis des EDI File Browsers...
         // !! IF FilterText_P = '' THEN
-        // !!   EXIT;
+        // !!   exit;
 
         Clear(EDIMgt_LC);
 

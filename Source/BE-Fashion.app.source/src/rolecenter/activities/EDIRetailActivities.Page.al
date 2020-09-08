@@ -16,21 +16,25 @@ page 5232616 "EDI Retail Activities"
                 Caption = 'Open';
                 field("EDI IN PRICAT"; "EDI IN PRICAT")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN PRICAT field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN PRICAT List";
                 }
                 field("EDI IN ORDRSP"; "EDI IN ORDRSP")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN ORDRSP field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN ORDRSP List";
                 }
                 field("EDI IN DESADV"; "EDI IN DESADV")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN DESADV field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN DESADV List";
                 }
                 field("EDI IN INVOIC"; "EDI IN INVOIC")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN INVOIC field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN INVOIC List";
                 }
@@ -40,21 +44,25 @@ page 5232616 "EDI Retail Activities"
                 Caption = 'Error';
                 field("EDI IN PRICAT Error"; "EDI IN PRICAT Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN PRICAT Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN PRICAT List";
                 }
                 field("EDI IN ORDRSP Error"; "EDI IN ORDRSP Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN ORDRSP Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN ORDRSP List";
                 }
                 field("EDI IN DESADV Error"; "EDI IN DESADV Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN DESADV Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN DESADV List";
                 }
                 field("EDI IN INVOIC Error"; "EDI IN INVOIC Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN INVOIC Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN INVOIC List";
                 }
@@ -64,11 +72,13 @@ page 5232616 "EDI Retail Activities"
                 Caption = 'To Create';
                 field("EDI Export Cont. To Create"; "EDI Export Cont. To Create")
                 {
+                    Tooltip = 'Specifies the value of the EDI Export Cont. To Create field.';
                     ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
                 field("EDI Export Con To Create Error"; "EDI Export Con To Create Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI Export Con To Create Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
@@ -78,6 +88,7 @@ page 5232616 "EDI Retail Activities"
                 Caption = 'To Export';
                 field("EDI Export Cont. To Export"; "EDI Export Cont. To Export")
                 {
+                    Tooltip = 'Specifies the value of the EDI Export Cont. To Export field.';
                     ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
@@ -87,6 +98,7 @@ page 5232616 "EDI Retail Activities"
                 Caption = 'Fehler EDI Vorgangsposten';
                 field("EDI Event Journal Error"; "EDI Event Journal Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI Event Journal Error field.';
                     ApplicationArea = All;
                     Caption = 'EDI Event Journal Entries';
                 }

@@ -189,7 +189,7 @@ codeunit 5079253 "Purch. Order Split Mgt."
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
         PurchaseLine_LT.SetFilter("No.", '<>%1', '');
         PurchaseLine_LT.SetFilter("Variant Code", '<>%1', '');
-        //PurchaseLine_LT.SETRANGE("Quantity Received",0);
+        //PurchaseLine_LT.SetRange("Quantity Received",0);
         PurchaseLine_LT.SetRange("Lot Code", '');
         if PurchaseLine_LT.FindSet(true, false) then
             repeat
@@ -480,7 +480,7 @@ codeunit 5079253 "Purch. Order Split Mgt."
     begin
         PurchaseOrderSplitHeader_PT.TestField(Finished, false);
         PurchaseOrderSplitHeader_PT.TestField("Expected Receipt Date");
-        //PurchaseOrderSplitHeader_PT.TESTFIELD("Shipment Date Ex Work");
+        //PurchaseOrderSplitHeader_PT.TestField("Shipment Date Ex Work");
 
         CheckRemainingQuantities(PurchaseOrderSplitHeader_PT);
 
@@ -744,7 +744,7 @@ codeunit 5079253 "Purch. Order Split Mgt."
         ReOpen_L: Boolean;
         Confirmed_L: Boolean;
         TakeOverQuantityQst: Label 'For Split Order %1 exists the source order %2. Do you want to takeover the quantity to this?', Comment = '%1 %2';
-        TakeOverQuantityLineQst: Label 'For Split Order %1 Line %2 exists the source order %3 line %4. Do you want to takeover the quantity to this?', Comment = '%1 %2';
+        TakeOverQuantityLineQst: Label 'For Split Order %1 Line %2 exists the source order %3 line %4. Do you want to takeover the quantity to this?', Comment = '%1 %2 %3 %4';
     begin
         PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, DocumentNo_P);
 

@@ -185,7 +185,7 @@ page 5079450 "IN PRICAT"
                     trigger OnAction()
                     var
                         INPRICATMgt_LC: Codeunit "IN PRICAT Mgt.";
-                        CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1';
+                        CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                     begin
                         if Confirm(CreateConversionsQst, false, TableCaption(), "No.") then
                             INPRICATMgt_LC.CheckINPRICAT(Rec);

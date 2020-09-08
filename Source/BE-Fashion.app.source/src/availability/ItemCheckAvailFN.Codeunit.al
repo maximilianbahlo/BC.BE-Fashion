@@ -14,8 +14,6 @@ codeunit 5079218 "Item-Check Avail. FN"
         ItemJnlLineFunctions_LC: Codeunit "Item Jnl. Line Functions";
         ItemCheckAvail_LC: Codeunit "Item-Check Avail.";
         LookAheadDate: Date;
-        ItemNetChange: Decimal;
-        NewItemNetChange: Decimal;
         NewItemNetResChange: Decimal;
         OldItemNetChange: Decimal;
         OldItemNetResChange: Decimal;

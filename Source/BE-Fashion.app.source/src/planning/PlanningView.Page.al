@@ -1171,7 +1171,7 @@ page 5138653 "Planning View"
                 //     begin
                 //         //Umsatzplanung_LR.SetDocNo("Planning Document No.");
                 //         //Umsatzplanung_LR.RUNMODAL();
-                //         //CLEAR(Umsatzplanung_LR);
+                //         //Clear(Umsatzplanung_LR);
                 //     end;
                 // }
                 action(CalcReferenceValues)
@@ -2018,12 +2018,12 @@ page 5138653 "Planning View"
     begin
         //### Ebenen-Buttons aktualisieren
         /*
-        IF NOT CheckLevelExist(-1) THEN     //### gibt es eine Ebene weiter unten
+        if not CheckLevelExist(-1) THEN     //### gibt es eine Ebene weiter unten
           LevelDownEnable_G := FALSE
         ELSE
           LevelDownEnable_G := TRUE;
         
-        IF NOT CheckLevelExist(1) THEN      //### gibt es eine Ebene weiter oben
+        if not CheckLevelExist(1) THEN      //### gibt es eine Ebene weiter oben
           LevelUpEnable_G := FALSE
         ELSE
           LevelUpEnable_G := TRUE;
@@ -2081,7 +2081,7 @@ page 5138653 "Planning View"
         //EVALUATE(DocNo_L, GETFILTER("Planning Document No."));
         PlanDoc_LT.Get(GetFilter("Planning Document No."));
         FilterGroup := 0;
-        //PlanDoc_LT.GET(DocNo_L);
+        //PlanDoc_LT.Get(DocNo_L);
 
         case FixedBlock_G of
             0: //FixedBlock::"Menge und VK" :
@@ -2160,7 +2160,7 @@ page 5138653 "Planning View"
         //EVALUATE(DocNo_L, GETFILTER("Planning Document No."));
         PlanDoc_LT.Get(GetFilter("Planning Document No."));
         FilterGroup := 0;
-        //PlanDoc_LT.GET(DocNo_L);
+        //PlanDoc_LT.Get(DocNo_L);
 
 
         begin

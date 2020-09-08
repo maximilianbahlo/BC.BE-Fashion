@@ -100,33 +100,33 @@ codeunit 5079310 "Fashion Check Mgt."
                     ItemTrackCode_GT.Get(Item_GT."Item Tracking Code");
                     ItemTrackCode_GT.TestField("SN Specific Tracking");
                     // beterna DAN 28.09.17..
-                    //      ItemTrackCode_GT.TESTFIELD("SN Info. Inbound Must Exist");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Info. Outbound Must Exist");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Warehouse Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Purchase Inbound Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Purchase Outbound Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Pos. Adjmt. Inb. Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Pos. Adjmt. Outb. Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Neg. Adjmt. Inb. Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Neg. Adjmt. Outb. Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Transfer Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Manuf. Inbound Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Manuf. Outbound Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Specific Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Info. Inbound Must Exist",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Info. Outbound Must Exist",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Warehouse Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Purchase Inbound Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Purchase Outbound Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Sales Inbound Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Sales Outbound Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Pos. Adjmt. Inb. Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Pos. Adjmt. Outb. Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Neg. Adjmt. Inb. Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Neg. Adjmt. Outb. Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Transfer Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Manuf. Inbound Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Manuf. Outbound Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Info. Inbound Must Exist");
+                    //      ItemTrackCode_GT.TestField("SN Info. Outbound Must Exist");
+                    //      ItemTrackCode_GT.TestField("SN Warehouse Tracking");
+                    //      ItemTrackCode_GT.TestField("SN Purchase Inbound Tracking");
+                    //      ItemTrackCode_GT.TestField("SN Purchase Outbound Tracking");
+                    //      ItemTrackCode_GT.TestField("SN Pos. Adjmt. Inb. Tracking");
+                    //      ItemTrackCode_GT.TestField("SN Pos. Adjmt. Outb. Tracking");
+                    //      ItemTrackCode_GT.TestField("SN Neg. Adjmt. Inb. Tracking");
+                    //      ItemTrackCode_GT.TestField("SN Neg. Adjmt. Outb. Tracking");
+                    //      ItemTrackCode_GT.TestField("SN Transfer Tracking");
+                    //      ItemTrackCode_GT.TestField("SN Manuf. Inbound Tracking");
+                    //      ItemTrackCode_GT.TestField("SN Manuf. Outbound Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Specific Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Info. Inbound Must Exist",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Info. Outbound Must Exist",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Warehouse Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Purchase Inbound Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Purchase Outbound Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Sales Inbound Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Sales Outbound Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Pos. Adjmt. Inb. Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Pos. Adjmt. Outb. Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Neg. Adjmt. Inb. Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Neg. Adjmt. Outb. Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Transfer Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Manuf. Inbound Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Manuf. Outbound Tracking",FALSE);
                     // ..beterna DAN 28.09.17
                 end;
             "Ident Numbers Type"::"Group Ident":
@@ -136,40 +136,40 @@ codeunit 5079310 "Fashion Check Mgt."
                     ItemTrackCode_GT.Get(Item_GT."Item Tracking Code");
                     // beterna DAN 28.09.17..
                     ItemTrackCode_GT.TestField("Lot Specific Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("SN Specific Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Info. Inbound Must Exist",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Info. Outbound Must Exist",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Warehouse Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Purchase Inbound Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Purchase Outbound Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Pos. Adjmt. Inb. Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Pos. Adjmt. Outb. Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Neg. Adjmt. Inb. Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Neg. Adjmt. Outb. Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Transfer Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Manuf. Inbound Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("SN Manuf. Outbound Tracking",FALSE);
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Specific Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Info. Inbound Must Exist");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Info. Outbound Must Exist");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Warehouse Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Purchase Inbound Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Purchase Outbound Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Sales Inbound Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Sales Outbound Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Pos. Adjmt. Inb. Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Pos. Adjmt. Outb. Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Neg. Adjmt. Inb. Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Neg. Adjmt. Outb. Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Transfer Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Manuf. Inbound Tracking");
-                    //      ItemTrackCode_GT.TESTFIELD("Lot Manuf. Outbound Tracking");
+                    //      ItemTrackCode_GT.TestField("SN Specific Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Info. Inbound Must Exist",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Info. Outbound Must Exist",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Warehouse Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Purchase Inbound Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Purchase Outbound Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Pos. Adjmt. Inb. Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Pos. Adjmt. Outb. Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Neg. Adjmt. Inb. Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Neg. Adjmt. Outb. Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Transfer Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Manuf. Inbound Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("SN Manuf. Outbound Tracking",FALSE);
+                    //      ItemTrackCode_GT.TestField("Lot Specific Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Info. Inbound Must Exist");
+                    //      ItemTrackCode_GT.TestField("Lot Info. Outbound Must Exist");
+                    //      ItemTrackCode_GT.TestField("Lot Warehouse Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Purchase Inbound Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Purchase Outbound Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Sales Inbound Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Sales Outbound Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Pos. Adjmt. Inb. Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Pos. Adjmt. Outb. Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Neg. Adjmt. Inb. Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Neg. Adjmt. Outb. Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Transfer Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Manuf. Inbound Tracking");
+                    //      ItemTrackCode_GT.TestField("Lot Manuf. Outbound Tracking");
                     // ..beterna DAN 28.09.17
                 end;
-            // "Ident Numbers Type"::EAN:
-            //     begin
+        // "Ident Numbers Type"::EAN:
+        //     begin
 
-            //     end;
+        //     end;
         end
     end;
 
@@ -258,12 +258,12 @@ codeunit 5079310 "Fashion Check Mgt."
                     Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
             /*
             RecRefToDelete_PTR.Name() = LotLine_LT.TABLENAME : BEGIN
-              IF FindTransactions(FORMAT(RecRefToDelete_PTR.FIELD(LotLine_LT.FIELDNO("Item No."))),'',
-                 FORMAT(RecRefToDelete_PTR.FIELD(LotLine_LT.FIELDNO("Lot Code"))),'','','',
+              IF FindTransactions(FORMAT(RecRefToDelete_PTR.Field(LotLine_LT.FIELDNO("Item No."))),'',
+                 Format(RecRefToDelete_PTR.Field(LotLine_LT.FIELDNO("Lot Code"))),'','','',
                  ErrorMessageTableCaption_L)
               THEN
-                ERROR(Text001_L,RecRefToDelete_PTR.Caption(),RecRefToDelete_PTR.GetPosition(),ErrorMessageTableCaption_L);
-            END;
+                Error(Text001_L,RecRefToDelete_PTR.Caption(),RecRefToDelete_PTR.GetPosition(),ErrorMessageTableCaption_L);
+            end;
             */
             // ...BEDAV THK 14.04.16
             RecRefToDelete_PTR.Name() = Division_LT.TableName():
@@ -695,12 +695,12 @@ codeunit 5079310 "Fashion Check Mgt."
                     Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
         /*
         RecRefToModify_PTR.NAME = LotLine_LT.TABLENAME : BEGIN
-          IF FindTransactions(FORMAT(RecRefToModify_PTR.FIELD(LotLine_LT.FIELDNO("Item No."))),'',
-             FORMAT(RecRefToModify_PTR.FIELD(LotLine_LT.FIELDNO("Lot Code"))),'','','',
+          IF FindTransactions(FORMAT(RecRefToModify_PTR.Field(LotLine_LT.FIELDNO("Item No."))),'',
+             Format(RecRefToModify_PTR.Field(LotLine_LT.FIELDNO("Lot Code"))),'','','',
              ErrorMessageTableCaption_L)
           THEN
-            ERROR(Text001_L,RecRefToModify_PTR.CAPTION,RecRefToModify_PTR.GetPosition(),ErrorMessageTableCaption_L);
-        END;
+            Error(Text001_L,RecRefToModify_PTR.CAPTION,RecRefToModify_PTR.GetPosition(),ErrorMessageTableCaption_L);
+        end;
         */
         // ...BEDAV THK 14.04.16
         end;
@@ -847,7 +847,7 @@ codeunit 5079310 "Fashion Check Mgt."
     procedure CheckCompanyLocation(ItemJournalLine_PT: Record "Item Journal Line")
     var
         Location_LT: Record Location;
-        PostingNotAllowedErr: Label 'Posting is not allowed for location %1 in company %2.', Comment = '%1';
+        PostingNotAllowedErr: Label 'Posting is not allowed for location %1 in company %2.', Comment = '%1 %2';
     begin
         // BEDAV FN BSF 09.07.2015 ...
         if ItemJournalLine_PT."Location Code" = '' then

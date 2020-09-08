@@ -1278,14 +1278,14 @@ table 5079330 "Purchase Line Matrix"
 
                             // USC ???
                             //BEDAV CLI 10.08.15 ..
-                            //          MatrixLine_LT.RESET;
-                            //          MatrixLine_LT.SETRANGE("Document Class",MatrixLine_LT."Document Class"::Purchase);
-                            //          MatrixLine_LT.SETRANGE("Document Type",PurchLine_PT."Document Type");
-                            //          MatrixLine_LT.SETRANGE("Document No.",PurchLine_PT."Document No.");
-                            //          MatrixLine_LT.SETRANGE("Item No.",PurchLine_PT."No.");
-                            //          MatrixLine_LT.SETRANGE("Line Type",MatrixLine_LT."Line Type"::"Qty.");
-                            //          MatrixLine_LT.SETRANGE(Colour,PurchLine_PT.Colour);
-                            //          MatrixLine_LT.FIND('-');
+                            //          MatrixLine_LT.Reset();
+                            //          MatrixLine_LT.SetRange("Document Class",MatrixLine_LT."Document Class"::Purchase);
+                            //          MatrixLine_LT.SetRange("Document Type",PurchLine_PT."Document Type");
+                            //          MatrixLine_LT.SetRange("Document No.",PurchLine_PT."Document No.");
+                            //          MatrixLine_LT.SetRange("Item No.",PurchLine_PT."No.");
+                            //          MatrixLine_LT.SetRange("Line Type",MatrixLine_LT."Line Type"::"Qty.");
+                            //          MatrixLine_LT.SetRange(Colour,PurchLine_PT.Colour);
+                            //          MatrixLine_LT.Find('-');
                             //.. BEDAV CLI 10.08.15
 
                             PickPrice(MatrixLine_LT, PurchLine_PT);
@@ -1812,7 +1812,7 @@ table 5079330 "Purchase Line Matrix"
                     TempPurchLine2_LT."Variant Code" := '';
                     TempPurchLine2_LT.Validate("No.", MatrixLine_PT."Item No.");
                     // beterna CLI 08.08.19...
-                    // TempPurchLine2_LT.StopCreateVariants_FN(TRUE);   // sonst Erstellung aller Varianten
+                    // TempPurchLine2_LT.StopCreateVariants_FN(true);   // sonst Erstellung aller Varianten
                     PurchaseHeader_LT.Get(MatrixLine_PT."Document Type", MatrixLine_PT."Document No.");
                     PurchaseHeader_LT."Stop Create Variants" := true;   // sonst Erstellung aller Varianten
                     PurchaseHeader_LT.Modify();
@@ -1822,13 +1822,13 @@ table 5079330 "Purchase Line Matrix"
                     TempPurchLine2_LT.Size := Format(MatrixLineFieldRefSize_G.Value());
 
                     //BEDAV CLI 13.08.15 ..
-                    //TempPurchLine2_LT.VALIDATE(Size);
+                    //TempPurchLine2_LT.Validate(Size);
                     //.. BEDAV CLI 13.08.15
 
                     // !!! Funktion gibt es nicht mehr: TempPurchLine2_LT.UpdateDirectUnitCost(TempPurchLine2_LT.FIELDNO(Size));   // wg. EK-Übergrößen
 
                     //BEDAV HW 10.11.15...
-                    //      TempPurchLine2_LT.VALIDATE(Size);
+                    //      TempPurchLine2_LT.Validate(Size);
                     //      TempPurchLine2_LT."Gross Sales Price (LCY)" := SalesPriceCalcMgt_LC.GetGrossSalesPriceForLocation_FN(
                     //                                                                              TempPurchLine2_LT.Type,
                     //                                                                              TempPurchLine2_LT."No.",
@@ -1836,7 +1836,7 @@ table 5079330 "Purchase Line Matrix"
                     //                                                                              TempPurchLine2_LT."Location Code",
                     //                                                                              TempPurchLine2_LT."Expected Receipt Date");
                     //      IF TempPurchLine2_LT."Gross Sales Price (LCY)" > 0 THEN
-                    //        TempPurchLine2_LT.VALIDATE("Gross Sales Price (LCY)");
+                    //        TempPurchLine2_LT.Validate("Gross Sales Price (LCY)");
                     //...HB HW 10.11.15
                     // beterna CLI 06.08.19...
                     // TempPurchLine2_LT.CalcGrossSalesPrice_FN();                       // wg. VK-Übergrößen
@@ -1877,7 +1877,7 @@ table 5079330 "Purchase Line Matrix"
         TempTotalQty_L: Decimal;
         SizeCode_L: Code[10];
         LotConsistency_L: Boolean;
-        LineNotFoundErr: Label 'Line not found with Lot Code %1 Colour %2 Size%3.';
+        LineNotFoundErr: Label 'Line not found with Lot Code %1 Colour %2 Size%3.', Comment = '%1 %2 %3';
         QuantityNotLotQuantityErr: Label 'Quantity <> Lot Quantity (Base) * Lot Quantity.';
     begin
         PurchLine_LT.Reset();
@@ -2060,7 +2060,7 @@ table 5079330 "Purchase Line Matrix"
             // BEDAV MTH 25.04.13
             //BEDAV CLI 12.08.15 ..
             //statt: IF SizeLine_PT.Prefacing THEN
-            //statt: PurchLine_LT.VALIDATE(Quantity,Quant_P)
+            //statt: PurchLine_LT.Validate(Quantity,Quant_P)
             //statt:   ELSE BEGIN
             if SizeLine_PT.Prefacing then begin
                 PurchLine_LT.Validate(Quantity, Quant_P);
@@ -2070,9 +2070,9 @@ table 5079330 "Purchase Line Matrix"
                 //.. BEDAV CLI 12.08.15
                 if Abs(Quant_P) > Abs(PurchLine_LT."Outstanding Quantity") then begin
                     // beterna CLI 08.08.19...
-                    // PurchLine_LT.NonPriceActualization_FN(TRUE);
-                    // PurchLine_LT.WareHouseAllowOvership_FN(TRUE);
-                    //PurchLine_LT.WareHouseAllowChangeQty_FN(TRUE);
+                    // PurchLine_LT.NonPriceActualization_FN(true);
+                    // PurchLine_LT.WareHouseAllowOvership_FN(true);
+                    //PurchLine_LT.WareHouseAllowChangeQty_FN(true);
                     //PurchaseHeader_LT.Get(PurchLine_LT."Document Type", "Document No.");
                     //PurchaseHeader_LT."No Price Actualization" := true;
                     //PurchaseHeader_LT."Whse. Allow Overship" := true;
@@ -2092,10 +2092,10 @@ table 5079330 "Purchase Line Matrix"
 
             //BEDAV CLI 12.08.15 ..
             //statt: PurchLine_LT."Lot Quantity (Base)" := QuantBase_L;
-            //statt: PurchLine_LT.VALIDATE("Direct Unit Cost",DirectCost_P);
-            //statt: PurchLine_LT.VALIDATE("Gross Sales Price (LCY)",VKPrice_P);
-            //statt: PurchLine_LT.VALIDATE("Label Price (LCY)",LPrice_P);
-            //statt: PurchLine_LT.MODIFY;
+            //statt: PurchLine_LT.Validate("Direct Unit Cost",DirectCost_P);
+            //statt: PurchLine_LT.Validate("Gross Sales Price (LCY)",VKPrice_P);
+            //statt: PurchLine_LT.Validate("Label Price (LCY)",LPrice_P);
+            //statt: PurchLine_LT.Modify();
             if Quant_P = 0 then
                 PurchLine_LT.Delete()
             else begin

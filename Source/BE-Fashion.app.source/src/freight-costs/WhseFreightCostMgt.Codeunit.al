@@ -218,7 +218,7 @@ codeunit 5079204 "Whse. Freight Cost Mgt."
                 begin
                     PostedWhseShipmentHeader_LT.Get(WhseDocument_P);
                     // beterna CLI 22.10.2018...
-                    //ShipmentMethod_LT.GET(PostedWhseShipmentHeader_LT."Shipment Method Code");
+                    //ShipmentMethod_LT.Get(PostedWhseShipmentHeader_LT."Shipment Method Code");
                     if not ShipmentMethod_LT.Get(PostedWhseShipmentHeader_LT."Shipment Method Code")
                       then
                         exit(false);
@@ -232,7 +232,7 @@ codeunit 5079204 "Whse. Freight Cost Mgt."
                 begin
                     WarehouseShipmentHeader_LT.Get(WhseDocument_P);
                     // beterna CLI 22.10.2018...
-                    //ShipmentMethod_LT.GET(WarehouseShipmentHeader_LT."Shipment Method Code");
+                    //ShipmentMethod_LT.Get(WarehouseShipmentHeader_LT."Shipment Method Code");
                     if not ShipmentMethod_LT.Get(WarehouseShipmentHeader_LT."Shipment Method Code") then
                         exit(false);
                     // ...beterna CLI 22.10.2018

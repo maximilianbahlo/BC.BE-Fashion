@@ -837,22 +837,22 @@ page 5407553 "Job Queue Statistic"
     begin
         //BEDAV CLI 29.08.16 ...
         /*
-        JobQueueStatisticFieldNo_GTT.RESET;
-        JobQueueStatisticFieldNo_GTT.SETCURRENTKEY("Field No.");
-        JobQueueStatisticFieldNo_GTT.SETRANGE("Field No.",FieldNo_P);
-        IF JobQueueStatisticFieldNo_GTT.ISEMPTY THEN
-          EXIT;
+        JobQueueStatisticFieldNo_GTT.Reset();
+        JobQueueStatisticFieldNo_GTT.SetCurrentKey("Field No.");
+        JobQueueStatisticFieldNo_GTT.SetRange("Field No.",FieldNo_P);
+        IF JobQueueStatisticFieldNo_GTT.IsEmpty() THEN
+          exit;
         JobQueueStatisticFieldNo_GTT.FindFirst();
         JobQueue_LT.CHANGECOMPANY("Company Name");
-        IF NOT JobQueue_LT.GET(JobQueueStatisticFieldNo_GTT."Queue Code") THEN
-          EXIT;
+        if not JobQueue_LT.Get(JobQueueStatisticFieldNo_GTT."Queue Code") THEN
+          exit;
         JobQueueEntry_LT.CHANGECOMPANY("Company Name");
         IF JobQueue_LT."Job Queue Category Filter" <> '' THEN
-          JobQueueEntry_LT.SETFILTER("Job Queue Category Code",JobQueue_LT."Job Queue Category Filter");
+          JobQueueEntry_LT.SetFilter("Job Queue Category Code",JobQueue_LT."Job Queue Category Filter");
         CASE Dimension_P OF
-          1 : JobQueueEntry_LT.SETRANGE(Status,JobQueueEntry_LT.Status::Ready);
-          2 : JobQueueEntry_LT.SETRANGE(Status,JobQueueEntry_LT.Status::Error);
-        END;
+          1 : JobQueueEntry_LT.SetRange(Status,JobQueueEntry_LT.Status::Ready);
+          2 : JobQueueEntry_LT.SetRange(Status,JobQueueEntry_LT.Status::Error);
+        end;
         JobQueueEntriesChangecompan_LP.SetCompany("Company Name");
         JobQueueEntriesChangecompan_LP.SetRec(JobQueueEntry_LT);
         JobQueueEntriesChangecompan_LP.RUN;

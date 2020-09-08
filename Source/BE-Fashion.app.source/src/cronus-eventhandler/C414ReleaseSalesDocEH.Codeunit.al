@@ -33,7 +33,7 @@ codeunit 5407804 C_414_ReleaseSalesDoc_EH
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnAfterReleaseSalesDoc', '', false, false)]
-    local procedure OnAfterReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; LinesWereModified: Boolean)
+    local procedure OnAfterReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
     var
         CommissionMgt_LC: Codeunit "Commission Mgt.";
         ReleaseSalesDocumentFcts_LC: Codeunit "Release Sales Document Fcts.";

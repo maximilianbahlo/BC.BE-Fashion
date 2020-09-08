@@ -16,23 +16,27 @@ page 5079284 "Prod. BOM Colour Variants"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    Tooltip = 'Specifies the value of the No. field.';
                     ApplicationArea = All;
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Model No."; "Model No.")
                 {
+                    Tooltip = 'Specifies the value of the Model No. field.';
                     ApplicationArea = All;
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Model No. 2"; "Model No. 2")
                 {
+                    Tooltip = 'Specifies the value of the Model No. 2 field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field(Description; Description)
                 {
+                    Tooltip = 'Specifies the value of the Description field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
@@ -75,6 +79,7 @@ page 5079284 "Prod. BOM Colour Variants"
                 {
                     ApplicationArea = All;
                     Caption = 'Prod. &BOM (Details)';
+                    Tooltip = 'Prod. &BOM (Details)';
                     Image = BOM;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -89,6 +94,7 @@ page 5079284 "Prod. BOM Colour Variants"
                 {
                     ApplicationArea = All;
                     Caption = '&Colour Matrix';
+                    Tooltip = '&Colour Matrix';
                     Image = AnalysisViewDimension;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -106,6 +112,7 @@ page 5079284 "Prod. BOM Colour Variants"
                 {
                     ApplicationArea = All;
                     Caption = 'Size &matrix';
+                    Tooltip = 'Size &matrix';
                     Image = AnalysisView;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -130,6 +137,7 @@ page 5079284 "Prod. BOM Colour Variants"
                 {
                     ApplicationArea = All;
                     Caption = '&BOM Model Variants create';
+                    Tooltip = '&BOM Model Variants create';
                     Image = BulletList;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -138,7 +146,7 @@ page 5079284 "Prod. BOM Colour Variants"
                     trigger OnAction()
                     var
                         ProductionBOMMgt_LC: Codeunit "Production BOM Mgt.";
-                        CreateProdBomVariantQst: Label 'Create Production BOM Variant for Prod. BOM %1?';
+                        CreateProdBomVariantQst: Label 'Create Production BOM Variant for Prod. BOM %1?', Comment = '%1';
                     begin
                         if not Confirm(StrSubstNo(CreateProdBomVariantQst, "No.")) then
                             exit;

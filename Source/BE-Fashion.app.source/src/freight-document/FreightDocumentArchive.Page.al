@@ -305,7 +305,7 @@ page 5407856 "Freight Document Archive"
                     begin
                         FreightDocumentHeaderArchive_LT.Get("No.");
                         FreightDocumentHeaderArchive_LT.SetRecFilter();
-                        //FreightDocumentHeaderArchive_LT.SETRANGE("No.","No.");
+                        //FreightDocumentHeaderArchive_LT.SetRange("No.","No.");
                         RegisterFreightDocumentMgt_LC.PrintDocument(FreightDocumentHeaderArchive_LT);
                     end;
                 }

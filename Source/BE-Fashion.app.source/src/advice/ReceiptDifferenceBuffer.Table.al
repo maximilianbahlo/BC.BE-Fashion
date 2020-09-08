@@ -51,7 +51,7 @@ table 5407691 "Receipt Difference Buffer"
         field(8; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -66,7 +66,7 @@ table 5407691 "Receipt Difference Buffer"
         field(10; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 19.04.16 Name und Caption geändert, Text30 => Text50';
@@ -126,7 +126,7 @@ table 5407691 "Receipt Difference Buffer"
         field(20; Invoiced; Boolean)
         {
 
-            CalcFormula = Exist ("Purch. Inv. Line" WHERE("Order No." = FIELD("Order No."),
+            CalcFormula = Exist("Purch. Inv. Line" WHERE("Order No." = FIELD("Order No."),
                                                           Type = CONST(Item),
                                                           "No." = FIELD("Item No."),
                                                           "Variant Code" = FIELD("Variant Code")));
@@ -648,7 +648,7 @@ table 5407691 "Receipt Difference Buffer"
                         if RcptDiffBuffer_LTT.Find('-') then
                             repeat
                                 // Rechnungszeile holen
-                                // TotalAmount_L += ROUND(-RcptDiffBuffer_LTT."Total Amount"); //ML THK 30.08.12
+                                // TotalAmount_L += Round(-RcptDiffBuffer_LTT."Total Amount"); //ML THK 30.08.12
 
                                 RcptDifferences_LT.LockTable();
                                 RcptDifferences_LT.Get(RcptDiffBuffer_LTT."Diff. Entry No.");
@@ -719,7 +719,7 @@ table 5407691 "Receipt Difference Buffer"
     var
         InputConstTxt: Label '#1########', Comment = '#1';
         InputDia: Dialog;
-        // InputDefaultText: Text[250];
+    // InputDefaultText: Text[250];
     begin
         RetVal := '';
         InputDia.Open(LabelCaption + InputConstTxt, RetVal);

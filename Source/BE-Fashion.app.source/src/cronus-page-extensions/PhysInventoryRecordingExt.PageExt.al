@@ -130,7 +130,7 @@ pageextension 5407723 "Phys. Inventory Recording Ext" extends "Phys. Inventory R
                         Clear(LastScanColourText_G);
                         Clear(LastEAN_G);
 
-                        //EAN_LT.GET(Barcode_G);  //beterna DAN 07.11.17
+                        //EAN_LT.Get(Barcode_G);  //beterna DAN 07.11.17
 
                         Modify(true);
 

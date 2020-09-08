@@ -39,16 +39,16 @@ codeunit 5079250 "Item Update Analysis View"
         WinUpdateCounter_G: Integer;
         FilterIsInitialized_G: Boolean;
         ShowProgressWindow_G: Boolean;
-        ProgressTxt: Label '#6############### @3@@@@@@@@@@@@@@@@@@@@@@@@@@@@\\';
+        ProgressTxt: Label '#6############### @3@@@@@@@@@@@@@@@@@@@@@@@@@@@@\\', Comment = '%6 %3';
         SummarizingLbl: Label 'Summarizing';
         UpdatingDatabaseLbl: Label 'Updating Database';
-        EntriesLbl: Label 'Entries                     #7########\';
-        TimeLbl: Label 'Time                      #8########\';
+        EntriesLbl: Label 'Entries                     #7########\', Comment = '%7';
+        TimeLbl: Label 'Time                      #8########\', Comment = '%8';
         UpdateQst: Label 'Do you want to update %1 %2?', Comment = '%1 %2';
-        AnalysisViewLbl: Label 'Analysis View     #1############################\\';
-        UpdatingTableLbl: Label 'Updating table    #2############################\';
-        SpeedLbl: Label 'Speed: (Entries/s)#4########\';
-        AverageSpeedLbl: Label 'Average Speed     #5########\';
+        AnalysisViewLbl: Label 'Analysis View     #1############################\\', Comment = '%1';
+        UpdatingTableLbl: Label 'Updating table    #2############################\', Comment = '%2';
+        SpeedLbl: Label 'Speed: (Entries/s)#4########\', Comment = '%4';
+        AverageSpeedLbl: Label 'Average Speed     #5########\', Comment = '%5';
 
     local procedure CalculatePeriodStart(PostingDate_P: Date; DateCompression_P: Integer): Date
     var
@@ -89,7 +89,7 @@ codeunit 5079250 "Item Update Analysis View"
         TempDimBuf2_LT.Init();
         TempDimBuf2_LT.Insert();
         TempDimBuf2_LT.SetFilter(TempDimBuf2_LT."Dimension Code", TheFilter_P);
-        exit(TempDimBuf2_LT.Find('-'));
+        exit(not TempDimBuf2_LT.IsEmpty());
 
     end;
 
@@ -279,6 +279,7 @@ codeunit 5079250 "Item Update Analysis View"
                     end else begin
                         TempAnalysisViewEntry_GT.Amount := tempDec_L;
                         if (TempAnalysisViewEntry_GT.Amount <> 0) and (TempAnalysisViewEntry_GT."Posting Date" <= WorkDate()) then begin
+                            TempAnalysisViewEntry_GT.Init();
                             TempAnalysisViewEntry_GT.Insert();
                             NoOfEntries_G := NoOfEntries_G + 1;
                         end;

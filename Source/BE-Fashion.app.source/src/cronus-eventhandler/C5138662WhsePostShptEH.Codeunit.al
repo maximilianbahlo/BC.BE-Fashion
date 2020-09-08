@@ -24,5 +24,14 @@ codeunit 5407805 C_5138662_WhsePostShpt_EH
         // [cronus-object-functions] FN-Funktionalität nach WA-Buchung.
         WhsePostShipmentFunctions_LC.AfterPostWhseShipment_FN(WarehouseShipmentHeader);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, 5138662, 'OnAfterPostWhseShipmentOnBeforeCreateInvoice_FN', '', false, false)]
+    local procedure OnAfterPostWhseShipmentOnBeforeCreateInvoice_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    var
+        WhseFreightCostMgt_LC: Codeunit "Whse. Freight Cost Mgt.";
+    begin
+        // [freight-costs] Geb. WA Nebenkosten.
+        WhseFreightCostMgt_LC.CreatePostedWhseAdditionalCosts(WarehouseShipmentHeader."No.", WarehouseShipmentHeader."Shipping No."); // BEDAV SF 26.02.16
+    end;
 }
 

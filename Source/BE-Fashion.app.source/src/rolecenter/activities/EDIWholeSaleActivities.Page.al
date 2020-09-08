@@ -17,16 +17,19 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'Open';
                 field("EDI IN ORDERS"; "EDI IN ORDERS")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN ORDERS field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN ORDERS List";
                 }
                 field("EDI IN SLSRPT"; "EDI IN SLSRPT")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN SLSRPT field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN SLSRPT List";
                 }
                 field("EDI IN INVRPT"; "EDI IN INVRPT")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN INVRPT field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN INVRPT List";
                 }
@@ -36,16 +39,19 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'Error';
                 field("EDI IN ORDERS Error"; "EDI IN ORDERS Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN ORDERS Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN ORDERS List";
                 }
                 field("EDI IN SLSRPT Error"; "EDI IN SLSRPT Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN SLSRPT Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN SLSRPT List";
                 }
                 field("EDI IN INVRPT Error"; "EDI IN INVRPT Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI IN INVRPT Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "IN INVRPT List";
                 }
@@ -55,11 +61,13 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'To Create';
                 field("EDI Export Cont. To Create"; "EDI Export Cont. To Create")
                 {
+                    Tooltip = 'Specifies the value of the EDI Export Cont. To Create field.';
                     ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
                 field("EDI Export Con To Create Error"; "EDI Export Con To Create Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI Export Con To Create Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
@@ -69,6 +77,7 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'To Export';
                 field("EDI Export Cont. To Export"; "EDI Export Cont. To Export")
                 {
+                    Tooltip = 'Specifies the value of the EDI Export Cont. To Export field.';
                     ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
@@ -78,6 +87,7 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'Fehler EDI Vorgangsposten';
                 field("EDI Event Journal Error"; "EDI Event Journal Error")
                 {
+                    Tooltip = 'Specifies the value of the EDI Event Journal Error field.';
                     ApplicationArea = All;
                     Caption = 'EDI Event Journal Entries';
                 }

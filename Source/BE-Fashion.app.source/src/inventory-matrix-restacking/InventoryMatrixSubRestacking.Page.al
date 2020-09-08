@@ -1516,7 +1516,7 @@ page 5407803 "Inventory MatrixSub Restacking"
         // beterna CLI 19.05.20 #1405...
         // statt: for i_L := 1 to 20 do begin
         for i_L := 1 to 40 do begin
-        // ...beterna CLI 19.05.20
+            // ...beterna CLI 19.05.20
             SizeCaption_G[i_L] := '11,' + InvMatrix."Size Run" + ',' + Format(i_L) + ',' + Size_L[i_L];
             RestackCaption_G[i_L] := StrSubstNo(RestackingLbl, Size_L[i_L]);
         end;
@@ -1743,21 +1743,21 @@ page 5407803 "Inventory MatrixSub Restacking"
         // beterna CLI 19.05.20 #1405...
         // statt: for i_L := FieldNo("Field 1") to FieldNo("Field 20") do
         for i_L := FieldNo("Field 1") to FieldNo("Field 40") do
-        // ...beterna CLI 19.05.20
+            // ...beterna CLI 19.05.20
             if Format(MatrixLineRecRef.Field(300 + i_L)) <> '' then begin  //Variante
                 if (RestackingType_G = RestackingType_G::Deliver) then
                     if Format(MatrixLineRecRef.Field(i_L)) <> '' then
                         // beterna CLI 19.05.20 #1405...
                         // statt: ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
                         ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 40"));
-                        // ...beterna CLI 19.05.20
+                // ...beterna CLI 19.05.20
 
                 if (RestackingType_G = RestackingType_G::Receive) then
                     // beterna CLI 19.05.20 #1405...
                     // statt: ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
                     ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 40"));
-                    // ...beterna CLI 19.05.20
-                    
+                // ...beterna CLI 19.05.20
+
 
                 if ErrorText_L <> '' then
                     Error(ErrorText_L);
@@ -2341,59 +2341,59 @@ page 5407803 "Inventory MatrixSub Restacking"
 
         //...RM 20.02.2009
         /*noch nicht zu verwenden, bei Bedarf umbauen -> nicht pro Artikel
-        IF CreateTransferOrder_P THEN BEGIN
-          TransferLine_LT.RESET;
-          TransferLine_LT.SETCURRENTKEY("Item No.","Variant Code");
-          TransferLine_LT.SETRANGE("Item No.",ItemNo_P);
-          TransferLine_LT.SETRANGE("Created from Restacking",TRUE);
-          IF TransferLine_LT.FINDFIRST THEN
-            ERROR(Text001_L,TransferLine_LT.TABLECAPTION,TransferLine_LT.FIELDCAPTION("Item No."),ItemNo_P,
+        IF CreateTransferOrder_P then begin
+          TransferLine_LT.Reset();
+          TransferLine_LT.SetCurrentKey("Item No.","Variant Code");
+          TransferLine_LT.SetRange("Item No.",ItemNo_P);
+          TransferLine_LT.SetRange("Created from Restacking",TRUE);
+          IF TransferLine_LT.FindFirst() THEN
+            Error(Text001_L,TransferLine_LT.TABLECAPTION,TransferLine_LT.FIELDCAPTION("Item No."),ItemNo_P,
               TransferHeader_LT.TABLECAPTION,TransferLine_LT."Document No.");
         
-          InvRestackingLines_LT.RESET;
-          InvRestackingLines_LT.SETRANGE("Item No.",ItemNo_P);
-          IF InvRestackingLines_LT.FIND('-') THEN BEGIN
+          InvRestackingLines_LT.Reset();
+          InvRestackingLines_LT.SetRange("Item No.",ItemNo_P);
+          IF InvRestackingLines_LT.Find('-') then begin
             REPEAT
         
-              InvRestackingLines_LT.TESTFIELD("User ID",USERID);
+              InvRestackingLines_LT.TestField("User ID",USERID);
         
-              TransferHeaderTemp_LTT.RESET;
-              TransferHeaderTemp_LTT.SETRANGE("Transfer-from Code",InvRestackingLines_LT."From Location");
-              TransferHeaderTemp_LTT.SETRANGE("Transfer-to Code",InvRestackingLines_LT."To Location");
-              IF NOT TransferHeaderTemp_LTT.FINDFIRST THEN BEGIN
-                TransferHeader_LT.INIT;
+              TransferHeaderTemp_LTT.Reset();
+              TransferHeaderTemp_LTT.SetRange("Transfer-from Code",InvRestackingLines_LT."From Location");
+              TransferHeaderTemp_LTT.SetRange("Transfer-to Code",InvRestackingLines_LT."To Location");
+              if not TransferHeaderTemp_LTT.FindFirst() then begin
+                TransferHeader_LT.Init();
                 TransferHeader_LT."No." := '';
-                TransferHeader_LT.INSERT(TRUE);
+                TransferHeader_LT.Insert(true);
         
-                TransferHeader_LT.VALIDATE("Transfer-from Code",InvRestackingLines_LT."From Location");
-                TransferHeader_LT.VALIDATE("Transfer-to Code",InvRestackingLines_LT."To Location");
-                TransferHeader_LT.MODIFY;
+                TransferHeader_LT.Validate("Transfer-from Code",InvRestackingLines_LT."From Location");
+                TransferHeader_LT.Validate("Transfer-to Code",InvRestackingLines_LT."To Location");
+                TransferHeader_LT.Modify();
         
-                TransferHeaderTemp_LTT.INIT;
+                TransferHeaderTemp_LTT.Init();
                 TransferHeaderTemp_LTT.TRANSFERFIELDS(TransferHeader_LT);
-                TransferHeaderTemp_LTT.INSERT;
-              END;
+                TransferHeaderTemp_LTT.Insert();
+              end;
         
-              TransferLine_LT.RESET;
-              TransferLine_LT.SETRANGE("Document No.",TransferHeaderTemp_LTT."No.");
-              TransferLine_LT.SETRANGE("Item No.",InvRestackingLines_LT."Item No.");
-              TransferLine_LT.SETRANGE("Variant Code",InvRestackingLines_LT."Variant Code");
-              IF TransferLine_LT.FINDFIRST THEN BEGIN
-                TransferLine_LT.VALIDATE(Quantity,TransferLine_LT.Quantity + InvRestackingLines_LT.Quantity);
-                TransferLine_LT.MODIFY;
-              END ELSE BEGIN
-                TransferLine_LT.INIT;
+              TransferLine_LT.Reset();
+              TransferLine_LT.SetRange("Document No.",TransferHeaderTemp_LTT."No.");
+              TransferLine_LT.SetRange("Item No.",InvRestackingLines_LT."Item No.");
+              TransferLine_LT.SetRange("Variant Code",InvRestackingLines_LT."Variant Code");
+              IF TransferLine_LT.FindFirst() then begin
+                TransferLine_LT.Validate(Quantity,TransferLine_LT.Quantity + InvRestackingLines_LT.Quantity);
+                TransferLine_LT.Modify();
+              end else begin
+                TransferLine_LT.Init();
                 TransferLine_LT."Document No." := TransferHeaderTemp_LTT."No.";
-                TransferLine_LT.INSERT(TRUE);
-                TransferLine_LT.VALIDATE("Item No.",InvRestackingLines_LT."Item No.");
-                TransferLine_LT.VALIDATE("Variant Code",InvRestackingLines_LT."Variant Code");
-                TransferLine_LT.VALIDATE(Quantity,TransferLine_LT.Quantity + InvRestackingLines_LT.Quantity);
+                TransferLine_LT.Insert(true);
+                TransferLine_LT.Validate("Item No.",InvRestackingLines_LT."Item No.");
+                TransferLine_LT.Validate("Variant Code",InvRestackingLines_LT."Variant Code");
+                TransferLine_LT.Validate(Quantity,TransferLine_LT.Quantity + InvRestackingLines_LT.Quantity);
                 TransferLine_LT."Created from Restacking" := TRUE;
-                TransferLine_LT.MODIFY;
-              END;
-            UNTIL InvRestackingLines_LT.Next() = 0;
-          END;
-        END;
+                TransferLine_LT.Modify();
+              end;
+            until InvRestackingLines_LT.Next() = 0;
+          end;
+        end;
         */
 
         FashionSetup_LT.Get();

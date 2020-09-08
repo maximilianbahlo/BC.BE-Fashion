@@ -38,7 +38,7 @@ codeunit 5079472 "Barcode Scan Mgt."
         SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
         if SourceTable_L = 0 then
             Error(NoMasterDataFoundErr, Barcode_P);
-        //EAN_LT.GET(Barcode_P);
+        //EAN_LT.Get(Barcode_P);
         // ..beterna DAN 27.09.17
 
         SalesLine_LT.Reset();
@@ -48,7 +48,7 @@ codeunit 5079472 "Barcode Scan Mgt."
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetRange("No.", ItemNo_L);
         SalesLine_LT.SetRange("Variant Code", VariantCode_L);
-        //SalesLine_LT.SETRANGE("EAN-Code",EAN_LT.Code);
+        //SalesLine_LT.SetRange("EAN-Code",EAN_LT.Code);
         // ..beterna DAN 27.09.17
         SalesLine_LT.SetRange("Return Reason Code", ReturnReason_P);
 
@@ -117,7 +117,7 @@ codeunit 5079472 "Barcode Scan Mgt."
             SalesLine_LT.Validate("Variant Code", VariantCode_L);
             if SourceTable_L = Database::EAN then
                 SalesLine_LT."EAN-Code" := Barcode_P;
-            //SalesLine_LT.VALIDATE("EAN-Code",EAN_LT.Code);
+            //SalesLine_LT.Validate("EAN-Code",EAN_LT.Code);
             // ..beterna DAN 27.09.17
             if not OpenMatrix_G then
                 SalesLine_LT.Validate(Quantity, 1);
@@ -174,7 +174,7 @@ codeunit 5079472 "Barcode Scan Mgt."
         SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
         if SourceTable_L = 0 then
             Error(NoMasterDataFoundErr, Barcode_P);
-        //EAN_LT.GET(Barcode_P);
+        //EAN_LT.Get(Barcode_P);
         // ..beterna DAN 27.09.17
 
         TransferLine_LT.Reset();
@@ -182,7 +182,7 @@ codeunit 5079472 "Barcode Scan Mgt."
         // beterna DAN 27.09.17..
         TransferLine_LT.SetRange("Item No.", ItemNo_L);
         TransferLine_LT.SetRange("Variant Code", VariantCode_L);
-        //TransferLine_LT.SETRANGE("EAN-Code",EAN_LT.Code);
+        //TransferLine_LT.SetRange("EAN-Code",EAN_LT.Code);
         // ..beterna DAN 27.09.17
         TransferLine_LT.LockTable();
         if TransferLine_LT.Find('-') then begin
@@ -226,7 +226,7 @@ codeunit 5079472 "Barcode Scan Mgt."
             TransferLine_LT.Validate("Variant Code", VariantCode_L);
             if SourceTable_L = Database::EAN then
                 TransferLine_LT."EAN-Code" := Barcode_P;
-            //TransferLine_LT.VALIDATE("EAN-Code",EAN_LT.Code);
+            //TransferLine_LT.Validate("EAN-Code",EAN_LT.Code);
             // ..beterna DAN 27.09.17
             TransferLine_LT.Validate(Quantity, 1);
             TransferLine_LT.Modify();
@@ -275,7 +275,7 @@ codeunit 5079472 "Barcode Scan Mgt."
         SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
         if SourceTable_L = 0 then
             Error(NoMasterDataFoundErr, Barcode_P);
-        //EAN_LT.GET(Barcode_P);
+        //EAN_LT.Get(Barcode_P);
         // ..beterna DAN 27.09.17
 
         PurchaseLine_LT.Reset();
@@ -285,7 +285,7 @@ codeunit 5079472 "Barcode Scan Mgt."
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
         PurchaseLine_LT.SetRange("No.", ItemNo_L);
         PurchaseLine_LT.SetRange("Variant Code", VariantCode_L);
-        //PurchaseLine_LT.SETRANGE("EAN-Code",EAN_LT.Code);
+        //PurchaseLine_LT.SetRange("EAN-Code",EAN_LT.Code);
         // ..beterna DAN 27.09.17
         PurchaseLine_LT.SetRange("Return Reason Code", ReturnReason_P);
 
@@ -347,7 +347,7 @@ codeunit 5079472 "Barcode Scan Mgt."
             PurchaseLine_LT.Validate("Variant Code", VariantCode_L);
             if SourceTable_L = Database::EAN then
                 PurchaseLine_LT."EAN-Code" := Barcode_P;
-            //PurchaseLine_LT.VALIDATE("EAN-Code",EAN_LT.Code);
+            //PurchaseLine_LT.Validate("EAN-Code",EAN_LT.Code);
             // ..beterna DAN 27.09.17
             PurchaseLine_LT.Validate(Quantity, 1);
 
@@ -371,8 +371,8 @@ codeunit 5079472 "Barcode Scan Mgt."
     procedure InsertPurchLineFromScanfield(var Barcode_P: Code[20]; PurchHeader_PT: Record "Purchase Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
     begin
         // beterna DAN 29.09.17 Beschränkung auf Belege aufgehoben..
-        //IF NOT (PurchHeader_PT."Document Type" IN [PurchHeader_PT."Document Type"::"Return Order",PurchHeader_PT."Document Type"::"Credit Memo"]) THEN
-        //  EXIT;
+        //if not (PurchHeader_PT."Document Type" IN [PurchHeader_PT."Document Type"::"Return Order",PurchHeader_PT."Document Type"::"Credit Memo"]) THEN
+        //  exit;
         if Barcode_P = '' then
             exit;
         // ..beterna DAN 29.09.17
@@ -469,7 +469,7 @@ codeunit 5079472 "Barcode Scan Mgt."
         SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
         if SourceTable_L = 0 then
             Error(NoMasterDataFoundErr, Barcode_P);
-        //EAN_LT.GET(Barcode_P);
+        //EAN_LT.Get(Barcode_P);
         // ..beterna DAN 27.09.17
 
         ItemJournalLine_LT.Reset();
@@ -478,8 +478,8 @@ codeunit 5079472 "Barcode Scan Mgt."
         // beterna DAN 27.09.17..
         ItemJournalLine_LT.SetRange("Item No.", ItemNo_L);
         ItemJournalLine_LT.SetRange("Variant Code", VariantCode_L);
-        //ItemJournalLine_LT.SETRANGE("Item No.",EAN_LT."Item No.");
-        //ItemJournalLine_LT.SETRANGE("Variant Code",EAN_LT."Variant Code");
+        //ItemJournalLine_LT.SetRange("Item No.",EAN_LT."Item No.");
+        //ItemJournalLine_LT.SetRange("Variant Code",EAN_LT."Variant Code");
         // ..beterna DAN 27.09.17
         ItemJournalLine_LT.SetRange("Posting Date", PostingDate_P);
         ItemJournalLine_LT.SetRange("Entry Type", EntryType_P);
@@ -533,10 +533,10 @@ codeunit 5079472 "Barcode Scan Mgt."
             ItemJournalLine_LT.Validate("Variant Code", VariantCode_L);
             if SourceTable_L = Database::EAN then
                 ItemJournalLine_LT."EAN-Code" := Barcode_P;
-            //ItemJournalLine_LT.VALIDATE("Item No.",EAN_LT."Item No.");
-            //ItemJournalLine_LT.VALIDATE("Variant Code",EAN_LT."Variant Code");
+            //ItemJournalLine_LT.Validate("Item No.",EAN_LT."Item No.");
+            //ItemJournalLine_LT.Validate("Variant Code",EAN_LT."Variant Code");
             // ..beterna DAN 27.09.17
-            //ItemJournalLine_LT.VALIDATE("EAN-Code",EAN_LT.Code);
+            //ItemJournalLine_LT.Validate("EAN-Code",EAN_LT.Code);
             ItemJournalLine_LT.Validate("Location Code", LocationCode_P);
             ItemJournalLine_LT.Validate(Quantity, 1);
             ItemJournalLine_LT.Modify();
@@ -582,12 +582,12 @@ codeunit 5079472 "Barcode Scan Mgt."
             Error(NoMasterDataFoundErr, Barcode_P);
         if SourceTable_L = Database::"Ident Card" then
             IdentCard_LT.Get(Barcode_P);
-        //EAN_LT.GET(Barcode_P);
+        //EAN_LT.Get(Barcode_P);
         // ..beterna DAN 27.09.17
 
         if Factor_P <> 1 then
             UserSetup_LT.Get(UserId());
-        //TODOUserSetup_LT.TESTFIELD("Inv. Change Scan Qty. allowed",TRUE);
+        //TODOUserSetup_LT.TestField("Inv. Change Scan Qty. allowed",TRUE);
 
         //Prüfung das nicht mehr stoniert als gescannt wird!
         PhysInvtRecordingLine_LT.Reset();

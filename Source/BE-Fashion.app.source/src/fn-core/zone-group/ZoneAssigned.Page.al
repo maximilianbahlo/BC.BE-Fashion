@@ -16,19 +16,23 @@ page 5232657 "Zone Assigned"
                 field("Zone Group"; "Zone Group")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Zone Group.';
                     Visible = false;
                 }
                 field("Location Code"; "Location Code")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Zone Code"; "Zone Code")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Zone Code.';
                 }
                 field("Zone Description"; "Zone Description")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Zone Description.';
                 }
             }
         }

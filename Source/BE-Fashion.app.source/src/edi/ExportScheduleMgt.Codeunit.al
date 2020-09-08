@@ -206,12 +206,12 @@ codeunit 5407706 "Export Schedule Mgt."
             end;
 
             /*statt:
-            IF CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory THEN BEGIN
-              EDIExportHeader_LTT.SETRANGE("Location Code",CalcEDIExportEntryList_LQ.LocationCode);
-            END ELSE BEGIN
-              EDIExportHeader_LTT.SETRANGE("Transfer from Location Code",CalcEDIExportEntryList_LQ.TransferfromCode);
-              EDIExportHeader_LTT.SETRANGE("Transfer To Location Code",CalcEDIExportEntryList_LQ.TransfertoCode);
-            END;
+            IF CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory then begin
+              EDIExportHeader_LTT.SetRange("Location Code",CalcEDIExportEntryList_LQ.LocationCode);
+            end else begin
+              EDIExportHeader_LTT.SetRange("Transfer from Location Code",CalcEDIExportEntryList_LQ.TransferfromCode);
+              EDIExportHeader_LTT.SetRange("Transfer To Location Code",CalcEDIExportEntryList_LQ.TransfertoCode);
+            end;
             */
             //...beterna TSC 22.08.2017
 
@@ -248,12 +248,12 @@ codeunit 5407706 "Export Schedule Mgt."
                 end;
 
                 /*statt:
-                IF CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory THEN BEGIN
+                IF CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory then begin
                   EDIExportHeader_LT."Location Code" := CalcEDIExportEntryList_LQ.LocationCode;
-                END ELSE BEGIN
+                end else begin
                   EDIExportHeader_LT."Transfer from Location Code" := CalcEDIExportEntryList_LQ.TransferfromCode;
                   EDIExportHeader_LT."Transfer To Location Code" := CalcEDIExportEntryList_LQ.TransfertoCode;
-                END;
+                end;
                 */
                 //...beterna TSC 22.08.2017
 
@@ -309,12 +309,12 @@ codeunit 5407706 "Export Schedule Mgt."
         end;
 
         /*statt
-        IF EDIExportHeader_PT."OUT INVRPT Type" = EDIExportHeader_PT."OUT INVRPT Type"::Inventory THEN BEGIN
-          CalcSLSRPTEntriyList_LQ.SETRANGE(LocationCode_Filter,EDIExportHeader_PT."Location Code");
-        END ELSE BEGIN
-          CalcSLSRPTEntriyList_LQ.SETRANGE(TransferfromCode_Filter,EDIExportHeader_PT."Transfer from Location Code");
-          CalcSLSRPTEntriyList_LQ.SETRANGE(TransfertoCode_Filter,EDIExportHeader_PT."Transfer To Location Code");
-        END;
+        IF EDIExportHeader_PT."OUT INVRPT Type" = EDIExportHeader_PT."OUT INVRPT Type"::Inventory then begin
+          CalcSLSRPTEntriyList_LQ.SetRange(LocationCode_Filter,EDIExportHeader_PT."Location Code");
+        end else begin
+          CalcSLSRPTEntriyList_LQ.SetRange(TransferfromCode_Filter,EDIExportHeader_PT."Transfer from Location Code");
+          CalcSLSRPTEntriyList_LQ.SetRange(TransfertoCode_Filter,EDIExportHeader_PT."Transfer To Location Code");
+        end;
         */
         //...beterna TSC 22.08.2017
 

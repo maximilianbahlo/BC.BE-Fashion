@@ -689,6 +689,7 @@ report 5079409 "Picking Document FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
+                        ToolTip = 'Print Matrix';
 
                         trigger OnValidate()
                         begin
@@ -702,6 +703,7 @@ report 5079409 "Picking Document FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print all Sizes';
+                        ToolTip = 'Print all Sizes';
                         Enabled = PrintMatrix_G;
 
                         trigger OnValidate()
@@ -716,6 +718,7 @@ report 5079409 "Picking Document FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
+                        ToolTip = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
 
                         trigger OnValidate()
@@ -730,6 +733,7 @@ report 5079409 "Picking Document FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        ToolTip = 'Print Item Picture';
                     }
                 }
             }

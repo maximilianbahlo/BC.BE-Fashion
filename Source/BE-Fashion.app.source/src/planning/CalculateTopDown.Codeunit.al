@@ -406,7 +406,7 @@ codeunit 5138639 "Calculate Top Down"
            (PlanDocDateRef_LT."Reference Date" <> 0D) then
             RefCube_RT.SetRange(Date, PlanDocDateRef_LT."Reference Date")
         else
-            //RefCube.SETRANGE(Date,0D);
+            //RefCube.SetRange(Date,0D);
             RefCube_RT.SetRange(Date);
 
         if not RefCube_RT.Find('-') then

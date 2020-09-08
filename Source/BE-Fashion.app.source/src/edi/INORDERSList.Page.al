@@ -367,15 +367,15 @@ page 5079460 "IN ORDERS List"
                         CurrPage.Update(false);
 
                         /*statt:
-                        IF CONFIRM(Text001_L,FALSE,TABLECAPTION) THEN BEGIN
-                          CurrPage.SETSELECTIONFILTER(INORDERSHeader_LT);
-                          IF INORDERSHeader_LT.FINDSET(TRUE) THEN BEGIN
+                        IF Confirm(Text001_L,false,TABLECAPTION) then begin
+                          CurrPage.SetSelectionFilter(INORDERSHeader_LT);
+                          IF INORDERSHeader_LT.FindSet(true) then begin
                             REPEAT
                               INORDERSMgt_LC.CheckINORDERS(INORDERSHeader_LT);
-                            UNTIL INORDERSHeader_LT.Next() = 0;
-                          END;
-                        END;
-                        CurrPage.UPDATE(FALSE);
+                            until INORDERSHeader_LT.Next() = 0;
+                          end;
+                        end;
+                        CurrPage.Update(false);
                         */
 
                     end;
@@ -404,15 +404,15 @@ page 5079460 "IN ORDERS List"
                         CurrPage.Update(false);
 
                         /*statt:
-                        IF CONFIRM(Text001_L,FALSE,TABLECAPTION) THEN BEGIN
-                          CurrPage.SETSELECTIONFILTER(INORDERSHeader_LT);
-                          IF INORDERSHeader_LT.FINDSET(TRUE) THEN BEGIN
+                        IF Confirm(Text001_L,false,TABLECAPTION) then begin
+                          CurrPage.SetSelectionFilter(INORDERSHeader_LT);
+                          IF INORDERSHeader_LT.FindSet(true) then begin
                             REPEAT
                               INORDERSMgt_LC.CreateSalesOrderFromINORDERS(INORDERSHeader_LT);
-                            UNTIL INORDERSHeader_LT.Next() = 0;
-                          END;
-                        END;
-                        CurrPage.UPDATE(FALSE);
+                            until INORDERSHeader_LT.Next() = 0;
+                          end;
+                        end;
+                        CurrPage.Update(false);
                         */
 
                     end;

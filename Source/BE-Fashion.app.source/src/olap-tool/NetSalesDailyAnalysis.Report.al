@@ -533,8 +533,8 @@ report 5407621 "Net Sales Daily Analysis"
     trigger OnPostReport()
     begin
         //TEST -> wieder einkommentieren
-        //ResultsNetSalesDaily_GT.SETRANGE("Request ID",ParamNetSalesDaily_GT."Request ID");
-        //ResultsNetSalesDaily_GT.DELETEALL;
+        //ResultsNetSalesDaily_GT.SetRange("Request ID",ParamNetSalesDaily_GT."Request ID");
+        //ResultsNetSalesDaily_GT.DeleteAll();
         //TEST -> wieder einkommentieren
     end;
 

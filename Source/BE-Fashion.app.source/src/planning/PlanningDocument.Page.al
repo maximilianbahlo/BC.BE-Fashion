@@ -574,7 +574,7 @@ page 5138640 "Planning Document"
         PlanDocLevel_LT: Record "Planning Document Level";
     begin
         //IF "Planning Document Created" = 0DT THEN
-        //  ERROR(Text007_G);
+        //  Error(Text007_G);
 
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.FilterGroup := 2;

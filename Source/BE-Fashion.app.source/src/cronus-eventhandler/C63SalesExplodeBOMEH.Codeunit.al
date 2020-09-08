@@ -2,7 +2,7 @@
 /// Codeunit contains event subscribers for codeunit 63 "Sales-Explode BOM".
 /// Modules: [cronus-object-functions]
 /// </summary>
-codeunit 5407640 C_63_SalesExplodeBOM
+codeunit 5407640 C_63_SalesExplodeBOM_EH
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Explode BOM", 'OnBeforeOnRun', '', false, false)]
     local procedure OnBeforeRun_FN(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)

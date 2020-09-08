@@ -208,18 +208,18 @@ report 5407803 "Print Reg. Inv. Rest. Line"
     // SingelFileNameArch_L: Text[1024];
     begin
         /*
-        IF SendAsMail_G THEN BEGIN
+        IF SendAsMail_G then begin
           PDFSetup_LT.GET;
-          PDFSetup_LT.TESTFIELD("PDF String Print Reg. Restack");
-          PDFSetup_LT.TESTFIELD("PDF String Create Reg. Restack");
-          PDFSetup_LT.TESTFIELD("PDF Archive Path");
-          PDFSetup_LT.TESTFIELD("PDF Max Trial");
+          PDFSetup_LT.TestField("PDF String Print Reg. Restack");
+          PDFSetup_LT.TestField("PDF String Create Reg. Restack");
+          PDFSetup_LT.TestField("PDF Archive Path");
+          PDFSetup_LT.TestField("PDF Max Trial");
           File_Name_L := STRSUBSTNO(PDFSetup_LT."PDF String Print Reg. Restack",
                                     (FromLocation_GT.Code + USERID),  // + DELCHR(Format(Time()),'=',':')) Wunsch Jarsinski JH 070909
                                     DELCHR(FORMAT(WORKDATE),'=','.'));
           SingelFileName_L := File_Name_L;
-          WHILE STRPOS(SingelFileName_L,'\') > 0 DO
-            SingelFileName_L := COPYSTR(SingelFileName_L,STRPOS(SingelFileName_L,'\')+1);
+          WHILE StrPos(SingelFileName_L,'\') > 0 DO
+            SingelFileName_L := COPYSTR(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
         
           SingelFileNameArch_L := 'Umschichtung_' + FromLocation_GT.Code + USERID + '_'
                                                   + DELCHR(Format(Time()),'=',':') + '_'
@@ -230,11 +230,11 @@ report 5407803 "Print Reg. Inv. Rest. Line"
           Time2_L := TIME;
         
           WHILE NOT EXISTS(File_Name_L) AND (((Time2_L - Time1_L) / 1000) <= MaxTrials_L) DO BEGIN
-            SLEEP(100);
+            Sleep(100);
             Time2_L := TIME;
-          END;
+          end;
         
-          IF EXISTS(File_Name_L) THEN BEGIN
+          IF EXISTS(File_Name_L) then begin
         
             LF := 10;
             CR := 13;
@@ -257,7 +257,7 @@ report 5407803 "Print Reg. Inv. Rest. Line"
             Mail_LC.AddBodyline(FORMAT(CR));
             Mail_LC.AddBodyline('       ' + FromLocation_GT.City + ' ' + FromLocation_GT."Post Code");
             Mail_LC.AddBodyline(FORMAT(CR));
-            CountryLoc.GET(CompanyInfoLoc."Country/Region Code");
+            CountryLoc.Get(CompanyInfoLoc."Country/Region Code");
             Mail_LC.AddBodyline('       ' + CountryLoc.Name);
             Mail_LC.AddBodyline(FORMAT(CR));
             Mail_LC.AddBodyline(FORMAT(CR));
@@ -278,18 +278,18 @@ report 5407803 "Print Reg. Inv. Rest. Line"
                                   File_Name_L,
                                   FALSE) THEN        //true
         
-              IF NOT File.Rename(File_Name_L,PDFSetup_LT."PDF Archive Path" + SingelFileNameArch_L) THEN BEGIN    //jh keine Überlappung bei
+              if not File.Rename(File_Name_L,PDFSetup_LT."PDF Archive Path" + SingelFileNameArch_L) then begin    //jh keine Überlappung bei
                                                                                                                   // Archivierung
                 File.Erase(File_Name_L);
-              END;
-          END;
+              end;
+          end;
           {
           END ELSE
-            IF NOT File.Rename(File_Name_L,PDFSetup_LT."PDF Archive Path" + SingelFileName_L) THEN BEGIN
+            if not File.Rename(File_Name_L,PDFSetup_LT."PDF Archive Path" + SingelFileName_L) then begin
               File.Erase(File_Name_L);
-            END;
+            end;
           }
-        END;
+        end;
         */
 
     end;

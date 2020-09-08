@@ -108,10 +108,10 @@ codeunit 5407653 "Logistic Correction Mgt."
         InventoryPerLocation_LQ: Query "Inventory per Location";
         NextLineNo_L: Integer;
         Window_L: Dialog;
-        LinesAlreadyExistErr: Label 'There are exists allready lines.';
+        LinesAlreadyExistErr: Label 'There are already lines existing.';
         CalculateInventoryTxt: Label 'Calculate Inventory';
-        PasteToTransferOrderQst: Label 'Do you want to paste the completly inventory of the Location %1 in to a  transfer order? \ Continue.';
-        CancelledByUserErr: Label 'Canceled by User.';
+        PasteToTransferOrderQst: Label 'Do you want to paste the completly inventory of the Location %1 in to a  transfer order? \ Continue.', Comment = '%1';
+        CancelledByUserErr: Label 'Cancelled by User.';
         FinishedTxt: Label 'Finished.';
     begin
         LogisticCorrectionHeader_PT.TestField("Location Code");
@@ -131,9 +131,9 @@ codeunit 5407653 "Logistic Correction Mgt."
                 Error(CancelledByUserErr);
         // beterna CLI 20.05.20 #1238...
         // statt:
-        // InventoryPerLocation_LQ.SETRANGE(Location_Filter,LogisticCorrectionHeader_PT."Location Code");
-        InventoryPerLocation_LQ.SETRANGE(LocationCode,LogisticCorrectionHeader_PT."Location Code");
-        InventoryPerLocation_LQ.SETRANGE(Type,Item_LT.Type::Inventory);
+        // InventoryPerLocation_LQ.SetRange(Location_Filter,LogisticCorrectionHeader_PT."Location Code");
+        InventoryPerLocation_LQ.SetRange(LocationCode, LogisticCorrectionHeader_PT."Location Code");
+        InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
         // ...beterna CLI 20.05.20
         InventoryPerLocation_LQ.Open();
         NextLineNo_L := 10000;

@@ -509,8 +509,8 @@ report 5407617 "Order Analysis"
     trigger OnPostReport()
     begin
         //wieder einkommentieren!!!!!!!!!!!!!!!!!!!!!!!!!!!
-        //ResultsOrderAnalysis_GT.SETRANGE("Request ID",ParamOrderAnalysis_GT."Request ID");
-        //ResultsOrderAnalysis_GT.DELETEALL;
+        //ResultsOrderAnalysis_GT.SetRange("Request ID",ParamOrderAnalysis_GT."Request ID");
+        //ResultsOrderAnalysis_GT.DeleteAll();
         //wieder einkommentieren!!!!!!!!!!!!!!!!!!!!!!!!!!!
     end;
 

@@ -173,8 +173,8 @@ page 5407559 "Webshop Channel"
                 action("Attachment Types Assigned")
                 {
                     ApplicationArea = All;
-                    Caption = 'Attachment Types Assigned';
-                    Tooltip = 'Attachment Types Assigned';
+                    Caption = 'Assigned Attachment Types';
+                    Tooltip = 'Assigned Attachment Types';
                     Image = Track;
                     RunObject = Page "Webshop Properties Assignments";
                     RunPageLink = "Source Type" = CONST(5407543),
@@ -184,8 +184,8 @@ page 5407559 "Webshop Channel"
                 action("Zugeordnete Sprachen")
                 {
                     ApplicationArea = All;
-                    Caption = 'Zugeordnete Sprachen';
-                    Tooltip = 'Zugeordnete Sprachen';
+                    Caption = 'Assigned Languages';
+                    Tooltip = 'Assigned Languages';
                     Image = Track;
                     RunObject = Page "Webshop Properties Assignments";
                     RunPageLink = "Source Type" = CONST(5407543),
@@ -206,13 +206,24 @@ page 5407559 "Webshop Channel"
                 action("Ass. Webshop Line Types")
                 {
                     ApplicationArea = All;
-                    Caption = 'Ass. Webshop Line Types';
-                    Tooltip = 'Ass. Webshop Line Types';
+                    Caption = 'Assigned Webshop Line Types';
+                    Tooltip = 'Assigned Webshop Line Types';
                     Image = Track;
                     RunObject = Page "Webshop Properties Assignments";
                     RunPageLink = "Source Type" = CONST(5407543),
                                   "Source Code 1" = FIELD(Code),
                                   "Destination Type" = CONST(5407559);
+                }
+                action("Assigned Cust. Price Groups")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Assigned Cust. Price Groups';
+                    Tooltip = 'Assigned Cust. Price Groups';
+                    Image = Track;
+                    RunObject = Page "Webshop Properties Assignments";
+                    RunPageLink = "Source Type" = CONST(5407543),
+                                  "Source Code 1" = FIELD(Code),
+                                  "Destination Type" = CONST(6);
                 }
                 action("Payment Types")
                 {

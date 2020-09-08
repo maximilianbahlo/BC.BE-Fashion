@@ -78,10 +78,10 @@ codeunit 5079300 "Create Items from Order"
         ItemCat_GT.Get(PurchaseLine_PT."Item Category Code");
         // beterna CLI 09.12.2018...
         // ItemCat_GT.CALCFIELDS("Manage Product Groups");
-        // IF ItemCat_GT."Manage Product Groups" THEN BEGIN
-        //  PurchaseLine_PT.TESTFIELD("Product Group Code");  //BEDAV FG 30.06.15
-        //  ProductGroup_GT.GET(PurchaseLine_PT."Item Category Code",PurchaseLine_PT."Product Group Code");
-        // END;
+        // IF ItemCat_GT."Manage Product Groups" then begin
+        //  PurchaseLine_PT.TestField("Product Group Code");  //BEDAV FG 30.06.15
+        //  ProductGroup_GT.Get(PurchaseLine_PT."Item Category Code",PurchaseLine_PT."Product Group Code");
+        // end;
         // ... beterna CLI 09.12.2018
         // BEDAV USC 16.10.15..
         Vendor_LT.Get(PurchaseLine_PT."Buy-from Vendor No.");

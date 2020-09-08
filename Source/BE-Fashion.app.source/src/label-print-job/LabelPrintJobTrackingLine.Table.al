@@ -111,7 +111,7 @@ table 5079322 "Label Print Job Tracking Line"
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         Item_LT: Record Item;
         ItemTrackingCode_LT: Record "Item Tracking Code";
-        Text001_L: Label 'The item tracking code %1 is not setup.';
+        ItemTrackingCodeNotSetupErr: Label 'The item tracking code %1 is not setup.', Comment = '%1';
     begin
         LabelPrintJobLine_LT.Get("Document No.", "Document Line No.");
         LabelPrintJobLine_LT.TestField(Status, LabelPrintJobLine_LT.Status::Open);
@@ -119,7 +119,7 @@ table 5079322 "Label Print Job Tracking Line"
         Item_LT.TestField("Item Tracking Code");
         ItemTrackingCode_LT.Get(Item_LT."Item Tracking Code");
         if (not ItemTrackingCode_LT."SN Specific Tracking") and (not ItemTrackingCode_LT."Lot Specific Tracking") then
-            Error(Text001_L, ItemTrackingCode_LT.Code);
+            Error(ItemTrackingCodeNotSetupErr, ItemTrackingCode_LT.Code);
 
         SetTrackingInfoFromLabelPrintJobLine(LabelPrintJobTrackingLine_PT, LabelPrintJobLine_LT);
     end;

@@ -20,19 +20,23 @@ page 5079226 "Brands List"
                 field("Code"; Code)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Code.';
                 }
                 field("Own Brand"; "Own Brand")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Own Brand.';
                 }
                 field(Picture; Picture)
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    ToolTip = 'Specifies the Picture.';
                 }
                 field(Description; Description)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Description.';
                 }
             }
         }
@@ -75,6 +79,7 @@ page 5079226 "Brands List"
                     RunObject = Page "Brands Assigned";
                     RunPageLink = "Brand Code" = FIELD(Code);
                     RunPageView = SORTING("Brand Code");
+                    ToolTip = '&Vendors';
                 }
                 action("&Picture")
                 {
@@ -85,6 +90,7 @@ page 5079226 "Brands List"
                     PromotedCategory = Process;
                     RunObject = Page "Brand Picture Part";
                     RunPageLink = Code = FIELD(Code);
+                    ToolTip = '&Picture';
                     Visible = true;
                 }
             }

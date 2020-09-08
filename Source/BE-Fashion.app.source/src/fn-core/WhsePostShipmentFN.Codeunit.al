@@ -81,12 +81,12 @@ codeunit 5138662 "Whse.-Post Shipment FN"
         CreateInvoice_G: Boolean;
         SourceDocumentIsNotReleasedErr: Label 'The source document %1 %2 is not released.', Comment = '%1 %2';
         NothingToPostErr: Label 'There is nothing to post.';
-        NumberOfSourceDocumentsPostedLbl: Label 'Number of source documents posted: %1 out of a total of %2.';
+        NumberOfSourceDocumentsPostedLbl: Label 'Number of source documents posted: %1 out of a total of %2.', Comment = '%1 %2';
         ShipLinesHaveBeenPostedMsg: Label 'Ship lines have been posted.';
         SomeShipLinesRemainErr: Label 'Some ship lines remain.';
         YouCannotShipMoreThanHaveBeenPickedErr: Label '%1, %2 %3: you cannot ship more than have been picked for the item tracking lines.', Comment = '%1 %2 %3';
         IsNotWithinRangeOfAllowedPostingDatesErr: Label 'is not within your range of allowed posting dates';
-        FullATONotPostedErr: Label 'Warehouse shipment %1, Line No. %2 cannot be posted, because the full assemble-to-order quantity on the source document line must be shipped first.';
+        FullATONotPostedErr: Label 'Warehouse shipment %1, Line No. %2 cannot be posted, because the full assemble-to-order quantity on the source document line must be shipped first.', Comment = '%1 %2';
 
     local procedure "Code"()
     begin
@@ -162,13 +162,18 @@ codeunit 5138662 "Whse.-Post Shipment FN"
             WhseShptLine.SetRange(WhseShptLine."Source No.");
         until WhseShptLine.Next() = 0;
 
+        // Fashion ..
+        OnAfterPostWhseShipmentOnBeforeCreateInvoice_FN(WhseShptHeader);
         CreateAndPostSalesInvoice_FN(WhseShptHeader."Shipping No.");
-
+        // .. Fashion
 
         OnAfterPostWhseShipment(WhseShptHeader);
-        RegisterWhseJnlLines_FN(); // Nachgelagerte Lagerplatzpostenbuchung
+
+        // Fashion ..
+        RegisterWhseJnlLines_FN; // Nachgelagerte Lagerplatzpostenbuchung
         PrintDocuments_FN(WhseShptHeader."Shipping No."); // Geb. WA drucken
         PostSalesInvoice_FN(SalesInvoicesToPost_GTT); // VK-Rechnung buchen
+        // .. Fashion
 
         Clear(WMSMgt);
         Clear(WhseJnlRegisterLine);
@@ -232,16 +237,16 @@ codeunit 5138662 "Whse.-Post Shipment FN"
                         SalesHeader.SetHideValidationDialog(true);
 
                         SalesHeader.Validate("Posting Date", WhseShptHeader."Posting Date");
-                        // SalesRelease.RUN(SalesHeader);
+                        // SalesRelease.Run(SalesHeader);
                         ReRelease_L := true;
                         ModifyHeader := true;
                     end;
                     // IF (WhseShptHeader."Shipment Date" <> 0D) AND
                     // (WhseShptHeader."Shipment Date" <> SalesHeader."Shipment Date")
-                    // THEN BEGIN
+                    // then begin
                     // SalesHeader."Shipment Date" := WhseShptHeader."Shipment Date";
                     // ModifyHeader := TRUE;
-                    // END;
+                    // end;
                     if (WhseShptHeader."External Document No." <> '') and
                        (WhseShptHeader."External Document No." <> SalesHeader."External Document No.")
                     then begin
@@ -448,12 +453,12 @@ codeunit 5138662 "Whse.-Post Shipment FN"
                             // statt (CRONUS):
                             //SalesShptHeader."No." := SalesHeader."Last Shipping No.";
                             //SalesShptHeader.SETRECFILTER;
-                            //SalesShptHeader.PrintRecords(FALSE);
-                            //IF Invoice THEN BEGIN
+                            //SalesShptHeader.PrintRecords(false);
+                            //IF Invoice then begin
                             //  SalesInvHeader."No." := SalesHeader."Last Posting No.";
                             //  SalesInvHeader.SETRECFILTER;
-                            //  SalesInvHeader.PrintRecords(FALSE);
-                            //END;
+                            //  SalesInvHeader.PrintRecords(false);
+                            //end;
                             if not PostWhsShipHeader_GTT.Get(WhseShptHeader."Shipping No.") then begin
                                 PostWhsShipHeader_GTT."No." := WhseShptHeader."Shipping No.";
                                 PostWhsShipHeader_GTT.Insert();
@@ -1005,6 +1010,11 @@ codeunit 5138662 "Whse.-Post Shipment FN"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostSourceDocument(var WhseShptLine: Record "Warehouse Shipment Line"; PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; TransferHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostWhseShipmentOnBeforeCreateInvoice_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     begin
     end;
 

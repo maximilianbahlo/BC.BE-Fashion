@@ -22,42 +22,52 @@ page 5079239 "Agent List"
                 field("Code"; Code)
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field("Commission %"; "Commission %")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Commission %.';
                 }
                 field("Commission Code"; "Commission Code")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Commission Code.';
                 }
                 field("No Commission"; "No Commission")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the No Commission.';
                 }
                 field("Only Paid Documents"; "Only Paid Documents")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Only Paid Documents.';
                 }
                 field(Description; Description)
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field("No. of Sub Agents"; "No. of Sub Agents")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the No. of Sub Agents.';
                 }
                 field("Accounting Type"; "Accounting Type")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Accounting Type.';
                 }
                 field("Assigned No."; "Assigned No.")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Assigned No..';
                 }
                 field("G/L Account Commission"; "G/L Account Commission")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the G/L Account Commission.';
                 }
             }
         }
@@ -84,6 +94,7 @@ page 5079239 "Agent List"
             {
                 ApplicationArea = All;
                 Caption = 'Sub Agents';
+                Tooltip = 'Sub Agents';
                 Image = ContactPerson;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -95,6 +106,7 @@ page 5079239 "Agent List"
             {
                 ApplicationArea = All;
                 Caption = 'Order Commission Lines';
+                Tooltip = 'Order Commission Lines';
                 Image = Documents;
                 RunObject = Page "Document Commission Lines";
                 RunPageLink = Type = CONST(Sale),
@@ -105,6 +117,7 @@ page 5079239 "Agent List"
             {
                 ApplicationArea = All;
                 Caption = 'Posted Inv. Commission Lines';
+                Tooltip = 'Posted Inv. Commission Lines';
                 Image = Documents;
                 RunObject = Page "Posted Doc. Commission Lines";
                 RunPageLink = Type = CONST(Sale),
@@ -115,6 +128,7 @@ page 5079239 "Agent List"
             {
                 ApplicationArea = All;
                 Caption = 'Posted Cr. Memos Commission Lines';
+                Tooltip = 'Posted Cr. Memos Commission Lines';
                 Image = Documents;
                 RunObject = Page "Posted Doc. Commission Lines";
                 RunPageLink = Type = CONST(Sale),
@@ -125,6 +139,7 @@ page 5079239 "Agent List"
             {
                 ApplicationArea = All;
                 Caption = 'Commission Documents';
+                Tooltip = 'Commission Documents';
                 Image = Compress;
                 RunObject = Page "Commission Calculation List";
                 RunPageLink = "Agent No." = FIELD(Code);
@@ -136,6 +151,7 @@ page 5079239 "Agent List"
             {
                 ApplicationArea = All;
                 Caption = 'Create Commission for marked Agents';
+                Tooltip = 'Create Commission for marked Agents';
                 Image = CreateDocument;
                 Promoted = true;
                 PromotedCategory = Process;

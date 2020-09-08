@@ -83,7 +83,7 @@ table 5079201 "Ident Card"
         field(12; "Sum Inventory"; Decimal)
         {
 
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                 "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Item No." = FIELD("Item No."),
@@ -96,7 +96,7 @@ table 5079201 "Ident Card"
         field(13; "Sum Purchases (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Item Ledger Entry Type" = CONST(Purchase),
@@ -110,7 +110,7 @@ table 5079201 "Ident Card"
         field(14; "Sum Sales (Qty.)"; Decimal)
         {
 
-            CalcFormula = - Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
+            CalcFormula = - Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                  "Posting Date" = FIELD("Date Filter"),
                                                                                  "Location Code" = FIELD("Location Filter"),
                                                                                  "Item Ledger Entry Type" = CONST(Sale),
@@ -141,7 +141,7 @@ table 5079201 "Ident Card"
         field(22; "Serial No. Inventory"; Decimal)
         {
 
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Item No." = FIELD("Item No."),
@@ -154,7 +154,7 @@ table 5079201 "Ident Card"
         field(23; "Serial No. Purchases (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Item Ledger Entry Type" = CONST(Purchase),
@@ -167,7 +167,7 @@ table 5079201 "Ident Card"
         field(24; "Serial No. Sales (Qty.)"; Decimal)
         {
 
-            CalcFormula = - Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
+            CalcFormula = - Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                  "Posting Date" = FIELD("Date Filter"),
                                                                                  "Location Code" = FIELD("Location Filter"),
                                                                                  "Item Ledger Entry Type" = CONST(Sale),
@@ -180,7 +180,7 @@ table 5079201 "Ident Card"
         field(26; "Sum Pos Adjmt. (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Item Ledger Entry Type" = CONST("Positive Adjmt."),
@@ -194,7 +194,7 @@ table 5079201 "Ident Card"
         field(27; "Sum Neg Adjmt. (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Item Ledger Entry Type" = CONST("Negative Adjmt."),
@@ -208,7 +208,7 @@ table 5079201 "Ident Card"
         field(28; "Serial No. Pos Adjmt. (Qty)"; Decimal)
         {
 
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Item Ledger Entry Type" = CONST("Positive Adjmt."),
@@ -222,7 +222,7 @@ table 5079201 "Ident Card"
         field(29; "Serial No. Neg Adjmt. (Qty)"; Decimal)
         {
 
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Item Ledger Entry Type" = CONST("Negative Adjmt."),
@@ -236,7 +236,7 @@ table 5079201 "Ident Card"
         field(30; "Sum Transfer (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Lot No." = FIELD("Main Ident No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Item Ledger Entry Type" = CONST(Transfer),
@@ -250,7 +250,7 @@ table 5079201 "Ident Card"
         field(31; "Serial No. Transfer (Qty.)"; Decimal)
         {
 
-            CalcFormula = Sum ("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("Serial No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Location Code" = FIELD("Location Filter"),
                                                                                 "Item Ledger Entry Type" = CONST(Transfer),
@@ -521,17 +521,17 @@ table 5079201 "Ident Card"
         end;
         //beterna DAN 26.09.17
         /*
-        IF Empty THEN BEGIN
-          SalesLine_LT.RESET;
-          SalesLine_LT.SETCURRENTKEY(LotsDistribution_FN,ExplodeLot_FN);
-          IF "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" THEN BEGIN
-            SalesLine_LT.SETRANGE(ExplodeLot_FN,"No.");
-            SalesLine_LT.SETRANGE(LotsDistribution_FN,"Main Ident No.");
+        IF Empty then begin
+          SalesLine_LT.Reset();
+          SalesLine_LT.SetCurrentKey(LotsDistribution_FN,ExplodeLot_FN);
+          IF "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" then begin
+            SalesLine_LT.SetRange(ExplodeLot_FN,"No.");
+            SalesLine_LT.SetRange(LotsDistribution_FN,"Main Ident No.");
           END ELSE
-            SalesLine_LT.SETRANGE(LotsDistribution_FN,"No.");
-          IF SalesLine_LT.FINDFIRST THEN
+            SalesLine_LT.SetRange(LotsDistribution_FN,"No.");
+          IF SalesLine_LT.FindFirst() THEN
             Empty := FALSE;
-        END;
+        end;
         */
         if Empty then begin
             TrackingSpecification_LT.Reset();

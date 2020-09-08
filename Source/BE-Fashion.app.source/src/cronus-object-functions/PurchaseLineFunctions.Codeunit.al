@@ -276,15 +276,15 @@ codeunit 5079403 "Purchase Line Functions"
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetRange("No.", PurchLine_PT."No.");
         PurchLine_LT.SetRange("Lot Code", PurchLine_PT."Lot Code");
-        //PurchLine_LT.SETFILTER("Line No.",'<>%1',PurchLine_PT."Line No.");  // beterna FD 19.07.18 #1176
+        //PurchLine_LT.SetFilter("Line No.",'<>%1',PurchLine_PT."Line No.");  // beterna FD 19.07.18 #1176
         PurchLine_LT.SetRange("Location Code", PurchLine_PT."Location Code");
-        //PurchLine_LT.SETRANGE(Colour,PurchLine_PT.Colour);  // beterna FD 19.07.18 #1176
+        //PurchLine_LT.SetRange(Colour,PurchLine_PT.Colour);  // beterna FD 19.07.18 #1176
         if PurchLine_LT.Find('-') then
             repeat
                 // beterna FD 19.07.18 #1176...
                 PurchLine_LT."Lot Quantity" := PurchLine_PT."Lot Quantity";
                 PurchLine_LT.Validate(Quantity, PurchLine_LT."Lot Quantity (Base)" * PurchLine_LT."Lot Quantity");
-                //PurchLine_LT.VALIDATE("Lot Quantity",PurchLine_PT."Lot Quantity");
+                //PurchLine_LT.Validate("Lot Quantity",PurchLine_PT."Lot Quantity");
                 // ...beterna FD 19.07.18
                 PurchLine_LT.Modify();
             until PurchLine_LT.Next() = 0;
@@ -758,7 +758,7 @@ codeunit 5079403 "Purchase Line Functions"
                     (PurchaseLine_PT.Colour <> '')
                 then begin
                     // beterna CLI 08.08.19...
-                    // IF NOT MatrixStopedCreateVariants_G THEN BEGIN
+                    // if not MatrixStopedCreateVariants_G then begin
                     if not PurchHeader_PT."Stop Create Variants" then begin
                         // ...beterna CLI 08.08.19
 
@@ -772,7 +772,7 @@ codeunit 5079403 "Purchase Line Functions"
                                                             Vendor_LT."Purchase only allowed Variants")  // BEDAV USC 08.11.15, BEDAV CLI 08.09.15 Ticket 260
                                                                                                          //NOT FashionSetup_LT."Purchase only allowed variants")
                                                                                                          // statt:
-                                                                                                         // IF NOT CheckItemVariantExists_FN(ItemVariant_LT,PurchaseLine_PT."No.",PurchaseLine_PT."Size Run",PurchaseLine_PT.Size,
+                                                                                                         // if not CheckItemVariantExists_FN(ItemVariant_LT,PurchaseLine_PT."No.",PurchaseLine_PT."Size Run",PurchaseLine_PT.Size,
                                                                                                          //    PurchaseLine_PT.Colour,FALSE)
                                                                                                          // ... BEDAV MTH 30.06.15
                         then
@@ -824,12 +824,12 @@ codeunit 5079403 "Purchase Line Functions"
                 PurchaseReceiptLine_LT.Validate("Quantity in Invoice", PurchaseReceiptLine_LT."Quantity in Invoice" - PurchaseLine_PT.Quantity);
                 // beterna CLI 19.02.19...
                 // statt:
-                // IF PurchaseReceiptLine_LT."Quantity in Invoice" < 0 THEN BEGIN
-                //   PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice",0);
-                // END;
+                // IF PurchaseReceiptLine_LT."Quantity in Invoice" < 0 then begin
+                //   PurchaseReceiptLine_LT.Validate("Quantity in Invoice",0);
+                // end;
                 IF ((PurchaseReceiptLine_LT.Quantity > 0) AND (PurchaseReceiptLine_LT."Quantity in Invoice" < 0)) OR
                     ((PurchaseReceiptLine_LT.Quantity < 0) AND (PurchaseReceiptLine_LT."Quantity in Invoice" > 0)) THEN
-                    PurchaseReceiptLine_LT.VALIDATE("Quantity in Invoice", 0);
+                    PurchaseReceiptLine_LT.Validate("Quantity in Invoice", 0);
                 // ..beterna CLI 19.02.19
                 PurchaseReceiptLine_LT.Modify();
             end;
@@ -952,7 +952,7 @@ codeunit 5079403 "Purchase Line Functions"
         Item_LT: Record Item;
         PurchHeader_LT: Record "Purchase Header";
         FashionSetup_LT: Record "Fashion Setup";
-        ItemNoIsConnectedWithVendorMsg: Label 'Attention. Item No. %1 is connected with Vendor %2 Vendor Item %3.', Comment = '%1';
+        ItemNoIsConnectedWithVendorMsg: Label 'Attention. Item No. %1 is connected with Vendor %2 Vendor Item %3.', Comment = '%1 %2 %3';
     begin
         // beterna SKe 16.01.2020
         // Perform FN checks
@@ -1194,7 +1194,7 @@ codeunit 5079403 "Purchase Line Functions"
                             OrderLine_PT."Variant Code" := Variant_LT.Code
                         else
                             // beterna CLI 08.08.19...
-                            // IF NOT MatrixStopedCreateVariants_G THEN
+                            // if not MatrixStopedCreateVariants_G THEN
                             //if not PurchHeader."Stop Create Variants" then
                             // ...beterna CLI 08.08.19
                             OrderLine_PT."Variant Code" := FashionCreateNewVariants_LC.CreateNewVariant(OrderLine_PT."No.", OrderLine_PT.Colour, OrderLine_PT."Size Run", OrderLine_PT.Size);
@@ -1312,7 +1312,7 @@ codeunit 5079403 "Purchase Line Functions"
             exit;
 
         if PurchaseLine.Type = PurchaseLine.Type::Item then
-            // IF NOT FashNoPriceActualizing_G THEN BEGIN
+            // if not FashNoPriceActualizing_G then begin
             if not PurchaseLineFlags_LC.GetFashNoPriceActualizing() then begin
                 PurchPriceCalcMgt.FindPurchLinePrice(PurchaseHeader, PurchaseLine, CalledByFieldNo);
                 if not (PurchaseLine."Copied From Posted Doc." and PurchaseLine.IsCreditDocType()) then

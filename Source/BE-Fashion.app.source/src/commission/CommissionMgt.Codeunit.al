@@ -146,8 +146,8 @@ codeunit 5079326 "Commission Mgt."
         end else
             CommCalcLine_PT."Base Amount" := Round(CommCalcLine_PT."Base Amount (LCY)", Currency_LT."Amount Rounding Precision");
         //statt:
-        // END;
-        // CommCalcLine_PT."Base Amount" := ROUND(CommCalcLine_PT."Base Amount (LCY)" * CommCalcLine_PT."Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
+        // end;
+        // CommCalcLine_PT."Base Amount" := Round(CommCalcLine_PT."Base Amount (LCY)" * CommCalcLine_PT."Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
         // ...beterna MTH 24.10.18
 
         //CommCalcLine_PT."Base Amount" := CommCalcLine_PT."Base Amount (LCY)" * CommCalcLine_PT."Currency Factor (Document)";
@@ -265,12 +265,9 @@ codeunit 5079326 "Commission Mgt."
 
     [Scope('OnPrem')]
     procedure CallResetCommissionHeaderClosed(var PurchaseHeader_PT: Record "Purchase Header")
-    var
-        CommissionHeader_LT: Record "Commission Calculation Header";
     begin
-        if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) then begin
+        if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) then
             ResetCommissionHeaderClosed(1, PurchaseHeader_PT."No.");
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -284,7 +281,7 @@ codeunit 5079326 "Commission Mgt."
         CommissionHeader_LT.SetRange("Applies to Document No.", DocNo_P);
         CommissionHeader_LT.SetRange(Status, CommissionHeader_LT.Status::"in Invoice/Credit Memo");
         // beterna KWE 20.08.2019 ...
-        //IF NOT CommissionHeader_LT.ISEMPTY THEN BEGIN
+        //if not CommissionHeader_LT.IsEmpty() then begin
         //  CommissionHeader_LT.FindFirst();
         CommissionHeader_LT.LockTable();
         if CommissionHeader_LT.Find('-') then begin
@@ -1626,7 +1623,7 @@ codeunit 5079326 "Commission Mgt."
         Agent_LT: Record Agent;
         CreateSalesCreditMemoQst: Label 'Would you like to creat a sale credit memo from commission document?';
         CreatePurchaseInvoiceQst: Label 'Would you like to creat a purchase invoice from commission document?';
-        AccountDocumentCreatedErr: Label 'Account Document (%1 %2) created, yet.';
+        AccountDocumentCreatedErr: Label 'Account Document (%1 %2) created, yet.', Comment = '%1 %2';
         InvoiceAmountZeroErr: Label 'Amount for invoice has to be more than zero.';
         NoCommissionLinesCapturedErr: Label 'There are no commission lines captured.';
     begin

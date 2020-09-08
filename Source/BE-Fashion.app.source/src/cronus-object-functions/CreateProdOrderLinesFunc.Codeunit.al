@@ -112,7 +112,7 @@ codeunit 5138713 "Create Prod. Order Lines Func."
             ErrorOccured := true;
         CheckMultiLevelStructure(Direction_P, true, LetDueDateDecrease_P);
         // beterna CLI 26.07.19...
-        // EXIT(NOT ErrorOccured);
+        // exit(NOT ErrorOccured);
         ErrorOccured_P := not ErrorOccured;
         IsHandled_P := true;
         // ...beterna CLI 26.07.19
@@ -161,9 +161,9 @@ codeunit 5138713 "Create Prod. Order Lines Func."
         // beterna CLI 26.07.19 aus COD99000787
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
-        if ProdOrder."Source Type" = ProdOrder."Source Type"::"Item Group" then begin
+        if ProdOrder."Source Type" = ProdOrder."Source Type"::"Item Group" then
             SalesLine.SetRange("No.", ProdOrder."Source No. Fashion");
-        end;
+
         if SalesLine.FindSet() then
             repeat
                 SalesLine.CalcFields("Reserved Quantity");

@@ -113,9 +113,6 @@ pageextension 5079392 "Purch. Invoice Subform Ext" extends "Purch. Invoice Subfo
         }
     }
 
-    var
-        DocumentTotals: Codeunit "Document Totals";
-
     procedure ShowIDNREntries()
     var
         RE_LT: Record "Reservation Entry";

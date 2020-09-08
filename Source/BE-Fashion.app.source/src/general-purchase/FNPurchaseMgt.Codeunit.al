@@ -107,7 +107,7 @@ codeunit 5407684 "FN Purchase Mgt."
                     if AdviceHeader_PT."Currency Code" <> '' then
                         WarehouseReceiptHeader_LT.Validate("Currency Code", AdviceHeader_PT."Currency Code");
 
-                    //WarehouseReceiptHeader_LT.VALIDATE("Shipping Agent Code",);
+                    //WarehouseReceiptHeader_LT.Validate("Shipping Agent Code",);
                     WarehouseReceiptHeader_LT."Create Advice" := false;
 
                     WarehouseReceiptHeader_LT."Vendor Shipment No." := AdviceHeader_PT."Vendor Shipment No.";

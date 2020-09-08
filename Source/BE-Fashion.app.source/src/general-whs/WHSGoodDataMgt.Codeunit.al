@@ -352,7 +352,7 @@ codeunit 5232650 "WHS Good Data Mgt."
         BinIsMissingErr: Label 'Bin is missing for line %1 (Item %2, variant %3).', Comment = '%1 %2 %3';
         BinToIsMissingErr: Label 'Bin-to is missing for line %1 (Item %2, variant %3, %4).', Comment = '%1 %2 %3 %4';
         FromBinIsMissingErr: Label 'From-Bin is missing for line %1 (Item %2, variant %3).', Comment = '%1 %2 %3';
-        BinCheckingLineLbl: Label 'Bin checking Line #1######## @2@@@@@@@@@@@@@@@@@@';
+        BinCheckingLineLbl: Label 'Bin checking Line #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
     begin
         WarehouseJournalLine_LT.CopyFilters(WarehouseJournalLine_PT);
         Window_L.Open(BinCheckingLineLbl);
@@ -411,7 +411,7 @@ codeunit 5232650 "WHS Good Data Mgt."
         a: Integer;
         BinNotDefinedErr: Label 'Bin is not defined for line no. %1 (item no. %2, variant %3).', Comment = '%1 %2 %3';
         NotDefinedForLineErr: Label 'No defined for line %1 (item %2, variant %3).', Comment = '%1 %2 %3';
-        BinCheckingLineNoLbl: Label 'Bin checking Line No. #1######## @2@@@@@@@@@@@@@@@@@@';
+        BinCheckingLineNoLbl: Label 'Bin checking Line No. #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
     begin
         if (ItemJournalLine_PT."Value Entry Type" <> ItemJournalLine_PT."Value Entry Type"::Revaluation) and
          (not ItemJournalLine_PT."Phys. Inventory")

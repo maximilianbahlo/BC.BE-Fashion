@@ -63,7 +63,7 @@ codeunit 5232586 "Purch. Rcpt. Line Functions"
         NewPurchLine_LT: Record "Purchase Line";
         PurchRcptLineFunctions_LC: Codeunit "Purch. Rcpt. Line Functions";
         Language_LC: Codeunit Language;
-        ReceiptNoDELbl: Label 'Wareneingangsnr. %1 (%2):';
+        ReceiptNoDELbl: Label 'Wareneingangsnr. %1 (%2):', Comment = '%1 %2';
         ReceiptNoLbl: Label 'Receipt No. %1 (%2):', Comment = '%1 %2';
     begin
         // beterna SKe 02.01.2020

@@ -18,17 +18,20 @@ page 5079229 "Programs Assigned"
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    ToolTip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field(Brand; Brand)
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    ToolTip = 'Specifies the Brand.';
                     Visible = false;
                 }
                 field("Program"; "Program")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Program.';
                 }
             }
         }

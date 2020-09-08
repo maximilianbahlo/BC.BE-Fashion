@@ -854,7 +854,7 @@ codeunit 5079456 "OUT PRICAT Mgt."
                                 SalesHeader_LTT.TransferFields(SalesHeader_LT);
                                 SalesHeader_LTT.Insert();
                             end else begin
-                                //statt: IF NOT SalesHeader_LTT.GET(PostedWhseShipmentHeader_LT."Source Subtype",PostedWhseShipmentHeader_LT."Source No.") THEN BEGIN
+                                //statt: if not SalesHeader_LTT.Get(PostedWhseShipmentHeader_LT."Source Subtype",PostedWhseShipmentHeader_LT."Source No.") then begin
                                 //...BEDAV BL 02.01.2017
                                 SalesHeaderArchive_LT.Reset();
                                 SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
@@ -869,12 +869,12 @@ codeunit 5079456 "OUT PRICAT Mgt."
 
                             EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_LTT."Sell-to Customer No.", 0);
                             //BEDAV BL 02.01.2017 statt: "Order Type"::Purchase
-                            if (EDIPartnerOrderTypes_LT.Get(EDIPartnerCode_L, EDIPartnerOrderTypes_LT."Order Type"::Sale, SalesHeader_LTT."Order Type (variable)")) and 
+                            if (EDIPartnerOrderTypes_LT.Get(EDIPartnerCode_L, EDIPartnerOrderTypes_LT."Order Type"::Sale, SalesHeader_LTT."Order Type (variable)")) and
                                (EDIPartnerOrderTypes_LT."Create OUT PRICAT" = EDIPartnerOrderTypes_LT."Create OUT PRICAT"::"Whse. Shipment Post")
                             then
                                 exit(true);
                         end;
-                    end;
+                end;
             SalesHeader_LT.TableName():
                 begin
                     FieldRefNo_L := RecRef_P.Field(SalesHeader_LT.FieldNo("No."));

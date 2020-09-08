@@ -16,14 +16,17 @@ page 5232546 "Location Group"
                 field("Code"; Code)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the location group code.';
                 }
                 field(Description; Description)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the description of thelocation group.';
                 }
                 field("No. of Locations assigned"; "No. of Locations assigned")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the number of assigned locations.';
                 }
             }
         }
@@ -52,6 +55,7 @@ page 5232546 "Location Group"
                 action(Locations)
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Locations';
                     Caption = 'Locations';
                     Image = View;
                     Promoted = true;

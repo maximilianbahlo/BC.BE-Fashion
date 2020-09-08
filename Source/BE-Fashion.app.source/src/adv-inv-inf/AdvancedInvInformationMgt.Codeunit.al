@@ -482,38 +482,38 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         Clear(InventoryPerLocation_LQ);
         // beterna CLI 20.05.20 #1238...
         // statt:
-        // InventoryPerLocation_LQ.SETRANGE(ItemNo_Filter,ItemNo_P);
-        // InventoryPerLocation_LQ.SETRANGE(Variant_Filter,Variant_P);
-        // InventoryPerLocation_LQ.SETFILTER(Location_Filter,LocationFilter_P);
-        InventoryPerLocation_LQ.SETRANGE(ItemNo, ItemNo_P);
-        InventoryPerLocation_LQ.SETRANGE(VariantCode, Variant_P);
-        InventoryPerLocation_LQ.SETFILTER(LocationCode, LocationFilter_P);
-        InventoryPerLocation_LQ.SETRANGE(Type, Item_LT.Type::Inventory);
+        // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,ItemNo_P);
+        // InventoryPerLocation_LQ.SetRange(Variant_Filter,Variant_P);
+        // InventoryPerLocation_LQ.SetFilter(Location_Filter,LocationFilter_P);
+        InventoryPerLocation_LQ.SetRange(ItemNo, ItemNo_P);
+        InventoryPerLocation_LQ.SetRange(VariantCode, Variant_P);
+        InventoryPerLocation_LQ.SetFilter(LocationCode, LocationFilter_P);
+        InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
         // ...beterna CLI 20.05.20
         InventoryPerLocation_LQ.Open();
         while InventoryPerLocation_LQ.Read() do
             Quantity_R += InventoryPerLocation_LQ.InventoryQty_Sum;
 
         //STATT:
-        // CLEAR(Quantity_R);
+        // Clear(Quantity_R);
         //
-        // FashionStat_LT.RESET;
+        // FashionStat_LT.Reset();
         //
         // IF LocationFilter_P <> '' THEN
-        //  FashionStat_LT.SETFILTER(LocFT, LocationFilter_P);
+        //  FashionStat_LT.SetFilter(LocFT, LocationFilter_P);
         //
         // IF ItemNo_P <> '' THEN
-        //  FashionStat_LT.SETRANGE(ItemFT, ItemNo_P);
+        //  FashionStat_LT.SetRange(ItemFT, ItemNo_P);
         //
-        // IF ItemVariant_LT.GET(ItemNo_P, Variant_P) THEN  BEGIN
-        //  FashionStat_LT.SETRANGE(SizeRunFT, ItemVariant_LT."Size Run");
-        //  FashionStat_LT.SETRANGE(SizeFT, ItemVariant_LT.Size);
-        //  FashionStat_LT.SETRANGE(ColourFT, ItemVariant_LT.Colour);
+        // IF ItemVariant_LT.Get(ItemNo_P, Variant_P) THEN  BEGIN
+        //  FashionStat_LT.SetRange(SizeRunFT, ItemVariant_LT."Size Run");
+        //  FashionStat_LT.SetRange(SizeFT, ItemVariant_LT.Size);
+        //  FashionStat_LT.SetRange(ColourFT, ItemVariant_LT.Colour);
         //  FashionStat_LT.CALCFIELDS("Inventory Quantity");
         //  Quantity_R := FashionStat_LT."Inventory Quantity";
-        // END ELSE BEGIN
+        // end else begin
         //  Quantity_R := 0;
-        // END;
+        // end;
     end;
 
     [Scope('OnPrem')]
@@ -716,6 +716,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         LineCreated_L: Boolean;
         InventoryForLocationTxt: Label 'Inventory for location %1 %2', Comment = '%1, %2';
     begin
+        LineCreated_L := false;
         Location_LT.Reset();
         if LocationFilter_G <> '' then
             Location_LT.SetFilter(Code, LocationFilter_G);
@@ -1484,7 +1485,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
                 //FN ROP 13.06.18...
                 FieldRef_LFR := RecordRef_LRR.Field((AdvancedInventoryInformation_GTT.FieldNo("Variant 1") - 1) + FieldCounter_L);
-                //statt:FieldRef_LFR := RecordRef_LRR.FIELD(100 + FieldCounter_L);
+                //statt:FieldRef_LFR := RecordRef_LRR.Field(100 + FieldCounter_L);
                 // ...FN ROP 13.06.18
 
                 FieldRef_LFR.Value(ItemVariant_PTT.Code);
@@ -1492,7 +1493,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
             //FN ROP 13.06.18...
             until (ItemVariant_PTT.Next() = 0) or (FieldCounter_L > 40);
-            //statt:UNTIL (ItemVariant_PTT.Next() = 0) OR (FieldCounter_L = 20);//An dieser Stelle wäre =21 oder >20 richtig
+            //statt:until (ItemVariant_PTT.Next() = 0) OR (FieldCounter_L = 20);//An dieser Stelle wäre =21 oder >20 richtig
             // ...FN ROP 13.06.18
 
             RecordRef_LRR.SetTable(AdvancedInventoryInformation_RTT);
@@ -1549,7 +1550,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
             //FN ROP 13.06.18...
             FieldRef_LFR := RecordRef_LRR.Field((AdvancedInventoryInformation_RTT.FieldNo("Variant 1") - 1) + FieldCounter_L);
-            //statt:FieldRef_LFR := RecordRef_LRR.FIELD(100 + FieldCounter_L);
+            //statt:FieldRef_LFR := RecordRef_LRR.Field(100 + FieldCounter_L);
             // ...FN ROP 13.06.18
 
             if Format(FieldRef_LFR.Value()) <> '' then begin
@@ -1741,7 +1742,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
             FieldCounter_L := FieldCounter_L + 1;
         //FN ROP 13.06.18...
         until FieldCounter_L > 40;
-        //statt:UNTIL FieldCounter_L = 20; //Hier wäre >20 order = 20 richtig
+        //statt:until FieldCounter_L = 20; //Hier wäre >20 order = 20 richtig
         // ...FN ROP 13.06.18
 
         RecordRef_LRR.SetTable(AdvancedInventoryInformation_RTT);
@@ -1854,23 +1855,23 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         //### dyn. Beschreibung:
         case AdvancedInventoryInformation_RTT."Line Type" of
             AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment":
-                Text_L := TransferShipmentCWTxt;
+                Text_L := StrSubstNo(TransferShipmentCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
             AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt":
-                Text_L := TransferReceiptCWTxt;
+                Text_L := StrSubstNo(TransferReceiptCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
             AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output":
-                Text_L := AssemblyOutputCWTxt;
+                Text_L := StrSubstNo(AssemblyOutputCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
             AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons.":
-                Text_L := AssemblyConsumptionCWTxt;
+                Text_L := StrSubstNo(AssemblyConsumptionCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
             AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order":
-                Text_L := PurchaseOrdersCWTxt;
+                Text_L := StrSubstNo(PurchaseOrdersCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
             AdvancedInventoryInformation_RTT."Line Type"::"Sales Order":
-                Text_L := SalesOrdersCWTxt;
+                Text_L := StrSubstNo(SalesOrdersCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
             AdvancedInventoryInformation_RTT."Line Type"::"Advice Order":
-                Text_L := AvisKWTxt;
+                Text_L := StrSubstNo(AvisKWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
             AdvancedInventoryInformation_RTT."Line Type"::"Production Output":
-                Text_L := ProdGainKWTxt;
+                Text_L := StrSubstNo(ProdGainKWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
             AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption":
-                Text_L := ProdConsumptionKWTxt;
+                Text_L := StrSubstNo(ProdConsumptionKWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
 
         end;
 
@@ -1878,8 +1879,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         AdvancedInventoryInformation_RTT."Calendar Week" := AdvancedInventoryInformation_RTT."Calendar Week Sorting";
         AdvancedInventoryInformation_RTT."Calendar Year" := AdvancedInventoryInformation_RTT."Calendar Year Sorting";
 
-        AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) +
-              StrSubstNo(Text_L, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
+        AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text_L;
 
         InsertQuantityInformation(AdvancedInventoryInformation_RTT);
         AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Total;
@@ -2063,8 +2063,8 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
             // AdvancedInventoryInformation_PTT."Line Type"::"Assembly Cons. Detail":
             // begin
             //         //### BEDAV SCH ASH 151126 : PA statt MA:
-            //         //      AssemblyHeader_LT.RESET;
-            //         //      AssemblyHeader_LT.GET(AssemblyHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
+            //         //      AssemblyHeader_LT.Reset();
+            //         //      AssemblyHeader_LT.Get(AssemblyHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
             //         //      AssemblyHeader_LT.SETRECFILTER;
             //         //      Page.Run(Page::"Assembly Order", AssemblyHeader_LT);
             //         //### ...BEDAV SCH ASH 151126
@@ -2171,7 +2171,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                         (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") or
                         (AdvancedInvInfo_LTT."Line Type" = AdvancedInvInfo_LTT."Line Type"::Inventory) then
                         if (LastLine_LTT."Line Type 2" = LastLine_LTT."Line Type 2"::Detail) then
-                            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L, true);
+                            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L);
 
                     //### theoret. Bestand bei Artikel-/Farb-/GG-Wechsel zurücksetzen (bei Lagerortgruppierung auf bei Lagerortwechsel):
                     if (AdvancedInvInfo_LTT."Item No." <> LastLine_LTT."Item No.") or
@@ -2214,7 +2214,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
                 //### nochmal theor. Bestand:
                 NewEntryNo_L += 1;
-                InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L, true);
+                InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L);
             end;
 
 
@@ -2238,7 +2238,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                         (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") or
                         (AdvancedInvInfo_LTT."Line Type" = AdvancedInvInfo_LTT."Line Type"::Inventory) then
                         if (LastLine_LTT."Line Type 2" = LastLine_LTT."Line Type 2"::Detail) then
-                            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L, true);
+                            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L);
 
                     //### theoret. Bestand bei Artikel-/Farb-/GG-Wechsel zurücksetzen (bei Lagerortgruppierung auf bei Lagerortwechsel):
                     if (AdvancedInvInfo_LTT."Item No." <> LastLine_LTT."Item No.") or
@@ -2274,7 +2274,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
             //### nochmal theor. Bestand:
             NewEntryNo_L += 1;
-            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L, true);
+            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L);
         end;
         //### ...BEDAV SCH ASH 151124
     end;
@@ -2372,7 +2372,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
             TheoreticalInventoryLine_RTT."Total Quantity" := '';
     end;
 
-    local procedure InsertTheoreticalInventoryLine(var AdvancedInventoryInformation_RTT: Record "Advanced Inventory Information" temporary; var TheoreticalInventoryLine_PTT: Record "Advanced Inventory Information" temporary; var LastLine_PTT: Record "Advanced Inventory Information" temporary; var NextEntryNo_R: Integer; Indented_P: Boolean)
+    local procedure InsertTheoreticalInventoryLine(var AdvancedInventoryInformation_RTT: Record "Advanced Inventory Information" temporary; var TheoreticalInventoryLine_PTT: Record "Advanced Inventory Information" temporary; var LastLine_PTT: Record "Advanced Inventory Information" temporary; var NextEntryNo_R: Integer)
     var
         TheoreticalInventoryTxt: Label 'Theoretical Inventory';
     begin

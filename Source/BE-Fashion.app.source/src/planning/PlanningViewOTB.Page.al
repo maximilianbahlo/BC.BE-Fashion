@@ -1426,7 +1426,7 @@ page 5138669 "Planning View OTB"
                 //     begin
                 //         //Umsatzplanung_LR.SetDocNo("Planning Document No.");
                 //         //Umsatzplanung_LR.RUNMODAL();
-                //         //CLEAR(Umsatzplanung_LR);
+                //         //Clear(Umsatzplanung_LR);
                 //     end;
                 // }
                 action(CalcReferenceValues)
@@ -1563,10 +1563,10 @@ page 5138669 "Planning View OTB"
         IF PlanDoc_LT."Last Update Control Doc." = 0DT THEN
           msg_L := Text001_L
         ELSE
-          msg_L := STRSUBSTNO(Text002_L, FORMAT(PlanDoc_LT."Last Update Control Doc."));
-        IF CONFIRM(msg_L, FALSE, PlanDoc_LT."Last Update Control Doc.") THEN BEGIN
+          msg_L := STRSUBSTNO(Text002_L, Format(PlanDoc_LT."Last Update Control Doc."));
+        IF Confirm(msg_L, false, PlanDoc_LT."Last Update Control Doc.") then begin
           UpdateOTB();
-        END;
+        end;
         */
         if PlanDoc_LT."Last Update Control Doc." = 0DT then
             if Confirm(UpdateDocumentQst, false, PlanDoc_LT."Last Update Control Doc.") then
@@ -1574,7 +1574,7 @@ page 5138669 "Planning View OTB"
 
         time2_L := CurrentDateTime();
 
-        //MESSAGE('Dauer Aktualisierung Kontrollbeleg: %1', time2_L - time1_L);    // TEST
+        //Message('Dauer Aktualisierung Kontrollbeleg: %1', time2_L - time1_L);    // TEST
 
         ChangeLevel(0);
 

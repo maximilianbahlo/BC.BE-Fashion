@@ -82,7 +82,7 @@ codeunit 5138636 "Calculate Planning Values"
                                 else
                                     ;
                                 //IF "Plan Cost of Sales" <> 0 THEN
-                                //  ERROR(Text008);
+                                //  Error(Text008);
                                 //### VK PÄ aus Kalk:
                                 //### BEDAV LINK 120326:
                                 BerechneVKausEKundSP(PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales incl. Disc. %");
@@ -310,7 +310,7 @@ codeunit 5138636 "Calculate Planning Values"
                             else
                                 ;
                             //IF "Plan Sales Amount" <> 0 THEN
-                            //  ERROR(Text008);
+                            //  Error(Text008);
                             //### VK PÄ aus Kalk:
                             //### BEDAV LINK 120326:
                             BerechneVKausEKundSP(PlanView_RT."Plan Sal. Am. incl. Discount", PlanView_RT."Plan Cost of Sales", PlanView_RT."Plan Calc. Sales incl. Disc. %");
@@ -1488,7 +1488,7 @@ codeunit 5138636 "Calculate Planning Values"
             //"Plan Sp% Endbestand" := ("Plan VK Endbestand" - "Plan EK Endbestand") / "Plan EK Endbestand" * 100
             BerechneSPausVKundEK(PlanView_RT."Plan Calc. Closing Inv. %", PlanView_RT."Plan Sales Closing Inv.", PlanView_RT."Plan Cost Closing Inv.")
         else
-            //IF ROUND("Plan VK Endbestand", 0.01) <> 0 THEN
+            //IF Round("Plan VK Endbestand", 0.01) <> 0 THEN
             PlanView_RT."Plan Calc. Closing Inv. %" := 0;
     end;
 

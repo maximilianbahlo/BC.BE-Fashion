@@ -432,7 +432,7 @@ codeunit 5232652 "Calc. WHS Keydata Mgt."
         //!!WarehouseShipmentHeader_LT.setcurrentkey();
         WarehouseShipmentHeader_LT.SetRange(Status, WarehouseShipmentHeader_LT.Status::Released);
         WarehouseShipmentHeader_PT.SetFilter("Location Code", BEWarehouseSetup_GT.GetFilter("Location Filter"));
-        //!!WarehouseShipmentHeader_PT.SETRANGE("Scan Complete",TRUE);
+        //!!WarehouseShipmentHeader_PT.SetRange("Scan Complete",TRUE);
         DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_LT.Count(), '');
         if WarehouseShipmentHeader_LT.FindSet(false, false) then
             repeat
@@ -461,7 +461,7 @@ codeunit 5232652 "Calc. WHS Keydata Mgt."
 
         PackageHeader_LT.Reset();
         PackageHeader_LT.SetFilter("Created Date", BEWarehouseSetup_GT.GetFilter("Date Filter"));
-        //!!PackageHeader_LT.SETFILTER("Location Code",BEWarehouseSetup_GT.GETFILTER("Location Filter"));
+        //!!PackageHeader_LT.SetFilter("Location Code",BEWarehouseSetup_GT.GETFILTER("Location Filter"));
         if PackageHeader_LT.FindSet(false, false) then begin
             DialogMgt_LC.OpenDialog(PackageHeader_LT.Count(), '');
             repeat
@@ -478,7 +478,7 @@ codeunit 5232652 "Calc. WHS Keydata Mgt."
 
         PackageHeaderArchive_LT.Reset();
         PackageHeaderArchive_LT.SetFilter("Created Date", BEWarehouseSetup_GT.GetFilter("Date Filter"));
-        //!!PackageHeaderArchive_LT.SETFILTER("Location Code",BEWarehouseSetup_GT.GETFILTER("Location Filter"));
+        //!!PackageHeaderArchive_LT.SetFilter("Location Code",BEWarehouseSetup_GT.GETFILTER("Location Filter"));
         if PackageHeaderArchive_LT.FindSet(false, false) then begin
             DialogMgt_LC.OpenDialog(PackageHeaderArchive_LT.Count(), '');
             repeat

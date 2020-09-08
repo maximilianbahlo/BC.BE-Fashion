@@ -59,7 +59,7 @@ page 5079337 "Purchase Photo"
 
     trigger OnOpenPage()
     var
-        PhotoForItemLbl: Label 'Photo for Item %1.';
+        PhotoForItemLbl: Label 'Photo for Item %1.', Comment = '%1';
     // DeletePhotoInTempFolderErr: Label 'You have to delete the fotos in the temp-folder.';
     // DeletePhotosQst: Label 'There are photos on the camera. They need to be deleted. Delete them?';
     begin
@@ -73,19 +73,19 @@ page 5079337 "Purchase Photo"
         FileTab_GT.Find('-');
 
         /* USC...
-        IF PictureManagement_GC.CheckDir(PDMSetup_GT."Temp Photo Path") THEN BEGIN
-          FileTab_GT.SETRANGE(Path,PDMSetup_GT."Temp Photo Path");
-          FileTab_GT.SETRANGE("Is a file",TRUE);
-          FileTab_GT.SETFILTER(Name,'%1|%2','@*.jpg','@*.jpeg');
-          IF FileTab_GT.FIND('-') THEN BEGIN
-            IF CONFIRM(DeletePhotosQst,FALSE) THEN
+        IF PictureManagement_GC.CheckDir(PDMSetup_GT."Temp Photo Path") then begin
+          FileTab_GT.SetRange(Path,PDMSetup_GT."Temp Photo Path");
+          FileTab_GT.SetRange("Is a file",TRUE);
+          FileTab_GT.SetFilter(Name,'%1|%2','@*.jpg','@*.jpeg');
+          IF FileTab_GT.Find('-') then begin
+            IF Confirm(DeletePhotosQst,FALSE) THEN
               REPEAT
                 ERASE(FileTab_GT.Path + FileTab_GT.Name);
-              UNTIL FileTab_GT.Next() = 0
+              until FileTab_GT.Next() = 0
             ELSE
-              ERROR(DeletePhotoInTempFolderErr);
-          END;
-        END;
+              Error(DeletePhotoInTempFolderErr);
+          end;
+        end;
         */
 
         if (ItemNo_G <> '') then
@@ -200,61 +200,61 @@ page 5079337 "Purchase Photo"
         FileTab_GT.SetRange(Path, 'c:\');
         FileTab_GT.Find('-');
         /* USC...
-        IF PictureManagement_GC.CheckDir(UserSetup_GT."Photo Camera Path") THEN BEGIN
+        IF PictureManagement_GC.CheckDir(UserSetup_GT."Photo Camera Path") then begin
           StatusComments_G := CamAvailableLbl;
-          FileTab_GT.SETRANGE(Path,UserSetup_GT."Photo Camera Path");
-          FileTab_GT.SETRANGE("Is a file",TRUE);
-          FileTab_GT.SETFILTER(Name,'%1|%2','@*.jpg','@*.jpeg');
-          IF FileTab_GT.FIND('-') THEN BEGIN
+          FileTab_GT.SetRange(Path,UserSetup_GT."Photo Camera Path");
+          FileTab_GT.SetRange("Is a file",TRUE);
+          FileTab_GT.SetFilter(Name,'%1|%2','@*.jpg','@*.jpeg');
+          IF FileTab_GT.Find('-') then begin
             MaxC_L := FileTab_GT.COUNT;
             CurrC_L := 0;
             REPEAT
               CurrC_L += 1;
-              ProgressVar_G := ROUND(10000 / MaxC_L * CurrC_L,1);
+              ProgressVar_G := Round(10000 / MaxC_L * CurrC_L,1);
               SetCounter();
               Cnt_G += 1;
         
-              IF PictureManagement_GC.CheckDir(PDMSetup_GT."Temp Photo Path") THEN BEGIN
+              IF PictureManagement_GC.CheckDir(PDMSetup_GT."Temp Photo Path") then begin
                 RENAME(FileTab_GT.Path + FileTab_GT.Name,PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name);
                 CASE PictureManagement_GC.ConfirmPicture(PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name) OF
                   1:
                     RENAME(PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name,PDMSetup_GT."Photo Path" + ItemNo_G + '_' +
         VendItemNo_G + '_' +
-                           OrderNo_G + '_' + FORMAT(Cnt_G,2,'<Integer,2><Filler Character,0>') + '.jpg');
+                           OrderNo_G + '_' + Format(Cnt_G,2,'<Integer,2><Filler Character,0>') + '.jpg');
                   0:
                     ERASE(PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name);
                   99:
                     BEGIN
                       COMMIT;
-                      CurrPage.CLOSE;
-                      SLEEP(2000);
-                    END;
-                END;
-              END ELSE BEGIN
+                      CurrPage.Close();
+                      Sleep(2000);
+                    end;
+                end;
+              end else begin
                 CASE PictureManagement_GC.ConfirmPicture(FileTab_GT.Path + FileTab_GT.Name) OF
                   1:
                     RENAME(FileTab_GT.Path + FileTab_GT.Name,PDMSetup_GT."Photo Path" + ItemNo_G + '_' + VendItemNo_G + '_' +
-                           OrderNo_G + '_' + FORMAT(Cnt_G,2,'<Integer,2><Filler Character,0>') + '.jpg');
+                           OrderNo_G + '_' + Format(Cnt_G,2,'<Integer,2><Filler Character,0>') + '.jpg');
                   0:
                     ERASE(FileTab_GT.Path + FileTab_GT.Name);
                   99:
                     BEGIN
                       COMMIT;
-                      CurrPage.CLOSE;
-                      SLEEP(2000);
-                    END;
-                END;
-              END;
-            UNTIL (FileTab_GT.Next() = 0) OR CloseForm_L;
+                      CurrPage.Close();
+                      Sleep(2000);
+                    end;
+                end;
+              end;
+            until (FileTab_GT.Next() = 0) OR CloseForm_L;
             StatusComments_G := CamAvailableLbl;
-          END ELSE BEGIN
-            FileTab_GT.SETRANGE("Is a file");
-            FileTab_GT.SETRANGE(Name);
-            IF NOT FileTab_GT.FIND('-') THEN
+          end else begin
+            FileTab_GT.SetRange("Is a file");
+            FileTab_GT.SetRange(Name);
+            if not FileTab_GT.Find('-') THEN
               StatusComments_G := CamCurrNotAvailLbl
             ELSE
               StatusComments_G := CamAvailableLbl;
-          END;
+          end;
         END ELSE
           StatusComments_G := CamCurrNotAvailLbl;
         */

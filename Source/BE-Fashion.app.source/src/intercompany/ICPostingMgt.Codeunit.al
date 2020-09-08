@@ -267,7 +267,7 @@ codeunit 5232605 "IC Posting Mgt."
                 end;
 
                 // BEDAV USC 17.10.14...
-                // SalesLine_LT.TESTFIELD("VAT %",SourcePurchLine_LT."VAT %");
+                // SalesLine_LT.TestField("VAT %",SourcePurchLine_LT."VAT %");
                 SalesLine_LT.TestField("VAT Calculation Type", SourcePurchLine_LT."VAT Calculation Type");
                 if SalesLine_LT."VAT Calculation Type" <> SalesLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                     SalesLine_LT.TestField("VAT %", SourcePurchLine_LT."VAT %");
@@ -665,7 +665,7 @@ codeunit 5232605 "IC Posting Mgt."
         WhseRcptLine_LT.FindSet(true, false);
 
         // beterna CLI 09.08.19...
-        // WhseRcptLine_LT.AllowingOverShip_FN(TRUE);
+        // WhseRcptLine_LT.AllowingOverShip_FN(true);
         WhseRcptHeader_PT."Allow Overship" := true;
         WhseRcptHeader_PT.Modify();
         // ...beterna CLI 09.08.19
@@ -875,7 +875,7 @@ codeunit 5232605 "IC Posting Mgt."
                 Clear(PurchGetReceipt_LC);
                 PurchGetReceipt_LC.SetPurchHeader(PurchHeader_LT);
 
-                // PurchGetReceipt_LC.SetIsCalledBySingleLine_FN(TRUE);
+                // PurchGetReceipt_LC.SetIsCalledBySingleLine_FN(true);
 
                 PurchGetReceipt_LC.CreateInvLines(PurchRcptLine_LT);
                 // PurchGetReceipt_LC.GetSinglePurchLine_FN(PurchLine_LT);
@@ -905,7 +905,7 @@ codeunit 5232605 "IC Posting Mgt."
                     PurchLine_LT.Modify();
 
                     // BEDAV USC 17.10.14...
-                    // PurchLine_LT.TESTFIELD("VAT %",SalesInvoiceLine_LT."VAT %");
+                    // PurchLine_LT.TestField("VAT %",SalesInvoiceLine_LT."VAT %");
                     PurchLine_LT.TestField("VAT Calculation Type", SalesInvoiceLine_LT."VAT Calculation Type");
                     if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                         PurchLine_LT.TestField("VAT %", SalesInvoiceLine_LT."VAT %");
@@ -923,7 +923,7 @@ codeunit 5232605 "IC Posting Mgt."
         // BEDAV THK 28.02.17...
         SalesInvoiceLine_LT.SetFilter(Type, '%1|%2|%3', SalesInvoiceLine_LT.Type::"G/L Account", SalesInvoiceLine_LT.Type::Item, SalesInvoiceLine_LT.Type::"Charge (Item)");
         //statt:
-        //SalesInvoiceLine_LT.SETFILTER(Type,'%1|%2',SalesInvoiceLine_LT.Type::"G/L Account",SalesInvoiceLine_LT.Type::Item);
+        //SalesInvoiceLine_LT.SetFilter(Type,'%1|%2',SalesInvoiceLine_LT.Type::"G/L Account",SalesInvoiceLine_LT.Type::Item);
         // ...BEDAV THK 28.02.17
         SalesInvoiceLine_LT.SetFilter("No.", '<>%1', '');
         if SalesInvoiceLine_LT.Find('-') then
@@ -989,7 +989,7 @@ codeunit 5232605 "IC Posting Mgt."
                 PurchLine_LT.Modify();
 
                 // BEDAV USC 17.10.14...
-                // PurchLine_LT.TESTFIELD("VAT %",SalesInvoiceLine_LTT."VAT %");
+                // PurchLine_LT.TestField("VAT %",SalesInvoiceLine_LTT."VAT %");
                 PurchLine_LT.TestField("VAT Calculation Type", SalesInvoiceLine_LTT."VAT Calculation Type");
                 if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                     PurchLine_LT.TestField("VAT %", SalesInvoiceLine_LTT."VAT %");
@@ -1400,7 +1400,7 @@ codeunit 5232605 "IC Posting Mgt."
                     PurchLine_LT.Modify();
 
                     // BEDAV USC 17.10.14...
-                    // PurchLine_LT.TESTFIELD("VAT %",SalesCrMemoLine_LT."VAT %");
+                    // PurchLine_LT.TestField("VAT %",SalesCrMemoLine_LT."VAT %");
                     PurchLine_LT.TestField("VAT Calculation Type", SalesCrMemoLine_LT."VAT Calculation Type");
                     if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                         PurchLine_LT.TestField("VAT %", SalesCrMemoLine_LT."VAT %");
@@ -1418,7 +1418,7 @@ codeunit 5232605 "IC Posting Mgt."
         // BEDAV THK 28.02.17...
         SalesCrMemoLine_LT.SetFilter(Type, '%1|%2|%3', SalesCrMemoLine_LT.Type::"G/L Account", SalesCrMemoLine_LT.Type::Item, SalesCrMemoLine_LT.Type::"Charge (Item)");
         //statt:
-        //SalesCrMemoLine_LT.SETFILTER(Type,'%1|%2',SalesCrMemoLine_LT.Type::"G/L Account",SalesCrMemoLine_LT.Type::Item);
+        //SalesCrMemoLine_LT.SetFilter(Type,'%1|%2',SalesCrMemoLine_LT.Type::"G/L Account",SalesCrMemoLine_LT.Type::Item);
         // ...BEDAV THK 28.02.17
         SalesCrMemoLine_LT.SetFilter("No.", '<>%1', '');
 
@@ -1457,7 +1457,7 @@ codeunit 5232605 "IC Posting Mgt."
                 case PurchLine_LT.Type of
                     PurchLine_LT.Type::"G/L Account":
                         // beterna CLI 10.07.2019...#1322
-                        // statt:  PurchLine_LT.VALIDATE("No.",ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesCrMemoLine_LTT."No."));
+                        // statt:  PurchLine_LT.Validate("No.",ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesCrMemoLine_LTT."No."));
                         if (SalesCrMemoLine_LTT."IC Partner Ref. Type" = SalesCrMemoLine_LTT."IC Partner Ref. Type"::"G/L Account") and
                             (SalesCrMemoLine_LTT."IC Partner Reference" <> '')
                         then
@@ -1489,7 +1489,7 @@ codeunit 5232605 "IC Posting Mgt."
                 PurchLine_LT.Modify();
 
                 // BEDAV USC 17.10.14...
-                // PurchLine_LT.TESTFIELD("VAT %",SalesCrMemoLine_LTT."VAT %");
+                // PurchLine_LT.TestField("VAT %",SalesCrMemoLine_LTT."VAT %");
                 PurchLine_LT.TestField("VAT Calculation Type", SalesCrMemoLine_LTT."VAT Calculation Type");
                 if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                     PurchLine_LT.TestField("VAT %", SalesCrMemoLine_LTT."VAT %");
@@ -1542,8 +1542,8 @@ codeunit 5232605 "IC Posting Mgt."
         end;
 
         // statt:
-        // IF AtLeastOneLineCreated_L THEN BEGIN
-        //  PurchPost_LC.RUN(PurchHeader_LT);
+        // IF AtLeastOneLineCreated_L then begin
+        //  PurchPost_LC.Run(PurchHeader_LT);
         // ...BEDAV THK 28.02.17
     end;
 
@@ -2060,7 +2060,7 @@ codeunit 5232605 "IC Posting Mgt."
                 end;
 
                 // BEDAV USC 17.10.14...
-                // PurchLine_LT.TESTFIELD("VAT %",DestSalesLine_LT."VAT %");
+                // PurchLine_LT.TestField("VAT %",DestSalesLine_LT."VAT %");
                 PurchLine_LT.TestField("VAT Calculation Type", DestSalesLine_LT."VAT Calculation Type");
                 if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
                     PurchLine_LT.TestField("VAT %", DestSalesLine_LT."VAT %");
@@ -2377,7 +2377,7 @@ codeunit 5232605 "IC Posting Mgt."
                         Error(YouCannotDeleteAlreadyAllocatedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
                 else
                     // beterna IC TB 04.09.17 ...
-                    //IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) THEN BEGIN
+                    //IF (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then begin
                     if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then begin
                         // ... beterna IC TB 04.09.17
                         Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);

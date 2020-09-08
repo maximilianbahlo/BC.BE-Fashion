@@ -419,9 +419,9 @@ codeunit 5079468 "IN INVOIC Mgt."
     begin
         PurchaseHeader_LT.Get(ININVOICHeader_PT."Document Type", ININVOICHeader_PT."Document No.");
         EDISetup_LT.Get();
-        if ININVOICHeader_PT."Charge Sign 1" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+        if ININVOICHeader_PT."Charge Sign 1" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" then begin // BEDAV BL 17.05.2016
             DiscountPercent1_L := ININVOICHeader_PT."Charge % 1 (internal)";
-            if ININVOICHeader_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+            if ININVOICHeader_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" then begin // BEDAV BL 17.05.2016
                 DiscountPercent2_L := ININVOICHeader_PT."Charge % 2 (internal)";
                 if ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent3_L := ININVOICHeader_PT."Charge % 3 (internal)";
@@ -429,7 +429,7 @@ codeunit 5079468 "IN INVOIC Mgt."
                 if ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent2_L := ININVOICHeader_PT."Charge % 3 (internal)";
         end else
-            if ININVOICHeader_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+            if ININVOICHeader_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" then begin // BEDAV BL 17.05.2016
                 DiscountPercent1_L := ININVOICHeader_PT."Charge % 2 (internal)";
                 if ININVOICHeader_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent2_L := ININVOICHeader_PT."Charge % 3 (internal)";
@@ -467,9 +467,9 @@ codeunit 5079468 "IN INVOIC Mgt."
         DiscountPercent3_L: Decimal;
     begin
         EDISetup_LT.Get();
-        if ININVOICLine_PT."Charge Sign 1" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+        if ININVOICLine_PT."Charge Sign 1" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" then begin // BEDAV BL 17.05.2016
             DiscountPercent1_L := ININVOICLine_PT."Charge % 1 (internal)";
-            if ININVOICLine_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+            if ININVOICLine_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" then begin // BEDAV BL 17.05.2016
                 DiscountPercent2_L := ININVOICLine_PT."Charge % 2 (internal)";
                 if ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent3_L := ININVOICLine_PT."Charge % 3 (internal)";
@@ -477,7 +477,7 @@ codeunit 5079468 "IN INVOIC Mgt."
                 if ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent2_L := ININVOICLine_PT."Charge % 3 (internal)";
         end else
-            if ININVOICLine_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" THEN BEGIN // BEDAV BL 17.05.2016
+            if ININVOICLine_PT."Charge Sign 2" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then begin //statt: EDISetup_LT."Discount Charge Sign" then begin // BEDAV BL 17.05.2016
                 DiscountPercent1_L := ININVOICLine_PT."Charge % 2 (internal)";
                 if ININVOICLine_PT."Charge Sign 3" = EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign") then //statt: EDISetup_LT."Discount Charge Sign" THEN // BEDAV BL 17.05.2016
                     DiscountPercent2_L := ININVOICLine_PT."Charge % 3 (internal)";
@@ -978,7 +978,7 @@ codeunit 5079468 "IN INVOIC Mgt."
           ININVOICLine_PT."Has Error" := TRUE;
           EDIMgt_LC.CreateAssignedErrorCode(Database::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
                                               EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION("Gross Price"),ININVOICLine_PT."Gross Price"),ININVOICLine_PT.FIELDCAPTION("Gross Price"));
-        END;
+        end;
         */
 
         // Prüfen, ob Lieferschein vorhanden ist...
@@ -1189,7 +1189,7 @@ codeunit 5079468 "IN INVOIC Mgt."
             exit(false);
 
         // IF ININVOICHeader_PT."Pay-to Vendor No." = '' THEN
-        //   EXIT(FALSE);
+        //   exit(false);
 
         //Suchen der EK-Lieferzeile für komprimierte IN INVOIC Zeile
         //0. Prüfen, ob EK-Lieferungsnr. + EK-Lieferungszeilennr. in komprimierter IN DESADV Zeile bereits vorhanden
@@ -1254,7 +1254,7 @@ codeunit 5079468 "IN INVOIC Mgt."
             exit(false);
 
         // IF ININVOICHeader_PT."Pay-to Vendor No." = '' THEN
-        //   EXIT(FALSE);
+        //   exit(false);
 
         //Suchen der EK-Lieferzeile für komprimierte IN INVOIC Zeile
         //0. Prüfen, ob EK-Lieferungsnr. + EK-Lieferungszeilennr. in komprimierter IN DESADV Zeile bereits vorhanden
@@ -1484,7 +1484,7 @@ codeunit 5079468 "IN INVOIC Mgt."
             // Es werden die getätigten Abverkäufe fakturiert ...
             ININVOICLine_PT.Reset();
             ININVOICLine_PT.SetRange("Document No.", ININVOICHeader_PT."No.");
-            //  ININVOICLine_PT.SETFILTER("Invoiced Quantity (internal)",'>%1',0);
+            //  ININVOICLine_PT.SetFilter("Invoiced Quantity (internal)",'>%1',0);
             if ININVOICLine_PT.FindFirst() then
                 // 2.2. EK-Rechnungszeilen erstellen
                 CreatePurchLinesConsignmentFromININVOIC(ININVOICHeader_PT, ININVOICLine_PT, PurchaseHeader_PT);
@@ -1706,7 +1706,7 @@ codeunit 5079468 "IN INVOIC Mgt."
                         ReturnShipmentLine_LT.SetRange("Document No.", ININVOICCountRetShipNo_LQ.RcptNo);
                         ReturnShipmentLine_LT.SetRange("Pay-to Vendor No.", PurchaseHeader_PT."Pay-to Vendor No.");
                         ReturnShipmentLine_LT.SetRange("Currency Code", PurchaseHeader_PT."Currency Code");
-                        // !! ReturnShipmentLine_LT.SETRANGE("Vendor Shipment No.",ININVOICCountRetShipNo_LQ.DeliveryReceiptNo);
+                        // !! ReturnShipmentLine_LT.SetRange("Vendor Shipment No.",ININVOICCountRetShipNo_LQ.DeliveryReceiptNo);
                         if ReturnShipmentLine_LT.FindSet() then begin
                             PurchGetReturnShipments_LC.SetPurchHeader(PurchaseHeader_PT);
                             PurchGetReturnShipments_LC.CreateInvLines(ReturnShipmentLine_LT);
@@ -1813,7 +1813,7 @@ codeunit 5079468 "IN INVOIC Mgt."
         Clear(ConsignmentMgt_LC);
         ConsignmentMgt_LC.StartCreatePurchInvFromOutSlsrptEntry(PurchaseHeader_PT, EDIExportEntry_LT, false, false);
 
-        // ININVOICLine_PT.RESET;
+        // ININVOICLine_PT.Reset();
         ININVOICLine_PT.SetRange("Document No.", ININVOICHeader_PT."No.");
         ININVOICLine_PT.SetRange("Ignore Line", false); // beterna BL 30.07.2018
         if ININVOICLine_PT.FindSet() then
@@ -2030,7 +2030,7 @@ codeunit 5079468 "IN INVOIC Mgt."
         PurchaseLine_LT.Validate("Location Code", ININVOICHeader_PT."Location Code");
         PurchaseLine_LT.Modify();
 
-        // PurchaseLine_LT.DontOpenItemChargePage_FN(TRUE);
+        // PurchaseLine_LT.DontOpenItemChargePage_FN(true);
         PurchaseLine_LT.ShowItemChargeAssgnt();
 
         StartSuggestAssgnt(PurchaseLine_LT, PurchaseLine_LT.Quantity, PurchaseLine_LT."Line Amount", 1);
@@ -2067,7 +2067,7 @@ codeunit 5079468 "IN INVOIC Mgt."
         if not EDIPartner_LT."IN INVOIC Post Inv./Cr. Memo" then
             exit;
 
-        // ! EXIT;
+        // ! exit;
 
         PurchaseHeader_PT.Reset();
         if PurchaseHeader_PT.FindSet() then

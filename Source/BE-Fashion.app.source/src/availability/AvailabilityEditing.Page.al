@@ -927,7 +927,7 @@ page 5079457 "Availability Editing"
     begin
         // AvailMatrixLineShowTemp_GTT := Rec;
         // AvailMatrixLineShowTemp_GTT."Line Modified" := TRUE;
-        // AvailMatrixLineShowTemp_GTT.MODIFY;
+        // AvailMatrixLineShowTemp_GTT.Modify();
         "Line Modified" := true;
         Modify();
 

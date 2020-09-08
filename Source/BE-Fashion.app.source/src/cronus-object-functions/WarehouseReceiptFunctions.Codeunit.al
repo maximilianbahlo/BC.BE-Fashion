@@ -141,8 +141,8 @@ codeunit 5138690 "Warehouse Receipt Functions"
         // beterna KWE 25.07.2019
         // Übernommen aus PAG5769
         //BEDAV CLI 27.01.16 ..
-        //IF NOT ("Source Type" IN [39,5079407]) THEN
-        //  ERROR(Text5079000_G);
+        //if not ("Source Type" IN [39,5079407]) THEN
+        //  Error(Text5079000_G);
         //.. BEDAV CLI 27.01.16
         WarehouseReceiptLine_PT.TestField("Location Code");
         WarehouseReceiptLine_PT.TestField("Vendor No.");

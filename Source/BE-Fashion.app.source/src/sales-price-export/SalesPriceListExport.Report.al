@@ -37,11 +37,13 @@ report 5079304 "Sales Price List Export"
                     {
                         ApplicationArea = All;
                         Caption = 'Date';
+                        ToolTip = 'Specifies the Date.';
                     }
                     field(PriceGroup1; PriceGroup1_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Pricegroup 1';
+                        ToolTip = 'Specifies the Pricegroup 1.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -56,6 +58,7 @@ report 5079304 "Sales Price List Export"
                     {
                         ApplicationArea = All;
                         Caption = 'Pricegroup 2';
+                        ToolTip = 'Specifies the Pricegroup 2.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -71,18 +74,21 @@ report 5079304 "Sales Price List Export"
                         ApplicationArea = All;
                         Caption = 'Currency 1';
                         TableRelation = Currency;
+                        ToolTip = 'Specifies the Currency 1.';
                     }
                     field(Currency2; Currency2_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Currency 2';
                         TableRelation = Currency;
+                        ToolTip = 'Specifies the Currency 2.';
                     }
                     field(Level; Level_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Details';
                         OptionCaption = 'Item,Item Colour,Item Variant';
+                        ToolTip = 'Specifies the Details.';
                     }
                 }
             }

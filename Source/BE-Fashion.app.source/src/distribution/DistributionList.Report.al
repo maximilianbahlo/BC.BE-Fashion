@@ -350,6 +350,7 @@ report 5079310 "Distribution List"
                         ApplicationArea = All;
                         Caption = 'Type of List';
                         OptionCaption = 'Distribution List,Pick Up List';
+                        ToolTip = 'Specifies the Type of List.';
                     }
                 }
             }

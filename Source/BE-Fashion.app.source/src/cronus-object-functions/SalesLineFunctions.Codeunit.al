@@ -211,7 +211,7 @@ codeunit 5079401 "Sales Line Functions"
     var
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
         DiffQty_L: Decimal;
-        ModifyNotPossibleErr: Label 'Modify not possible, because there is almost a higher quantity in shipment (outstanding quantity shipment %1, outstanding quantity order %2).';
+        ModifyNotPossibleErr: Label 'Modify not possible, because there is almost a higher quantity in shipment (outstanding quantity shipment %1, outstanding quantity order %2).', Comment = '%1 %2';
     begin
         // beterna KWE 06.08.2019
         // Übernommen aus TAB37

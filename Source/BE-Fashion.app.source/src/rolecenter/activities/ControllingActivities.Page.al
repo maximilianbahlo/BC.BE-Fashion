@@ -17,11 +17,13 @@ page 5232612 "Controlling Activities"
                 Caption = 'Purchase';
                 field("Open Purchase Orders"; "Open Purchase Orders")
                 {
+                    Tooltip = 'Specifies the value of the Open Purchase Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
                 field("Released Purchase Orders"; "Released Purchase Orders")
                 {
+                    Tooltip = 'Specifies the value of the Released Purchase Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
@@ -32,6 +34,7 @@ page 5232612 "Controlling Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Vendor';
+                        Tooltip = 'New Vendor';
                         RunObject = Page "Vendor Card";
                         RunPageMode = Create;
                     }
@@ -39,6 +42,7 @@ page 5232612 "Controlling Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Purchase Order';
+                        Tooltip = 'New Purchase Order';
                         RunObject = Page "Purchase Order";
                         RunPageMode = Create;
                     }
@@ -46,6 +50,7 @@ page 5232612 "Controlling Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'Order Planning';
+                        Tooltip = 'Order Planning';
                         RunObject = Page "Order Planning";
                         RunPageMode = Create;
                     }
@@ -53,6 +58,7 @@ page 5232612 "Controlling Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'Production Forecast';
+                        Tooltip = 'Production Forecast';
                         RunObject = Page "Demand Forecast";
                         RunPageMode = Create;
                     }

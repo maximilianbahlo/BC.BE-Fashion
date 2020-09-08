@@ -141,8 +141,8 @@ codeunit 5079444 "Purch-Post Functions"
                 end;
             until PurchInvLine_LT.Next() = 0;
 
-        // PurchPost_LC.SetSuppressCommit(TRUE);
-        // PurchPostPrint_LC.RUN(PurchaseHeader_LT);
+        // PurchPost_LC.SetSuppressCommit(true);
+        // PurchPostPrint_LC.Run(PurchaseHeader_LT);
     end;
 
     [Scope('OnPrem')]
@@ -492,7 +492,7 @@ codeunit 5079444 "Purch-Post Functions"
                         QtyToReceive_L := PurchaseLine_LT."Qty. to Receive";
 
                         // beterna CLI 09.08.19...
-                        // PurchaseLine_LT.WareHouseAllowChangeQty_FN(TRUE);
+                        // PurchaseLine_LT.WareHouseAllowChangeQty_FN(true);
                         // PurchaseHeader_PT."Whse. Allow Change Qty." := true;
                         // PurchaseHeader_PT.Modify();
                         PurchaseLineFlags_LC.SetWhseAllowOvership(true);

@@ -592,7 +592,7 @@ codeunit 92014 "FN Advice"
 
         LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, Vendor_LT."No.");
         LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, false);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate, false);
+        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), false);
         LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
 
         LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);

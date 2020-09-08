@@ -1330,7 +1330,7 @@ page 5138689 "Model List"
 
                     trigger OnAction()
                     begin
-                        CODEUNIT.Run(CODEUNIT::"Copy Item", Rec);
+                        Codeunit.Run(Codeunit::"Copy Item", Rec);
                     end;
                 }
                 action("Create &Variants")

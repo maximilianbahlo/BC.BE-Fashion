@@ -259,7 +259,7 @@ page 5138644 "Planning Document Levels"
         PlanDocLevel_LT.Reset();
 
         // ### Gesamtebene: Datumszeilen berechnen
-        //IF PlanDocLevel_LT.GET(PlanDoc_GT."No.", 0) THEN
+        //IF PlanDocLevel_LT.Get(PlanDoc_GT."No.", 0) THEN
         //  UpdateNoOfRecords(PlanDocLevel_LT);
 
         PlanView_LT.Reset();

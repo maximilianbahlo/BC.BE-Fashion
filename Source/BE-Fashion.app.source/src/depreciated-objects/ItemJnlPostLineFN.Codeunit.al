@@ -119,13 +119,13 @@ codeunit 5079440 "Item Jnl.-Post Line FN"
                         WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Receipt;
                         WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Positive Adjmt.";
                         if ItemJnlLine_PT."New Bin Code" = '' then begin
-                            //!!              IF Location_LT."Quality Proved" THEN BEGIN
+                            //!!              IF Location_LT."Quality Proved" then begin
                             Location_LT.TestField("Receipt Bin Code");
                             WhseJournalLine_LT.Validate("To Bin Code", Location_LT."Receipt Bin Code");
-                            //!!              END ELSE BEGIN
-                            //!!                Location_LT.TESTFIELD("QA Bin Code");
-                            //!!                WhseJournalLine_LT.VALIDATE("To Bin Code",Location_LT."QA Bin Code");
-                            //!!              END;
+                            //!!              end else begin
+                            //!!                Location_LT.TestField("QA Bin Code");
+                            //!!                WhseJournalLine_LT.Validate("To Bin Code",Location_LT."QA Bin Code");
+                            //!!              end;
                         end else
                             WhseJournalLine_LT.Validate("To Bin Code", ItemJnlLine_PT."New Bin Code");
                         WhseJournalLine_LT.Validate(Quantity, ItemJnlLine_PT.Quantity);
@@ -218,7 +218,7 @@ codeunit 5079440 "Item Jnl.-Post Line FN"
         if not (Location_LT."Bin Mandatory") then
             exit;
         //  IF ItemJnlLine_PT."Phys. Inventory" THEN
-        //    EXIT;
+        //    exit;
         BEWarehouseSetup_LT.Get();
         BEWarehouseSetup_LT.TestField("MDE Whse. J. Template");
         BEWarehouseSetup_LT.TestField("MDE Whse. J. Batch Name");
@@ -318,20 +318,20 @@ codeunit 5079440 "Item Jnl.-Post Line FN"
                         WhseJournalLine_LT.Validate("From Bin Code", Location_LT."Shipment Bin Code")
                     else
                         WhseJournalLine_LT.Validate("From Bin Code", ItemJnlLine_PT."Bin Code");
-                    //!!WhseJournalLine_LT.VALIDATE("From Container No.",ItemJnlLine_PT."Container No.");
+                    //!!WhseJournalLine_LT.Validate("From Container No.",ItemJnlLine_PT."Container No.");
                     WhseJournalLine_LT.Validate(Quantity, -ItemLedgerEntry_LT.Quantity);
                 end else begin
                     WhseJournalLine_LT."Whse. Document Type" := WhseJournalLine_LT."Whse. Document Type"::Receipt;
                     WhseJournalLine_LT."Entry Type" := WhseJournalLine_LT."Entry Type"::"Positive Adjmt.";
                     Location2_LT.Get(ItemJnlLine_PT."New Location Code");
                     if ItemJnlLine_PT."New Bin Code" = '' then begin
-                        //!!          IF Location2_LT."Quality Proved" THEN BEGIN
+                        //!!          IF Location2_LT."Quality Proved" then begin
                         Location2_LT.TestField("Receipt Bin Code");
                         WhseJournalLine_LT.Validate("To Bin Code", Location2_LT."Receipt Bin Code");
-                        //!!          END ELSE BEGIN
-                        //!!            Location2_LT.TESTFIELD("QA Bin Code");
-                        //!!            WhseJournalLine_LT.VALIDATE("To Bin Code",Location2_LT."QA Bin Code");
-                        //!!          END;
+                        //!!          end else begin
+                        //!!            Location2_LT.TestField("QA Bin Code");
+                        //!!            WhseJournalLine_LT.Validate("To Bin Code",Location2_LT."QA Bin Code");
+                        //!!          end;
                     end else
                         WhseJournalLine_LT.Validate("To Bin Code", ItemJnlLine_PT."New Bin Code");
                     WhseJournalLine_LT.Validate(Quantity, ItemLedgerEntry_LT.Quantity);

@@ -1329,6 +1329,9 @@ codeunit 92005 "FN Purchase Documents"
         // [FEATURE] [Purchase] [Credit Memo]
         // [SCENARIO] Create purchase credit memo for return shipment and check "Quantity in Cr. Memo"
 
+        // [GIVEN] FN Test Setup.
+        Initialize();
+
         // [GIVEN] Create purchase return order and ship
         LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
         LibraryPurchaseFN_GC.CreatePurchaseReturnOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
@@ -1485,7 +1488,7 @@ codeunit 92005 "FN Purchase Documents"
         // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [Commission]
         // [SCENARIO] Create fashion purchase order with agent and commission lines. Trigger RecreateSalesLines() an check newly created commission lines.
-        // [GIVEN] Setup FN demonstration data
+
         Initialize();
 
         // [GIVEN] Create purchase order with agent.
@@ -1551,7 +1554,6 @@ codeunit 92005 "FN Purchase Documents"
         // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [Commission]
         // [SCENARIO] Create fashion purchase order with agent and commission lines. Change purchase line data to see if com. lines get updated.
-
         // [GIVEN] Setup FN demonstration data.
         Initialize();
 
@@ -1600,9 +1602,9 @@ codeunit 92005 "FN Purchase Documents"
         // [FEATURE] [Purchase]
         // [SCENARIO] Test if warehouse receipt line with outstanding quantitiy is deleted after posting.
 
-        // [GIVEN] Enable FashionSetup_LT."Complete Whse. Receipts"
         Initialize();
 
+        // [GIVEN] Enable FashionSetup_LT."Complete Whse. Receipts"
         FashionSetup_LT.Get();
         FashionSetup_LT."Complete Whse. Receipts" := true;
         FashionSetup_LT.Modify();
@@ -1662,9 +1664,9 @@ codeunit 92005 "FN Purchase Documents"
         // [FEATURE] [Purchase]
         // [SCENARIO] Test if warehouse receipt line with outstanding quantitiy is NOT deleted after posting.
 
-        // [GIVEN] Disable FashionSetup_LT."Complete Whse. Receipts"
         Initialize();
 
+        // [GIVEN] Disable FashionSetup_LT."Complete Whse. Receipts"
         FashionSetup_LT.Get();
         FashionSetup_LT."Complete Whse. Receipts" := false;
         FashionSetup_LT.Modify();
@@ -1928,6 +1930,9 @@ codeunit 92005 "FN Purchase Documents"
 
         // FN Standardeinrichtung aktivieren
         InitializeBeFashion_LC.EnableDefaultFNChecks();
+
+        // No unique bin codes
+        InitializeBeFashion_LC.DisableUniqueBinCode();
 
         // Keine VK-Preis-Prüfung für Zugänge
         InitializeBeFashion_LC.EnableNonGrossSalesPricenecess();

@@ -106,10 +106,10 @@ page 5079335 "Reorganize statistic tables"
                         ItemCatVendor_GT.DeleteAll();
                     end;
                     // beterna CLI 09.12.2018...
-                    // IF ProdGroupDel_G THEN BEGIN
-                    //  DialWindow_G.UPDATE(1,Text003_G);
-                    //  ProductGroup_GT.DELETEALL;
-                    // END;
+                    // IF ProdGroupDel_G then begin
+                    //  DialWindow_G.Update(1,Text003_G);
+                    //  ProductGroup_GT.DeleteAll();
+                    // end;
                     // ...beterna CLI 09.12.2018
                     if ItemCatSizeRunDel_G then begin
                         DialWindow_G.Update(1, ItemCategorySizeRunsTxt);
@@ -134,13 +134,13 @@ page 5079335 "Reorganize statistic tables"
                                     ItemCatVendor_GT.Insert();
                                 end;
                             // beterna CLI 09.12.2018...
-                            //    IF ProdGroupCreate_G THEN BEGIN
-                            //      IF NOT ProductGroup_GT.GET(ItemLedgerEntry_GT."Item Category Code",ItemLedgerEntry_GT."Product Group Code") THEN BEGIN
+                            //    IF ProdGroupCreate_G then begin
+                            //      if not ProductGroup_GT.Get(ItemLedgerEntry_GT."Item Category Code",ItemLedgerEntry_GT."Product Group Code") then begin
                             //        ProductGroup_GT."Item Category Code":=ItemLedgerEntry_GT."Item Category Code";
                             //        ProductGroup_GT.Code:=ItemLedgerEntry_GT."Product Group Code";
-                            //        ProductGroup_GT.INSERT;
-                            //      END;
-                            //    END;
+                            //        ProductGroup_GT.Insert();
+                            //      end;
+                            //    end;
                             // ...beterna CLI 09.12.2018
                             if ItemCatSizeRunCreate_G then
                                 if not ItemCatSizeRun_GT.Get(ItemLedgerEntry_GT."Item Category Code", ItemLedgerEntry_GT."Size Run") then begin

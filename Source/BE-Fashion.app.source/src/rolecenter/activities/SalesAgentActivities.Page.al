@@ -18,22 +18,26 @@ page 5232608 "Sales Agent Activities"
                 Caption = 'Sales Orders';
                 field("Sales Orders - All"; "Sales Orders - All")
                 {
+                    Tooltip = 'Specifies the value of the Sales Orders - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                 }
                 field("Sales Orders - Overdue"; "Sales Orders - Overdue")
                 {
+                    Tooltip = 'Specifies the value of the Sales Orders - Overdue field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                 }
                 field("Whse.Ship.Prepayment to Create"; "Whse.Ship.Prepayment to Create")
                 {
+                    Tooltip = 'Specifies the value of the Whse.Ship.Prepayment to Create field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
                 }
                 field("Whse.Ship.Prepayment not Payed"; "Whse.Ship.Prepayment not Payed")
                 {
+                    Tooltip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
@@ -45,6 +49,7 @@ page 5232608 "Sales Agent Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Sales Order';
+                        Tooltip = 'New Sales Order';
                         RunObject = Page "Sales Order";
                         RunPageMode = Create;
                     }
@@ -52,6 +57,7 @@ page 5232608 "Sales Agent Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Customer';
+                        Tooltip = 'New Customer';
                         RunObject = Page "Customer Card";
                         RunPageMode = Create;
                     }
@@ -62,26 +68,31 @@ page 5232608 "Sales Agent Activities"
                 Caption = 'Invoices';
                 field("Sales Invoices - All"; "Sales Invoices - All")
                 {
+                    Tooltip = 'Specifies the value of the Sales Invoices - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Invoice List";
                 }
                 field("Sales Return Orders - Open"; "Sales Return Orders - Open")
                 {
+                    Tooltip = 'Specifies the value of the Sales Return Orders - Open field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Return Order List";
                 }
                 field("Sales Credit Memos - Open"; "Sales Credit Memos - Open")
                 {
+                    Tooltip = 'Specifies the value of the Sales Credit Memos - Open field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Credit Memos";
                 }
                 field("Inv. need Freight Cost Check"; "Inv. need Freight Cost Check")
                 {
+                    Tooltip = 'Specifies the value of the Inv. need Freight Cost Check field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Invoice List";
                 }
                 field("Shipped Not Invoiced"; "Shipped Not Invoiced")
                 {
+                    Tooltip = 'Specifies the value of the Shipped Not Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Shipments";
                 }
@@ -92,6 +103,7 @@ page 5232608 "Sales Agent Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Sales Invoices';
+                        Tooltip = 'New Sales Invoices';
                         RunObject = Page "Sales Invoice";
                         RunPageMode = Create;
                     }
@@ -99,6 +111,7 @@ page 5232608 "Sales Agent Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Return Order';
+                        Tooltip = 'New Return Order';
                         RunObject = Page "Sales Return Order";
                         RunPageMode = Create;
                     }
@@ -106,6 +119,7 @@ page 5232608 "Sales Agent Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Sales Credit Memo';
+                        Tooltip = 'New Sales Credit Memo';
                         RunObject = Page "Sales Credit Memo";
                         RunPageMode = Create;
                     }
@@ -116,12 +130,14 @@ page 5232608 "Sales Agent Activities"
                 Caption = 'Print';
                 field("Posted Invoices to Print"; "Posted Invoices to Print")
                 {
+                    Tooltip = 'Specifies the value of the Posted Invoices to Print field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Invoices";
                     LookupPageID = "Posted Sales Invoices";
                 }
                 field("Posted Cr.Memos to Print"; "Posted Cr.Memos to Print")
                 {
+                    Tooltip = 'Specifies the value of the Posted Cr.Memos to Print field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Sales Credit Memos";
                     LookupPageID = "Posted Sales Credit Memos";
@@ -133,6 +149,7 @@ page 5232608 "Sales Agent Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Sales Invoices';
+                        Tooltip = 'New Sales Invoices';
                         RunObject = Page "Sales Invoice";
                         RunPageMode = Create;
                     }
@@ -140,6 +157,7 @@ page 5232608 "Sales Agent Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Return Order';
+                        Tooltip = 'New Return Order';
                         RunObject = Page "Sales Return Order";
                         RunPageMode = Create;
                     }
@@ -147,6 +165,7 @@ page 5232608 "Sales Agent Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Sales Credit Memo';
+                        Tooltip = 'New Sales Credit Memo';
                         RunObject = Page "Sales Credit Memo";
                         RunPageMode = Create;
                     }
@@ -157,12 +176,14 @@ page 5232608 "Sales Agent Activities"
                 Caption = 'Quality Checks';
                 field("Not Relased QC Documents"; "Not Relased QC Documents")
                 {
+                    Tooltip = 'Specifies the value of the Not Relased QC Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
                 }
                 field("Not Finished QC Documents"; "Not Finished QC Documents")
                 {
+                    Tooltip = 'Specifies the value of the Not Finished QC Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";

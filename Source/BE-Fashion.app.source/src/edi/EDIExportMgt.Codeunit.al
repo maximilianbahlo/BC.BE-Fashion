@@ -101,7 +101,7 @@ codeunit 5407707 "EDI Export Mgt."
         CancelExportEntriesQst: Label 'Do you really want to cancel %1 Export Entries?', Comment = '%1';
     begin
         // Fehlerhafte Einträge notfalls löschen...
-        // !! EDIExportHandler_PT.SETRANGE("Has Error",TRUE);
+        // !! EDIExportHandler_PT.SetRange("Has Error",TRUE);
         if not EDIExportHandler_PT.IsEmpty() then begin
             if not Confirm(StrSubstNo(CancelExportEntriesQst, EDIExportHandler_PT.Count()), false) then
                 exit(false);
@@ -479,11 +479,11 @@ codeunit 5407707 "EDI Export Mgt."
                                 exit(false);
 
                             /*BEDAV BL 11.01.2017 auskomm. Prüfung hier nicht notwendig
-                            IF NOT SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,PostedWhseShipmentHeader_LT."Source No.") THEN
-                                EXIT(FALSE);
+                            if not SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order,PostedWhseShipmentHeader_LT."Source No.") THEN
+                                exit(false);
 
                             IF SalesHeader_LT."Source Type" IN [Database::"IN SLSRPT Header"] THEN
-                                EXIT(FALSE);
+                                exit(false);
                             */
 
                             EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(PostedWhseShipmentHeader_LT."Destination No.", 0);

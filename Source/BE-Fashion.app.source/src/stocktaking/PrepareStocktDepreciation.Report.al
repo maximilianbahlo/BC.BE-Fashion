@@ -126,7 +126,7 @@ report 5079350 "Prepare Stockt. Depreciation"
 
             trigger OnPreDataItem()
             var
-                ItemCategoryTxt: Label 'Item Category #1########   Season #2########################';
+                ItemCategoryTxt: Label 'Item Category #1########   Season #2########################', Comment = '%1 %2';
             begin
                 Window_GT.Open(ItemCategoryTxt);
             end;

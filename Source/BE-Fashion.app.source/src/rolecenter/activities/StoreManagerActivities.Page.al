@@ -18,6 +18,7 @@ page 5232607 "Store Manager Activities"
                 Caption = 'Items';
                 field(Campaigns; Campaigns)
                 {
+                    Tooltip = 'Specifies the value of the Campaigns field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Campaign List";
                 }
@@ -28,6 +29,7 @@ page 5232607 "Store Manager Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Campaign';
+                        Tooltip = 'New Campaign';
                         RunObject = Page "Campaign Card";
                         RunPageMode = Create;
                     }
@@ -38,6 +40,7 @@ page 5232607 "Store Manager Activities"
                 Caption = 'Salesperson';
                 field(Control5079202; Salesperson)
                 {
+                    Tooltip = 'Specifies the value of the Control5079202 field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Salespersons/Purchasers";
                 }
@@ -48,6 +51,7 @@ page 5232607 "Store Manager Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Salesperson';
+                        Tooltip = 'New Salesperson';
                         RunObject = Page "Salesperson/Purchaser Card";
                         RunPageMode = Create;
                     }

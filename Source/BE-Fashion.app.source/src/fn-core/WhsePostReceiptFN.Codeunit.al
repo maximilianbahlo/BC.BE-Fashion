@@ -197,7 +197,7 @@ codeunit 5138666 "Whse.-Post Receipt FN"
                         PurchRelease.SetSkipCheckReleaseRestrictions();
                         PurchHeader.SetHideValidationDialog(true);
                         PurchHeader.Validate("Posting Date", WhseRcptHeader."Posting Date");
-                        // PurchRelease.RUN(PurchHeader);  <= Fashion
+                        // PurchRelease.Run(PurchHeader);  <= Fashion
                         ReRelease_L := true;
                         ModifyHeader := true;
                     end;
@@ -1140,10 +1140,10 @@ codeunit 5138666 "Whse.-Post Receipt FN"
 
     procedure CheckPrintJobWhsReceipt(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
-        LabelPrintJobMgt_LC: Codeunit "Label Print Job Mgt.";
         Location_LT: Record Location;
-        Text001_L: Label 'No label print job found for warehouse receipt %1. Should the warehouse receipt be posted?';
-        Text002_L: Label 'No label print job found for warehouse receipt %1.';
+        LabelPrintJobMgt_LC: Codeunit "Label Print Job Mgt.";
+        Text001_L: Label 'No label print job found for warehouse receipt %1. Should the warehouse receipt be posted?', Comment = '%1';
+        Text002_L: Label 'No label print job found for warehouse receipt %1.', Comment = '%1';
     begin
         Location_LT.Reset();
         Location_LT.Get(WarehouseReceiptHeader_PT."Location Code");

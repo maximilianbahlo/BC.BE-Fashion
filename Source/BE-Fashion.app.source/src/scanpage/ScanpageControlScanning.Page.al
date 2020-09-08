@@ -1260,11 +1260,11 @@ page 5407509 "Scanpage Control Scanning"
         end;
         // if Multiplier_G > 1 then begin
         //     /*aktuell nicht verwendet!
-        //     IF NOT Item_GT."Whs. Shipm. Scanfactor allowed" THEN BEGIN
+        //     if not Item_GT."Whs. Shipm. Scanfactor allowed" then begin
         //       SetError(STRSUBSTNO(Text036,ItemNo_P));
         //       ClearValues(2);
-        //       EXIT(FALSE);
-        //     END;
+        //       exit(false);
+        //     end;
         //     */
         // end;
         exit(true);
@@ -1447,14 +1447,14 @@ page 5407509 "Scanpage Control Scanning"
                     exit(false);
         if QtyTotalToPack_G > 0 then
             /*
-            IF NOT UserSetup_LT.GET(UserId()) THEN BEGIN
+            if not UserSetup_LT.Get(UserId()) then begin
               SetError(STRSUBSTNO(Text002_L,USERID));
-              EXIT(FALSE);
-            END;
-            IF NOT UserSetup_LT."Allow Underdel. Shipment" THEN BEGIN
+              exit(false);
+            end;
+            if not UserSetup_LT."Allow Underdel. Shipment" then begin
               SetError(STRSUBSTNO(Text003_L,USERID));
-              EXIT(FALSE);
-            END;
+              exit(false);
+            end;
             */
             if not Confirm(WhseShipNotFullyScannedQst, false, WarehouseShipmentHeader_GT."No.", QtyTotalToPack_G) then
                 exit(false);

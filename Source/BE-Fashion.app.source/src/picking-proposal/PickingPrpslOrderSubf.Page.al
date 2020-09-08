@@ -370,8 +370,8 @@ page 5232720 "Picking Prpsl. Order Subf."
             //     Allocable_G := Round("Allocable Amount (LCY)" * 10000 / "Outstanding Amount (LCY)",1);
             // end;
             IF "Outstanding Amount (LCY)" <> 0 THEN
-            Allocable_G := ROUND("Allocable Amount (LCY)" * 10000 / "Outstanding Amount (LCY)",1);
-            // ...beterna CLI 07.05.2020
+                Allocable_G := Round("Allocable Amount (LCY)" * 10000 / "Outstanding Amount (LCY)", 1);
+        // ...beterna CLI 07.05.2020
 
         NoOnFormat();
         SelltoCustomerNoOnFormat();

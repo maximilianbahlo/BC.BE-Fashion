@@ -53,7 +53,7 @@ codeunit 5407732 "Register Component Providing"
                 end;
 
                 //Bereitstellung reservieren
-                UpdateComponentLines(ComponentProvidingHeader_PT, ComponentProvidingLine_LT);
+                UpdateComponentLines(ComponentProvidingLine_LT);
 
                 DialogMgt_LC.UpdateDialog(0);
             until ComponentProvidingLine_LT.Next() = 0;
@@ -71,7 +71,7 @@ codeunit 5407732 "Register Component Providing"
 
                     Location_LT.Get(TransferHeader_LT."Transfer-from Code");
                     if Location_LT."Require Shipment" then
-                        //GetSourceDocOutbound_LC.SetSkipOpenWhsShipment(TRUE);
+                        //GetSourceDocOutbound_LC.SetSkipOpenWhsShipment(true);
                         GetSourceDocOutbound_LC.CreateFromOutbndTransferOrder(TransferHeader_LT);
                 until TransferHeader_LT.Next() = 0;
 
@@ -142,7 +142,7 @@ codeunit 5407732 "Register Component Providing"
         TransferLine_LT.Modify();
     end;
 
-    local procedure UpdateComponentLines(ComponentProvidingHeader_PT: Record "Component Providing Header"; ComponentProvidingLine_PT: Record "Component Providing Line")
+    local procedure UpdateComponentLines(ComponentProvidingLine_PT: Record "Component Providing Line")
     var
         PurchaseComponentLine_LT: Record "Purchase Component Line";
         CompProvidingDetailLine_LT: Record "Comp. Providing Detail Line";
@@ -237,7 +237,7 @@ codeunit 5407732 "Register Component Providing"
                         WarehouseShipmentHeader_LT.Delete(true);
                     until WarehouseShipmentHeader_LT.Next() = 0;
                 TransferHeader_LT.Delete(true);
-            UNTIL TransferHeader_LT.Next() = 0;  // beterna CLI 21.02.19
+            until TransferHeader_LT.Next() = 0;  // beterna CLI 21.02.19
 
         //### bereitgestellte Menge löschen:
         CompProvidingDetailLine_LT.Reset();

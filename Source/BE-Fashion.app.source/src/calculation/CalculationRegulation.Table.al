@@ -600,12 +600,12 @@ table 5079391 "Calculation Regulation"
     begin
         /*
         CostOfMatMW := 0;
-        IF ItemTab_LT.GET(ItemNo_P) THEN BEGIN
-          IF ModelCalculationHead.GET(ItemTab_LT."No.") THEN BEGIN
+        IF ItemTab_LT.Get(ItemNo_P) then begin
+          IF ModelCalculationHead.Get(ItemTab_LT."No.") then begin
             ModelCalculationHead.CALCFIELDS(ModelCalculationHead."Total BOM Amount (LCY) 1");
             CostOfMatMW := ModelCalculationHead."Total BOM Amount (LCY) 1";
-          END;
-        END;
+          end;
+        end;
         */
 
     end;

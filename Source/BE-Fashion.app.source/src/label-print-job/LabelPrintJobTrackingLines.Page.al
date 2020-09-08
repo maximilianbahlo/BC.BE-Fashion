@@ -123,7 +123,7 @@ page 5079323 "Label Print Job Tracking Lines"
     var
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
-        Text001_L: Label 'You can not assign more than %1 units.';
+        CannotAssignMoreThanErr: Label 'You can not assign more than %1 units.', Comment = '%1';
     begin
         if LabelPrintJobLine_LT.Get(LabelPrintJobTrackingLine_PT."Document No.", LabelPrintJobTrackingLine_PT."Document Line No.") then begin
             LabelPrintJobQty_G := LabelPrintJobLine_LT.Quantity;
@@ -135,7 +135,7 @@ page 5079323 "Label Print Job Tracking Lines"
             LabelPrintJobTrackingQty_G := LabelPrintJobTrackingLine_LT.Quantity + DiffQty_P;
 
             if LabelPrintJobTrackingQty_G > LabelPrintJobQty_G then
-                Error(Text001_L, LabelPrintJobQty_G);
+                Error(CannotAssignMoreThanErr, LabelPrintJobQty_G);
 
             OutstandingQty_G := LabelPrintJobQty_G - LabelPrintJobTrackingQty_G;
         end;

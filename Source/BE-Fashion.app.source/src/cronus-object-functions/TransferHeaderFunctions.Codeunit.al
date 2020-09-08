@@ -172,7 +172,7 @@ codeunit 5079405 "Transfer Header Functions"
                 end;
         end;
 
-        //ColoursAssigned_LT.GET(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+        //ColoursAssigned_LT.Get(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
         ColoursAssigned_LT.Get(LastScanItemNo_P, LastScanColour_P);
         // ..beterna DAN 28.09.17
         LastScanColourText_P := ColoursAssigned_LT."Colour Description";
@@ -217,10 +217,10 @@ codeunit 5079405 "Transfer Header Functions"
         Clear(InventoryPerLocation_LQ);
         // beterna CLI 20.05.20 #1238...
         // statt:
-        // InventoryPerLocation_LQ.SETRANGE(Location_Filter,TransferHeader_PT."Transfer-from Code");
-        // InventoryPerLocation_LQ.SETRANGE(Type_Filter,Item_LT.Type::Inventory);  // beterna CLI 12.11.2018 #1238
-        InventoryPerLocation_LQ.SETFILTER(LocationCode, TransferHeader_PT."Transfer-from Code");
-        InventoryPerLocation_LQ.SETRANGE(Type, Item_LT.Type::Inventory);
+        // InventoryPerLocation_LQ.SetRange(Location_Filter,TransferHeader_PT."Transfer-from Code");
+        // InventoryPerLocation_LQ.SetRange(Type_Filter,Item_LT.Type::Inventory);  // beterna CLI 12.11.2018 #1238
+        InventoryPerLocation_LQ.SetFilter(LocationCode, TransferHeader_PT."Transfer-from Code");
+        InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
         // ...beterna CLI 20.05.20
         InventoryPerLocation_LQ.Open();
         NextLineNo_L := 10000;

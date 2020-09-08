@@ -471,7 +471,7 @@ tableextension 5232571 "Purchase Line Ext" extends "Purchase Line"
                 // beterna FD 19.07.18 #1176...
                 PurchaseLineFunctions_LC.UpdateLotQuantity_FN(Rec);
                 // PurchaseLineCopy_LT := Rec;
-                // PurchaseLineCopy_LT.VALIDATE(Quantity,"Lot Quantity (Base)" * "Lot Quantity");
+                // PurchaseLineCopy_LT.Validate(Quantity,"Lot Quantity (Base)" * "Lot Quantity");
                 // Rec := PurchaseLineCopy_LT;
                 // ...beterna FD 19.07.18
             end;
@@ -560,7 +560,7 @@ tableextension 5232571 "Purchase Line Ext" extends "Purchase Line"
         field(5079227; "Advertised Quantity"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Receipt Line"."Qty. to Receive" WHERE("Source Type" = CONST(39),
+            CalcFormula = Sum("Warehouse Receipt Line"."Qty. to Receive" WHERE("Source Type" = CONST(39),
                                                                                 "Source Subtype" = CONST("1"),
                                                                                 "Source No." = FIELD("Document No."),
                                                                                 "Source Line No." = FIELD("Line No.")));
@@ -915,7 +915,7 @@ tableextension 5232571 "Purchase Line Ext" extends "Purchase Line"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Document Commission Line" WHERE(Type = CONST(Purchase),
+            CalcFormula = Count("Document Commission Line" WHERE(Type = CONST(Purchase),
                                                                   "Document Type" = FIELD("Document Type"),
                                                                   "Document No." = FIELD("Document No."),
                                                                   "Document Line No." = FIELD("Line No.")));
@@ -1141,7 +1141,7 @@ tableextension 5232571 "Purchase Line Ext" extends "Purchase Line"
         field(5079392; "Outst. Qty. in Warehouse"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Receipt Line"."Qty. Outstanding" WHERE("Source Type" = CONST(39),
+            CalcFormula = Sum("Warehouse Receipt Line"."Qty. Outstanding" WHERE("Source Type" = CONST(39),
                                                                                  "Source Subtype" = CONST("1"),
                                                                                  "Source No." = FIELD("Document No."),
                                                                                  "Source Line No." = FIELD("Line No.")));

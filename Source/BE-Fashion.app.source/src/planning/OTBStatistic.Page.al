@@ -458,15 +458,15 @@ page 5138634 "OTB Statistic"
                 //### BEDAV ASH 160127 : deaktiviert
                 /*
                 //### die aktuelle Order muß aus dem Ist-Limit noch rausgerechnet werden:
-                IF PlanStat_LT.GETFILTER(DateFilter) <> '' THEN BEGIN
+                IF PlanStat_LT.GETFILTER(DateFilter) <> '' then begin
                     OTBStatLine_GTT."Limit Act. Purchase" := OTBStatLine_GTT."Limit Act. Purchase" - OTBStatLine_GTT."This Order Purchase";
                     OTBStatLine_GTT."Limit Act. Quantity" := OTBStatLine_GTT."Limit Act. Quantity" - OTBStatLine_GTT."This Order Quantity";
                     OTBStatLine_GTT."Limit Act. Sale" := OTBStatLine_GTT."Limit Act. Sale" - OTBStatLine_GTT."This Order Sale";
-                END ELSE BEGIN
+                end else begin
                   OTBStatLine_GTT."Limit Act. Purchase" := OTBStatLine_GTT."Limit Act. Purchase" - OTBStatLine_GTT."This Order Purchase";
                   OTBStatLine_GTT."Limit Act. Quantity" := OTBStatLine_GTT."Limit Act. Quantity" - OTBStatLine_GTT."This Order Quantity";
                   OTBStatLine_GTT."Limit Act. Sale" := OTBStatLine_GTT."Limit Act. Sale" - OTBStatLine_GTT."This Order Sale";
-                END;
+                end;
                 */
 
                 if OTBStatLine_GTT."Limit Act. Purchase" <> 0 then

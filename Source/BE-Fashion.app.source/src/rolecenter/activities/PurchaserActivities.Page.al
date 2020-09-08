@@ -20,21 +20,25 @@ page 5232609 "Purchaser Activities"
                 Caption = 'Purchase';
                 field("Purchase Orders - All"; "Purchase Orders - All")
                 {
+                    Tooltip = 'Specifies the value of the Purchase Orders - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
                 field("Purchase Orders - Overdue"; "Purchase Orders - Overdue")
                 {
+                    Tooltip = 'Specifies the value of the Purchase Orders - Overdue field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
                 field("Advices - All"; "Advices - All")
                 {
+                    Tooltip = 'Specifies the value of the Advices - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Advice List";
                 }
                 field("Advices - Overdue"; "Advices - Overdue")
                 {
+                    Tooltip = 'Specifies the value of the Advices - Overdue field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Advice List";
                 }
@@ -45,6 +49,7 @@ page 5232609 "Purchaser Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Vendor';
+                        Tooltip = 'New Vendor';
                         RunObject = Page "Vendor Card";
                         RunPageMode = Create;
                     }
@@ -52,6 +57,7 @@ page 5232609 "Purchaser Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Item';
+                        Tooltip = 'New Item';
                         RunObject = Page "Item Card";
                         RunPageMode = Create;
                     }
@@ -59,6 +65,7 @@ page 5232609 "Purchaser Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Purchase Order';
+                        Tooltip = 'New Purchase Order';
                         RunObject = Page "Purchase Order";
                         RunPageMode = Create;
                     }
@@ -66,6 +73,7 @@ page 5232609 "Purchaser Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'Calc Receipt Differences';
+                        Tooltip = 'Calc Receipt Differences';
                         RunObject = Page "Receipt Differences";
                     }
                 }
@@ -75,21 +83,25 @@ page 5232609 "Purchaser Activities"
                 Caption = 'Invoice';
                 field("Purchase Invoices - All"; "Purchase Invoices - All")
                 {
+                    Tooltip = 'Specifies the value of the Purchase Invoices - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Invoices";
                 }
                 field("Purchase Return Orders - All"; "Purchase Return Orders - All")
                 {
+                    Tooltip = 'Specifies the value of the Purchase Return Orders - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Return Order List";
                 }
                 field("Purchase Credit Memos - All"; "Purchase Credit Memos - All")
                 {
+                    Tooltip = 'Specifies the value of the Purchase Credit Memos - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Credit Memos";
                 }
                 field("Received Not Invoiced"; "Received Not Invoiced")
                 {
+                    Tooltip = 'Specifies the value of the Received Not Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Purchase Receipts";
                 }
@@ -100,6 +112,7 @@ page 5232609 "Purchaser Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Purchase Invoice';
+                        Tooltip = 'New Purchase Invoice';
                         RunObject = Page "Purchase Invoice";
                         RunPageMode = Create;
                     }
@@ -107,6 +120,7 @@ page 5232609 "Purchaser Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Purchase Return Order';
+                        Tooltip = 'New Purchase Return Order';
                         RunObject = Page "Purchase Return Order List";
                         RunPageMode = Create;
                     }
@@ -114,6 +128,7 @@ page 5232609 "Purchaser Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Credit Memo';
+                        Tooltip = 'New Credit Memo';
                         RunObject = Page "Purchase Credit Memos";
                         RunPageMode = Create;
                     }
@@ -124,12 +139,14 @@ page 5232609 "Purchaser Activities"
                 Caption = 'Quality Checks';
                 field("Not Relased QC Documents"; "Not Relased QC Documents")
                 {
+                    Tooltip = 'Specifies the value of the Not Relased QC Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
                 }
                 field("Not Finished QC Documents"; "Not Finished QC Documents")
                 {
+                    Tooltip = 'Specifies the value of the Not Finished QC Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";

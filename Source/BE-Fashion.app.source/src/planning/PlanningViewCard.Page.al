@@ -1846,7 +1846,7 @@ page 5138652 "Planning View Card"
             CalcWithInventory_G := TRUE;
           PlanDoc_LT."Fixed Value"::Bestand :
             CalcWithInventory_G := FALSE;
-        END;
+        end;
         */
         CorrectInventory_G := PlanDoc_LT."Correct Inventory";
 

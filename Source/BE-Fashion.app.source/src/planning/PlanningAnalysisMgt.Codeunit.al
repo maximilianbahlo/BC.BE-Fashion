@@ -212,7 +212,6 @@ codeunit 5138642 "Planning Analysis Mgt."
         PlanEntry_LT.LockTable();
 
         if PlanEntry_LT.FindSet() then
-
             repeat
                 //### alternativ Leerezeilen hier ausblenden:
                 //...
@@ -379,7 +378,7 @@ codeunit 5138642 "Planning Analysis Mgt."
 
         PlanEntryInfoTemp_RTT.Reset();
         PlanEntryInfoTemp_RTT.SetCurrentKey(Level1, Level2, Level3, Level4);
-        //PlanEntryInfoTemp_RTT.ASCENDING(FALSE);
+        //PlanEntryInfoTemp_RTT.ASCENDING(false);
         if PlanEntryInfoTemp_RTT.FindSet(true, false) then begin
             i_L := 0;
             repeat
@@ -489,7 +488,7 @@ codeunit 5138642 "Planning Analysis Mgt."
                 Indentation_L := 4;
             PlanEntryInfoTemp_PTT."Line Type"::L4:
                 Indentation_L := 5;
-                //PlanEntryInfoTemp_PTT."Line Type"::L5 : Indentation_L := 6;
+        //PlanEntryInfoTemp_PTT."Line Type"::L5 : Indentation_L := 6;
         end;
 
         exit(Indentation_L);

@@ -675,7 +675,7 @@ codeunit 5079467 "IN DESADV Mgt."
         //Verbuche WE automatisch an Hand EDI Partner Code,
         ProcessPostWhseReceipts(INDESADVHeader_PT, true);
 
-        //ERROR('ABBRUCH');
+        //Error('ABBRUCH');
     end;
 
     [Scope('OnPrem')]
@@ -700,7 +700,7 @@ codeunit 5079467 "IN DESADV Mgt."
                 INDESADVLine_PTT.SetRange("GLN Consignee", INDESADVLine_LT."GLN Consignee");
                 INDESADVLine_PTT.SetRange("Purchase Order No. (int.)", INDESADVLine_LT."Purchase Order No. (int.)");
                 INDESADVLine_PTT.SetRange("Purchase Order Line No. (int.)", INDESADVLine_LT."Purchase Order Line No. (int.)");
-                //    INDESADVLine_PTT.SETRANGE("EAN (internal)",INDESADVLine_LT."EAN (internal)");
+                //    INDESADVLine_PTT.SetRange("EAN (internal)",INDESADVLine_LT."EAN (internal)");
                 INDESADVLine_PTT.SetRange("Item No. (internal)", INDESADVLine_LT."Item No. (internal)");
                 INDESADVLine_PTT.SetRange("Variant Code (internal)", INDESADVLine_LT."Variant Code (internal)");
                 if not INDESADVLine_PTT.FindFirst() then begin
@@ -1186,7 +1186,7 @@ codeunit 5079467 "IN DESADV Mgt."
 
         //Damit notfalls auch eine Überlieferung möglich ist...
         // beterna CLI 09.08.19...
-        // WarehouseReceiptLine_LT.AllowingOverShip_FN(TRUE);
+        // WarehouseReceiptLine_LT.AllowingOverShip_FN(true);
         WarehouseReceiptHeader_PT."Allow Overship" := true;
         WarehouseReceiptHeader_PT.Modify();
         // ...beterna CLI 09.08.19
@@ -1241,7 +1241,7 @@ codeunit 5079467 "IN DESADV Mgt."
                     WarehouseReceiptLine_LT.Reset();
                     WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_LT."No.");
                     if WarehouseReceiptLine_LT.FindSet() then
-                        // !ToDo WhsePostReceipt_LC.IsCalledFromDESADVPosting(TRUE);    // wenn keine Scannzeilen vorhanden sind, dann hiermit keine Rückfrage ob gebucht werden soll --> analog IC Posting
+                        // !ToDo WhsePostReceipt_LC.IsCalledFromDESADVPosting(true);    // wenn keine Scannzeilen vorhanden sind, dann hiermit keine Rückfrage ob gebucht werden soll --> analog IC Posting
                         WhsePostReceiptFN_LC.Run(WarehouseReceiptLine_LT);
                 until WarehouseReceiptHeader_LT.Next() = 0;
         end;

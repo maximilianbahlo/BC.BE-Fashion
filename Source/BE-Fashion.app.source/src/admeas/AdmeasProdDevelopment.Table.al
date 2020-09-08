@@ -58,7 +58,7 @@ table 5138692 "Admeas. Prod. Development"
         field(5; "Template Description"; Text[100])
         {
 
-            CalcFormula = Lookup ("Admeasurement Template".Description WHERE("Template Name" = FIELD("Template Name")));
+            CalcFormula = Lookup("Admeasurement Template".Description WHERE("Template Name" = FIELD("Template Name")));
             Caption = 'Template Description';
             Editable = false;
             FieldClass = FlowField;
@@ -66,7 +66,7 @@ table 5138692 "Admeas. Prod. Development"
         field(6; "Gradin Size Run"; Code[10])
         {
 
-            CalcFormula = Lookup ("Admeasurement Template"."Gradin Size Run" WHERE("Template Name" = FIELD("Template Name")));
+            CalcFormula = Lookup("Admeasurement Template"."Gradin Size Run" WHERE("Template Name" = FIELD("Template Name")));
             Caption = 'Gradin Size Run';
             Editable = false;
             FieldClass = FlowField;
@@ -153,8 +153,8 @@ table 5138692 "Admeas. Prod. Development"
                 AdmScale_LT.Get("Admeasurement Scale No.");
                 AdmScale_LT.TestField("Template Name");
                 AdmTempl_LT.Get(AdmScale_LT."Template Name");
-                //AdmTempl_LT.TESTFIELD(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
-                //AdmTemplColumnHead_LT.GET(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+                //AdmTempl_LT.TestField(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+                //AdmTemplColumnHead_LT.Get(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
                 "Gradin Reference Size" := AdmTempl_LT."Gradin Reference Size";
                 Validate("Template Column Header", AdmTempl_LT."Template Column Header");
                 Validate("Template Name", AdmScale_LT."Template Name");
@@ -188,7 +188,7 @@ table 5138692 "Admeas. Prod. Development"
         field(17; "No. of Recordings"; Integer)
         {
 
-            CalcFormula = Count ("Admeas. Prod. Recording Header" WHERE("Admeas. Prod. Dev. Doc. No." = FIELD("No.")));
+            CalcFormula = Count("Admeas. Prod. Recording Header" WHERE("Admeas. Prod. Dev. Doc. No." = FIELD("No.")));
             Caption = 'No. of Recordings';
             Description = 'beterna FD 22.06.17';
             Editable = false;
@@ -328,11 +328,11 @@ table 5138692 "Admeas. Prod. Development"
                         // ...beterna FD 21.06.17
                         AdmScale_LT.TestField(AdmScale_LT."Template Name");
                         AdmTempl_LT.Get(AdmScale_LT."Template Name");
-                        //AdmTempl_LT.TESTFIELD(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+                        //AdmTempl_LT.TestField(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
                         AdmeasProdDev_LT."Gradin Reference Size" := AdmTempl_LT."Gradin Reference Size";  // beterna FD 21.06.17
                         AdmeasProdDev_LT.Insert(true);  // beterna FD 21.06.17
-                                                        //AdmTemplColumnHead_LT.GET(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
-                                                        //AdmeasProdDev_LT.VALIDATE("Template Column Header",AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+                                                        //AdmTemplColumnHead_LT.Get(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+                                                        //AdmeasProdDev_LT.Validate("Template Column Header",AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
                         AdmeasProdDev_LT.Validate("Template Name", AdmScale_LT."Template Name");
                         AdmeasProdDev_LT.Modify();
                     end;  // beterna FD 21.08.17

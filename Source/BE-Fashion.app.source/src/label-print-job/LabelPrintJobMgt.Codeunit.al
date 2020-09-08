@@ -107,7 +107,6 @@ codeunit 5079245 "Label Print Job Mgt."
         LabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
         LabelPrintJobHeader_LT: Record "Label Print Job Header";
         LabelPrintJobLine_LT: Record "Label Print Job Line";
-        LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         PrinterName_L: Text;
         CurrencyCode_L: Code[10];
@@ -498,13 +497,12 @@ codeunit 5079245 "Label Print Job Mgt."
 
     procedure CreateLabelPrintJobFromPriceManagement(var PriceManagement_PT: Record "Price Management"; HideDialog_P: Boolean; Release_P: Boolean; Print_P: Boolean; OpenCard_P: Boolean)
     var
-        FashionSetup_LT: Record "Fashion Setup";
         Item_LT: Record Item;
         PriceManagementDetailLine_LT: Record "Price Management Detail Line";
-        LabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
         LabelPrintJobHeader_LT: Record "Label Print Job Header";
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
+        LabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         LabelPrintJobInventory_LQ: Query "Label Print Job Inventory";
         LabelPrintJobBinContent_LQ: Query "Label Print Job Bin Content";
@@ -542,7 +540,7 @@ codeunit 5079245 "Label Print Job Mgt."
         if PriceManagementDetailLine_LT.FindSet(true, false) then begin
             if not HideDialog_L then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(PriceManagementDetailLine_LT.Count, CreatePrintjobLbl);
+                DialogMgt_LC.OpenDialog(PriceManagementDetailLine_LT.Count(), CreatePrintjobLbl);
             end;
             Clear(LocationCode_L);
 
@@ -566,7 +564,7 @@ codeunit 5079245 "Label Print Job Mgt."
                 LabelPrintJobInventory_LQ.SetRange(Variant_Code, PriceManagementDetailLine_LT."Variant Code");
                 OnBeforeOpenInventoryQueryFromPriceManagement(LabelPrintJobInventory_LQ, LabelPrintJobHeader_LT, PriceManagement_PT, PriceManagementDetailLine_LT);
                 LabelPrintJobInventory_LQ.Open();
-                while LabelPrintJobInventory_LQ.Read() do begin
+                while LabelPrintJobInventory_LQ.Read() do
                     if LabelPrintJobInventory_LQ.Sum_Quantity > 0 then begin
                         Quantity_L := LabelPrintJobInventory_LQ.Sum_Quantity;
                         UnitPrice_L := PriceManagementDetailLine_LT."New Gross Sales Price (LCY)";
@@ -591,7 +589,6 @@ codeunit 5079245 "Label Print Job Mgt."
                             CreateLabelPrintJobTrackingLine(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, LabelPrintJobTrackingLine_LT, LabelPrintJobInventory_LQ.Serial_No, LabelPrintJobInventory_LQ.Lot_No,
                                                             Quantity_L);
                     end;
-                end;
                 LabelPrintJobInventory_LQ.Close();
 
                 Clear(LabelPrintJobBinContent_LQ);
@@ -599,7 +596,7 @@ codeunit 5079245 "Label Print Job Mgt."
                 LabelPrintJobBinContent_LQ.SetRange(Variant_Code, PriceManagementDetailLine_LT."Variant Code");
                 OnBeforeOpenBinContentQueryFromPriceManagement(LabelPrintJobBinContent_LQ, LabelPrintJobHeader_LT, PriceManagement_PT, PriceManagementDetailLine_LT);
                 LabelPrintJobBinContent_LQ.Open();
-                while LabelPrintJobBinContent_LQ.Read() do begin
+                while LabelPrintJobBinContent_LQ.Read() do
                     if LabelPrintJobBinContent_LQ.Sum_Quantity > 0 then begin
                         Quantity_L := LabelPrintJobBinContent_LQ.Sum_Quantity;
                         UnitPrice_L := PriceManagementDetailLine_LT."New Gross Sales Price (LCY)";
@@ -625,7 +622,6 @@ codeunit 5079245 "Label Print Job Mgt."
                             CreateLabelPrintJobTrackingLine(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, LabelPrintJobTrackingLine_LT, LabelPrintJobBinContent_LQ.Serial_No, LabelPrintJobBinContent_LQ.Lot_No,
                                                             Quantity_L);
                     end;
-                end;
                 LabelPrintJobBinContent_LQ.Close();
 
                 if not HideDialog_L then
@@ -662,9 +658,9 @@ codeunit 5079245 "Label Print Job Mgt."
     var
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
-        AlreadyReleasedMsg: Label 'The document has already the status %1.';
-        QtyNotEquallErr: Label 'The item tracking quantity for document line %1 must be equal to the document line quantity.';
         IsHandled_L: Boolean;
+        AlreadyReleasedMsg: Label 'The document has already the status %1.', Comment = '%1';
+        QtyNotEquallErr: Label 'The item tracking quantity for document line %1 must be equal to the document line quantity.', Comment = '%1';
         NothingToReleaseMsg: Label 'There is nothing to release.';
     begin
         IsHandled_L := false;
@@ -683,7 +679,7 @@ codeunit 5079245 "Label Print Job Mgt."
 
         LabelPrintJobLine_LT.Reset();
         LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_PT."No.");
-        if LabelPrintJobLine_LT.FindSet(true, false) then begin
+        if LabelPrintJobLine_LT.FindSet(true, false) then
             repeat
                 IsHandled_L := false;
                 OnCheckLabelPrintjobLine(LabelPrintJobHeader_PT, LabelPrintJobLine_LT, IsHandled_L, HideDialog_P);
@@ -712,8 +708,8 @@ codeunit 5079245 "Label Print Job Mgt."
                 LabelPrintJobLine_LT.Status := LabelPrintJobLine_LT.Status::Released;
                 OnReleaseLabelPrintjobLine(LabelPrintJobHeader_PT, LabelPrintJobLine_LT, HideDialog_P);
                 LabelPrintJobLine_LT.Modify();
-            until LabelPrintJobLine_LT.Next() = 0;
-        end else begin
+            until LabelPrintJobLine_LT.Next() = 0
+        else begin
             if not HideDialog_P then
                 Message(NothingToReleaseMsg);
             exit;
@@ -729,9 +725,9 @@ codeunit 5079245 "Label Print Job Mgt."
     procedure ReOpen(var LabelPrintJobHeader_PT: Record "Label Print Job Header"; HideDialog_P: Boolean)
     var
         LabelPrintJobLine_LT: Record "Label Print Job Line";
-        AlreadyOpenMsg: Label 'The document has already the status %1.';
-        AlreadyPrintedMsg: Label 'The document can not be reopened. It is already printed.';
         IsHandled_L: Boolean;
+        AlreadyOpenMsg: Label 'The document has already the status %1.', Comment = '%1';
+        AlreadyPrintedMsg: Label 'The document can not be reopened. It is already printed.';
     begin
         IsHandled_L := false;
         OnBeforeReOpenLabelPrintJob(LabelPrintJobHeader_PT, IsHandled_L, HideDialog_P);
@@ -748,20 +744,19 @@ codeunit 5079245 "Label Print Job Mgt."
             LabelPrintJobHeader_PT.Status::Printed:
                 begin
                     if not HideDialog_P then
-                        Message(AlreadyPrintedMsg, Format(LabelPrintJobHeader_PT.Status::Printed));
+                        Message(AlreadyPrintedMsg);
                     exit;
                 end;
         end;
 
         LabelPrintJobLine_LT.Reset();
         LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_PT."No.");
-        if LabelPrintJobLine_LT.FindSet(true, false) then begin
+        if LabelPrintJobLine_LT.FindSet(true, false) then
             repeat
                 LabelPrintJobLine_LT.Status := LabelPrintJobLine_LT.Status::Open;
                 OnReOpenLabelPrintjobLine(LabelPrintJobHeader_PT, LabelPrintJobLine_LT, HideDialog_P);
                 LabelPrintJobLine_LT.Modify();
             until LabelPrintJobLine_LT.Next() = 0;
-        end;
 
         LabelPrintJobHeader_PT.Status := LabelPrintJobHeader_PT.Status::Open;
         LabelPrintJobHeader_PT.Modify();
@@ -776,8 +771,8 @@ codeunit 5079245 "Label Print Job Mgt."
         LabelType_LT: Record "Label Type";
         IsHandled_L: Boolean;
         DocNotReleasedMsg: Label 'The document must be released.';
-        PrintLabelsQst: Label 'Do you really want to print the labels for label print job %1?';
-        ReprintLabelsQst: Label 'The label print job %1 is already printed. Do you really want to print the labels again?';
+        PrintLabelsQst: Label 'Do you really want to print the labels for label print job %1?', Comment = '%1';
+        ReprintLabelsQst: Label 'The label print job %1 is already printed. Do you really want to print the labels again?', Comment = '%1';
         ProcessUnknownErr: Label 'Process unknown.';
         InterfaceMsg: Label 'Here you can realize an interface e. g. to a label printer.';
     begin
@@ -884,12 +879,12 @@ codeunit 5079245 "Label Print Job Mgt."
         LabelPrintJobInventory_LQ: Query "Label Print Job Inventory";
         LabelPrintJobBinContent_LQ: Query "Label Print Job Bin Content";
         FilterPageBuilder_L: FilterPageBuilder;
-        FilterLbl: Label 'Filter';
+        IsHandled_L: Boolean;
         NextLineNo_L: Integer;
         UnitPrice_L: Decimal;
         LabelPrice_L: Decimal;
+        FilterLbl: Label 'Filter';
         CalvInvLbl: Label 'Calculate inventory:';
-        IsHandled_L: Boolean;
     begin
         IsHandled_L := false;
         OnBeforeCreateLabelPrintJobLinesFromInventory(LabelPrintJobHeader_PT, IsHandled_L);
@@ -1206,7 +1201,7 @@ codeunit 5079245 "Label Print Job Mgt."
     begin
         if Release_P then begin
             LabelPrintJobHeader_PT.Reset();
-            if LabelPrintJobHeader_PT.FindSet() then begin
+            if LabelPrintJobHeader_PT.FindSet() then
                 repeat
                     LabelPrintJobHeader_LT.Get(LabelPrintJobHeader_PT."No.");
                     Release(LabelPrintJobHeader_LT, HideDialog_P);
@@ -1214,7 +1209,6 @@ codeunit 5079245 "Label Print Job Mgt."
                     if Print_P then
                         PrintLabels(LabelPrintJobHeader_LT, HideDialog_P);
                 until LabelPrintJobHeader_PT.Next() = 0;
-            end;
         end;
     end;
 
@@ -1275,7 +1269,7 @@ codeunit 5079245 "Label Print Job Mgt."
 
     local procedure ConfirmDialog(HideDialog_P: Boolean; Text001_P: Text; DocumentNo_P: Code[20]): Boolean
     var
-        CreatePrintJobLbl: Label 'Do you really want to create label print jobs for %1 %2?', Comment = '%1';
+        CreatePrintJobLbl: Label 'Do you really want to create label print jobs for %1 %2?', Comment = '%1 %2';
     begin
         if not HideDialog_P then
             if not Confirm(StrSubstNo(CreatePrintJobLbl, Text001_P, DocumentNo_P)) then
@@ -1325,7 +1319,7 @@ codeunit 5079245 "Label Print Job Mgt."
         else
             ReservationEntry_LT.SetFilter(Quantity, '<%1', 0);
         OnBeforeFindReservationEntry(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, ReservationEntry_LT);
-        if ReservationEntry_LT.FindSet(true, false) then begin
+        if ReservationEntry_LT.FindSet(true, false) then
             repeat
                 IsHandled_L := false;
                 OnBeforeCreateTrackingFromReservationEntry(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, ReservationEntry_LT, IsHandled_L);
@@ -1333,7 +1327,6 @@ codeunit 5079245 "Label Print Job Mgt."
                     CreateLabelPrintJobTrackingLine(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, LabelPrintJobTrackingLine_LT, ReservationEntry_LT."Serial No.", ReservationEntry_LT."Lot No.",
                                                     Abs(ReservationEntry_LT.Quantity));
             until ReservationEntry_LT.Next() = 0;
-        end;
     end;
 
     local procedure SetTrackingFromItemEntryRelation(LabelPrintJobHeader_PT: Record "Label Print Job Header"; LabelPrintJobLine_PT: Record "Label Print Job Line"; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
@@ -1350,7 +1343,7 @@ codeunit 5079245 "Label Print Job Mgt."
         ItemEntryRelation_LT.SetRange("Source ID", SourceNo_P);
         ItemEntryRelation_LT.SetRange("Source Ref. No.", SourceLineNo_P);
         OnBeforeFindItemEntryRelation(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, ItemEntryRelation_LT);
-        if ItemEntryRelation_LT.FindSet(true, false) then begin
+        if ItemEntryRelation_LT.FindSet(true, false) then
             repeat
                 IsHandled_L := false;
                 OnBeforeCreateTrackingFromItemEntryRelation(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, ItemEntryRelation_LT, IsHandled_L);
@@ -1359,7 +1352,6 @@ codeunit 5079245 "Label Print Job Mgt."
                     CreateLabelPrintJobTrackingLine(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, LabelPrintJobTrackingLine_LT, ItemEntryRelation_LT."Serial No.", ItemEntryRelation_LT."Lot No.", ItemLedgerEntry_LT.Quantity);
                 end;
             until ItemEntryRelation_LT.Next() = 0;
-        end;
     end;
 
     local procedure "#####Publisher Events#####"()

@@ -340,7 +340,7 @@ table 5079410 "Purchase Order Statistic"
         PurchaseOrderStatistic_LT.SetFilter("Order Season Filter", OrderSeasonFilter_P);
         PurchaseOrderStatistic_LT.SetFilter("Exp. Whs. Receipt Date Filter", ExpWhsReceiptDateFilter_P);
         PurchaseOrderStatistic_LT.SetFilter("Item No. Filter", ItemNoFilter_P);
-        //PurchaseOrderStatistic_LT.SETFILTER("Item No. 2 Filter",ItemNo2Filter_P);
+        //PurchaseOrderStatistic_LT.SetFilter("Item No. 2 Filter",ItemNo2Filter_P);
         PurchaseOrderStatistic_LT.SetFilter("Brand Filter", BrandFilter_P);
         PurchaseOrderStatistic_LT.SetFilter("Colour Filter", ColourFilter_P);
         PurchaseOrderStatistic_LT.SetFilter("Size Run Filter", SizeRunFilter_P);
@@ -369,7 +369,7 @@ table 5079410 "Purchase Order Statistic"
         Clear(PurchaseOrderStatistic_LQ);
 
         //BEDAV LT 21.06.16...
-        //PurchaseOrderStatistic_LQ.SETFILTER(Document_Type_Filter,PurchHeader_LT.GETFILTER("Document Type"));
+        //PurchaseOrderStatistic_LQ.SetFilter(Document_Type_Filter,PurchHeader_LT.GETFILTER("Document Type"));
         PurchaseOrderStatistic_LQ.SetRange(Document_Type_Filter, PurchaseOrderStatisticFilter_PT."Document Type"::Order);
         //...BEDAV LT 21.06.16
 
@@ -379,7 +379,7 @@ table 5079410 "Purchase Order Statistic"
         PurchaseOrderStatistic_LQ.SetFilter(Order_Season_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Order Season Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Status_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Status Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(ItemNo_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Item No. Filter"));
-        //PurchaseOrderStatistic_LQ.SETFILTER(ItemNo_2_Filter,PurchaseOrderStatisticFilter_PT.GETFILTER("Item No. 2 Filter"));
+        //PurchaseOrderStatistic_LQ.SetFilter(ItemNo_2_Filter,PurchaseOrderStatisticFilter_PT.GETFILTER("Item No. 2 Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Colour_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Colour Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Size_Run_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Size Run Filter"));
         //!!PurchaseOrderStatistic_LQ.setfilter(Season_Filter,

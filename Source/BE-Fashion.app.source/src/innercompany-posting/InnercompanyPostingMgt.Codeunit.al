@@ -442,7 +442,7 @@ codeunit 5232606 "Innercompany Posting Mgt."
         PostAsInvoiceSalesLine_PT.Validate(Quantity);
 
         PostAsInvoiceSalesLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";
-        //PostAsInvoiceSalesLine_PT.VALIDATE("Unit Price",SalesLine_PT."Unit Price");
+        //PostAsInvoiceSalesLine_PT.Validate("Unit Price",SalesLine_PT."Unit Price");
         PostAsInvoiceSalesLine_PT.Validate("Line Discount %", SalesLine_PT."Line Discount %");
         PostAsInvoiceSalesLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";
         PostAsInvoiceSalesLine_PT."Source Type" := Database::"Sales Line";
@@ -487,7 +487,7 @@ codeunit 5232606 "Innercompany Posting Mgt."
 
         PostAsInvoicePurchLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";
         ;
-        //PostAsInvoicePurchLine_PT.VALIDATE("Direct Unit Cost",SalesLine_PT."Unit Price");
+        //PostAsInvoicePurchLine_PT.Validate("Direct Unit Cost",SalesLine_PT."Unit Price");
         PostAsInvoicePurchLine_PT.Validate("Line Discount %", SalesLine_PT."Line Discount %");
         PostAsInvoicePurchLine_PT."Return Reason Code" := SalesLine_PT."Return Reason Code";
         PostAsInvoicePurchLine_PT."Source Type" := Database::"Sales Line";

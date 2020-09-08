@@ -23,12 +23,14 @@ page 5079429 "Prod. BOM Variant Sub."
                 ShowCaption = false;
                 field(Type; Type)
                 {
+                    Tooltip = 'Specifies the value of the Type field.';
                     ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Model No."; "Model No.")
                 {
+                    Tooltip = 'Specifies the value of the Model No. field.';
                     ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
@@ -36,38 +38,46 @@ page 5079429 "Prod. BOM Variant Sub."
                 }
                 field("Model No. 2"; "Model No. 2")
                 {
+                    Tooltip = 'Specifies the value of the Model No. 2 field.';
                     ApplicationArea = All;
                 }
                 field("Model Variant"; "Model Variant")
                 {
+                    Tooltip = 'Specifies the value of the Model Variant field.';
                     ApplicationArea = All;
                     Caption = 'Model Variant';
                     Visible = false;
                 }
                 field("Line No."; "Line No.")
                 {
+                    Tooltip = 'Specifies the value of the Line No. field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field("Prod. BOM Line No. Base"; "Prod. BOM Line No. Base")
                 {
+                    Tooltip = 'Specifies the value of the Prod. BOM Line No. Base field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field("Model Size Run"; "Model Size Run")
                 {
+                    Tooltip = 'Specifies the value of the Model Size Run field.';
                     ApplicationArea = All;
                 }
                 field("Model Size"; "Model Size")
                 {
+                    Tooltip = 'Specifies the value of the Model Size field.';
                     ApplicationArea = All;
                 }
                 field("Model Colour"; "Model Colour")
                 {
+                    Tooltip = 'Specifies the value of the Model Colour field.';
                     ApplicationArea = All;
                 }
                 field("No."; "No.")
                 {
+                    Tooltip = 'Specifies the value of the No. field.';
                     ApplicationArea = All;
                     Lookup = true;
                     LookupPageID = "Item List";
@@ -76,119 +86,143 @@ page 5079429 "Prod. BOM Variant Sub."
                 }
                 field("No. 2"; "No. 2")
                 {
+                    Tooltip = 'Specifies the value of the No. 2 field.';
                     ApplicationArea = All;
                 }
                 field(Description; Description)
                 {
+                    Tooltip = 'Specifies the value of the Description field.';
                     ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Variant Code"; "Variant Code")
                 {
+                    Tooltip = 'Specifies the value of the Variant Code field.';
                     ApplicationArea = All;
                     Caption = 'Component Variant Code';
                     Visible = false;
                 }
                 field("Ingredient Size Run"; "Ingredient Size Run")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient Size Run field.';
                     ApplicationArea = All;
                 }
                 field("Ingredient Size"; "Ingredient Size")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient Size field.';
                     ApplicationArea = All;
                 }
                 field("Ingredient Colour"; "Ingredient Colour")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient Colour field.';
                     ApplicationArea = All;
                 }
                 field(Position; Position)
                 {
+                    Tooltip = 'Specifies the value of the Position field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field(Quantity; Quantity)
                 {
+                    Tooltip = 'Specifies the value of the Quantity field.';
                     ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Will Be Provided"; "Will Be Provided")
                 {
+                    Tooltip = 'Specifies the value of the Will Be Provided field.';
                     ApplicationArea = All;
                 }
                 field("Ingredient Vendor No."; "Ingredient Vendor No.")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient Vendor No. field.';
                     ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Ingredient Vendor Item No."; "Ingredient Vendor Item No.")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient Vendor Item No. field.';
                     ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Calculation Formula"; "Calculation Formula")
                 {
+                    Tooltip = 'Specifies the value of the Calculation Formula field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field(Length; Length)
                 {
+                    Tooltip = 'Specifies the value of the Length field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field(Width; Width)
                 {
+                    Tooltip = 'Specifies the value of the Width field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field(Depth; Depth)
                 {
+                    Tooltip = 'Specifies the value of the Depth field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field(Weight; Weight)
                 {
+                    Tooltip = 'Specifies the value of the Weight field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field("Quantity per"; "Quantity per")
                 {
+                    Tooltip = 'Specifies the value of the Quantity per field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field("Unit of Measure Code"; "Unit of Measure Code")
                 {
+                    Tooltip = 'Specifies the value of the Unit of Measure Code field.';
                     ApplicationArea = All;
                 }
                 field("Scrap %"; "Scrap %")
                 {
+                    Tooltip = 'Specifies the value of the Scrap % field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field("Routing Link Code"; "Routing Link Code")
                 {
+                    Tooltip = 'Specifies the value of the Routing Link Code field.';
                     ApplicationArea = All;
                 }
                 field("Position 2"; "Position 2")
                 {
+                    Tooltip = 'Specifies the value of the Position 2 field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field("Position 3"; "Position 3")
                 {
+                    Tooltip = 'Specifies the value of the Position 3 field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field("Starting Date"; "Starting Date")
                 {
+                    Tooltip = 'Specifies the value of the Starting Date field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field("Ending Date"; "Ending Date")
                 {
+                    Tooltip = 'Specifies the value of the Ending Date field.';
                     ApplicationArea = All;
                     Visible = false;
                 }
@@ -207,6 +241,7 @@ page 5079429 "Prod. BOM Variant Sub."
                 {
                     ApplicationArea = All;
                     Caption = 'Co&mments';
+                    Tooltip = 'Co&mments';
                     Image = ViewComments;
 
                     trigger OnAction()
@@ -218,6 +253,7 @@ page 5079429 "Prod. BOM Variant Sub."
                 {
                     ApplicationArea = All;
                     Caption = 'Where-Used';
+                    Tooltip = 'Where-Used';
                     Image = ApplicationWorksheet;
 
                     trigger OnAction()

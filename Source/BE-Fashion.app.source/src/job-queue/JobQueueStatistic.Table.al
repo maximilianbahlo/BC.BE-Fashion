@@ -331,52 +331,52 @@ table 5079231 "Job Queue Statistic"
                 JobQueueStatistic_PTT.Init();
                 JobQueueStatistic_PTT."Company Name" := Company_LT.Name;
                 JobQueueStatistic_PTT.Insert();
-                // JobQueueStatSetFields(JobQueueStatistic_PTT, JobQueueStatisticFieldNo_PTT);
+            // JobQueueStatSetFields(JobQueueStatistic_PTT, JobQueueStatisticFieldNo_PTT);
             until Company_LT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
     procedure JobQueueStatSetFields(var JobQueueStatistic_PTT: Record "Job Queue Statistic" temporary; var JobQueueStatisticFieldNo_PTT: Record "Job Queue Statistic Field No." temporary)
     var
-        // JobQueueEntry_LT: Record "Job Queue Entry";
-        // ThisFieldNo_L: Integer;
-        // FieldRef_L: FieldRef;
-        // RecRef_L: RecordRef;
+    // JobQueueEntry_LT: Record "Job Queue Entry";
+    // ThisFieldNo_L: Integer;
+    // FieldRef_L: FieldRef;
+    // RecRef_L: RecordRef;
     begin
         //BEDAV CLI 29.08.16 TODO
         /*
         IF JobQueueStatistic_PTT."Company Name" <> '' THEN
           JobQueue_LT.CHANGECOMPANY(JobQueueStatistic_PTT."Company Name");
-        IF JobQueue_LT.FINDSET THEN BEGIN
-          RecRef_L.GETTABLE(JobQueueStatistic_PTT);
+        IF JobQueue_LT.FindSet() then begin
+          RecRef_L.GetTable(JobQueueStatistic_PTT);
           REPEAT
-            IF NOT JobQueueStatisticFieldNo_PTT.GET(JobQueue_LT.Code) THEN BEGIN
+            if not JobQueueStatisticFieldNo_PTT.Get(JobQueue_LT.Code) then begin
               ThisFieldNo_L := JobQueueStatisticFieldNo_PTT.Count() + 1;
-              JobQueueStatisticFieldNo_PTT.INIT;
+              JobQueueStatisticFieldNo_PTT.Init();
               JobQueueStatisticFieldNo_PTT."Queue Code" := JobQueue_LT.Code;
               JobQueueStatisticFieldNo_PTT."Field No." := ThisFieldNo_L;
-              JobQueueStatisticFieldNo_PTT.INSERT;
+              JobQueueStatisticFieldNo_PTT.Insert();
             END ELSE
               ThisFieldNo_L := JobQueueStatisticFieldNo_PTT."Field No.";
         
             JobQueueEntry_LT.CHANGECOMPANY(JobQueueStatistic_PTT."Company Name");
             IF JobQueue_LT."Job Queue Category Filter" <> '' THEN
-              JobQueueEntry_LT.SETFILTER("Job Queue Category Code",JobQueue_LT."Job Queue Category Filter");
+              JobQueueEntry_LT.SetFilter("Job Queue Category Code",JobQueue_LT."Job Queue Category Filter");
         
-            JobQueueEntry_LT.SETRANGE(Status,JobQueueEntry_LT.Status::Ready);
-            FieldRef_L := RecRef_L.FIELD(100 + ThisFieldNo_L);  // Entry Count
+            JobQueueEntry_LT.SetRange(Status,JobQueueEntry_LT.Status::Ready);
+            FieldRef_L := RecRef_L.Field(100 + ThisFieldNo_L);  // Entry Count
             FieldRef_L.VALUE(JobQueueEntry_LT.COUNT);
         
-            JobQueueEntry_LT.SETRANGE(Status,JobQueueEntry_LT.Status::Error);
-            FieldRef_L := RecRef_L.FIELD(200 + ThisFieldNo_L);  // Error Count
+            JobQueueEntry_LT.SetRange(Status,JobQueueEntry_LT.Status::Error);
+            FieldRef_L := RecRef_L.Field(200 + ThisFieldNo_L);  // Error Count
             FieldRef_L.VALUE(JobQueueEntry_LT.COUNT);
         
-            FieldRef_L := RecRef_L.FIELD(300 + ThisFieldNo_L);  // Started
+            FieldRef_L := RecRef_L.Field(300 + ThisFieldNo_L);  // Started
             FieldRef_L.VALUE(JobQueue_LT.Started);
         
-          UNTIL JobQueue_LT.NEXT=0;
-          RecRef_L.MODIFY;
-        END;
+          until JobQueue_LT.Next()=0;
+          RecRef_L.Modify();
+        end;
         */
 
     end;

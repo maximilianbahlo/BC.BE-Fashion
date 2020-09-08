@@ -111,12 +111,12 @@ codeunit 5407529 "Customer Structure Mgt."
         /*
         CASE InactiveFilter_G OF
           InactiveFilter_G::Active:
-            Customer_PT.SETRANGE(Inactive,FALSE);
+            Customer_PT.SetRange(Inactive,FALSE);
           InactiveFilter_G::Inactive:
-            Customer_PT.SETRANGE(Inactive,TRUE);
+            Customer_PT.SetRange(Inactive,TRUE);
           InactiveFilter_G::All:
-            Customer_PT.SETRANGE(Inactive);
-        END;
+            Customer_PT.SetRange(Inactive);
+        end;
         */
 
         if CityFilter_G <> '' then
@@ -133,12 +133,12 @@ codeunit 5407529 "Customer Structure Mgt."
         /*
         CASE InactiveFilter_G OF
           InactiveFilter_G::Active:
-            Customer_PT.SETRANGE(Inactive,FALSE);
+            Customer_PT.SetRange(Inactive,FALSE);
           InactiveFilter_G::Inactive:
-            Customer_PT.SETRANGE(Inactive,TRUE);
+            Customer_PT.SetRange(Inactive,TRUE);
           InactiveFilter_G::All:
-            Customer_PT.SETRANGE(Inactive);
-        END;
+            Customer_PT.SetRange(Inactive);
+        end;
         */
 
     end;
@@ -199,7 +199,7 @@ codeunit 5407529 "Customer Structure Mgt."
     begin
         Customer_PT.Reset();
         Customer_PT.SetCurrentKey("Head Establishment", "Organization Unit No.");
-        //Customer_PT.SETRANGE("MDM Show",TRUE); wird in IsOrganizationUnitInFilter abgefiltert.
+        //Customer_PT.SetRange("MDM Show",TRUE); wird in IsOrganizationUnitInFilter abgefiltert.
         Customer_PT.SetRange("Is Organization Unit", true);
         Customer_PT.SetRange("Head Establishment", CustomerNo_P);
     end;
@@ -256,9 +256,9 @@ codeunit 5407529 "Customer Structure Mgt."
         InsertShipToAdressBufferLines(CustStructBuffer_PTT, EntryNo_P, 1, Customer_PT."No.");
 
         // Bei Fall 0 keine weiteren Zeilen - bis auf weiteres auskommentiert
-        //IF ShowCase0InSingleLine_G AND Customer_PT."Is Head Establishment" AND Customer_PT."Is Organization Unit" AND Customer_PT."Is Customer" THEN BEGIN
-        //  EXIT;
-        //END;
+        //IF ShowCase0InSingleLine_G AND Customer_PT."Is Head Establishment" AND Customer_PT."Is Organization Unit" AND Customer_PT."Is Customer" then begin
+        //  exit;
+        //end;
         //
 
         // Filter Mandantensichtbarkeit

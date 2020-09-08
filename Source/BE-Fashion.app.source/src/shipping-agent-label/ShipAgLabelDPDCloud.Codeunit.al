@@ -781,9 +781,9 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         exit('xml');
         /*
         CASE "DPD File Extension" OF
-         "DPD File Extension"::XML : EXIT('xml');
-         "DPD File Extension"::TXT : EXIT('txt');
-        END;
+         "DPD File Extension"::XML : exit('xml');
+         "DPD File Extension"::TXT : exit('txt');
+        end;
         */
     end;
 

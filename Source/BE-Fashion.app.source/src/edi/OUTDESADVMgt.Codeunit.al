@@ -779,7 +779,7 @@ codeunit 5079460 "OUT DESADV Mgt."
             VERPACLine_LT."Line No." := NextLineNo_L;
             VERPACLine_LT."Record Key" := 'VERPAC';
             VERPACLine_LT."Hierarchical ID No." := Format(NoOfVerpac_L);
-            VERPACLine_LT."No. of packages per hierarchy" := Format(NextVERPACLineNo_L); // beterna BL 31.07.2018 statt: FORMAT(NoOfVerpac_L);
+            VERPACLine_LT."No. of packages per hierarchy" := Format(NextVERPACLineNo_L); // beterna BL 31.07.2018 statt: Format(NoOfVerpac_L);
             NextVERPACLineNo_L += 1; // beterna BL 31.07.2018
             VERPACLine_LT."Packing Type" := 'PK';
             VERPACLine_LT."Total Net Weight" := EDIMgt_LC.ConvertInternalPrice(Weight_L); // beterna BL 31.07.2018 statt: PackageHeaderArchive_PT.Weight

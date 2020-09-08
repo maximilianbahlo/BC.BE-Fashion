@@ -216,9 +216,8 @@ page 5138707 "Fashion Documents"
 
                     CameraInteraction_LP.RunModal();
 
-                    if CameraInteraction_LP.GetPicture(InStream_L) then begin
+                    if CameraInteraction_LP.GetPicture(InStream_L) then
                         Media.ImportStream(InStream_L, 'Camera')
-                    end;
                 end;
             }
             action("Upload File")

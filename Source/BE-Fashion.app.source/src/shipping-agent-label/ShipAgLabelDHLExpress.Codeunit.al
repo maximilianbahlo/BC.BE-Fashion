@@ -969,9 +969,9 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
         exit('xml');
         /*
         CASE "DHL File Extension" OF
-         "DHL File Extension"::XML : EXIT('xml');
-         "DHL File Extension"::TXT : EXIT('txt');
-        END;
+         "DHL File Extension"::XML : exit('xml');
+         "DHL File Extension"::TXT : exit('txt');
+        end;
         */
     end;
 

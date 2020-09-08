@@ -293,10 +293,10 @@ codeunit 5407542 "Webshop Interface"
         VoucherExport_PX --> diese Variable wieder rein nehmen, wenn Schnittstelle benötigt wird
         // Gutscheinexportexport - Export erfolgt automatisch beim Verlassen der Funktion
         // WebshopChannel_P ist nur wichtig um zu wissen, wer die Schnittstelle aufgerufen hat, keine Auswirkung auf die Stammdaten
-        WebshopChannel_LT.GET(WebshopChannel_P);
-        IF VoucherNo_P <> '' THEN BEGIN
-          Voucher_LT.SETRANGE(Voucher_LT."Voucher No.",VoucherNo_P);
-        END;
+        WebshopChannel_LT.Get(WebshopChannel_P);
+        IF VoucherNo_P <> '' then begin
+          Voucher_LT.SetRange(Voucher_LT."Voucher No.",VoucherNo_P);
+        end;
         VoucherExport_PX.SetWebshopChannel(WebshopChannel_P);
         VoucherExport_PX.SETTABLEVIEW(Voucher_LT);
         */
@@ -323,8 +323,8 @@ codeunit 5407542 "Webshop Interface"
         if ContactNo_P <> '' then
             Contact_LT.SetRange("No.", ContactNo_P);
         // else
-            // if Incremental_P then;
-                // todo Contact_LT.SETRANGE("Sent to Webshop",FALSE);
+        // if Incremental_P then;
+        // todo Contact_LT.SetRange("Sent to Webshop",FALSE);
         ContactExport_PX.SetWebshopChannel(WebshopChannel_P);
         ContactExport_PX.SetTableView(Contact_LT);
     end;

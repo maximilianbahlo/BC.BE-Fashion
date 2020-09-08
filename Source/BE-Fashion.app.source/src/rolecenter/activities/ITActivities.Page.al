@@ -16,18 +16,22 @@ page 5407551 "IT Activities"
                 Caption = 'NAS';
                 field("Job Que Entry Ready"; "Job Que Entry Ready")
                 {
+                    Tooltip = 'Specifies the value of the Job Que Entry Ready field.';
                     ApplicationArea = All;
                 }
                 field("Job Que Entry In Process"; "Job Que Entry In Process")
                 {
+                    Tooltip = 'Specifies the value of the Job Que Entry In Process field.';
                     ApplicationArea = All;
                 }
                 field("Job Que Entry On Hold"; "Job Que Entry On Hold")
                 {
+                    Tooltip = 'Specifies the value of the Job Que Entry On Hold field.';
                     ApplicationArea = All;
                 }
                 field("Job Que Entry Error"; "Job Que Entry Error")
                 {
+                    Tooltip = 'Specifies the value of the Job Que Entry Error field.';
                     ApplicationArea = All;
                 }
             }
@@ -36,6 +40,7 @@ page 5407551 "IT Activities"
                 Caption = 'General';
                 field("Active Sessions"; "Active Sessions")
                 {
+                    Tooltip = 'Specifies the value of the Active Sessions field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Active Session List";
                     LookupPageID = "Active Session List";
@@ -46,24 +51,28 @@ page 5407551 "IT Activities"
                 Caption = 'E-Mail';
                 field("No. of Open EMail Invoiced"; "No. of Open EMail Invoiced")
                 {
+                    Tooltip = 'Specifies the value of the No. of Open EMail Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageID = "E - Mail Document Entries";
                     LookupPageID = "E - Mail Document Entries";
                 }
                 field("No. of Open EMail Credit Memo"; "No. of Open EMail Credit Memo")
                 {
+                    Tooltip = 'Specifies the value of the No. of Open EMail Credit Memo field.';
                     ApplicationArea = All;
                     DrillDownPageID = "E - Mail Document Entries";
                     LookupPageID = "E - Mail Document Entries";
                 }
                 field("No. of Errors EMail Invoiced"; "No. of Errors EMail Invoiced")
                 {
+                    Tooltip = 'Specifies the value of the No. of Errors EMail Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageID = "E - Mail Document Entries";
                     LookupPageID = "E - Mail Document Entries";
                 }
                 field("No. of Errors EMail CrMemo"; "No. of Errors EMail CrMemo")
                 {
+                    Tooltip = 'Specifies the value of the No. of Errors EMail CrMemo field.';
                     ApplicationArea = All;
                     DrillDownPageID = "E - Mail Document Entries";
                     LookupPageID = "E - Mail Document Entries";

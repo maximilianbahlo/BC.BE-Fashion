@@ -9,10 +9,9 @@ codeunit 5407802 T_18_Customer_EH
     var
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
     begin
-        if RunTrigger then begin
+        if RunTrigger then
             // [customer-block] Set default customer block reason.
             CustomerBlockReasonMgt_LC.SetDefaultCustomerBlockReasonOnCustomer(Rec, RunTrigger);
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Customer, 'OnAfterValidateEvent', 'Customer Block Reason Code', false, false)]

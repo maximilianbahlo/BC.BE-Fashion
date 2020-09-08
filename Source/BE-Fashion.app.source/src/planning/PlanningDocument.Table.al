@@ -83,7 +83,7 @@ table 5138642 "Planning Document"
                     exit;
 
                 if ("Start Date" = 0D) or ("End Date" = 0D) then
-                    //ERROR(Text001_L);
+                    //Error(Text001_L);
                     exit;
 
                 if PlanType_LT.Get("Planning Type") then begin
@@ -410,10 +410,10 @@ table 5138642 "Planning Document"
                 if ("Planning Document Created" = 0DT) and
                    ("Planning Season" <> '') then
                     if Season_LT.Get("Planning Season") then begin
-                        //IF ("Start Date" = 0D) AND ("End Date" = 0D) THEN BEGIN  //### wenn Start-/Endedatum leer, dann von Saison übernehmen
+                        //IF ("Start Date" = 0D) AND ("End Date" = 0D) then begin  //### wenn Start-/Endedatum leer, dann von Saison übernehmen
                         Validate("Start Date", Season_LT."Starting Date");
                         Validate("End Date", Season_LT."End Date");
-                        //END;
+                        //end;
                         if Season2_LT.Get(Season_LT."Season To Compare") then
                             if "Comparing Season" = '' then
                                 Validate("Comparing Season", Season2_LT.Code);

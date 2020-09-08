@@ -576,7 +576,7 @@ codeunit 5138633 "Planning Document Mgt."
         CreatingPlanningDocumentLbl: Label 'Creating planning document';
         LevelLbl: Label 'Level %1', Comment = '%1';
         LevelHasNoActiveElementsErr: Label 'Level %1 has no active elements.', Comment = '%1';
-        ProgressTxt: Label '#1####################\#2####################\@3@@@@@@@@@@@@@@@@@@@@\@4@@@@@@@@@@@@@@@@@@@@';
+        ProgressTxt: Label '#1####################\#2####################\@3@@@@@@@@@@@@@@@@@@@@\@4@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2 %3 %4';
     begin
         //### Datumstabelle anlegen
         CreateRefDateTab(PlanDoc_PT);
@@ -1189,7 +1189,7 @@ codeunit 5138633 "Planning Document Mgt."
         //### Vergleich mit Planwert-Cube
         PlanView1_LT.SetRange("To Update (Plan)", false);
         PlanView1_LT.SetFilter("Timestamp Planning Values", '<%1', PlanDoc_LT."Timestamp Planning Values");
-        //PlanView1_LT.SETRANGE(Fixed, FALSE);
+        //PlanView1_LT.SetRange(Fixed, FALSE);
 
         if not PlanView1_LT.IsEmpty() then begin   //### veraltete Viewdaten gefunden (Gesamtbeleg)
             PlanView1_LT.FindFirst();
@@ -1199,7 +1199,7 @@ codeunit 5138633 "Planning Document Mgt."
             //IF (PlanDoc_LT."Document Type" = PlanDoc_LT."Document Type"::"Control Document") AND
             //   PlanFunctions_LC.CheckActualLine(PlanDoc_LT, PlanView1_LT.Date) AND
             //   (PlanView1_LT.Date <> 0D) THEN
-            //  EXIT;
+            //  exit;
 
             PlanDocLevel_LT.Reset();
             //### befinden sich veraltete Daten in unserer Ebene? (Views mit Datum älter als Ebenendatum)
@@ -1244,7 +1244,7 @@ codeunit 5138633 "Planning Document Mgt."
                                 mcounter2_L := 0;
                                 repeat
                                     //IF i_L MOD (10 * counter_L) = 0 THEN   // bei jeweils 10%
-                                    //  Window_L.UPDATE(1, i_L DIV counter_L * 100);
+                                    //  Window_L.Update(1, i_L DIV counter_L * 100);
 
                                     Window_L.Update(1, Round(i_L / counter_L * 9999, 1));
 
@@ -1604,7 +1604,7 @@ codeunit 5138633 "Planning Document Mgt."
                 //### Bestände separat, da auf Monatsebene nur letzter Monat:
                 //### Endbestand:
                 if updatefromdatelevel_L and (PlanView2_LT.Date = 0D) then
-                    //PlanStat_LT.SETRANGE(DateFilter, DateFilterInv_L);
+                    //PlanStat_LT.SetRange(DateFilter, DateFilterInv_L);
                     PlanStat_LT.SetFilter(DateFilter, '<=%1', DateFilterInv_L)
                 else
                     PlanStat_LT.SetFilter(DateFilter, '<=%1', PlanView2_LT.Date);

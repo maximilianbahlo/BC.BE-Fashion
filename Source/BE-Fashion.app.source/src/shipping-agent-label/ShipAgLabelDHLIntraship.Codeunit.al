@@ -699,9 +699,9 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         exit('xml');
         /*
         CASE "DHL File Extension" OF
-         "DHL File Extension"::XML : EXIT('xml');
-         "DHL File Extension"::TXT : EXIT('txt');
-        END;
+         "DHL File Extension"::XML : exit('xml');
+         "DHL File Extension"::TXT : exit('txt');
+        end;
         */
     end;
 
@@ -790,7 +790,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
 
     local procedure SetAttrib(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NewAttribute_P: Text[250])
     var
-        MaxAttributesErr: Label 'A maximum %1 attributes can be stored per node.\\ Node %2 \Attribute %3', Comment = '%1';
+        MaxAttributesErr: Label 'A maximum %1 attributes can be stored per node.\\ Node %2 \Attribute %3', Comment = '%1 %2 %3';
     begin
         case Buffer_PTT."Attribute Count" of
             0:

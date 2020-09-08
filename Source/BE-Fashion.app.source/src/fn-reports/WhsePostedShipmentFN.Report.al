@@ -871,22 +871,22 @@ report 5079413 "Whse. - Posted Shipment FN"
                 //...beterna LS 21.06.2018 statt:
                 // FormatAddress_GC.PostedWhseShipmentAddr_FN(ShipToAddr_G,"Posted Whse. Shipment Header");
                 //
-                // IF ShipmentMethod_GT.GET("Shipment Method Code") THEN
+                // IF ShipmentMethod_GT.Get("Shipment Method Code") THEN
                 //  ShipmentMethodCaption_G := ShipmentMethodLbl
                 // ELSE BEGIN
-                //  CLEAR(ShipmentMethod_GT);
-                //  CLEAR(ShipmentMethodCaption_G);
-                // END;
+                //  Clear(ShipmentMethod_GT);
+                //  Clear(ShipmentMethodCaption_G);
+                // end;
                 //
-                // IF PrintPrices_G THEN BEGIN
+                // IF PrintPrices_G then begin
                 //  UnitPriceCaption_G := PriceLbl;
                 //  SuggestedUnitPriceCaption_G := SuggRetPriceLbl;
                 //  TotalAmountCaption_G := TotalValueLbl;
-                // END ELSE BEGIN
-                //  CLEAR(UnitPriceCaption_G);
-                //  CLEAR(SuggestedUnitPriceCaption_G);
-                //  CLEAR(TotalAmountCaption_G);
-                // END;
+                // end else begin
+                //  Clear(UnitPriceCaption_G);
+                //  Clear(SuggestedUnitPriceCaption_G);
+                //  Clear(TotalAmountCaption_G);
+                // end;
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();

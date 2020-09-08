@@ -133,7 +133,7 @@ table 5407831 "Purchase Component Line"
         field(16; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("Colour Code")));
             Caption = 'Colour Description';
             Editable = false;
@@ -616,11 +616,11 @@ table 5407831 "Purchase Component Line"
     begin
         // beterna CLI 16.04.2019...
         // statt:
-        // IF "Quantity Provided" > "Consumed Quantity" THEN BEGIN
+        // IF "Quantity Provided" > "Consumed Quantity" then begin
         //  "Outstanding Quantity" := Quantity - "Quantity Provided" - "Canceled Qty. to Provide";
-        // END ELSE BEGIN
+        // end else begin
         //  "Outstanding Quantity" := Quantity - "Consumed Quantity" - "Canceled Qty. to Provide";
-        // END;
+        // end;
         if "Quantity Provided" > "Consumed Quantity" then
             "Outstanding Quantity" := Quantity - "Quantity Provided"
         else

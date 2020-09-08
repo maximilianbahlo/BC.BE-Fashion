@@ -48,7 +48,7 @@ codeunit 5138667 "Warehouse Entry Functions"
         // Fashion WHS...
         WhseEntry1_LT.Reset();
         // Faschion YB 25.11.16 ...
-        // statt ..  WhseEntry1_LT.SETCURRENTKEY("Item No.","Bin Code","Variant Code","Location Code","Unit of Measure Code",Positive,Open);
+        // statt ..  WhseEntry1_LT.SetCurrentKey("Item No.","Bin Code","Variant Code","Location Code","Unit of Measure Code",Positive,Open);
         WhseEntry1_LT.SetCurrentKey("Location Code", "Bin Code", "Item No.", "Variant Code", Open);
         //.. Faschion YB 25.11.16
         WhseEntry1_LT.SetRange(Open, true);

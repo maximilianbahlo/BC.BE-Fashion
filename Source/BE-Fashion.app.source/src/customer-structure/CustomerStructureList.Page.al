@@ -467,7 +467,7 @@ page 5407529 "Customer Structure List"
             //     begin
             //         //TODo
             //         /*
-            //         Customer_LT.GET("Customer No.");
+            //         Customer_LT.Get("Customer No.");
             //         CopyCustomer_LR.SetSourceCustomer(Customer_LT);
             //         CopyCustomer_LR.RUNMODAL;
             //         */
@@ -503,7 +503,7 @@ page 5407529 "Customer Structure List"
                     DialogMgt_LC: Codeunit "Dialog Mgt.";
                 begin
                     //Customer Structure Buffer
-                    //CurrPage.SETSELECTIONFILTER()
+                    //CurrPage.SetSelectionFilter()
                     if FindSet() then begin
                         DialogMgt_LC.OpenDialog(Rec.Count(), Rec.TableCaption());
                         repeat

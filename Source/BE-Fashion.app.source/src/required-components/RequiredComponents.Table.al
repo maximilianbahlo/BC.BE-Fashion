@@ -665,20 +665,20 @@ table 5138710 "Required Components"
         LT_Item.Reset();
         if Kreditor_G <> '' then begin
             // beterna CLI 09.12.2018...
-            //LT_Item.SETCURRENTKEY(Ingredient,"Vendor No.","Item Category Code","Product Group Code");
+            //LT_Item.SetCurrentKey(Ingredient,"Vendor No.","Item Category Code","Product Group Code");
             LT_Item.SetCurrentKey(Ingredient, "Vendor No.", "Item Category Code");
             // ...beterna CLI 09.12.2018
             LT_Item.SetFilter("Vendor No.", Kreditor_G);
         end else
             // beterna CLI 09.12.2018...
-            //LT_Item.SETCURRENTKEY(Ingredient,"Item Category Code","Product Group Code");
+            //LT_Item.SetCurrentKey(Ingredient,"Item Category Code","Product Group Code");
             LT_Item.SetCurrentKey(Ingredient, "Item Category Code");
         // ...beterna CLI 09.12.2018
         if ItemCat_G <> '' then
             LT_Item.SetFilter("Item Category Code", ItemCat_G);
         // beterna CLI 09.12.2018...
         // IF ProductGroup_G <> '' THEN
-        //  LT_Item.SETFILTER("Product Group Code",ProductGroup_G);
+        //  LT_Item.SetFilter("Product Group Code",ProductGroup_G);
         // ..beterna CLI 09.12.2018
 
         LT_Item.SetRange(Ingredient, true);

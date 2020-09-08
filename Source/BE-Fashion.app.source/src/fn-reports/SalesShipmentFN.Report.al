@@ -1323,7 +1323,7 @@ report 5079402 "Sales - Shipment FN"
                 FormatAddressFields("Sales Shipment Header");
                 FormatDocumentFields("Sales Shipment Header");
                 //...beterna LS 21.06.2018 statt:
-                // IF RespCenter.GET("Responsibility Center") THEN BEGIN
+                // IF RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
@@ -1333,13 +1333,13 @@ report 5079402 "Sales - Shipment FN"
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
                 //beterna LS 21.06.2018
-                // IF "Salesperson Code" = '' THEN BEGIN
-                //  SalesPurchPerson.INIT;
+                // IF "Salesperson Code" = '' then begin
+                //  SalesPurchPerson.Init();
                 //  SalesPersonText := '';
-                // END ELSE BEGIN
-                //  SalesPurchPerson.GET("Salesperson Code");
+                // end else begin
+                //  SalesPurchPerson.Get("Salesperson Code");
                 //  SalesPersonText := Text000;
-                // END;
+                // end;
                 // IF "Your Reference" = '' THEN
                 //  ReferenceText := ''
                 // ELSE
@@ -1553,18 +1553,18 @@ report 5079402 "Sales - Shipment FN"
         //      BEGIN
         //        CompanyInfo3.GET;
         //        CompanyInfo3.CALCFIELDS(Picture);
-        //      END;
+        //      end;
         //    SalesSetup."Logo Position on Documents"::Center:
         //      BEGIN
         //        CompanyInfo1.GET;
         //        CompanyInfo1.CALCFIELDS(Picture);
-        //      END;
+        //      end;
         //    SalesSetup."Logo Position on Documents"::Right:
         //      BEGIN
         //        CompanyInfo2.GET;
         //        CompanyInfo2.CALCFIELDS(Picture);
-        //      END;
-        // END;
+        //      end;
+        // end;
         // ... FN TB 17.07.14
     end;
 

@@ -189,9 +189,7 @@ codeunit 5232724 "Fashion Document Mgt."
                         end;
                     end;
                 Database::"Colours Assigned":
-                    begin
-                        DeleteMediaOnColoursAssigned(FashionDocument_PT);
-                    end;
+                    DeleteMediaOnColoursAssigned(FashionDocument_PT);
             end;
     end;
 

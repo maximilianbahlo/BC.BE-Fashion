@@ -744,14 +744,13 @@ page 5079314 "Availability Information"
     [Scope('OnPrem')]
     procedure UpdateSizeCaptions(var SizeCaptions_P: array[40] of Code[30]; AvailMatrixLine_PT: Record "Availability Matrix Line")
     var
-        I_L: Integer;
         RecRef_L: RecordRef;
+        I_L: Integer;
     begin
         Clear(SizeCaptions_P);
-        RecRef_L.GETTABLE(AvailMatrixLine_PT);
-        for I_L := 1 to 40 do begin
-            SizeCaptions_P[I_L] := '11,' + CONVERTSTR(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + FORMAT(I_L) + ',' + FORMAT(RecRef_L.FIELD(199 + I_L));
-        end;
+        RecRef_L.GetTable(AvailMatrixLine_PT);
+        for I_L := 1 to 40 do
+            SizeCaptions_P[I_L] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(199 + I_L));
     end;
 
     [Scope('OnPrem')]

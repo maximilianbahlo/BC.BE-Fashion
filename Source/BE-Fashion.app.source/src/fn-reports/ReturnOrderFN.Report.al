@@ -511,17 +511,17 @@ report 5079321 "Return Order FN"
                         Clear(TempBlob_GC);
                         TempTenantMedia_GTT.Reset();
                         TempTenantMedia_GTT.DeleteAll();
-                        IF "Purchase Line".Type = "Purchase Line".Type::Item THEN BEGIN
-                            Item_GT.GET("Purchase Line"."No.");
-                            IF PrintItemPicture_G THEN BEGIN
-                                RecRef_LTR.GETTABLE(Item_GT);
+                        IF "Purchase Line".Type = "Purchase Line".Type::Item then begin
+                            Item_GT.Get("Purchase Line"."No.");
+                            IF PrintItemPicture_G then begin
+                                RecRef_LTR.GetTable(Item_GT);
                                 if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
                                     TempBlob_GC.CreateInStream(InStream_L);
                                     TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
                                     CopyStream(OutStream_L, InStream_L);
                                 end;
-                            END;
-                        END;
+                            end;
+                        end;
                         // ... FN TB 12.08.14
 
                         if SizesAssigned_LT.Get("Purchase Line"."Size Run", "Purchase Line".Size) then
@@ -556,7 +556,7 @@ report 5079321 "Return Order FN"
 
                     trigger OnPostDataItem()
                     begin
-                        //PurchLine.DELETEALL; FN TB: wird schon vor Zeilenaufbaufunktion gemacht
+                        //PurchLine.DeleteAll(); FN TB: wird schon vor Zeilenaufbaufunktion gemacht
                     end;
 
                     trigger OnPreDataItem()
@@ -1111,7 +1111,7 @@ report 5079321 "Return Order FN"
                             //BEDAV HW 09.09.16...
 
                             If PrintItemPicture_G then begin
-                                RecRef_LTR.GETTABLE(Item_GT);
+                                RecRef_LTR.GetTable(Item_GT);
                                 if FashionDocumentMgt_LC.GetPictureForRecord(TempBlob_GC, RecRef_LTR) then begin
                                     TempBlob_GC.CreateInStream(InStream_L);
                                     TempTenantMedia_GTT.Content.CreateOutStream(OutStream_L);
@@ -1687,7 +1687,7 @@ report 5079321 "Return Order FN"
         TotalInclVatLbl: Label 'Total %1 Incl. VAT', Comment = '%1';
         CopyLbl: Label 'COPY';
         ReturnOrderLbl: Label 'Return Order %1', Comment = '%1';
-        PageLbl: Label 'Page %1';
+        PageLbl: Label 'Page %1', Comment = '%1';
         TotalExclVatLbl: Label 'Total %1 Excl. VAT', Comment = '%1';
         VatAmountSpecificationLbl: Label 'VAT Amount Specification in ';
         LocalCurrencyLbl: Label 'Local Currency';

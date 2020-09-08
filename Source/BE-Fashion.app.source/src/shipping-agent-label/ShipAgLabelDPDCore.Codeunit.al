@@ -587,13 +587,13 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         end;
 
         /*
-        IF SalHeader_GTT."To Email" <> '' THEN BEGIN
+        IF SalHeader_GTT."To Email" <> '' then begin
           StartNode(Buffer_PTT,'personalDeliveryNotification');
           ValueNode(Buffer_PTT,'channel' ,'1');
           ValueNode(Buffer_PTT,'value'   ,SalHeader_GTT."To Email");
           ValueNode(Buffer_PTT,'language','DE');
           EndinNode(Buffer_PTT,'personalDeliveryNotification');
-        END;
+        end;
         */
 
         if SalHeader_GTT."To Email" <> '' then begin    // 2 = non-delivery + 4 = delivery + 16 = out for delivery
@@ -1105,9 +1105,9 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         exit('xml');
         /*
         CASE "DPD File Extension" OF
-         "DPD File Extension"::XML : EXIT('xml');
-         "DPD File Extension"::TXT : EXIT('txt');
-        END;
+         "DPD File Extension"::XML : exit('xml');
+         "DPD File Extension"::TXT : exit('txt');
+        end;
         */
     end;
 

@@ -71,7 +71,7 @@ codeunit 5407710 "Job Queue Entry Cockpit Mgt."
     var
         JobQueueEntryCockpitMgt_LC: Codeunit "Job Queue Entry Cockpit Mgt.";
     begin
-        // JobQueueEntryCockpit_PT.RESET;
+        // JobQueueEntryCockpit_PT.Reset();
         if JobQueueEntryCockpit_PT.FindSet() then
             repeat
                 SetStatus(JobQueueEntryCockpit_PT, NewStatus);

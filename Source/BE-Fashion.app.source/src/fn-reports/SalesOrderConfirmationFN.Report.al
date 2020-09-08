@@ -776,7 +776,7 @@ report 5079400 "Sales - Order Confirmation FN"
 
                     trigger OnPostDataItem()
                     begin
-                        //SalesLine.DELETEALL; FN TB 20.05.14, wird schon vor neuem befüllen gemacht
+                        //SalesLine.DeleteAll(); FN TB 20.05.14, wird schon vor neuem befüllen gemacht
                     end;
 
                     trigger OnPreDataItem()
@@ -2088,7 +2088,7 @@ report 5079400 "Sales - Order Confirmation FN"
                 FormatDocumentFields("Sales Header");
 
                 //...beterna LS 15.06.2018 statt:
-                // IF RespCenter.GET("Responsibility Center") THEN BEGIN
+                // IF RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
@@ -2099,20 +2099,20 @@ report 5079400 "Sales - Order Confirmation FN"
 
                 //beterna LS 15.06.2018
                 //beterna LS 11.06.2018...
-                // CLEAR(SalesPurchPerson);
+                // Clear(SalesPurchPerson);
                 // SalesPersonText := '';
                 //
-                // IF ("Salesperson Code" <> '') AND SalesPurchPerson.GET("Salesperson Code") THEN
+                // IF ("Salesperson Code" <> '') AND SalesPurchPerson.Get("Salesperson Code") THEN
                 //  SalesPersonText := Text000;
                 //...beterna LS 11.06.2018 statt:
 
-                // IF "Salesperson Code" = '' THEN BEGIN
-                //  CLEAR(SalesPurchPerson);
+                // IF "Salesperson Code" = '' then begin
+                //  Clear(SalesPurchPerson);
                 //  SalesPersonText := '';
-                // END ELSE BEGIN
-                //  SalesPurchPerson.GET("Salesperson Code");
+                // end else begin
+                //  SalesPurchPerson.Get("Salesperson Code");
                 //  SalesPersonText := Text000;
-                // END;
+                // end;
 
                 // IF "Your Reference" = '' THEN
                 //  ReferenceText := ''
@@ -2131,50 +2131,50 @@ report 5079400 "Sales - Order Confirmation FN"
                 //  VATNoText := VatRegistrationNoLbl;
                 //  //... FN CLI 15.03.18
                 //
-                // IF "Currency Code" = '' THEN BEGIN
-                //  GLSetup.TESTFIELD("LCY Code");
+                // IF "Currency Code" = '' then begin
+                //  GLSetup.TestField("LCY Code");
                 //  TotalText := STRSUBSTNO(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := STRSUBSTNO(Text002,GLSetup."LCY Code");
                 //  TotalExclVATText := STRSUBSTNO(Text006,GLSetup."LCY Code");
                 //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 22.05.14
-                // END ELSE BEGIN
+                // end else begin
                 //  TotalText := STRSUBSTNO(Text001,"Currency Code");
                 //  TotalInclVATText := STRSUBSTNO(Text002,"Currency Code");
                 //  TotalExclVATText := STRSUBSTNO(Text006,"Currency Code");
                 //  CurrencyCode_G := "Currency Code"; // FN TB 22.05.14
-                // END;
+                // end;
                 //
                 // FormatAddr.SalesHeaderBillTo(CustAddr,"Sales Header");
                 //
                 // IF "Payment Terms Code" = '' THEN
-                //  PaymentTerms.INIT
+                //  PaymentTerms.Init()
                 // ELSE BEGIN
-                //  PaymentTerms.GET("Payment Terms Code");
+                //  PaymentTerms.Get("Payment Terms Code");
                 //  PaymentTerms.TranslateDescription(PaymentTerms,"Language Code");
-                // END;
+                // end;
                 //
                 // IF "Prepmt. Payment Terms Code" = '' THEN
-                //  PrepmtPaymentTerms.INIT
+                //  PrepmtPaymentTerms.Init()
                 // ELSE BEGIN
-                //  PrepmtPaymentTerms.GET("Prepmt. Payment Terms Code");
+                //  PrepmtPaymentTerms.Get("Prepmt. Payment Terms Code");
                 //  PrepmtPaymentTerms.TranslateDescription(PrepmtPaymentTerms,"Language Code");
-                // END;
+                // end;
                 //
                 //beterna LS 11.06.2018...
                 //  IF "Shipment Method Code" = '' THEN
-                //   ShipmentMethod.INIT
-                //  ELSE IF ShipmentMethod.GET("Shipment Method Code") THEN
+                //   ShipmentMethod.Init()
+                //  ELSE IF ShipmentMethod.Get("Shipment Method Code") THEN
                 //   ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code")
                 //  ELSE
-                //   ShipmentMethod.INIT;
+                //   ShipmentMethod.Init();
                 //...beterna LS 11.06.2018 statt:
 
                 // IF "Shipment Method Code" = '' THEN
-                //  ShipmentMethod.INIT
+                //  ShipmentMethod.Init()
                 // ELSE BEGIN
-                //  ShipmentMethod.GET("Shipment Method Code");
+                //  ShipmentMethod.Get("Shipment Method Code");
                 //  ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code");
-                // END;
+                // end;
                 //
                 // FormatAddr.SalesHeaderShipTo(ShipToAddr,CustAddr,"Sales Header"); //BEDAV HW 12.09.16 +CustAddr
                 // ShowShippingAddr := "Sell-to Customer No." <> "Bill-to Customer No.";
@@ -2205,7 +2205,7 @@ report 5079400 "Sales - Order Confirmation FN"
                 // IF "External Document No." <> '' THEN
                 //  ExternalDocumentNoCaption_G := ExtDocNoLbl
                 // ELSE
-                //  CLEAR(ExternalDocumentNoCaption_G);
+                //  Clear(ExternalDocumentNoCaption_G);
 
                 // aus CopyLoop OnAfterGetRecord verschoben ...
                 Clear(SalesLine);
@@ -2470,18 +2470,18 @@ report 5079400 "Sales - Order Confirmation FN"
         //    SalesSetup."Logo Position on Documents"::Left:
         //      BEGIN
         //        CompanyInfo.CALCFIELDS(Picture);
-        //      END;
+        //      end;
         //    SalesSetup."Logo Position on Documents"::Center:
         //      BEGIN
         //        CompanyInfo1.GET;
         //        CompanyInfo1.CALCFIELDS(Picture);
-        //      END;
+        //      end;
         //    SalesSetup."Logo Position on Documents"::Right:
         //      BEGIN
         //        CompanyInfo2.GET;
         //        CompanyInfo2.CALCFIELDS(Picture);
-        //      END;
-        //  END;
+        //      end;
+        //  end;
         // ... FN TB 20.05.14
     end;
 

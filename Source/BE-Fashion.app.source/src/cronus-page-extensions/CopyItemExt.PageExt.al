@@ -9,10 +9,12 @@ pageextension 5079252 "Copy Item Ext" extends "Copy Item"
             field("Copy selected variants"; "Copy selected variants")
             {
                 ApplicationArea = All;
+                ToolTip = 'Specifies the Copy selected variants.';
             }
             field("Copy only colours"; "Copy only colours")
             {
                 ApplicationArea = All;
+                ToolTip = 'Specifies the Copy only colours.';
             }
         }
         addlast(General)
@@ -20,6 +22,7 @@ pageextension 5079252 "Copy Item Ext" extends "Copy Item"
             field("Copy fashion docs"; "Copy fashion docs")
             {
                 ApplicationArea = All;
+                ToolTip = 'Specifies the Copy fashion docs.';
             }
         }
         addafter(Extended)

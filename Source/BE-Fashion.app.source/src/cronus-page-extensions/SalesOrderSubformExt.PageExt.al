@@ -347,7 +347,7 @@ pageextension 5079401 "Sales Order Subform Ext" extends "Sales Order Subform"
         CurrPage.SetSelectionFilter(SalesLine_LT);
 
         //IF ManualCommissionChange_LP.RUNMODAL <> Action::OK THEN
-        //  EXIT;
+        //  exit;
 
         if (not Evaluate(CommissionValue_L, InputDialog(StrSubstNo(EnterNewCommissionValueTxt, SalesLine_LT.Count())))) and
            (CommissionValue_L <= 0)
@@ -398,7 +398,7 @@ pageextension 5079401 "Sales Order Subform Ext" extends "Sales Order Subform"
     var
         InputDia: Dialog;
         // InputDefaultText: Text[250];
-        InputConstTxt: Label '#1########';
+        InputConstTxt: Label '#1########', Comment = '%1';
     begin
         RetVal := '';
         InputDia.Open(LabelCaption + InputConstTxt, RetVal);

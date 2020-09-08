@@ -12,7 +12,6 @@ codeunit 5079424 "Document Mailing Functions"
     var
         ReportAsPdfFileNameMsg: Label 'Sales %1 %2.pdf', Comment = '%1 = Document Type %2 = Invoice No.';
         EmailSubjectCapTxt: Label '%1 - %2 %3', Comment = '%1 = Customer Name. %2 = Document Type %3 = Invoice No.';
-        MailSystemReturnedErrorErr: Label 'The mail system returned the following error: "%1".', Comment = '%1=an error message';
 
     [Scope('OnPrem')]
     procedure EmailFileFromPurchHeader_FN(PurchHeader_PT: Record "Purchase Header"; AttachmentFilePath_P: Text[250])
@@ -64,7 +63,7 @@ codeunit 5079424 "Document Mailing Functions"
         LR_L: Char;
         FF_L: Char;
         TextendedText_L: Text;
-        ReportAsPdfFileNameTxt: Label '%1 %2.pdf';
+        ReportAsPdfFileNameTxt: Label '%1 %2.pdf', Comment = '%1 %2';
     begin
         // Fashion BEDAV SF 23.03.16 Automatisches Senden von E-Mails (aktuell geb. Rechnung / geb. Gutschrift
         AttachmentFileName := StrSubstNo(ReportAsPdfFileNameTxt, EmailDocType_P, DocumentNo_P);
@@ -89,17 +88,6 @@ codeunit 5079424 "Document Mailing Functions"
         TempEmailItem.SetBodyText(TextendedText_L);
         TempEmailItem.Send(true);
 
-    end;
-
-    [Scope('OnPrem')]
-    procedure SendWithNoError_FN(): Text
-    var
-        SMTPMail_LC: Codeunit "SMTP Mail";
-    begin
-        // beterna CLI 18.03.19
-        // Fashion NOT
-        if not SMTPMail_LC.Send() then
-            exit(StrSubstNo(MailSystemReturnedErrorErr, SMTPMail_LC.GetLastSendMailErrorText()));
     end;
 }
 

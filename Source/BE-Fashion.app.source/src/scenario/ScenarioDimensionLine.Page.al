@@ -235,18 +235,18 @@ page 5138656 "Scenario Dimension Line"
         WeightTotal_L: Decimal;
     begin
         /*
-        CurrForm.SETSELECTIONFILTER(Rec);
-        MARKEDONLY(TRUE);
-        MESSAGE('markiert: \%1', COUNT);
-        MARKEDONLY(FALSE);
-        CLEARMARKS;
+        CurrForm.SetSelectionFilter(Rec);
+        MarkedOnly(true);
+        Message('markiert: \%1', COUNT);
+        MarkedOnly(false);
+        ClearMarks();
         */
 
         ScenarioDimensionLine_LT.Reset();
         CurrPage.SetSelectionFilter(ScenarioDimensionLine_LT);
         ScenarioDimensionLine_LT.CopyFilters(Rec);
         ScenarioDimensionLine_LT.MarkedOnly(true);
-        //MESSAGE('markiert: \%1', ScenarioDimensionLine_LT.COUNT);
+        //Message('markiert: \%1', ScenarioDimensionLine_LT.COUNT);
 
         ScenarioDimensionLine_LT.SetRange(Active, false);
         if ScenarioDimensionLine_LT.IsEmpty() then begin

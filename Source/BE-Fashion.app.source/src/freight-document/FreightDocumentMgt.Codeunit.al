@@ -364,8 +364,8 @@ codeunit 5407716 "Freight Document Mgt."
     [Scope('OnPrem')]
     procedure UnReleaseDocument(var FreightDocumentHeader_PT: Record "Freight Document Header"; Confirm_P: Boolean)
     var
-        UnreleaseDocumentQst: Label 'Do you want to unrelease the Documentt %1?\Continue?';
-        CancelledByUserErr: Label 'Canceld by User.';
+        UnreleaseDocumentQst: Label 'Do you want to unrelease the Document %1?\Continue?', Comment = '%1';
+        CancelledByUserErr: Label 'Cancelled by User.';
     begin
         if FreightDocumentHeader_PT.Status = FreightDocumentHeader_PT.Status::Open then
             exit;

@@ -23,24 +23,28 @@ page 5079336 "Prod. BOM Colour Matrix"
                 Caption = 'General';
                 field("Prod. Bom Header No."; ProdBomHeader_GT."No.")
                 {
+                    Tooltip = 'Specifies the value of the Prod. Bom Header No. field.';
                     ApplicationArea = All;
                     Caption = ' BOM No.';
                     Editable = false;
                 }
                 field("Model No."; ProdBomHeader_GT."Model No.")
                 {
+                    Tooltip = 'Specifies the value of the Model No. field.';
                     ApplicationArea = All;
                     Caption = 'Modell No.';
                     Editable = false;
                 }
                 field("Model No. 2"; ProdBomHeader_GT."Model No. 2")
                 {
+                    Tooltip = 'Specifies the value of the Model No. 2 field.';
                     ApplicationArea = All;
                     Caption = 'Modell No.';
                     Editable = false;
                 }
                 field("Item Description"; ProdBomHeader_GT.Description)
                 {
+                    Tooltip = 'Specifies the value of the Item Description field.';
                     ApplicationArea = All;
                     Caption = 'Item Description';
                     Editable = false;
@@ -52,26 +56,31 @@ page 5079336 "Prod. BOM Colour Matrix"
                 ShowCaption = false;
                 field("No."; "No.")
                 {
+                    Tooltip = 'Specifies the value of the No. field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field("No. 2"; "No. 2")
                 {
+                    Tooltip = 'Specifies the value of the No. 2 field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field(Description; Description)
                 {
+                    Tooltip = 'Specifies the value of the Description field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field("Unit of Measure Code"; "Unit of Measure Code")
                 {
+                    Tooltip = 'Specifies the value of the Unit of Measure Code field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field(Column1; MATRIX_CellData[1] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column1 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[1];
                     Editable = MATRIX_CellEditable1;
@@ -89,6 +98,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column2; MATRIX_CellData[2] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column2 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[2];
                     Editable = MATRIX_CellEditable2;
@@ -106,6 +116,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column3; MATRIX_CellData[3] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column3 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[3];
                     Editable = MATRIX_CellEditable3;
@@ -123,6 +134,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column4; MATRIX_CellData[4] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column4 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[4];
                     Editable = MATRIX_CellEditable4;
@@ -140,6 +152,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column5; MATRIX_CellData[5] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column5 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[5];
                     Editable = MATRIX_CellEditable5;
@@ -157,6 +170,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column6; MATRIX_CellData[6] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column6 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[6];
                     Editable = MATRIX_CellEditable6;
@@ -174,6 +188,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column7; MATRIX_CellData[7] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column7 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[7];
                     Editable = MATRIX_CellEditable7;
@@ -191,6 +206,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column8; MATRIX_CellData[8] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column8 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[8];
                     Editable = MATRIX_CellEditable8;
@@ -208,6 +224,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column9; MATRIX_CellData[9] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column9 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[9];
                     Editable = MATRIX_CellEditable9;
@@ -225,6 +242,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column10; MATRIX_CellData[10] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column10 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[10];
                     Editable = MATRIX_CellEditable10;
@@ -242,6 +260,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column11; MATRIX_CellData[11] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column11 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[11];
                     Editable = MATRIX_CellEditable11;
@@ -259,6 +278,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column12; MATRIX_CellData[12] [1])
                 {
+                    Tooltip = 'Specifies the value of the Column12 field.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[12];
                     Editable = MATRIX_CellEditable12;
@@ -305,12 +325,12 @@ page 5079336 "Prod. BOM Colour Matrix"
             {
                 ApplicationArea = All;
                 Caption = 'Previous Set';
+                Tooltip = 'Previous Set';
                 Enabled = Prev_Enabled_G;
                 Image = PreviousSet;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                ToolTip = 'Previous Set';
 
                 trigger OnAction()
                 begin
@@ -321,6 +341,7 @@ page 5079336 "Prod. BOM Colour Matrix"
             {
                 ApplicationArea = All;
                 Caption = 'Previous Column';
+                Tooltip = 'Previous Column';
                 Enabled = Prev_Enabled_G;
                 Image = PreviousRecord;
                 Promoted = true;
@@ -336,6 +357,7 @@ page 5079336 "Prod. BOM Colour Matrix"
             {
                 ApplicationArea = All;
                 Caption = 'Next Column';
+                Tooltip = 'Next Column';
                 Enabled = Next_Enabled_G;
                 Image = NextRecord;
                 Promoted = true;
@@ -351,12 +373,12 @@ page 5079336 "Prod. BOM Colour Matrix"
             {
                 ApplicationArea = All;
                 Caption = 'Next Set';
+                Tooltip = 'Next Set';
                 Enabled = Next_Enabled_G;
                 Image = NextSet;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-                ToolTip = 'Next Set';
 
                 trigger OnAction()
                 begin
@@ -367,6 +389,7 @@ page 5079336 "Prod. BOM Colour Matrix"
             {
                 ApplicationArea = All;
                 Caption = 'Initialize (if only one colour for ingredient)';
+                Tooltip = 'Initialize (if only one colour for ingredient)';
                 Image = Insert;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -375,7 +398,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 trigger OnAction()
                 var
                     ProductionBOMMgt_LC: Codeunit "Production BOM Mgt.";
-                    BomCertifiedErr: Label 'BOM %1 has status certified and can not be changed.';
+                    BomCertifiedErr: Label 'BOM %1 has status certified and can not be changed.', Comment = '%1';
                 begin
                     if ProdBomHeader_GT.Status = ProdBomHeader_GT.Status::Certified then
                         Error(BomCertifiedErr, ProdBomHeader_GT."No.");

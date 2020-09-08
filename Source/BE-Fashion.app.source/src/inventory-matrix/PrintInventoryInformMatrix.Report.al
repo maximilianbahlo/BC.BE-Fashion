@@ -541,9 +541,9 @@ report 5079316 "Print Inventory Inform. Matrix"
                 FirstSizeRun_G := true;
 
                 TempInventoryMatrix_GT.Reset();
-                //!!TempInventoryMatrix_GT.SETCURRENTKEY("Item No.",Colour,"Size Run","Item Category Code");
+                //!!TempInventoryMatrix_GT.SetCurrentKey("Item No.",Colour,"Size Run","Item Category Code");
                 TempInventoryMatrixTest_GT.Reset();
-                //!!TempInventoryMatrixTest_GT.SETCURRENTKEY("Item No.",Colour,"Size Run","Item Category Code");
+                //!!TempInventoryMatrixTest_GT.SetCurrentKey("Item No.",Colour,"Size Run","Item Category Code");
 
                 Integer.SetRange(Number, 1, TempInventoryMatrix_GT.Count());
                 First_G := true;

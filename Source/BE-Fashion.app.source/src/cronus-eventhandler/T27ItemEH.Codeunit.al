@@ -7,13 +7,11 @@ codeunit 5407812 T_27_Item_EH
     [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent_FN(var Rec: Record Item; var xRec: Record Item; RunTrigger: Boolean)
     var
-        ItemFunctions_LC: Codeunit "Item Functions";
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin
         // [be-commerce] Ping modified item to webshop.
-        if RunTrigger and (not Rec.IsTemporary()) then begin
+        if RunTrigger and (not Rec.IsTemporary()) then
             WebshopMgt_LC.CallUpdateItemFromItem(Rec, xRec, '');
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterValidateEvent', 'Net Weight', false, false)]

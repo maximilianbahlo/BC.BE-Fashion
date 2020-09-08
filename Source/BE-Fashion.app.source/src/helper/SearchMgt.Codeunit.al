@@ -1471,7 +1471,7 @@ codeunit 5407520 "Search Mgt."
         SalesHeaderTemp_LTT: Record "Sales Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
-        PostedInvoiceLbl: Label 'Posted invoice %1';
+        PostedInvoiceLbl: Label 'Posted invoice %1', Comment = '%1';
     begin
         Copy_L := true;
         //Detaillierte Ausschlusskriterien:
@@ -2161,8 +2161,8 @@ codeunit 5407520 "Search Mgt."
             until PurchaseLine_LT.Next() = 0;
 
         //zugehörige Bestellungen (Direkt)
-        //PurchaseHeader_LTT.RESET;
-        //PurchaseHeader_LTT.DELETEALL;
+        //PurchaseHeader_LTT.Reset();
+        //PurchaseHeader_LTT.DeleteAll();
 
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetCurrentKey("Document Type", "Document No.", "Line No.");
@@ -2483,7 +2483,7 @@ codeunit 5407520 "Search Mgt."
                     WarehouseReceiptLine_LT.SetCurrentKey("No.", "Source Document", "Source No.");
                     WarehouseReceiptLine_LT.SetRange("Source Document", WarehouseReceiptLine_LT."Source Document"::"Sales Return Order");
                     WarehouseReceiptLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
-                    if WarehouseReceiptLine_LT.FindSet() then begin
+                    if WarehouseReceiptLine_LT.FindSet() then
                         repeat
                             // Wareneingänge
                             if not WarehouseReceiptHeaderTemp_LTT.Get(WarehouseReceiptLine_LT."No.") and WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_LT."No.") then begin
@@ -2500,7 +2500,7 @@ codeunit 5407520 "Search Mgt."
                                                      DocumentSearch_PT."Document Type"::"Whse. Receipt",
                                                      NextEntryNo_L,
                                                      Indentation_P + 2,
-                                                     DATABASE::"Warehouse Receipt Header",
+                                                     Database::"Warehouse Receipt Header",
                                                      0,
                                                      WarehouseReceiptLine_LT."No.",
                                                      CopyStr(StrSubstNo(WarehouseReceiptLineLbl, WarehouseReceiptLine_LT."No."), 1, 80),
@@ -2517,19 +2517,18 @@ codeunit 5407520 "Search Mgt."
                                 Found_L := true;
                             end;
                         until WarehouseReceiptLine_LT.Next() = 0;
-                    end;
 
                     // Geb. Wareneingänge
                     PostedWhseReceiptLine_LT.Reset();
                     PostedWhseReceiptLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.", "Posted Source Document", "Posted Source No.");
                     PostedWhseReceiptLine_LT.SetRange("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Sales Return Order");
                     PostedWhseReceiptLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
-                    if PostedWhseReceiptLine_LT.FindSet() then begin
+                    if PostedWhseReceiptLine_LT.FindSet() then
                         repeat
                             if not PostedWhseReceiptHeader_LTT.Get(PostedWhseReceiptLine_LT."No.") and PostedWhseReceiptHeader_LT.Get(PostedWhseReceiptLine_LT."No.") then begin
-                                PostedWhseReceiptHeader_LTT.Init;
+                                PostedWhseReceiptHeader_LTT.Init();
                                 PostedWhseReceiptHeader_LTT."No." := PostedWhseReceiptLine_LT."No.";
-                                PostedWhseReceiptHeader_LTT.Insert;
+                                PostedWhseReceiptHeader_LTT.Insert();
 
                                 NextEntryNo_L += 1;
                                 OriginalSearched_L := BelongsToRoot_L or
@@ -2539,7 +2538,7 @@ codeunit 5407520 "Search Mgt."
                                                      DocumentSearch_PT."Document Type"::"Posted Whse. Receipt",
                                                      NextEntryNo_L,
                                                      Indentation_P + 2,
-                                                     DATABASE::"Posted Whse. Receipt Header",
+                                                     Database::"Posted Whse. Receipt Header",
                                                      0,
                                                      PostedWhseReceiptHeader_LT."No.",
                                                      CopyStr(StrSubstNo(PostedWhseReceiptHeaderLbl, PostedWhseReceiptHeader_LT."No."), 1, 80),
@@ -2555,8 +2554,7 @@ codeunit 5407520 "Search Mgt."
 
                                 Found_L := true;
                             end;
-                        until PostedWhseReceiptLine_LT.Next = 0;
-                    end;
+                        until PostedWhseReceiptLine_LT.Next() = 0;
                 end;
             until SalesLine_LT.Next() = 0;
 
@@ -2677,7 +2675,7 @@ codeunit 5407520 "Search Mgt."
 
             until SalesCrMemoLine_LT.Next() = 0;
 
-        //IF NOT POSTED BY WAREHOUSE SHIPMENT
+        //if not POSTED BY WAREHOUSE SHIPMENT
         if not Found_L then begin
             //Shipment
             SalesShptHeader_LT.Reset();
@@ -3585,9 +3583,9 @@ codeunit 5407520 "Search Mgt."
             PostedAdviceHeader_LT.SetFilter("Vendor Invoice No.", GetFilterString(DocumentSearch_PT.GetFilter("Vendor Invoice No. Filter")));
 
         /* ML THK 13.04.12
-        IF SearchTable_PT.GETFILTER("Season Filter") <> '' THEN BEGIN
-          PostedAdviceHeader_LT.SETFILTER("Order Season",GetFilterString(SearchTable_PT.GETFILTER("Season Filter")));
-        END;
+        IF SearchTable_PT.GETFILTER("Season Filter") <> '' then begin
+          PostedAdviceHeader_LT.SetFilter("Order Season",GetFilterString(SearchTable_PT.GETFILTER("Season Filter")));
+        end;
         */
 
         if DocumentSearch_PT.GetFilter("Location Filter") <> '' then
@@ -3782,7 +3780,7 @@ codeunit 5407520 "Search Mgt."
     var
         PurchLine_LT: Record "Purchase Line";
         Copy_L: Boolean;
-        PurchaseOrderLbl: Label 'Purchase Order %1';
+        PurchaseOrderLbl: Label 'Purchase Order %1', Comment = '%1';
     begin
         Copy_L := true;
 
@@ -3900,7 +3898,7 @@ codeunit 5407520 "Search Mgt."
         PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
-        PurchaseInvoiceLbl: Label 'Purchase Invoice %1';
+        PurchaseInvoiceLbl: Label 'Purchase Invoice %1', Comment = '%1';
     begin
         Copy_L := true;
 
@@ -5440,16 +5438,16 @@ codeunit 5407520 "Search Mgt."
                 end;
             until PostedWhseRcptLine_LT.Next() = 0;
 
-        //IF NOT POSTED BY WAREHOUSE RECEIPT
+        //if not POSTED BY WAREHOUSE RECEIPT
         /*
-        IF NOT Found_L THEN BEGIN
+        if not Found_L then begin
           //Receipt
-          PurchRcptHeader_LT.RESET;
-          PurchRcptHeader_LT.SETRANGE("Order No.",PurchHeader_PT."No.");
-          IF PurchRcptHeader_LT.FIND('-') THEN BEGIN
+          PurchRcptHeader_LT.Reset();
+          PurchRcptHeader_LT.SetRange("Order No.",PurchHeader_PT."No.");
+          IF PurchRcptHeader_LT.Find('-') then begin
             REPEAT
               NextEntryNo_L += 1;
-              DocumentSearch_PT.INIT;
+              DocumentSearch_PT.Init();
               DocumentSearch_PT."Document No." := RootDocNo_P;
               DocumentSearch_PT."Document Type" := DocumentSearch_PT."Document Type"::"Purch. Receipt";
               DocumentSearch_PT."Entry No." := NextEntryNo_L;
@@ -5466,17 +5464,17 @@ codeunit 5407520 "Search Mgt."
               DocumentSearch_PT."Posting Date" := PurchRcptHeader_LT."Posting Date";
               DocumentSearch_PT."Originally Searched" := (RootDocNo_P = DocumentSearch_PT."Source No.") OR
                                                       (RootDocNo_P = PurchRcptHeader_LT."Order No.");
-              DocumentSearch_PT.INSERT;
-            UNTIL PurchRcptHeader_LT.Next() = 0;
-          END;
+              DocumentSearch_PT.Insert();
+            until PurchRcptHeader_LT.Next() = 0;
+          end;
         
           //Invoice
-          PurchInvoiceHeader_LT.RESET;
-          PurchInvoiceHeader_LT.SETRANGE("Order No.",PurchHeader_PT."No.");
-          IF PurchInvoiceHeader_LT.FIND('-') THEN BEGIN
+          PurchInvoiceHeader_LT.Reset();
+          PurchInvoiceHeader_LT.SetRange("Order No.",PurchHeader_PT."No.");
+          IF PurchInvoiceHeader_LT.Find('-') then begin
             REPEAT
               NextEntryNo_L += 1;
-              DocumentSearch_PT.INIT;
+              DocumentSearch_PT.Init();
               DocumentSearch_PT."Document No." := RootDocNo_P;
               DocumentSearch_PT."Document Type" := DocumentSearch_PT."Document Type"::"Posted Purch. Invoice";
               DocumentSearch_PT."Entry No." := NextEntryNo_L;
@@ -5493,10 +5491,10 @@ codeunit 5407520 "Search Mgt."
               DocumentSearch_PT."Posting Date" := PurchInvoiceHeader_LT."Posting Date";
               DocumentSearch_PT."Originally Searched" := (RootDocNo_P = DocumentSearch_PT."Source No.") OR
                                                       (RootDocNo_P = PurchInvoiceHeader_LT."Order No.");
-              DocumentSearch_PT.INSERT;
-            UNTIL PurchInvoiceHeader_LT.Next() = 0;
-          END;
-        END;
+              DocumentSearch_PT.Insert();
+            until PurchInvoiceHeader_LT.Next() = 0;
+          end;
+        end;
         */
 
     end;

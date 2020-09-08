@@ -66,6 +66,7 @@ pageextension 5407882 "Purchase Return Order Ext" extends "Purchase Return Order
                 field(ReturnReasonText_G; ReturnReasonText_G)
                 {
                     ApplicationArea = All;
+                    Caption = 'Return Reason Description';
                     Tooltip = 'Specifies the Return ReasonText.';
                     Editable = false;
                 }

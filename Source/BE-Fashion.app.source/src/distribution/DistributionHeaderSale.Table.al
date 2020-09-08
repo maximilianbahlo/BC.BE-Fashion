@@ -158,7 +158,7 @@ table 5079291 "Distribution Header Sale"
         field(25; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -166,7 +166,7 @@ table 5079291 "Distribution Header Sale"
         field(26; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
@@ -256,7 +256,7 @@ table 5079291 "Distribution Header Sale"
         field(106; "Item No. 2"; Code[20])
         {
 
-            CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup (Item."No. 2" WHERE("No." = FIELD("Item No.")));
             Caption = 'Item No. 2';
             Editable = false;
             FieldClass = FlowField;
@@ -264,7 +264,7 @@ table 5079291 "Distribution Header Sale"
         field(107; "Orders created"; Boolean)
         {
 
-            CalcFormula = Exist("Distribution Line Sale" WHERE("Allocation Type" = FIELD("Allocation Type"),
+            CalcFormula = Exist ("Distribution Line Sale" WHERE("Allocation Type" = FIELD("Allocation Type"),
                                                                 "Distribution No." = FIELD("No."),
                                                                 "Order Created" = FILTER(true)));
             Caption = 'Orders created';
@@ -274,7 +274,7 @@ table 5079291 "Distribution Header Sale"
         field(108; "Sell-to Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
+            CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
             Caption = 'Sell-to Customer Name';
             Editable = false;
             FieldClass = FlowField;
@@ -825,8 +825,8 @@ table 5079291 "Distribution Header Sale"
         BranchNoTxt: Label 'Branch No.:';
     begin
         // BEDAV DAN #790 ..
-        //IF CustHeadquarter_LT.GET(DistribHead_PT."Sell-to Customer No.") THEN
-        //  CustHeadquarter_LT.TESTFIELD("No.",CustHeadquarter_LT."Head Establishment");
+        //IF CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.") THEN
+        //  CustHeadquarter_LT.TestField("No.",CustHeadquarter_LT."Head Establishment");
         CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.");
         if CustHeadquarter_LT."Head Establishment" = '' then begin
             PreFillDistribLine(DistributionLine_LT, DistributionLine_LT."Line Type"::Branch);
@@ -960,7 +960,7 @@ table 5079291 "Distribution Header Sale"
         Window_L: Dialog;
         QuantityLowerThanZeroErr: Label 'Rest quantity < 0.';
         IncreaseBlockOrderQtyQst: Label 'Negative Qty. exists. Increase Block Order Qty.?';
-        CreateOrdersTxt: Label 'Create Orders \ Branch #1#### Line #2######';
+        CreateOrdersTxt: Label 'Create Orders \ Branch #1#### Line #2######', Comment = '%1 %2';
     begin
         NegativeRestExists_L := false;
         // Prüfung negative Reste

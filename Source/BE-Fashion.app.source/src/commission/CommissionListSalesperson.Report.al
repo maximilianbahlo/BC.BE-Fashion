@@ -178,12 +178,12 @@ report 5079373 "Commission List Salesperson"
                     //     end;
                     // end;
                     /*
-                    IF ("Source Type" = "Source Type" :: Customer) THEN BEGIN
-                      IF Customer_LT.GET("Source No.") THEN BEGIN
+                    IF ("Source Type" = "Source Type" :: Customer) then begin
+                      IF Customer_LT.Get("Source No.") then begin
                         IF Customer_LT.Salesperson = TRUE THEN
                           CurrReport.SKIP;
-                      END;
-                    END;
+                      end;
+                    end;
                     */
 
                     ProvBasis_G := "Realized Gross Sales Amount";
@@ -219,6 +219,7 @@ report 5079373 "Commission List Salesperson"
                     {
                         ApplicationArea = All;
                         Caption = 'Print only Totals?';
+                        ToolTip = 'Specifies if it should print only totals.';
                     }
                 }
             }

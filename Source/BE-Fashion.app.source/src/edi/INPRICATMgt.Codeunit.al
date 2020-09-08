@@ -539,16 +539,16 @@ codeunit 5079464 "IN PRICAT Mgt."
 
         /*
         //Prüfen ob im EDI Setup gepflegt ist, wie Preise angelegt werden sollen...
-        IF EDISetup_LT."Create Prices" = EDISetup_LT."Create Prices"::" " THEN BEGIN
+        IF EDISetup_LT."Create Prices" = EDISetup_LT."Create Prices"::" " then begin
           INPRICATLine_PT."Has Error" := TRUE;
           EDIMgt_LC.CreateAssignedErrorCode(Database::"IN PRICAT Line",INPRICATLine_PT."Document No.",INPRICATLine_PT."Line No.",
                                               EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text005_L,EDISetup_LT.FIELDCAPTION("Create Prices"),EDISetup_LT.TABLECAPTION),EDISetup_LT.FIELDCAPTION("Create Prices"));
-        END ELSE BEGIN
+        end else begin
         
           // ! ToDo
           // muss im Workshop geklärt werden!!
         
-        END;
+        end;
         */
 
         // Falls Bruttogewicht gefüllt ist dann entsprechend auf interne Informationen übertragen ...
@@ -829,8 +829,8 @@ codeunit 5079464 "IN PRICAT Mgt."
             if StrLen(INPRICATLine_PT.Colour) > MaxStrLen(VendorColour_LT."Colour Code") then
                 Error(FieldLengthTooShortErr);
 
-        // !! IF NOT Colour_LT.GET(INPRICATLine_PT.Colour) THEN
-        // !!  ERROR(Text008_L);
+        // !! if not Colour_LT.Get(INPRICATLine_PT.Colour) THEN
+        // !!  Error(Text008_L);
 
         //end;
 
@@ -1271,7 +1271,7 @@ codeunit 5079464 "IN PRICAT Mgt."
         //Neue Funktion zur Verarbeitung der EDI Journal Line
 
         //FashionSetup_LT.GET;
-        //FashionSetup_LT.TESTFIELD("EDI EAN Items allowed");
+        //FashionSetup_LT.TestField("EDI EAN Items allowed");
 
         if INPRICATLine_PT."EAN existing" then
             //Updatefkt. für Artikel- und zugerordnete Artikelinformationen..

@@ -1,7 +1,5 @@
 page 5079404 "Item Journal Sale"
 {
-    // BEDAV HW 08.09.16 ItemNoOnAfterInput, Aufruf Funktion CU240 - ItemJnlMgt_GC.OnAfterInputItemNo(Text); auskommentiert, da nicht vorhanden
-
     ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'Item Journal';
@@ -19,7 +17,7 @@ page 5079404 "Item Journal Sale"
             field("Current Jnl. Batch Name"; CurrentJnlBatchName_G)
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Jorunal Batch Name.';
+                Tooltip = 'Specifies the Journal Batch Name.';
                 Caption = 'Batch Name';
                 Lookup = true;
 
@@ -647,11 +645,6 @@ page 5079404 "Item Journal Sale"
         CurrPage.SaveRecord();
         ItemJnlMgt_GC.SetName(CurrentJnlBatchName_G, Rec);
         CurrPage.Update(false);
-    end;
-
-    local procedure ItemNoOnAfterInput(var Text: Text[1024])
-    begin
-        //BEDAV HW 08.09.16 ItemJnlMgt_GC.OnAfterInputItemNo(Text);
     end;
 }
 

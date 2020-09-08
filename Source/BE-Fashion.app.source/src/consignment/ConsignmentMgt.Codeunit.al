@@ -479,7 +479,7 @@ codeunit 5407705 "Consignment Mgt."
     begin
         // Prüfung, ob es sich um einen Konsignationswarelieferanten handelt
         // beterna CLI 17.10.2018...
-        // Vendor_LT.GET(VendorNo_P);
+        // Vendor_LT.Get(VendorNo_P);
         if not Vendor_LT.Get(VendorNo_P) then
             if ThrowError_P then
                 Error(NotAvailableErr, Vendor_LT.TableCaption(), VendorNo_P, Vendor_LT.FieldCaption("No."), VendorNo_P)
@@ -850,8 +850,8 @@ codeunit 5407705 "Consignment Mgt."
                 // !         Je nach Einrichtung am Kreditor mit Verarbeitungsart der Kundenrückgaben am POS als
                 // !         neg. EK-Bestellungen können geb. EK-Lieferzeilen sowohl mit pos. als auch neg. Menge in die EK-Rechnung gezogen!
 
-                // !! PurchaseHeader_PT.RESET;
-                // !! PurchaseHeader_PT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type"::Invoice);
+                // !! PurchaseHeader_PT.Reset();
+                // !! PurchaseHeader_PT.SetRange("Document Type",PurchaseHeader_PT."Document Type"::Invoice);
                 // !! PurchaseHeader_PT.FindFirst();
 
                 if EDIExportEntry_LTT."Retail Consigment Type" = EDIExportEntry_LTT."Retail Consigment Type"::"Consignment (Inventory)" then
@@ -1076,8 +1076,8 @@ codeunit 5407705 "Consignment Mgt."
         GetRetShptOUTSLSRPTEntry_LQ: Query "Get Ret.Shpt. OUT SLSRPT Entry";
         QuantityBuffer_L: Integer;
         NextLineNo_L: Integer;
-        NotEnoughPostedPurchaseLinesErr: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Bitte prüfen Sie, ob bereits alle Kundenreklamationen verarbeitet wurden und alle Wareneingänge für Kreditorennr. %4 verbucht sind.';
-        CreatePurchaseLinesQst: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Evtl. sind noch nicht alle Kundenreklamationen verarbeitet. Sollen dennoch EK-Lieferzeilen erzeugt werden?';
+        NotEnoughPostedPurchaseLinesErr: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Bitte prüfen Sie, ob bereits alle Kundenreklamationen verarbeitet wurden und alle Wareneingänge für Kreditorennr. %4 verbucht sind.', Comment = '%1 %2 %3 %4';
+        CreatePurchaseLinesQst: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Evtl. sind noch nicht alle Kundenreklamationen verarbeitet. Sollen dennoch EK-Lieferzeilen erzeugt werden?', Comment = '%1 %2 %3';
     begin
         // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
 

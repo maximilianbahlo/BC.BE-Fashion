@@ -151,9 +151,9 @@ table 5232610 "Notification Template Header"
                 // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Notification); #todo table name musste entfernt werden, modul muss refactored werden.
 
                 CommentLine_LT.SetRange("No.", NotificationUseSetup_PT."Notification Template Code");
-                //CommentLine_LT.SETRANGE("Language Code",UserSetup_LT."Language Code");
-                //IF CommentLine_LT.ISEMPTY THEN
-                //  CommentLine_LT.SETRANGE("Language Code");
+                //CommentLine_LT.SetRange("Language Code",UserSetup_LT."Language Code");
+                //IF CommentLine_LT.IsEmpty() THEN
+                //  CommentLine_LT.SetRange("Language Code");
                 if CommentLine_LT.FindSet(false, false) then
                     repeat
                         if StrLen(NotificationText_L) + StrLen(CommentLine_LT.Comment) <= MaxStrLen(NotificationText_L) then
@@ -211,7 +211,7 @@ table 5232610 "Notification Template Header"
         Recipients: List of [Text];
         MailCreated_L: Boolean;
         SenderUserID_L: Code[50];
-        ErrorDescription_L: Text[1024];
+        SendResult_L: Text;
         Link_L: Text;
         Recipients_LL: List of [Text];
         NAVNotificationTxt: Label 'NAV Notification: Process %1:, %2, %3', Comment = '%1, %2, %3';
@@ -288,12 +288,12 @@ table 5232610 "Notification Template Header"
             until NOTTempReceipassigned_LT.Next() = 0;
 
         if MailCreated_L then begin
-            // beterna CLI 18.03.2019...
-            // statt: ErrorDescription_L := SMTPMail_LC.SendWithNoError_FN;
-            ErrorDescription_L := DocumentMailingFunctions_LC.SendWithNoError_FN();
-            // ...beterna CLI 18.03.2019
-            if ErrorDescription_L <> '' then
-                Message(ErrorDescription_L);
+            if not SMTPMail_LC.Send() then
+                if GuiAllowed() then BEGIN
+                    SendResult_L := SMTPMail_LC.GetLastSendMailErrorText;
+                    if SendResult_L <> '' then
+                        Message(SendResult_L);
+                END;
         end;
     end;
 

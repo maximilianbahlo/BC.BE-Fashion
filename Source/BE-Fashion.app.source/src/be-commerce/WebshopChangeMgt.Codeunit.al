@@ -13,7 +13,7 @@ codeunit 5407547 "Webshop Change Mgt."
         WebshopChannel_LT: Record "Webshop Channel";
         HTTPSetup_LT: Record "HTTP Setup";
     begin
-        // HandleWebshopChangeQueue(TRUE);   // für NAS
+        // HandleWebshopChangeQueue(true);   // für NAS
         if WebshopChannel_LT.FindSet() then
             repeat
                 if HTTPSetup_LT.Get(WebshopChannel_LT.Code) and HTTPSetup_LT."Send HTTP-Requests" then
@@ -260,12 +260,12 @@ codeunit 5407547 "Webshop Change Mgt."
             /*
             // TODO
             Database::Voucher: BEGIN
-              Voucher_LT.GET(WebshopChangeQueue_PT.Code);
-            END;
+              Voucher_LT.Get(WebshopChangeQueue_PT.Code);
+            end;
 
             Database::"Discount Reason": BEGIN
-              DiscountReason_LT.GET(WebshopChangeQueue_PT.Code);
-            END;
+              DiscountReason_LT.Get(WebshopChangeQueue_PT.Code);
+            end;
             */
 
             Database::"Sales Cr.Memo Line":
@@ -284,8 +284,8 @@ codeunit 5407547 "Webshop Change Mgt."
                     WebshopDailySalesPrice_LT.Reset();
                     WebshopDailySalesPrice_LT.SetRange("Item No.", WebshopChangeQueue_PT.Code);
                     WebshopDailySalesPrice_LT.SetRange("Webshop Channel Code", WebshopChangeQueue_PT."Webshop Channel Code");
-                    // WebshopDailySalesPrice_LT.SETRANGE("Sales Type",PriceOption_L);
-                    // WebshopDailySalesPrice_LT.SETRANGE("Sales Code",WebshopChangeQueue_PT."Code 3");
+                    // WebshopDailySalesPrice_LT.SetRange("Sales Type",PriceOption_L);
+                    // WebshopDailySalesPrice_LT.SetRange("Sales Code",WebshopChangeQueue_PT."Code 3");
                     WebshopDailySalesPrice_LT.FindSet();
                 end;
 
@@ -378,12 +378,12 @@ codeunit 5407547 "Webshop Change Mgt."
             // Gutschein
             HTTPSetup_GT."Update Voucher Command": BEGIN
               Successfull_L := Send_UpdateVoucher(Voucher_LT,Response_L);
-            END;
+            end;
 
             // Rabatt
             HTTPSetup_GT."Update Discount Reason Command": BEGIN
               Successfull_L := Send_UpdateDiscountReason(DiscountReason_LT,Response_L);
-            END;
+            end;
             */
 
             // Gutschriftsbuchung
@@ -677,7 +677,7 @@ codeunit 5407547 "Webshop Change Mgt."
         WebshopChangeQueue_LT."Table ID" := Database::"Sales Line";
         WebshopChangeQueue_LT.Code := Format(SalesLine_PT."Document Type");
         WebshopChangeQueue_LT."Code 2" := SalesLine_PT."Document No.";
-        // WebshopChangeQueue_LT."Code 3" := FORMAT(SalesLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+        // WebshopChangeQueue_LT."Code 3" := Format(SalesLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Cancel Command";
         WebshopChangeQueue_LT.Insert(true);
@@ -701,7 +701,7 @@ codeunit 5407547 "Webshop Change Mgt."
         WebshopChangeQueue_LT."Table ID" := Database::"Sales Line";
         WebshopChangeQueue_LT.Code := Format(SalesLine_PT."Document Type");
         WebshopChangeQueue_LT."Code 2" := SalesLine_PT."Document No.";
-        // WebshopChangeQueue_LT."Code 3" := FORMAT(SalesLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+        // WebshopChangeQueue_LT."Code 3" := Format(SalesLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Cancel Res.Command";
         WebshopChangeQueue_LT.Insert(true);
@@ -724,7 +724,7 @@ codeunit 5407547 "Webshop Change Mgt."
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Posted Whse. Shipment Line";
         WebshopChangeQueue_LT.Code := PostedWhseShipmentLine_PT."No.";
-        // WebshopChangeQueue_LT."Code 2" := FORMAT(PostedWhseShipmentLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+        // WebshopChangeQueue_LT."Code 2" := Format(PostedWhseShipmentLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Shipped Command";
         WebshopChangeQueue_LT.Insert(true);
@@ -747,7 +747,7 @@ codeunit 5407547 "Webshop Change Mgt."
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Sales Invoice Line";
         WebshopChangeQueue_LT.Code := SalesInvoiceLine_PT."Document No.";
-        // WebshopChangeQueue_LT."Code 2" := FORMAT(SalesInvoiceLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+        // WebshopChangeQueue_LT."Code 2" := Format(SalesInvoiceLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Invoiced Command";
         WebshopChangeQueue_LT.Insert(true);
@@ -770,7 +770,7 @@ codeunit 5407547 "Webshop Change Mgt."
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Return Receipt Line";
         WebshopChangeQueue_LT.Code := ReturnReceiptLine_PT."Document No.";
-        // WebshopChangeQueue_LT."Code 2" := FORMAT(ReturnReceiptLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+        // WebshopChangeQueue_LT."Code 2" := Format(ReturnReceiptLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Return Command";
         WebshopChangeQueue_LT.Insert(true);
@@ -793,7 +793,7 @@ codeunit 5407547 "Webshop Change Mgt."
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Sales Cr.Memo Line";
         WebshopChangeQueue_LT.Code := SalesCrMemoLine_PT."Document No.";
-        // WebshopChangeQueue_LT."Code 2" := FORMAT(SalesCrMemoLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
+        // WebshopChangeQueue_LT."Code 2" := Format(SalesCrMemoLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update CreditMemo Post Command";
         WebshopChangeQueue_LT.Insert(true);
@@ -808,19 +808,19 @@ codeunit 5407547 "Webshop Change Mgt."
         /*
         // todo
         // zweiten Parameter Voucher_PT wieder einbauen
-        HTTPSetup_LT.GET(WebshopChannel_P);
+        HTTPSetup_LT.Get(WebshopChannel_P);
         IF HTTPSetup_LT."Activate Voucher Request" THEN
-          HTTPSetup_LT.TESTFIELD("Update Voucher Command")
+          HTTPSetup_LT.TestField("Update Voucher Command")
         ELSE
-          EXIT;
+          exit;
         
         
-        WebshopChangeQueue_LT.INIT;
+        WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::Voucher;
         WebshopChangeQueue_LT.Code := Voucher_PT."Voucher No.";
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Voucher Command";
-        WebshopChangeQueue_LT.INSERT(TRUE);
+        WebshopChangeQueue_LT.Insert(true);
         */
 
     end;
@@ -834,19 +834,19 @@ codeunit 5407547 "Webshop Change Mgt."
         /*
         // todo
         // zweiten Parameter DiscountReason_PT wieder einbauen
-        HTTPSetup_LT.GET(WebshopChannel_P);
+        HTTPSetup_LT.Get(WebshopChannel_P);
         IF HTTPSetup_LT."Activate Disc.Reason Request" THEN
-          HTTPSetup_LT.TESTFIELD("Update Discount Reason Command")
+          HTTPSetup_LT.TestField("Update Discount Reason Command")
         ELSE
-          EXIT;
+          exit;
         
         
-        WebshopChangeQueue_LT.INIT;
+        WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Discount Reason";
         WebshopChangeQueue_LT.Code := DiscountReason_PT."Discount Code";
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Discount Reason Command";
-        WebshopChangeQueue_LT.INSERT(TRUE);
+        WebshopChangeQueue_LT.Insert(true);
         */
 
     end;
@@ -1211,7 +1211,7 @@ codeunit 5407547 "Webshop Change Mgt."
         InStream_L: InStream;
         Parameter_L: Text[1024];
     begin
-        // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + FORMAT(SalesLine_PT."Line No.") ; //OrderNo,LineNo,Qty,CancelReason,Date
+        // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + Format(SalesLine_PT."Line No.") ; //OrderNo,LineNo,Qty,CancelReason,Date
         //Parameter_L := WebshopDocumentHeader_PT.orderId;
         Parameter_L := GetCorrectionSourceNo(WebshopDocumentHeader_PT.orderId);
         // HTTPSetup_GT.GET;
@@ -1257,7 +1257,7 @@ codeunit 5407547 "Webshop Change Mgt."
         InStream_L: InStream;
         Parameter_L: Text[1024];
     begin
-        // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + FORMAT(SalesLine_PT."Line No.") ;  // OrderNo,LineNo,Qty,CancelReason,Date
+        // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + Format(SalesLine_PT."Line No.") ;  // OrderNo,LineNo,Qty,CancelReason,Date
         //Parameter_L := SalesLine_PT."Document No.";   //
         Parameter_L := GetCorrectionSourceNo(SalesLine_PT."Document No.");
         // HTTPSetup_GT.GET;
@@ -1303,7 +1303,7 @@ codeunit 5407547 "Webshop Change Mgt."
         InStream_L: InStream;
         Parameter_L: Text[1024];
     begin
-        // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + FORMAT(SalesLine_PT."Line No.") ; //OrderNo,LineNo,Qty,CancelReason,Date
+        // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + Format(SalesLine_PT."Line No.") ; //OrderNo,LineNo,Qty,CancelReason,Date
         //Parameter_L := SalesLine_PT."Document No.";
         Parameter_L := GetCorrectionSourceNo(SalesLine_PT."Document No.");
         // HTTPSetup_GT.GET;
@@ -1395,7 +1395,7 @@ codeunit 5407547 "Webshop Change Mgt."
         InStream_L: InStream;
         Parameter_L: Text[1024];
     begin
-        // Parameter_L := '/Order_LineNo_Return/' + ReturnReceiptLine_PT."Document No." + FORMAT(ReturnReceiptLine_PT."Line No.") ;  // OrderNo,LineNo,Qty,Tracking No., Rechnungsnr.
+        // Parameter_L := '/Order_LineNo_Return/' + ReturnReceiptLine_PT."Document No." + Format(ReturnReceiptLine_PT."Line No.") ;  // OrderNo,LineNo,Qty,Tracking No., Rechnungsnr.
         //Parameter_L := ReturnReceiptLine_PT."Returned Sales Order No.";
         Parameter_L := GetCorrectionSourceNo(ReturnReceiptLine_PT."Returned Sales Order No.");
         // HTTPSetup_GT.GET;
@@ -1452,17 +1452,17 @@ codeunit 5407547 "Webshop Change Mgt."
                                                           HTTPSetup_GT."Update Voucher Command",
                                                           Parameter_L);
         
-        HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Voucher Command");
+        HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Voucher Command");
         
         IF HTTPSetup_GT."COMMIT Befor Send" THEN
           COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
         
         IF HTTPSetup_GT."Send HTTP-Requests" AND
            HTTPSetup_GT."Activate Voucher Request"
-        THEN BEGIN
+        then begin
         
-          HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
-          HTTPSetup_GT.TESTFIELD("Update Voucher Command");
+          HTTPSetup_GT.TestField("HTTP-Request Url");
+          HTTPSetup_GT.TestField("Update Voucher Command");
         
           HttpHelperFunctions_GC.SendHttpRequestDotNet(HTTPSetup_GT."HTTP-Request Url"
                                                        + HTTPRequestCommand_GT."Request Command"
@@ -1472,14 +1472,14 @@ codeunit 5407547 "Webshop Change Mgt."
                                                        ,HTTPSetup_GT."HTTP-Request Password"
                                                        ,HTTPSetup_GT."HTTP-Request BasicAuth"
                                                        ,HttpMethod_L::GET);
-        END;
+        end;
         
         EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
         
         IF HTTPSetup_GT."COMMIT Befor Send" THEN
           COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
         
-        EXIT(TRUE);
+        exit(true);
         */
 
     end;
@@ -1503,17 +1503,17 @@ codeunit 5407547 "Webshop Change Mgt."
                                                           HTTPSetup_GT."Update Discount Reason Command",
                                                           Parameter_L);
         
-        HTTPRequestCommand_GT.GET(HTTPSetup_GT."Update Discount Reason Command");
+        HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Discount Reason Command");
         
         IF HTTPSetup_GT."COMMIT Befor Send" THEN
           COMMIT;   //  Damit bekannt ist, welche Request überhaupt gesendet werden sollten
         
         IF HTTPSetup_GT."Send HTTP-Requests" AND
            HTTPSetup_GT."Activate Disc.Reason Request"
-        THEN BEGIN
+        then begin
         
-          HTTPSetup_GT.TESTFIELD("HTTP-Request Url");
-          HTTPSetup_GT.TESTFIELD("Update Discount Reason Command");
+          HTTPSetup_GT.TestField("HTTP-Request Url");
+          HTTPSetup_GT.TestField("Update Discount Reason Command");
         
           HttpHelperFunctions_GC.SendHttpRequestDotNet(HTTPSetup_GT."HTTP-Request Url"
                                                        + HTTPRequestCommand_GT."Request Command"
@@ -1523,14 +1523,14 @@ codeunit 5407547 "Webshop Change Mgt."
                                                        ,HTTPSetup_GT."HTTP-Request Password"
                                                        ,HTTPSetup_GT."HTTP-Request BasicAuth"
                                                        ,HttpMethod_L::GET);
-        END;
+        end;
         
         EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
         
         IF HTTPSetup_GT."COMMIT Befor Send" THEN
           COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
         
-        EXIT(TRUE);
+        exit(true);
         */
 
     end;
@@ -1543,7 +1543,7 @@ codeunit 5407547 "Webshop Change Mgt."
         InStream_L: InStream;
         Parameter_L: Text[1024];
     begin
-        // Parameter_L := '/Order_LineNo_creditMemp/' + SalesCrMemoLine_PT."Document No." + FORMAT(SalesCrMemoLine_PT."Line No.") ; // OrderNo,LineNo,Qty,Tracking No., Rechnungsnr.
+        // Parameter_L := '/Order_LineNo_creditMemp/' + SalesCrMemoLine_PT."Document No." + Format(SalesCrMemoLine_PT."Line No.") ; // OrderNo,LineNo,Qty,Tracking No., Rechnungsnr.
         //Parameter_L := SalesCrMemoLine_PT."Returned Sales Order No.";
         Parameter_L := GetCorrectionSourceNo(SalesCrMemoLine_PT."Returned Sales Order No.");
 

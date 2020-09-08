@@ -465,7 +465,7 @@ page 5079205 "Size Run List"
                 G_G[i_G] := SizesAssi_GT.Size;
             //FN ROP 07.06.18...
             until (i_G = DimLimit_L) or (SizesAssi_GT.Next() = 0)
-        //statt:UNTIL (i_G = 30) OR (SizesAssi_GT.Next() = 0)
+        //statt:until (i_G = 30) OR (SizesAssi_GT.Next() = 0)
         // ...FN ROP 07.06.18
     end;
 

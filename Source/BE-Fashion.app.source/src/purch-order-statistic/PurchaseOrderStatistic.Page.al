@@ -467,15 +467,15 @@ page 5232539 "Purchase Order Statistic"
         // end;
 
         // if POStatTmp_PT.GetFilter("Location Code Filter") <> '' then
-        //     // PurchaseLine_LT.SETCURRENTKEY("Document Type",Type,"Expected Receipt Date","Location Code","Item Category Code",Season);
+        //     // PurchaseLine_LT.SetCurrentKey("Document Type",Type,"Expected Receipt Date","Location Code","Item Category Code",Season);
         //     PurchaseLine_LT.SetCurrentKey("Document Type", Type, "No.", "Expected Receipt Date", Colour, "Size Run", Size, "Location Code");
 
         // // IF POStatTmp_PT.GETFILTER("Order Type Filter") <> '' THEN
-        // //   PurchaseLine_LT.SETCURRENTKEY("No.","Order Type (variable)",Colour,"Document Type",Type,
+        // //   PurchaseLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,
         // //    "Expected Receipt Date","Order Season");
 
         // if POStatTmp_PT.GetFilter("Exp. Whs. Receipt Date Filter") <> '' then
-        //     // PurchaseLine_LT.SETCURRENTKEY("Document Type",Type,"No.","Variant Code","Drop Shipment","Location Code",
+        //     // PurchaseLine_LT.SetCurrentKey("Document Type",Type,"No.","Variant Code","Drop Shipment","Location Code",
         //     //  "Expected Receipt Date");
         //     PurchaseLine_LT.SetCurrentKey("Document Type", Type, "No.", "Expected Receipt Date", Colour, "Size Run", Size, "Location Code");
 

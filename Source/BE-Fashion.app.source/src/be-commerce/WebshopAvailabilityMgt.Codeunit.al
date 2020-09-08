@@ -164,7 +164,7 @@ codeunit 5407549 "Webshop Availability Mgt."
                             WebshopAvailability_LT.Insert();
                         end else begin
                             // Nur Datensatz schreiben,wenn Verfügbarkeit > 0! -->derzeit deaktiviert
-                            // if (WebshopAvailability_LTT.Quantity > 0 ) THEN BEGIN  // enn Menge 4 war, und nach der Berechnung 0, muss die 0 Tagsüber eingetragen werden, damit die Änderung dem Shop mitgeteilt werden kann!
+                            // if (WebshopAvailability_LTT.Quantity > 0 ) then begin  // enn Menge 4 war, und nach der Berechnung 0, muss die 0 Tagsüber eingetragen werden, damit die Änderung dem Shop mitgeteilt werden kann!
                             WebshopAvailability_LT."Calculate Date" := WorkDate();
                             WebshopAvailability_LT."Calculate Time" := Time();
                             WebshopAvailability_LT."Old Quantity" := WebshopAvailability_LT.Quantity; // Alte Menge merken

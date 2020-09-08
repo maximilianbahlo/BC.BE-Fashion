@@ -102,7 +102,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
                         EDIMgt_LC.RollbackImport(Database::"IN SLSRPT Header", EDIEventJournal_LT."Event No.");
                         exit;
                     end;
-                
+
                 PreviousRecordKey_L := RecordKey_L;
 
                 case RecordKey_L of
@@ -489,13 +489,13 @@ codeunit 5079462 "IN SLSRPT Mgt."
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                                       EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                 end
-            else
-                if GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTLine_PT."Sales Period End (internal)") then begin
-                    INSLSRPTLine_PT."Has Error" := true;
-                    ErrorText_L := PostingDateNotAllowedErr;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
-                                                      EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                end;
+                else
+                    if GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTLine_PT."Sales Period End (internal)") then begin
+                        INSLSRPTLine_PT."Has Error" := true;
+                        ErrorText_L := PostingDateNotAllowedErr;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                          EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                    end;
 
         if not EAN_LT.Get(INSLSRPTLine_PT.EAN) then begin
             INSLSRPTLine_PT."Has Error" := true;
@@ -598,7 +598,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
         DoesNotExistErr: Label '%1 %2 does not exist', Comment = '%1 %2';
         IsNotAssignedErr: Label '%1 not assigned to %2 %3', Comment = '%1 %2 %3';
         IsNotDefinedErr: Label '%1 not defined', Comment = '%1';
-        IsNotEqualToMasterDataErr: Label '%1 is not equal to Master Data';
+        IsNotEqualToMasterDataErr: Label '%1 is not equal to Master Data', Comment = '%1';
         PostingDateNotAllowedErr: Label 'Posting Date not allowed.';
         HasToBeEmptyErr: Label '%1 has to be empty or %2 in %3 %4', Comment = '%1 %2 %3 %4';
     begin
@@ -659,7 +659,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
                 /* statt:
                 INSLSRPTHeader_PT."Has Error" := TRUE;
                 INSLSRPTHeader_PT."Error Text" := STRSUBSTNO(Text006_L,EDIPartner_LT.FIELDCAPTION("SLSRPT Invoice Posting Date"));
-                EXIT(FALSE);
+                exit(false);
                 */
                 // ... beterna BL 30.07.2018
             end;
@@ -705,7 +705,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
 
         if not EDIMgt_LC.CheckCustomerForOrderImport(Customer_LT, false, Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.") then
             INSLSRPTLine_PT."Has Error" := true;
-        
+
         if Customer_LT."Transfer Cust. Location Code" = '' then begin
             INSLSRPTLine_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(IsNotDefinedErr, Customer_LT.FieldCaption("Transfer Cust. Location Code"));
@@ -717,7 +717,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
             ErrorText_L := StrSubstNo(DoesNotExistErr, Location_LT.TableCaption(), Customer_LT."Transfer Cust. Location Code");
             EDIMgt_LC.CreateAssignedErrorCode(Database::"IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-            //BEDAV BL 27.02.2017 ... statt: END;
+            //BEDAV BL 27.02.2017 ... statt: end;
         end else begin
             EDISetup_LT.Get();
             EDISetup_LT.TestField("Return Reason Consignation");
@@ -739,7 +739,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
             INSLSRPTLine_PT."Bill-to Customer No." := Customer_LT."Bill-to Customer No."
         else
             INSLSRPTLine_PT."Bill-to Customer No." := Customer_LT."No.";
-        
+
         if not Customer_LT.Get(INSLSRPTLine_PT."Bill-to Customer No.") then begin
             INSLSRPTLine_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(DoesNotExistErr, INSLSRPTLine_PT.FieldCaption("Bill-to Customer No."), INSLSRPTLine_PT."Bill-to Customer No.");

@@ -490,12 +490,12 @@ page 5407804 "Inventory Matrix Restacking"
 
         //TODO Prüfen, was das soll
         //CurrForm.SubForm.FORM.InitShapes;
-        //IF (GETPOSITION <> ItemPosition_GT.GETPOSITION) AND CurrPage.ACTIVE THEN BEGIN
+        //IF (GETPOSITION <> ItemPosition_GT.GETPOSITION) AND CurrPage.ACTIVE then begin
         /*
-        IF (GETPOSITION <> ItemPosition_GT.GETPOSITION) THEN BEGIN
+        IF (GETPOSITION <> ItemPosition_GT.GETPOSITION) then begin
           LinesCalculated_G := FALSE;
           ItemPosition_GT.SETPOSITION(GETPOSITION);
-        END;
+        end;
         */
 
         UpdateLinesExisting();

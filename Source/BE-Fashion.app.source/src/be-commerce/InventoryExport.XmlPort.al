@@ -108,9 +108,9 @@ xmlport 5407543 "Inventory Export"
 
     trigger OnPostXmlPort()
     begin
-        //IF NOT "Webshop Item Selection".ISEMPTY THEN BEGIN
+        //if not "Webshop Item Selection".IsEmpty() then begin
         //  "Webshop Item Selection".MODIFYALL("Inventory Sent to Webshop",TRUE);
-        //END;
+        //end;
         WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT, false, '');
         DialogMgt_GC.CloseDialog();
     end;
@@ -147,11 +147,11 @@ xmlport 5407543 "Inventory Export"
         Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT, '', WebshopItemSelectionVariant_PT."Webshop Channel Code", AvailabilityFromContainer_G);
         //statt:
         /*
-        IF AvailabilityFromContainer_G THEN BEGIN
+        IF AvailabilityFromContainer_G then begin
           Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariantContainer(WebshopChannel_G,ItemVariant_LT);
-        END ELSE BEGIN
+        end else begin
           Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT,'',WebshopItemSelectionVariant_PT."Webshop Channel Code");
-        END;
+        end;
         */
         // ... BEDAV BE.Commerce CW 23.01.15
 

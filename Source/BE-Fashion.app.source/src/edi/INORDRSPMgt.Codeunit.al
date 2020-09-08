@@ -461,15 +461,15 @@ codeunit 5079466 "IN ORDRSP Mgt."
             EDIMgt_LC.CreateAssignedErrorCode(Database::"IN ORDRSP Line", INORDRSPLine_PT."Document No.", INORDRSPLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."EAN Not Existing", '', INORDRSPLine_PT.FieldCaption(EAN));
         end else
-        // begin
+            // begin
             // Projektspezifisch zu entscheiden, ob dies notwendig ist !!
             // ggf. auskommentieren !!
             Item_LT.Get(EAN_LT."Item No.");
-            // if Item_LT."Model Status" <> Item_LT."Model Status"::Preparation then begin
-                // !! INORDRSPLine_PT."Has Error" := TRUE;
-                // !! EDIMgt_LC.CreateAssignedErrorCode(Database::"IN ORDRSP Line",INORDRSPLine_PT."Document No.",INORDRSPLine_PT."Line No.",
-                // !!                                    EDIErrorCodesSetup_LT."Model Status",'',Item_LT.FIELDCAPTION("Model Status"));
-            // end;
+        // if Item_LT."Model Status" <> Item_LT."Model Status"::Preparation then begin
+        // !! INORDRSPLine_PT."Has Error" := TRUE;
+        // !! EDIMgt_LC.CreateAssignedErrorCode(Database::"IN ORDRSP Line",INORDRSPLine_PT."Document No.",INORDRSPLine_PT."Line No.",
+        // !!                                    EDIErrorCodesSetup_LT."Model Status",'',Item_LT.FIELDCAPTION("Model Status"));
+        // end;
         // end;
 
         INORDRSPLine_PT."Item No. (internal)" := EAN_LT."Item No.";
@@ -749,7 +749,7 @@ codeunit 5079466 "IN ORDRSP Mgt."
                 INORDRSPLine_PT.SetRange("Vendor Order No.", INORDRSPLine_LT."Vendor Order No.");
                 INORDRSPLine_PT.SetRange("Customer Order No.", INORDRSPLine_LT."Customer Order No.");
                 // beterna CLI 22.10.2018...
-                //IF NOT INORDRSPLine_PT.FINDSET THEN BEGIN
+                //if not INORDRSPLine_PT.FindSet() then begin
                 if not INORDRSPLine_PT.FindFirst() then begin
                     // ...beterna CLI 22.10.2018
                     INORDRSPLine_PT.Reset();
@@ -839,7 +839,6 @@ codeunit 5079466 "IN ORDRSP Mgt."
 
                     PurchaseLine_LT.Validate(Quantity, INORDRSPLine_PT."Order Quantity (internal)");
                     if INORDRSPLine_PT."Net Price (internal)" <> 0 then
-
                         if not EDIPartner_GT."Create Documents LCY" then
                             PurchaseLine_LT.Validate("Direct Unit Cost", INORDRSPLine_PT."Net Price (internal)")
                         else
@@ -864,7 +863,6 @@ codeunit 5079466 "IN ORDRSP Mgt."
                     if (INORDRSPLine_PT."Net Price (internal)" <> 0) and
                        (INORDRSPLine_PT."Net Price (internal)" <> PurchaseLine_LT."Direct Unit Cost")
                     then
-
                         if not EDIPartner_GT."Create Documents LCY" then
                             PurchaseLine_LT.Validate("Direct Unit Cost", INORDRSPLine_PT."Net Price (internal)")
                         else

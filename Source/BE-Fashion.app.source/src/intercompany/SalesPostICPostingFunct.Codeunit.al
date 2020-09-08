@@ -63,13 +63,26 @@ codeunit 5079225 "Sales-Post IC-Posting Funct."
     [Scope('OnPrem')]
     procedure CheckICDocument(SalesHeader_PT: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
         ICSetup_LT: Record "IC Setup";
-        CannotBeInvoicedIcErr: Label 'Only shipped Items and not shipped G/L Accounts can be invoiced intercompany.';
+        ReturnShipmentHeader_LT: Record "Return Shipment Header";
+        SalesLine_LT: Record "Sales Line";
         OnlyDocumentTypesCanBeTransferredIcErr: Label 'Only document types %1, %2, or %3 can be transferred intercompany.', Comment = '%1 %2 %3';
+        CannotBeInvoicedIcErr: Label 'Only shipped Items and not shipped G/L Accounts can be invoiced intercompany.';
     begin
+        ICSetup_LT.Get();
+        if not ICSetup_LT."Use Fashion IC" then
+            exit;
+
         if SalesHeader_PT."Sell-to IC Partner Code" = '' then
             exit;
+
+        // Skip check if IC source document is a posted purchase return order
+        if (SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order") and
+          (SalesHeader_PT."IC Source No." <> '') then begin
+            ReturnShipmentHeader_LT.ChangeCompany(SalesHeader_PT."IC Source Company");
+            if ReturnShipmentHeader_LT.Get(SalesHeader_PT."IC Source No.") then
+                exit;
+        end;
 
         if not (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice,
            SalesHeader_PT."Document Type"::"Credit Memo", SalesHeader_PT."Document Type"::Order]) then
@@ -85,7 +98,7 @@ codeunit 5079225 "Sales-Post IC-Posting Funct."
         // BEDAV THK 17.02.17...
         SalesLine_LT.SetFilter(Type, '%1|%2', SalesLine_LT.Type::Resource, SalesLine_LT.Type::"Fixed Asset");
         //statt:
-        //SalesLine_LT.SETFILTER(Type,'%1|%2|%3',SalesLine_LT.Type::Resource,SalesLine_LT.Type::"Fixed Asset",
+        //SalesLine_LT.SetFilter(Type,'%1|%2|%3',SalesLine_LT.Type::Resource,SalesLine_LT.Type::"Fixed Asset",
         //  SalesLine_LT.Type::"Charge (Item)");
         // ...BEDAV THK 17.02.17
         if not SalesLine_LT.IsEmpty() then
@@ -95,7 +108,6 @@ codeunit 5079225 "Sales-Post IC-Posting Funct."
             SalesHeader_PT."Document Type"::Invoice:
                 begin
 
-                    ICSetup_LT.Get();
                     if not ICSetup_LT."Allow SalesInv no prev. Shipm." then begin
                         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                         SalesLine_LT.SetRange("Shipment No.", '');
@@ -111,7 +123,6 @@ codeunit 5079225 "Sales-Post IC-Posting Funct."
             SalesHeader_PT."Document Type"::"Credit Memo":
                 begin
 
-                    ICSetup_LT.Get();
                     if not ICSetup_LT."Allow SalesCM no prev. RetRec" then begin
                         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                         SalesLine_LT.SetRange("Return Receipt No.", '');

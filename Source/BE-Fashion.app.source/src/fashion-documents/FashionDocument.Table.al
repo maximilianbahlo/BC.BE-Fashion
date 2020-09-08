@@ -54,9 +54,9 @@ table 5232722 "Fashion Document"
                 "Last Time Modified" := Time();
                 "Last User Modified" := UserId();
 
-                if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then begin
-                    //FashionDocumentMgt_LC.CheckURL("Storage Pointer");
-                end;
+                // if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then begin
+                //FashionDocumentMgt_LC.CheckURL("Storage Pointer");
+                // end;
             end;
         }
         field(6; "File Name"; Text[150])
@@ -253,11 +253,11 @@ table 5232722 "Fashion Document"
 
             trigger OnValidate()
             var
-                FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                 FashionDocument_LT: Record "Fashion Document";
                 FashionDocumentSourceTables_LT: Record "Fashion Document Source Tables";
+                FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
                 OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
-                ChooseColourCodeErr: Label 'Please choose Colour Code first.';
+                ChooseColourCodeErr: Label 'Please choose a Colour Code first.';
             begin
                 // Colours assigned must be used with media fields
                 FashionDocumentSourceTables_LT.Get("Source Table");
@@ -286,10 +286,9 @@ table 5232722 "Fashion Document"
 
                     // Update media field on colours assigned table with picture from this fashion document
                     FashionDocumentMgt_LC.UpdateMediaOnColoursAssignedFromItem(Rec);
-                end else begin
+                end else
                     // Delete media field on colours assigned table
                     FashionDocumentMgt_LC.DeleteMediaOnColoursAssigned(Rec);
-                end;
             end;
         }
         field(26; "Use for Factbox Scrolling"; Boolean)
@@ -373,9 +372,8 @@ table 5232722 "Fashion Document"
         "Last Time Modified" := Time();
         "Last User Modified" := UserId();
 
-        if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then begin
+        if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then
             FashionDocumentMgt_LC.GetImageFromURLForFashionDocument(Rec);
-        end;
     end;
 }
 

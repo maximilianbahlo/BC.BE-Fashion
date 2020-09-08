@@ -200,7 +200,7 @@ codeunit 5079410 "Item Functions"
                     ItemJournalLine_LT."Posting Date" := WorkDate();
                     ItemJournalLine_LT."Entry Type" := ItemJournalLine_LT."Entry Type"::Sale;
                     ItemJournalLine_LT.Validate("Item No.", Item_PT."No.");
-                    // BEDAV USC 05.05.14 es gibt keine Variante: ItemJournalLine_LT.VALIDATE("Variant Code",ItemVariant_LT.Code);
+                    // BEDAV USC 05.05.14 es gibt keine Variante: ItemJournalLine_LT.Validate("Variant Code",ItemVariant_LT.Code);
 
                     EAN_LT."Unit Cost (LCY)" := ItemJournalLine_LT."Unit Cost";
                     EAN_LT."Gross Sales Price (LCY)" := ItemJournalLine_LT."Gross Sales Price (LCY)";
@@ -289,7 +289,7 @@ codeunit 5079410 "Item Functions"
                 else
                     //beterna ROP 25.10.18...
                     if (MaxStrLen(SizesText_L) >= StrLen(SizesText_L) + StrLen('  ') + StrLen(SizeTemp_LT.Code)) then
-                        //statt:IF (MAXSTRLEN(SizesText_L) <= STRLEN(SizesText_L) + STRLEN('  ')  + STRLEN(SizeTemp_LT.Code)) THEN BEGIN //FN ROP 14.06.18
+                        //statt:IF (MAXSTRLEN(SizesText_L) <= STRLEN(SizesText_L) + STRLEN('  ')  + STRLEN(SizeTemp_LT.Code)) then begin //FN ROP 14.06.18
                         //...beterna ROP 25.10.18
                         SizesText_L := SizesText_L + '  ' + SizeTemp_LT.Code;
             until SizeTemp_LT.Next() = 0;

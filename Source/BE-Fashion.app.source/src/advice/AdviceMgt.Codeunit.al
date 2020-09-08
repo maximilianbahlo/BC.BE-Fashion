@@ -91,13 +91,13 @@ codeunit 5079203 "Advice Mgt."
         Location_LT.TestField("Advice Default Target Location");
 
         AdviceHeader_PT.Reset();
-        //AdviceHeader_PT.SETCURRENTKEY("Vendor Shipment No.");
+        //AdviceHeader_PT.SetCurrentKey("Vendor Shipment No.");
         AdviceHeader_PT.SetCurrentKey("Posted Whs. Receipt No."); //BEDAV FD 15.03.16
         AdviceHeader_PT.SetRange("Posted Whs. Receipt No.", PostedWhseReceiptHeader_PT."No.");
         if not AdviceHeader_PT.FindFirst() then begin
 
-            //AdviceHeader_PT.RESET;  //BEDAV FD 15.03.16
-            //AdviceHeader_PT.SETCURRENTKEY("Vendor Shipment No."); //BEDAV FD 15.03.16
+            //AdviceHeader_PT.Reset();  //BEDAV FD 15.03.16
+            //AdviceHeader_PT.SetCurrentKey("Vendor Shipment No."); //BEDAV FD 15.03.16
 
             AdviceHeader_PT.Init();
             AdviceHeader_PT."No." := '';
@@ -231,11 +231,11 @@ codeunit 5079203 "Advice Mgt."
         //...BEDAV SF 22.02.16
         //STATT:
         /*
-        EAN_LT.RESET;
-        EAN_LT.SETCURRENTKEY("Item No.","Variant Code");
-        EAN_LT.SETRANGE("Item No.",PostedWhseReceiptLine_PT."Item No.");
-        EAN_LT.SETRANGE("Variant Code",PostedWhseReceiptLine_PT."Variant Code");
-        IF EAN_LT.FINDFIRST THEN
+        EAN_LT.Reset();
+        EAN_LT.SetCurrentKey("Item No.","Variant Code");
+        EAN_LT.SetRange("Item No.",PostedWhseReceiptLine_PT."Item No.");
+        EAN_LT.SetRange("Variant Code",PostedWhseReceiptLine_PT."Variant Code");
+        IF EAN_LT.FindFirst() THEN
           AdviceLine_PT."EAN-Code" := EAN_LT.Code;
         */
 
@@ -309,7 +309,6 @@ codeunit 5079203 "Advice Mgt."
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         WhsePostReceipt_LC: Codeunit "Whse.-Post Receipt";
         WHSPostMgt_LC: Codeunit "WHS Post Mgt.";
-        PurchPost_LC: Codeunit "Purch.-Post";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         Index_L: Integer;
         Count_L: Integer;
@@ -433,7 +432,7 @@ codeunit 5079203 "Advice Mgt."
                 //IF AdviceLine_LT."Outstanding Quantity" < 0 THEN
                 //  AdviceLine_LT."Outstanding Quantity" := 0;
                 //
-                //IF NOT FinishAdviceAfterTransfer_L THEN  //BEDAV DAN 22.11.16 Nur zurücksetzen wenn Avis nicht abgeschlossen wird, sonst sind im geb. Avis keine Liefermengen
+                //if not FinishAdviceAfterTransfer_L THEN  //BEDAV DAN 22.11.16 Nur zurücksetzen wenn Avis nicht abgeschlossen wird, sonst sind im geb. Avis keine Liefermengen
                 //  AdviceLine_LT."Qty. to Receive Total" := 0;
                 //...BEDAV FD 01.02.17
                 AdviceLine_LT.Modify();
@@ -607,7 +606,7 @@ codeunit 5079203 "Advice Mgt."
         //BEDAV DAN 22.11.16 wenn Finish-Haken gesetzt ist, muss keine Prüfung auf Qty. to Receive Total erfolgen
         //Feld wird wg. passender Werte im gebuchten Beleg bei Abschluss nicht zurückgesetzt
         if not AdviceLine_LT.IsEmpty() and not SkipCheckQtyToReceive_P then
-            //IF NOT AdviceLine_LT.ISEMPTY THEN
+            //if not AdviceLine_LT.IsEmpty() THEN
             Error(QtyToShipNotZeroErr);
 
         AdviceLine_LT.SetRange("Qty. to Receive Total");
@@ -968,8 +967,8 @@ codeunit 5079203 "Advice Mgt."
 
             //BEDAV DAN 22.11.16 Verschoben in FinishAdvice
             /*
-              AdviceLine_LT.DELETEALL;
-              AdviceHeader_PT.DELETE;
+              AdviceLine_LT.DeleteAll();
+              AdviceHeader_PT.Delete();
             */
         end;
 
@@ -1051,27 +1050,20 @@ codeunit 5079203 "Advice Mgt."
 
     procedure CreateWhsReceiptFromAdviceOrder(AdviceHeader_PT: Record "Advice Header"; AskConfirm_P: Boolean)
     var
-        QstCreateWhseRec: Label 'Would you like to create a whs. receipt for Advice %1?';
-        ErrCancelledByUser: Label 'Canceled from User.';
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        WarehouseRequest_LT: Record "Warehouse Request";
-        WhsReceiptCreated_L: Boolean;
-        GetSourceAdvices_LR: Report "Get Source Advices";
-        GetSourceDocInboundFunc_LC: Codeunit "Get Source Doc. Inbound Func.";
-        WarehouseReceipt_LP: Page "Warehouse Receipt";
-        AdviceLine_LT: Record "Advice Line";
-        WhseReceiptCreated_L: Boolean;
         WhseRqst_LT: Record "Warehouse Request";
+        GetSourceAdvices_LR: Report "Get Source Advices";
+        WhseReceiptCreated_L: Boolean;
+        CreateWhseRecQst: Label 'Would you like to create a whs. receipt for Advice %1?', Comment = '%1';
+        CancelledByUserErr: Label 'Canceled from User.';
     begin
-        if AskConfirm_P then begin
-            if not Confirm(StrSubstNo(QstCreateWhseRec, AdviceHeader_PT."No.")) then
-                Error(ErrCancelledByUser);
-        end;
+        if AskConfirm_P then
+            if not Confirm(StrSubstNo(CreateWhseRecQst, AdviceHeader_PT."No.")) then
+                Error(CancelledByUserErr);
 
         FindWarehouseRequestForAdvice_FN(WhseRqst_LT, AdviceHeader_PT);
 
-        if WhseRqst_LT.IsEmpty then
+        if WhseRqst_LT.IsEmpty() then
             WhseReceiptCreated_L := false;
 
         Clear(GetSourceAdvices_LR);
@@ -1082,10 +1074,10 @@ codeunit 5079203 "Advice Mgt."
         WhseReceiptCreated_L := true;
 
         if AskConfirm_P then begin
-            GetSourceAdvices_LR.ShowReceiptDialog;
+            GetSourceAdvices_LR.ShowReceiptDialog();
             if WhseReceiptCreated_L then begin
                 GetSourceAdvices_LR.GetLastReceiptHeader(WarehouseReceiptHeader_LT);
-                PAGE.Run(PAGE::"Warehouse Receipt", WarehouseReceiptHeader_LT);
+                Page.Run(Page::"Warehouse Receipt", WarehouseReceiptHeader_LT);
             end;
         end;
     end;
@@ -1260,7 +1252,6 @@ codeunit 5079203 "Advice Mgt."
     [Scope('OnPrem')]
     procedure CheckIfUncanceledAdviceExists(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound_P: Boolean; DocLineNo_P: Integer)
     var
-        AdviceMgt_LC: Codeunit "Advice Mgt.";
         ReceiptBelongsToAdviceErr: Label 'For Receipt %1 belongs to an Advice. Please use the Cancel function at Advice.', Comment = '%1';
     begin
         // Prüfen, ob nicht stornierte Avise existieren
@@ -1321,7 +1312,7 @@ codeunit 5079203 "Advice Mgt."
         with AdviceHeader_PT do begin
             TestField(Status, Status::Created);
             WhseRqst_PT.SetRange(Type, WhseRqst_PT.Type::Inbound);
-            WhseRqst_PT.SetRange("Source Type", DATABASE::"Advice Line");
+            WhseRqst_PT.SetRange("Source Type", Database::"Advice Line");
             WhseRqst_PT.SetRange("Source Subtype", 0);
             WhseRqst_PT.SetRange("Source No.", "No.");
             WhseRqst_PT.SetRange("Document Status", WhseRqst_PT."Document Status"::Released);
@@ -1335,11 +1326,11 @@ codeunit 5079203 "Advice Mgt."
         LocationCode_L: Text;
     begin
         // beterna CLI 25.07.19 aus COD5751
-        if WhseRqst_PT.FindSet then begin
+        if WhseRqst_PT.FindSet() then begin
             repeat
                 if Location_LT.RequireReceive(WhseRqst_PT."Location Code") then
                     LocationCode_L += WhseRqst_PT."Location Code" + '|';
-            until WhseRqst_PT.Next = 0;
+            until WhseRqst_PT.Next() = 0;
             if LocationCode_L <> '' then begin
                 LocationCode_L := CopyStr(LocationCode_L, 1, StrLen(LocationCode_L) - 1);
                 if LocationCode_L[1] = '|' then

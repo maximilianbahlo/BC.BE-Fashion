@@ -186,7 +186,7 @@ codeunit 5079201 "Availability Calc. Mgt."
                         Index_L := Index_L + 1;
                     //FN ROP 12.06.18...
                     until (SizesAssigned_LT.Next() = 0) or (Index_L = 40);
-                    //statt:UNTIL (SizesAssigned_LT.Next() = 0) OR (Index_L = 20);
+                    //statt:until (SizesAssigned_LT.Next() = 0) OR (Index_L = 20);
                     // ...FN ROP 12.06.18
                 end;
             end;
@@ -660,6 +660,7 @@ codeunit 5079201 "Availability Calc. Mgt."
         Clear(ExpiredOrdersDec_L);
         Clear(AvailCode_L);
         Clear(InventoryCode_L);
+        FromDate2_L := 0D;
 
         FashionSetup_LT.Get();  // BEDAV SF 09.05.16
 
@@ -2729,31 +2730,31 @@ codeunit 5079201 "Availability Calc. Mgt."
         // !!ACHTUNG --> Wenn es eingebaut werden soll, bitte Standardartikel beachten
 
         /*statt:
-        ItemJnlLinePosTrans_LT.RESET;
+        ItemJnlLinePosTrans_LT.Reset();
         
         IF CompanyName_P <> '' THEN
           ItemJnlLinePosTrans_LT.CHANGECOMPANY(CompanyName_P);
         
-        ItemJnlLinePosTrans_LT.SETCURRENTKEY("Item No.","Variant Code","Location Code","New Location Code","Entry Type");
-        ItemJnlLinePosTrans_LT.SETRANGE("Entry Type",ItemJnlLinePosTrans_LT."Entry Type"::Transfer);
-        ItemJnlLinePosTrans_LT.SETRANGE("Item No.",ItemNo_P);
-        ItemJnlLinePosTrans_LT.SETRANGE("Variant Code",VariantCode_P);
-        ItemJnlLinePosTrans_LT.SETFILTER("New Location Code",LocationFilter_P);
+        ItemJnlLinePosTrans_LT.SetCurrentKey("Item No.","Variant Code","Location Code","New Location Code","Entry Type");
+        ItemJnlLinePosTrans_LT.SetRange("Entry Type",ItemJnlLinePosTrans_LT."Entry Type"::Transfer);
+        ItemJnlLinePosTrans_LT.SetRange("Item No.",ItemNo_P);
+        ItemJnlLinePosTrans_LT.SetRange("Variant Code",VariantCode_P);
+        ItemJnlLinePosTrans_LT.SetFilter("New Location Code",LocationFilter_P);
         ItemJnlLinePosTrans_LT.CALCSUMS("Quantity (Base)");
         
-        ItemJnlLineNegTrans_LT.RESET;
+        ItemJnlLineNegTrans_LT.Reset();
         
         IF CompanyName_P <> '' THEN
           ItemJnlLineNegTrans_LT.CHANGECOMPANY(CompanyName_P);
         
-        ItemJnlLineNegTrans_LT.SETCURRENTKEY("Item No.","Variant Code","Location Code","New Location Code","Entry Type");
-        ItemJnlLineNegTrans_LT.SETRANGE("Entry Type",ItemJnlLineNegTrans_LT."Entry Type"::Transfer);
-        ItemJnlLineNegTrans_LT.SETRANGE("Item No.",ItemNo_P);
-        ItemJnlLineNegTrans_LT.SETRANGE("Variant Code",VariantCode_P);
-        ItemJnlLineNegTrans_LT.SETFILTER("Location Code",LocationFilter_P);
+        ItemJnlLineNegTrans_LT.SetCurrentKey("Item No.","Variant Code","Location Code","New Location Code","Entry Type");
+        ItemJnlLineNegTrans_LT.SetRange("Entry Type",ItemJnlLineNegTrans_LT."Entry Type"::Transfer);
+        ItemJnlLineNegTrans_LT.SetRange("Item No.",ItemNo_P);
+        ItemJnlLineNegTrans_LT.SetRange("Variant Code",VariantCode_P);
+        ItemJnlLineNegTrans_LT.SetFilter("Location Code",LocationFilter_P);
         ItemJnlLineNegTrans_LT.CALCSUMS("Quantity (Base)");
         
-        EXIT(ItemJnlLinePosTrans_LT."Quantity (Base)" - ItemJnlLineNegTrans_LT."Quantity (Base)");
+        exit(ItemJnlLinePosTrans_LT."Quantity (Base)" - ItemJnlLineNegTrans_LT."Quantity (Base)");
         */
 
     end;

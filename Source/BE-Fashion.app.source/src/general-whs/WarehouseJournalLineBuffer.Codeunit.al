@@ -226,10 +226,10 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
 
     local procedure InsertTempWhseJnlLine_FN(PostedWhseRcptLine_PT: Record "Posted Whse. Receipt Line")
     var
-        WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
         SourceCodeSetup_LT: Record "Source Code Setup";
         Location: Record Location;
         ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
+        WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
         WMSMgt_LC: Codeunit "WMS Management";
         SNRequired: Boolean;
         LNRequired: Boolean;

@@ -2,7 +2,7 @@
 /// Codeunit contains event subscribers for page 729 "Copy Item".
 /// Modules: [copy-item]
 /// </summary>
-codeunit 5079224 "P_729_CopyItem_EH.Codeunit.al"
+codeunit 5079224 "P_729_CopyItem_EH"
 {
     [EventSubscriber(ObjectType::Page, Page::"Copy Item", 'OnAfterInitCopyItemBuffer', '', false, false)]
     local procedure OnAfterInitCopyItemBuffer_FN(var CopyItemBuffer: Record "Copy Item Buffer")

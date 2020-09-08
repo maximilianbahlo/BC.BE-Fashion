@@ -177,7 +177,7 @@ page 5232689 "In-Season Controlling Matrix"
                             GOnAfterValidate(VarType_G::Season);
                         end;
                         Season_GT.FilterGroup(2);
-                        //TODO Season_GT.SETRANGE("Season Mode",Season_GT."Season Mode"::"0");
+                        //TODO Season_GT.SetRange("Season Mode",Season_GT."Season Mode"::"0");
                         Season_GT.FilterGroup(0);
                         if Page.RunModal(0, Season_GT) = Action::LookupOK then begin
                             if (StrPos(InSeasonControllingMatrix_GT."Season Filter", '..') <> 0) or
@@ -886,34 +886,34 @@ page 5232689 "In-Season Controlling Matrix"
                 //     begin
                 //         // beterna FD 04.09.18
                 //         /*ToDo
-                //         CLEAR(ControllingMatrixMgt_GC);
+                //         Clear(ControllingMatrixMgt_GC);
                 //         IF ControllingMatrixMgt_GC.CheckIfRedExist(Rec,
                 //                            "Gr. Sales Price Red Doc. No.","Gr. Sales Price Red Line No.",ProposeGrossSalesPrice_L)
-                //         THEN BEGIN
-                //           MESSAGE(Text001_L,"Item No.");
-                //           EXIT;
-                //         END;
+                //         then begin
+                //           Message(Text001_L,"Item No.");
+                //           exit;
+                //         end;
 
-                //         CLEAR(ControllingMatrixMgt_GC);
-                //         ControllingMatrixFilter_LTT.RESET;
+                //         Clear(ControllingMatrixMgt_GC);
+                //         ControllingMatrixFilter_LTT.Reset();
                 //         ControllingMatrixFilter_LTT.COPYFILTERS(Rec);
                 //         ControllingMatrix_LTT.COPY(Rec,TRUE);
-                //         ControllingMatrix_LTT.GET("Entry No.");
+                //         ControllingMatrix_LTT.Get("Entry No.");
                 //         ControllingMatrixMgt_GC.CallCreateRestacking(Rec,InSeasonControllingMatrix_GT."Compression Type");
 
-                //         IF CONFIRM(Text002_L,TRUE) THEN BEGIN
-                //           ItemRestackSelLine_LT.RESET;
-                //           ItemRestackSelLine_LT.SETRANGE("Item No.","Item No.");
-                //           ItemRestackSelLine_LT.SETRANGE("Colour Code","Colour Code");
-                //           IF ItemRestackSelLine_LT.FindLast() THEN BEGIN
-                //             ItemRestackSelection_LT.RESET;
-                //             ItemRestackSelection_LT.SETRANGE("No.",ItemRestackSelLine_LT."Item Transfer Sel. No.");
+                //         IF Confirm(Text002_L,TRUE) then begin
+                //           ItemRestackSelLine_LT.Reset();
+                //           ItemRestackSelLine_LT.SetRange("Item No.","Item No.");
+                //           ItemRestackSelLine_LT.SetRange("Colour Code","Colour Code");
+                //           IF ItemRestackSelLine_LT.FindLast() then begin
+                //             ItemRestackSelection_LT.Reset();
+                //             ItemRestackSelection_LT.SetRange("No.",ItemRestackSelLine_LT."Item Transfer Sel. No.");
                 //             IF ItemRestackSelection_LT.FindLast() THEN
                 //               Page.Run(Page::"Item Restack Selection",ItemRestackSelection_LT);
-                //           END;
-                //         END;
+                //           end;
+                //         end;
 
-                //         Rec.RESET;
+                //         Rec.Reset();
                 //         Rec.COPYFILTERS(ControllingMatrixFilter_LTT);
                 //         */
 
@@ -1082,7 +1082,7 @@ page 5232689 "In-Season Controlling Matrix"
 
     local procedure UpdateColumnsVisible()
     begin
-        //EXIT;  // beterna FD 04.09.18
+        //exit;  // beterna FD 04.09.18
 
         if InSeasonControllingMatrix_GT.Summary then begin
             YearVisible := false;

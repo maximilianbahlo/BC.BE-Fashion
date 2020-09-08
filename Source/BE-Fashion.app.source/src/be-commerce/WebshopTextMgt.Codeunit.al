@@ -57,7 +57,7 @@ codeunit 5407544 "Webshop Text Mgt."
         RecRef_LRR.GetTable(TableTranslation_LTT);
         if (not BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR, TableTranslation_LTT.FieldNo("Formatted Text"), false, false, UseInternalEditor_L, Caption_L, ConfirmExtTypeConversion_L))
         and not BLOBTextEditMgt_LC.IsEmptyBLOBText() then
-            //IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE,FALSE,UseInternalEditor_L,Caption_L)) AND NOT BLOBTextEditMgt_LC.IsEmptyBLOBText() THEN BEGIN
+            //IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),false,false,UseInternalEditor_L,Caption_L)) AND NOT BLOBTextEditMgt_LC.IsEmptyBLOBText() then begin
             exit(false); // keine Änderung
 
         RecRef_LRR.SetTable(TableTranslation_LTT);
@@ -78,96 +78,96 @@ codeunit 5407544 "Webshop Text Mgt."
         exit(true);
 
         /*
-        IF UseInternalEditor_L THEN BEGIN
+        IF UseInternalEditor_L then begin
           // nicht formatierter Langtext ...
           BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE);
           CurrentBigText_L := BigText_L;//Ursprungstextmerken!
-          IF NOT DotNetDialogFunctions_LC.BigTextDialog(FALSE,80,BigText_L) THEN BEGIN
-            EXIT(FALSE);
-          END;
+          if not DotNetDialogFunctions_LC.BigTextDialog(false,80,BigText_L) then begin
+            exit(false);
+          end;
         
-          BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),BigText_L,FALSE,FALSE);
+          BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),BigText_L,false,FALSE);
           RecRef_LRR.SETTABLE(TableTranslation_LTT);
         
           // nun nur noch hier für intnernen Editor
-          IF BigText_L.Length() = 0 THEN BEGIN
-            TableTranslation_LT.DELETE(TRUE);
+          IF BigText_L.Length() = 0 then begin
+            TableTranslation_LT.Delete(true);
             //Update auf Item auslösen, da Text geändert!
             //wird bereits in Tabletranslation ausgelöst!WebshopMgt_LC.SetUpdateItem(TableTranslation_LT."Code 2",WebshopChannel_P);
         
-          END ELSE BEGIN
-            IF NOT BLOBTextEditMgt_LC.CompareBigText(BigText_L,CurrentBigText_L) THEN BEGIN
-              IF TextExists_L THEN BEGIN
+          end else begin
+            if not BLOBTextEditMgt_LC.CompareBigText(BigText_L,CurrentBigText_L) then begin
+              IF TextExists_L then begin
                 TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
-                TableTranslation_LT.MODIFY(TRUE);
-              END ELSE BEGIN
+                TableTranslation_LT.Modify(true);
+              end else begin
                 FindOrCreateText(Item_PT,ColourCode_P,LanguageCode_P,Type_P,WebshopChannel_P,TableTranslation_LT);
                 TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
                 //Nicht Notwending, da in FindorCreate ExtendedTextLine_LT."Colour Code" := ExtendedTextLine_LTT."Colour Code";
-                TableTranslation_LT.MODIFY(TRUE);
-              END;
+                TableTranslation_LT.Modify(true);
+              end;
               //Update auf Item auslösen, da Text geändert!
               //wird bereits in Tabletranslation ausgelöst!WebshopMgt_LC.SetUpdateItem(TableTranslation_LT."Code 2",WebshopChannel_P);
-            END;
-          END;
+            end;
+          end;
         
           // ... nicht formatierter Langtext
-        END ELSE BEGIN
+        end else begin
         
           // test HTML Editor
-          IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE,FALSE,FALSE)) AND
-             (NOT BLOBTextEditMgt_LC.IsEmptyBLOBText) THEN BEGIN
-            EXIT(FALSE); // keine Änderung
-          END;
+          IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),false,false,FALSE)) AND
+             (NOT BLOBTextEditMgt_LC.IsEmptyBLOBText) then begin
+            exit(false); // keine Änderung
+          end;
           RecRef_LRR.SETTABLE(TableTranslation_LTT);
-          IF BLOBTextEditMgt_LC.IsEmptyBLOBText() THEN BEGIN
+          IF BLOBTextEditMgt_LC.IsEmptyBLOBText() then begin
         
             // bei leerem Text kann der Datensatz gelöscht werden
-            IF TextExists_L THEN BEGIN
-              TableTranslation_LT.DELETE(TRUE);
-            END;
-          END ELSE BEGIN
-            IF TextExists_L THEN BEGIN
+            IF TextExists_L then begin
+              TableTranslation_LT.Delete(true);
+            end;
+          end else begin
+            IF TextExists_L then begin
               TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
-              TableTranslation_LT.MODIFY(TRUE);
-            END ELSE BEGIN
+              TableTranslation_LT.Modify(true);
+            end else begin
               FindOrCreateText(Item_PT,ColourCode_P,LanguageCode_P,Type_P,WebshopChannel_P,TableTranslation_LT);
               TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
               //Nicht Notwending, da in FindorCreate ExtendedTextLine_LT."Colour Code" := ExtendedTextLine_LTT."Colour Code";
-              TableTranslation_LT.MODIFY(TRUE);
-            END;
-          END;
+              TableTranslation_LT.Modify(true);
+            end;
+          end;
           // ... test
         
         
-          //TODO ERROR('Prüfen');
+          //TODO Error('Prüfen');
           {
           // formatierter RTF-Text - kann von Webshop jedoch wahrscheinlichen interpretiert werden ...
         
           //Rückgabewert in NAV ist dann nicht mehr interpretierbar!!!
           TableTranslation_LTT."Formatted Text".CREATEINSTREAM(InStream);
-          CLEAR(TempBlob2_LTT);
+          Clear(TempBlob2_LTT);
           TempBlob2_LTT.Blob.CREATEOUTSTREAM(OutStream);
-          CLEAR(TempBlob_LTT);
+          Clear(TempBlob_LTT);
           TempBlob_LTT.Blob.CREATEOUTSTREAM(ImgOutStream);
         
-          IF DotNetDialogFunctions_LC.RichTextDialogPage(FALSE,InStream,OutStream,ImgOutStream) THEN BEGIN
+          IF DotNetDialogFunctions_LC.RichTextDialogPage(false,InStream,OutStream,ImgOutStream) then begin
         
             TempBlob2_LTT.Blob.CREATEINSTREAM(InStream);
-            IF NOT InStream.EOS THEN BEGIN
+            if not InStream.EOS then begin
               // hier sind evtl. direkte Zuweisungen der Blobs möglich    ExtendedTextLine_LTT."Formatted Text" := TempBlob2_LTT.Blob
               TableTranslation_LTT."Formatted Text".CREATEOUTSTREAM(OutStream);
               COPYSTREAM(OutStream,InStream);
         
               BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE);
-              //BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),BigText_L,FALSE,FALSE);
+              //BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),BigText_L,false,FALSE);
               //RecRef_LRR.SETTABLE(TableTranslation_LTT);
         
-            END;
-          END;
+            end;
+          end;
           // ... formatierter RTF-Text
           }
-        END;
+        end;
         exit(true);
         */
 

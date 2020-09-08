@@ -502,7 +502,7 @@ codeunit 5079458 "IN ORDERS Mgt."
 
         //Wenn Umlagerungsdebitor dann muss auf Customer der Lagerort hinterlegt sein
         // beterna BL 10.05.2017 ...
-        //statt: IF INORDERSHeader_PT."Transfer Customer" AND (NOT Customer_LT.GET(INORDERSHeader_PT."Sell-to Customer No.")) OR (Customer_LT."Transfer Cust. Location Code" = '') THEN BEGIN
+        //statt: IF INORDERSHeader_PT."Transfer Customer" AND (NOT Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.")) OR (Customer_LT."Transfer Cust. Location Code" = '') then begin
         if INORDERSHeader_PT."Transfer Customer" then
             if not Customer_LT.Get(INORDERSHeader_PT."Sell-to Customer No.") or (Customer_LT."Transfer Cust. Location Code" = '') then begin
                 // ... beterna BL 10.05.2017

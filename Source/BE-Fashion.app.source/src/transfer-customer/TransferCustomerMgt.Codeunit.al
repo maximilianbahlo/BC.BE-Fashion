@@ -45,37 +45,28 @@ codeunit 5232621 "Transfer Customer Mgt."
 
         SalesHeader.TestField("Transfer Cust. Location Code");
         Location_LT.Get(SalesHeader."Transfer Cust. Location Code");
-        if Location_LT."Transfer with Invoice/Cr. Memo" then begin
+        if Location_LT."Transfer with Invoice/Cr. Memo" then
             // Innercompany transfer
-            PostTransferAsInvoice(SalesHeader, SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase);
-        end else begin
+            PostTransferAsInvoice(SalesHeader, SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase)
+        else
             PostItemJnlLineForTransfer(SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, ItemLedgShptEntryNo, ItemChargeNo, TrackingSpecification, SalesHeader, IsATO);
-        end;
     end;
 
     procedure PostItemJnlLineForTransfer(var TransLine3: Record "Sales Line"; QtyToBeShipped: Decimal; QtyToBeShippedBase: Decimal; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal; ItemLedgShptEntryNo: Integer; ItemChargeNo: Code[20]; TrackingSpecification: Record "Tracking Specification"; var SalesHeader: Record "Sales Header"; var IsATO: Boolean): Integer
     var
-        SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
-        InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
-        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         FashionItem_LT: Record Item;
         Item_LT: Record Item;
-        ValueEntry_LT: Record "Value Entry";
         NewLocation_LT: Record Location;
         Location_LT: Record Location;
-        QtyNotValidErr: Label 'Quantity invalid.';
         ItemJnlLine_LT: Record "Item Journal Line";
         SourceCodeSetup_LT: Record "Source Code Setup";
-        TempWhseJnlLine_LTT: Record "Warehouse Journal Line" temporary;
-        TempWhseTrackingSpecification: Record "Tracking Specification" temporary;
-        TempATOTrackingSpecification: Record "Tracking Specification" temporary;
-        TempHandlingSpecification: Record "Tracking Specification" temporary;
-        ItemJnlRollRndg: Boolean;
-        PostWhseJnlLine_L: Boolean;
+        SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
+        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         PostTransfer_L: Boolean;
         DecimalBuffer_L: Decimal;
         Inventory_L: Decimal;
         SrcCode_L: Code[10];
+        QtyNotValidErr: Label 'Quantity invalid.';
     begin
         DecimalBuffer_L := 0;
         PostTransfer_L := true;
@@ -175,7 +166,7 @@ codeunit 5232621 "Transfer Customer Mgt."
                 begin
                     NewLocation_LT.Get(ItemJnlLine_LT."New Location Code");
                     if (NewLocation_LT."Global Dimension 1 Code" <> ItemJnlLine_LT."New Shortcut Dimension 1 Code") or
-                      (NewLocation_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."New Shortcut Dimension 2 Code") then begin
+                      (NewLocation_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."New Shortcut Dimension 2 Code") then
                         CreateNewTransferDim_FN(
                           ItemJnlLine_LT,
                           true,
@@ -183,13 +174,12 @@ codeunit 5232621 "Transfer Customer Mgt."
                           Database::Item, ItemJnlLine_LT."Item No.",
                           Database::"Salesperson/Purchaser", ItemJnlLine_LT."Salespers./Purch. Code",
                           Database::"Work Center", ItemJnlLine_LT."Work Center No.");
-                    end;
                 end;
             SalesHeader."Document Type"::"Return Order":
                 begin
                     Location_LT.Get(ItemJnlLine_LT."Location Code");
                     if (Location_LT."Global Dimension 1 Code" <> ItemJnlLine_LT."Shortcut Dimension 1 Code") or
-                      (Location_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."Shortcut Dimension 2 Code") then begin
+                      (Location_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."Shortcut Dimension 2 Code") then
                         CreateNewTransferDim_FN(
                           ItemJnlLine_LT,
                           false,
@@ -197,7 +187,6 @@ codeunit 5232621 "Transfer Customer Mgt."
                           Database::Item, ItemJnlLine_LT."Item No.",
                           Database::"Salesperson/Purchaser", ItemJnlLine_LT."Salespers./Purch. Code",
                           Database::"Work Center", ItemJnlLine_LT."Work Center No.");
-                    end;
                 end;
         end;
 
@@ -210,13 +199,9 @@ codeunit 5232621 "Transfer Customer Mgt."
 
         case SalesHeader."Document Type" of
             SalesHeader."Document Type"::Order:
-                begin
-                    ItemJnlLine_LT."Bin Code" := TransLine3."Bin Code";
-                end;
+                ItemJnlLine_LT."Bin Code" := TransLine3."Bin Code";
             SalesHeader."Document Type"::"Return Order":
-                begin
-                    ItemJnlLine_LT."New Bin Code" := TransLine3."Bin Code";
-                end;
+                ItemJnlLine_LT."New Bin Code" := TransLine3."Bin Code";
         end;
 
         case SalesHeader."Document Type" of
@@ -308,14 +293,14 @@ codeunit 5232621 "Transfer Customer Mgt."
 
     local procedure PostTransferAsInvoice(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var QtyToBeShipped: Decimal; var QtyToBeShippedBase: Decimal; var QtyToBeInvoiced: Decimal; var QtyToBeInvoicedBase: Decimal)
     var
-        InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
-        TransferCustomerBuffer_LC: Codeunit "Transfer Customer Buffer";
-        HeaderCreated_L: Boolean;
         PostAsInvoiceSalesHeader_LT: Record "Sales Header";
         PostAsInvoiceSalesLine_LT: Record "Sales Line";
         PostAsInvoicePurchHeader_LT: Record "Purchase Header";
         PostAsInvoicePurchLine_LT: Record "Purchase Line";
+        InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
+        TransferCustomerBuffer_LC: Codeunit "Transfer Customer Buffer";
         InvoiceLineNo_L: Integer;
+        HeaderCreated_L: Boolean;
     begin
         // Get values from single instance buffer
         TransferCustomerBuffer_LC.GetHeaderCreated(HeaderCreated_L);
@@ -345,13 +330,13 @@ codeunit 5232621 "Transfer Customer Mgt."
 
     procedure PostInnerCompanyDocuments(SalesHeader: Record "Sales Header")
     var
-        SalesPost_LC: Codeunit "Sales-Post";
-        PurchPost_LC: Codeunit "Purch.-Post";
-        TransferCustomerBuffer_LC: Codeunit "Transfer Customer Buffer";
         PostAsInvoiceSalesHeader_LT: Record "Sales Header";
         PostAsInvoicePurchHeader_LT: Record "Purchase Header";
         Location_LT: Record Location;
-        DocsNotFountErr: Label '''%1'' could not be posted because the documents could not have been created.';
+        SalesPost_LC: Codeunit "Sales-Post";
+        PurchPost_LC: Codeunit "Purch.-Post";
+        TransferCustomerBuffer_LC: Codeunit "Transfer Customer Buffer";
+        DocsNotFountErr: Label '''%1'' could not be posted because the documents could not have been created.', Comment = '%1';
     begin
         // Innercompany Verkaufsrechnung und Einkaufsrechnung buchen
         if not IsTransferCustomerWorkingDoc(SalesHeader) then
@@ -378,7 +363,7 @@ codeunit 5232621 "Transfer Customer Mgt."
 
     procedure SetPostingFlags(var SalesHeader: Record "Sales Header")
     var
-        DocTypeNotAllowedErr_L: Label 'Transfercustomer only for Order and Return Order.';
+        DocTypeNotAllowedErr: Label 'Transfercustomer only for Order and Return Order.';
     begin
         // Posting Flags setzen
         if not IsTransferCustomerWorkingDoc(SalesHeader) then
@@ -398,7 +383,7 @@ codeunit 5232621 "Transfer Customer Mgt."
                     SalesHeader.Invoice := true;
                 end;
             else
-                Error(DocTypeNotAllowedErr_L);
+                Error(DocTypeNotAllowedErr);
         end;
     end;
 
@@ -412,8 +397,8 @@ codeunit 5232621 "Transfer Customer Mgt."
 
     procedure CheckSalesLine(SalesHeader: Record "Sales Header"; SalesLine_PT: Record "Sales Line")
     var
-        LineTypeErr: Label 'Linetype %1 %2 %3 is not possible with transfer customers.';
-        DropShipErr: Label 'A direct shipment is not possible for transfer customers.  ''%1'' is ''%2'' in sales line %3 %4. ';
+        LineTypeErr: Label 'Linetype %1 %2 %3 is not possible with transfer customers.', Comment = '%1 %2 %3';
+        DropShipErr: Label 'A direct shipment is not possible for transfer customers.  ''%1'' is ''%2'' in sales line %3 %4.', Comment = '%1 %2 %3 %4';
     begin
         if not IsTransferCustomerWorkingDoc(SalesHeader) then
             exit;
@@ -423,21 +408,13 @@ codeunit 5232621 "Transfer Customer Mgt."
 
         case SalesLine_PT."Document Type" of
             SalesLine_PT."Document Type"::Order:
-                begin
-                    SalesLine_PT.TestField(SalesLine_PT."Quantity Shipped", SalesLine_PT."Quantity Invoiced");
-                end;
+                SalesLine_PT.TestField(SalesLine_PT."Quantity Shipped", SalesLine_PT."Quantity Invoiced");
             SalesLine_PT."Document Type"::Invoice:
-                begin
-                    SalesLine_PT.TestField(SalesLine_PT."Quantity Shipped", SalesLine_PT."Quantity Invoiced");
-                end;
+                SalesLine_PT.TestField(SalesLine_PT."Quantity Shipped", SalesLine_PT."Quantity Invoiced");
             SalesLine_PT."Document Type"::"Return Order":
-                begin
-                    SalesLine_PT.TestField(SalesLine_PT."Return Qty. Received", SalesLine_PT."Quantity Invoiced");
-                end;
+                SalesLine_PT.TestField(SalesLine_PT."Return Qty. Received", SalesLine_PT."Quantity Invoiced");
             SalesLine_PT."Document Type"::"Credit Memo":
-                begin
-                    SalesLine_PT.TestField(SalesLine_PT."Return Qty. Received", SalesLine_PT."Quantity Invoiced");
-                end;
+                SalesLine_PT.TestField(SalesLine_PT."Return Qty. Received", SalesLine_PT."Quantity Invoiced");
         end;
 
         // Kein Drop Shipment
@@ -488,9 +465,9 @@ codeunit 5232621 "Transfer Customer Mgt."
 
     local procedure CreateNewTransferDim_FN(var ItemJournalLine_PT: Record "Item Journal Line"; ForNewLocation_P: Boolean; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20]; Type3: Integer; No3: Code[20]; Type4: Integer; No4: Code[20])
     var
+        DimMgt: Codeunit DimensionManagement;
         TableID: array[10] of Integer;
         No: array[10] of Code[20];
-        DimMgt: Codeunit DimensionManagement;
     begin
         if not (ItemJournalLine_PT."Entry Type" in [ItemJournalLine_PT."Entry Type"::Transfer, ItemJournalLine_PT."Entry Type"::"Positive Adjmt.", ItemJournalLine_PT."Entry Type"::"Negative Adjmt."]) then
             exit;
@@ -516,36 +493,34 @@ codeunit 5232621 "Transfer Customer Mgt."
         TableID[4] := Type4;
         No[4] := No4;
 
-        if ForNewLocation_P then begin
+        if ForNewLocation_P then
             ItemJournalLine_PT."New Dimension Set ID" :=
               DimMgt.GetDefaultDimID(
                 TableID, No, ItemJournalLine_PT."Source Code",
-                ItemJournalLine_PT."New Shortcut Dimension 1 Code", ItemJournalLine_PT."New Shortcut Dimension 2 Code", 0, 0);
-        end else begin
+                ItemJournalLine_PT."New Shortcut Dimension 1 Code", ItemJournalLine_PT."New Shortcut Dimension 2 Code", 0, 0)
+        else
             ItemJournalLine_PT."Dimension Set ID" :=
               DimMgt.GetDefaultDimID(
                 TableID, No, ItemJournalLine_PT."Source Code",
                 ItemJournalLine_PT."Shortcut Dimension 1 Code", ItemJournalLine_PT."Shortcut Dimension 2 Code", 0, 0);
-        end;
     end;
 
     procedure PostNegPosAdjustment_FN(var TransLine3: Record "Sales Line"; QtyToBeShipped: Decimal; QtyToBeShippedBase: Decimal; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal; TrackingSpecification: Record "Tracking Specification"; EntryType_P: Option PosAdj,NegAdj; SalesHeader: Record "Sales Header"): Integer
     var
-        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         FashionItem_LT: Record Item;
         Location_LT: Record Location;
         ItemJnlLine_LT: Record "Item Journal Line";
         SourceCodeSetup_LT: Record "Source Code Setup";
+        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         SrcCode_L: Code[10];
-        PostWhseJnlLine_L: Boolean;
     begin
         // Transfer
         if TransLine3."Job No." <> '' then
             exit(0);
-        //  IF NOT ItemJnlRollRndg THEN BEGIN #todo
+        //  if not ItemJnlRollRndg then begin #todo
         //    RemAmt := 0;
         //    RemDiscAmt := 0;
-        //  END;
+        //  end;
         ItemJnlLine_LT.Init();
         ItemJnlLine_LT."Posting Date" := SalesHeader."Posting Date";
         ;
@@ -580,7 +555,7 @@ codeunit 5232621 "Transfer Customer Mgt."
                     //BEDAV HW 29.10.15...
                     Location_LT.Get(ItemJnlLine_LT."Location Code");
                     if (Location_LT."Global Dimension 1 Code" <> ItemJnlLine_LT."Shortcut Dimension 1 Code") or
-                      (Location_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."Shortcut Dimension 2 Code") then begin
+                      (Location_LT."Global Dimension 2 Code" <> ItemJnlLine_LT."Shortcut Dimension 2 Code") then
                         CreateNewTransferDim_FN(
                           ItemJnlLine_LT,
                           false,
@@ -588,7 +563,6 @@ codeunit 5232621 "Transfer Customer Mgt."
                           Database::Item, ItemJnlLine_LT."Item No.",
                           Database::"Salesperson/Purchaser", ItemJnlLine_LT."Salespers./Purch. Code",
                           Database::"Work Center", ItemJnlLine_LT."Work Center No.");
-                    end;
                     //...BEDAV HW 29.10.15
                 end;
             EntryType_P::PosAdj:

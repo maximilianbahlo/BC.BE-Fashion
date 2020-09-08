@@ -24,10 +24,10 @@ codeunit 5232579 "Job Queue Functions"
             // statt:  IF JobQueueEntry."No. of Minutes between Runs" > 0 THEN
             //           NewRunDateTime := TypeHelper.AddMinutesToDateTime(StartingDateTime,JobQueueEntry."No. of Minutes between Runs")
             //         ELSE BEGIN
-            IF (JobQueueEntry."No. of Minutes between Runs" > 0) OR (JobQueueEntry."No. of Seconds between Runs" > 0) THEN BEGIN
+            IF (JobQueueEntry."No. of Minutes between Runs" > 0) OR (JobQueueEntry."No. of Seconds between Runs" > 0) then begin
                 NewRunDateTime := JobQueueDispatcher.AddMinutesToDateTime(StartingDateTime, JobQueueEntry."No. of Minutes between Runs");
                 NewRunDateTime += (JobQueueEntry."No. of Seconds between Runs" * 1000);
-            END ELSE BEGIN
+            end else begin
                 // ...beterna CLI 30.03.2020
                 if JobQueueEntry."Earliest Start Date/Time" <> 0DT then
                     StartingDateTime := JobQueueEntry."Earliest Start Date/Time";

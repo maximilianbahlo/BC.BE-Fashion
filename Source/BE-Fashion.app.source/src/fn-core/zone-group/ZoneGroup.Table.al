@@ -43,7 +43,7 @@ table 5232654 "Zone Group"
     procedure GetZoneFilter(ZoneGroupCode_P: Code[10]; CompanyName_P: Text[30]) ZoneFilter_P: Text[250]
     var
         ZoneAssigned_LT: Record "Zone assigned";
-        TextTxt: Label '%1|%2';
+        TextTxt: Label '%1|%2', Comment = '%1 %2';
     begin
         ZoneAssigned_LT.Reset();
 

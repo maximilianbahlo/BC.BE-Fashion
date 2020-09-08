@@ -1693,7 +1693,7 @@ report 5079403 "Sales - Credit Memo FN"
                 //...beterna LS 20.06.2018 statt:
                 //CompanyInfo.GET;
                 //
-                // IF RespCenter.GET("Responsibility Center") THEN BEGIN
+                // IF RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
@@ -1710,13 +1710,13 @@ report 5079403 "Sales - Credit Memo FN"
                 //  //statt:  ReturnOrderNoText := FIELDCAPTION("Return Order No.");
                 //  ReturnOrderNoText := Text5079223_G;
                 //  //... FN CLI 15.03.18
-                // IF "Salesperson Code" = '' THEN BEGIN
-                //  SalesPurchPerson.INIT;
+                // IF "Salesperson Code" = '' then begin
+                //  SalesPurchPerson.Init();
                 //  SalesPersonText := '';
-                // END ELSE BEGIN
-                //  SalesPurchPerson.GET("Salesperson Code");
+                // end else begin
+                //  SalesPurchPerson.Get("Salesperson Code");
                 //  SalesPersonText := Text000;
-                // END;
+                // end;
                 // IF "Your Reference" = '' THEN
                 //  ReferenceText := ''
                 // ELSE
@@ -1731,18 +1731,18 @@ report 5079403 "Sales - Credit Memo FN"
                 //  //statt:  VATNoText := FIELDCAPTION("VAT Registration No.");
                 //  VATNoText := Text5079215_G;
                 //  //... FN CLI 15.03.18
-                // IF "Currency Code" = '' THEN BEGIN
-                //  GLSetup.TESTFIELD("LCY Code");
+                // IF "Currency Code" = '' then begin
+                //  GLSetup.TestField("LCY Code");
                 //  TotalText := STRSUBSTNO(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := STRSUBSTNO(Text002,GLSetup."LCY Code");
                 //  TotalExclVATText := STRSUBSTNO(Text007,GLSetup."LCY Code");
                 //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 01.07.14
-                // END ELSE BEGIN
+                // end else begin
                 //  TotalText := STRSUBSTNO(Text001,"Currency Code");
                 //  TotalInclVATText := STRSUBSTNO(Text002,"Currency Code");
                 //  TotalExclVATText := STRSUBSTNO(Text007,"Currency Code");
                 //  CurrencyCode_G := "Currency Code"; // FN TB 01.07.14
-                // END;
+                // end;
                 // FormatAddr.SalesCrMemoBillTo(CustAddr,"Sales Cr.Memo Header");
                 // IF "Applies-to Doc. No." = '' THEN
                 //  AppliedToText := ''
@@ -1938,18 +1938,18 @@ report 5079403 "Sales - Credit Memo FN"
         //      BEGIN
         //        CompanyInfo3.GET;
         //        CompanyInfo3.CALCFIELDS(Picture);
-        //      END;
+        //      end;
         //    SalesSetup."Logo Position on Documents"::Center:
         //      BEGIN
         //        CompanyInfo1.GET;
         //        CompanyInfo1.CALCFIELDS(Picture);
-        //      END;
+        //      end;
         //    SalesSetup."Logo Position on Documents"::Right:
         //      BEGIN
         //        CompanyInfo2.GET;
         //        CompanyInfo2.CALCFIELDS(Picture);
-        //      END;
-        //  END;
+        //      end;
+        //  end;
         // // ... FN TB 01.07.14
     end;
 
@@ -1989,7 +1989,7 @@ report 5079403 "Sales - Credit Memo FN"
         CustAddr: array[8] of Text[50];
         AppliesToLbl: Label '(Applies to %1 %2)', Comment = '%1 %2';
         CopyLbl: Label 'COPY';
-        PageCaptionCapLbl: Label 'Page %1 of %2', Comment = '%1';
+        PageCaptionCapLbl: Label 'Page %1 of %2', Comment = '%1 %2';
         ShipToAddr: array[8] of Text[50];
         CompanyAddr: array[8] of Text[50];
         ReturnOrderNoText: Text[80];
@@ -2045,10 +2045,10 @@ report 5079403 "Sales - Credit Memo FN"
         PrintNonItemDiscountCaption_G: Boolean;
         FirstComment_G: Boolean;
         ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
-        DocCreditMemoLbl: Label 'Sales - Credit Memo %1', Comment = 'Substitute can be COPY or blank';
-        DocCreditMemoPrepmtLbl: Label 'Sales - Prepmt. Credit Memo %1', Comment = 'Substitute can be COPY or blank';
-        DocDELbl: Label 'Sales - Invoice Correction %1', Comment = 'Subsitute can be COPY or blank';
-        DocDEPrepmtLbl: Label 'Sales - Prepmt. Invoice Correction %1', Comment = 'Substitute can be COPY or blank';
+        DocCreditMemoLbl: Label 'Sales - Credit Memo %1', Comment = 'Substitute %1 can be COPY or blank';
+        DocCreditMemoPrepmtLbl: Label 'Sales - Prepmt. Credit Memo %1', Comment = 'Substitute %1 can be COPY or blank';
+        DocDELbl: Label 'Sales - Invoice Correction %1', Comment = 'Subsitute %1 can be COPY or blank';
+        DocDEPrepmtLbl: Label 'Sales - Prepmt. Invoice Correction %1', Comment = 'Substitute %1 can be COPY or blank';
         CompanyInfoPhoneNoCaptionLbl: Label 'Phone No.';
         CompanyInfoFaxNoCaptionLbl: Label 'Fax No.';
         CompanyInfoVATRegNoCaptionLbl: Label 'VAT Reg. No.';

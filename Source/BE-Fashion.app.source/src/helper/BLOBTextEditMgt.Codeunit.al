@@ -41,7 +41,7 @@ codeunit 5407543 "BLOB TextEdit Mgt."
 
         TempBLOB_LC.CreateInStream(InStream_L);
         while not InStream_L.EOS() do
-           InStream_L.ReadText(Text_L);
+            InStream_L.ReadText(Text_L);
 
         FieldRef_L.Value(Text_L);
 
@@ -65,7 +65,7 @@ codeunit 5407543 "BLOB TextEdit Mgt."
             FieldRef_L.CalcField(); // sicher ist sicher
 
         TempBLOB_LC.FromRecordRef(BLOBTable_P, BLOBFieldNo_P);
-        
+
         Clear(BLOBText_P);
         if TempBLOB_LC.HasValue() then begin
             TempBLOB_LC.CreateInStream(InStream_L);
@@ -296,11 +296,11 @@ codeunit 5407543 "BLOB TextEdit Mgt."
         CREATE(MLEdit_L);
         
         // vorhandenen Text einlesen
-        IF TempBlob_PTT.Blob.HASVALUE THEN BEGIN
+        IF TempBlob_PTT.Blob.HASVALUE then begin
           TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
         
           // nach ANSI umwandeln
-          CLEAR(Text_L);
+          Clear(Text_L);
           Text_L.READ(InStream_L);
           Ascii2Ansi(Text_L);
           TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
@@ -308,39 +308,39 @@ codeunit 5407543 "BLOB TextEdit Mgt."
         
           TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
           MLEdit_L.LoadFromStream(InStream_L);
-        END;
+        end;
         
-        IF NOT MLEdit_L.Edit(999999,128) THEN BEGIN
-          EXIT(FALSE);
-        END;
+        if not MLEdit_L.Edit(999999,128) then begin
+          exit(false);
+        end;
         
-        CLEAR(TempBlob_PTT.Blob);
+        Clear(TempBlob_PTT.Blob);
         TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
         MLEdit_L.SaveIntoStream(OutStream_L);
         
-        CLEAR(Text_L);
+        Clear(Text_L);
         TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
         Text_L.READ(InStream_L);
         
         // kompletten Text gelöscht
         // Nullbyte kommt immer mit, daher ignorieren
-        IF Text_L.Length() < 2 THEN BEGIN
+        IF Text_L.Length() < 2 then begin
           IsEmptyBLOBText_G := TRUE;
-          EXIT(FALSE);
-        END;
+          exit(false);
+        end;
         
         // nach ASCII umwandeln
         Ansi2Ascii(Text_L);
         
-        CLEAR(TempBlob_PTT.Blob);
+        Clear(TempBlob_PTT.Blob);
         TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
         Text_L.WRITE(OutStream_L);
-        EXIT(TRUE);
+        exit(true);
         */
 
     end;
 
-    local procedure DeleteFile(FileName: Text) DeleteOk: Boolean
+    local procedure DeleteFile(FileName: Text): Boolean
     var
         FileMgt: Codeunit "File Management";
         I: Integer;

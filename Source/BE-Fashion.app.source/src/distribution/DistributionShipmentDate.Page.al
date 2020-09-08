@@ -162,19 +162,19 @@ page 5079295 "Distribution Shipment Date"
                     // "Item Allocation Type"::Branch:
                     //     begin
                     //         /*
-                    //         CLEAR(DistributionBranch_LP);
-                    //         SalesLine_LT.RESET;
-                    //         SalesLine_LT.SETRANGE("Document Type","Document Type");
-                    //         SalesLine_LT.SETRANGE("Document No.","Document No.");
-                    //         SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-                    //         SalesLine_LT.SETRANGE(Colour,Colour);
-                    //         SalesLine_LT.SETRANGE("Size Run","Size Run");
+                    //         Clear(DistributionBranch_LP);
+                    //         SalesLine_LT.Reset();
+                    //         SalesLine_LT.SetRange("Document Type","Document Type");
+                    //         SalesLine_LT.SetRange("Document No.","Document No.");
+                    //         SalesLine_LT.SetRange(Type,SalesLine_LT.Type::Item);
+                    //         SalesLine_LT.SetRange(Colour,Colour);
+                    //         SalesLine_LT.SetRange("Size Run","Size Run");
                     //         DistributionBranch_LP.GetDistributionHeader(Rec);
                     //         DistributionBranch_LP.SETTABLEVIEW(SalesLine_LT);
 
-                    //         DistributionLine_LT.RESET;
-                    //         DistributionLine_LT.SETRANGE("Distribution No.","No.");
-                    //         IF DistributionLine_LT.ISEMPTY THEN
+                    //         DistributionLine_LT.Reset();
+                    //         DistributionLine_LT.SetRange("Distribution No.","No.");
+                    //         IF DistributionLine_LT.IsEmpty() THEN
                     //           CreateDistributionTypeSize(Rec);
 
                     //         DistributionBranch_LP.RUN;

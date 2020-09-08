@@ -205,17 +205,17 @@ page 5232648 "Process Chain Subpage"
     procedure SetStyleStartDate(): Text
     begin
         // Style von Startdatum
-        /*IF ("Start Date" < WORKDATE) AND (Status = Status::Open) THEN BEGIN
+        /*IF ("Start Date" < WORKDATE) AND (Status = Status::Open) then begin
           IF "Manual Start Date" THEN
             StyleStartDate_G := 'Unfavorable'
           ELSE
             StyleStartDate_G := 'Attention';
-        END ELSE BEGIN
+        end else begin
           IF "Manual Start Date" THEN
             StyleStartDate_G := 'Strong'
           ELSE
             StyleStartDate_G := 'Standard';
-        END; */
+        end; */
 
         exit('Standard');
 
@@ -225,17 +225,17 @@ page 5232648 "Process Chain Subpage"
     procedure SetStyleActionDesc(): Text
     begin
         // Style Beschreibung
-        /*IF ("Manual Start Date" OR "Manual Due Date")  THEN BEGIN
+        /*IF ("Manual Start Date" OR "Manual Due Date")  then begin
           IF SuccessorExists(Rec) THEN
             StyleActionDesc_G := 'Strong'
           ELSE
             StyleActionDesc_G := 'StrongAccent';
-        END ELSE BEGIN
+        end else begin
           IF SuccessorExists(Rec) THEN
             StyleActionDesc_G := 'Standard'
           ELSE
             StyleActionDesc_G := 'StandardAccent';
-        END;  */
+        end;  */
 
         if "Manual Start Date" or "Manual Due Date" then
             exit('Strong')

@@ -76,10 +76,10 @@ report 5079270 "Prepare Redistribution"
 
             trigger OnPreDataItem()
             var
-                ItemTxt: Label 'Item         : #1##########\';
-                ProposalTxt: Label 'Proposal_G: #2##########\';
-                InProcessTxt: Label 'In Process   : #3##########\';
-                LabelTxt: Label '@4@@@@@@@@@@@@@@@@@@@@@@@@@';
+                ItemTxt: Label 'Item         : #1##########\', Comment = '%1';
+                ProposalTxt: Label 'Proposal_G: #2##########\', Comment = '%2';
+                InProcessTxt: Label 'In Process   : #3##########\', Comment = '%3';
+                LabelTxt: Label '@4@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%4';
             begin
                 if BlockedItem_G then
                     SetRange(Blocked, true)
@@ -304,7 +304,7 @@ report 5079270 "Prepare Redistribution"
         Variant_LT.Reset();
         Variant_LT.SetCurrentKey("Item No.");
         Variant_LT.SetRange("Item No.", Item."No.");
-        //IF Variant_LT.FINDFIRST THEN BEGIN //BE-terna TK 05.07.2017
+        //IF Variant_LT.FindFirst() then begin //BE-terna TK 05.07.2017
         if Variant_LT.FindSet() then
             repeat
                 ItemLedgerEntry_GT.SetRange("Item No.", Item."No.");

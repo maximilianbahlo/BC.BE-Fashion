@@ -212,7 +212,7 @@ report 5407805 "Transfer Receipt Barcode"
                             //
                             //  "Ident Numbers Type":: "Group Ident" :
                             //    Identno_G := TransferReceiptLine2."Lot No.";
-                            // END;
+                            // end;
                             if Identno_G <> '' then begin
                                 Identcard_GT.Get(Identno_G);
                                 itemcat_GT.Get(Identcard_GT."Item Category Code");
@@ -368,7 +368,7 @@ report 5407805 "Transfer Receipt Barcode"
                             //
                             //  "Ident Numbers Type":: "Group Ident" :
                             //    Identno_G := TransferReceiptLine2."Lot No.";
-                            // END;
+                            // end;
 
                             Clear(ColourText_G);
                             ColoursAssigned_LT.Reset();

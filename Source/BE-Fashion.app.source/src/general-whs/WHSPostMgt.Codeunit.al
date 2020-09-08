@@ -11,81 +11,81 @@ codeunit 5232651 "WHS Post Mgt."
     [Scope('OnPrem')]
     procedure SalesHeaderCheckBinMandantoryLocation(SalesHeader_PT: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
-        WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
-        LocationBinMandantory_L: Code[100];
-        CouldNotPostDocumentErr: Label 'Document %1 with line %2 could not be posted. Bin is mandatory for location.', Comment = '%1 %2';
+        // SalesLine_LT: Record "Sales Line";
+        // WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
+        // LocationBinMandantory_L: Code[100];
+        // CouldNotPostDocumentErr: Label 'Document %1 with line %2 could not be posted. Bin is mandatory for location.', Comment = '%1 %2';
     begin
         //prüfen, dass keine Rechnung/Gutschrift/Retoure direkt auf Stellplatz Mengen bucht...
 
         // Sinn nicht klar: Reklamationen mit Lagerplätzen müssen über WE gebucht werden, da Buchung immer "bin mandatory" am Lagerort prüft.
-        EXIT;
+        exit;
 
-        if not (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice,
-                                                  SalesHeader_PT."Document Type"::"Credit Memo",
-                                                  SalesHeader_PT."Document Type"::"Return Order"])
-        then
-            exit;
+        // if not (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice,
+        //                                           SalesHeader_PT."Document Type"::"Credit Memo",
+        //                                           SalesHeader_PT."Document Type"::"Return Order"])
+        // then
+        //     exit;
 
-        LocationBinMandantory_L := WHSGoodDataMgt_LC.GetLocationsBinMandantory();
+        // LocationBinMandantory_L := WHSGoodDataMgt_LC.GetLocationsBinMandantory();
 
-        // BEDAV USC 03.11.14...
-        if LocationBinMandantory_L = '' then
-            exit;
-        // ... BEDAV USC 03.11.14
+        // // BEDAV USC 03.11.14...
+        // if LocationBinMandantory_L = '' then
+        //     exit;
+        // // ... BEDAV USC 03.11.14
 
-        case SalesHeader_PT."Document Type" of
-            SalesHeader_PT."Document Type"::Invoice:
-                begin
-                    if not SalesHeader_PT.Ship then
-                        exit;
-                    SalesLine_LT.Reset();
-                    SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-                    SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-                    SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-                    SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                    SalesLine_LT.SetFilter("Location Code", LocationBinMandantory_L);
-                    SalesLine_LT.SetRange("Shipment No.", '');
-                    SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
-                    if not SalesLine_LT.IsEmpty() then begin
-                        SalesLine_LT.FindFirst();
-                        Error(CouldNotPostDocumentErr, SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                    end;
-                end;
+        // case SalesHeader_PT."Document Type" of
+        //     SalesHeader_PT."Document Type"::Invoice:
+        //         begin
+        //             if not SalesHeader_PT.Ship then
+        //                 exit;
+        //             SalesLine_LT.Reset();
+        //             SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        //             SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        //             SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        //             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        //             SalesLine_LT.SetFilter("Location Code", LocationBinMandantory_L);
+        //             SalesLine_LT.SetRange("Shipment No.", '');
+        //             SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
+        //             if not SalesLine_LT.IsEmpty() then begin
+        //                 SalesLine_LT.FindFirst();
+        //                 Error(CouldNotPostDocumentErr, SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+        //             end;
+        //         end;
 
-            SalesHeader_PT."Document Type"::"Credit Memo":
-                begin
-                    if not SalesHeader_PT.Receive then
-                        exit;
-                    SalesLine_LT.Reset();
-                    SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-                    SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-                    SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-                    SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                    SalesLine_LT.SetFilter("Location Code", LocationBinMandantory_L);
-                    SalesLine_LT.SetRange("Return Receipt No.", '');
-                    SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
-                    if not SalesLine_LT.IsEmpty() then begin
-                        SalesLine_LT.FindFirst();
-                        Error(CouldNotPostDocumentErr, SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                    end;
-                end;
+        //     SalesHeader_PT."Document Type"::"Credit Memo":
+        //         begin
+        //             if not SalesHeader_PT.Receive then
+        //                 exit;
+        //             SalesLine_LT.Reset();
+        //             SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        //             SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        //             SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        //             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        //             SalesLine_LT.SetFilter("Location Code", LocationBinMandantory_L);
+        //             SalesLine_LT.SetRange("Return Receipt No.", '');
+        //             SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
+        //             if not SalesLine_LT.IsEmpty() then begin
+        //                 SalesLine_LT.FindFirst();
+        //                 Error(CouldNotPostDocumentErr, SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+        //             end;
+        //         end;
 
-            SalesHeader_PT."Document Type"::"Return Order":
-                begin
-                    SalesLine_LT.Reset();
-                    SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-                    SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-                    SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-                    SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                    SalesLine_LT.SetFilter("Location Code", LocationBinMandantory_L);
-                    SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
-                    if not SalesLine_LT.IsEmpty() then begin
-                        SalesLine_LT.FindFirst();
-                        Error(CouldNotPostDocumentErr, SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                    end;
-                end;
-        end;
+        //     SalesHeader_PT."Document Type"::"Return Order":
+        //         begin
+        //             SalesLine_LT.Reset();
+        //             SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        //             SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        //             SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        //             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        //             SalesLine_LT.SetFilter("Location Code", LocationBinMandantory_L);
+        //             SalesLine_LT.SetFilter(Quantity, '<>%1', 0);
+        //             if not SalesLine_LT.IsEmpty() then begin
+        //                 SalesLine_LT.FindFirst();
+        //                 Error(CouldNotPostDocumentErr, SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+        //             end;
+        //         end;
+        // end;
     end;
 
     [Scope('OnPrem')]
@@ -182,15 +182,15 @@ codeunit 5232651 "WHS Post Mgt."
         /*
         
         //zu Liefernmengen IMMER auf Null am Anfang!
-        TransferLine_LT.RESET;
-        TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
-        TransferLine_LT.SETRANGE("Derived From Line No.",0);
-        TransferLine_LT.SETFILTER(Quantity,'<>0');
-        IF TransferLine_LT.FINDSET(TRUE,FALSE) THEN
+        TransferLine_LT.Reset();
+        TransferLine_LT.SetRange("Document No.",TransferHeader_PT."No.");
+        TransferLine_LT.SetRange("Derived From Line No.",0);
+        TransferLine_LT.SetFilter(Quantity,'<>0');
+        IF TransferLine_LT.FindSet(true,false) THEN
           REPEAT
-            TransferLine_LT.VALIDATE("Qty. to Ship",0);
-            TransferLine_LT.MODIFY;
-          UNTIL TransferLine_LT.Next() = 0;
+            TransferLine_LT.Validate("Qty. to Ship",0);
+            TransferLine_LT.Modify();
+          until TransferLine_LT.Next() = 0;
         
         // "zu Liefernmengen" eintragen
            //TBD...
@@ -216,15 +216,15 @@ codeunit 5232651 "WHS Post Mgt."
         /*
         
         //zu Liefernmengen IMMER auf Null am Anfang!
-        TransferLine_LT.RESET;
-        TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
-        TransferLine_LT.SETRANGE("Derived From Line No.",0);
-        TransferLine_LT.SETFILTER(Quantity,'<>0');
-        IF TransferLine_LT.FINDSET(TRUE,FALSE) THEN
+        TransferLine_LT.Reset();
+        TransferLine_LT.SetRange("Document No.",TransferHeader_PT."No.");
+        TransferLine_LT.SetRange("Derived From Line No.",0);
+        TransferLine_LT.SetFilter(Quantity,'<>0');
+        IF TransferLine_LT.FindSet(true,false) THEN
           REPEAT
-            TransferLine_LT.VALIDATE("Qty. to Receive",0);
-            TransferLine_LT.MODIFY;
-          UNTIL TransferLine_LT.Next() = 0;
+            TransferLine_LT.Validate("Qty. to Receive",0);
+            TransferLine_LT.Modify();
+          until TransferLine_LT.Next() = 0;
         
         // "zu Liefernmengen" eintragen
            //TBD...
@@ -250,16 +250,16 @@ codeunit 5232651 "WHS Post Mgt."
         /*
         
         //zu Liefernmengen IMMER auf Null am Anfang!
-        TransferLine_LT.RESET;
-        TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
-        TransferLine_LT.SETRANGE("Derived From Line No.",0);
-        TransferLine_LT.SETFILTER(Quantity,'<>0');
-        IF TransferLine_LT.FINDSET(TRUE,FALSE) THEN
+        TransferLine_LT.Reset();
+        TransferLine_LT.SetRange("Document No.",TransferHeader_PT."No.");
+        TransferLine_LT.SetRange("Derived From Line No.",0);
+        TransferLine_LT.SetFilter(Quantity,'<>0');
+        IF TransferLine_LT.FindSet(true,false) THEN
           REPEAT
-            TransferLine_LT.VALIDATE("Qty. to Ship",0);
-            TransferLine_LT.VALIDATE("Qty. to Receive",0);
-            TransferLine_LT.MODIFY;
-          UNTIL TransferLine_LT.Next() = 0;
+            TransferLine_LT.Validate("Qty. to Ship",0);
+            TransferLine_LT.Validate("Qty. to Receive",0);
+            TransferLine_LT.Modify();
+          until TransferLine_LT.Next() = 0;
         
         // "zu Liefernmengen" eintragen
            //TBD...
@@ -286,14 +286,14 @@ codeunit 5232651 "WHS Post Mgt."
         /*
         
         //zunächst in allen Zeilen die Menge auf Null setzen
-        AdviceLine_LT.RESET;
-        AdviceLine_LT.SETRANGE("Document No.",AdviceHeader_PT."No.");
-        IF AdviceLine_LT.FINDSET(TRUE,FALSE) THEN
+        AdviceLine_LT.Reset();
+        AdviceLine_LT.SetRange("Document No.",AdviceHeader_PT."No.");
+        IF AdviceLine_LT.FindSet(true,false) THEN
           REPEAT
-            AdviceLine_LT.VALIDATE("Qty. to Ship Part 2. Quality",0);
-            AdviceLine_LT.VALIDATE("Qty. to Ship Total",0);
-            AdviceLine_LT.MODIFY;
-          UNTIL AdviceLine_LT.Next() = 0;
+            AdviceLine_LT.Validate("Qty. to Ship Part 2. Quality",0);
+            AdviceLine_LT.Validate("Qty. to Ship Total",0);
+            AdviceLine_LT.Modify();
+          until AdviceLine_LT.Next() = 0;
         
         // "zu Liefernmengen" eintragen
            //TBD...
@@ -335,12 +335,12 @@ codeunit 5232651 "WHS Post Mgt."
         Item_LTT: Record Item temporary;
         Location_LT: Record Location;
         CalcQtyOnHand: Report "Calculate Inventory";
-        JournalLineNotEmptyErr: Label 'Journal Line not empty.';
-        ItemPreparationLbl: Label 'Preparation\item #1######## @2@@@@@@@@@@@@@@@@@@\line   #3######## @4@@@@@@@@@@@@@@@@@@';
         Window_L: Dialog;
         Count1: Integer;
         Count2: Integer;
         a: Integer;
+        JournalLineNotEmptyErr: Label 'Journal Line not empty.';
+        ItemPreparationLbl: Label 'Preparation\item #1######## @2@@@@@@@@@@@@@@@@@@\line   #3######## @4@@@@@@@@@@@@@@@@@@', Comment = '%1 %2 %3 %4';
         GetItemsFromAssignedBinQst: Label 'Get Items from Assigned Bin?';
     begin
         if not Confirm(GetItemsFromAssignedBinQst, false) then

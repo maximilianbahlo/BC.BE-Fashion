@@ -279,13 +279,13 @@ table 5407804 "Reg. Inv. Restacking Lines"
     trigger OnInsert()
     begin
         /*
-        IF "Entry No." = 0 THEN BEGIN
-          RestackingLine_LT.RESET;
-          RestackingLine_LT.SETCURRENTKEY("Entry No.");
-          IF RestackingLine_LT.FindLast() THEN BEGIN
+        IF "Entry No." = 0 then begin
+          RestackingLine_LT.Reset();
+          RestackingLine_LT.SetCurrentKey("Entry No.");
+          IF RestackingLine_LT.FindLast() then begin
             "Entry No." := RestackingLine_LT."Entry No." + 1;
-          END;
-        END;
+          end;
+        end;
         */
 
     end;

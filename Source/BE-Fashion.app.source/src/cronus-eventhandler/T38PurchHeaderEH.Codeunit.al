@@ -31,7 +31,7 @@ codeunit 5407811 T_38_PurchHeader_EH
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
         ININVOICMgt_LC: Codeunit "IN INVOIC Mgt.";
     begin
-        if not Rec.IsTemporary() then begin
+        if not Rec.IsTemporary() then
             if RunTrigger then begin
                 // [commission] 
                 CommissionMgt_LC.CallResetCommissionHeaderClosed(Rec);
@@ -42,7 +42,6 @@ codeunit 5407811 T_38_PurchHeader_EH
                 // [edi] Verknüpfung zu IN INVOIC (Ursprungsbeleg) aufheben.
                 ININVOICMgt_LC.UpdateINVOICOnPurchHeaderDelete(Rec);
             end;
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", 'OnAfterValidateEvent', 'Buy-from Vendor No.', false, false)]

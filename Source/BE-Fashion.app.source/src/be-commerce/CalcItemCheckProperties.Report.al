@@ -45,9 +45,9 @@ report 5407541 "Calc Item Check Properties"
                 ItemPropertiesCheckBuffer_GTT.Reset();
                 ItemPropertiesCheckBuffer_GTT.DeleteAll();
 
-                //CLEAR(DialogMgt_GC);
+                //Clear(DialogMgt_GC);
 
-                //CLEAR(DialogArray_L);
+                //Clear(DialogArray_L);
                 //DialogArray_L[1] := TABLECAPTION;
                 //DialogArray_L[2] := Item.TABLECAPTION;
 

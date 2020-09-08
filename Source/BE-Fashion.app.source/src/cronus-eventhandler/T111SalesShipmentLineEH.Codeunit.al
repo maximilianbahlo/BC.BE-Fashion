@@ -29,9 +29,9 @@ codeunit 5407831 T_111_SalesShipmentLine_EH
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnAfterInsertInvLineFromShptLine', '', false, false)]
     local procedure OnAfterInsertInvLineFromShptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; NextLineNo: Integer; SalesShipmentLine: Record "Sales Shipment Line")
     var
+        SalesCommentLine_LT: Record "Sales Comment Line";
         CommissionMgt_LC: Codeunit "Commission Mgt.";
         SalesCommentLineFunctions_LC: Codeunit "Sales Comment Line Functions";
-        SalesCommentLine_LT: Record "Sales Comment Line";
     begin
         // [commission] Copy commission.
         CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine, SalesLine);

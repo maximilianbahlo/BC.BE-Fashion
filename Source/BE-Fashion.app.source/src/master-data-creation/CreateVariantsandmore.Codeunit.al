@@ -317,9 +317,9 @@ codeunit 5079305 "Create Variants and more"
               AddPlus_L := '+';
               AddPlus_L := INSSTR(AddPlus_L,String_L,2);
               NewString := INSSTR(NewString,AddPlus_L,StringLengthNew_L+1);
-            END;
-          END;
-        END;
+            end;
+          end;
+        end;
         // Start- und Endzeichen * einfügen
         LengthEndString_L := STRLEN(NewString);
         NewString := INSSTR(NewString,'*',LengthEndString_L+1);

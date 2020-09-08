@@ -14,8 +14,8 @@ codeunit 5079213 "Einrichtung Logistik NEU Bau"
 
 
         /*
-        IF NOT CONFIRM('Start Verarbeitung zur Initialisierung! Fortfahren?',FALSE) THEN
-          EXIT;
+        if not Confirm('Start Verarbeitung zur Initialisierung! Fortfahren?',FALSE) THEN
+          exit;
         
         "00-ScanLogistiktSetupEinricht";
         "10-LagerplatzartenErrichten";
@@ -101,20 +101,20 @@ codeunit 5079213 "Einrichtung Logistik NEU Bau"
         ScanlogisticSetup_LT.GET;
         
         //Behälter
-        CLEAR(NoSeries_LT);
+        Clear(NoSeries_LT);
         CreateNoSeriesCode(NoSeries_LT,'Behälter','Behälter',TRUE,FALSE);
         CreateNoSeriensLine(NoSeries_LT,'B000001');                                        //7 Stellen laut Basiskonzept
         ScanlogisticSetup_LT."Loading Box Nos." := NoSeries_LT.Code;
         
         //Paletten
-        CLEAR(NoSeries_LT);
+        Clear(NoSeries_LT);
         CreateNoSeriesCode(NoSeries_LT,'Palette','Palette',TRUE,FALSE);
         CreateNoSeriensLine(NoSeries_LT,'P00001');                                        //6 Stellen laut Basiskonzept
         ScanlogisticSetup_LT."Palette Nos." := NoSeries_LT.Code;
         
         //Kommissioniergruppen
         FashionSetup_LT.GET;
-        CLEAR(NoSeries_LT);
+        Clear(NoSeries_LT);
         CreateNoSeriesCode(NoSeries_LT,'KOM-GRP','Kommiss. Gruppe',TRUE,FALSE);
         CreateNoSeriensLine(NoSeries_LT,'KG000001');
         FashionSetup_LT."Picking Group Nos." := NoSeries_LT.Code;
@@ -136,10 +136,10 @@ codeunit 5079213 "Einrichtung Logistik NEU Bau"
         ScanlogisticSetup_LT."Multiorder Nos" := NoSeries_LT.Code;
         
         
-        ScanlogisticSetup_LT.MODIFY;
-        FashionSetup_LT.MODIFY;
+        ScanlogisticSetup_LT.Modify();
+        FashionSetup_LT.Modify();
         
-        MESSAGE('Nr. Serien angelegt.');
+        Message('Nr. Serien angelegt.');
         */
 
     end;
@@ -153,10 +153,10 @@ codeunit 5079213 "Einrichtung Logistik NEU Bau"
         Zentrallager2WahlHolen(Location_LT);
 
         FashionSetup_LT.Get();
-        //!!FashionSetup_LT.VALIDATE("Advice Location 2.Quality",Location_LT.Code);
+        //!!FashionSetup_LT.Validate("Advice Location 2.Quality",Location_LT.Code);
 
         ZentrallagerHolen(Location_LT);
-        //FashionSetup_LT.VALIDATE("Central Warehouse Whole Sale",Location_LT.Code);
+        //FashionSetup_LT.Validate("Central Warehouse Whole Sale",Location_LT.Code);
 
         FashionSetup_LT.Modify();
 
@@ -169,10 +169,10 @@ codeunit 5079213 "Einrichtung Logistik NEU Bau"
     //     UserSetup_LT: Record "User Setup";
     begin
         // if UserSetup_LT.Get('TOP99') then begin
-            //!!UserSetup_LT."Super User Whse. Logistic" := TRUE;
-            //!!UserSetup_LT."Whse. Pos. & Neg. Adj. allowed" := TRUE;
-            //!!UserSetup_LT."Whse. Inventory allowed" := TRUE;
-            //!!UserSetup_LT.MODIFY;
+        //!!UserSetup_LT."Super User Whse. Logistic" := TRUE;
+        //!!UserSetup_LT."Whse. Pos. & Neg. Adj. allowed" := TRUE;
+        //!!UserSetup_LT."Whse. Inventory allowed" := TRUE;
+        //!!UserSetup_LT.Modify();
         // end;
     end;
 
@@ -472,16 +472,16 @@ codeunit 5079213 "Einrichtung Logistik NEU Bau"
         Zonenanlegen(Location_LT.Code, 'WE', 'Wareneingangszone', 'WE', '001', 0, false, false, false, false, false, 0);
 
         //QS Zone
-        //!!Zonenanlegen(Location_LT.Code,'QS','Wareneingangszone','WE','001',0,FALSE,FALSE,FALSE,0);
+        //!!Zonenanlegen(Location_LT.Code,'QS','Wareneingangszone','WE','001',0,false,false,false,0);
 
         //Reservezone
         Zonenanlegen(Location_LT.Code, 'RS', 'Reservezone', 'KOM', '001', 100, false, false, false, false, true, 0);
 
         //Übergabezone Nachschub
-        //!!Zonenanlegen(Location_LT.Code,'UB','Übergabezone Nachschub','MAN','001',0,FALSE,FALSE,FALSE,0);
+        //!!Zonenanlegen(Location_LT.Code,'UB','Übergabezone Nachschub','MAN','001',0,false,false,false,0);
 
         //Übergabezone Einlagerung
-        //!!Zonenanlegen(Location_LT.Code,'EI','Übergabezone Einlagerung','MAN','001',0,FALSE,FALSE,FALSE,0);
+        //!!Zonenanlegen(Location_LT.Code,'EI','Übergabezone Einlagerung','MAN','001',0,false,false,false,0);
 
         //Kommissionierzone
         Zonenanlegen(Location_LT.Code, 'KM', 'Kommissionierzone', 'KOM', '001', 50, false, true, false, true, false, 0);
@@ -490,7 +490,7 @@ codeunit 5079213 "Einrichtung Logistik NEU Bau"
         Zonenanlegen(Location_LT.Code, 'WA', 'Warenausgangszone', 'WA', '001', 0, false, false, false, false, false, 0);
 
         //Übergabezone Spezialkunden
-        //!!Zonenanlegen(Location_LT.Code,'SK','Übergabezone Spezialkunden','MAN','001',0,FALSE,FALSE,TRUE,0);
+        //!!Zonenanlegen(Location_LT.Code,'SK','Übergabezone Spezialkunden','MAN','001',0,false,false,TRUE,0);
 
         //Kommissionierzone Spezialkunden
         Zonenanlegen(Location_LT.Code, 'KS', 'Kommissionierzone Spezialkdn.', 'KOM', '001', 40, false, false, true, false, false, 0);
@@ -506,7 +506,7 @@ codeunit 5079213 "Einrichtung Logistik NEU Bau"
         Zonenanlegen(Location_LT.Code, 'ME', 'Muster Wareneingangszone', 'WE', '001', 0, false, false, false, false, false, 0);
 
         //Übergabezone Einlagerung
-        //!!Zonenanlegen(Location_LT.Code,'ML','Muster Übergabezone Einlag.','MAN','',0,FALSE,FALSE,FALSE,0);
+        //!!Zonenanlegen(Location_LT.Code,'ML','Muster Übergabezone Einlag.','MAN','',0,false,false,false,0);
 
         //Kommissionierzone
         Zonenanlegen(Location_LT.Code, 'MK', 'Muster Kommissionierzone', 'KOM', '001', 0, false, false, false, true, false, 0);

@@ -99,7 +99,7 @@ codeunit 5138637 "Reference Value Mgt."
             else
                 PlanDocLevel_LT.SetFilter("Activate Date Level", '=%1', true);
 
-            //IF PlanDocLevel_LT.FINDfirst THEN BEGIN
+            //IF PlanDocLevel_LT.FINDfirst then begin
             PlanDocLevel_LT.FindFirst();
 
             repeat
@@ -171,7 +171,7 @@ codeunit 5138637 "Reference Value Mgt."
 
                 /*
                     //### Saison
-                    FieldRef_L := RecRef_L.FIELD(11);
+                    FieldRef_L := RecRef_L.Field(11);
                     IF PlanDoc_RT."Document Type" = PlanDoc_RT."Document Type"::Planungsbeleg THEN
                       Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + PlanDoc_RT."Comparing Season" + '),'
                     ELSE
@@ -314,21 +314,21 @@ codeunit 5138637 "Reference Value Mgt."
 
                 /*
                 //### Zugänge mit zu WE rechnen:
-                    FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Adjmt. Quantity"));     // Menge WE - A Quantity
+                    FieldRef_L := RecRef_L.Field(PlanStat_LT.FIELDNO("FSE Adjmt. Quantity"));     // Menge WE - A Quantity
                     FieldRef_L.CALCFIELD;
-                    if not EVALUATE(DecVar_L, FORMAT(FieldRef_L.Value())) then
+                    if not EVALUATE(DecVar_L, Format(FieldRef_L.Value())) then
                       DecVar_L := 0;
                     RefCube_LT."Vgl. Menge WE (Limit)" -= DecVar_L;
 
-                    FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Adjmt. Value (Cost)"));     // EK WE - A Cost Amount
+                    FieldRef_L := RecRef_L.Field(PlanStat_LT.FIELDNO("FSE Adjmt. Value (Cost)"));     // EK WE - A Cost Amount
                     FieldRef_L.CALCFIELD;
-                    if not EVALUATE(DecVar_L, FORMAT(FieldRef_L.Value())) then
+                    if not EVALUATE(DecVar_L, Format(FieldRef_L.Value())) then
                       DecVar_L := 0;
                     RefCube_LT."Vgl. EK WE (Limit)" -= DecVar_L;
 
-                    FieldRef_L := RecRef_L.FIELD(PlanStat_LT.FIELDNO("FSE Adjmt. Value"));       // VK WE - A Inventory Value Sales
+                    FieldRef_L := RecRef_L.Field(PlanStat_LT.FIELDNO("FSE Adjmt. Value"));       // VK WE - A Inventory Value Sales
                     FieldRef_L.CALCFIELD;
-                    if not EVALUATE(DecVar_L, FORMAT(FieldRef_L.Value())) then
+                    if not EVALUATE(DecVar_L, Format(FieldRef_L.Value())) then
                       DecVar_L := 0;
                     RefCube_LT."Vgl. VK WE (Limit)" -= DecVar_L;
                 //###
@@ -438,10 +438,10 @@ codeunit 5138637 "Reference Value Mgt."
         PlanDate_L: Date;
     begin
         //### bei fehlenden Vorjahreswerten: Vorvorjahr nehmen
-        //IF CALCDATE('<-CM>', WORKDATE) <= Date_RT."Period Start" THEN BEGIN
-        //  IF Date_LT.GET(Date_RT."Period Type", CALCDATE('<-1Y -CM>', Date_RT."Period Start")) THEN
+        //IF CALCDATE('<-CM>', WORKDATE) <= Date_RT."Period Start" then begin
+        //  IF Date_LT.Get(Date_RT."Period Type", CALCDATE('<-1Y -CM>', Date_RT."Period Start")) THEN
         //    Date_RT := Date_LT;
-        //END;
+        //end;
 
         //### BEDAV ASH 150917... : neue Berechnung der VJ-Monate
         Date_LT.Reset();
@@ -698,15 +698,15 @@ codeunit 5138637 "Reference Value Mgt."
             PlanView_RT."Plan P.Price Closing Inv." := PlanView_RT."Ref. P.Price Closing Inv.";
 
 
-        //IF ROUND("Plan Sp% Umsatz", 0.01) = 0 THEN
+        //IF Round("Plan Sp% Umsatz", 0.01) = 0 THEN
         PlanView_RT."Plan Calc. Sales %" := PlanView_RT."Ref. Calc. Sales %";
-        //IF ROUND("Plan Sp% Umsatz mit PÄ", 0.01) = 0 THEN
+        //IF Round("Plan Sp% Umsatz mit PÄ", 0.01) = 0 THEN
         PlanView_RT."Plan Calc. Sales incl. Disc. %" := PlanView_RT."Ref. Calc. Sales incl. Disc. %";
-        //IF ROUND("Plan Sp% WE (Limit)", 0.01) = 0 THEN
+        //IF Round("Plan Sp% WE (Limit)", 0.01) = 0 THEN
         PlanView_RT."Plan Calc. Purchase %" := PlanView_RT."Ref. Calc. Purchase %";
-        //IF ROUND("Plan Sp% Anfangsbestand", 0.01) = 0 THEN
+        //IF Round("Plan Sp% Anfangsbestand", 0.01) = 0 THEN
         PlanView_RT."Plan Calc. Init. Inv. %" := PlanView_RT."Ref. Calc. Init. Inv. %";
-        //IF ROUND("Plan Sp% Endbestand", 0.01) = 0 THEN
+        //IF Round("Plan Sp% Endbestand", 0.01) = 0 THEN
         PlanView_RT."Plan Calc. Closing Inv. %" := PlanView_RT."Ref. Calc. Closing Inv. %";
     end;
 
@@ -772,7 +772,7 @@ codeunit 5138637 "Reference Value Mgt."
         end;
 
         //### nicht auf Planungssaison filtern:
-        //PlanStat_LT.SETRANGE(SeasonFilter, PlanDoc_PT."Planning Season");
+        //PlanStat_LT.SetRange(SeasonFilter, PlanDoc_PT."Planning Season");
 
         //### Datum: wenn kein Datum angegeben, dann gesamten Planzeitraum betrachten, sonst nur Monat, etc.
         if RefCube_RT.Date = 0D then
@@ -840,9 +840,9 @@ codeunit 5138637 "Reference Value Mgt."
         PlanDocLevel_LT.reset;
         PlanDocLevel_LT.setrange("Planning Document No.", PlanDoc_RT."No.");
         if PlanDocLevel_LT.findfirst and PlanDocLevel_LT."Activate Date Level" then begin
-          PlanCube_LT.SETRANGE("First Month", true);
+          PlanCube_LT.SetRange("First Month", true);
         end else begin
-          PlanCube_LT.SETRANGE(Date, DateRef_LT.Date);   //### nur Anfangsmonate
+          PlanCube_LT.SetRange(Date, DateRef_LT.Date);   //### nur Anfangsmonate
         end;
         */
         PlanCube_LT.SetRange("First Month", true);
@@ -1020,7 +1020,7 @@ codeunit 5138637 "Reference Value Mgt."
 
                         //### noch VJ-Umsätze für kommende Monate bis zum Start der Planungsperiode berechnen:
                         //### einfach für den gleichen Zeitraum wie die Orders die Vorjahresmonate verwenden...
-                        //PlanStat_LT.SETRANGE(DateFilter, CALCDATE('<-CM -1Y>', WORKDATE), CALCDATE('<-1Y -1D>', PlanDoc_RT."Start Date"));
+                        //PlanStat_LT.SetRange(DateFilter, CALCDATE('<-CM -1Y>', WORKDATE), CALCDATE('<-1Y -1D>', PlanDoc_RT."Start Date"));
                         FieldRef_L := RecRef_L.Field(2);
                         if PlanCube_LT.Date <> 0D then
                             //### Datumsebene wird verwendet
@@ -1368,28 +1368,28 @@ codeunit 5138637 "Reference Value Mgt."
         SumArray_G[2][4][2] := PlanView_LT."Plan VK WE (Limit)"; //Wareneingang VK Plan
         SumArray_G[4][4][2] := PlanView_LT."Plan VK Rabatt"; //PÄ VK Plan
         SumArray_G[4][2][2] := PlanView_LT."Plan VK Abschrift";
-        IF PlanView_LT.FindLast() THEN BEGIN
-          PlanView_LT.SETRANGE(Date, PlanView_LT.Date);
+        IF PlanView_LT.FindLast() then begin
+          PlanView_LT.SetRange(Date, PlanView_LT.Date);
           PlanView_LT.CALCSUMS("Plan EK Endbestand",
                                "Plan Menge Endbestand",
                                "Plan VK Endbestand");
           SumArray_G[3][1][2] := PlanView_LT."Plan Menge Endbestand"; //Bestand Stück Plan
           SumArray_G[3][2][2] := PlanView_LT."Plan EK Endbestand"; //Bestand EK Plan
           SumArray_G[3][4][2] := PlanView_LT."Plan VK Endbestand"; //Bestand VK Plan
-        END;
+        end;
         
         //### Vergleichszeile
         
-        PlanView_LT.SETCURRENTKEY("Planning Document Level vert.", "Planning Document No.",
+        PlanView_LT.SetCurrentKey("Planning Document Level vert.", "Planning Document No.",
                                   Version, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
-        IF DateFilterActivated_G THEN BEGIN
+        IF DateFilterActivated_G then begin
           IF DateFilter_G <> '' THEN
-            PlanView_LT.SETFILTER(Date, DateFilter_G)
+            PlanView_LT.SetFilter(Date, DateFilter_G)
           ELSE BEGIN
-            PlanView_LT.SETFILTER(Date,'<>%1',0D)
-          END;
+            PlanView_LT.SetFilter(Date,'<>%1',0D)
+          end;
         END ELSE
-          PlanView_LT.SETRANGE(Date,0D);
+          PlanView_LT.SetRange(Date,0D);
         
         PlanView_LT.CALCSUMS("Vgl. EK Umsatz"
                             ,"Vgl. VK Umsatz"
@@ -1407,7 +1407,7 @@ codeunit 5138637 "Reference Value Mgt."
         SumArray_G[2][2][1] := PlanView_LT."Vgl. EK WE (Limit)"; //Wareneingang EK VJ
         SumArray_G[2][4][1] := PlanView_LT."Vgl. VK WE (Limit)"; //Wareneingang VK VJ
         
-        PlanView_LT.SETCURRENTKEY("Planning Document Level vert.", "Planning Document No.",
+        PlanView_LT.SetCurrentKey("Planning Document Level vert.", "Planning Document No.",
                                   Version, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
         
         
@@ -1415,8 +1415,8 @@ codeunit 5138637 "Reference Value Mgt."
         SumArray_G[4][2][1] := PlanView_LT."Vgl. VK Abschrift";
         
         //### Endbestand:
-        IF PlanView_LT.FindLast() THEN BEGIN
-          PlanView_LT.SETRANGE(Date, PlanView_LT.Date);
+        IF PlanView_LT.FindLast() then begin
+          PlanView_LT.SetRange(Date, PlanView_LT.Date);
         
           PlanView_LT.CALCSUMS("Vgl. EK Endbestand",
                                "Vgl. Menge Endbestand",
@@ -1424,7 +1424,7 @@ codeunit 5138637 "Reference Value Mgt."
           SumArray_G[3][1][1] := PlanView_LT."Vgl. Menge Endbestand"; //Bestand Stück VJ
           SumArray_G[3][2][1] := PlanView_LT."Vgl. EK Endbestand"; //Bestand EK VJ
           SumArray_G[3][4][1] := PlanView_LT."Vgl. VK Endbestand"; //Bestand VK VJ
-        END;
+        end;
         
         
         
@@ -1435,13 +1435,13 @@ codeunit 5138637 "Reference Value Mgt."
         CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[3][3][1], SumArray_G[3][4][1], SumArray_G[3][2][1]);
         CalcPlanValues_LC.BerechneSPausVKundEK(SumArray_G[3][3][2], SumArray_G[3][4][2], SumArray_G[3][2][2]);
         
-        //IF ROUND(Summary[1][2][2], 0.01) <> 0 THEN
+        //IF Round(Summary[1][2][2], 0.01) <> 0 THEN
         //  Summary[4][3][2] := Summary[4][4][2] / Summary[1][2][2] * 100;
-        IF ROUND((SumArray_G[4][4][2] + SumArray_G[1][2][2]), 0.01) <> 0 THEN
+        IF Round((SumArray_G[4][4][2] + SumArray_G[1][2][2]), 0.01) <> 0 THEN
           SumArray_G[4][3][2] := SumArray_G[4][4][2] / (SumArray_G[4][4][2] + SumArray_G[1][2][2]) * 100;
         
         //PÄ % VJ
-        IF ROUND(SumArray_G[1][2][1], 0.01) <> 0 THEN
+        IF Round(SumArray_G[1][2][1], 0.01) <> 0 THEN
           SumArray_G[4][3][1] := SumArray_G[4][4][1] / SumArray_G[1][2][1] * 100;
         
         PlanView_LT.FILTERGROUP := 0;
@@ -1450,20 +1450,20 @@ codeunit 5138637 "Reference Value Mgt."
         
         //### 3. Summenzeile für ursprüngliche Planwerte:
         FILTERGROUP := 2;
-        PlanStat_LT.RESET;
-        PlanStat_LT.SETRANGE("Planning Document No.", GETFILTER("Planning Document No."));
+        PlanStat_LT.Reset();
+        PlanStat_LT.SetRange("Planning Document No.", GETFILTER("Planning Document No."));
         
         IF Date <> 0D THEN
-          PlanStat_LT.SETFILTER(DateFilter, GETFILTER(Date))
+          PlanStat_LT.SetFilter(DateFilter, GETFILTER(Date))
         ELSE
-          PlanStat_LT.SETRANGE(DateFilter);
+          PlanStat_LT.SetRange(DateFilter);
         
-        PlanStat_LT.SETFILTER("Index 1", GETFILTER("Index 1"));
-        PlanStat_LT.SETFILTER("Index 2", GETFILTER("Index 2"));
-        PlanStat_LT.SETFILTER("Index 3", GETFILTER("Index 3"));
-        PlanStat_LT.SETFILTER("Index 4", GETFILTER("Index 4"));
-        PlanStat_LT.SETFILTER("Index 5", GETFILTER("Index 5"));
-        PlanStat_LT.SETFILTER("Index 6", GETFILTER("Index 6"));
+        PlanStat_LT.SetFilter("Index 1", GETFILTER("Index 1"));
+        PlanStat_LT.SetFilter("Index 2", GETFILTER("Index 2"));
+        PlanStat_LT.SetFilter("Index 3", GETFILTER("Index 3"));
+        PlanStat_LT.SetFilter("Index 4", GETFILTER("Index 4"));
+        PlanStat_LT.SetFilter("Index 5", GETFILTER("Index 5"));
+        PlanStat_LT.SetFilter("Index 6", GETFILTER("Index 6"));
         
         PlanStat_LT.CALCFIELDS("Plan VK Umsatz"
                               ,"Plan VK Rabatt"
@@ -1481,7 +1481,7 @@ codeunit 5138637 "Reference Value Mgt."
         
         CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[3], PlanStat_LT."Plan VK Umsatz", PlanStat_LT."Plan EK Umsatz");
         
-        IF ROUND((PlanStat_LT."Plan VK Rabatt" + PlanStat_LT."Plan VK Umsatz"), 0.01) <> 0 THEN
+        IF Round((PlanStat_LT."Plan VK Rabatt" + PlanStat_LT."Plan VK Umsatz"), 0.01) <> 0 THEN
           CubeSumArray_G[4] := PlanStat_LT."Plan VK Rabatt" /
                                (PlanStat_LT."Plan VK Rabatt" + PlanStat_LT."Plan VK Umsatz") * 100
         ELSE
@@ -1491,31 +1491,31 @@ codeunit 5138637 "Reference Value Mgt."
         CubeSumArray_G[6] := PlanStat_LT."Plan Menge WE (Limit)"; // ### Menge Limit
         CubeSumArray_G[7] := PlanStat_LT."Plan EK WE (Limit)";    // ### EK Limit
         
-        IF ROUND(PlanStat_LT."Plan EK WE (Limit)", 0.01) <> 0 THEN
+        IF Round(PlanStat_LT."Plan EK WE (Limit)", 0.01) <> 0 THEN
           CalcPlanValues_LC.BerechneSPausVKundEK(CubeSumArray_G[8], PlanStat_LT."Plan VK WE (Limit)",
                                                  PlanStat_LT."Plan EK WE (Limit)")
         ELSE
           CubeSumArray_G[8] := 0;
         
-        PlanDocLevel_LT.RESET;
-        PlanDocLevel_LT.SETRANGE("Planning Document No.", "Planning Document No.");
-        PlanDocLevel_LT.SETRANGE("Planning Document Level vert.", "Planning Document Level vert.");
-        IF NOT PlanDocLevel_LT.FINDFIRST THEN
-          ERROR(Text002_G);
+        PlanDocLevel_LT.Reset();
+        PlanDocLevel_LT.SetRange("Planning Document No.", "Planning Document No.");
+        PlanDocLevel_LT.SetRange("Planning Document Level vert.", "Planning Document Level vert.");
+        if not PlanDocLevel_LT.FindFirst() THEN
+          Error(Text002_G);
         
         IF (PlanDocLevel_LT."Activate Date Level") AND
-           PlanDoc_LT.GET("Planning Document No.")  THEN BEGIN
-          PlanDocDateRef_LT.RESET;
-          PlanDocDateRef_LT.SETRANGE("Planning Document No.", "Planning Document No.");
+           PlanDoc_LT.Get("Planning Document No.")  then begin
+          PlanDocDateRef_LT.Reset();
+          PlanDocDateRef_LT.SetRange("Planning Document No.", "Planning Document No.");
           IF Date <> 0D THEN
-            PlanDocDateRef_LT.SETFILTER(Date, GETFILTER(Date))
+            PlanDocDateRef_LT.SetFilter(Date, GETFILTER(Date))
           ELSE
-            PlanDocDateRef_LT.SETRANGE(Date);
-          DateFilter_L := FORMAT(PlanDoc_LT."Start Date");
+            PlanDocDateRef_LT.SetRange(Date);
+          DateFilter_L := Format(PlanDoc_LT."Start Date");
           IF PlanDocDateRef_LT.FindLast() THEN
-            DateFilter_L := DateFilter_L + '..' + FORMAT(PlanDocDateRef_LT.Date);
-          PlanStat_LT.SETFILTER(DateFilter, DateFilter_L);
-        END;
+            DateFilter_L := DateFilter_L + '..' + Format(PlanDocDateRef_LT.Date);
+          PlanStat_LT.SetFilter(DateFilter, DateFilter_L);
+        end;
         
         PlanStat_LT.CALCFIELDS("Plan VK Umsatz"
                               ,"Plan VK Rabatt"

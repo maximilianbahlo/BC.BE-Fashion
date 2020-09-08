@@ -75,7 +75,7 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         OriginalQuantityBase_G: Decimal;
         Window_G: Dialog;
         WhseReference_G: Integer;
-        PostingTransferLinesLbl: Label 'Posting transfer lines     #2######';
+        PostingTransferLinesLbl: Label 'Posting transfer lines     #2######', Comment = '%2';
         NothingToPostErr: Label 'There is nothing to post.';
         OrderMustBeCompleteShipmentErr: Label 'This order must be a complete shipment.';
         TransferOrderLbl: Label 'Transfer Order %1', Comment = '%1';
@@ -337,8 +337,6 @@ codeunit 5079345 "TransferOrder-Without Transfer"
     local procedure CreateItemJnlLine(var TransLine3_PT: Record "Transfer Line"; TransShptHeader2_PT: Record "Transfer Shipment Header"; TransShptLine2_PT: Record "Transfer Shipment Line")
     var
         Item_LT: Record Item;
-        Location_LT: Record Location;
-        Location2_LT: Record Location;
     begin
         // Create Item Journal Line to post the item transfer.
         ItemJnlLine_GT.Init();
@@ -477,7 +475,7 @@ codeunit 5079345 "TransferOrder-Without Transfer"
             if TempHandlingSpecification2_LT.Find('-') then begin
                 repeat
                     // PostWhs...
-                    if WhsePosting_G or WhseShip_G or InvtPickPutaway_G then begin
+                    if WhsePosting_G or WhseShip_G or InvtPickPutaway_G then
                         if ItemTrackingMgt_LC.GetWhseItemTrkgSetup(TransShptLine_PT."Item No.") then begin // if tracking required
                             TempWhseSplitSpecification_GT := TempHandlingSpecification2_LT;
                             TempWhseSplitSpecification_GT."Source Type" := Database::"Transfer Line";
@@ -485,7 +483,7 @@ codeunit 5079345 "TransferOrder-Without Transfer"
                             TempWhseSplitSpecification_GT."Source Ref. No." := TransferLine_PT."Line No.";
                             TempWhseSplitSpecification_GT.Insert();
                         end;
-                    end;
+
                     // ...PostWhs
                     ItemEntryRelation_LT.Init();
                     ItemEntryRelation_LT."Item Entry No." := TempHandlingSpecification2_LT."Entry No.";

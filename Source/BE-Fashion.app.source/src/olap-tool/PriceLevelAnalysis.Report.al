@@ -415,8 +415,8 @@ report 5407619 "Price Level Analysis"
     trigger OnPostReport()
     begin
         //TEST -> wieder einkommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
-        //ResultsPriceLevelAnalysis_GT.SETRANGE("Request ID",ParamPriceLevelAnalysis_GT."Request ID");
-        //ResultsPriceLevelAnalysis_GT.DELETEALL;
+        //ResultsPriceLevelAnalysis_GT.SetRange("Request ID",ParamPriceLevelAnalysis_GT."Request ID");
+        //ResultsPriceLevelAnalysis_GT.DeleteAll();
         //TEST -> wieder einkommentieren!!!!!!!!!!!!!!!!!!!!!!!!!
     end;
 

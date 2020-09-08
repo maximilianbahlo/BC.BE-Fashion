@@ -24,7 +24,7 @@ codeunit 5138669 "Release Sales Document Fcts."
 
         // Lagerortpflicht - es gibt keine generelle Lagerortpflicht in FN mehr
         // InventorySetup_LT.GET;
-        // InventorySetup_LT.TESTFIELD("Location Mandatory",TRUE);
+        // InventorySetup_LT.TestField("Location Mandatory",TRUE);
     end;
 
     [Scope('OnPrem')]

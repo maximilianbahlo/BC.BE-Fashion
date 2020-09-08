@@ -237,7 +237,7 @@ page 5079244 "Gratification Document"
                     trigger OnAction()
                     var
                         PostGratification_LC: Codeunit "Post Gratification";
-                        PostDocumentQst: Label 'Post gratification document %1?';
+                        PostDocumentQst: Label 'Post gratification document %1?', Comment = '%1';
                     begin
                         Clear(PostGratification_LC);
                         if not Confirm(PostDocumentQst, true, "No.") then

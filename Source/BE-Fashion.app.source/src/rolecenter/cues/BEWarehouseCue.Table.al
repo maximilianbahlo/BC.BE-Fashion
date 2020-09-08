@@ -27,7 +27,7 @@ table 5232651 "BE.Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Purchase Header" WHERE(Status = FILTER(>= Released),
+            CalcFormula = Count("Purchase Header" WHERE(Status = FILTER(>= Released),
                                                          "Expected Receipt Date" = FIELD("Date Filter"),
                                                          "Location Code" = FIELD("Location Filter")));
             Caption = 'Purchase Orders';
@@ -38,7 +38,7 @@ table 5232651 "BE.Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Advice Header" WHERE("Expected Receipt Date" = FIELD("Date Filter"),
+            CalcFormula = Count("Advice Header" WHERE("Expected Receipt Date" = FIELD("Date Filter"),
                                                        "Location Code" = FIELD("Location Filter")));
             Caption = 'Advices';
             Editable = false;
@@ -48,7 +48,7 @@ table 5232651 "BE.Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Warehouse Receipt Header" WHERE("Expected Receipt Date" = FIELD("Date Filter"),
+            CalcFormula = Count("Warehouse Receipt Header" WHERE("Expected Receipt Date" = FIELD("Date Filter"),
                                                                   "Location Code" = FIELD("Location Filter")));
             Caption = 'Whse. Receipt Documents';
             Editable = false;
@@ -58,7 +58,7 @@ table 5232651 "BE.Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Sales Header" WHERE("Shipment Date" = FIELD("Date Filter"),
+            CalcFormula = Count("Sales Header" WHERE("Shipment Date" = FIELD("Date Filter"),
                                                       "Location Code" = FIELD("Location Filter")));
             Caption = 'Sales Orders';
             Editable = false;
@@ -68,7 +68,7 @@ table 5232651 "BE.Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Warehouse Shipment Header" WHERE("Shipment Date" = FIELD("Date Filter"),
+            CalcFormula = Count("Warehouse Shipment Header" WHERE("Shipment Date" = FIELD("Date Filter"),
                                                                    "Location Code" = FIELD("Location Filter")));
             Caption = 'Whse. Shipments Documents';
             Editable = false;
@@ -78,7 +78,7 @@ table 5232651 "BE.Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Transfer Header" WHERE("Shipment Date" = FIELD("Date Filter"),
+            CalcFormula = Count("Transfer Header" WHERE("Shipment Date" = FIELD("Date Filter"),
                                                          "Transfer-from Code" = FIELD("Location Filter")));
             Caption = 'Transfer Orders';
             Editable = false;
@@ -88,7 +88,7 @@ table 5232651 "BE.Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Transfer Header" WHERE("Shipment Date" = FIELD("Date Filter"),
+            CalcFormula = Count("Transfer Header" WHERE("Shipment Date" = FIELD("Date Filter"),
                                                          "Transfer-to Code" = FIELD("Location Filter")));
             Caption = 'Transfer Orders';
             Editable = false;
@@ -98,7 +98,7 @@ table 5232651 "BE.Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Warehouse Activity Header" WHERE(Type = FILTER(Movement),
+            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = FILTER(Movement),
                                                                    "Location Code" = FIELD("Location Filter")));
             Caption = 'Whse. Activities';
             Editable = false;
@@ -108,7 +108,7 @@ table 5232651 "BE.Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Warehouse Activity Header" WHERE(Type = CONST(Movement),
+            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Movement),
                                                                    "Process Type" = CONST(Stacking),
                                                                    "Whse. Status" = CONST(Open)));
             Caption = 'No. of Open Stacking Whs. Movements';
@@ -119,7 +119,7 @@ table 5232651 "BE.Warehouse Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Warehouse Activity Header" WHERE(Type = CONST(Movement),
+            CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Movement),
                                                                    "Process Type" = CONST(Stacking),
                                                                    "Whse. Status" = CONST("Released for Stacking")));
             Caption = 'No. of Released Stacking Whs. Movements';
@@ -146,15 +146,15 @@ table 5232651 "BE.Warehouse Cue"
     //     UserSetupMgt: Codeunit "User Setup Management";
     //     RespCenterCode: Code[10];
     // begin
-        //aktuell nicht verwendet
-        /*
-        RespCenterCode := UserSetupMgt.GetPurchasesFilter;
-        IF RespCenterCode <> '' THEN BEGIN
-          FILTERGROUP(2);
-          SETRANGE("Responsibility Center Filter",RespCenterCode);
-          FILTERGROUP(0);
-        END;
-        */
+    //aktuell nicht verwendet
+    /*
+    RespCenterCode := UserSetupMgt.GetPurchasesFilter;
+    IF RespCenterCode <> '' then begin
+      FILTERGROUP(2);
+      SETRANGE("Responsibility Center Filter",RespCenterCode);
+      FILTERGROUP(0);
+    end;
+    */
 
     // end;
 }

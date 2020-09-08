@@ -18,11 +18,13 @@ page 5232610 "Logistician Activities"
                 Caption = 'Inbound';
                 field("Advices - All"; "Advices - All")
                 {
+                    Tooltip = 'Specifies the value of the Advices - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Advice List";
                 }
                 field("Warehouse Receipts - All"; "Warehouse Receipts - All")
                 {
+                    Tooltip = 'Specifies the value of the Warehouse Receipts - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Receipts";
                 }
@@ -33,6 +35,7 @@ page 5232610 "Logistician Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Warehouse Receipt';
+                        Tooltip = 'New Warehouse Receipt';
                         RunObject = Page "Warehouse Receipt";
                         RunPageMode = Create;
                     }
@@ -43,18 +46,21 @@ page 5232610 "Logistician Activities"
                 Caption = 'Outbound';
                 field("Warehouse Shipments - All"; "Warehouse Shipments - All")
                 {
+                    Tooltip = 'Specifies the value of the Warehouse Shipments - All field.';
                     ApplicationArea = All;
                     DrillDown = true;
                     DrillDownPageID = "Warehouse Shipment List";
                 }
                 field("Whse.Ship.Prepayment to Create"; "Whse.Ship.Prepayment to Create")
                 {
+                    Tooltip = 'Specifies the value of the Whse.Ship.Prepayment to Create field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
                 }
                 field("Whse.Ship.Prepayment not Payed"; "Whse.Ship.Prepayment not Payed")
                 {
+                    Tooltip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
@@ -66,6 +72,7 @@ page 5232610 "Logistician Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Picking Proposal';
+                        Tooltip = 'New Picking Proposal';
                         RunObject = Page "Picking Proposal";
                         RunPageMode = Create;
                     }
@@ -73,6 +80,7 @@ page 5232610 "Logistician Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'Picking';
+                        Tooltip = 'Picking';
                         RunObject = Page Scanpage;
                     }
                 }
@@ -82,6 +90,7 @@ page 5232610 "Logistician Activities"
                 Caption = 'Label Print Jobs';
                 field("Label Print Jobs - All"; "Label Print Jobs - All")
                 {
+                    Tooltip = 'Specifies the value of the Label Print Jobs - All field.';
                     ApplicationArea = All;
                     Caption = 'All';
                     DrillDownPageID = "Label Print Jobs";
@@ -93,6 +102,7 @@ page 5232610 "Logistician Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Label Print Job';
+                        Tooltip = 'New Label Print Job';
                         RunObject = Page "Label Print Job";
                         RunPageMode = Create;
                     }
@@ -103,12 +113,14 @@ page 5232610 "Logistician Activities"
                 Caption = 'Quality Checks';
                 field("Not Relased QC Documents"; "Not Relased QC Documents")
                 {
+                    Tooltip = 'Specifies the value of the Not Relased QC Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
                 }
                 field("Not Finished QC Documents"; "Not Finished QC Documents")
                 {
+                    Tooltip = 'Specifies the value of the Not Finished QC Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";

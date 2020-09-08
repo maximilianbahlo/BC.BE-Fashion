@@ -17,14 +17,17 @@ page 5079227 "Brands Assigned"
                 field("Vendor No."; "Vendor No.")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Brand Code"; "Brand Code")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Brand No.';
                 }
                 field("Brand Name"; "Brand Name")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Brand Name.';
                 }
             }
         }
@@ -60,6 +63,7 @@ page 5079227 "Brands Assigned"
                     RunObject = Page "Programs Assigned";
                     RunPageLink = "Vendor No." = FIELD("Vendor No."),
                                   Brand = FIELD("Brand Code");
+                    ToolTip = 'Programs';
                 }
             }
         }

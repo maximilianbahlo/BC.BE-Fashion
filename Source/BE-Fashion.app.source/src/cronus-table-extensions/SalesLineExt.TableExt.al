@@ -576,7 +576,7 @@ tableextension 5079436 "Sales Line Ext" extends "Sales Line"
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Document Commission Line" WHERE(Type = CONST(Sale),
+            CalcFormula = Count("Document Commission Line" WHERE(Type = CONST(Sale),
                                                                   "Document Type" = FIELD("Document Type"),
                                                                   "Document No." = FIELD("Document No."),
                                                                   "Document Line No." = FIELD("Line No.")));
@@ -609,13 +609,13 @@ tableextension 5079436 "Sales Line Ext" extends "Sales Line"
                     // VALIDATE("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity" - "Outst. Qty. in Warehouse");
 
                     // wenn WA vorhanden, dann darf keine Stornierung möglich sein
-                    WarehouseShipmentLine_LT.RESET;
-                    WarehouseShipmentLine_LT.SETRANGE("Source Type",37);
-                    WarehouseShipmentLine_LT.SETRANGE("Source Subtype",1);
-                    WarehouseShipmentLine_LT.SETRANGE("Source No.","Document No.");
-                    WarehouseShipmentLine_LT.SETRANGE("Source Line No.","Line No.");
-                    IF WarehouseShipmentLine_LT.FINDFIRST THEN
-                      ERROR(Text001_L,WarehouseShipmentLine_LT."No.",WarehouseShipmentLine_LT."Line No.")
+                    WarehouseShipmentLine_LT.Reset();
+                    WarehouseShipmentLine_LT.SetRange("Source Type",37);
+                    WarehouseShipmentLine_LT.SetRange("Source Subtype",1);
+                    WarehouseShipmentLine_LT.SetRange("Source No.","Document No.");
+                    WarehouseShipmentLine_LT.SetRange("Source Line No.","Line No.");
+                    IF WarehouseShipmentLine_LT.FindFirst() THEN
+                      Error(Text001_L,WarehouseShipmentLine_LT."No.",WarehouseShipmentLine_LT."Line No.")
                     ELSE
                       // wenn kein WA vorhanden, wird Restmenge storniert
                       VALIDATE("Canceled Quantity","Canceled Quantity" + "Outstanding Quantity");
@@ -700,7 +700,7 @@ tableextension 5079436 "Sales Line Ext" extends "Sales Line"
         field(5079383; "Outst. Qty. in Warehouse"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Shipment Line"."Qty. Outstanding" WHERE("Source Type" = CONST(37),
+            CalcFormula = Sum("Warehouse Shipment Line"."Qty. Outstanding" WHERE("Source Type" = CONST(37),
                                                                                   "Source Subtype" = CONST("1"),
                                                                                   "Source No." = FIELD("Document No."),
                                                                                   "Source Line No." = FIELD("Line No.")));
@@ -712,7 +712,7 @@ tableextension 5079436 "Sales Line Ext" extends "Sales Line"
         field(5079384; "Outst. Qty. in Whs. (Base)"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Shipment Line"."Qty. Outstanding (Base)" WHERE("Source Type" = CONST(37),
+            CalcFormula = Sum("Warehouse Shipment Line"."Qty. Outstanding (Base)" WHERE("Source Type" = CONST(37),
                                                                                          "Source Subtype" = CONST("1"),
                                                                                          "Source No." = FIELD("Document No."),
                                                                                          "Source Line No." = FIELD("Line No.")));
@@ -855,7 +855,7 @@ tableextension 5079436 "Sales Line Ext" extends "Sales Line"
         field(5079402; Comment; Boolean)
         {
 
-            CalcFormula = Exist ("Sales Comment Line" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Exist("Sales Comment Line" WHERE("Document Type" = FIELD("Document Type"),
                                                             "No." = FIELD("Document No."),
                                                             "Document Line No." = FIELD("Line No.")));
             Caption = 'Comment';
@@ -971,7 +971,7 @@ tableextension 5079436 "Sales Line Ext" extends "Sales Line"
         field(5079417; "Return Reason Description"; Text[50])
         {
 
-            CalcFormula = Lookup ("Return Reason".Description WHERE(Code = FIELD("Return Reason Code")));
+            CalcFormula = Lookup("Return Reason".Description WHERE(Code = FIELD("Return Reason Code")));
             Caption = 'Return Reason Description';
             Editable = false;
             FieldClass = FlowField;

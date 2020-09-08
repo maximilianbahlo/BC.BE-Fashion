@@ -191,7 +191,7 @@ page 5079442 "Job Queue Entry Cockpit"
             //     var
             //         // MasterDataMgtMR_LC: Codeunit "Job Queue Entry Cockpit Mgt.";
             //     begin
-            //         // CLEAR(JobQueueEntryCockpitMgt_GC);
+            //         // Clear(JobQueueEntryCockpitMgt_GC);
             //         // JobQueueEntryCockpitMgt_GC.CalculateCockpitList(Rec,GUIDFilter_G);
             //     end;
             // }
@@ -209,9 +209,9 @@ page 5079442 "Job Queue Entry Cockpit"
             //         // JobQueueEntryCockpit_LTT: Record "Job Queue Entry Cockpit" temporary;
             //         // JobQueueEntryCockpit2_LTT: Record "Job Queue Entry Cockpit" temporary;
             //     begin
-            //         // CLEAR(JobQueueEntryCockpitMgt_GC);
+            //         // Clear(JobQueueEntryCockpitMgt_GC);
             //         // JobQueueEntryCockpit_LTT.COPY(Rec,TRUE);
-            //         // CurrPage.SETSELECTIONFILTER(JobQueueEntryCockpit_LTT);
+            //         // CurrPage.SetSelectionFilter(JobQueueEntryCockpit_LTT);
             //         // JobQueueEntryCockpit2_LTT.COPYFILTERS(Rec);
             //         // JobQueueEntryCockpitMgt_GC.StartSetStatus(JobQueueEntryCockpit_LTT,JobQueueEntryCockpit2_LTT,JobQueueEntryCockpit_LTT.Status::Ready,GUIDFilter_G);
             //     end;
@@ -230,9 +230,9 @@ page 5079442 "Job Queue Entry Cockpit"
             //         // JobQueueEntryCockpit_LTT: Record "Job Queue Entry Cockpit" temporary;
             //         // JobQueueEntryCockpit2_LTT: Record "Job Queue Entry Cockpit" temporary;
             //     begin
-            //         // CLEAR(JobQueueEntryCockpitMgt_GC);
+            //         // Clear(JobQueueEntryCockpitMgt_GC);
             //         // JobQueueEntryCockpit_LTT.COPY(Rec,TRUE);
-            //         // CurrPage.SETSELECTIONFILTER(JobQueueEntryCockpit_LTT);
+            //         // CurrPage.SetSelectionFilter(JobQueueEntryCockpit_LTT);
             //         // JobQueueEntryCockpit2_LTT.COPYFILTERS(Rec);
             //         // JobQueueEntryCockpitMgt_GC.StartSetStatus(JobQueueEntryCockpit_LTT,JobQueueEntryCockpit2_LTT,JobQueueEntryCockpit_LTT.Status::"On Hold",GUIDFilter_G);
             //     end;
@@ -250,22 +250,22 @@ page 5079442 "Job Queue Entry Cockpit"
             //         // JobQueueEntryCockpit2_LTT: Record "Job Queue Entry Cockpit" temporary;
             //         // JobQueueEntry_LT: Record "Job Queue Entry";
             //     begin
-            //         // JobQueueEntryCockpit_LTT.RESET;
+            //         // JobQueueEntryCockpit_LTT.Reset();
             //         // JobQueueEntryCockpit_LTT.COPY(Rec,TRUE);
-            //         // CurrPage.SETSELECTIONFILTER(JobQueueEntryCockpit_LTT);
+            //         // CurrPage.SetSelectionFilter(JobQueueEntryCockpit_LTT);
             //         // JobQueueEntryCockpit2_LTT.COPYFILTERS(Rec);
             //         //
-            //         // IF NOT JobQueueEntryCockpit_LTT.FINDSET THEN
-            //         //  EXIT;
+            //         // if not JobQueueEntryCockpit_LTT.FindSet() THEN
+            //         //  exit;
             //         //
             //         // REPEAT
             //         //  JobQueueEntry_LT.CHANGECOMPANY(JobQueueEntryCockpit_LTT.Company);
-            //         //  JobQueueEntry_LT.GET(JobQueueEntryCockpit_LTT.ID);
+            //         //  JobQueueEntry_LT.Get(JobQueueEntryCockpit_LTT.ID);
             //         //  JobQueueEntry_LT."Earliest Start Date/Time" := 0DT;
-            //         //  JobQueueEntry_LT.MODIFY;
-            //         // UNTIL JobQueueEntryCockpit_LTT.Next() = 0;
+            //         //  JobQueueEntry_LT.Modify();
+            //         // until JobQueueEntryCockpit_LTT.Next() = 0;
             //         //
-            //         // CLEAR(JobQueueEntryCockpitMgt_GC);
+            //         // Clear(JobQueueEntryCockpitMgt_GC);
             //         // JobQueueEntryCockpitMgt_GC.CalculateCockpitList(JobQueueEntryCockpit_LTT,GUIDFilter_G);
             //         // JobQueueEntryCockpit_LTT.COPYFILTERS(JobQueueEntryCockpit2_LTT);
             //     end;

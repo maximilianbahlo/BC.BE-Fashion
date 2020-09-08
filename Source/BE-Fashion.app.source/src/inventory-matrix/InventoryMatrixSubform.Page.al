@@ -692,17 +692,16 @@ page 5079315 "Inventory Matrix Subform"
     [Scope('OnPrem')]
     procedure ShowSize(InvMatrix: Record "Inventory Matrix")
     var
-        I_L: Integer;
         RecRef_L: RecordRef;
+        I_L: Integer;
     begin
         if InvMatrix."Line Type" <> InvMatrix."Line Type"::Size then
             exit;
 
         Clear(SizeCaption_G);
-        RecRef_L.GETTABLE(InvMatrix);
-        for I_L := 1 to 40 do begin
-            SizeCaption_G[I_L] := '11,' + CONVERTSTR(InvMatrix."Size Run", ',', '.') + ',' + FORMAT(I_L) + ',' + FORMAT(RecRef_L.FIELD(29 + I_L));
-        end;
+        RecRef_L.GetTable(InvMatrix);
+        for I_L := 1 to 40 do
+            SizeCaption_G[I_L] := '11,' + ConvertStr(InvMatrix."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(29 + I_L));
     end;
 
     [Scope('OnPrem')]
@@ -839,7 +838,7 @@ page 5079315 "Inventory Matrix Subform"
         LineTypeErr: Label 'Line Type must be Sales Order or Purchase.';
     begin
         // if "Line Type" = "Line Type"::"Sales Order" then begin
-        //     //!!  SalesLine_LT.SETCURRENTKEY("No.","Order Type (variable)",Colour,"Document Type",Type,"Shipment Date","Order Season",
+        //     //!!  SalesLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,"Shipment Date","Order Season",
         //     //!!                             "Size Run","Sell-to Customer No.");
         //     SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
         //     SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
@@ -853,7 +852,7 @@ page 5079315 "Inventory Matrix Subform"
         //     SalesLines_LF.RunModal();
         // end else
         //     if "Line Type" = "Line Type"::"Purch. Order" then begin
-        //         //!!  PurchaseLine_LT.SETCURRENTKEY("No.","Order Type (variable)",Colour,"Document Type",Type,
+        //         //!!  PurchaseLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,
         //         //!!                                "Expected Receipt Date","Order Season","Size Run");
         //         PurchaseLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
         //         PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
@@ -870,7 +869,7 @@ page 5079315 "Inventory Matrix Subform"
         case "Line Type" of
             "Line Type"::"Sales Order":
                 begin
-                    //!!  SalesLine_LT.SETCURRENTKEY("No.","Order Type (variable)",Colour,"Document Type",Type,"Shipment Date","Order Season",
+                    //!!  SalesLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,"Shipment Date","Order Season",
                     //!!                             "Size Run","Sell-to Customer No.");
                     SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
                     SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
@@ -885,7 +884,7 @@ page 5079315 "Inventory Matrix Subform"
                 end;
             "Line Type"::"Purch. Order":
                 begin
-                    //!!  PurchaseLine_LT.SETCURRENTKEY("No.","Order Type (variable)",Colour,"Document Type",Type,
+                    //!!  PurchaseLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,
                     //!!                                "Expected Receipt Date","Order Season","Size Run");
                     PurchaseLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
                     PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);

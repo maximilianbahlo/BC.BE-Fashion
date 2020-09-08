@@ -984,8 +984,8 @@ page 5232542 "Purchase Lines Selection"
         PurchaseLine_LT: Record "Purchase Line";
         i_L: Integer;
         j_L: Integer;
-        SelectedLinesTransferedMsg: Label 'From %1 selected lines was transfered %2 lines to warehouse receipt.';
         NewLine_L: Integer;
+        SelectedLinesTransferedMsg: Label 'From %1 selected lines was transferred %2 lines to warehouse receipt.', Comment = '%1 %2';
     begin
         //beterna MTH 15.02.17 aus SM
 

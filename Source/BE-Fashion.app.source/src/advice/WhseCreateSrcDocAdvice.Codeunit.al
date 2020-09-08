@@ -20,7 +20,6 @@ codeunit 5079221 "Whse.-Create Src. Doc. Advice"
         WhseReceiptLine: Record "Warehouse Receipt Line";
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         PurchLineBuffer_LT: Record "Purchase Line";
-        WhseMgt_LC: Codeunit "Whse. Management";
         WhseRcptLineFunctions_LC: Codeunit "Whse. Rcpt. Line Functions";
     begin
         WhseReceiptLine.Reset();

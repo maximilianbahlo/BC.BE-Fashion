@@ -259,8 +259,8 @@ page 5407779 "IN SLSRPT Archive List"
                     SalesInvoiceHeader_LT.SetRange("Source Subtype", 0);
 
                     //Statt:
-                    // SalesInvoiceHeader_LT.SETRANGE("Created from IN SLSRPT",TRUE);
-                    // SalesInvoiceHeader_LT.SETRANGE("IN SLSRPT No.","No.");
+                    // SalesInvoiceHeader_LT.SetRange("Created from IN SLSRPT",TRUE);
+                    // SalesInvoiceHeader_LT.SetRange("IN SLSRPT No.","No.");
                     // ... BEDAV BL 27.05.2016
 
                     if SalesInvoiceHeader_LT.FindSet() then
@@ -293,8 +293,8 @@ page 5407779 "IN SLSRPT Archive List"
                     SalesCrMemoHeader_LT.SetRange("Source Subtype", 0);
 
                     //statt:
-                    // SalesCrMemoHeader_LT.SETRANGE("Created from IN SLSRPT",TRUE);
-                    // SalesCrMemoHeader_LT.SETRANGE("IN SLSRPT No.","No.");
+                    // SalesCrMemoHeader_LT.SetRange("Created from IN SLSRPT",TRUE);
+                    // SalesCrMemoHeader_LT.SetRange("IN SLSRPT No.","No.");
                     // ... BEDAV BL 27.05.2016
 
                     if SalesCrMemoHeader_LT.FindSet() then

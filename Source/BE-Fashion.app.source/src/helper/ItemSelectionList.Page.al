@@ -37,6 +37,7 @@ page 5407703 "Item Selection List"
                 field("No. 2"; "No. 2")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the No. 2 of the item.';
                     Visible = false;
                 }
                 field(Description; Description)
@@ -176,6 +177,7 @@ page 5407703 "Item Selection List"
                 }
                 field("Vendor Name"; "Vendor Name")
                 {
+                    Tooltip = 'Specifies the Vendor Name.';
                     ApplicationArea = All;
                 }
                 field("Vendor Item No."; "Vendor Item No.")
@@ -215,26 +217,32 @@ page 5407703 "Item Selection List"
                 }
                 field("Item Category Description"; "Item Category Description")
                 {
+                    Tooltip = 'Specifies the Item Category Description.';
                     ApplicationArea = All;
                 }
                 field("Country/Region of Origin Code"; "Country/Region of Origin Code")
                 {
+                    Tooltip = 'Specifies the Country/Region of Origin Code.';
                     ApplicationArea = All;
                 }
                 field("Country/Region Purchased Code"; "Country/Region Purchased Code")
                 {
+                    Tooltip = 'Specifies the Country/Region Purchased Code.';
                     ApplicationArea = All;
                 }
                 field("Gross Weight"; "Gross Weight")
                 {
+                    Tooltip = 'Specifies the Gross Weight.';
                     ApplicationArea = All;
                 }
                 field("Net Weight"; "Net Weight")
                 {
+                    Tooltip = 'Specifies the Net Weight.';
                     ApplicationArea = All;
                 }
                 field("No Check Unit Cost necessary"; "No Check Unit Cost necessary")
                 {
+                    Tooltip = 'Specifies the No Check Unit Cost necessary.';
                     ApplicationArea = All;
                 }
                 field(Blocked; Blocked)
@@ -306,48 +314,59 @@ page 5407703 "Item Selection List"
                 }
                 field("Description 2"; "Description 2")
                 {
+                    Tooltip = 'Specifies the Description 2.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field("Model Status"; "Model Status")
                 {
+                    Tooltip = 'Specifies the Model Status.';
                     ApplicationArea = All;
                     Visible = false;
                 }
                 field(Division; Division)
                 {
+                    Tooltip = 'Specifies the Division.';
                     ApplicationArea = All;
                 }
                 field("Division Description"; "Division Description")
                 {
+                    Tooltip = 'Specifies the Division Description.';
                     ApplicationArea = All;
                 }
                 field("Main Waregroup"; "Main Waregroup")
                 {
+                    Tooltip = 'Specifies the Main Waregroup.';
                     ApplicationArea = All;
                 }
                 field("Main Waregroup Description"; "Main Waregroup Description")
                 {
+                    Tooltip = 'Specifies the Main Waregroup Description.';
                     ApplicationArea = All;
                 }
                 field(Brand; Brand)
                 {
+                    Tooltip = 'Specifies the Brand.';
                     ApplicationArea = All;
                 }
                 field("Brand Description"; "Brand Description")
                 {
+                    Tooltip = 'Specifies the Brand Description.';
                     ApplicationArea = All;
                 }
                 field(Collection; Collection)
                 {
+                    Tooltip = 'Specifies the Collection.';
                     ApplicationArea = All;
                 }
                 field("Collection Description"; "Collection Description")
                 {
+                    Tooltip = 'Specifies the Collection Description.';
                     ApplicationArea = All;
                 }
                 field(Season; Season)
                 {
+                    Tooltip = 'Specifies the Season.';
                     ApplicationArea = All;
                 }
             }
@@ -480,6 +499,7 @@ page 5407703 "Item Selection List"
                 {
                     ApplicationArea = All;
                     Caption = 'Card';
+                    Tooltip = 'Card';
                     Description = 'FN';
                     Image = ViewPage;
                     Promoted = true;
@@ -606,6 +626,7 @@ page 5407703 "Item Selection List"
                 {
                     ApplicationArea = All;
                     Caption = 'Advanced Texts';
+                    Tooltip = 'Advanced Texts';
                     Description = 'FN';
                     Image = Text;
                     Promoted = true;
@@ -625,6 +646,7 @@ page 5407703 "Item Selection List"
                 {
                     ApplicationArea = All;
                     Caption = '&Picture';
+                    Tooltip = '&Picture';
                     Image = Picture;
                     RunObject = Page "Item Picture Part";
                     RunPageLink = "No." = FIELD("No."),
@@ -796,6 +818,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = '&Phys. Inventory Ledger Entries';
+                        Tooltip = '&Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
                         RunObject = Page "Phys. Inventory Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -805,6 +828,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = 'Deducer Entries';
+                        Tooltip = 'Deducer Entries';
                         Image = ValueLedger;
                         RunObject = Page "Price Management Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -814,6 +838,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = 'Sales Bonus Entries';
+                        Tooltip = 'Sales Bonus Entries';
                         Image = EntriesList;
                         RunObject = Page "Sales Bonus Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -822,6 +847,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = 'Correction Entries';
+                        Tooltip = 'Correction Entries';
                         Image = EntriesList;
                         RunObject = Page "Correction Entry Item";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -831,6 +857,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = 'NOS Sales Entry to Replenish';
+                        Tooltip = 'NOS Sales Entry to Replenish';
                         Image = EntriesList;
                         RunObject = Page "NOS Sales Entry to Replenish";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1160,6 +1187,7 @@ page 5407703 "Item Selection List"
             {
                 ApplicationArea = All;
                 Caption = 'Manual Restocking';
+                Tooltip = 'Manual Restocking';
                 Image = TransferToLines;
 
                 trigger OnAction()
@@ -1600,6 +1628,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = 'Items b&y colours and sizes';
+                        Tooltip = 'Items b&y colours and sizes';
                         Description = 'FN';
                         Image = ItemTrackingLines;
                         Promoted = true;
@@ -1618,6 +1647,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = 'Advanced Inventory Information';
+                        Tooltip = 'Advanced Inventory Information';
                         Image = ItemTracing;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -1718,6 +1748,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = 'Calculated';
+                        Tooltip = 'Calculated';
                         Description = 'FN';
                         Image = ItemAvailability;
                         RunObject = Page "Whole Sale Availability";
@@ -1728,6 +1759,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = 'Item Availibilitymatrix';
+                        Tooltip = 'Item Availibilitymatrix';
                         Description = 'FN';
                         Image = Reconcile;
 
@@ -1968,6 +2000,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = '&Reservation Entries';
+                        Tooltip = '&Reservation Entries';
                         Image = ReservationLedger;
                         RunObject = Page "Reservation Entries";
                         RunPageLink = "Reservation Status" = CONST(Reservation),
@@ -1978,6 +2011,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = '&Value Entries';
+                        Tooltip = '&Value Entries';
                         Image = ValueLedger;
                         RunObject = Page "Value Entries";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -1987,6 +2021,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = 'Item &Tracking Entries';
+                        Tooltip = 'Item &Tracking Entries';
                         Image = ItemTrackingLedger;
 
                         trigger OnAction()
@@ -2000,6 +2035,7 @@ page 5407703 "Item Selection List"
                     {
                         ApplicationArea = All;
                         Caption = '&Warehouse Entries';
+                        Tooltip = '&Warehouse Entries';
                         Image = BinLedger;
                         RunObject = Page "Warehouse Entries";
                         RunPageLink = "Item No." = FIELD("No.");

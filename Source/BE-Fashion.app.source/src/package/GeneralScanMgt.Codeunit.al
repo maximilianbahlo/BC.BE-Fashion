@@ -18,7 +18,7 @@ codeunit 5407507 "General Scan Mgt."
     var
         PackageHeader_LT: Record "Package Header";
     begin
-        //WhsShipHeader_PT.TESTFIELD(Status,WhsShipHeader_PT.Status::Released);
+        //WhsShipHeader_PT.TestField(Status,WhsShipHeader_PT.Status::Released);
 
         PackageHeader_LT.LockTable();
         PackageHeader_LT.Init();
@@ -93,7 +93,7 @@ codeunit 5407507 "General Scan Mgt."
         if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
             Error(WhsShipmentDoesNotExistErr, PackageHeader_PT."Shipment No.");
 
-        //WhsShipHeader_LT.TESTFIELD(Status,WhsShipHeader_LT.Status::Released);
+        //WhsShipHeader_LT.TestField(Status,WhsShipHeader_LT.Status::Released);
 
         DecimalBuffer_L := Quantity_P;
 
@@ -160,7 +160,7 @@ codeunit 5407507 "General Scan Mgt."
         if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
             Error(WHSShipmentDoesNotExistErr, PackageHeader_PT."Shipment No.");
 
-        //WhsShipHeader_LT.TESTFIELD(Status,WhsShipHeader_LT.Status::Released);
+        //WhsShipHeader_LT.TestField(Status,WhsShipHeader_LT.Status::Released);
 
         DecimalBuffer_L := Quantity_P;
 
@@ -241,18 +241,18 @@ codeunit 5407507 "General Scan Mgt."
         SalesHeader_LT: Record "Sales Header";
     begin
         SalesHeader_LT.Get(WhsShipHeader_PT."Source Subtype", WhsShipHeader_PT."Source No.");
-        //IF SalesHeader_LT."IC Sales Source No." = '' THEN BEGIN
+        //IF SalesHeader_LT."IC Sales Source No." = '' then begin
         CustNo_P := SalesHeader_LT."Sell-to Customer No.";
         InCompany_P := CompanyName();
         /*
-        END ELSE BEGIN
-          SalesHeader_LT.TESTFIELD("IC Source Company");
-          CLEAR(SalesHeaderIC_LT);
+        end else begin
+          SalesHeader_LT.TestField("IC Source Company");
+          Clear(SalesHeaderIC_LT);
           SalesHeaderIC_LT.CHANGECOMPANY(SalesHeader_LT."IC Source Company");
-          SalesHeaderIC_LT.GET(SalesHeader_LT."IC Source Subtype",SalesHeader_LT."IC Sales Source No.");
+          SalesHeaderIC_LT.Get(SalesHeader_LT."IC Source Subtype",SalesHeader_LT."IC Sales Source No.");
           CustNo_P := SalesHeaderIC_LT."Sell-to Customer No.";
           InCompany_P := SalesHeader_LT."IC Source Company";
-        END;
+        end;
          */
 
     end;

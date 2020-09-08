@@ -37,6 +37,7 @@ report 5138643 "BOM Selector"
                         ApplicationArea = All;
                         Caption = 'BOM';
                         TableRelation = "Production BOM Header";
+                        ToolTip = 'Specifies the value of the BOM field';
 
                         trigger OnValidate()
                         begin
@@ -52,12 +53,14 @@ report 5138643 "BOM Selector"
                         ApplicationArea = All;
                         Caption = 'Style';
                         Editable = false;
+                        ToolTip = 'Specifies the value of the Style field';
                     }
                     field("Size Run Filter Text"; SizeRunFilterText_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Size Run Filter';
                         TableRelation = "Size Runs Total";
+                        ToolTip = 'Specifies the value of the Size Run Filter field';
 
                         trigger OnValidate()
                         begin
@@ -70,6 +73,7 @@ report 5138643 "BOM Selector"
                         ApplicationArea = All;
                         Caption = 'Size Filter';
                         TableRelation = "Sizes Total";
+                        ToolTip = 'Specifies the value of the Size Filter field';
 
                         trigger OnValidate()
                         begin
@@ -82,6 +86,7 @@ report 5138643 "BOM Selector"
                         ApplicationArea = All;
                         Caption = 'Colour Filter';
                         TableRelation = Colour;
+                        ToolTip = 'Specifies the value of the Colour Filter field';
 
                         trigger OnValidate()
                         begin
@@ -94,6 +99,7 @@ report 5138643 "BOM Selector"
                         ApplicationArea = All;
                         Caption = 'Description';
                         Editable = false;
+                        ToolTip = 'Specifies the value of the Description field';
                     }
                 }
             }
@@ -138,13 +144,13 @@ report 5138643 "BOM Selector"
         // ProductionBOMHeader_P."Model Size Filter" := ProductionBOMHeader_GT."Model Size Filter";
         // ProductionBOMHeader_P."Model Colour Filter" := ProductionBOMHeader_GT."Model Colour Filter";
         IF SizeRunFilterText_G <> '' THEN
-            ProductionBOMHeader_P.SETFILTER("Model Size Run Filter", SizeRunFilterText_G);
+            ProductionBOMHeader_P.SetFilter("Model Size Run Filter", SizeRunFilterText_G);
 
         IF SizeFilterText_G <> '' THEN
-            ProductionBOMHeader_P.SETFILTER("Model Size Filter", SizeFilterText_G);
+            ProductionBOMHeader_P.SetFilter("Model Size Filter", SizeFilterText_G);
 
         IF ColourFilterText_G <> '' THEN
-            ProductionBOMHeader_P.SETFILTER("Model Colour Filter", ColourFilterText_G);
+            ProductionBOMHeader_P.SetFilter("Model Colour Filter", ColourFilterText_G);
         // ...beterna CLI 21.02.19
         // statt: ProductionBOMHeader_P.COPYFILTERS(ProductionBOMHeader_GT);
         // ...BEDAV USC 24.06.16

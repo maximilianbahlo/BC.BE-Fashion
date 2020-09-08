@@ -16,16 +16,19 @@ page 5232611 "Accountant Activities FN"
                 Caption = 'Receivables';
                 field("Overdue Sales Invoices"; "Overdue Sales Invoices")
                 {
+                    Tooltip = 'Specifies the value of the Overdue Sales Invoices field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Customer Ledger Entries";
                 }
                 field("SOs Shipped Not Invoiced"; "SOs Shipped Not Invoiced")
                 {
+                    Tooltip = 'Specifies the value of the SOs Shipped Not Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
                 }
                 field("Customers - Blocked"; "Customers - Blocked")
                 {
+                    Tooltip = 'Specifies the value of the Customers - Blocked field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Customer List";
                 }
@@ -36,12 +39,14 @@ page 5232611 "Accountant Activities FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Edit Cash Receipt Journal';
+                        Tooltip = 'Edit Cash Receipt Journal';
                         RunObject = Page "Cash Receipt Journal";
                     }
                     action(Navigate)
                     {
                         ApplicationArea = All;
                         Caption = 'Navigate';
+                        Tooltip = 'Navigate';
                         RunObject = Page Navigate;
                     }
                 }
@@ -51,11 +56,13 @@ page 5232611 "Accountant Activities FN"
                 Caption = 'Payables';
                 field("Purchase Invoices Due Today"; "Purchase Invoices Due Today")
                 {
+                    Tooltip = 'Specifies the value of the Purchase Invoices Due Today field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Vendor Ledger Entries";
                 }
                 field("Vendors - Payment on Hold"; "Vendors - Payment on Hold")
                 {
+                    Tooltip = 'Specifies the value of the Vendors - Payment on Hold field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Vendor List";
                 }
@@ -66,12 +73,14 @@ page 5232611 "Accountant Activities FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Edit Payment Journal';
+                        Tooltip = 'Edit Payment Journal';
                         RunObject = Page "Payment Journal";
                     }
                     action("Edit Bank Acc. Reconciliation")
                     {
                         ApplicationArea = All;
                         Caption = 'Edit Bank Acc. Reconciliation';
+                        Tooltip = 'Edit Bank Acc. Reconciliation';
                         RunObject = Page "Bank Acc. Reconciliation";
                     }
                 }

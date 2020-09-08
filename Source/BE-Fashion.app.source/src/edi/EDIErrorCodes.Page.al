@@ -54,6 +54,7 @@ page 5407754 "EDI Error Codes"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "EDI Error Codes Setup";
+                ToolTip = 'EDI Fehlercodes Einrichtung';
             }
         }
         area(creation)
@@ -65,6 +66,7 @@ page 5407754 "EDI Error Codes"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
+                ToolTip = 'EDI Fehlercodes initialisieren';
 
                 trigger OnAction()
                 begin

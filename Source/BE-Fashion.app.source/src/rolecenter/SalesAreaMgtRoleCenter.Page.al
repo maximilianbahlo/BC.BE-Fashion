@@ -252,6 +252,7 @@ page 5232728 "Sales Area Mgt. Role Center"
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = Page "Label Print Jobs";
+                ToolTip = 'Specifies the Label Print Jobs.';
             }
             action("Models List")
             {

@@ -311,7 +311,7 @@ report 5407806 "Item Description PDM"
                     FashionDocument_LT.SetRange("Source Table", Database::"Colours Assigned");
                     FashionDocument_LT.SetRange("Source Field 1", ItemNo_P);
                     FashionDocument_LT.SetRange("Source Field 2", ColoursAssigned_LT."Colour Code");
-                    //FashionDocument_LT.SETRANGE("Default Picture",TRUE);
+                    //FashionDocument_LT.SetRange("Default Picture",TRUE);
                     if FashionDocument_LT.FindSet() then
                         repeat
                             GetPicture(FashionDocument_LT);
@@ -330,7 +330,7 @@ report 5407806 "Item Description PDM"
                     FashionDocument_LT.SetRange("Source Table", Database::Item);
                     FashionDocument_LT.SetRange("Source Field 1", ItemNo_P);
                     FashionDocument_LT.SetRange("Source Field 2", ColoursAssigned_LT."Colour Code");
-                    //FashionDocument_LT.SETRANGE("Default Picture",TRUE);
+                    //FashionDocument_LT.SetRange("Default Picture",TRUE);
                     FashionDocument_LT.SetRange("Show in Colours Assigned", true);
                     if FashionDocument_LT.FindSet() then
                         repeat

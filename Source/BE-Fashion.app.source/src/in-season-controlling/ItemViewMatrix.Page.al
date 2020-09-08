@@ -849,30 +849,30 @@ page 5232687 "Item View Matrix"
                 //         // ProposeGrossSalesPrice_L: Decimal;
                 //     begin
                 //         /*ToDo Umschichtung
-                //         CLEAR(ControllingMatrixMgt_GC);
+                //         Clear(ControllingMatrixMgt_GC);
                 //         IF ControllingMatrixMgt_GC.CheckIfRedExist(Rec,
-                //                            "Gr. Sales Price Red Doc. No.","Gr. Sales Price Red Line No.",ProposeGrossSalesPrice_L) THEN BEGIN  //ML CZ 13.12.12
-                //           MESSAGE(Text001_L,"Item No.");
-                //           EXIT;
-                //          END;
+                //                            "Gr. Sales Price Red Doc. No.","Gr. Sales Price Red Line No.",ProposeGrossSalesPrice_L) then begin  //ML CZ 13.12.12
+                //           Message(Text001_L,"Item No.");
+                //           exit;
+                //          end;
                 //          //...ML CZ 30.08.12
-                //          CLEAR(ControllingMatrixMgt_GC);
+                //          Clear(ControllingMatrixMgt_GC);
                 //          ControllingMatrix_LTT.COPY(Rec,TRUE);
-                //          ControllingMatrix_LTT.GET("Entry No.");
+                //          ControllingMatrix_LTT.Get("Entry No.");
                 //          ControllingMatrixMgt_GC.CallCreateRestacking(Rec,InSeasonControllingMatrix_GT."Compression Type");
 
                 //          //ML CZ 11.09.12 ...
-                //          IF CONFIRM(Text002_L,TRUE) THEN BEGIN
-                //           ItemRestackSelLine_LT.RESET;
-                //           ItemRestackSelLine_LT.SETRANGE("Item No.","Item No.");
-                //           ItemRestackSelLine_LT.SETRANGE("Colour Code","Colour Code");
-                //           IF ItemRestackSelLine_LT.FindLast() THEN BEGIN
-                //             ItemRestackSelection_LT.RESET;
-                //             ItemRestackSelection_LT.SETRANGE("No.",ItemRestackSelLine_LT."Item Transfer Sel. No.");
+                //          IF Confirm(Text002_L,TRUE) then begin
+                //           ItemRestackSelLine_LT.Reset();
+                //           ItemRestackSelLine_LT.SetRange("Item No.","Item No.");
+                //           ItemRestackSelLine_LT.SetRange("Colour Code","Colour Code");
+                //           IF ItemRestackSelLine_LT.FindLast() then begin
+                //             ItemRestackSelection_LT.Reset();
+                //             ItemRestackSelection_LT.SetRange("No.",ItemRestackSelLine_LT."Item Transfer Sel. No.");
                 //             IF ItemRestackSelection_LT.FindLast() THEN
                 //               Page.Run(Page::"Item Restack Selection",ItemRestackSelection_LT);
-                //           END;
-                //         END;
+                //           end;
+                //         end;
                 //         // ... ML CZ 11.09.12
                 //         */
 
@@ -1215,7 +1215,7 @@ page 5232687 "Item View Matrix"
                 RESET;
                 UpdateReductionAmount;
 
-                CurrPage.UPDATE(FALSE);
+                CurrPage.Update(false);
                 */
             end;
 

@@ -106,7 +106,7 @@ report 5079335 "Create Consignment Invoice"
                                     PurchReceiptLine_LT.SetRange("Line No.", "Line No.");
                                     PurchReceiptLine_LT.Find('-');
                                     GetReceipts_LC.SetPurchHeader(InvHead_GT);
-                                    // GetReceipts_LC.SetNoTracking_FN(TRUE); // beterna SKe 22.07.2019 auskommentiert fü FN BC - Report wird nicht mehr verwendet.
+                                    // GetReceipts_LC.SetNoTracking_FN(true); // beterna SKe 22.07.2019 auskommentiert fü FN BC - Report wird nicht mehr verwendet.
                                     GetReceipts_LC.CreateInvLines(PurchReceiptLine_LT);
                                     InvLineInserted_G := true;
                                 end;
@@ -211,10 +211,10 @@ report 5079335 "Create Consignment Invoice"
 
             trigger OnPreDataItem()
             var
-                VendorLbl: Label 'Vendor      #1########\';
-                ItemLbl: Label 'Item          #2########\';
-                ReceiptNoLbl: Label 'Receipt No.    #3########\';
-                LineNoLbl: Label 'Line No.     #4########.';
+                VendorLbl: Label 'Vendor      #1########\', Comment = '%1';
+                ItemLbl: Label 'Item          #2########\', Comment = '%2';
+                ReceiptNoLbl: Label 'Receipt No.    #3########\', Comment = '%3';
+                LineNoLbl: Label 'Line No.     #4########.', Comment = '%4';
             begin
                 DialWindow_G.Open(VendorLbl +
                                 ItemLbl +
@@ -238,6 +238,7 @@ report 5079335 "Create Consignment Invoice"
                     {
                         ApplicationArea = All;
                         Caption = 'Remaining Quantities back to Vendor';
+                        ToolTip = 'Specifies the Remaining Quantities back to Vendor.';
                     }
                 }
             }

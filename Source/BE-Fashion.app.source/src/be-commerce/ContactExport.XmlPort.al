@@ -123,9 +123,9 @@ xmlport 5407551 "Contact Export"
                     DialogMgt_GC.UpdateDialog(0);
                     // todo
                     /*
-                    Contact_LT.GET(Contact."No.");
+                    Contact_LT.Get(Contact."No.");
                     Contact_LT."Sent to Webshop" := TRUE;
-                    Contact_LT.MODIFY;
+                    Contact_LT.Modify();
                     */
 
                     ContactBusinessRelation_LT.Reset();

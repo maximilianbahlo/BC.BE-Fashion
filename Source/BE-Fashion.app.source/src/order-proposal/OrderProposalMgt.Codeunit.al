@@ -10,7 +10,7 @@ codeunit 5232710 "Order Proposal Mgt."
     end;
 
     var
-        CalculateOrderProposalLbl: Label 'Calculate order proposal...\Item:   #1######################\Quantity: #2######################';
+        CalculateOrderProposalLbl: Label 'Calculate order proposal...\Item:   #1######################\Quantity: #2######################', Comment = '%1 %2';
         SalesOrderQuantityLbl: Label 'Sales Order Quantity';
         OutstandingQtyPurchOrderLbl: Label 'Outstanding Qty. Purch.-Order';
         OutstandingQtyProductionOrderLbl: Label 'Outstanding Qty. Production Order';
@@ -20,7 +20,7 @@ codeunit 5232710 "Order Proposal Mgt."
         CreateReplenishmentDocumentsQst: Label 'Do you want to create the replenishment documents for the order proposal %1?', Comment = '%1';
         OrderProposalHasNoLinesErr: Label 'The order proposal by %1 has no lines.', Comment = '%1';
         NoRowsSelectedForOrderProposalErr: Label 'No rows were selected for order proposal %1 to create replenishment documents.', Comment = '%1';
-        CreateOrdersLbl: Label 'Create Orders...\#1###############################';
+        CreateOrdersLbl: Label 'Create Orders...\#1###############################', Comment = '%1';
 
     [Scope('OnPrem')]
     procedure CreateReplenishmentDoc(var OrderProposalHeader_PT: Record "Order Proposal Header")
@@ -246,7 +246,7 @@ codeunit 5232710 "Order Proposal Mgt."
                     // beterna MTH 10.09.18...
                     if OrderProposalLine_LT.Balance > 0 then begin
                         OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_LT.Balance;
-                        // IF OrderProposalLine_LT."Balance (Base)" > 0 THEN BEGIN
+                        // IF OrderProposalLine_LT."Balance (Base)" > 0 then begin
                         //   OrderProposalLine_LT."Replenishment Qty." := OrderProposalLine_LT."Balance (Base)";
                         // ...beterna MTH 10.09.18
                         if OrderProposalLine_LT."Vendor No." <> '' then
@@ -394,13 +394,13 @@ codeunit 5232710 "Order Proposal Mgt."
                 Clear(InventoryPerLocation_LQ);
                 // beterna CLI 20.05.2020 #1238...
                 // statt:
-                // InventoryPerLocation_LQ.SETRANGE(ItemNo_Filter,OrderProposalLine_PTT."Item No.");
-                // InventoryPerLocation_LQ.SETRANGE(Variant_Filter,OrderProposalLine_PTT."Variant Code");
-                // InventoryPerLocation_LQ.SETRANGE(Location_Filter,OrderProposalLine_PTT."Location Code");
-                InventoryPerLocation_LQ.SETRANGE(ItemNo, OrderProposalLine_PTT."Item No.");
-                InventoryPerLocation_LQ.SETRANGE(VariantCode, OrderProposalLine_PTT."Variant Code");
-                InventoryPerLocation_LQ.SETRANGE(LocationCode, OrderProposalLine_PTT."Location Code");
-                InventoryPerLocation_LQ.SETRANGE(Type, Item_LT.Type::Inventory);
+                // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,OrderProposalLine_PTT."Item No.");
+                // InventoryPerLocation_LQ.SetRange(Variant_Filter,OrderProposalLine_PTT."Variant Code");
+                // InventoryPerLocation_LQ.SetRange(Location_Filter,OrderProposalLine_PTT."Location Code");
+                InventoryPerLocation_LQ.SetRange(ItemNo, OrderProposalLine_PTT."Item No.");
+                InventoryPerLocation_LQ.SetRange(VariantCode, OrderProposalLine_PTT."Variant Code");
+                InventoryPerLocation_LQ.SetRange(LocationCode, OrderProposalLine_PTT."Location Code");
+                InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
                 // ...beterna CLI 20.05.2020
                 InventoryPerLocation_LQ.Open();
                 InventoryPerLocation_LQ.Read();
@@ -473,13 +473,13 @@ codeunit 5232710 "Order Proposal Mgt."
                                 Clear(InventoryPerLocation_LQ);
                                 // beterna CLI 20.05.2020 #1238...
                                 // statt:
-                                // InventoryPerLocation_LQ.SETRANGE(ItemNo_Filter,OrderProposalLine_PTT."Item No.");
-                                // InventoryPerLocation_LQ.SETRANGE(Variant_Filter,OrderProposalLine_PTT."Variant Code");
-                                // InventoryPerLocation_LQ.SETRANGE(Location_Filter,OrderProposalLine_PTT."Location Code");
-                                InventoryPerLocation_LQ.SETRANGE(ItemNo, OrderProposalLine_PTT."Item No.");
-                                InventoryPerLocation_LQ.SETRANGE(VariantCode, OrderProposalLine_PTT."Variant Code");
-                                InventoryPerLocation_LQ.SETRANGE(LocationCode, OrderProposalLine_PTT."Location Code");
-                                InventoryPerLocation_LQ.SETRANGE(Type, Item_LT.Type::Inventory);
+                                // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,OrderProposalLine_PTT."Item No.");
+                                // InventoryPerLocation_LQ.SetRange(Variant_Filter,OrderProposalLine_PTT."Variant Code");
+                                // InventoryPerLocation_LQ.SetRange(Location_Filter,OrderProposalLine_PTT."Location Code");
+                                InventoryPerLocation_LQ.SetRange(ItemNo, OrderProposalLine_PTT."Item No.");
+                                InventoryPerLocation_LQ.SetRange(VariantCode, OrderProposalLine_PTT."Variant Code");
+                                InventoryPerLocation_LQ.SetRange(LocationCode, OrderProposalLine_PTT."Location Code");
+                                InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
                                 // ...beterna CLI 20.05.2020
                                 InventoryPerLocation_LQ.Open();
                                 InventoryPerLocation_LQ.Read();

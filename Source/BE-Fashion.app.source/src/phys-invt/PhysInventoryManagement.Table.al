@@ -36,7 +36,7 @@ table 5407531 "Phys. Inventory Management"
         field(3; "Location Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Location.Name WHERE(Code = FIELD("Location Code")));
+            CalcFormula = Lookup(Location.Name WHERE(Code = FIELD("Location Code")));
             Caption = 'Location Name';
             Description = 'USC 19.03.15';
             Editable = false;
@@ -87,7 +87,7 @@ table 5407531 "Phys. Inventory Management"
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Item Journal Line"."Qty. (Calculated)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Item Journal Line"."Qty. (Calculated)" WHERE("Location Code" = FIELD("Location Code"),
                                                                              "Journal Template Name" = FIELD("Journal Template Name"),
                                                                              "Journal Batch Name" = FIELD("Journal Batch Name"),
                                                                              "Phys. Inventory" = CONST(true)));
@@ -146,9 +146,9 @@ table 5407531 "Phys. Inventory Management"
                 /*
                 IF "Phys. Inventory Date Confirmed" AND
                    ("Phys. Inventory Type" = "Phys. Inventory Type"::"Inventory Adjustment")
-                THEN BEGIN
+                then begin
                   TESTFIELD("Brand Filter");
-                END;
+                end;
                 */
 
             end;
@@ -223,7 +223,7 @@ table 5407531 "Phys. Inventory Management"
         field(20; "Phys. Inventory Actual"; Decimal)
         {
 
-            CalcFormula = Sum ("Item Journal Line"."Qty. (Phys. Inventory)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Item Journal Line"."Qty. (Phys. Inventory)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                   "Journal Template Name" = FIELD("Journal Template Name"),
                                                                                   "Journal Batch Name" = FIELD("Journal Batch Name"),
                                                                                   "Phys. Inventory" = CONST(true)));
@@ -330,7 +330,7 @@ table 5407531 "Phys. Inventory Management"
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Phys. Inventory Ledger Entry"."Qty. (Calculated)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Phys. Inventory Ledger Entry"."Qty. (Calculated)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                         "Journal Batch Name" = FIELD("Journal Batch Name"),
                                                                                         "Journal Template Name" = FIELD("Journal Template Name")));
             Caption = 'Posted Qty. Expected';
@@ -342,7 +342,7 @@ table 5407531 "Phys. Inventory Management"
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Phys. Inventory Ledger Entry"."Qty. (Phys. Inventory)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Phys. Inventory Ledger Entry"."Qty. (Phys. Inventory)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                              "Journal Batch Name" = FIELD("Journal Batch Name"),
                                                                                              "Journal Template Name" = FIELD("Journal Template Name")));
             Caption = 'Posted Qty. Actual';
@@ -424,7 +424,7 @@ table 5407531 "Phys. Inventory Management"
                 PostBySchedulerQst: Label 'Wollen Sie wirklich %1 %2 vom %3 mit dem Scheduler buchen lassen?', Comment = '%1, %2, %3';
             begin
                 UserSetup_LT.Get(UserId());
-                //!!!UserSetup_GT.TESTFIELD("Allow Sched. To Post Phys. Inv",TRUE);
+                //!!!UserSetup_GT.TestField("Allow Sched. To Post Phys. Inv",TRUE);
 
                 if "To Post by Scheduler" and
                   ("To Post by Scheduler" <> xRec."To Post by Scheduler")
@@ -477,7 +477,7 @@ table 5407531 "Phys. Inventory Management"
         field(5079200; "Not Finish Recording exists"; Boolean)
         {
 
-            CalcFormula = Exist ("Phys. Invt. Record Header" WHERE("Order No." = FIELD("Document No."),
+            CalcFormula = Exist("Phys. Invt. Record Header" WHERE("Order No." = FIELD("Document No."),
                                                                    Status = FILTER(<> Finished)));
             Caption = 'Not Finish Recording exists';
             Description = 'BEDAV bg LT 06.02.15';
@@ -537,7 +537,7 @@ table 5407531 "Phys. Inventory Management"
     trigger OnRename()
     var
         RenameNotAllowedErr: Label 'Rename not allowed.';
-        // AlreadySetUpErr: Label '%1 %2 in Lagerort %3 am %4 ist bereits errichtet. Sie können den Termin nur durch Löschung und Neuplanung ändern.', Comment = '%1, %2, %3, %4';
+    // AlreadySetUpErr: Label '%1 %2 in Lagerort %3 am %4 ist bereits errichtet. Sie können den Termin nur durch Löschung und Neuplanung ändern.', Comment = '%1, %2, %3, %4';
     begin
         Error(RenameNotAllowedErr);
 

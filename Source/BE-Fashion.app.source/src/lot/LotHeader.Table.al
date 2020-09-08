@@ -75,7 +75,7 @@ table 5079211 "Lot Header"
         field(10; "Quantity per Lot"; Decimal)
         {
 
-            CalcFormula = Sum("Lot Line"."Qty. per Lot Colour" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Lot Line"."Qty. per Lot Colour" WHERE("Item No." = FIELD("Item No."),
                                                                       "Lot Code" = FIELD("Lot Code"),
                                                                       "Line Type" = CONST(Colour)));
             Caption = 'Quantity per Lot';
@@ -86,7 +86,7 @@ table 5079211 "Lot Header"
         field(11; "No. of Colours"; Integer)
         {
 
-            CalcFormula = Sum("Lot Detail Line"."Colour Counter" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Lot Detail Line"."Colour Counter" WHERE("Item No." = FIELD("Item No."),
                                                                         "Lot Code" = FIELD("Lot Code")));
             Caption = 'Nos. of colours';
             Description = 'BEDAV THK 13.04.16 Berechnung auf Lot Detailzeilen umgestellt';
@@ -96,7 +96,7 @@ table 5079211 "Lot Header"
         field(12; "Total Quantity (Base)"; Decimal)
         {
 
-            CalcFormula = Sum("Lot Detail Line".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Lot Detail Line".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                 "Lot Code" = FIELD("Lot Code")));
             Caption = 'Total Quantity (Base)';
             DecimalPlaces = 0 : 3;
@@ -107,7 +107,7 @@ table 5079211 "Lot Header"
         field(13; "Total Amount"; Decimal)
         {
 
-            CalcFormula = Sum("Lot Line"."Sales Amount (Colour,Base)" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Lot Line"."Sales Amount (Colour,Base)" WHERE("Item No." = FIELD("Item No."),
                                                                              "Lot Code" = FIELD("Lot Code"),
                                                                              "Line Type" = CONST(Colour)));
             Caption = 'Total Amount';
@@ -117,7 +117,7 @@ table 5079211 "Lot Header"
         field(14; "No. of Lots"; Integer)
         {
 
-            CalcFormula = Count("Lot Header" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Count ("Lot Header" WHERE("Item No." = FIELD("Item No."),
                                                     "Lot Code" = FILTER(<> '')));
             Caption = 'Nos. of Lots';
             Editable = false;
@@ -252,8 +252,7 @@ table 5079211 "Lot Header"
     var
         SalesLine: Record "Purchase Line";
         PurchLine: Record "Sales Line";
-        LotNoChangeNotAllowedErr: Label 'Cange Lot No. %1 is not allowed', Comment = '%1';
-        OrdersExistErr: Label 'because Orders exists for item %1 Lot %2', Comment = '%1, %2';
+        LotNoChangeNotAllowedErr: Label 'Change Lot No. %1 is not allowed because Orders exists for item %2', Comment = '%1 %2';
     begin
         PurchLine.SetRange(Type, PurchLine.Type::Item);
         PurchLine.SetRange("No.", "Item No.");
@@ -262,7 +261,7 @@ table 5079211 "Lot Header"
         SalesLine.SetRange("No.", "Item No.");
         SalesLine.SetRange("Lot Code", "Lot Code");
         if not PurchLine.IsEmpty() or not SalesLine.IsEmpty() then
-            Error(LotNoChangeNotAllowedErr + OrdersExistErr, "Lot Code", "Item No.");
+            Error(LotNoChangeNotAllowedErr, "Lot Code", "Item No.");
     end;
 
     trigger OnRename()

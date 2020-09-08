@@ -261,7 +261,7 @@ codeunit 5407541 "Webshop Mgt."
 
         //immer alle Shops informieren!
         WebshopChannel_LT.Reset();
-        //WebshopChannel_LT.SETFILTER(Code,WebshopChannel_P);
+        //WebshopChannel_LT.SetFilter(Code,WebshopChannel_P);
         WebshopChannel_LT.FindSet();
         repeat
             WebshopChangeMgt_LC.CreateQueue_UpdateDynamicAttribute(WebshopChannel_LT.Code, DynamicAttribute_LT);
@@ -282,7 +282,7 @@ codeunit 5407541 "Webshop Mgt."
 
         //immer alle Shops informieren!
         WebshopChannel_LT.Reset();
-        //WebshopChannel_LT.SETFILTER(Code,WebshopChannel_P);
+        //WebshopChannel_LT.SetFilter(Code,WebshopChannel_P);
         WebshopChannel_LT.FindSet();
         repeat
             WebshopChangeMgt_LC.CreateQueue_UpdateFreeTextAttribute(WebshopChannel_LT.Code, FreeTextAttribute_LT);
@@ -383,10 +383,10 @@ codeunit 5407541 "Webshop Mgt."
         // Verfügbakrkeit aus vorberechnetem Container
         // TODO CW
         /*
-        IF WebshopAvailability_LT.GET(WebshopChannel_P,ItemVariant_PT."Item No.",ItemVariant_PT.Code) THEN
-          EXIT(WebshopAvailability_LT."Location Group")
+        IF WebshopAvailability_LT.Get(WebshopChannel_P,ItemVariant_PT."Item No.",ItemVariant_PT.Code) THEN
+          exit(WebshopAvailability_LT."Location Group")
         ELSE
-          EXIT(0);
+          exit(0);
         */
 
     end;
@@ -1086,11 +1086,11 @@ codeunit 5407541 "Webshop Mgt."
 
                     CrossSellingItem_LT.Init();
                     CrossSellingItem_LT.TransferFields(FilterCrossSellingItem_PT);
-                    // CrossSellingItem_LT.VALIDATE("Item No.",FilterCrossSellingItem_PT."Item No.");
+                    // CrossSellingItem_LT.Validate("Item No.",FilterCrossSellingItem_PT."Item No.");
                     CrossSellingItem_LT."Line No." := NextLineNo_L;
                     CrossSellingItem_LT.Validate("Webshop Channel Code", WebshopChannel_PT.Code);
-                    // CrossSellingItem_LT.VALIDATE(Type, FilterCrossSellingItem_PT.Type);
-                    // CrossSellingItem_LT.VALIDATE("Cross Item No.",FilterCrossSellingItem_PT."Cross Item No.");
+                    // CrossSellingItem_LT.Validate(Type, FilterCrossSellingItem_PT.Type);
+                    // CrossSellingItem_LT.Validate("Cross Item No.",FilterCrossSellingItem_PT."Cross Item No.");
                     CrossSellingItem_LT.Insert(true);
                 end;
             until FilterCrossSellingItem_PT.Next() = 0;
@@ -1678,7 +1678,7 @@ codeunit 5407541 "Webshop Mgt."
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
         SalesInvoiceLine_LT.SetFilter(Type, '<>%1', SalesInvoiceLine_LT.Type::" ");
-        SalesInvoiceLine_LT.SetRange("Order No.", SalesOrderNo_P); //BEDAV SF 15.02.16 statt SalesInvoiceLine_LT.SETFILTER("Order No.",'<>%1','');
+        SalesInvoiceLine_LT.SetRange("Order No.", SalesOrderNo_P); //BEDAV SF 15.02.16 statt SalesInvoiceLine_LT.SetFilter("Order No.",'<>%1','');
         SalesInvoiceLine_LT.SetFilter("Order Line No.", '>%1', 0);
 
         if SalesInvoiceLine_LT.FindSet() then begin
@@ -2202,7 +2202,7 @@ codeunit 5407541 "Webshop Mgt."
             TableTranslation_LT.SetRange("Table ID", Database::Item);
             TableTranslation_LT.SetRange(Code, SourceWebshopChannel_PT.Code);
             TableTranslation_LT.SetRange("Code 2", SourceItem_PT."No.");
-            // TableTranslation_LT.SETRANGE("Language Code",SourceLanguage_P);
+            // TableTranslation_LT.SetRange("Language Code",SourceLanguage_P);
             TableTranslation_LT.SetRange("Line Type", TableTranslation_LT."Line Type"::"Meta Title");
             if not TableTranslation_LT.IsEmpty() then
                 CopyMetaTitleToChannel(DestinationWebshopChannel_PT, TableTranslation_LT);
@@ -2214,7 +2214,7 @@ codeunit 5407541 "Webshop Mgt."
             TableTranslation_LT.SetRange("Table ID", Database::Item);
             TableTranslation_LT.SetRange(Code, SourceWebshopChannel_PT.Code);
             TableTranslation_LT.SetRange("Code 2", SourceItem_PT."No.");
-            // TableTranslation_LT.SETRANGE("Language Code",SourceLanguage_P);
+            // TableTranslation_LT.SetRange("Language Code",SourceLanguage_P);
             TableTranslation_LT.SetRange("Line Type", TableTranslation_LT."Line Type"::"Short Description");
             if not TableTranslation_LT.IsEmpty() then
                 CopyShortDescriptionToChannel(DestinationWebshopChannel_PT, TableTranslation_LT);  // SourceLanguage_P = auch Destination
@@ -2226,7 +2226,7 @@ codeunit 5407541 "Webshop Mgt."
             TableTranslation_LT.SetRange("Table ID", Database::Item);
             TableTranslation_LT.SetRange(Code, SourceWebshopChannel_PT.Code);
             TableTranslation_LT.SetRange("Code 2", SourceItem_PT."No.");
-            // TableTranslation_LT.SETRANGE("Language Code",SourceLanguage_P);
+            // TableTranslation_LT.SetRange("Language Code",SourceLanguage_P);
             TableTranslation_LT.SetRange("Line Type", TableTranslation_LT."Line Type"::"Long Description");
             if not TableTranslation_LT.IsEmpty() then
                 CopyLongDescriptionToChannel(DestinationWebshopChannel_PT, TableTranslation_LT);
@@ -2342,7 +2342,7 @@ codeunit 5407541 "Webshop Mgt."
         */
 
         if not NotificationUseSetup_LT.Get(Code20_L) then begin
-            //CLEAR(NotificationUseSetup_LT);
+            //Clear(NotificationUseSetup_LT);
             NotificationUseSetup_LT.Init();
             NotificationUseSetup_LT.Validate(Code, Code20_L);
             NotificationUseSetup_LT.Insert(true);
@@ -2363,7 +2363,7 @@ codeunit 5407541 "Webshop Mgt."
               NotificationTemplateHeader_LT.CHANGECOMPANY(MasterDataSetup_LT."Installed On Company");
             */
             if not NotificationTemplateHeader_LT.Get(Code10_L) then begin
-                //CLEAR(NotificationTemplateHeader_LT);
+                //Clear(NotificationTemplateHeader_LT);
                 NotificationTemplateHeader_LT.Init();
                 NotificationTemplateHeader_LT.Validate(Code, Code10_L);
                 NotificationTemplateHeader_LT.Insert(true);

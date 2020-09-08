@@ -1492,7 +1492,7 @@ page 5407558 "Webshop Item Card"
 
                     trigger OnAction()
                     begin
-                        CODEUNIT.Run(CODEUNIT::"Copy Item", Rec);
+                        Codeunit.Run(Codeunit::"Copy Item", Rec);
                     end;
                 }
                 action("Create &Variants")
@@ -1697,7 +1697,6 @@ page 5407558 "Webshop Item Card"
     var
         CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
         SkilledResourceList_GP: Page "Skilled Resource List";
-        EditNewItemQst: Label 'Do you want to edit the new item?';
         [InDataSet]
         TimeBucketEnable_G: Boolean;
         [InDataSet]

@@ -119,7 +119,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                                                                      SalSetup_LT,
                                                                      FileNamePart_L,
                                                                      RequestText_L,
-                                                                     GetFileExt(SalSetup_LT),
+                                                                     GetFileExt(),
                                                                      SalHeader_GTT."Interface Type");
 
                     if SalMgt_LC.SendHttpRequestDotNet_UPS(URL_L,
@@ -149,7 +149,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                                                                              SalSetup_LT,
                                                                              FileNamePart_L,
                                                                              RequestText_L,
-                                                                             GetFileExt(SalSetup_LT),
+                                                                             GetFileExt(),
                                                                              SalHeader_GTT."Interface Type");
 
                             if SalMgt_LC.SendHttpRequestDotNet_UPS(URL_L,
@@ -196,9 +196,9 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                     SalHeader_GTT.TestField("To Name");                         // Adressprüfung
                     SalHeader_GTT.TestField("To Address");
                     SalHeader_GTT.TestField("To City");
-                    //IF NOT CountryRegion_LT.GET(SalHeader_GTT."To Country/Region Code") THEN
-                    //  CLEAR(CountryRegion_LT);
-                    //IF NOT CountryRegion_LT."UPS no check Post Code" THEN
+                    //if not CountryRegion_LT.Get(SalHeader_GTT."To Country/Region Code") THEN
+                    //  Clear(CountryRegion_LT);
+                    //if not CountryRegion_LT."UPS no check Post Code" THEN
                     SalHeader_GTT.TestField("To Post Code");
                     SalHeader_GTT.TestField("To Country/Region Code");
 
@@ -808,7 +808,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                 LabelFileName_L := FileName_R;
         end;
 
-        FileName_R := FileName_R + '.' + GetFileExt(SalSetup_PT);
+        FileName_R := FileName_R + '.' + GetFileExt();
         TempFileName_L := TemporaryPath() + FileMgt_LC.GetFileName(FileName_R);
         File_L.WriteMode(true);
         File_L.TextMode(true);
@@ -839,7 +839,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                     SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
                     SalLine_GTT.FindSet(true);
                     repeat
-                        GetRespValues_LBRecovery(DotNet_XmlDocument_LC, SalSetup_PT, LabelFileName_L, Mode_P);
+                        GetRespValues_LBRecovery(DotNet_XmlDocument_LC, SalSetup_PT, LabelFileName_L);
                     until SalLine_GTT.Next() = 0;
                 end;
             'Track':
@@ -1035,7 +1035,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
         end;
     end;
 
-    local procedure GetRespValues_LBRecovery(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; SalSetup_PT: Record "Ship. Ag. Label Setup"; LabelFileName_P: Text; Mode_P: Text)
+    local procedure GetRespValues_LBRecovery(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; SalSetup_PT: Record "Ship. Ag. Label Setup"; LabelFileName_P: Text)
     var
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         DotNet_XmlNode_LC: Codeunit DotNet_XmlNode_FN;
@@ -1535,14 +1535,14 @@ codeunit 5232717 "Ship. Ag. Label UPS"
         end;
     end;
 
-    local procedure GetFileExt(SalSetup_PT: Record "Ship. Ag. Label Setup"): Text
+    local procedure GetFileExt(): Text
     begin
         exit('xml');
         /*
         CASE "UPS File Extension" OF
-         "UPS File Extension"::XML : EXIT('xml');
-         "UPS File Extension"::TXT : EXIT('txt');
-        END;
+         "UPS File Extension"::XML : exit('xml');
+         "UPS File Extension"::TXT : exit('txt');
+        end;
         */
 
     end;

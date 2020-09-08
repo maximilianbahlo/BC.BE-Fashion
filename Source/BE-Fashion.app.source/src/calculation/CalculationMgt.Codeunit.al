@@ -103,7 +103,7 @@ codeunit 5138651 "Calculation Mgt."
         F_L: Dialog;
         I_L: Integer;
         Ges_L: Integer;
-        CalculationLbl: Label 'Calculation #1####################\';
+        CalculationLbl: Label 'Calculation #1####################\', Comment = '%1';
     begin
         if CalcHeader_PT.Find('-') then begin
             F_L.Open(CalculationLbl +
@@ -577,7 +577,7 @@ codeunit 5138651 "Calculation Mgt."
         NextCounter_L: Integer;
         Canceled_L: Boolean;
         DeleteExistingLinesQst: Label 'Lines existing. Delete these lines?';
-        LineLbl: Label 'Line #1########## @2@@@@@@@@@@@@@@@@@@@@';
+        LineLbl: Label 'Line #1########## @2@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
     begin
         Clear(ProductionBOMHeader_LT);
 
@@ -614,12 +614,12 @@ codeunit 5138651 "Calculation Mgt."
             ProductionBOMLine_LT.SetRange("Base BOM", false);
             // beterna CLI 21.02.19...
             //statt:
-            //  ProductionBOMLine_LT.SETFILTER("Ingredient Size Run",ProductionBOMHeader_LT.GETFILTER("Model Size Run Filter"));
-            //  ProductionBOMLine_LT.SETFILTER("Ingredient Size",ProductionBOMHeader_LT.GETFILTER("Model Size Filter"));
-            //  ProductionBOMLine_LT.SETFILTER("Ingredient Colour",ProductionBOMHeader_LT.GETFILTER("Model Colour Filter"));
-            ProductionBOMLine_LT.SETFILTER("Model Size Run",ProductionBOMHeader_LT.GETFILTER("Model Size Run Filter"));
-            ProductionBOMLine_LT.SETFILTER("Model Size",ProductionBOMHeader_LT.GETFILTER("Model Size Filter"));
-            ProductionBOMLine_LT.SETFILTER("Model Colour",ProductionBOMHeader_LT.GETFILTER("Model Colour Filter"));
+            //  ProductionBOMLine_LT.SetFilter("Ingredient Size Run",ProductionBOMHeader_LT.GETFILTER("Model Size Run Filter"));
+            //  ProductionBOMLine_LT.SetFilter("Ingredient Size",ProductionBOMHeader_LT.GETFILTER("Model Size Filter"));
+            //  ProductionBOMLine_LT.SetFilter("Ingredient Colour",ProductionBOMHeader_LT.GETFILTER("Model Colour Filter"));
+            ProductionBOMLine_LT.SetFilter("Model Size Run", ProductionBOMHeader_LT.GETFILTER("Model Size Run Filter"));
+            ProductionBOMLine_LT.SetFilter("Model Size", ProductionBOMHeader_LT.GETFILTER("Model Size Filter"));
+            ProductionBOMLine_LT.SetFilter("Model Colour", ProductionBOMHeader_LT.GETFILTER("Model Colour Filter"));
             // ...beterna CLI 21.02.19
         end;
         Window_L.Open(LineLbl);

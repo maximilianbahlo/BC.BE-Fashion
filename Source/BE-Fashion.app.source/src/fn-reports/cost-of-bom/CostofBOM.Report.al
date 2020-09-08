@@ -338,13 +338,13 @@ report 5138644 "Cost of BOM"
 
                 /*
                 // Test für Ergebnisse
-                CostOfBOMTmp_GT.RESET;
-                CostOfBOMTmp_GT.FIND('-');
+                CostOfBOMTmp_GT.Reset();
+                CostOfBOMTmp_GT.Find('-');
                 REPEAT
-                  CostOfBOM_LT.INIT;
+                  CostOfBOM_LT.Init();
                   CostOfBOM_LT.TRANSFERFIELDS(CostOfBOMTmp_GT);
-                  CostOfBOM_LT.INSERT;
-                UNTIL CostOfBOMTmp_GT.Next() = 0;
+                  CostOfBOM_LT.Insert();
+                until CostOfBOMTmp_GT.Next() = 0;
                 */
 
             end;
@@ -430,6 +430,7 @@ report 5138644 "Cost of BOM"
                     {
                         ApplicationArea = All;
                         Caption = 'Item';
+                        ToolTip = 'Specifies the Item.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -446,6 +447,7 @@ report 5138644 "Cost of BOM"
                     {
                         ApplicationArea = All;
                         Caption = 'Model Variant';
+                        ToolTip = 'Specifies the Model Variant.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -462,6 +464,7 @@ report 5138644 "Cost of BOM"
                     {
                         ApplicationArea = All;
                         Caption = 'Calculation Date';
+                        ToolTip = 'Specifies the Calculation Date.';
                         Visible = false;
                     }
                 }

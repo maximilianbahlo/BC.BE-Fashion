@@ -17,22 +17,26 @@ page 5232619 "PDM Activities"
                 Caption = 'Master Datas';
                 field("Models - All"; "Models - All")
                 {
+                    Tooltip = 'Specifies the value of the Models - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Model List";
                     LookupPageID = "Model List";
                 }
                 field("Ingredients - All"; "Ingredients - All")
                 {
+                    Tooltip = 'Specifies the value of the Ingredients - All field.';
                     ApplicationArea = All;
                     LookupPageId = "Ingredient List";
                     DrillDownPageId = "Ingredient List";
                 }
                 field("Production BOM - All"; "Production BOM - All")
                 {
+                    Tooltip = 'Specifies the value of the Production BOM - All field.';
                     ApplicationArea = All;
                 }
                 field("Calculations - All"; "Calculations - All")
                 {
+                    Tooltip = 'Specifies the value of the Calculations - All field.';
                     ApplicationArea = All;
                 }
 
@@ -42,6 +46,7 @@ page 5232619 "PDM Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Modell';
+                        Tooltip = 'New Modell';
                         RunObject = Page "Model Card";
                         RunPageMode = Create;
                     }
@@ -49,6 +54,7 @@ page 5232619 "PDM Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Ingredient';
+                        Tooltip = 'New Ingredient';
                         RunObject = Page "Ingredient Card";
                         RunPageMode = Create;
                     }
@@ -56,6 +62,7 @@ page 5232619 "PDM Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New BOM';
+                        Tooltip = 'New BOM';
                         RunObject = Page "Production BOM";
                         RunPageMode = Create;
                     }
@@ -63,6 +70,7 @@ page 5232619 "PDM Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Calculation';
+                        Tooltip = 'New Calculation';
                         RunObject = Page Calculation;
                         RunPageMode = Create;
                     }
@@ -73,6 +81,7 @@ page 5232619 "PDM Activities"
                 Caption = 'Tasks';
                 field("Modell Procedure Tasks open"; "Modell Procedure Tasks open")
                 {
+                    Tooltip = 'Specifies the value of the Modell Procedure Tasks open field.';
                     ApplicationArea = All;
                 }
             }
@@ -81,12 +90,14 @@ page 5232619 "PDM Activities"
                 Caption = 'Documents';
                 field("Sample Orders"; "Sample Orders")
                 {
+                    Tooltip = 'Specifies the value of the Sample Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                     LookupPageID = "Purchase Order List";
                 }
                 field("QS Documents"; "QS Documents")
                 {
+                    Tooltip = 'Specifies the value of the QS Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
@@ -98,6 +109,7 @@ page 5232619 "PDM Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'New Order';
+                        Tooltip = 'New Order';
                         RunObject = Page "Purchase Order";
                         RunPageMode = Create;
                     }

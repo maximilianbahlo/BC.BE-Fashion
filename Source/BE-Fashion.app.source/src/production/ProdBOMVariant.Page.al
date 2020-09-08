@@ -17,6 +17,7 @@ page 5079428 "Prod. BOM Variant"
                 Caption = 'General';
                 field("No."; "No.")
                 {
+                    Tooltip = 'Specifies the value of the No. field.';
                     ApplicationArea = All;
 
                     trigger OnAssistEdit()
@@ -27,42 +28,52 @@ page 5079428 "Prod. BOM Variant"
                 }
                 field("Model No."; "Model No.")
                 {
+                    Tooltip = 'Specifies the value of the Model No. field.';
                     ApplicationArea = All;
                 }
                 field("Model No. 2"; "Model No. 2")
                 {
+                    Tooltip = 'Specifies the value of the Model No. 2 field.';
                     ApplicationArea = All;
                 }
                 field("Vendor No."; "Vendor No.")
                 {
+                    Tooltip = 'Specifies the value of the Vendor No. field.';
                     ApplicationArea = All;
                 }
                 field(Season; Season)
                 {
+                    Tooltip = 'Specifies the value of the Season field.';
                     ApplicationArea = All;
                 }
                 field(Description; Description)
                 {
+                    Tooltip = 'Specifies the value of the Description field.';
                     ApplicationArea = All;
                 }
                 field("Unit of Measure Code"; "Unit of Measure Code")
                 {
+                    Tooltip = 'Specifies the value of the Unit of Measure Code field.';
                     ApplicationArea = All;
                 }
                 field(Status; Status)
                 {
+                    Tooltip = 'Specifies the value of the Status field.';
                     ApplicationArea = All;
                 }
                 field("Nos. of Production BOM"; "Nos. of Production BOM")
                 {
+                    Tooltip = 'Specifies the value of the Nos. of Production BOM field.';
                     ApplicationArea = All;
                 }
                 field("Search Name"; "Search Name")
                 {
+                    Tooltip = 'Specifies the value of the Search Name field.';
                     ApplicationArea = All;
                 }
                 field("Without Base Positions"; WithOutBasePositions_G)
                 {
+                    Tooltip = 'Specifies the value of the Without Base Positions field.';
                     ApplicationArea = All;
                     Caption = 'Without Base Positions';
 
@@ -73,6 +84,7 @@ page 5079428 "Prod. BOM Variant"
                 }
                 field("Model Variant Filter"; ModelVariantFilter)
                 {
+                    Tooltip = 'Specifies the value of the Model Variant Filter field.';
                     ApplicationArea = All;
                     Caption = 'Model Variant Filter';
 
@@ -84,6 +96,7 @@ page 5079428 "Prod. BOM Variant"
                 }
                 field("Model Size Run Filter"; ModelSizeRunFilter)
                 {
+                    Tooltip = 'Specifies the value of the Model Size Run Filter field.';
                     ApplicationArea = All;
                     Caption = 'Model Size Run Filter';
 
@@ -95,6 +108,7 @@ page 5079428 "Prod. BOM Variant"
                 }
                 field("Model Size Filter"; ModelSizeFilter)
                 {
+                    Tooltip = 'Specifies the value of the Model Size Filter field.';
                     ApplicationArea = All;
                     Caption = 'Model Size Filter';
 
@@ -106,6 +120,7 @@ page 5079428 "Prod. BOM Variant"
                 }
                 field("Model Colour Filter"; ModelColourFilter)
                 {
+                    Tooltip = 'Specifies the value of the Model Colour Filter field.';
                     ApplicationArea = All;
                     Caption = 'Model Colour Filter';
 
@@ -158,6 +173,7 @@ page 5079428 "Prod. BOM Variant"
                 {
                     ApplicationArea = All;
                     Caption = 'Co&mments';
+                    Tooltip = 'Co&mments';
                     Image = ViewComments;
                     RunObject = Page "Manufacturing Comment Sheet";
                     RunPageLink = "Table Name" = CONST("Production BOM Header"),
@@ -189,7 +205,7 @@ page 5079428 "Prod. BOM Variant"
     local procedure WithOutBasePositionsGOnAfterValidate()
     begin
         CurrPage.ProdBOMLine.Page.WithOutBasePositions(WithOutBasePositions_G);
-        //CurrPage.UPDATE(FALSE);
+        //CurrPage.Update(false);
         CurrPage.ProdBOMLine.Page.UpdateSubPage();
     end;
 }

@@ -225,7 +225,7 @@ table 5407554 "Cross Selling Item"
         field(1000; "Cross Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Cross Item No.")));
+            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Cross Item No.")));
             Caption = 'Cross Item Description';
             Description = 'Flow';
             Editable = false;
@@ -290,9 +290,9 @@ table 5407554 "Cross Selling Item"
                     CrossSellingItem_PT."Size Run" := ItemVariant_LT."Size Run";
                     CrossSellingItem_PT.Size := ItemVariant_LT.Size;
                     CrossSellingItem_PT."Colour Code" := ItemVariant_LT.Colour;
-                    //SalesLine_PT.VALIDATE("Size Run");
-                    //SalesLine_PT.VALIDATE(Size);
-                    //SalesLine_PT.VALIDATE(Colour);
+                    //SalesLine_PT.Validate("Size Run");
+                    //SalesLine_PT.Validate(Size);
+                    //SalesLine_PT.Validate(Colour);
                 end else begin
                     CrossSellingItem_PT.Validate("Size Run", '');
                     CrossSellingItem_PT.Validate(Size, '');
@@ -326,9 +326,9 @@ table 5407554 "Cross Selling Item"
                     CrossSellingItem_PT."Cross Size Run" := ItemVariant_LT."Size Run";
                     CrossSellingItem_PT."Cross Size" := ItemVariant_LT.Size;
                     CrossSellingItem_PT."Cross Colour Code" := ItemVariant_LT.Colour;
-                    //CrossSellingItem_PT.VALIDATE("Cross Size Run");
-                    //CrossSellingItem_PT.VALIDATE("Cross Size");
-                    //CrossSellingItem_PT.VALIDATE("Cross Colour Code");
+                    //CrossSellingItem_PT.Validate("Cross Size Run");
+                    //CrossSellingItem_PT.Validate("Cross Size");
+                    //CrossSellingItem_PT.Validate("Cross Colour Code");
                 end else begin
                     CrossSellingItem_PT.Validate("Cross Size Run", '');
                     CrossSellingItem_PT.Validate("Cross Size", '');

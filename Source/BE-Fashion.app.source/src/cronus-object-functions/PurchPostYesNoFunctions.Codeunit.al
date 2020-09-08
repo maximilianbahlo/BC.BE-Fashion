@@ -22,19 +22,19 @@ codeunit 5079451 "Purch-PostYesNo Functions"
                 IsHandled_P := true;
                 exit;
             end;
-            CallPurchPostWithSupressedCommit_FN(PurchaseHeader_PT, HideDialog_P);
+            CallPurchPostWithSupressedCommit_FN(PurchaseHeader_PT);
         end else begin
             if not ConfirmPost_FN(PurchaseHeader_PT) then begin
                 IsHandled_P := true;
                 exit;
             end;
-            CallPurchPostWithSupressedCommit_FN(PurchaseHeader_PT, HideDialog_P);
+            CallPurchPostWithSupressedCommit_FN(PurchaseHeader_PT);
         end;
         IsHandled_P := true;
     end;
 
     [Scope('OnPrem')]
-    local procedure CallPurchPostWithSupressedCommit_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean)
+    local procedure CallPurchPostWithSupressedCommit_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchSetup_LT: Record "Purchases & Payables Setup";
         PurchasePostFunctions_LC: Codeunit "PurchasePost Functions";
@@ -44,7 +44,7 @@ codeunit 5079451 "Purch-PostYesNo Functions"
         // Buchung CU 90 ohne COMMIT.
         PurchSetup_LT.Get();
         if PurchSetup_LT."Post with Job Queue" then
-            //PurchSetup_LT.TESTFIELD("Post with Job Queue",FALSE); // PurchPostViaJobQueue_LC bucht ohne Commit - daher vorerst keine Unterstützung
+            //PurchSetup_LT.TestField("Post with Job Queue",FALSE); // PurchPostViaJobQueue_LC bucht ohne Commit - daher vorerst keine Unterstützung
             Error(FunctionalityNotSupportedErr)
         // PurchPostViaJobQueue_LC.EnqueuePurchDoc(PurchaseHeader_PT)
         else

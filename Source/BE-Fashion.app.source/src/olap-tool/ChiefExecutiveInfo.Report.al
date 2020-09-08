@@ -1107,8 +1107,8 @@ report 5407616 "Chief Executive Info"
 
     trigger OnPostReport()
     begin
-        //ResultsChiefExecutiveInfo_GT.SETRANGE("Request ID",ParamChiefExecutiveInfo_GT."Request ID");
-        //ResultsChiefExecutiveInfo_GT.DELETEALL;
+        //ResultsChiefExecutiveInfo_GT.SetRange("Request ID",ParamChiefExecutiveInfo_GT."Request ID");
+        //ResultsChiefExecutiveInfo_GT.DeleteAll();
     end;
 
     trigger OnPreReport()

@@ -20,17 +20,20 @@ page 5407578 "Assigned Colours Webshop"
                 field("Item No."; "Item No.")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; "Colour Code")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
                 }
                 field("Webshop Description"; WebshopDescription_G)
                 {
                     ApplicationArea = All;
                     Caption = 'Webshop Description';
                     Editable = false;
+                    Tooltip = 'Specifies the Webshop Description.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -40,44 +43,54 @@ page 5407578 "Assigned Colours Webshop"
                 field(Picture; Picture)
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
                 }
                 field("Statistic Colour Code"; "Statistic Colour Code")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Nos. Seasons"; "Nos. Seasons")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Nos. Seasons.';
                     Visible = false;
                 }
                 field("Last Season"; "Last Season")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Season.';
                     Visible = false;
                 }
                 field(NOS; NOS)
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the NOS.';
                 }
                 field("Restocking by"; "Restocking by")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Restocking by.';
                 }
                 field("NOS Starting Date"; "NOS Starting Date")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the NOS Starting Date.';
                 }
                 field("NOS Ending Date"; "NOS Ending Date")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the NOS Ending Date.';
                 }
                 field("RGB Value"; "RGB Value")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB Value.';
                     Visible = false;
                 }
             }
@@ -108,6 +121,7 @@ page 5407578 "Assigned Colours Webshop"
                 {
                     ApplicationArea = All;
                     Caption = 'Season';
+                    Tooltip = 'Season';
                     Image = Category;
                     RunObject = Page "Season Colour";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -118,6 +132,7 @@ page 5407578 "Assigned Colours Webshop"
                 {
                     ApplicationArea = All;
                     Caption = 'External Documents';
+                    Tooltip = 'External Documents';
                     Image = Text;
 
                     trigger OnAction()

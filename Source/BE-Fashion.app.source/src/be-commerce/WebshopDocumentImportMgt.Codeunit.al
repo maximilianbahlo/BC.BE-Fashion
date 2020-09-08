@@ -40,7 +40,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
     end;
 
     var
-        TextTxt: Label '%1 %2';
+        TextTxt: Label '%1 %2', Comment = '%1 %2';
 
     [Scope('OnPrem')]
     procedure ImportWebshopDocuments()
@@ -126,10 +126,10 @@ codeunit 5407552 "Webshop Document Import Mgt."
             // if not WebshopDocumentHeader_PT."Test Order" then begin
             //     /*
             //     //Wenn gewünscht, kann bei direkter Rechnung, diese sofort gebucht werden
-            //     IF SalesHeader_LT."Document Type"  = SalesHeader_LT."Document Type" :: Invoice THEN BEGIN
-            //       CLEAR(SalesPost_LC);
-            //       SalesPost_LC.RUN(SalesHeader_LT);
-            //     END;
+            //     IF SalesHeader_LT."Document Type"  = SalesHeader_LT."Document Type" :: Invoice then begin
+            //       Clear(SalesPost_LC);
+            //       SalesPost_LC.Run(SalesHeader_LT);
+            //     end;
             //     */
             // end;
 
@@ -168,8 +168,8 @@ codeunit 5407552 "Webshop Document Import Mgt."
 
             // Auftrag freigeben
             /* Kein Release möglich, da Reklamationsgrund noch leer!
-            IF NOT WebshopDocumentHeader_PT."Test Order"  THEN
-              ReleaseSalesDocument_LC.RUN(SalesHeader_LT);
+            if not WebshopDocumentHeader_PT."Test Order"  THEN
+              ReleaseSalesDocument_LC.Run(SalesHeader_LT);
             */
 
             WebshopDocumentHeader_PT."Document Creation Time" := Time();
@@ -201,15 +201,15 @@ codeunit 5407552 "Webshop Document Import Mgt."
 
             Clear(TransferHeader_LT);
             TransferHeader_LT.SetRange("External Document No.", WebshopDocumentHeader_PT.orderId);
-            // TODO TransferHeader_LT.SETRANGE("Webshop Cahnnel",WebshopDocumentHeader_PT."Webshop Channel")
+            // TODO TransferHeader_LT.SetRange("Webshop Cahnnel",WebshopDocumentHeader_PT."Webshop Channel")
             TransferHeader_LT.SetRange("Source Type", Database::"Webshop Document Header Arch.");
             TransferHeader_LT.SetRange("Source Subtype", WebshopDocumentHeader_PT."Document Type"::Reservation);
             TransferHeader_LT.SetRange("Source No.", WebshopDocumentHeader_PT."No.");
             TransferHeader_LT.FindSet(true, false);  // muss mindestens einer sein
             repeat
             // Umlagerungen Freigeben
-            // IF NOT WebshopDocumentHeader_PT."Test Order"  THEN
-            //  CLEAR(WhseTransferRelease_LC);
+            // if not WebshopDocumentHeader_PT."Test Order"  THEN
+            //  Clear(WhseTransferRelease_LC);
             //  WhseTransferRelease_LC.Release(TransferHeader_LT);
 
             until TransferHeader_LT.Next() = 0;
@@ -473,7 +473,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
 
                     // Kein Kunden gefunden, muss dieser angelegt werden!!!!
                     // beterna CLI 05.08.19...
-                    // Contact_LT.SetNoMessage_FN(TRUE);
+                    // Contact_LT.SetNoMessage_FN(true);
                     Contact_LT.SetHideValidationDialog(true);
                     // ...beterna CLI 05.08.19
                     Contact_LT.CreateCustomer('');
@@ -951,7 +951,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
                 // TODO
                 2 : BEGIN   // Gutscheinkauf ...
                   // Prüfung Gutscheinkonto oder Ressource
-                  IF NOT WebshopPropertiesAssigned_LT.GET(Database::"Webshop Channel",
+                  if not WebshopPropertiesAssigned_LT.Get(Database::"Webshop Channel",
                                                           WebshopDocumentHeader_PT."Webshop Channel Code",
                                                           '',
                                                           '',
@@ -959,55 +959,55 @@ codeunit 5407552 "Webshop Document Import Mgt."
                                                           WebshopDocumentHeader_PT."Ship-to Country/Region Code",   // Einrichtung vom Lieferland
                                                           '',
                                                           '')
-                  THEN BEGIN
+                  then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,STRSUBSTNO(Text011_L,WebshopDocumentHeader_PT."Ship-to Country/Region Code",WebshopDocumentHeader_PT."Webshop Channel Code"),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Sachkonto / Resource muss in der Einrichtung angegeben sein
-                  IF WebshopPropertiesAssigned_LT."Voucher Type" = WebshopPropertiesAssigned_LT."Voucher Type"::" " THEN BEGIN
+                  IF WebshopPropertiesAssigned_LT."Voucher Type" = WebshopPropertiesAssigned_LT."Voucher Type"::" " then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher Type"),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
-                  IF WebshopPropertiesAssigned_LT."Voucher No." = '' THEN BEGIN
+                    exit(false);
+                  end;
+                  IF WebshopPropertiesAssigned_LT."Voucher No." = '' then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher No."),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Artikelnummer darf bei Gutscheinkauf nicht gefüllt sein
-                  IF WebshopDocumentLine_LT.itemNumber <> '' THEN BEGIN
+                  IF WebshopDocumentLine_LT.itemNumber <> '' then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(itemNumber),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Varinate darf bei Gutscheinkauf nicht gefüllt sein
-                  IF WebshopDocumentLine_LT.variant <> '' THEN BEGIN
+                  IF WebshopDocumentLine_LT.variant <> '' then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(variant),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Gutscheinnummer mus bei Gutscheinkauf gefüllt sein
-                  IF WebshopDocumentLine_LT.voucherCode = '' THEN BEGIN
+                  IF WebshopDocumentLine_LT.voucherCode = '' then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Menge muss bei Gutscheinkauf = 1 sein
-                  IF WebshopDocumentLine_LT.Quantity <> 1 THEN BEGIN
+                  IF WebshopDocumentLine_LT.Quantity <> 1 then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(Quantity),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Preis darf bei Gutscheinkauf nicht negativ sein
-                  IF WebshopDocumentLine_LT."Unit Price" <= 0 THEN BEGIN
+                  IF WebshopDocumentLine_LT."Unit Price" <= 0 then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(WebshopDocumentLine_LT.singlePrice),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // verkaufter Gutschein muss im NAV bekannt sein
-                  IF NOT Voucher_LT.GET(WebshopDocumentLine_LT.voucherCode) THEN BEGIN
+                  if not Voucher_LT.Get(WebshopDocumentLine_LT.voucherCode) then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Gutschein im NAV muss frei, nicht storniert und nicht eingelöst sein
-                  IF (Voucher_LT.State <> Voucher_LT.State::frei) OR Voucher_LT.Canceled OR Voucher_LT."Voucher Redeemed" THEN BEGIN
+                  IF (Voucher_LT.State <> Voucher_LT.State::frei) OR Voucher_LT.Canceled OR Voucher_LT."Voucher Redeemed" then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
-                END;  // ... Gutscheinkauf
+                    exit(false);
+                  end;
+                end;  // ... Gutscheinkauf
                 */
 
                 3:
@@ -1086,7 +1086,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
                 // TODO
                 5 : BEGIN   // Gutscheineinlösung ...
                   //Prüfung Gutscheinkonto / Ressource
-                  IF NOT WebshopPropertiesAssigned_LT.GET(Database::"Webshop Channel",
+                  if not WebshopPropertiesAssigned_LT.Get(Database::"Webshop Channel",
                                                           WebshopDocumentHeader_PT."Webshop Channel Code",
                                                           '',
                                                           '',
@@ -1094,56 +1094,56 @@ codeunit 5407552 "Webshop Document Import Mgt."
                                                           WebshopDocumentHeader_PT."Ship-to Country/Region Code",   // Einrichtung vom Lieferland
                                                           '',
                                                           '')
-                  THEN BEGIN
+                  then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,STRSUBSTNO(Text011_L,WebshopDocumentHeader_PT."Ship-to Country/Region Code",WebshopDocumentHeader_PT."Webshop Channel Code"),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Sachkonto / Resource muss in der Einrichtung angegeben sein
-                  IF WebshopPropertiesAssigned_LT."Voucher Type" = WebshopPropertiesAssigned_LT."Voucher Type"::" " THEN BEGIN
+                  IF WebshopPropertiesAssigned_LT."Voucher Type" = WebshopPropertiesAssigned_LT."Voucher Type"::" " then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher Type"),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
-                  IF WebshopPropertiesAssigned_LT."Voucher No." = '' THEN BEGIN
+                    exit(false);
+                  end;
+                  IF WebshopPropertiesAssigned_LT."Voucher No." = '' then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopPropertiesAssigned_LT.FIELDCAPTION("Voucher No."),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Artikelnummer darf bei Gutscheineinlösung nicht gefüllt sein
-                  IF WebshopDocumentLine_LT.itemNumber <> '' THEN BEGIN
+                  IF WebshopDocumentLine_LT.itemNumber <> '' then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(itemNumber),WebshopDocumentLine_LT,FALSE);
-                  END;
+                  end;
                   // Variante darf bei Gutscheineinlösung nicht gefüllt sein
-                  IF WebshopDocumentLine_LT.variant <> '' THEN BEGIN
+                  IF WebshopDocumentLine_LT.variant <> '' then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(variant),WebshopDocumentLine_LT,FALSE);
-                  END;
+                  end;
                   // Gutschein muss gefüllt sein
-                  IF WebshopDocumentLine_LT.voucherCode = '' THEN BEGIN
+                  IF WebshopDocumentLine_LT.voucherCode = '' then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode)+Text003_L,WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Menge muss bei Gutscheineinlösung = 1 sein
-                  IF WebshopDocumentLine_LT.Quantity <> 1 THEN BEGIN
+                  IF WebshopDocumentLine_LT.Quantity <> 1 then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(Quantity),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Gutschein als Nummer vorhanden?
-                  IF NOT Voucher_LT.GET(WebshopDocumentLine_LT.voucherCode) THEN BEGIN
+                  if not Voucher_LT.Get(WebshopDocumentLine_LT.voucherCode) then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode)+ Text004_L,WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
+                    exit(false);
+                  end;
                   // Wertprüfung
-                  IF (Voucher_LT.State <> Voucher_LT.State::verkauft) OR Voucher_LT.Canceled OR Voucher_LT."Voucher Redeemed" THEN BEGIN
+                  IF (Voucher_LT.State <> Voucher_LT.State::verkauft) OR Voucher_LT.Canceled OR Voucher_LT."Voucher Redeemed" then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
-                  IF WebshopDocumentLine_LT."Unit Price" >= 0 THEN BEGIN
+                    exit(false);
+                  end;
+                  IF WebshopDocumentLine_LT."Unit Price" >= 0 then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(WebshopDocumentLine_LT.singlePrice),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
-                  IF Voucher_LT."Amount left" < ABS(WebshopDocumentLine_LT."Unit Price") THEN BEGIN
+                    exit(false);
+                  end;
+                  IF Voucher_LT."Amount left" < ABS(WebshopDocumentLine_LT."Unit Price") then begin
                     WriteErrorLine(WebshopDocumentHeader_PT,WebshopDocumentLine_LT.FIELDCAPTION(voucherCode)+ ' '+Voucher_LT.FIELDCAPTION("Amount left"),WebshopDocumentLine_LT,FALSE);
-                    EXIT(FALSE);
-                  END;
-                END;    // ... Gutscheineinlösung
+                    exit(false);
+                  end;
+                end;    // ... Gutscheineinlösung
                 */
 
                 6:
@@ -1438,7 +1438,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
         ShippedOpenQuantityLbl: Label 'Shipped Open Quantity';
         LineTypeDoesNotExistErr: Label 'Line Type %1 does not exist.', Comment = '%1';
         LineTypeIsNotAllowedErr: Label 'Line Type %1 is not allowed.', Comment = '%1';
-        FieldMayNotBeEmptyErr: Label 'In Line Type %1 field %2 may not be empty.', Comment = '%1';
+        FieldMayNotBeEmptyErr: Label 'In Line Type %1 field %2 may not be empty.', Comment = '%1 %2';
         FieldIsTooLargeErr: Label 'The field %1 is to large. Max %2 character are allowed.', Comment = '%1 %2';
     begin
         WebshopDocumentLine_LT.Reset();
@@ -1677,7 +1677,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
             if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
                 //Kein Kunden gefunden, muss dieser angelegt werden!!!!
                 // beterna CLI 05.08.19...
-                // Contact_LT.SetNoMessage_FN(TRUE);
+                // Contact_LT.SetNoMessage_FN(true);
                 Contact_LT.SetHideValidationDialog(true);
                 // ...beterna CLI 05.08.19
                 Contact_LT.CreateCustomer('');
@@ -1797,7 +1797,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
             exit(false);
         end;
 
-        // TODO Customer_LT.GET(WebshopDocumentHeader_PT."Customer No.");
+        // TODO Customer_LT.Get(WebshopDocumentHeader_PT."Customer No.");
 
         repeat
             WebshopDocumentLine_LT."Has Error" := false;
@@ -1988,7 +1988,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
                     // TODO
                     TransferHeader_LT.Reset();
                     TransferHeader_LT.SetRange("External Document No.", WebshopDocumentHeader_PT.orderId);
-                    // TODO TransferHeader_LT.SETRANGE("Webshop Channel Code",WebshopDocumentHeader_PT."Webshop Channel");
+                    // TODO TransferHeader_LT.SetRange("Webshop Channel Code",WebshopDocumentHeader_PT."Webshop Channel");
                     TransferHeader_LT.SetRange("Source Type", Database::"Webshop Document Header Arch.");
                     TransferHeader_LT.SetRange("Source Subtype", WebshopDocumentHeader_PT."Document Type"::Reservation);
                     TransferHeader_LT.SetRange("Source No.", WebshopDocumentHeader_PT."No.");
@@ -1997,10 +1997,10 @@ codeunit 5407552 "Webshop Document Import Mgt."
 
                     TransferReceiptHeader_LT.Reset();
                     TransferReceiptHeader_LT.SetRange("External Document No.", WebshopDocumentHeader_PT.orderId);
-                    // TODO TransferReceiptHeader_LT.SETRANGE("Webshop Channel Code",WebshopDocumentHeader_PT."Webshop Channel");
-                    // TODO TransferReceiptHeader_LT.SETRANGE("Source Type",Database::"Webshop Document Header Arch.");
-                    // TODO TransferReceiptHeader_LT.SETRANGE("Source Subtype",WebshopDocumentHeader_PT."Document Type"::Reservation);
-                    // TODO TransferReceiptHeader_LT.SETRANGE("Source No.",WebshopDocumentHeader_PT."No.");
+                    // TODO TransferReceiptHeader_LT.SetRange("Webshop Channel Code",WebshopDocumentHeader_PT."Webshop Channel");
+                    // TODO TransferReceiptHeader_LT.SetRange("Source Type",Database::"Webshop Document Header Arch.");
+                    // TODO TransferReceiptHeader_LT.SetRange("Source Subtype",WebshopDocumentHeader_PT."Document Type"::Reservation);
+                    // TODO TransferReceiptHeader_LT.SetRange("Source No.",WebshopDocumentHeader_PT."No.");
                     if not TransferReceiptHeader_LT.IsEmpty() then
                         exit(false);
 
@@ -2023,7 +2023,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
     begin
         // Debitor zuordnen und bei Bedarf neu anlegen
 
-        // TODO WebshopSetup_LT.TESTFIELD("Default Customer Group");
+        // TODO WebshopSetup_LT.TestField("Default Customer Group");
 
         CountryRegion_LT.Get(WebshopDocumentHeader_PT."Country/Region Code");  // muss existieren
 
@@ -2055,8 +2055,8 @@ codeunit 5407552 "Webshop Document Import Mgt."
                 Customer_LT.Validate(Name, WebshopDocumentHeader_PT.name);
                 Customer_LT.Validate("Name 2", WebshopDocumentHeader_PT.name2);
                 Customer_LT.Address := Address_L;
-                // TODO Customer_LT.VALIDATE("Address Part 1",StoreOrderHeader_PT.street);
-                // TODO Customer_LT.VALIDATE("Address Part 2",StoreOrderHeader_PT.housenumber);
+                // TODO Customer_LT.Validate("Address Part 1",StoreOrderHeader_PT.street);
+                // TODO Customer_LT.Validate("Address Part 2",StoreOrderHeader_PT.housenumber);
                 // TODO Customer_LT."Company Name" := StoreOrderHeader_PT.addressSupplement;
                 Customer_LT."Post Code" := WebshopDocumentHeader_PT.zip;
                 Customer_LT."Country/Region Code" := WebshopDocumentHeader_PT."Country/Region Code";
@@ -2086,8 +2086,8 @@ codeunit 5407552 "Webshop Document Import Mgt."
             Customer_LT.Validate(Name, WebshopDocumentHeader_PT.name);
             Customer_LT.Validate("Name 2", WebshopDocumentHeader_PT.name2);
             Customer_LT.Address := Address_L;
-            // TODO Customer_LT.VALIDATE("Address Part 1",StoreOrderHeader_PT.street);
-            // TODO Customer_LT.VALIDATE("Address Part 2",StoreOrderHeader_PT.housenumber);
+            // TODO Customer_LT.Validate("Address Part 1",StoreOrderHeader_PT.street);
+            // TODO Customer_LT.Validate("Address Part 2",StoreOrderHeader_PT.housenumber);
             // TODO Customer_LT."Company Name" := StoreOrderHeader_PT.addressSupplement;
             Customer_LT."Post Code" := WebshopDocumentHeader_PT.zip;
             Customer_LT."Country/Region Code" := WebshopDocumentHeader_PT."Country/Region Code";
@@ -2132,8 +2132,8 @@ codeunit 5407552 "Webshop Document Import Mgt."
                 if ChangedFieldsOnBilltoCustomer(WebshopDocumentHeader_PT, BillCustomer_LT) then begin
                     BillCustomer_LT.Validate(Name, WebshopDocumentHeader_PT."name (Billing)");
                     BillCustomer_LT.Validate("Name 2", WebshopDocumentHeader_PT."name2 (Billing)");
-                    // TODO Customer_LT.VALIDATE("Address Part 1",StoreOrderHeader_PT.street);
-                    // TODO Customer_LT.VALIDATE("Address Part 2",StoreOrderHeader_PT.housenumber);
+                    // TODO Customer_LT.Validate("Address Part 1",StoreOrderHeader_PT.street);
+                    // TODO Customer_LT.Validate("Address Part 2",StoreOrderHeader_PT.housenumber);
                     // TODO Customer_LT."Company Name" := StoreOrderHeader_PT.addressSupplement;
 
                     BillCustomer_LT."Post Code" := WebshopDocumentHeader_PT."zip (Billing)";
@@ -2229,7 +2229,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
             else
                 ShiptoAddress_LT.SetFilter(Address, '%1', '@' + Address_L);
 
-            // TODO ShiptoAddress_LT.SETFILTER(Company,'%1','@' + StoreOrderHeader_PT."addressSupplement (Shipping)");
+            // TODO ShiptoAddress_LT.SetFilter(Company,'%1','@' + StoreOrderHeader_PT."addressSupplement (Shipping)");
             if WebshopDocumentHeader_PT."zip (Shipping)" = '' then
                 ShiptoAddress_LT.SetRange("Post Code", '')
             else
@@ -2257,7 +2257,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
             else
                 ShiptoAddress_LT.SetFilter("Address 2", '%1', '@' + WebshopDocumentHeader_PT."addressSecondLine (Shipping)");
 
-            // TODO ShiptoAddress_LT.SETFILTER("Address Part 2",'%1','@' + StoreOrderHeader_PT."housenumber (Shipping)");
+            // TODO ShiptoAddress_LT.SetFilter("Address Part 2",'%1','@' + StoreOrderHeader_PT."housenumber (Shipping)");
 
             if not ShiptoAddress_LT.Find('-') then begin
                 // neue Adresse anlegen
@@ -2270,8 +2270,8 @@ codeunit 5407552 "Webshop Document Import Mgt."
 
                 // TODO ShiptoAddress_LT.Company := StoreOrderHeader_PT."addressSupplement (Shipping)";
                 // TODO ShiptoAddress_LT.Salutation := StoreOrderHeader_PT."salutation (Shipping)";
-                // TODO ShiptoAddress_LT.VALIDATE("Address Part 1",StoreOrderHeader_PT."street (Shipping)");
-                // TODO ShiptoAddress_LT.VALIDATE("Address Part 2",StoreOrderHeader_PT."housenumber (Shipping)");
+                // TODO ShiptoAddress_LT.Validate("Address Part 1",StoreOrderHeader_PT."street (Shipping)");
+                // TODO ShiptoAddress_LT.Validate("Address Part 2",StoreOrderHeader_PT."housenumber (Shipping)");
                 ShiptoAddress_LT."Post Code" := WebshopDocumentHeader_PT."zip (Shipping)";
                 ShiptoAddress_LT.City := WebshopDocumentHeader_PT."city (Shipping)";
                 ShiptoAddress_LT."Country/Region Code" := WebshopDocumentHeader_PT."Ship-to Country/Region Code";
@@ -2294,7 +2294,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
                 WebshopPropertiesAssigned_LT.TestField("Gen. Bus. Posting Group");
                 WebshopPropertiesAssigned_LT.TestField("VAT Bus. Posting Group");
                 // TODO ShiptoAddress_LT."Customer Posting Group" := WebshopPropertiesAssigned_LT."Customer Posting Group";
-                // TODO ShiptoAddress_LT.VALIDATE("Gen. Bus. Posting Group",WebshopPropertiesAssigned_LT."Gen. Bus. Posting Group");  // wg. VAT
+                // TODO ShiptoAddress_LT.Validate("Gen. Bus. Posting Group",WebshopPropertiesAssigned_LT."Gen. Bus. Posting Group");  // wg. VAT
                 // TODO MwSt
                 // TODO ShiptoAddress_LT."Currency Code" := WebshopDocumentHeader_PT."Currency Code";
 
@@ -2316,7 +2316,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
 
                 // Buchungsgruppen abhängig vom Debitor
                 // TODO ShiptoAddress_LT."Customer Posting Group" := WebshopPropertiesAssigned_LT."Customer Posting Group";
-                // TODO ShiptoAddress_LT.VALIDATE("Gen. Bus. Posting Group",WebshopPropertiesAssigned_LT."Gen. Bus. Posting Group");  // wg. VAT
+                // TODO ShiptoAddress_LT.Validate("Gen. Bus. Posting Group",WebshopPropertiesAssigned_LT."Gen. Bus. Posting Group");  // wg. VAT
                 // TODO MwSt
                 ShiptoAddress_LT.Modify();
             end;
@@ -2368,10 +2368,10 @@ codeunit 5407552 "Webshop Document Import Mgt."
 
         if (UpperCase(Customer_PT.Name) <> UpperCase(WebshopDocumentHeader_PT.name)) or
            (UpperCase(Customer_PT."Name 2") <> UpperCase(WebshopDocumentHeader_PT.name2)) or
-           // TODO (UPPERCASE(Customer_LT.Salutation) <> UPPERCASE(StoreOrderHeader_PT.salutation)) OR
+           // TODO (UpperCase(Customer_LT.Salutation) <> UpperCase(StoreOrderHeader_PT.salutation)) OR
            (UpperCase(Customer_PT.Address) <> UpperCase(Address_L)) or
            (UpperCase(Customer_PT."Address 2") <> UpperCase(WebshopDocumentHeader_PT.addressSecondLine)) or
-           // TODO (UPPERCASE(Customer_LT."Company Name") <> UPPERCASE(StoreOrderHeader_PT.addressSupplement)) OR
+           // TODO (UpperCase(Customer_LT."Company Name") <> UpperCase(StoreOrderHeader_PT.addressSupplement)) OR
            (UpperCase(Customer_PT."Post Code") <> UpperCase(WebshopDocumentHeader_PT.zip)) or
            (Customer_PT."Country/Region Code" <> WebshopDocumentHeader_PT."Country/Region Code") or
            (UpperCase(Customer_PT."Phone No.") <> UpperCase(WebshopDocumentHeader_PT.phone)) or
@@ -2383,8 +2383,8 @@ codeunit 5407552 "Webshop Document Import Mgt."
            (Customer_PT."Gen. Bus. Posting Group" <> WebshopPropertiesAssigned_LT."Gen. Bus. Posting Group")
 
         then
-            // TODO (UPPERCASE(Customer_LT."Address Part 2") <> UPPERCASE(StoreOrderHeader_PT.housenumber)) OR
-            // TODO (UPPERCASE(Customer_LT."Address 2") <> UPPERCASE(StoreOrderHeader_PT.adressSecondLine)) OR
+            // TODO (UpperCase(Customer_LT."Address Part 2") <> UpperCase(StoreOrderHeader_PT.housenumber)) OR
+            // TODO (UpperCase(Customer_LT."Address 2") <> UpperCase(StoreOrderHeader_PT.adressSecondLine)) OR
             // TODO Customer_LT.Salutation := StoreOrderHeader_PT.salutation;
 
             exit(true)
@@ -2448,7 +2448,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
                 if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
                     // Kein Kunden gefunden, muss dieser angelegt werden
                     // beterna CLI 05.08.19...
-                    // Contact_LT.SetNoMessage_FN(TRUE);
+                    // Contact_LT.SetNoMessage_FN(true);
                     Contact_LT.SetHideValidationDialog(true);
                     // ...beterna CLI 05.08.19
                     Contact_LT.CreateCustomer('');
@@ -2599,10 +2599,10 @@ codeunit 5407552 "Webshop Document Import Mgt."
         if (UpperCase(Customer_PT.Name) <> UpperCase(WebshopDocumentHeader_PT."name (Billing)")) or
            (UpperCase(Customer_PT."Name 2") <> UpperCase(WebshopDocumentHeader_PT."name2 (Billing)")) or
 
-           // TODO (UPPERCASE(Customer_LT.Salutation) <> UPPERCASE(StoreOrderHeader_PT.salutation)) OR
+           // TODO (UpperCase(Customer_LT.Salutation) <> UpperCase(StoreOrderHeader_PT.salutation)) OR
            (UpperCase(Customer_PT.Address) <> UpperCase(Address_L)) or
            (UpperCase(Customer_PT."Address 2") <> UpperCase(WebshopDocumentHeader_PT.addressSecondLine)) or
-           // TODO (UPPERCASE(Customer_LT."Company Name") <> UPPERCASE(StoreOrderHeader_PT.addressSupplement)) OR
+           // TODO (UpperCase(Customer_LT."Company Name") <> UpperCase(StoreOrderHeader_PT.addressSupplement)) OR
            (UpperCase(Customer_PT."Post Code") <> UpperCase(WebshopDocumentHeader_PT."zip (Billing)")) or
            (Customer_PT."Country/Region Code" <> WebshopDocumentHeader_PT."Bill Country/Region Code") or
            (UpperCase(Customer_PT."Phone No.") <> UpperCase(WebshopDocumentHeader_PT."phone (Billing)")) or
@@ -2613,8 +2613,8 @@ codeunit 5407552 "Webshop Document Import Mgt."
            (Customer_PT."Customer Posting Group" <> WebshopPropertiesAssigned_LT."Customer Posting Group") or
            (Customer_PT."Gen. Bus. Posting Group" <> WebshopPropertiesAssigned_LT."Gen. Bus. Posting Group")
         then
-            // TODO (UPPERCASE(Customer_LT."Address Part 2") <> UPPERCASE(StoreOrderHeader_PT.housenumber)) OR
-            // TODO (UPPERCASE(Customer_LT."Address 2") <> UPPERCASE(StoreOrderHeader_PT.adressSecondLine)) OR
+            // TODO (UpperCase(Customer_LT."Address Part 2") <> UpperCase(StoreOrderHeader_PT.housenumber)) OR
+            // TODO (UpperCase(Customer_LT."Address 2") <> UpperCase(StoreOrderHeader_PT.adressSecondLine)) OR
             // TODO Customer_LT.Salutation := StoreOrderHeader_PT.salutation;
 
             exit(true)
@@ -2736,7 +2736,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
         //BEDAV SF 02.09.15 ...
         //nach oben verschoben, da sonst durch Bill To Validierung Payment methode unter anderem verloren gehen
         //IF WebshopDocumentHeader_PT."Bill to Customer No." <> '' THEN
-        //  SalesHeader_PT.VALIDATE("Bill-to Customer No.",WebshopDocumentHeader_PT."Bill to Customer No.");
+        //  SalesHeader_PT.Validate("Bill-to Customer No.",WebshopDocumentHeader_PT."Bill to Customer No.");
         //...BEDAV SF 02.09.15
 
         // TODO SalesHeader_PT.TXID := StoreOrderHeader_PT.transactionId;
@@ -2764,7 +2764,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
 
         Customer_LT.Get(WebshopDocumentHeader_PT."Customer No.");
 
-        // WebshopDocumentLine_LT.SETFILTER("Line Type",'<>%1',4);  // Versandkosten werden am Ende geprüft, inkl. Kopf
+        // WebshopDocumentLine_LT.SetFilter("Line Type",'<>%1',4);  // Versandkosten werden am Ende geprüft, inkl. Kopf
         WebshopDocumentLine_LT.SetFilter("Line Type", '<>%1&<>%2', 4, 6);  // Versandkosten uns Zahlartkosten werden am Ende geprpüft
 
         //BEDAV SF 15.02.16...Findset unter Setfilter --> Code ware vorher unter Customer_LT.get
@@ -3228,7 +3228,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
         Location_LT.Get(WebshopDocumentLine_PT."Reservation/Request Location");
         Clear(TransferHeader_PT);
         TransferHeader_PT.SetRange("External Document No.", WebshopDocumentHeader_PT.orderId);
-        // TODO TransferHeader_PT.SETRANGE("Webshop Cahnnel",WebshopDocumentHeader_PT."Webshop Channel");
+        // TODO TransferHeader_PT.SetRange("Webshop Cahnnel",WebshopDocumentHeader_PT."Webshop Channel");
         TransferHeader_PT.SetRange("Transfer-from Code", WebshopDocumentLine_PT."Reservation/Request Location");
         TransferHeader_PT.SetRange(Status, TransferHeader_PT.Status::Open);
 
@@ -3271,7 +3271,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
         if not WebshopDocumentLine_LT.FindSet(true, false) then
             exit;
 
-        // TODO Customer_LT.GET(WebshopDocumentHeader_PT."Customer No.");
+        // TODO Customer_LT.Get(WebshopDocumentHeader_PT."Customer No.");
 
         WebshopDocumentLine_LT.SetRange("Line Type", 1); //Reservierung nur für Artikel
 
@@ -3475,9 +3475,9 @@ codeunit 5407552 "Webshop Document Import Mgt."
             exit(false);
 
         // bei Bedarf auf Sperrland prüfen
-        //IF CheckBlocked_P AND CountryRegion_LT.Blocked THEN BEGIN
-        //  EXIT(FALSE);
-        //END;
+        //IF CheckBlocked_P AND CountryRegion_LT.Blocked then begin
+        //  exit(false);
+        //end;
 
         Country_P := CountryRegion_LT.Code;
 
@@ -3568,15 +3568,15 @@ codeunit 5407552 "Webshop Document Import Mgt."
 
         /*TODO
         // Bei Kreditkartenzahlung muss eine TransactionID übergeben werden, ansonsten darf sie nicht gefüllt sein
-        // IF PaymentMethod_LT."Electronic payment type" AND (TransactionId_P = '') THEN BEGIN
+        // IF PaymentMethod_LT."Electronic payment type" AND (TransactionId_P = '') then begin
         IF PaymentMethod_LT."PAYONE payment type" AND (TransactionId_P = '') THEN
-          EXIT(FALSE);
-        // END ELSE IF NOT PaymentMethod_LT."Electronic payment type" AND (TransactionId_P <> '') THEN BEGIN
+          exit(false);
+        // END ELSE if not PaymentMethod_LT."Electronic payment type" AND (TransactionId_P <> '') then begin
         END ELSE
-          IF NOT PaymentMethod_LT."PAYONE payment type" AND (TransactionId_P <> '') THEN
-            EXIT(FALSE);
+          if not PaymentMethod_LT."PAYONE payment type" AND (TransactionId_P <> '') THEN
+            exit(false);
           ELSE
-            EXIT(TRUE);
+            exit(true);
         */
         exit(true);
 
@@ -3709,7 +3709,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
             exit;
 
         // TODO IF SalesHeader_PT.TXID = '' THEN
-        // TODO   EXIT;
+        // TODO   exit;
 
         PaymentMethod_LT.Get(SalesHeader_PT."Payment Method Code");
 
@@ -3724,13 +3724,13 @@ codeunit 5407552 "Webshop Document Import Mgt."
         SalesLine_LT.SetFilter(Type, '%1|%2|%3', SalesLine_LT.Type::Item, SalesLine_LT.Type::"G/L Account", SalesLine_LT.Type::Resource);
         if SalesLine_LT.FindSet() then
             repeat
-                // TODO SalesLine_LT.TESTFIELD("Line No. Webshop");   // Zeile muss vom Shop kommen
+                // TODO SalesLine_LT.TestField("Line No. Webshop");   // Zeile muss vom Shop kommen
 
 
                 // TODO
                 /*
-                WebshopDocumentLineArch_LT.GET(WebshopDocumentHeaderArch_LT."No.",SalesLine_LT."Line No. Webshop");
-                SalesLine_LT.TESTFIELD("Line Amount",WebshopDocumentLineArch_LT."Total Line Amount");   // Zeilenbetrag muss mit Shop übereinstimmen
+                WebshopDocumentLineArch_LT.Get(WebshopDocumentHeaderArch_LT."No.",SalesLine_LT."Line No. Webshop");
+                SalesLine_LT.TestField("Line Amount",WebshopDocumentLineArch_LT."Total Line Amount");   // Zeilenbetrag muss mit Shop übereinstimmen
                 */
                 // TODO
 
@@ -3759,7 +3759,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
     begin
         //BEDAV SF 17.04.15
         WebshopDocumentHeader_LT.TestField("Has Error", true);
-        //WebshopDocumentHeader_LT.TESTFIELD(Skip,TRUE);
+        //WebshopDocumentHeader_LT.TestField(Skip,TRUE);
         if not Confirm(ArchiveWebshopDocumentWithoutProcessQst, false) then
             Error(CancelledByUserErr);
 

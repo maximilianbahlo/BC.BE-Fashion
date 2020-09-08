@@ -1574,7 +1574,7 @@ report 5079406 "Purchase - Credit Memo FN"
                 FormatAddressFields("Purch. Cr. Memo Hdr.");
                 FormatDocumentFields("Purch. Cr. Memo Hdr.");
                 //...beterna LS 22.06.2018 statt:
-                // IF RespCenter.GET("Responsibility Center") THEN BEGIN
+                // IF RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
@@ -1588,13 +1588,13 @@ report 5079406 "Purchase - Credit Memo FN"
                 //  ReturnOrderNoText := ''
                 // ELSE
                 //  ReturnOrderNoText := FIELDCAPTION("Return Order No.");
-                // IF "Purchaser Code" = '' THEN BEGIN
-                //  SalesPurchPerson.INIT;
+                // IF "Purchaser Code" = '' then begin
+                //  SalesPurchPerson.Init();
                 //  PurchaserText := '';
-                // END ELSE BEGIN
-                //  SalesPurchPerson.GET("Purchaser Code");
+                // end else begin
+                //  SalesPurchPerson.Get("Purchaser Code");
                 //  PurchaserText := Text000
-                // END;
+                // end;
                 // IF "Your Reference" = '' THEN
                 //  ReferenceText := ''
                 // ELSE
@@ -1607,23 +1607,23 @@ report 5079406 "Purchase - Credit Memo FN"
                 //  RegNoText := ''
                 // ELSE
                 //  RegNoText := FIELDCAPTION("Registration No.");
-                // IF "Currency Code" = '' THEN BEGIN
-                //  GLSetup.TESTFIELD("LCY Code");
+                // IF "Currency Code" = '' then begin
+                //  GLSetup.TestField("LCY Code");
                 //  TotalText := STRSUBSTNO(Text001,GLSetup."LCY Code");
                 //  TotalInclVATText := STRSUBSTNO(Text002,GLSetup."LCY Code");
                 //  TotalExclVATText := STRSUBSTNO(Text007,GLSetup."LCY Code");
                 //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 18.07.14
-                // END ELSE BEGIN
+                // end else begin
                 //  TotalText := STRSUBSTNO(Text001,"Currency Code");
                 //  TotalInclVATText := STRSUBSTNO(Text002,"Currency Code");
                 //  TotalExclVATText := STRSUBSTNO(Text007,"Currency Code");
                 //  CurrencyCode_G := "Currency Code"; // FN TB 18.07.14
-                // END;
+                // end;
                 // FormatAddr.PurchCrMemoPayTo(VendAddr,"Purch. Cr. Memo Hdr.");
                 // IF "Applies-to Doc. No." = '' THEN
                 //  AppliedToText := ''
                 // ELSE
-                //  AppliedToText := FORMAT(STRSUBSTNO(AppliesToLbl,FORMAT("Applies-to Doc. Type"),"Applies-to Doc. No."));
+                //  AppliedToText := Format(STRSUBSTNO(AppliesToLbl,FORMAT("Applies-to Doc. Type"),"Applies-to Doc. No."));
                 //
                 // FormatAddr.PurchCrMemoShipTo(ShipToAddr,"Purch. Cr. Memo Hdr.");
 

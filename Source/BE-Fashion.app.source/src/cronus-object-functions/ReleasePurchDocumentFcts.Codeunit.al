@@ -63,7 +63,7 @@ codeunit 5079421 "Release Purch. Document Fcts."
         PurchaseLine_LT."Freight Charge Line" := true;
         PurchaseLine_LT.Modify();
 
-        // PurchaseLine_LT.DontOpenItemChargePage_FN(TRUE);
+        // PurchaseLine_LT.DontOpenItemChargePage_FN(true);
         PurchaseLine_LT.ShowItemChargeAssgnt();
 
         Clear(ItemChargeAssgntPurch_LC);

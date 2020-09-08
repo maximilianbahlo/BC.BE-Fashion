@@ -73,10 +73,8 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesShptLinesToDoc
         // Fashion PROV
-        if not RecalculateLines_P then begin
+        if not RecalculateLines_P then
             CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesShptLine_PT."Document No.", FromSalesShptLine_PT."Line No.", ToSalesLine_PT);
-        end;
-
     end;
 
     [Scope('OnPrem')]
@@ -86,24 +84,20 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
         // Fashion PROV 
-        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then begin
+        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then
             if not RecalculateLines_P then begin
                 Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", ToSalesLine_PT);
             end;
-        end;
     end;
 
     [Scope('OnPrem')]
     procedure CopySalesCommentLineForSalesLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesInvLine_PT: Record "Sales Invoice Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
-    var
-        CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
         // Fashion PROV 
-        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then begin
+        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then
             CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -113,22 +107,18 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesCrMemoLinesToDoc
         // Fashion PROV
-        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then begin
+        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then
             if not RecalculateLines_P then begin
                 Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", ToSalesLine_PT);
             end;
-        end;
     end;
 
     [Scope('OnPrem')]
     procedure CopySalesLineCommentForSalesCrMemoLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
-    var
-        CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then begin
+        if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then
             CopySalesLineComment_FN(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", "Sales Comment Document Type"::"Posted Credit Memo", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -138,23 +128,19 @@ codeunit 5138687 "Copy Document Mgt. Functions"
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopySalesReturnRcptLinesToDoc
         // Fashion PROV
-        if CopyItemTrkg_P then begin
+        if CopyItemTrkg_P then
             if not RecalculateLines_P then begin
                 Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", ToSalesLine_PT);
             end;
-        end;
     end;
 
 
     [Scope('OnPrem')]
     procedure CopySalesLineCommentForReturnRcptLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromReturnRcptLine_PT: Record "Return Receipt Line"; ToSalesHeader_PT: Record "Sales Header"; CopyItemTrkg_P: Boolean)
-    var
-        CommissionMgt_LC: Codeunit "Commission Mgt.";
     begin
-        if CopyItemTrkg_P then begin
+        if CopyItemTrkg_P then
             CopySalesLineComment_FN(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", "Sales Comment Document Type"::"Posted Return Receipt", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
-        end;
     end;
 
     [Scope('OnPrem')]
@@ -165,9 +151,8 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchRcptLinesToDoc
         // Fashion PROV
         if CopyItemTrkg_P then
-            if not RecalculateLines_P then begin
+            if not RecalculateLines_P then
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchRcptLine_PT."Document No.", FromPurchRcptLine_PT."Line No.", ToPurchLine_PT);
-            end;
     end;
 
     [Scope('OnPrem')]
@@ -194,9 +179,8 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchCrMemoLinesToDoc
         // Fashion PROV
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') then
-            if not RecalculateLines then begin
+            if not RecalculateLines then
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchCrMemoLine."Document No.", FromPurchCrMemoLine."Line No.", ToPurchLine);
-            end;
     end;
 
     [Scope('OnPrem')]
@@ -207,9 +191,8 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchReturnShptLinesToDoc
         // Fashion PROV
         if CopyItemTrkg_P then
-            if not RecalculateLines then begin
+            if not RecalculateLines then
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromReturnShptLine."Document No.", FromReturnShptLine."Line No.", ToPurchLine);
-            end;
     end;
 
     [Scope('OnPrem')]
@@ -388,7 +371,7 @@ codeunit 5138687 "Copy Document Mgt. Functions"
             ToTransferHeader_PT.Find();
         end;
         TransferOldExtLines.ClearLineNumbers();
-        // FromTransferHeader_LT.GET(FromDocNo);
+        // FromTransferHeader_LT.Get(FromDocNo);
         ToTransferLine_LT.LockTable();
         ToTransferLine_LT.SetRange("Document No.", ToTransferHeader_PT."No.");
         if IncludeHeader then
@@ -467,16 +450,16 @@ codeunit 5138687 "Copy Document Mgt. Functions"
         FromSalesCommentLine_LT.SetRange("Document Type", FromDocType_P);
         /*
         CASE FromDocType_P OF
-          FromDocType_P::Order:FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: Order);
-          FromDocType_P::Invoice:FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: Invoice);
-          FromDocType_P::"Credit Memo":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Credit Memo");
-          FromDocType_P::"Blanket Order":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Blanket Order");
-          FromDocType_P::"Return Order":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Return Order");
-          FromDocType_P::"Posted Shipment":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: Shipment);
-          FromDocType_P::"Posted Invoice":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Posted Invoice");
-          FromDocType_P::"Posted Credit Memo":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Posted Credit Memo");
-          FromDocType_P::"Posted Return Receipt":FromSalesCommentLine_LT.SETRANGE("Document Type",FromSalesCommentLine_LT."Document Type" :: "Posted Return Receipt");
-        END;
+          FromDocType_P::Order:FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: Order);
+          FromDocType_P::Invoice:FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: Invoice);
+          FromDocType_P::"Credit Memo":FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: "Credit Memo");
+          FromDocType_P::"Blanket Order":FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: "Blanket Order");
+          FromDocType_P::"Return Order":FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: "Return Order");
+          FromDocType_P::"Posted Shipment":FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: Shipment);
+          FromDocType_P::"Posted Invoice":FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: "Posted Invoice");
+          FromDocType_P::"Posted Credit Memo":FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: "Posted Credit Memo");
+          FromDocType_P::"Posted Return Receipt":FromSalesCommentLine_LT.SetRange("Document Type",FromSalesCommentLine_LT."Document Type" :: "Posted Return Receipt");
+        end;
         */
         FromSalesCommentLine_LT.SetRange("No.", FromSalesDocNo_P);
         FromSalesCommentLine_LT.SetRange("Document Line No.", 0);

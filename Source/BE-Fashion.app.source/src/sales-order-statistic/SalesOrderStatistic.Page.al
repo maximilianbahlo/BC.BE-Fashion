@@ -234,6 +234,7 @@ page 5232541 "Sales Order Statistic"
                         field("Outst. Quantity Order"; OutstQuantityOrder_G)
                         {
                             ApplicationArea = All;
+                            Caption = 'Outst. Quantity Order';
                             Tooltip = 'Specifies the quantity of outstanding orders.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
@@ -242,6 +243,7 @@ page 5232541 "Sales Order Statistic"
                         field("Amount LCY Outst. Order"; AmountLCYOutstOrder_G)
                         {
                             ApplicationArea = All;
+                            Caption = 'Amount LCY Outst. Order';
                             Tooltip = 'Specifies the Amount (LCY) of outstanding orders.';
                             BlankZero = true;
                             Editable = false;
@@ -253,6 +255,7 @@ page 5232541 "Sales Order Statistic"
                         field("Quantity Canceled"; QuantityCanceled_G)
                         {
                             ApplicationArea = All;
+                            Caption = 'Quantity Canceled';
                             Tooltip = 'Specifies the canceled quantity.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
@@ -261,6 +264,7 @@ page 5232541 "Sales Order Statistic"
                         field("Amount LCY Canceled"; AmountLCYCanceled_G)
                         {
                             ApplicationArea = All;
+                            Caption = 'Amount LCY Canceled';
                             Tooltip = 'Specifies the canceled Amount (LCY).';
                             BlankZero = true;
                             Editable = false;
@@ -271,7 +275,8 @@ page 5232541 "Sales Order Statistic"
                         Caption = 'Shipped';
                         field("Quantity Shipped"; QuantityShipped_G)
                         {
-                            ApplicationArea = All;
+                            Caption = 'Quantity Shipped';
+                         
                             Tooltip = 'Specifies the shipped Quantity.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
@@ -279,7 +284,8 @@ page 5232541 "Sales Order Statistic"
                         }
                         field("Amount LCY Shipped"; AmountLCYShipped_G)
                         {
-                            ApplicationArea = All;
+                            Caption = 'Amount LCY Shipped';
+                         
                             Tooltip = 'Specifies the shipped Amount (LCY).';
                             BlankZero = true;
                             Editable = false;
@@ -290,7 +296,8 @@ page 5232541 "Sales Order Statistic"
                         Caption = 'Invoiced';
                         field("Quantity Invoiced Col"; QuantityInvoiced_G)
                         {
-                            ApplicationArea = All;
+                            Caption = 'Quantity Invoiced Col';
+                         
                             Tooltip = 'Specifies the Quantity Invoiced Col.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
@@ -298,7 +305,8 @@ page 5232541 "Sales Order Statistic"
                         }
                         field("Amount LCY Invoiced"; AmountLCYInvoiced_G)
                         {
-                            ApplicationArea = All;
+                            Caption = 'Amount LCY Invoiced';
+                         
                             Tooltip = 'Specifies the invoiced Amount (LCY).';
                             BlankZero = true;
                             Editable = false;
@@ -309,7 +317,8 @@ page 5232541 "Sales Order Statistic"
                         Caption = 'Whs. Ship.';
                         field("Quantity In Whse. Shipm."; QuantityInWhsShipm_G)
                         {
-                            ApplicationArea = All;
+                            Caption = 'Quantity In Whse. Shipm.';
+                         
                             Tooltip = 'Specifies the Quantity in Warehouse Shipments.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
@@ -317,7 +326,8 @@ page 5232541 "Sales Order Statistic"
                         }
                         field("Amount LCY In Whse. Shipm."; AmountLCYInWhsShipm_G)
                         {
-                            ApplicationArea = All;
+                            Caption = 'Amount LCY In Whse. Shipm.';
+                         
                             Tooltip = 'Specifies the Amount (LCY) in Warehouse Shipments.';
                             BlankZero = true;
                             Editable = false;
@@ -477,11 +487,11 @@ page 5232541 "Sales Order Statistic"
 
         // // Sortierung
         // if SOStatTmp_PT.GetFilter("Location Code Filter") <> '' then
-        //     // SalesLine_LT.SETCURRENTKEY("Location Code","Shipment Date",Type);
+        //     // SalesLine_LT.SetCurrentKey("Location Code","Shipment Date",Type);
         //     SalesLine_LT.SetCurrentKey("Document Type", "Document No.", "Location Code");
 
         // if SOStatTmp_PT.GetFilter("Agent Filter") <> '' then
-        //     // SalesLine_LT.SETCURRENTKEY("Agent No.","Sell-to Customer No.");
+        //     // SalesLine_LT.SetCurrentKey("Agent No.","Sell-to Customer No.");
 
         //     if SOStatTmp_PT.GetFilter("Order Type (var.) Filter") <> '' then
         //         SalesLine_LT.SetCurrentKey("No.", "Order Type (variable)");
@@ -493,7 +503,7 @@ page 5232541 "Sales Order Statistic"
         //     SalesLine_LT.SetCurrentKey(Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Document Type", "Shipment Date");
 
         // if SOStatTmp_PT.GetFilter("Sell-to Customer No. Filter") <> '' then
-        //     // SalesLine_LT.SETCURRENTKEY("Sell-to Customer No.","Document Type",Type);
+        //     // SalesLine_LT.SetCurrentKey("Sell-to Customer No.","Document Type",Type);
         //     SalesLine_LT.SetCurrentKey("Document Type", "Sell-to Customer No.");
 
         // if SOStatTmp_PT.GetFilter("Document No. Filter") <> '' then

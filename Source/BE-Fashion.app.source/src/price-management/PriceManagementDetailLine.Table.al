@@ -279,7 +279,7 @@ table 5079253 "Price Management Detail Line"
     trigger OnDelete()
     var
         PriceManagment_LT: Record "Price Management";
-        EntriesCannotBeDeletedErr: Label 'The price management detail line %1 cannot be deleted. The status of the document %2 is %3.', Comment = '%1';
+        EntriesCannotBeDeletedErr: Label 'The price management detail line %1 cannot be deleted. The status of the document %2 is %3.', Comment = '%1 %2 %3';
     begin
         PriceManagment_LT.Get("Document No.");
         if not (PriceManagment_LT.Status in [PriceManagment_LT.Status::Open]) then

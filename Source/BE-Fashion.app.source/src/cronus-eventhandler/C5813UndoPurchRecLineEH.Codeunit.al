@@ -25,7 +25,6 @@ codeunit 5407880 C_5813_UndoPurchRecLine_EH
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", 'OnAfterInsertNewReceiptLine', '', false, false)]
     local procedure OnAfterInsertNewReceiptLine_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound: Boolean; DocLineNo: Integer)
     var
-        UndoPurchReceiptLineFcts_LC: Codeunit "Undo Purch. Receipt Line Fcts.";
         AdviceMgt_LC: Codeunit "Advice Mgt.";
     begin
         // [advice] Prüfen, ob nicht storniertes Avis existiert.

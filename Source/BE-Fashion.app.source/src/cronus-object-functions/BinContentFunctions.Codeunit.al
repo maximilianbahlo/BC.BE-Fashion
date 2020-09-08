@@ -74,8 +74,6 @@ codeunit 5138717 "Bin Content Functions"
 
     [Scope('OnPrem')]
     procedure SetRegisteringDate(var BinContent_PT: Record "Bin Content"; RunTrigger_P: Boolean)
-    var
-        WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
         // beterna KWE 26.08.2019
         // Übernommen aus TAB7302 "Bin Content" OnInsert().    

@@ -216,7 +216,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     local procedure CheckCustomerBlockOnWhseShpt(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
         CustBlockReason_LT: Record "Customer Block Reason";
-        CustomerBlockedForShipmentErr: Label 'Customer %1 %2 blocked for shipment.\Processing not possible.', Comment = '%1';
+        CustomerBlockedForShipmentErr: Label 'Customer %1 %2 blocked for shipment.\Processing not possible.', Comment = '%1 %2';
     begin
         case WhseShptHeader_PT."Source Type" of
             Database::"Sales Line":

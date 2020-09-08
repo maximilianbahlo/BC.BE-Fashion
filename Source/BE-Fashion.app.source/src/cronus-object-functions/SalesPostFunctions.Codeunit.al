@@ -203,13 +203,13 @@ codeunit 5079437 "Sales-Post Functions"
             // wenn eindeutig, dann auch die Vorauszahlungsrechnung!
             if TempSalesLine_PT."Shipment No." <> '' then
                 if SalesShipmentHeader_LT.Get(TempSalesLine_PT."Shipment No.") and (SalesShipmentHeader_LT."Order No." <> '') then begin
-                    PostedWhseShipmentHeader_LT.GET(TempSalesLine_PT."Posted Whs. Shipm. No.");
+                    PostedWhseShipmentHeader_LT.Get(TempSalesLine_PT."Posted Whs. Shipm. No.");
                     SalesInvoiceHeader_LT.Reset();
                     SalesInvoiceHeader_LT.SetCurrentKey("Prepayment Order No.", "Prepayment Invoice");
                     SalesInvoiceHeader_LT.SetRange("Prepayment Invoice", true);
                     SalesInvoiceHeader_LT.SetRange("Prepayment Order No.", SalesShipmentHeader_LT."Order No.");
                     SalesInvoiceHeader_LT.SetRange("Prepayment for Whse.Shipm.", PostedWhseShipmentHeader_LT."Whse. Shipment No.");
-                    if SalesInvoiceHeader_LT.FindLast() THEN BEGIN
+                    if SalesInvoiceHeader_LT.FindLast() then begin
                         TempPrepmtSalesLine_PT.Init();
                         TempPrepmtSalesLine_PT."Document Type" := SalesHeader_PT."Document Type";
                         TempPrepmtSalesLine_PT."Document No." := SalesHeader_PT."No.";
@@ -303,7 +303,7 @@ codeunit 5079437 "Sales-Post Functions"
 
         // beterna CLI 07.05.2020 #1355...
         IF ReturnRecHeader_PT."Source Type" IN [Database::"IN SLSRPT Header", Database::"IN INVRPT Header"] THEN
-            EXIT;
+            exit;
         // ...beterna CLI 07.05.2020
 
         SalesHeader_LT.Reset();
@@ -482,13 +482,13 @@ codeunit 5079437 "Sales-Post Functions"
         //      (SalesLine_PT."Return Receipt No." = '') AND
         //      (SalesLine_PT.Type = SalesLine_PT.Type::Item) AND  // Fashion IC (wg. Sachkontenrechnung)
         //      (SalesLine_PT."Qty. to Invoice" <> 0)  // BEDAV USC 22.07.15
-        //  THEN BEGIN
-        //    IF SalesShptLine_LT.GET("Shipment No.","Shipment Line No.") THEN BEGIN
+        //  then begin
+        //    IF SalesShptLine_LT.Get("Shipment No.","Shipment Line No.") then begin
         //      "Shipment No." := SalesShptLine_LT."Document No.";
         //      "Shipment Line No." := SalesShptLine_LT."Line No.";
-        //    END;
-        //  END;
-        // END;
+        //    end;
+        //  end;
+        // end;
         SalesInvLine_PT."Currency Code" := SalesInvHeader_PT."Currency Code";
         // BEDAV USC 29.12.16 (#801)...
         // Lieferungsnr. füllen wenn Artikel in Rechnung eingetragen u. nicht Lief.zeilen holen...

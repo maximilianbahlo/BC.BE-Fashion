@@ -628,56 +628,56 @@ codeunit 5079231 "Calc Phys.Inventory Deviances"
 
 
         /*
-        CLEAR(xItemNo_L);
-        CLEAR(ItemCostManagement_LC);
-        IF TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Phys. Invt. Order" THEN BEGIN
-          PhysInventoryOrderLine_LT.RESET;
-          PhysInventoryOrderLine_LT.SETRANGE("Document No.",TempPhysInventoryDeviances_PTT."Source Doc. No");
+        Clear(xItemNo_L);
+        Clear(ItemCostManagement_LC);
+        IF TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Phys. Invt. Order" then begin
+          PhysInventoryOrderLine_LT.Reset();
+          PhysInventoryOrderLine_LT.SetRange("Document No.",TempPhysInventoryDeviances_PTT."Source Doc. No");
           IF TempPhysInventoryDeviances_PTT.GETFILTER("Item No. Filter") <> '' THEN
-            PhysInventoryOrderLine_LT.SETFILTER("Item No.",TempPhysInventoryDeviances_PTT.GETFILTER("Item No. Filter"));
+            PhysInventoryOrderLine_LT.SetFilter("Item No.",TempPhysInventoryDeviances_PTT.GETFILTER("Item No. Filter"));
           IF TempPhysInventoryDeviances_PTT."Variant Code" <> '' THEN
-            PhysInventoryOrderLine_LT.SETRANGE("Variant Code",TempPhysInventoryDeviances_PTT."Variant Code");
-          IF PhysInventoryOrderLine_LT.FINDSET THEN BEGIN
-            Item_LT.GET(PhysInventoryOrderLine_LT."Item No.");
+            PhysInventoryOrderLine_LT.SetRange("Variant Code",TempPhysInventoryDeviances_PTT."Variant Code");
+          IF PhysInventoryOrderLine_LT.FindSet() then begin
+            Item_LT.Get(PhysInventoryOrderLine_LT."Item No.");
             FashionSetup_LT.GET;
-            ItemVariant_LT.GET(PhysInventoryOrderLine_LT."Item No.",PhysInventoryOrderLine_LT."Variant Code");
+            ItemVariant_LT.Get(PhysInventoryOrderLine_LT."Item No.",PhysInventoryOrderLine_LT."Variant Code");
             SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLine_LTT,'',PhysInventoryOrderLine_LT."Item No.",ItemVariant_LT,'','',Location_LT."Price Group POS" {FashionSetup_LT."Retail Price Group"},WORKDATE);
         
             TempPhysInventoryDeviances_PTT."Sales Amount" := (PhysInventoryOrderLine_LT."Qty. Recorded (Base)" - PhysInventoryOrderLine_LT."Qty. Expected (Base)")
                                                               * SalesLine_LTT."Unit Price";
         
-            IF ItemCostManagement_LC.CalculateAverageCost(Item_LT,UnitCost_L,UnitCost2_L) THEN BEGIN
+            IF ItemCostManagement_LC.CalculateAverageCost(Item_LT,UnitCost_L,UnitCost2_L) then begin
               TempPhysInventoryDeviances_PTT."Purchase Amount" := (PhysInventoryOrderLine_LT."Qty. Recorded (Base)" - PhysInventoryOrderLine_LT."Qty. Expected (Base)")
                                                                    * UnitCost_L;
-            END ELSE BEGIN
+            end else begin
               TempPhysInventoryDeviances_PTT."Purchase Amount" := (PhysInventoryOrderLine_LT."Qty. Recorded (Base)" - PhysInventoryOrderLine_LT."Qty. Expected (Base)")
                                                                    * Item_LT."Unit Cost";
-            END;
-          END;
-        END ELSE IF TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Post. Phys. Invt. Order" THEN BEGIN
-          PhysInventoryLedgerEntry_LT.RESET;
-          PhysInventoryLedgerEntry_LT.SETRANGE("Document No.",TempPhysInventoryDeviances_PTT."Source Doc. No");
+            end;
+          end;
+        END ELSE IF TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Post. Phys. Invt. Order" then begin
+          PhysInventoryLedgerEntry_LT.Reset();
+          PhysInventoryLedgerEntry_LT.SetRange("Document No.",TempPhysInventoryDeviances_PTT."Source Doc. No");
           IF TempPhysInventoryDeviances_PTT.GETFILTER("Item No. Filter") <> '' THEN
-            PhysInventoryLedgerEntry_LT.SETFILTER("Item No.",TempPhysInventoryDeviances_PTT.GETFILTER("Item No. Filter"));
+            PhysInventoryLedgerEntry_LT.SetFilter("Item No.",TempPhysInventoryDeviances_PTT.GETFILTER("Item No. Filter"));
           IF TempPhysInventoryDeviances_PTT."Variant Code" <> '' THEN
-            PhysInventoryLedgerEntry_LT.SETRANGE("Variant Code",TempPhysInventoryDeviances_PTT."Variant Code");
-          IF PhysInventoryLedgerEntry_LT.FINDSET THEN BEGIN
-            Item_LT.GET(PhysInventoryLedgerEntry_LT."Item No.");
+            PhysInventoryLedgerEntry_LT.SetRange("Variant Code",TempPhysInventoryDeviances_PTT."Variant Code");
+          IF PhysInventoryLedgerEntry_LT.FindSet() then begin
+            Item_LT.Get(PhysInventoryLedgerEntry_LT."Item No.");
             FashionSetup_LT.GET;
-            ItemVariant_LT.GET(PhysInventoryLedgerEntry_LT."Item No.",PhysInventoryLedgerEntry_LT."Variant Code");
+            ItemVariant_LT.Get(PhysInventoryLedgerEntry_LT."Item No.",PhysInventoryLedgerEntry_LT."Variant Code");
             SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLine_LTT,'',PhysInventoryLedgerEntry_LT."Item No.",ItemVariant_LT,'','',FashionSetup_LT."Retail Price Group",PhysInventoryLedgerEntry_LT."Posting Date");
             TempPhysInventoryDeviances_PTT."Sales Amount" := (PhysInventoryLedgerEntry_LT."Qty. (Phys. Inventory)" - PhysInventoryLedgerEntry_LT."Qty. (Calculated)")
                                                               * SalesLine_LTT."Unit Price";
         
-            IF ItemCostManagement_LC.CalculateAverageCost(Item_LT,UnitCost_L,UnitCost2_L) THEN BEGIN
+            IF ItemCostManagement_LC.CalculateAverageCost(Item_LT,UnitCost_L,UnitCost2_L) then begin
               TempPhysInventoryDeviances_PTT."Purchase Amount" := (PhysInventoryLedgerEntry_LT."Qty. (Phys. Inventory)" - PhysInventoryLedgerEntry_LT."Qty. (Calculated)")
                                                                    * UnitCost_L;
-            END ELSE BEGIN
+            end else begin
               TempPhysInventoryDeviances_PTT."Purchase Amount" := (PhysInventoryOrderLine_LT."Qty. Recorded (Base)" - PhysInventoryOrderLine_LT."Qty. Expected (Base)")
                                                                    * Item_LT."Unit Cost";
-            END;
-          END;
-        END;
+            end;
+          end;
+        end;
         */
 
 
@@ -711,7 +711,7 @@ codeunit 5079231 "Calc Phys.Inventory Deviances"
                                                    1,
                                                    StartingDate_L,
                                                    EndingDate_L);
-        EXIT(-SalesQty_L);
+        exit(-SalesQty_L);
         */
 
     end;
@@ -748,7 +748,7 @@ codeunit 5079231 "Calc Phys.Inventory Deviances"
                     StartingDate_P := PostPhysInvtOrderHeader_LT."Posting Date";
             end;
     end;
-    
+
     [Scope('OnPrem')]
     procedure CalcFromTempInventoryDeviancePageFast(var TempPhysInventoryDeviances_PTT: Record "Temp. Phys. Inventory Deviance" temporary; LocationFilter_P: Text; DateFilter_P: Text; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order"; StartingLevel_P: Integer; DocumentFilter_P: Text; var FilterTempPhysInventoryDeviances_PTT: Record "Temp. Phys. Inventory Deviance" temporary)
     var
@@ -810,7 +810,7 @@ codeunit 5079231 "Calc Phys.Inventory Deviances"
         LastDiaUpdateTime_L: DateTime;
         Dia_L: Dialog;
         Donut_L: Option "-","\","|","/";
-        CalculateDeviancesLbl: Label 'Calculate Deviances #1#';
+        CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
         QueryDataLbl: Label 'Query Data';
         FormatTxt: Label '_/_';
     begin
@@ -953,7 +953,7 @@ codeunit 5079231 "Calc Phys.Inventory Deviances"
         LastDiaUpdateTime_L: DateTime;
         Dia_L: Dialog;
         Donut_L: Option "-","\","|","/";
-        CalculateDeviancesLbl: Label 'Calculate Deviances #1#';
+        CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
         QueryDataLbl: Label 'Query Data';
     begin
         // BEDAV USC 03.11.15 xItemColour_L Code 10=>Code35

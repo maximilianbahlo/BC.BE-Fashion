@@ -916,7 +916,7 @@ page 5232585 "Ingredient List"
 
                     trigger OnAction()
                     begin
-                        CODEUNIT.Run(CODEUNIT::"Copy Item", Rec);
+                        Codeunit.Run(Codeunit::"Copy Item", Rec);
                     end;
                 }
             }

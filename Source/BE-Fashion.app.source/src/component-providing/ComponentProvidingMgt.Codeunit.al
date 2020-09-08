@@ -231,7 +231,7 @@ codeunit 5407731 "Component Providing Mgt."
                 else
                     //### Verfügbare Menge Produzent reicht: nichts umlagern
                     ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", 0);
-                
+
                 if ComponentProvidingLine_PT."Quantity to Transfer (Base)" < 0 then
                     ComponentProvidingLine_PT.Validate("Quantity to Transfer (Base)", 0);
 
@@ -267,13 +267,13 @@ codeunit 5407731 "Component Providing Mgt."
         Clear(InventoryperLocation_LQ);
         // beterna CLI 20.05.20 #1238...
         // statt:
-        // InventoryPerLocation_LQ.SETRANGE(ItemNo_Filter,ItemNo_P);
-        // InventoryPerLocation_LQ.SETRANGE(Variant_Filter,Variant_P);
-        // InventoryPerLocation_LQ.SETFILTER(Location_Filter,LocationFilter_P);
-        InventoryperLocation_LQ.SETRANGE(ItemNo,ItemNo_P);
-        InventoryperLocation_LQ.SETRANGE(VariantCode,VariantCode_P);
-        InventoryperLocation_LQ.SETFILTER(LocationCode,LocationCode_P);
-        InventoryperLocation_LQ.SETRANGE(Type,Item_LT.Type::Inventory);
+        // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,ItemNo_P);
+        // InventoryPerLocation_LQ.SetRange(Variant_Filter,Variant_P);
+        // InventoryPerLocation_LQ.SetFilter(Location_Filter,LocationFilter_P);
+        InventoryperLocation_LQ.SetRange(ItemNo, ItemNo_P);
+        InventoryperLocation_LQ.SetRange(VariantCode, VariantCode_P);
+        InventoryperLocation_LQ.SetFilter(LocationCode, LocationCode_P);
+        InventoryperLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
         // ...beterna CLI 20.05.20
         InventoryperLocation_LQ.Open();
         if InventoryperLocation_LQ.Read() then

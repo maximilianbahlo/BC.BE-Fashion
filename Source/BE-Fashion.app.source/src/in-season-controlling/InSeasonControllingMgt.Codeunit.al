@@ -616,14 +616,14 @@ codeunit 5079237 "In-Season Controlling Mgt."
     //     ToDo_L: Text;
     begin
         /*TODO f³r Umschichtungen
-        LastRestackDate_LT.RESET;
-        LastRestackDate_LT.SETCURRENTKEY("Item No.","Colour Code","Last Restacking Date");
-        LastRestackDate_LT.SETRANGE("Item No.",ItemNo_P);
+        LastRestackDate_LT.Reset();
+        LastRestackDate_LT.SetCurrentKey("Item No.","Colour Code","Last Restacking Date");
+        LastRestackDate_LT.SetRange("Item No.",ItemNo_P);
         IF ColourCode_P <> '' THEN
-          LastRestackDate_LT.SETRANGE("Colour Code",ColourCode_P);
-        IF LastRestackDate_LT.FindLast() THEN BEGIN
+          LastRestackDate_LT.SetRange("Colour Code",ColourCode_P);
+        IF LastRestackDate_LT.FindLast() then begin
           LastRestackAt_P := LastRestackDate_LT."Last Restacking Date";
-        END;
+        end;
         */
 
     end;
@@ -653,11 +653,11 @@ codeunit 5079237 "In-Season Controlling Mgt."
     begin
         //TODO
         //
-        // PostedWhseReceiptLine_LT.RESET;
-        // PostedWhseReceiptLine_LT.SETRANGE("Item Category Code",ItemCat_P);
-        // PostedWhseReceiptLine_LT.SETRANGE("Swimming Goods Whse.",FALSE);
-        // IF PostedWhseReceiptLine_LT.FINDFIRST THEN
-        //  EXIT(PostedWhseReceiptLine_LT."Posting Date");
+        // PostedWhseReceiptLine_LT.Reset();
+        // PostedWhseReceiptLine_LT.SetRange("Item Category Code",ItemCat_P);
+        // PostedWhseReceiptLine_LT.SetRange("Swimming Goods Whse.",FALSE);
+        // IF PostedWhseReceiptLine_LT.FindFirst() THEN
+        //  exit(PostedWhseReceiptLine_LT."Posting Date");
     end;
 
     [Scope('OnPrem')]
@@ -839,49 +839,49 @@ codeunit 5079237 "In-Season Controlling Mgt."
     //     Text002_L: Label 'Artikel %1 kann nicht in zur Umschichtungsauswahl hinzugefügt werden, da er bereits für eine Umschichtung vorgesehen ist.';
     begin
         /*ToDo Umschichtung aus JF
-        RestackSelLine_LT.RESET;
-        RestackSelLine_LT.SETCURRENTKEY("Item No.",Processed);
-        RestackSelLine_LT.SETRANGE("Item No.",ControllingMatrix_PT."Item No.");
+        RestackSelLine_LT.Reset();
+        RestackSelLine_LT.SetCurrentKey("Item No.",Processed);
+        RestackSelLine_LT.SetRange("Item No.",ControllingMatrix_PT."Item No.");
         IF PerColour_P AND (ControllingMatrix_PT."Colour Code" <> '') THEN
-          RestackSelLine_LT.SETRANGE("Colour Code",ControllingMatrix_PT."Colour Code");
-        RestackSelLine_LT.SETRANGE(Processed,FALSE);
-        RestackSelLine_LT.SETRANGE(Status,RestackSelLine_LT.Status::Open);
-        IF NOT RestackSelLine_LT.ISEMPTY THEN BEGIN
-          MESSAGE(Text002_L,ControllingMatrix_PT."Item No.");
-          EXIT;
-        END;
+          RestackSelLine_LT.SetRange("Colour Code",ControllingMatrix_PT."Colour Code");
+        RestackSelLine_LT.SetRange(Processed,FALSE);
+        RestackSelLine_LT.SetRange(Status,RestackSelLine_LT.Status::Open);
+        if not RestackSelLine_LT.IsEmpty() then begin
+          Message(Text002_L,ControllingMatrix_PT."Item No.");
+          exit;
+        end;
         
-        RestackSelection_LT.RESET;
-        RestackSelection_LT.SETCURRENTKEY("In-Season Purchasing Area","From In-Season Controlling","Restacking Level");
-        RestackSelection_LT.SETRANGE("From In-Season Controlling",TRUE);
-        RestackSelection_LT.SETRANGE("In-Season Purchasing Area",ControllingMatrix_PT."Purchase Area");
-        RestackSelection_LT.SETRANGE("Creation Date",WORKDATE);
-        IF NOT PerColour_P THEN
-          RestackSelection_LT.SETRANGE("Restacking Level",RestackSelection_LT."Restacking Level"::Item)
+        RestackSelection_LT.Reset();
+        RestackSelection_LT.SetCurrentKey("In-Season Purchasing Area","From In-Season Controlling","Restacking Level");
+        RestackSelection_LT.SetRange("From In-Season Controlling",TRUE);
+        RestackSelection_LT.SetRange("In-Season Purchasing Area",ControllingMatrix_PT."Purchase Area");
+        RestackSelection_LT.SetRange("Creation Date",WORKDATE);
+        if not PerColour_P THEN
+          RestackSelection_LT.SetRange("Restacking Level",RestackSelection_LT."Restacking Level"::Item)
         ELSE
-          RestackSelection_LT.SETRANGE("Restacking Level",RestackSelection_LT."Restacking Level"::"Item Colour");
-        RestackSelection_LT.SETRANGE(Status,RestackSelection_LT.Status::Open);
-        IF NOT RestackSelection_LT.FINDFIRST THEN BEGIN
-          RestackSelection_LT.RESET;
-          RestackSelection_LT.INIT;
+          RestackSelection_LT.SetRange("Restacking Level",RestackSelection_LT."Restacking Level"::"Item Colour");
+        RestackSelection_LT.SetRange(Status,RestackSelection_LT.Status::Open);
+        if not RestackSelection_LT.FindFirst() then begin
+          RestackSelection_LT.Reset();
+          RestackSelection_LT.Init();
           RestackSelection_LT."No." := '';
           RestackSelection_LT."In-Season Purchasing Area" := ControllingMatrix_PT."Purchase Area";
           RestackSelection_LT."From In-Season Controlling" := TRUE;
-          IF NOT PerColour_P THEN
+          if not PerColour_P THEN
             RestackSelection_LT."Restacking Level" := RestackSelection_LT."Restacking Level"::Item
           ELSE
             RestackSelection_LT."Restacking Level" := RestackSelection_LT."Restacking Level"::"Item Colour";
           RestackSelection_LT.Description := Text001_L;
-          RestackSelection_LT.INSERT(TRUE);
-        END;
+          RestackSelection_LT.Insert(true);
+        end;
         
-        Item_LT.GET(ControllingMatrix_PT."Item No.");
+        Item_LT.Get(ControllingMatrix_PT."Item No.");
         RestackSelectionMgt_LC.UpdateItemPreSelectionList(RestackSelection_LT,Item_LT,ControllingMatrix_PT."Colour Code");
         
-        ControllingMatrix_PT.RESET;
-        ControllingMatrix_PT.SETRANGE("Item No.",Item_LT."No.");
+        ControllingMatrix_PT.Reset();
+        ControllingMatrix_PT.SetRange("Item No.",Item_LT."No.");
         IF PerColour_P THEN
-          ControllingMatrix_PT.SETRANGE("Colour Code",ControllingMatrix_PT."Colour Code");
+          ControllingMatrix_PT.SetRange("Colour Code",ControllingMatrix_PT."Colour Code");
         ControllingMatrix_PT.MODIFYALL("In Inventory Restacking",TRUE);
         */
 
@@ -907,10 +907,10 @@ codeunit 5079237 "In-Season Controlling Mgt."
     begin
         exit(false); //ML FD 10.04.12
         /*statt:
-        ColoursAssigned_LT.RESET;
-        ColoursAssigned_LT.SETRANGE("Item No.",ItemNo_P);
-        ColoursAssigned_LT.SETRANGE("Released on Commission",TRUE);
-        EXIT(NOT ColoursAssigned_LT.ISEMPTY);
+        ColoursAssigned_LT.Reset();
+        ColoursAssigned_LT.SetRange("Item No.",ItemNo_P);
+        ColoursAssigned_LT.SetRange("Released on Commission",TRUE);
+        exit(NOT ColoursAssigned_LT.ISEMPTY);
         */
 
     end;
@@ -1012,13 +1012,13 @@ codeunit 5079237 "In-Season Controlling Mgt."
     procedure CheckIfRestackExist(ItemNo_P: Code[20]; ColourCode_P: Code[35]): Boolean
     begin
         //TODO
-        // ItemRestackSelLine_LT.RESET;
-        // ItemRestackSelLine_LT.SETRANGE("Item No.",ItemNo_P);
-        // ItemRestackSelLine_LT.SETFILTER("Colour Code",'%1',ColourCode_P);
-        // ItemRestackSelLine_LT.SETRANGE(Processed,FALSE);
-        // IF NOT ItemRestackSelLine_LT.ISEMPTY THEN
-        //  EXIT(TRUE);
-        // EXIT(FALSE);
+        // ItemRestackSelLine_LT.Reset();
+        // ItemRestackSelLine_LT.SetRange("Item No.",ItemNo_P);
+        // ItemRestackSelLine_LT.SetFilter("Colour Code",'%1',ColourCode_P);
+        // ItemRestackSelLine_LT.SetRange(Processed,FALSE);
+        // if not ItemRestackSelLine_LT.IsEmpty() THEN
+        //  exit(true);
+        // exit(false);
     end;
 
     [Scope('OnPrem')]
@@ -1044,7 +1044,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
                         else
                             Confirmed_L := true;
                         if Confirmed_L then begin
-                            //statt: IF CONFIRM(STRSUBSTNO(Text001_L,GrossSalesPriceRedLine_PT.Value,ControllingMatrix_PTT."New Gr. Sales Price"),TRUE) THEN BEGIN
+                            //statt: IF Confirm(STRSUBSTNO(Text001_L,GrossSalesPriceRedLine_PT.Value,ControllingMatrix_PTT."New Gr. Sales Price"),TRUE) then begin
                             //...ML AxS 25.01.13
                             GrossSalesPriceRedLine_PT.Validate(Value, ControllingMatrix_PTT."New Gr. Sales Price");
                             GrossSalesPriceRedLine_PT.Modify();
@@ -1428,7 +1428,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         case InSeasonControllingMatrix_PT."Source Type" of
             Database::"Item Category":
                 begin
-                    //ItemCategory_LT.GET(SourceCode1_P);
+                    //ItemCategory_LT.Get(SourceCode1_P);
                     Clear(GetInSeasonPerItemCategory_LQ);
                     GetInSeasonPerItemCategory_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItemCategory_LQ.SetRange(Item_Category_Code_Filter, InSeasonControllingMatrix_PT."Item Category Code");
@@ -1453,7 +1453,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
 
             Database::Item:
                 begin
-                    //Item_LT.GET(SourceCode1_P);
+                    //Item_LT.Get(SourceCode1_P);
                     Clear(GetInSeasonPerItem_LQ);
                     GetInSeasonPerItem_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItem_LQ.SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT."Item No.");
@@ -1516,7 +1516,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         case InSeasonControllingMatrix_PT."Source Type" of
             Database::"Item Category":
                 begin
-                    //ItemCategory_LT.GET(SourceCode1_P);
+                    //ItemCategory_LT.Get(SourceCode1_P);
                     Clear(GetInSeasonPerItemCategory_LQ);
                     GetInSeasonPerItemCategory_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItemCategory_LQ.SetRange(Item_Category_Code_Filter, InSeasonControllingMatrix_PT."Item Category Code");
@@ -1532,7 +1532,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
 
             Database::Item:
                 begin
-                    //Item_LT.GET(SourceCode1_P);
+                    //Item_LT.Get(SourceCode1_P);
                     Clear(GetInSeasonPerItem_LQ);
                     GetInSeasonPerItem_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItem_LQ.SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT."Item No.");
@@ -1548,7 +1548,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
 
             Database::"Colours Assigned":
                 begin
-                    //ColoursAssigned_LT.GET(SourceCode1_P,SourceCode2_P);
+                    //ColoursAssigned_LT.Get(SourceCode1_P,SourceCode2_P);
                     Clear(GetInSeasonPerItemColour_LQ);
                     GetInSeasonPerItemColour_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItemColour_LQ.SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT."Item No.");
@@ -1589,7 +1589,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         case InSeasonControllingMatrix_PT."Source Type" of
             Database::"Item Category":
                 begin
-                    //ItemCategory_LT.GET(SourceCode1_P);
+                    //ItemCategory_LT.Get(SourceCode1_P);
                     Clear(GetInSeasonPerItemCategory_LQ);
                     GetInSeasonPerItemCategory_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItemCategory_LQ.SetRange(Item_Category_Code_Filter, InSeasonControllingMatrix_PT."Item Category Code");
@@ -1611,7 +1611,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
 
             Database::Item:
                 begin
-                    //Item_LT.GET(SourceCode1_P);
+                    //Item_LT.Get(SourceCode1_P);
                     Clear(GetInSeasonPerItem_LQ);
                     GetInSeasonPerItem_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItem_LQ.SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT."Item No.");
@@ -1663,7 +1663,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         case InSeasonControllingMatrix_PT."Source Type" of
             Database::"Item Category":
                 begin
-                    //ItemCategory_LT.GET(SourceCode1_P);
+                    //ItemCategory_LT.Get(SourceCode1_P);
                     Clear(GetInSeasonPerItemCategory_LQ);
                     GetInSeasonPerItemCategory_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItemCategory_LQ.SetRange(Item_Category_Code_Filter, InSeasonControllingMatrix_PT."Item Category Code");
@@ -1684,7 +1684,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
 
             Database::Item:
                 begin
-                    //Item_LT.GET(SourceCode1_P);
+                    //Item_LT.Get(SourceCode1_P);
                     Clear(GetInSeasonPerItem_LQ);
                     GetInSeasonPerItem_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItem_LQ.SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT."Item No.");
@@ -1737,7 +1737,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         case InSeasonControllingMatrix_PT."Source Type" of
             Database::"Item Category":
                 begin
-                    //ItemCategory_LT.GET(SourceCode1_P);
+                    //ItemCategory_LT.Get(SourceCode1_P);
                     Clear(GetInSeasonPerItemCategory_LQ);
                     GetInSeasonPerItemCategory_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItemCategory_LQ.SetRange(Item_Category_Code_Filter, InSeasonControllingMatrix_PT."Item Category Code");
@@ -1762,7 +1762,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
 
             Database::Item:
                 begin
-                    //Item_LT.GET(SourceCode1_P);
+                    //Item_LT.Get(SourceCode1_P);
                     Clear(GetInSeasonPerItem_LQ);
                     GetInSeasonPerItem_LQ.SetFilter(Company_Name_Filter, InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
                     GetInSeasonPerItem_LQ.SetFilter(Item_No_Filter, InSeasonControllingMatrix_PT."Item No.");
@@ -1823,7 +1823,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         case InSeasonControllingMatrix_PT."Source Type" of
             Database::"Item Category":
                 begin
-                    //ItemCategory_LT.GET(SourceCode1_P);
+                    //ItemCategory_LT.Get(SourceCode1_P);
                     Clear(Counter_L);
                     Location_LT.Reset();
                     Location_LT.SetFilter(Code, LocationFilter_P);
@@ -1850,7 +1850,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
 
             Database::Item:
                 begin
-                    //Item_LT.GET(SourceCode1_P);
+                    //Item_LT.Get(SourceCode1_P);
                     Clear(Counter_L);
                     Location_LT.Reset();
                     Location_LT.SetFilter(Code, LocationFilter_P);
@@ -2156,35 +2156,35 @@ codeunit 5079237 "In-Season Controlling Mgt."
     local procedure GetRestacking(ItemNo_P: Code[20]; ColourCode_P: Code[35]; FromDate_P: Date; ToDate_P: Date): Boolean
     begin
         /*ToDo Umschichtung
-        RegInvRestackingLine_LT.RESET;
-        RegInvRestackingLine_LT.SETCURRENTKEY("Item No.",Colour,"Registration Date");
-        RegInvRestackingLine_LT.SETRANGE("Item No.",ItemNo_P);
-        IF ColourCode_P <> '' THEN BEGIN
-          RegInvRestackingLine_LT.SETFILTER(Colour,'%1|%2',ColourCode_P,'');
-        END;
-        RegInvRestackingLine_LT.SETRANGE("Registration Date",FromDate_P,ToDate_P);
+        RegInvRestackingLine_LT.Reset();
+        RegInvRestackingLine_LT.SetCurrentKey("Item No.",Colour,"Registration Date");
+        RegInvRestackingLine_LT.SetRange("Item No.",ItemNo_P);
+        IF ColourCode_P <> '' then begin
+          RegInvRestackingLine_LT.SetFilter(Colour,'%1|%2',ColourCode_P,'');
+        end;
+        RegInvRestackingLine_LT.SetRange("Registration Date",FromDate_P,ToDate_P);
         
-        IF RegInvRestackingLine_LT.ISEMPTY THEN
-          EXIT(FALSE)
+        IF RegInvRestackingLine_LT.IsEmpty() THEN
+          exit(false)
         ELSE BEGIN
           RegInvRestackingLine_LT.FINDSET;
           REPEAT
-            IF InvMatrixRestackHeader_LT.GET(RegInvRestackingLine_LT."Inv. Restack. No.") AND
+            IF InvMatrixRestackHeader_LT.Get(RegInvRestackingLine_LT."Inv. Restack. No.") AND
                InvMatrixRestackHeader_LT."Store Last Restacking Date" THEN
-              EXIT(TRUE);
-          UNTIL RegInvRestackingLine_LT.Next() = 0;
-          EXIT(FALSE);
-        END;
+              exit(true);
+          until RegInvRestackingLine_LT.Next() = 0;
+          exit(false);
+        end;
         
         //statt
         {Vorerst deaktiviert
-        RegInvRestackingLine_LT.RESET;
-        RegInvRestackingLine_LT.SETCURRENTKEY("Item No.",Colour,"Registration Date");
-        RegInvRestackingLine_LT.SETRANGE("Item No.",Item_PT."No.");
+        RegInvRestackingLine_LT.Reset();
+        RegInvRestackingLine_LT.SetCurrentKey("Item No.",Colour,"Registration Date");
+        RegInvRestackingLine_LT.SetRange("Item No.",Item_PT."No.");
         IF ColourCode_P <> '' THEN
-          RegInvRestackingLine_LT.SETRANGE(Colour,ColourCode_P);
-        RegInvRestackingLine_LT.SETRANGE("Registration Date",FromDate_P,ToDate_P);
-        EXIT(NOT RegInvRestackingLine_LT.ISEMPTY);
+          RegInvRestackingLine_LT.SetRange(Colour,ColourCode_P);
+        RegInvRestackingLine_LT.SetRange("Registration Date",FromDate_P,ToDate_P);
+        exit(NOT RegInvRestackingLine_LT.ISEMPTY);
         }
         */
 
@@ -2268,14 +2268,14 @@ codeunit 5079237 "In-Season Controlling Mgt."
             CalcProfit(GrossSalesProfit_R, InSeasonControllingMatrix_PT."Current Gr. Sales Price", InSeasonControllingMatrix_PT."Reference Price");
         // else begin
         /*ToDo kumulierte Kalkulation
-        ItemSalesView_LT.SETRANGE("Company Name",InSeasonControllingMatrix_PT.GETFILTER("Company Filter"));
-        ItemSalesView_LT.SETRANGE("Item No.",InSeasonControllingMatrix_PT."Item No.");
-        ItemSalesView_LT.SETFILTER("Colour Code",InSeasonControllingMatrix_PT."Colour Code");
+        ItemSalesView_LT.SetRange("Company Name",InSeasonControllingMatrix_PT.GETFILTER("Company Filter"));
+        ItemSalesView_LT.SetRange("Item No.",InSeasonControllingMatrix_PT."Item No.");
+        ItemSalesView_LT.SetFilter("Colour Code",InSeasonControllingMatrix_PT."Colour Code");
         ItemSalesView_LT.CALCSUMS("Cost Amount","Realized Gross Sales Amount");
         IF ItemSalesView_LT."Realized Gross Sales Amount" = 0 THEN
           GrossSalesProfit_R := 0
         ELSE
-          GrossSalesProfit_R := ROUND((1 - ItemSalesView_LT."Cost Amount" / ItemSalesView_LT."Realized Gross Sales Amount") * 100,0.1);
+          GrossSalesProfit_R := Round((1 - ItemSalesView_LT."Cost Amount" / ItemSalesView_LT."Realized Gross Sales Amount") * 100,0.1);
         */
         // end;
 
@@ -2335,16 +2335,16 @@ codeunit 5079237 "In-Season Controlling Mgt."
         PriceManagementLine_LT: Record "Price Management Line";
     begin
         //TODO
-        // RestackSelLine_LT.RESET;
-        // RestackSelLine_LT.SETCURRENTKEY("Item No.",Processed);
-        // RestackSelLine_LT.SETRANGE("Item No.",ControllingMatrix_PT."Item No.");
-        // RestackSelLine_LT.SETRANGE(Processed,FALSE);
+        // RestackSelLine_LT.Reset();
+        // RestackSelLine_LT.SetCurrentKey("Item No.",Processed);
+        // RestackSelLine_LT.SetRange("Item No.",ControllingMatrix_PT."Item No.");
+        // RestackSelLine_LT.SetRange(Processed,FALSE);
         // IF ColourCode_P <> '' THEN
-        //  RestackSelLine_LT.SETRANGE("Colour Code",ColourCode_P);
+        //  RestackSelLine_LT.SetRange("Colour Code",ColourCode_P);
         //
-        // IF NOT RestackSelLine_LT.ISEMPTY THEN BEGIN
+        // if not RestackSelLine_LT.IsEmpty() then begin
         //  ControllingMatrix_PT."In Inventory Restacking" := TRUE;
-        // END;
+        // end;
 
         PriceManagementLine_LT.Reset();
         PriceManagementLine_LT.SetCurrentKey("Item No.", "Colour Code");

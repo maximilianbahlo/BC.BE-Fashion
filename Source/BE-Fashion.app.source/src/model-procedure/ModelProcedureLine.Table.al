@@ -321,12 +321,12 @@ table 5138678 "Model Procedure Line"
                     //ML FD 23.11.12...
                     /*
                     //Vorhergehende Prozessschritte auf erledigt setzen, falls übersprungen
-                    ModProcLine_LT.RESET;
-                    ModProcLine_LT.SETRANGE("Item No.","Item No.");
-                    ModProcLine_LT.SETRANGE("Process Chain No.","Process Chain No.");
-                    ModProcLine_LT.SETFILTER("Line No.",'<%1',"Line No.");
-                    ModProcLine_LT.SETRANGE(Status,ModProcLine_LT.Status::Open);
-                    IF NOT ModProcLine_LT.ISEMPTY THEN
+                    ModProcLine_LT.Reset();
+                    ModProcLine_LT.SetRange("Item No.","Item No.");
+                    ModProcLine_LT.SetRange("Process Chain No.","Process Chain No.");
+                    ModProcLine_LT.SetFilter("Line No.",'<%1',"Line No.");
+                    ModProcLine_LT.SetRange(Status,ModProcLine_LT.Status::Open);
+                    if not ModProcLine_LT.IsEmpty() THEN
                       ModProcLine_LT.MODIFYALL(Status,ModProcLine_LT.Status::Finished);
                     */
                     //...ML FD 23.11.12
@@ -377,7 +377,7 @@ table 5138678 "Model Procedure Line"
         field(65207; "Table Name"; Text[50])
         {
 
-            CalcFormula = Lookup (AllObj."Object Name" WHERE("Object Type" = CONST(Table),
+            CalcFormula = Lookup(AllObj."Object Name" WHERE("Object Type" = CONST(Table),
                                                              "Object ID" = FIELD("Table ID")));
             Caption = 'Table Name';
             Description = 'Fashion PK';
@@ -387,7 +387,7 @@ table 5138678 "Model Procedure Line"
         field(65208; "Field Name"; Text[50])
         {
 
-            CalcFormula = Lookup (Field.FieldName WHERE(TableNo = FIELD("Table ID"),
+            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Table ID"),
                                                         "No." = FIELD("Field ID")));
             Caption = 'Field Name';
             Description = 'Fashion PK';
@@ -1328,21 +1328,21 @@ table 5138678 "Model Procedure Line"
         //ML FD 20.04.12
         /*
         PurchHeader_LT.LOCKTABLE;
-        IF PurchHeader_LT.GET("Document Type","Document No.") THEN BEGIN
-          IF OrderStatus_LT.GET(PurchHeader_LT."Order Status (Variable)") THEN BEGIN
+        IF PurchHeader_LT.Get("Document Type","Document No.") then begin
+          IF OrderStatus_LT.Get(PurchHeader_LT."Order Status (Variable)") then begin
             IF OrderStatus_LT."Arrived Status" OR
                OrderStatus_LT."Canceled Status" OR
                OrderStatus_LT."Finished Status" OR
                OrderStatus_LT."Posted Status"
-             THEN BEGIN
-               IF (ProcLine_PT."Linked To var. Order Status" <> '') THEN BEGIN
+             then begin
+               IF (ProcLine_PT."Linked To var. Order Status" <> '') then begin
                  IF (ProcLine_PT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)") THEN
-                   ERROR(Text001_L,PurchHeader_LT."No.",OrderStatus_LT.Description);
+                   Error(Text001_L,PurchHeader_LT."No.",OrderStatus_LT.Description);
                END ELSE
-                 ERROR(Text002_L,PurchHeader_LT."No.",OrderStatus_LT.Description);
-             END;
-          END;
-        END;
+                 Error(Text002_L,PurchHeader_LT."No.",OrderStatus_LT.Description);
+             end;
+          end;
+        end;
         */
 
     end;
@@ -1359,14 +1359,14 @@ table 5138678 "Model Procedure Line"
             if PurchHeader_LT.Get(ProcLine_PT."Document Type", ProcLine_PT."Document No.") then
                 UpdatePurchOrderDates(PurchHeader_LT."No.");  //Datum auf Order übertragen
                                                               /*
-                                                              IF ProcLine_PT."Linked To var. Order Status" <> '' THEN BEGIN
-                                                                IF ProcLine_PT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)" THEN BEGIN
+                                                              IF ProcLine_PT."Linked To var. Order Status" <> '' then begin
+                                                                IF ProcLine_PT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)" then begin
                                                                   PurchHeader_LT.LOCKTABLE;
                                                                   PurchHeader_LT.FIND;
-                                                                  PurchHeader_LT.VALIDATE("Order Status (Variable)",ProcLine_PT."Linked To var. Order Status");
-                                                                  PurchHeader_LT.MODIFY;
-                                                                END;
-                                                              END;
+                                                                  PurchHeader_LT.Validate("Order Status (Variable)",ProcLine_PT."Linked To var. Order Status");
+                                                                  PurchHeader_LT.Modify();
+                                                                end;
+                                                              end;
                                                               */
         end else begin
             ModProcLine_LT.Reset();
@@ -1382,12 +1382,12 @@ table 5138678 "Model Procedure Line"
                 if PurchHeader_LT.Get(ModProcLine_LT."Document Type", ModProcLine_LT."Document No.") then
                     UpdatePurchOrderDates(PurchHeader_LT."No.");  //Datum auf Order übertragen
                                                                   /*
-                                                                  IF ModProcLine_LT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)" THEN BEGIN
+                                                                  IF ModProcLine_LT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)" then begin
                                                                     PurchHeader_LT.LOCKTABLE;
                                                                     PurchHeader_LT.FIND;
-                                                                    PurchHeader_LT.VALIDATE("Order Status (Variable)",ModProcLine_LT."Linked To var. Order Status");
-                                                                    PurchHeader_LT.MODIFY;
-                                                                  END;
+                                                                    PurchHeader_LT.Validate("Order Status (Variable)",ModProcLine_LT."Linked To var. Order Status");
+                                                                    PurchHeader_LT.Modify();
+                                                                  end;
                                                                   */
             end else begin
                 PurchHeader_LT.LockTable();
@@ -1396,8 +1396,8 @@ table 5138678 "Model Procedure Line"
                                                                   /*
                                                                   PurchHeader_LT.LOCKTABLE;
                                                                   PurchHeader_LT.FIND;
-                                                                  PurchHeader_LT.VALIDATE("Order Status (Variable)",'');
-                                                                  PurchHeader_LT.MODIFY;
+                                                                  PurchHeader_LT.Validate("Order Status (Variable)",'');
+                                                                  PurchHeader_LT.Modify();
                                                                   */
             end;
         end;
@@ -1412,10 +1412,10 @@ table 5138678 "Model Procedure Line"
     begin
         //ML FD 20.04.12
         /*
-        ProcessChainHeader_LT.GET(ProcLine_PT."Process Chain No.");
-        PurchHead_LT.GET(PurchHead_LT."Document Type"::Order,ProcessChainHeader_LT."Assigned Order No.");
-        PurchHead_LT.VALIDATE("Order Status (Variable)",ProcLine_PT."Linked To var. Order Status");
-        PurchHead_LT.MODIFY;
+        ProcessChainHeader_LT.Get(ProcLine_PT."Process Chain No.");
+        PurchHead_LT.Get(PurchHead_LT."Document Type"::Order,ProcessChainHeader_LT."Assigned Order No.");
+        PurchHead_LT.Validate("Order Status (Variable)",ProcLine_PT."Linked To var. Order Status");
+        PurchHead_LT.Modify();
         */
 
     end;
@@ -1450,7 +1450,7 @@ table 5138678 "Model Procedure Line"
         ProcLine_LT.Reset();
         ProcLine_LT.SetCurrentKey("Item No.", "Document No.", "Document Type");
         //IF PurchHeader_LT."Item No." <> '' THEN
-        //  ProcLine_LT.SETRANGE("Item No.",PurchHeader_LT."Item No."); //ML FD 30.01.13 //ML FD 23.11.12 //PurchHeader_LT
+        //  ProcLine_LT.SetRange("Item No.",PurchHeader_LT."Item No."); //ML FD 30.01.13 //ML FD 23.11.12 //PurchHeader_LT
         ProcLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
         ProcLine_LT.SetRange("Table ID", Database::"Purchase Header");
         ProcLine_LT.SetRange("Field ID", PurchHeader_LT.FieldNo("Order Date"));
@@ -1519,7 +1519,7 @@ table 5138678 "Model Procedure Line"
 
             //ML THK 25.03.13...
             //IF (NewShippingDate_L <> 0D) THEN
-            //  PurchHeader_LT.VALIDATE("Shipping Date (ETD)",NewShippingDate_L);
+            //  PurchHeader_LT.Validate("Shipping Date (ETD)",NewShippingDate_L);
             if (NewShippingDate_L <> 0D) then
                 if (NewShippingDate_L <> PurchHeader_LT."Shipping Date (ETD)") then
                     if Confirm(UpdateShippingDateQst, false, PurchHeader_LT."No.") then
@@ -1536,14 +1536,14 @@ table 5138678 "Model Procedure Line"
             PurchHeader_LT.SetHideValidationDialog(false); //ML FD 06.08.12
                                                            /*
                                                            //ML FD 25.11.12...
-                                                           AdvicedOrders_LT.RESET;
-                                                           AdvicedOrders_LT.SETRANGE("Document Type",PurchHeader_LT."Document Type");
-                                                           AdvicedOrders_LT.SETRANGE("No.",PurchHeader_LT."No.");
-                                                           IF AdvicedOrders_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                                                           AdvicedOrders_LT.Reset();
+                                                           AdvicedOrders_LT.SetRange("Document Type",PurchHeader_LT."Document Type");
+                                                           AdvicedOrders_LT.SetRange("No.",PurchHeader_LT."No.");
+                                                           IF AdvicedOrders_LT.FindSet(true,false) then begin
                                                              AdvicedOrders_LT."Expected Receipt Date (Order)" := PurchHeader_LT."Expected Receipt Date";
                                                              AdvicedOrders_LT."Shipping Date (ETD)" := PurchHeader_LT."Shipping Date (ETD)";
-                                                             AdvicedOrders_LT.MODIFY;
-                                                           END;
+                                                             AdvicedOrders_LT.Modify();
+                                                           end;
                                                            //...ML FD 25.11.12
                                                            */
             if Reopen_L then
@@ -1571,74 +1571,74 @@ table 5138678 "Model Procedure Line"
         then
             exit;
         /*
-        IF (NOT OrderStatus_LT.GET(OrderStatus_PT.Code)) OR
+        IF (NOT OrderStatus_LT.Get(OrderStatus_PT.Code)) OR
           (PurchHeader_LT."Order Status (Variable)" <> OrderStatus_LT.Code)
-        THEN BEGIN
-          IF NOT SkipConfirmation_G THEN //ML FD 25.11.12
-            EXIT;
-        END;
+        then begin
+          if not SkipConfirmation_G THEN //ML FD 25.11.12
+            exit;
+        end;
         
         //Aktualisiere Lieferkette
-        ProcLine_LT.RESET;
-        ProcLine_LT.SETCURRENTKEY("Item No.","Document No.","Document Type");
+        ProcLine_LT.Reset();
+        ProcLine_LT.SetCurrentKey("Item No.","Document No.","Document Type");
         //IF PurchHeader_LT."Item No." <> '' THEN
-        //  ProcLine_LT.SETRANGE("Item No.",PurchHeader_LT."Item No.")
+        //  ProcLine_LT.SetRange("Item No.",PurchHeader_LT."Item No.")
         //ELSE BEGIN
-          PurchLine_LT.RESET;
-          PurchLine_LT.SETRANGE("Document Type",PurchHeader_LT."Document Type");
-          PurchLine_LT.SETRANGE("Document No.",PurchHeader_LT."No.");
-          PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
-          IF NOT PurchLine_LT.FINDFIRST THEN
-            EXIT;
-          ProcLine_LT.SETRANGE("Item No.",PurchLine_LT."No.");
-        END;
-        ProcLine_LT.SETRANGE("Document No.",PurchHeader_LT."No.");
-        ProcLine_LT.SETRANGE("Document Type",PurchHeader_LT."Document Type");
-        IF NOT ProcLine_LT.ISEMPTY THEN BEGIN
+          PurchLine_LT.Reset();
+          PurchLine_LT.SetRange("Document Type",PurchHeader_LT."Document Type");
+          PurchLine_LT.SetRange("Document No.",PurchHeader_LT."No.");
+          PurchLine_LT.SetRange(Type,PurchLine_LT.Type::Item);
+          if not PurchLine_LT.FindFirst() THEN
+            exit;
+          ProcLine_LT.SetRange("Item No.",PurchLine_LT."No.");
+        end;
+        ProcLine_LT.SetRange("Document No.",PurchHeader_LT."No.");
+        ProcLine_LT.SetRange("Document Type",PurchHeader_LT."Document Type");
+        if not ProcLine_LT.IsEmpty() then begin
           CASE TRUE OF
             OrderStatus_LT."Placed Status",
             OrderStatus_LT."Shipped Status",
             OrderStatus_LT."Arrived Status":
               BEGIN
-                ProcLine_LT.SETRANGE("Linked To var. Order Status",OrderStatus_LT.Code);
-                IF OrderStatus_LT."Placed Status" THEN BEGIN
-                  ProcLine_LT.SETRANGE("Table ID",Database::"Purchase Header");
-                  ProcLine_LT.SETRANGE("Field ID",PurchHeader_LT.FIELDNO("Order Date"));
-                END;
-                IF OrderStatus_LT."Shipped Status" THEN BEGIN
-                  ProcLine_LT.SETRANGE("Table ID",Database::"Purchase Header");
-                  ProcLine_LT.SETRANGE("Field ID",PurchHeader_LT.FIELDNO("Shipping Date (ETD)"));
-                END;
-              END;
+                ProcLine_LT.SetRange("Linked To var. Order Status",OrderStatus_LT.Code);
+                IF OrderStatus_LT."Placed Status" then begin
+                  ProcLine_LT.SetRange("Table ID",Database::"Purchase Header");
+                  ProcLine_LT.SetRange("Field ID",PurchHeader_LT.FIELDNO("Order Date"));
+                end;
+                IF OrderStatus_LT."Shipped Status" then begin
+                  ProcLine_LT.SetRange("Table ID",Database::"Purchase Header");
+                  ProcLine_LT.SetRange("Field ID",PurchHeader_LT.FIELDNO("Shipping Date (ETD)"));
+                end;
+              end;
             OrderStatus_LT."Adviced Status":
               BEGIN
-                OrderStatus2_LT.RESET;
-                OrderStatus2_LT.SETRANGE("Arrived Status",TRUE);
+                OrderStatus2_LT.Reset();
+                OrderStatus2_LT.SetRange("Arrived Status",TRUE);
                 OrderStatus2_LT.FindFirst();
         
-                ProcLine_LT.SETRANGE("Linked To var. Order Status",OrderStatus2_LT.Code);
-              END;
+                ProcLine_LT.SetRange("Linked To var. Order Status",OrderStatus2_LT.Code);
+              end;
             ELSE
-              EXIT; //Wenn kein automatisch zu setzender Status gefunden
-          END;
+              exit; //Wenn kein automatisch zu setzender Status gefunden
+          end;
         
           ProcLine_LT.SetSkipStatusCheck();
         
           IF CalledByRelease_G THEN
             ProcLine_LT.SetCalledByRelease();
         
-          IF ProcLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
-            ProcLine_LT.VALIDATE("Confirmed Date",Date_P);
+          IF ProcLine_LT.FindSet(true,false) then begin
+            ProcLine_LT.Validate("Confirmed Date",Date_P);
             IF OrderStatus_LT."Adviced Status"
                OR SkipConfirmation_G //ML FD 25.11.12
             THEN
               ProcLine_LT."Confirmed Date" := 0D
             ELSE
               ProcLine_LT.Status := ProcLine_LT.Status::Finished;
-            ProcLine_LT.MODIFY;
+            ProcLine_LT.Modify();
           END ELSE
-            EXIT;
-        END;
+            exit;
+        end;
         */
         UpdatePurchOrderDates(OrderNo_P);
 
@@ -1665,7 +1665,7 @@ table 5138678 "Model Procedure Line"
         ProcLine_LT.Reset();
         ProcLine_LT.SetCurrentKey("Item No.", "Document No.", "Document Type");
         //IF PurchHeader_LT."Item No." <> '' THEN
-        //  ProcLine_LT.SETRANGE("Item No.",PurchHeader_LT."Item No.")
+        //  ProcLine_LT.SetRange("Item No.",PurchHeader_LT."Item No.")
         //ELSE BEGIN
         PurchLine_LT.Reset();
         PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
@@ -1674,7 +1674,7 @@ table 5138678 "Model Procedure Line"
         if not PurchLine_LT.FindFirst() then
             exit;
         ProcLine_LT.SetRange("Item No.", PurchLine_LT."No.");
-        //END;
+        //end;
         ProcLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
         ProcLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
         if not ProcLine_LT.IsEmpty() then begin

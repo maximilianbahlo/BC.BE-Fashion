@@ -19,36 +19,42 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 Caption = 'General';
                 field("Prod. BOM No."; ProdBOMNo_G)
                 {
+                    Tooltip = 'Specifies the value of the Prod. BOM No. field.';
                     ApplicationArea = All;
                     Caption = 'Prod. BOM';
                     Editable = false;
                 }
                 field("Model No."; ModelNo_G)
                 {
+                    Tooltip = 'Specifies the value of the Model No. field.';
                     ApplicationArea = All;
                     Caption = 'Model No.';
                     Editable = false;
                 }
                 field("Model No.2"; ModelNo2_G)
                 {
+                    Tooltip = 'Specifies the value of the Model No.2 field.';
                     ApplicationArea = All;
                     Caption = 'Model No. 2';
                     Editable = false;
                 }
                 field("Item_GT.Description"; Item_GT.Description)
                 {
+                    Tooltip = 'Specifies the value of the Item_GT.Description field.';
                     ApplicationArea = All;
                     Caption = 'Modell Description';
                     Editable = false;
                 }
                 field("Model Colour"; ModelColour_G)
                 {
+                    Tooltip = 'Specifies the value of the Model Colour field.';
                     ApplicationArea = All;
                     Caption = 'Model Colour';
                     Editable = false;
                 }
                 field("Colour Description Col"; ColoursAssigned_GT."Colour Description")
                 {
+                    Tooltip = 'Specifies the value of the Colour Description Col field.';
                     ApplicationArea = All;
                     Caption = 'Colour Description';
                     Editable = false;
@@ -60,16 +66,19 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 ShowCaption = false;
                 field("Ingredient No."; "Ingredient No.")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient No. field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field("Ingredient No. 2"; "Ingredient No. 2")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient No. 2 field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field("Item Description"; "Item Description")
                 {
+                    Tooltip = 'Specifies the value of the Item Description field.';
                     ApplicationArea = All;
                     AssistEdit = false;
                     Caption = 'Ingredient Description';
@@ -78,17 +87,20 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Ingredient Size Run"; "Ingredient Size Run")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient Size Run field.';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = false;
                 }
                 field("Ingredient Size"; "Ingredient Size")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient Size field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field("Ingredient Colour"; "Ingredient Colour")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient Colour field.';
                     ApplicationArea = All;
                     AssistEdit = false;
                     DrillDown = false;
@@ -97,6 +109,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    Tooltip = 'Specifies the value of the Colour Description field.';
                     ApplicationArea = All;
                     AssistEdit = false;
                     DrillDown = false;
@@ -104,17 +117,20 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Ingredient Unit of Measure"; "Ingredient Unit of Measure")
                 {
+                    Tooltip = 'Specifies the value of the Ingredient Unit of Measure field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field("Line Type"; "Line Type")
                 {
+                    Tooltip = 'Specifies the value of the Line Type field.';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = false;
                 }
                 field("Field 1"; "Field 1")
                 {
+                    Tooltip = 'Specifies the value of the Field 1 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(1);
                     Editable = Field1Editable_G;
@@ -129,6 +145,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 2"; "Field 2")
                 {
+                    Tooltip = 'Specifies the value of the Field 2 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = Field2Editable_G;
@@ -143,6 +160,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 3"; "Field 3")
                 {
+                    Tooltip = 'Specifies the value of the Field 3 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = Field3Editable_G;
@@ -157,6 +175,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 4"; "Field 4")
                 {
+                    Tooltip = 'Specifies the value of the Field 4 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = Field4Editable_G;
@@ -171,6 +190,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 5"; "Field 5")
                 {
+                    Tooltip = 'Specifies the value of the Field 5 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = Field5Editable_G;
@@ -185,6 +205,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 6"; "Field 6")
                 {
+                    Tooltip = 'Specifies the value of the Field 6 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = Field6Editable_G;
@@ -199,6 +220,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 7"; "Field 7")
                 {
+                    Tooltip = 'Specifies the value of the Field 7 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = Field7Editable_G;
@@ -213,6 +235,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 8"; "Field 8")
                 {
+                    Tooltip = 'Specifies the value of the Field 8 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = Field8Editable_G;
@@ -227,6 +250,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 9"; "Field 9")
                 {
+                    Tooltip = 'Specifies the value of the Field 9 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = Field9Editable_G;
@@ -241,6 +265,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 10"; "Field 10")
                 {
+                    Tooltip = 'Specifies the value of the Field 10 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = Field10Editable_G;
@@ -255,6 +280,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 11"; "Field 11")
                 {
+                    Tooltip = 'Specifies the value of the Field 11 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = Field11Editable_G;
@@ -269,6 +295,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 12"; "Field 12")
                 {
+                    Tooltip = 'Specifies the value of the Field 12 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = Field12Editable_G;
@@ -283,6 +310,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 13"; "Field 13")
                 {
+                    Tooltip = 'Specifies the value of the Field 13 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = Field13Editable_G;
@@ -297,6 +325,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 14"; "Field 14")
                 {
+                    Tooltip = 'Specifies the value of the Field 14 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = Field14Editable_G;
@@ -311,6 +340,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 15"; "Field 15")
                 {
+                    Tooltip = 'Specifies the value of the Field 15 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = Field15Editable_G;
@@ -325,6 +355,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 16"; "Field 16")
                 {
+                    Tooltip = 'Specifies the value of the Field 16 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = Field16Editable_G;
@@ -339,6 +370,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 17"; "Field 17")
                 {
+                    Tooltip = 'Specifies the value of the Field 17 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = Field17Editable_G;
@@ -353,6 +385,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 18"; "Field 18")
                 {
+                    Tooltip = 'Specifies the value of the Field 18 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = Field18Editable_G;
@@ -367,6 +400,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 19"; "Field 19")
                 {
+                    Tooltip = 'Specifies the value of the Field 19 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = Field19Editable_G;
@@ -381,6 +415,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 20"; "Field 20")
                 {
+                    Tooltip = 'Specifies the value of the Field 20 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = Field20Editable_G;
@@ -395,6 +430,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 21"; "Field 21")
                 {
+                    Tooltip = 'Specifies the value of the Field 21 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = Field21Editable_G;
@@ -409,6 +445,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 22"; "Field 22")
                 {
+                    Tooltip = 'Specifies the value of the Field 22 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = Field22Editable_G;
@@ -423,6 +460,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 23"; "Field 23")
                 {
+                    Tooltip = 'Specifies the value of the Field 23 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = Field23Editable_G;
@@ -437,6 +475,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 24"; "Field 24")
                 {
+                    Tooltip = 'Specifies the value of the Field 24 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = Field24Editable_G;
@@ -451,6 +490,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 25"; "Field 25")
                 {
+                    Tooltip = 'Specifies the value of the Field 25 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = Field25Editable_G;
@@ -465,6 +505,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 26"; "Field 26")
                 {
+                    Tooltip = 'Specifies the value of the Field 26 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = Field26Editable_G;
@@ -479,6 +520,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 27"; "Field 27")
                 {
+                    Tooltip = 'Specifies the value of the Field 27 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = Field27Editable_G;
@@ -493,6 +535,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 28"; "Field 28")
                 {
+                    Tooltip = 'Specifies the value of the Field 28 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = Field28Editable_G;
@@ -507,6 +550,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 29"; "Field 29")
                 {
+                    Tooltip = 'Specifies the value of the Field 29 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = Field29Editable_G;
@@ -521,6 +565,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 30"; "Field 30")
                 {
+                    Tooltip = 'Specifies the value of the Field 30 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = Field30Editable_G;
@@ -535,6 +580,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 31"; "Field 31")
                 {
+                    Tooltip = 'Specifies the value of the Field 31 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(31);
                     Editable = Field31Editable_G;
@@ -549,6 +595,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 32"; "Field 32")
                 {
+                    Tooltip = 'Specifies the value of the Field 32 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(32);
                     Editable = Field32Editable_G;
@@ -563,6 +610,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 33"; "Field 33")
                 {
+                    Tooltip = 'Specifies the value of the Field 33 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(33);
                     Editable = Field33Editable_G;
@@ -577,6 +625,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 34"; "Field 34")
                 {
+                    Tooltip = 'Specifies the value of the Field 34 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(34);
                     Editable = Field34Editable_G;
@@ -591,6 +640,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 35"; "Field 35")
                 {
+                    Tooltip = 'Specifies the value of the Field 35 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(35);
                     Editable = Field35Editable_G;
@@ -605,6 +655,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 36"; "Field 36")
                 {
+                    Tooltip = 'Specifies the value of the Field 36 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(36);
                     Editable = Field36Editable_G;
@@ -619,6 +670,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 37"; "Field 37")
                 {
+                    Tooltip = 'Specifies the value of the Field 37 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(37);
                     Editable = Field37Editable_G;
@@ -633,6 +685,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 38"; "Field 38")
                 {
+                    Tooltip = 'Specifies the value of the Field 38 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(38);
                     Editable = Field38Editable_G;
@@ -647,6 +700,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 39"; "Field 39")
                 {
+                    Tooltip = 'Specifies the value of the Field 39 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(39);
                     Editable = Field39Editable_G;
@@ -661,6 +715,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 }
                 field("Field 40"; "Field 40")
                 {
+                    Tooltip = 'Specifies the value of the Field 40 field.';
                     ApplicationArea = All;
                     CaptionClass = GetCaptionClassValue(40);
                     Editable = Field40Editable_G;
@@ -707,6 +762,7 @@ page 5079427 "Prod. BOM Consumption Matrix"
                 {
                     ApplicationArea = All;
                     Caption = '&Inititialize Qty. from Prod. BOM Base';
+                    Tooltip = '&Inititialize Qty. from Prod. BOM Base';
                     Image = ResetStatus;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -986,14 +1042,13 @@ page 5079427 "Prod. BOM Consumption Matrix"
     [Scope('OnPrem')]
     procedure UpdateSizeCaptions(var SizeCaptions_P: array[40] of Code[30]; MatrixBuffer_PT: Record "Production BOM Matrix Buffer" temporary)
     var
-        I_L: Integer;
         RecRef_L: RecordRef;
+        I_L: Integer;
     begin
         Clear(SizeCaptions_P);
-        RecRef_L.GETTABLE(MatrixBuffer_PT);
-        for I_L := 1 to 40 do begin
-            SizeCaptions_P[I_L] := '11,' + CONVERTSTR(MatrixBuffer_PT."Ingredient Size Run", ',', '.') + ',' + FORMAT(I_L) + ',' + FORMAT(RecRef_L.FIELD(1000 + I_L));
-        end;
+        RecRef_L.GetTable(MatrixBuffer_PT);
+        for I_L := 1 to 40 do
+            SizeCaptions_P[I_L] := '11,' + ConvertStr(MatrixBuffer_PT."Ingredient Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(1000 + I_L));
     end;
 
     local procedure GetCaptionClassValue(FieldNo_P: Integer): Text

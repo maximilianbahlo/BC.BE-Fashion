@@ -45,7 +45,7 @@ tableextension 5079437 "Warehouse Receipt Line Ext" extends "Warehouse Receipt L
         field(5079202; "Purch. Order Outst. Qty."; Decimal)
         {
 
-            CalcFormula = Sum ("Purchase Line"."Outstanding Quantity" WHERE("Document Type" = CONST(Order),
+            CalcFormula = Sum("Purchase Line"."Outstanding Quantity" WHERE("Document Type" = CONST(Order),
                                                                             "Document No." = FIELD("Source No."),
                                                                             "Line No." = FIELD("Source Line No.")));
             Caption = 'Purch. Order Outst. Qty.';
@@ -238,9 +238,9 @@ tableextension 5079437 "Warehouse Receipt Line Ext" extends "Warehouse Receipt L
 
                     if ("Source Type" = 39) and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then begin
                         // beterna CLI 09.08.19...
-                        // PurchaseLine_LT.SetCallFromWhsReceipt_FN(TRUE);
-                        // PurchaseLine_LT.GET("Source Subtype","Source No.","Source Line No.");
-                        // PurchaseLine_LT.WareHouseAllowChangeQty_FN(TRUE);
+                        // PurchaseLine_LT.SetCallFromWhsReceipt_FN(true);
+                        // PurchaseLine_LT.Get("Source Subtype","Source No.","Source Line No.");
+                        // PurchaseLine_LT.WareHouseAllowChangeQty_FN(true);
                         PurchaseHeader_LT.Get("Source Type", "Source No.");
                         PurchaseHeader_LT.SuspendStatusCheck(true);
                         //PurchaseHeader_LT."Whse. Allow Change Qty." := true;

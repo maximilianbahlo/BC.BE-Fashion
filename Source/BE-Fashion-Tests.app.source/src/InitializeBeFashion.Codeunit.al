@@ -699,5 +699,23 @@ codeunit 92025 "Initialize Be-Fashion"
         FashionSetup_LT."Non Gross Sales Price necess." := false;
         FashionSetup_LT.Modify();
     end;
+
+    procedure DisableUniqueBinCode()
+    var
+        BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
+    begin
+        BEWarehouseSetup_LT.Get();
+        BEWarehouseSetup_LT."Unique Bin Code" := false;
+        BEWarehouseSetup_LT.Modify();
+    end;
+
+    procedure EnableUniqueBinCode()
+    var
+        BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
+    begin
+        BEWarehouseSetup_LT.Get();
+        BEWarehouseSetup_LT."Unique Bin Code" := false;
+        BEWarehouseSetup_LT.Modify();
+    end;
 }
 

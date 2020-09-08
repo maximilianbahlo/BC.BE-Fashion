@@ -17,10 +17,12 @@ page 5079228 "Program"
                 field("Code"; Code)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Description.';
                     Visible = false;
                 }
             }

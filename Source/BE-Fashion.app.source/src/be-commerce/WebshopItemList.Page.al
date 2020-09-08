@@ -1166,7 +1166,7 @@ page 5407557 "Webshop Item List"
 
                     trigger OnAction()
                     begin
-                        CODEUNIT.Run(CODEUNIT::"Copy Item", Rec);
+                        Codeunit.Run(Codeunit::"Copy Item", Rec);
                     end;
                 }
             }
@@ -1203,7 +1203,6 @@ page 5407557 "Webshop Item List"
         CalculateStdCost: Codeunit "Calculate Standard Cost";
         ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
         SkilledResourceList: Page "Skilled Resource List";
-        EditNewItemQst: Label 'Do you want to edit the new item?';
 
     [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text

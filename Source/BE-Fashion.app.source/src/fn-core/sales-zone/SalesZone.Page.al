@@ -16,23 +16,28 @@ page 5079388 "Sales Zone"
                 field("Code"; Code)
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
                 }
                 field(Brand; Brand)
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Brand.';
                     Visible = false;
                 }
                 field("Area Type"; "Area Type")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Area Type.';
                 }
                 field("Sales Area"; "Sales Area")
                 {
                     ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Area.';
                 }
             }
         }
@@ -62,6 +67,7 @@ page 5079388 "Sales Zone"
                 {
                     ApplicationArea = All;
                     Caption = 'Area';
+                    Tooltip = 'Area';
                     Image = WorkCenter;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -84,6 +90,7 @@ page 5079388 "Sales Zone"
                     {
                         ApplicationArea = All;
                         Caption = 'Initialize &Sales Area level';
+                        Tooltip = 'Initialize &Sales Area level';
                         Image = CreateDocument;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -118,6 +125,7 @@ page 5079388 "Sales Zone"
                     {
                         ApplicationArea = All;
                         Caption = 'Initialize &Division level';
+                        Tooltip = 'Initialize &Division level';
                         Image = CreateDocument;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -156,6 +164,7 @@ page 5079388 "Sales Zone"
                     {
                         ApplicationArea = All;
                         Caption = 'Initialize &Main Waregroup level';
+                        Tooltip = 'Initialize &Main Waregroup level';
                         Image = CreateDocument;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -194,6 +203,7 @@ page 5079388 "Sales Zone"
                     {
                         ApplicationArea = All;
                         Caption = 'Initialize &Item Category level';
+                        Tooltip = 'Initialize &Item Category level';
                         Image = CreateDocument;
                         Promoted = true;
                         PromotedCategory = Process;

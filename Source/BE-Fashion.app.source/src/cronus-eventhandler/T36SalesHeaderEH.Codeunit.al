@@ -20,7 +20,7 @@ codeunit 5407803 T_36_SalesHeader_EH
         CommissionMgt_LC: Codeunit "Commission Mgt.";
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
-        if not Rec.IsTemporary() then begin
+        if not Rec.IsTemporary() then
             if RunTrigger then begin
                 // [commission] Set "commission calculation header" status to closed.
                 if (Rec."Document Type" = Rec."Document Type"::"Credit Memo") then
@@ -29,7 +29,6 @@ codeunit 5407803 T_36_SalesHeader_EH
                 // [intercompany] Verknüpfte Einkaufsbestellung löschen, wenn Verkaufsauftrag gelöscht wird.
                 ICPostingMgt_LC.SendICSalesOrderOnSalesHeaderDelete(Rec);
             end;
-        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Customer Block Reason Code', false, false)]

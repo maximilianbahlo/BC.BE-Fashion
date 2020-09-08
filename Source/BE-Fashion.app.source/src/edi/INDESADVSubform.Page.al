@@ -306,8 +306,8 @@ page 5079494 "IN DESADV Subform"
                         CurrPage.Update(false);
 
                         /*statt:
-                        CurrPage.SETSELECTIONFILTER(INDESADVLine_LT);
-                        RecRef_LTR.GETTABLE(INDESADVLine_LT);
+                        CurrPage.SetSelectionFilter(INDESADVLine_LT);
+                        RecRef_LTR.GetTable(INDESADVLine_LT);
                         EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                         */
                         // ... beterna BL 10.05.2017

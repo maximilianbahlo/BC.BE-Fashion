@@ -461,7 +461,7 @@ codeunit 5079406 "Transfer Line Functions"
         // beterna CLI 02.08.19 aus TAB5741 Transfer Line
         //BEDAV CLI 24.08.16 ...
         //Statt:
-        //EXIT(("Dimension Set ID" <> xRec."Dimension Set ID") AND
+        //exit(("Dimension Set ID" <> xRec."Dimension Set ID") AND
         exit(((TransferLine_PT."Dimension Set ID" <> xTransferLine_PT."Dimension Set ID") or
               (TransferLine_PT."New Dimension Set ID" <> xTransferLine_PT."New Dimension Set ID") or
               (TransferLine_PT."Transit Dimension Set ID" <> xTransferLine_PT."Transit Dimension Set ID")) and

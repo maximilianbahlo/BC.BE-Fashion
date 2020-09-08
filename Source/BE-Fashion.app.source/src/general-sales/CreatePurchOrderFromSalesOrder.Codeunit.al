@@ -94,7 +94,7 @@ codeunit 5079390 CreatePurchOrderFromSalesOrder
         PurchHeader_LT.Validate("Buy-from Vendor No.", Item_PT."Vendor No.");
         PurchHeader_LT.Validate("Location Code", SalesLine_PT."Location Code");
         //beterna DAN
-        //PurchHeader_LT.INSERT(TRUE);
+        //PurchHeader_LT.Insert(true);
         PurchHeader_LT.Modify(true);
         //beterna
 

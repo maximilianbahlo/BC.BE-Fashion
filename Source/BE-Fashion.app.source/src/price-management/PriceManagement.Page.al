@@ -235,7 +235,7 @@ page 5079252 "Price Management"
 
                     trigger OnAction()
                     var
-                        PostDocQst: Label 'Post price management %1?';
+                        PostDocQst: Label 'Post price management %1?', Comment = '%1';
                     begin
                         Clear(PostPriceManagment_GC);
                         if not Confirm(PostDocQst, true, "No.") then

@@ -7,10 +7,10 @@ codeunit 5232620 "Transfer Customer Buffer"
     end;
 
     var
-        HeaderCreated_G: Boolean;
         PostAsInvoiceSalesHeader_GT: Record "Sales Header";
         PostAsInvoicePurchHeader_GT: Record "Purchase Header";
         InvoiceLineNo_G: Integer;
+        HeaderCreated_G: Boolean;
 
     procedure GetHeaderCreated(var HeaderCreated_P: Boolean): Boolean
     begin

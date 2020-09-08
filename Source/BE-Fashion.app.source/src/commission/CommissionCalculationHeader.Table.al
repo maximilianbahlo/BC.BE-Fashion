@@ -128,7 +128,7 @@ table 5079327 "Commission Calculation Header"
                         if not (Status in [Status::open, Status::closed]) then
                             Error(CommissionCannotBeEditedErr);
                 //ELSE
-                //  ERROR(Text005_L);
+                //  Error(Text005_L);
                 end;
             end;
         }
@@ -224,7 +224,7 @@ table 5079327 "Commission Calculation Header"
         field(12; "Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup (Agent.Description WHERE(Code = FIELD("Agent No.")));
+            CalcFormula = Lookup(Agent.Description WHERE(Code = FIELD("Agent No.")));
             Caption = 'Agent Name';
             Description = 'Flow';
             Editable = false;
@@ -303,7 +303,7 @@ table 5079327 "Commission Calculation Header"
 
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum ("Commission Calculation Line"."Commission (Agent)" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Sum("Commission Calculation Line"."Commission (Agent)" WHERE("Document No." = FIELD("No."),
                                                                                         Indentation = CONST(1)));
             Caption = 'Commission (Agent)';
             Description = 'BEDAV SF 22.04.15';

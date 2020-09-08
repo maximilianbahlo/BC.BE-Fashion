@@ -622,7 +622,7 @@ codeunit 5079407 "Item Journal Line Functions"
             if not ItemJournalLine_PT."Phys. Inventory" then
                 // BEDAV SF 03.02.17 ...
                 if ItemJournalLine_PT."Entry Type" in [ItemJournalLine_PT."Entry Type"::Purchase] then
-                    //STATT: IF "Entry Type" IN ["Entry Type"::Purchase, "Entry Type"::"Positive Adjmt."]  THEN BEGIN
+                    //STATT: IF "Entry Type" IN ["Entry Type"::Purchase, "Entry Type"::"Positive Adjmt."]  then begin
                     // ... BEDAV SF 03.02.17
                     ItemVariant_LT.TestField("Blocked for Purchase", false);
         end;

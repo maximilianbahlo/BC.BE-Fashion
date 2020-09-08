@@ -15,8 +15,8 @@ codeunit 5079222 "Copy Item Mgt."
         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
     begin
         if CopyItemBuffer_PT."Copy fashion docs" then
-            FashionDocumentMgt_LC.CopyFashionDocuments(DATABASE::Item, SourceItem_PT."No.", '', '', '',
-                                            DATABASE::Item, TargetItem_PT."No.", '', '', '',
+            FashionDocumentMgt_LC.CopyFashionDocuments(Database::Item, SourceItem_PT."No.", '', '', '',
+                                            Database::Item, TargetItem_PT."No.", '', '', '',
                                             false, false);
     end;
 
@@ -34,7 +34,7 @@ codeunit 5079222 "Copy Item Mgt."
         if CopyItemBuffer_PT."Copy only colours" then begin
             ColoursAssigned_LT.Reset();
             ColoursAssigned_LT.SetRange("Item No.", SourceItem_PT."No.");
-            if ColoursAssigned_LT.FindSet(true, false) then begin
+            if ColoursAssigned_LT.FindSet(true, false) then
                 repeat
                     ColoursAssigned2_LT.Init();
                     ColoursAssigned2_LT.TransferFields(ColoursAssigned_LT);
@@ -43,7 +43,6 @@ codeunit 5079222 "Copy Item Mgt."
                         ColoursAssigned2_LT.validate("RGB Value");
                     ColoursAssigned2_LT.Insert();
                 until ColoursAssigned_LT.Next() = 0;
-            end;
         end;
     end;
 
@@ -58,7 +57,6 @@ codeunit 5079222 "Copy Item Mgt."
     var
         ItemVariant_LT: Record "Item Variant";
         ItemVariant2_LT: Record "Item Variant";
-        ItemVariantsFilter: Text[2048];
         NoVariantsSelErr: Label 'No item variants where selected.', Comment = '%1 %2';
     begin
         IsHandled := true;
@@ -80,14 +78,13 @@ codeunit 5079222 "Copy Item Mgt."
         if (CopyItemBuffer_PT."Copy selected variants") and (CopyItemBuffer_PT."Selected variants filter" <> '') then
             ItemVariant_LT.Setfilter(Code, CopyItemBuffer_PT."Selected variants filter");
 
-        if ItemVariant_LT.FindSet(true, false) then begin
+        if ItemVariant_LT.FindSet(true, false) then
             repeat
                 ItemVariant2_LT.Init();
                 ItemVariant2_LT.TransferFields(ItemVariant_LT);
                 ItemVariant2_LT."Item No." := ToItemNo;
                 ItemVariant2_LT.Insert();
             until ItemVariant_LT.Next() = 0;
-        end;
     end;
 
     /// <summary>
@@ -103,14 +100,13 @@ codeunit 5079222 "Copy Item Mgt."
     begin
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetRange("Item No.", FromItemNo);
-        if SizeRunsAssigned_LT.FindSet(true, false) then begin
+        if SizeRunsAssigned_LT.FindSet(true, false) then
             repeat
                 SizeRunsAssigned2_LT.Init();
                 SizeRunsAssigned2_LT.TransferFields(SizeRunsAssigned_LT);
                 SizeRunsAssigned2_LT."Item No." := ToItemNo;
                 SizeRunsAssigned2_LT.Insert();
-            UNTIL SizeRunsAssigned_LT.NEXT = 0;
-        end;
+            until SizeRunsAssigned_LT.Next() = 0;
     end;
 
     /// <summary>
@@ -146,7 +142,7 @@ codeunit 5079222 "Copy Item Mgt."
 
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetRange("Item No.", SourceItem_PT."No.");
-        if ItemVariant_LT.FindSet(true, false) then begin
+        if ItemVariant_LT.FindSet(true, false) then
             repeat
                 if CopyItemBuffer_PT."Sales Prices" then begin
                     SalesPrice.Reset();
@@ -182,7 +178,6 @@ codeunit 5079222 "Copy Item Mgt."
                         PurchLineDiscount.DeleteAll();
                 end;
             until ItemVariant_LT.Next() = 0;
-        end;
     end;
 
     /// <summary>

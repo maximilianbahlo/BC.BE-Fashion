@@ -151,7 +151,7 @@ codeunit 5407683 "Test Functions"
         "Const": Text;
         CountItem_L: Integer;
         ProcessFinishedMsg: Label 'Verarbeitung abgeschlossen.';
-        FormatTxt: Label '''<-%1T>''';
+        FormatTxt: Label '''<-%1T>''', Comment = '%1';
     begin
         CheckTestDatabase();
 
@@ -225,7 +225,7 @@ codeunit 5407683 "Test Functions"
         "Const": Text;
         GetItemVariant_L: Integer;
         NextLineNo_L: Integer;
-        FormatTxt: Label '''<+%1T>''';
+        FormatTxt: Label '''<+%1T>''', Comment = '%1';
     begin
         CheckTestDatabase();
 
@@ -340,7 +340,7 @@ codeunit 5407683 "Test Functions"
         I_L: Integer;
         l_L: Integer;
         FindCustomer_L: Integer;
-        FormatTxt: Label '''<+%1T>''';
+        FormatTxt: Label '''<+%1T>''', Comment = '%1';
     begin
         CheckTestDatabase();
 
@@ -425,7 +425,7 @@ codeunit 5407683 "Test Functions"
             SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
             SalesHeader_LT.SetRange("External Document No.", Versuch_P + 'Batch SammAuftrag ' + Format(WorkDate()));
             SalesHeader_LT.SetRange(Status, SalesHeader_LT.Status::Open);
-            //SalesHeader_LT.SETFILTER("Outstanding Order Qty. Item",'>%1',0);
+            //SalesHeader_LT.SetFilter("Outstanding Order Qty. Item",'>%1',0);
             SalesHeader_LT.FindSet();
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(SalesHeader_LT.Count(), 'Aufträge freigeben');
@@ -442,7 +442,7 @@ codeunit 5407683 "Test Functions"
             SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
             SalesHeader_LT.SetRange("External Document No.", Versuch_P + 'Batch SammAuftrag ' + Format(WorkDate()));
             SalesHeader_LT.SetRange(Status, SalesHeader_LT.Status::Released);
-            //!!SalesHeader_LT.SETFILTER("Outstanding Order Qty. Item",'>%1',0);
+            //!!SalesHeader_LT.SetFilter("Outstanding Order Qty. Item",'>%1',0);
             SalesHeader_LT.FindSet();
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(SalesHeader_LT.Count(), 'Aufträge buchen');
@@ -467,7 +467,7 @@ codeunit 5407683 "Test Functions"
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         "Const": Text;
         i_L: Integer;
-        FormatTxt: Label '''<-%1T>''';
+        FormatTxt: Label '''<-%1T>''', Comment = '%1';
     begin
 
         for i_L := 0 to 30 do begin

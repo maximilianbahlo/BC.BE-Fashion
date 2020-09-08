@@ -71,7 +71,7 @@ table 5407710 "EDI Export Handler"
         field(1001; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup ("EDI Error Codes Assigned"."Error Description" WHERE("Source Type" = CONST(5407710),
+            CalcFormula = Lookup("EDI Error Codes Assigned"."Error Description" WHERE("Source Type" = CONST(5407710),
                                                                                        "Source Line No." = FIELD("Entry No.")));
             Caption = 'Error Text';
             Editable = false;
@@ -111,10 +111,10 @@ table 5407710 "EDI Export Handler"
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', "Entry No.");
 
         // if "EDI Document Type" in ["EDI Document Type"::"OUT SLSRPT", "EDI Document Type"::"OUT INVRPT"] then begin
-        //  EDIExportHeader_LT.GET("Source No.");
+        //  EDIExportHeader_LT.Get("Source No.");
         //  EDIExportHeader_LT."EDI Export Entry Created" := FALSE;
         //  EDIExportHeader_LT."EDI Export Entry No." := 0;
-        //  EDIExportHeader_LT.MODIFY;
+        //  EDIExportHeader_LT.Modify();
         // end;
     end;
 

@@ -32,15 +32,15 @@ codeunit 5138640 "Purchase Stat. Entries Mgmt."
 
         // //### aktuellen Server abfragen:
         // ConnectionString_L := StrSubstNo('DRIVER={SQL Server};Server=%1;', PlanSetup_LT."SQL Server");
-        // //Server_LT.RESET;
-        // //Server_LT.SETRANGE("My Server",TRUE);
+        // //Server_LT.Reset();
+        // //Server_LT.SetRange("My Server",TRUE);
         // //Server_LT.FindFirst();
         // //ConnectionString_L := STRSUBSTNO('DRIVER={SQL Server};Server=%1;', Server_LT."Server Name");
 
         // //### aktuelle DB abfragen:
         // ConnectionString_L += StrSubstNo('Database=%1;', PlanSetup_LT."SQL Database");
-        // //Session_LT.RESET;
-        // //Session_LT.SETRANGE("My Session", TRUE);
+        // //Session_LT.Reset();
+        // //Session_LT.SetRange("My Session", TRUE);
         // //Session_LT.FindFirst();
         // //ConnectionString_L += STRSUBSTNO('Database=%1;', Session_LT."Database Name");
 

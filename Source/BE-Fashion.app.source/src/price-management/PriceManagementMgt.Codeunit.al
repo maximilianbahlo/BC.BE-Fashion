@@ -74,7 +74,7 @@ codeunit 5079252 "Price Management Mgt."
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         Notification_L: Notification;
         HideDialog_L: Boolean;
-        ItemVariantAlreadyIncludedInOtherDocumentErr: Label 'Item Variant %1 %2 is already included in Price Management %3 line %4.', Comment = '%1 %2';
+        ItemVariantAlreadyIncludedInOtherDocumentErr: Label 'Item Variant %1 %2 is already included in Price Management %3 line %4.', Comment = '%1 %2 %3 %4';
     begin
         // Insert a single price management detail line for an item variant
         // Check if item variant is already recorded in another document

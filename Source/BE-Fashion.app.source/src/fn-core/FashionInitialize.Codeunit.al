@@ -141,20 +141,20 @@ codeunit 5079200 "Fashion Initialize"
 
         //DAN 13.10.16
         // FashionSetup_GT."Main Ident Nos." := Text5079202_G;
-        // IF NOT NoSeries_LT.GET(Text5079202_G) THEN BEGIN
-        //  NoSeries_LT.INIT;
+        // if not NoSeries_LT.Get(Text5079202_G) then begin
+        //  NoSeries_LT.Init();
         //  NoSeries_LT.Code := Text5079202_G;
         //  NoSeries_LT.Description := Text5079207_G + ' ' + Text5079208_G;
         //  NoSeries_LT."Default Nos." :=TRUE;
         //  NoSeries_LT."Manual Nos." := TRUE;
-        //  NoSeries_LT.INSERT;
-        //  NoSeriesLine_LT.INIT;
+        //  NoSeries_LT.Insert();
+        //  NoSeriesLine_LT.Init();
         //  NoSeriesLine_LT."Series Code" := Text5079202_G;
         //  NoSeriesLine_LT."Line No." := 10000;
         //  NoSeriesLine_LT."Starting No." := '3000000';
         //  NoSeriesLine_LT."Increment-by No." := 1;
-        //  NoSeriesLine_LT.INSERT;
-        // END;
+        //  NoSeriesLine_LT.Insert();
+        // end;
 
         FashionSetup_GT."EAN Codes" := EANTxt;
         if not NoSeries_LT.Get(EANTxt) then begin

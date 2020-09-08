@@ -65,7 +65,7 @@ codeunit 5232714 "Picking Proposal Mgt."
         // Fashion WHS...
         /*
         // ...Fashion WHS
-        Location_LT.TESTFIELD("Directed Put-away and Pick",FALSE);
+        Location_LT.TestField("Directed Put-away and Pick",FALSE);
         
         // Fashion WHS...
         */
@@ -147,7 +147,7 @@ codeunit 5232714 "Picking Proposal Mgt."
         //Prüfung auskommentiert, da Lagerorte mit Stellplätzen und Zonen verwendet werden sollen
         // ...Fashion WHS
         
-        Location_LT.TESTFIELD("Directed Put-away and Pick",FALSE);
+        Location_LT.TestField("Directed Put-away and Pick",FALSE);
         
         // Fashion WHS...
         */
@@ -272,7 +272,7 @@ codeunit 5232714 "Picking Proposal Mgt."
                             PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
 
                     //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
-                    //DecimalBuffer_L := ROUND((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
+                    //DecimalBuffer_L := Round((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
                     DecimalBuffer_L := Round(SalesLine_PT."Amount (LCY)" / SalesLine_PT.Quantity);
                     //...BEDAV LT 17.03.16
 
@@ -493,7 +493,7 @@ codeunit 5232714 "Picking Proposal Mgt."
                 SalesLine_LT.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.",
                   PickingProposalLine_LT."Source Line No.");
 
-                IF Location_LT.GET(SalesLine_LT."Location Code") THEN
+                IF Location_LT.Get(SalesLine_LT."Location Code") THEN
                     Location_LT.TestField("Require Shipment");
 
                 WhseShpmtLine_LT.Reset();
@@ -793,7 +793,7 @@ codeunit 5232714 "Picking Proposal Mgt."
         WhseShpmtHeader_PT.SetRange("Shipping Agent Service Code", SalesHeader_LT."Shipping Agent Service Code");
 
         //BEDAV LT 17.04.15...
-        //WhseShpmtHeader_PT.SETRANGE("Shipment Date",SalesLine_PT."Shipment Date");
+        //WhseShpmtHeader_PT.SetRange("Shipment Date",SalesLine_PT."Shipment Date");
         if SalesLine_PT."Shipment Date" > WorkDate() then
             WhseShpmtHeader_PT.SetRange("Shipment Date", SalesLine_PT."Shipment Date")
         else
@@ -1105,7 +1105,7 @@ codeunit 5232714 "Picking Proposal Mgt."
                 PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
 
         //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
-        //DecimalBuffer_L := ROUND((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
+        //DecimalBuffer_L := Round((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
         DecimalBuffer_L := Round(SalesLine_PT."Amount (LCY)" / SalesLine_PT.Quantity);
         //...BEDAV LT 17.03.16
 
@@ -1297,7 +1297,7 @@ codeunit 5232714 "Picking Proposal Mgt."
         // IF PickingProposalHeader_PT."Allocation sequence" =
         // PickingProposalHeader_PT."Allocation sequence"::"2"
         // THEN
-        //  PickingProposalPreselection_LT.SETCURRENTKEY("Document No.","Max. Shipment Amount (LCY)");
+        //  PickingProposalPreselection_LT.SetCurrentKey("Document No.","Max. Shipment Amount (LCY)");
         // ...beterna CLI 07.05.2020
 
         PickingProposalPreselection_LT.Ascending(false);
@@ -1917,13 +1917,13 @@ codeunit 5232714 "Picking Proposal Mgt."
         if WhseShpmtHeaderTemp_LTT.FindFirst() then begin
             if ShowWhseShipments_P then begin
                 //BEDAV LT 29.02.16 wenn ShowWhseShipments_P dann WA´s ohne Rückfrage anzeigen, da sonst Sperren entstehen wenn Confirm nicht bestätigt wird
-                //IF CONFIRM(STRSUBSTNO(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) THEN BEGIN
+                //IF Confirm(STRSUBSTNO(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) then begin
                 Clear(WhsShipHeader_LT);
                 WhsShipHeader_LT.SetRange("No.", WhseShpmtHeaderTemp_LTT."No.");
                 Clear(WarehouseShipment_LF);
                 WarehouseShipment_LF.SetTableView(WhsShipHeader_LT);
                 WarehouseShipment_LF.Run();
-                //END;
+                //end;
             end;
 
             PickingProposalHeader_LT.Get(PickingProposalHeader_LT."No.");
@@ -2078,7 +2078,7 @@ codeunit 5232714 "Picking Proposal Mgt."
                         PrepaymentAmountLCY_L := SalesLine_LT."Prepmt. Line Amount";
 
                 //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
-                //DecimalBuffer_L := ROUND((SalesLine_LT."Amount (LCY)" + PrepaymentAmountLCY_L)  / SalesLine_LT.Quantity);
+                //DecimalBuffer_L := Round((SalesLine_LT."Amount (LCY)" + PrepaymentAmountLCY_L)  / SalesLine_LT.Quantity);
                 DecimalBuffer_L := Round(SalesLine_LT."Amount (LCY)" / SalesLine_LT.Quantity);
                 //...BEDAV LT 17.03.16
 

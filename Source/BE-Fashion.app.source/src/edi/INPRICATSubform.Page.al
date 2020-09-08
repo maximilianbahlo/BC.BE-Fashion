@@ -649,8 +649,8 @@ page 5079451 "IN PRICAT Subform"
 
                         /*statt:
                         // BEDAV OL CZ 03.12.14
-                        CurrPage.SETSELECTIONFILTER(INPRICATLine_LT);
-                        IF NOT INPRICATLine_LT.ISEMPTY THEN
+                        CurrPage.SetSelectionFilter(INPRICATLine_LT);
+                        if not INPRICATLine_LT.IsEmpty() THEN
                           INPRICATLine_LT.MODIFYALL("No Process",TRUE);
                         */
                         // ... beterna BL 10.05.2017
@@ -676,8 +676,8 @@ page 5079451 "IN PRICAT Subform"
 
                         /*statt:
                         // BEDAV OL CZ 03.12.14
-                        CurrPage.SETSELECTIONFILTER(INPRICATLine_LT);
-                        IF NOT INPRICATLine_LT.ISEMPTY THEN
+                        CurrPage.SetSelectionFilter(INPRICATLine_LT);
+                        if not INPRICATLine_LT.IsEmpty() THEN
                           INPRICATLine_LT.MODIFYALL("No Process",FALSE);
                         */
                         // ... beterna BL 10.05.2017

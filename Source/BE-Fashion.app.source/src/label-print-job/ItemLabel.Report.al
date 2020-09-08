@@ -156,11 +156,9 @@ report 5079340 "Item Label"
         if CurrencyCode_P = '' then begin
             GeneralLedgerSetup_LT.Get();
             CurrencySymbol_L := GeneralLedgerSetup_LT."Local Currency Symbol";
-        end else begin
+        end else
             if Currency_LT.Get(CurrencyCode_P) then
                 CurrencySymbol_L := Currency_LT.Symbol;
-        end;
-
 
         if Price_P <> 0 then
             if CurrencySymbol_L <> '' then

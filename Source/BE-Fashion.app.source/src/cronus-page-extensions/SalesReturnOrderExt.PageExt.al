@@ -145,6 +145,7 @@ pageextension 5079207 "Sales Return Order Ext" extends "Sales Return Order"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Return Reason Description.';
+                    Caption = 'Return Reason Description';
                     Editable = false;
                 }
                 group(Information)

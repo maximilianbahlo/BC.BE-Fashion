@@ -213,7 +213,6 @@ codeunit 5407796 C_90_PurchPost_EH
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforeSendICDocument', '', false, false)]
     local procedure OnBeforeSendICDocument_FN(var PurchHeader: Record "Purchase Header"; var ModifyHeader: Boolean; var IsHandled: Boolean)
     var
-        PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
         PurchPostICPostingFunct_LC: Codeunit "Purch.-Post IC Posting Funct.";
     begin
         // [intercompany] Cronus-Standard deaktivieren.
@@ -223,7 +222,6 @@ codeunit 5407796 C_90_PurchPost_EH
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforeUpdateHandledICInboxTransaction', '', false, false)]
     local procedure OnBeforeUpdateHandledICInboxTransaction_FN(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
-        PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
         PurchPostICPostingFunct_LC: Codeunit "Purch.-Post IC Posting Funct.";
     begin
         // [intercompany] Cronus-Standard deaktivieren.
@@ -233,7 +231,6 @@ codeunit 5407796 C_90_PurchPost_EH
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnCheckAndUpdateOnBeforeCalcInvDiscount', '', false, false)]
     local procedure OnCheckAndUpdateOnBeforeCalcInvDiscount_FN(var PurchaseHeader: Record "Purchase Header"; WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WhseReceive: Boolean; WhseShip: Boolean; var RefreshNeeded: Boolean)
     var
-        PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
         PurchPostICPostingFunct_LC: Codeunit "Purch.-Post IC Posting Funct.";
     begin
         // [intercompany] IC Prüfungen vor Buchung.

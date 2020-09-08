@@ -16,6 +16,7 @@ page 5079322 "Label Print Job Subpage"
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field("Item No."; "Item No.")
@@ -66,6 +67,7 @@ page 5079322 "Label Print Job Subpage"
                 field(EAN; EAN)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the EAN';
                 }
                 field("Location Code"; "Location Code")
                 {
@@ -126,6 +128,7 @@ page 5079322 "Label Print Job Subpage"
                     RunObject = Page "Label Print Job Tracking Lines";
                     RunPageLink = "Document No." = FIELD("Document No."),
                                   "Document Line No." = FIELD("Line No.");
+                    ToolTip = 'Item &Tracking Lines';
                 }
             }
         }

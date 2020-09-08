@@ -39,8 +39,8 @@ codeunit 5138641 "Scenario Mgt."
         Time2_L: Time;
         RandomFactor_L: Decimal;
         DimWithZeroLine_L: Code[20];
-        CreatingInventoryForScenarioLbl: Label 'Erstelle Bestände für Szenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
-        CreatingStatisticsEntriesForScenarioLbl: Label 'Erstelle Statistikposten für Szenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+        CreatingInventoryForScenarioLbl: Label 'Erstelle Bestände für Szenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
+        CreatingStatisticsEntriesForScenarioLbl: Label 'Erstelle Statistikposten für Szenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
         DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 besitzt aktive Zeilen mit Prozentanteil = 0.\Trotzdem fortfahren?', Comment = '%1';
         DeleteStatisticsEntriesQst: Label 'Alle Statistikposten löschen?';
         DeleteEntriesLbl: Label 'Delete Entries...';
@@ -584,7 +584,6 @@ codeunit 5138641 "Scenario Mgt."
             ScenarioDimLine_LT.SetRange("Dimension Code", Dimension_P);
             ScenarioDimLine_LT.SetRange(Active, true);
             if ScenarioDimLine_LT.FindSet() then
-
                 repeat
                     //### Übernehmen der Dimensionswerte (Datum, Fil. HWG) in Statistikposten:
                     SetPSEDimension(ScenarioDimension_LT, PSE_RT, ScenarioDimLine_LT.Code);

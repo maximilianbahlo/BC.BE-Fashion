@@ -1020,9 +1020,9 @@ page 5079373 "Purch. Line Matrix"
                         MatrixMgt_LC.SetPurchaseHeader(PurchaseHeader_GT); //BEDAV THK 17.12.15
                         MatrixMgt_LC.DisbandMatrixIntoPurchaseLine(Rec,PurchaseLine_GT);
                         */
-                        //MatrixBufferTemp_GTT.RESET; //ML FD 16.01.13
-                        //MatrixBufferTemp_GTT.DELETEALL; //ML FD 16.01.13
-                        //CurrPage.EDITABLE(FALSE); //ML FD 16.01.13
+                        //MatrixBufferTemp_GTT.Reset(); //ML FD 16.01.13
+                        //MatrixBufferTemp_GTT.DeleteAll(); //ML FD 16.01.13
+                        //CurrPage.EDITABLE(false); //ML FD 16.01.13
                         CurrPage.Close();
 
                     end;
@@ -1765,7 +1765,7 @@ page 5079373 "Purch. Line Matrix"
                 ColourEntryBuffer_GTT.TransferFields(ColoursAssigned_LT);
 
                 ColourEntryBuffer_GTT.Validate("Statistic Colour Code", ColoursAssigned_LT."Statistic Colour Code"); // BEDAV THK 29.12.15
-                                                                                                                     //ColourEntryBuffer_GTT.VALIDATE("Statistic Colour Code");  // BEDAV USC 16.10.15                   // BEDAV THK 29.12.15
+                                                                                                                     //ColourEntryBuffer_GTT.Validate("Statistic Colour Code");  // BEDAV USC 16.10.15                   // BEDAV THK 29.12.15
                 ColourEntryBuffer_GTT."Colour Description" := ColoursAssigned_LT."Colour Description";
 
                 // BEDAV THK 30.12.15...
@@ -1799,7 +1799,7 @@ page 5079373 "Purch. Line Matrix"
         PurchLine_LT.SetRange("Document No.", PurchaseLine_GT."Document No.");
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetRange("No.", PurchaseLine_GT."No.");
-        //PurchLine_LT.SETFILTER("Variant Code",'<>%1',''); // BEDAV THK 22.01.16
+        //PurchLine_LT.SetFilter("Variant Code",'<>%1',''); // BEDAV THK 22.01.16
         exit(not PurchLine_LT.IsEmpty());
     end;
 

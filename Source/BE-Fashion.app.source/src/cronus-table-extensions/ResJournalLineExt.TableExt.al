@@ -29,7 +29,7 @@ tableextension 5232693 "Res. Journal Line Ext" extends "Res. Journal Line"
 
                 Res_LT.Get("Resource No.");
                 // beterna CLI 08.10.18 ...
-                // statt:  VATPostingSetup_LT.GET(Res."VAT Bus. Posting Gr. (Price)",Res."VAT Prod. Posting Group");
+                // statt:  VATPostingSetup_LT.Get(Res."VAT Bus. Posting Gr. (Price)",Res."VAT Prod. Posting Group");
                 TestField("VAT Bus. Posting Gr. (Price)");
                 VATPostingSetup_LT.Get("VAT Bus. Posting Gr. (Price)", Res_LT."VAT Prod. Posting Group");
                 // ... beterna CLI 08.10.18

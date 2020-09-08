@@ -39,13 +39,13 @@ table 5407557 "Webshop Properties Assigned"
         field(5; "Destination Type"; Integer)
         {
             DataClassification = CustomerContent;
-            Caption = 'Source Type';
+            Caption = 'Dest. Type';
             Editable = false;
         }
         field(6; "Destination Code 1"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Source Code 1';
+            Caption = 'Dest. Code 1';
             TableRelation = IF ("Destination Type" = CONST(6)) "Customer Price Group".Code
             ELSE
             IF ("Destination Type" = CONST(5138719)) "Attachment Type".Code
@@ -61,12 +61,12 @@ table 5407557 "Webshop Properties Assigned"
         field(7; "Destination Code 2"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Source Code 2';
+            Caption = 'Dest. Code 2';
         }
         field(8; "Destination Code 3"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Source Code 3';
+            Caption = 'Dest. Code 3';
         }
         field(1000; "Destination Type Description"; Text[50])
         {

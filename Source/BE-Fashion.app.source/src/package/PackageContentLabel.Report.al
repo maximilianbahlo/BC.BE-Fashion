@@ -192,7 +192,6 @@ report 5079415 "Package Content Label"
             var
                 Location_LT: Record Location;
                 FormatAddr_LC: Codeunit "Format Address Functions";
-                CreateVariants_LC: Codeunit "Create Variants and more";
                 Language_LC: Codeunit Language;
                 BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
                 OutStream_L: OutStream;
@@ -216,12 +215,12 @@ report 5079415 "Package Content Label"
                 FillTempPackageLines(TempPackageLine_GTT, "No.");
 
                 // beterna OW 01.07.20 ...
-                TempBarcodeTenantMedia_GTT.RESET;
-                TempBarcodeTenantMedia_GTT.DELETEALL;
-                CLEAR(BarcodeScanMgt_LC);
+                TempBarcodeTenantMedia_GTT.Reset();
+                TempBarcodeTenantMedia_GTT.DeleteAll();
+                Clear(BarcodeScanMgt_LC);
                 BarcodeScanMgt_LC.Generate128BarcodeFromStringToTempBlob(BarcodeTempBlob_GC,
                                                                          "No.",
-                                                                         FALSE,
+                                                                         false,
                                                                          1200, //Width
                                                                          300 //Height
                                                                         );

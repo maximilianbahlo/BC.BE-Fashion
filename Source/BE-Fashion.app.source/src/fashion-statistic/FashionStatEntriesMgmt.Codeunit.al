@@ -164,12 +164,12 @@ codeunit 5138632 "Fashion Stat. Entries Mgmt."
         if Item_LT.Get(ValueEntry_PT."Item No.") then begin
 
             FSE_RTT.SetRange("Posting Date", CalcDate('<-CM>', ValueEntry_PT."Posting Date"));   //### auf Monatsersten
-                                                                                                 //FSE_RTT.SETRANGE("Item No.", ValueEntry_PT."Item No.");
+                                                                                                 //FSE_RTT.SetRange("Item No.", ValueEntry_PT."Item No.");
             FSE_RTT.SetRange("Location Code", ValueEntry_PT."Location Code");
             FSE_RTT.SetRange("Item Category Code", Item_LT."Item Category Code");
             FSE_RTT.SetRange("Vendor No.", Item_LT."Vendor No.");
             FSE_RTT.SetRange(Brand, Item_LT.Brand);
-            //FSE_RTT.SETRANGE(Season, Season);
+            //FSE_RTT.SetRange(Season, Season);
 
 
             FSE_RTT.LockTable();
@@ -203,7 +203,7 @@ codeunit 5138632 "Fashion Stat. Entries Mgmt."
                         //### Einkauf VK:
                         // FSE_RTT."P Inventory Value Sales" := FSE_RTT."P Inventory Value Sales" + //ValueEntry_PT."Inventory Value Sales (LCY)";
                         //                                     (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
-                        FSE_RTT."P Inventory Value Sales" := FSE_RTT."P Inventory Value Sales" + 
+                        FSE_RTT."P Inventory Value Sales" := FSE_RTT."P Inventory Value Sales" +
                                                             (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
                     end;
 
@@ -235,7 +235,7 @@ codeunit 5138632 "Fashion Stat. Entries Mgmt."
                         //### Umsatz VK (?)
                         // FSE_RTT."S Inventory Value Sales" := FSE_RTT."S Inventory Value Sales" + //ValueEntry_PT."Inventory Value Sales (LCY)";
                         //                                      (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
-                        FSE_RTT."S Inventory Value Sales" := FSE_RTT."S Inventory Value Sales" + 
+                        FSE_RTT."S Inventory Value Sales" := FSE_RTT."S Inventory Value Sales" +
                                                              (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
                     end;
 
@@ -261,7 +261,7 @@ codeunit 5138632 "Fashion Stat. Entries Mgmt."
                         FSE_RTT."A Cost Amount" := FSE_RTT."A Cost Amount" + ValueEntry_PT."Cost Amount (LCY)";
                         // FSE_RTT."A Inventory Value Sales" := FSE_RTT."A Inventory Value Sales" + //ValueEntry_PT."Inventory Value Sales (LCY)";
                         //                                      (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
-                        FSE_RTT."A Inventory Value Sales" := FSE_RTT."A Inventory Value Sales" + 
+                        FSE_RTT."A Inventory Value Sales" := FSE_RTT."A Inventory Value Sales" +
                                                              (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
                     end;
 
@@ -272,7 +272,7 @@ codeunit 5138632 "Fashion Stat. Entries Mgmt."
                         FSE_RTT."T Cost Amount" := FSE_RTT."T Cost Amount" + ValueEntry_PT."Cost Amount (LCY)";
                         // FSE_RTT."T Inventory Value Sales" := FSE_RTT."T Inventory Value Sales" + //ValueEntry_PT."Inventory Value Sales (LCY)";
                         //                                      (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
-                        FSE_RTT."T Inventory Value Sales" := FSE_RTT."T Inventory Value Sales" + 
+                        FSE_RTT."T Inventory Value Sales" := FSE_RTT."T Inventory Value Sales" +
                                                              (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
                     end;
             end;
@@ -280,7 +280,7 @@ codeunit 5138632 "Fashion Stat. Entries Mgmt."
             FSE_RTT."I Quantity" := FSE_RTT."I Quantity" + ValueEntry_PT."Item Ledger Entry Quantity";
             // FSE_RTT."I Inventory Value Sales" := FSE_RTT."I Inventory Value Sales" + //ValueEntry_PT."Inventory Value Sales (LCY)";
             //                                      (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
-            FSE_RTT."I Inventory Value Sales" := FSE_RTT."I Inventory Value Sales" + 
+            FSE_RTT."I Inventory Value Sales" := FSE_RTT."I Inventory Value Sales" +
                                                  (ValueEntry_PT."Item Ledger Entry Quantity" * ValueEntry_PT."Gross Sales Price (LCY)");
             FSE_RTT."I Cost Amount" := FSE_RTT."I Cost Amount" + ValueEntry_PT."Cost Amount (LCY)";
             FSE_RTT.Modify();
@@ -305,7 +305,7 @@ codeunit 5138632 "Fashion Stat. Entries Mgmt."
             FSE_LT.SetCurrentKey("Location Code", "Item Category Code", "Vendor No.", Brand, "Posting Date");
 
             repeat
-                //FSE_LT.SETRANGE("Item No.", FSE_PTT."Item No.");
+                //FSE_LT.SetRange("Item No.", FSE_PTT."Item No.");
                 FSE_LT.SetRange("Location Code", FSE_PTT."Location Code");
                 FSE_LT.SetRange("Posting Date", FSE_PTT."Posting Date");
                 FSE_LT.SetRange("Item Category Code", FSE_PTT."Item Category Code");

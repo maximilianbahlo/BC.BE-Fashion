@@ -18,6 +18,7 @@ page 5407736 "Test DB Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'Whse. Receipt';
+                        Tooltip = 'Whse. Receipt';
 
                         trigger OnAction()
                         begin
@@ -36,6 +37,7 @@ page 5407736 "Test DB Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'Aufträge erstellen';
+                        Tooltip = 'Aufträge erstellen';
 
                         trigger OnAction()
                         begin
@@ -46,6 +48,7 @@ page 5407736 "Test DB Activities"
                     // {
                     //    ApplicationArea = All;
                     //     Caption = 'WEB Auftrag';
+                    // Tooltip = 'WEB Auftrag';
                     //     // RunObject = Page Page5407820;
                     // }
                 }
@@ -60,6 +63,7 @@ page 5407736 "Test DB Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'Bestand / Abverkäufe buchen';
+                        Tooltip = 'Bestand / Abverkäufe buchen';
 
                         trigger OnAction()
                         begin

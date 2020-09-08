@@ -818,8 +818,8 @@ page 5079368 "Transfer Line Matrix"
                         /*
                         MatrixMgt_LC.DisbandMatrixIntoTransferLine(MatrixBufferTemp_GTT,TransferLine_GT);
                         
-                        MatrixBufferTemp_GTT.RESET;
-                        MatrixBufferTemp_GTT.DELETEALL;
+                        MatrixBufferTemp_GTT.Reset();
+                        MatrixBufferTemp_GTT.DeleteAll();
                         */
                         CurrPage.Close();
 

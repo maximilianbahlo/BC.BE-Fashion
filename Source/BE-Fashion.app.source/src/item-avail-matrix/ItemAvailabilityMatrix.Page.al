@@ -23,6 +23,7 @@ page 5232545 "Item Availability Matrix"
                 {
                     ApplicationArea = All;
                     Caption = 'Item No. Filter';
+                    ToolTip = 'Specifies the Item No. Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -45,6 +46,7 @@ page 5232545 "Item Availability Matrix"
                 {
                     ApplicationArea = All;
                     Caption = 'Item No. 2 Filter';
+                    ToolTip = 'Specifies the Item No. 2 Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -67,6 +69,7 @@ page 5232545 "Item Availability Matrix"
                 {
                     ApplicationArea = All;
                     Caption = 'Colour Filter';
+                    ToolTip = 'Specifies the Colour Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -98,6 +101,7 @@ page 5232545 "Item Availability Matrix"
                 {
                     ApplicationArea = All;
                     Caption = 'Size Run Filter';
+                    ToolTip = 'Specifies the Size Run Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -132,6 +136,7 @@ page 5232545 "Item Availability Matrix"
                     ApplicationArea = All;
                     Caption = 'Location Code';
                     TableRelation = Location;
+                    ToolTip = 'Specifies the Location Code.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -154,6 +159,7 @@ page 5232545 "Item Availability Matrix"
                 {
                     ApplicationArea = All;
                     Caption = 'All colours (else act. colour season)';
+                    ToolTip = 'Specifies all colours (else act. colour season).';
 
                     trigger OnValidate()
                     begin
@@ -168,48 +174,68 @@ page 5232545 "Item Availability Matrix"
                 field("Loc. Code"; "Location Code")
                 {
                     ApplicationArea = All;
+                    Caption = 'Location Code';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Item No."; "Item No.")
                 {
                     ApplicationArea = All;
+                    Caption = 'Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; "Item Description")
                 {
                     ApplicationArea = All;
+                    Caption = 'Item Description';
+                    ToolTip = 'Specifies the Item Description.';
                 }
                 field(Colour; Colour)
                 {
                     ApplicationArea = All;
+                    Caption = 'Colour';
+                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; "Colour Description")
                 {
                     ApplicationArea = All;
+                    Caption = 'Colour Description';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; "Size Run")
                 {
                     ApplicationArea = All;
+                    Caption = 'Size Run';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(DateCol; Date)
                 {
                     ApplicationArea = All;
                     Editable = false;
+                    ToolTip = 'Specifies the Date.';
+
                 }
                 field(WeekCol; Week_G)
                 {
                     ApplicationArea = All;
                     Caption = 'Week';
+                    ToolTip = 'Specifies the Week.';
+
                 }
                 field(Text; Text)
                 {
                     ApplicationArea = All;
+                    Caption = 'Text';
                     Editable = false;
+                    ToolTip = 'Specifies the Text.';
                 }
                 field("Total Quantity"; "Total Quantity")
                 {
                     ApplicationArea = All;
                     BlankZero = true;
+                    Caption = 'Total Quantity';
                     Style = Attention;
                     StyleExpr = TotalQuantityAttention_G;
+                    ToolTip = 'Specifies the Total Quantity.';
                 }
                 field("Field 1"; "Field 1")
                 {
@@ -217,6 +243,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[1];
                     Style = Attention;
                     StyleExpr = FieldAttention1_G;
+                    ToolTip = 'Specifies the Field 1.';
                 }
                 field("Field 2"; "Field 2")
                 {
@@ -224,6 +251,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[2];
                     Style = Attention;
                     StyleExpr = FieldAttention2_G;
+                    ToolTip = 'Specifies the Field 2.';
                 }
                 field("Field 3"; "Field 3")
                 {
@@ -231,6 +259,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[3];
                     Style = Attention;
                     StyleExpr = FieldAttention3_G;
+                    ToolTip = 'Specifies the Field 3.';
                 }
                 field("Field 4"; "Field 4")
                 {
@@ -238,6 +267,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[4];
                     Style = Attention;
                     StyleExpr = FieldAttention4_G;
+                    ToolTip = 'Specifies the Field 4.';
                 }
                 field("Field 5"; "Field 5")
                 {
@@ -245,6 +275,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[5];
                     Style = Attention;
                     StyleExpr = FieldAttention5_G;
+                    ToolTip = 'Specifies the Field 5.';
                 }
                 field("Field 6"; "Field 6")
                 {
@@ -252,6 +283,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[6];
                     Style = Attention;
                     StyleExpr = FieldAttention6_G;
+                    ToolTip = 'Specifies the Field 6.';
                 }
                 field("Field 7"; "Field 7")
                 {
@@ -259,6 +291,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[7];
                     Style = Attention;
                     StyleExpr = FieldAttention7_G;
+                    ToolTip = 'Specifies the Field 7.';
                 }
                 field("Field 8"; "Field 8")
                 {
@@ -266,6 +299,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[8];
                     Style = Attention;
                     StyleExpr = FieldAttention8_G;
+                    ToolTip = 'Specifies the Field 8.';
                 }
                 field("Field 9"; "Field 9")
                 {
@@ -273,6 +307,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[9];
                     Style = Attention;
                     StyleExpr = FieldAttention9_G;
+                    ToolTip = 'Specifies the Field 9.';
                 }
                 field("Field 10"; "Field 10")
                 {
@@ -280,6 +315,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[10];
                     Style = Attention;
                     StyleExpr = FieldAttention10_G;
+                    ToolTip = 'Specifies the Field 10.';
                 }
                 field("Field 11"; "Field 11")
                 {
@@ -287,6 +323,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[11];
                     Style = Attention;
                     StyleExpr = FieldAttention11_G;
+                    ToolTip = 'Specifies the Field 11.';
                 }
                 field("Field 12"; "Field 12")
                 {
@@ -294,6 +331,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[12];
                     Style = Attention;
                     StyleExpr = FieldAttention12_G;
+                    ToolTip = 'Specifies the Field 12.';
                 }
                 field("Field 13"; "Field 13")
                 {
@@ -301,6 +339,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[13];
                     Style = Attention;
                     StyleExpr = FieldAttention13_G;
+                    ToolTip = 'Specifies the Field 13.';
                 }
                 field("Field 14"; "Field 14")
                 {
@@ -308,6 +347,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[14];
                     Style = Attention;
                     StyleExpr = FieldAttention14_G;
+                    ToolTip = 'Specifies the Field 14.';
                 }
                 field("Field 15"; "Field 15")
                 {
@@ -315,6 +355,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[15];
                     Style = Attention;
                     StyleExpr = FieldAttention15_G;
+                    ToolTip = 'Specifies the Field 15.';
                 }
                 field("Field 16"; "Field 16")
                 {
@@ -322,6 +363,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[16];
                     Style = Attention;
                     StyleExpr = FieldAttention16_G;
+                    ToolTip = 'Specifies the Field 16.';
                 }
                 field("Field 17"; "Field 17")
                 {
@@ -329,6 +371,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[17];
                     Style = Attention;
                     StyleExpr = FieldAttention17_G;
+                    ToolTip = 'Specifies the Field 17.';
                 }
                 field("Field 18"; "Field 18")
                 {
@@ -336,6 +379,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[18];
                     Style = Attention;
                     StyleExpr = FieldAttention18_G;
+                    ToolTip = 'Specifies the Field 18.';
                 }
                 field("Field 19"; "Field 19")
                 {
@@ -343,6 +387,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[19];
                     Style = Attention;
                     StyleExpr = FieldAttention19_G;
+                    ToolTip = 'Specifies the Field 19.';
                 }
                 field("Field 20"; "Field 20")
                 {
@@ -350,6 +395,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[20];
                     Style = Attention;
                     StyleExpr = FieldAttention20_G;
+                    ToolTip = 'Specifies the Field 20.';
                 }
                 field("Field 21"; "Field 21")
                 {
@@ -357,6 +403,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[21];
                     Style = Attention;
                     StyleExpr = FieldAttention21_G;
+                    ToolTip = 'Specifies the Field 21.';
                 }
                 field("Field 22"; "Field 22")
                 {
@@ -364,6 +411,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[22];
                     Style = Attention;
                     StyleExpr = FieldAttention22_G;
+                    ToolTip = 'Specifies the Field 22.';
                 }
                 field("Field 23"; "Field 23")
                 {
@@ -371,6 +419,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[23];
                     Style = Attention;
                     StyleExpr = FieldAttention23_G;
+                    ToolTip = 'Specifies the Field 23.';
                 }
                 field("Field 24"; "Field 24")
                 {
@@ -378,6 +427,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[24];
                     Style = Attention;
                     StyleExpr = FieldAttention24_G;
+                    ToolTip = 'Specifies the Field 24.';
                 }
                 field("Field 25"; "Field 25")
                 {
@@ -385,6 +435,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[25];
                     Style = Attention;
                     StyleExpr = FieldAttention25_G;
+                    ToolTip = 'Specifies the Field 25.';
                 }
                 field("Field 26"; "Field 26")
                 {
@@ -392,6 +443,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[26];
                     Style = Attention;
                     StyleExpr = FieldAttention26_G;
+                    ToolTip = 'Specifies the Field 26.';
                 }
                 field("Field 27"; "Field 27")
                 {
@@ -399,6 +451,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[27];
                     Style = Attention;
                     StyleExpr = FieldAttention27_G;
+                    ToolTip = 'Specifies the Field 27.';
                 }
                 field("Field 28"; "Field 28")
                 {
@@ -406,6 +459,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[28];
                     Style = Attention;
                     StyleExpr = FieldAttention28_G;
+                    ToolTip = 'Specifies the Field 28.';
                 }
                 field("Field 29"; "Field 29")
                 {
@@ -413,6 +467,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[29];
                     Style = Attention;
                     StyleExpr = FieldAttention29_G;
+                    ToolTip = 'Specifies the Field 29.';
                 }
                 field("Field 30"; "Field 30")
                 {
@@ -420,6 +475,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[30];
                     Style = Attention;
                     StyleExpr = FieldAttention30_G;
+                    ToolTip = 'Specifies the Field 30.';
                 }
                 field("Field 31"; "Field 31")
                 {
@@ -427,6 +483,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[31];
                     Style = Attention;
                     StyleExpr = FieldAttention31_G;
+                    ToolTip = 'Specifies the Field 31.';
                 }
                 field("Field 32"; "Field 32")
                 {
@@ -434,6 +491,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[32];
                     Style = Attention;
                     StyleExpr = FieldAttention32_G;
+                    ToolTip = 'Specifies the Field 32.';
                 }
                 field("Field 33"; "Field 33")
                 {
@@ -441,6 +499,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[33];
                     Style = Attention;
                     StyleExpr = FieldAttention33_G;
+                    ToolTip = 'Specifies the Field 33.';
                 }
                 field("Field 34"; "Field 34")
                 {
@@ -448,6 +507,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[34];
                     Style = Attention;
                     StyleExpr = FieldAttention34_G;
+                    ToolTip = 'Specifies the Field 34.';
                 }
                 field("Field 35"; "Field 35")
                 {
@@ -455,6 +515,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[35];
                     Style = Attention;
                     StyleExpr = FieldAttention35_G;
+                    ToolTip = 'Specifies the Field 35.';
                 }
                 field("Field 36"; "Field 36")
                 {
@@ -462,6 +523,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[36];
                     Style = Attention;
                     StyleExpr = FieldAttention36_G;
+                    ToolTip = 'Specifies the Field 36.';
                 }
                 field("Field 37"; "Field 37")
                 {
@@ -469,6 +531,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[37];
                     Style = Attention;
                     StyleExpr = FieldAttention37_G;
+                    ToolTip = 'Specifies the Field 37.';
                 }
                 field("Field 38"; "Field 38")
                 {
@@ -476,6 +539,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[38];
                     Style = Attention;
                     StyleExpr = FieldAttention38_G;
+                    ToolTip = 'Specifies the Field 38.';
                 }
                 field("Field 39"; "Field 39")
                 {
@@ -483,6 +547,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[39];
                     Style = Attention;
                     StyleExpr = FieldAttention39_G;
+                    ToolTip = 'Specifies the Field 39.';
                 }
                 field("Field 40"; "Field 40")
                 {
@@ -490,6 +555,7 @@ page 5232545 "Item Availability Matrix"
                     CaptionClass = SizeCaption_G[40];
                     Style = Attention;
                     StyleExpr = FieldAttention40_G;
+                    ToolTip = 'Specifies the Field 40.';
                 }
             }
         }
@@ -536,6 +602,7 @@ page 5232545 "Item Availability Matrix"
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'F7';
+                    ToolTip = 'Calculate';
 
                     trigger OnAction()
                     begin
@@ -550,6 +617,7 @@ page 5232545 "Item Availability Matrix"
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
+                    ToolTip = 'Inventory Matrix';
 
                     trigger OnAction()
                     var

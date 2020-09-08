@@ -1243,7 +1243,7 @@ table 5138649 "Planning View"
             PlanView_LT.SetRange("Index 5", PlanView_PT."Index 5");
             PlanView_LT.SetRange("Index 6", PlanView_PT."Index 6");
             PlanView_LT.SetFilter(Date, '>%1', PlanView_PT.Date);
-            //PlanView_LT.SETRANGE("Line Type", PlanView_LT."Line Type"::Plan);
+            //PlanView_LT.SetRange("Line Type", PlanView_LT."Line Type"::Plan);
             //### alle nachfolgenden Datensätze der Datumsebene:
             if PlanView_LT.Find('-') then begin
                 //### Endbestände vom geänderten DS als Anfangsbestände übernehmen

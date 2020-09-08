@@ -174,24 +174,24 @@ page 5079338 Photos
         PDMSetup_LT.Get();
         PDMSetup_LT.TestField("Photo Path");
         /* USC...
-        IF PictureManagement_GC.CheckDir(PDMSetup_LT."Photo Path") THEN BEGIN
-          MARKEDONLY(TRUE);
-          IF FIND('-') THEN BEGIN
+        IF PictureManagement_GC.CheckDir(PDMSetup_LT."Photo Path") then begin
+          MarkedOnly(true);
+          IF FIND('-') then begin
             MaxC_L := Count();
             CurrC_L := 0;
             Window_L.OPEN(Text001_G);
             SetCounter();
             REPEAT
               CurrC_L += 1;
-              Window_L.UPDATE(1,ROUND(10000 / MaxC_L * CurrC_L,1));
+              Window_L.Update(1,ROUND(10000 / MaxC_L * CurrC_L,1));
               CntGlobGlob_G += 1;
               File.Rename(Path + Name,PDMSetup_LT."Photo Path" + ItemNo_G + '_' + VendItemNo_G + '_' +
-                                       OrderNo_G + '_' + FORMAT(CntGlobGlob_G,2,'<Integer,2><Filler Character,0>') + '.jpg');
-            UNTIL NEXT = 0;
-            Window_L.CLOSE;
+                                       OrderNo_G + '_' + Format(CntGlobGlob_G,2,'<Integer,2><Filler Character,0>') + '.jpg');
+            until NEXT = 0;
+            Window_L.Close();
           END ELSE
-            MESSAGE(Text011_G);
-          MARKEDONLY(FALSE);
+            Message(Text011_G);
+          MarkedOnly(false);
           FILTERGROUP(2);
           SETRANGE(Path,'c:\');
           IF FIND('-') THEN;
@@ -202,7 +202,7 @@ page 5079338 Photos
           IF FIND('-') THEN;
           FILTERGROUP(0);
         END ELSE
-          ERROR(Text010_G,PDMSetup_LT."Photo Path");
+          Error(Text010_G,PDMSetup_LT."Photo Path");
         */
 
     end;
@@ -238,39 +238,39 @@ page 5079338 Photos
         if AssignFromUserPath_G then
             UserSetup_GT.Get(UserId())
         /* USC...
-        IF PictureManagement_GC.CheckDir(UserSetup_GT."Photo Camera Path") THEN BEGIN
+        IF PictureManagement_GC.CheckDir(UserSetup_GT."Photo Camera Path") then begin
           FILTERGROUP(2);
           SETRANGE(Path,UserSetup_GT."Photo Camera Path");
           SETRANGE("Is a file",TRUE);
           SETFILTER(Name,'%1|%2','@' + '*.jpg','@' + '*.jpeg');
           IF FIND('-') THEN;
           FILTERGROUP(0);
-        END ELSE BEGIN
-          CurrPage.CLOSE;
-          MESSAGE(Text003_G);
-        END;
+        end else begin
+          CurrPage.Close();
+          Message(Text003_G);
+        end;
         */
         else begin
             PDMSetup_GT.Get();
             PDMSetup_GT.TestField("Photo Path");
             //     if ItemNo_G <> '' then begin
             //         /* USC ...
-            //         IF PictureManagement_GC.CheckDir(PDMSetup_GT."Photo Path") THEN BEGIN
+            //         IF PictureManagement_GC.CheckDir(PDMSetup_GT."Photo Path") then begin
             //           FILTERGROUP(2);
             //           SETRANGE(Path,PDMSetup_GT."Photo Path");
             //           SETRANGE("Is a file",TRUE);
             //           SETFILTER(Name,'%1|%2','@' + ItemNo_G + '*.jpg','@' + ItemNo_G + '*.jpeg');
             //           IF FIND('-') THEN;
             //           FILTERGROUP(0);
-            //         END ELSE BEGIN
-            //           CurrPage.CLOSE;
-            //           MESSAGE(Text010_G,PDMSetup_GT."Photo Path")
-            //         END;
+            //         end else begin
+            //           CurrPage.Close();
+            //           Message(Text010_G,PDMSetup_GT."Photo Path")
+            //         end;
             //         */
             //     end else
             //         if (VendItemNo_G <> '') and (OrderNo_G <> '') then begin
             //             /* USC...
-            //             IF PictureManagement_GC.CheckDir(PDMSetup_GT."Photo Path") THEN BEGIN
+            //             IF PictureManagement_GC.CheckDir(PDMSetup_GT."Photo Path") then begin
             //               FILTERGROUP(2);
             //               SETRANGE(Path,PDMSetup_GT."Photo Path");
             //               SETRANGE("Is a file",TRUE);
@@ -278,10 +278,10 @@ page 5079338 Photos
             //                                      '@_' + VendItemNo_G + '_' + OrderNo_G + '*.jpeg');
             //               IF FIND('-') THEN;
             //               FILTERGROUP(0);
-            //             END ELSE BEGIN
-            //               CurrPage.CLOSE;
-            //               MESSAGE(Text010_G,PDMSetup_GT."Photo Path")
-            //             END;
+            //             end else begin
+            //               CurrPage.Close();
+            //               Message(Text010_G,PDMSetup_GT."Photo Path")
+            //             end;
             //             */
             //         end;
         end;

@@ -16,10 +16,12 @@ page 5079324 "Prod. BOM Colour Variants Sub."
                 ShowCaption = false;
                 field("Colour Code"; "Colour Code")
                 {
+                    Tooltip = 'Specifies the value of the Colour Code field.';
                     ApplicationArea = All;
                 }
                 field(ColourValue; Picture)
                 {
+                    Tooltip = 'Specifies the value of the ColourValue field.';
                     ApplicationArea = All;
                     Caption = 'Farbe';
                     Style = Strong;
@@ -27,10 +29,12 @@ page 5079324 "Prod. BOM Colour Variants Sub."
                 }
                 field("Colour Description"; "Colour Description")
                 {
+                    Tooltip = 'Specifies the value of the Colour Description field.';
                     ApplicationArea = All;
                 }
                 field("Item Description"; "Item Description")
                 {
+                    Tooltip = 'Specifies the value of the Item Description field.';
                     ApplicationArea = All;
                 }
             }
@@ -49,6 +53,7 @@ page 5079324 "Prod. BOM Colour Variants Sub."
                 {
                     ApplicationArea = All;
                     Caption = 'Sizes &Consumption';
+                    Tooltip = 'Sizes &Consumption';
                     Image = ConsumptionJournal;
 
                     trigger OnAction()
@@ -69,6 +74,7 @@ page 5079324 "Prod. BOM Colour Variants Sub."
                 {
                     ApplicationArea = All;
                     Caption = '&Copy quantities to a colour';
+                    Tooltip = '&Copy quantities to a colour';
                     Image = CopyCostBudget;
 
                     trigger OnAction()
@@ -85,6 +91,7 @@ page 5079324 "Prod. BOM Colour Variants Sub."
                 {
                     ApplicationArea = All;
                     Caption = 'Copy quantities to &all colours';
+                    Tooltip = 'Copy quantities to &all colours';
                     Image = CopyCosttoGLBudget;
 
                     trigger OnAction()

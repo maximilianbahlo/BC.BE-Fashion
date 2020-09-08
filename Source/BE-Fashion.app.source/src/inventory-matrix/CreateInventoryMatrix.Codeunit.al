@@ -252,7 +252,7 @@ codeunit 5079330 "Create Inventory Matrix"
                     Count_L := Count_L + 1;
                     //FN ROP 12.06.18...
                     FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") - 1 + Count_L);
-                    //statt:FieldRef_L := RecRef_L.FIELD(29 + Count_L);
+                    //statt:FieldRef_L := RecRef_L.Field(29 + Count_L);
                     // ...FN ROP 12.06.18
 
                     FieldRef_L.Value(ItemVariant_LT.Code);
@@ -274,14 +274,14 @@ codeunit 5079330 "Create Inventory Matrix"
                     Count_L := Count_L + 1;
                     //FN ROP 12.06.18...
                     FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") - 1 + Count_L);
-                    //statt:FieldRef_L := RecRef_L.FIELD(29 + Count_L);
+                    //statt:FieldRef_L := RecRef_L.Field(29 + Count_L);
                     // ...FN ROP 12.06.18
 
                     FieldRef_L.Value(SizesAssigned_LT.Size);
                     Sizes_P[Count_L] := SizesAssigned_LT.Size;
                 //FN ROP 12.06.18...
                 until (SizesAssigned_LT.Next() = 0) or (Count_L = 40);
-                //statt:UNTIL (SizesAssigned_LT.Next() = 0) OR (Count_L = 20);
+                //statt:until (SizesAssigned_LT.Next() = 0) OR (Count_L = 20);
                 // ...FN ROP 12.06.18
                 RecRef_L.Modify();
             end;
@@ -1176,7 +1176,7 @@ codeunit 5079330 "Create Inventory Matrix"
 
             //FN ROP 12.06.18...
             ItemVariant_LT.SetRange(Code, Sizes_L[FieldNo_P - (InventoryMatrix_PT.FieldNo("Field 1") - 1)]);
-            //statt:ItemVariant_LT.SETRANGE(Code,Sizes_L[FieldNo_P - 29]);
+            //statt:ItemVariant_LT.SetRange(Code,Sizes_L[FieldNo_P - 29]);
             // ...FN ROP 12.06.18
 
         end else begin
@@ -1187,7 +1187,7 @@ codeunit 5079330 "Create Inventory Matrix"
 
             //FN ROP 12.06.18...
             ItemVariant_LT.SetRange(Size, Sizes_L[FieldNo_P - (InventoryMatrix_PT.FieldNo("Field 1") - 1)]);
-            //statt:ItemVariant_LT.SETRANGE(Size,Sizes_L[FieldNo_P - 29]);
+            //statt:ItemVariant_LT.SetRange(Size,Sizes_L[FieldNo_P - 29]);
             // ...FN ROP 12.06.18
 
             ItemVariant_LT.SetRange(Colour, InventoryMatrixRec_PT.Colour);
@@ -1215,7 +1215,7 @@ codeunit 5079330 "Create Inventory Matrix"
         CountItem_L: Integer;
         IndexItem_L: Integer;
         CopyKeepInStockQuantitiesQst: Label 'Would you like to copy the keep in stock quantities from item %1 to itemselection %2?', Comment = '%1 %2';
-        CopyFromItemLbl: Label 'Copy from item #1######## Colour #2###### Size #3###### Location #4######\';
+        CopyFromItemLbl: Label 'Copy from item #1######## Colour #2###### Size #3###### Location #4######\', Comment = '%1 %2 %3 %4';
         CopyToItemLbl: Label 'Copy to Item @5@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\';
         TotalLbl: Label 'Total               @6@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
         NotAllowedForDefaultItemsErr: Label 'Not allowed for Default Items.';
@@ -1406,20 +1406,20 @@ codeunit 5079330 "Create Inventory Matrix"
 
 
         /*
-        ItemLedgerEntry_LT.RESET;
-        ItemLedgerEntry_LT.SETCURRENTKEY("Item No.",Open);
-        ItemLedgerEntry_LT.SETRANGE("Item No.",ItemNo_P);
-        ItemLedgerEntry_LT.SETRANGE(Open,TRUE);
-        ItemLedgerEntry_LT.SETFILTER("Location Code",InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
+        ItemLedgerEntry_LT.Reset();
+        ItemLedgerEntry_LT.SetCurrentKey("Item No.",Open);
+        ItemLedgerEntry_LT.SetRange("Item No.",ItemNo_P);
+        ItemLedgerEntry_LT.SetRange(Open,TRUE);
+        ItemLedgerEntry_LT.SetFilter("Location Code",InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
         
         IF Colour_P <> '' THEN
-          ItemLedgerEntry_LT.SETRANGE(Colour,Colour_P);
+          ItemLedgerEntry_LT.SetRange(Colour,Colour_P);
         IF SizeRun_P <> '' THEN
-          ItemLedgerEntry_LT.SETRANGE("Size Run",SizeRun_P);
+          ItemLedgerEntry_LT.SetRange("Size Run",SizeRun_P);
         IF LocationCode_P <> '' THEN
-          ItemLedgerEntry_LT.SETRANGE("Location Code",LocationCode_P);
+          ItemLedgerEntry_LT.SetRange("Location Code",LocationCode_P);
         
-        EXIT(NOT ItemLedgerEntry_LT.ISEMPTY);
+        exit(NOT ItemLedgerEntry_LT.ISEMPTY);
         */
         // ... BEDAV FN BSF 09.07.2015
 

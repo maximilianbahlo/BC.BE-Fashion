@@ -107,7 +107,7 @@ codeunit 5232723 "Ship. Ag. Label PCH"
                                                                  SalSetup_LT,
                                                                  'REQUEST_' + MsgType_P,
                                                                  RequestText_L,
-                                                                 GetFileExt(SalSetup_LT),
+                                                                 GetFileExt(),
                                                                  SalHeader_GTT."Interface Type");
 
                 //SalMgt_LC.SetRequestHeaderValue(HeaderValue_LTT,'transfer-encoding','chunked');
@@ -170,11 +170,11 @@ codeunit 5232723 "Ship. Ag. Label PCH"
                 end;
             // 'ReadServiceGroups':
             // begin
-            //      SalLine_GTT.RESET;
-            //      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
-            //      SalLine_GTT.SETFILTER("Shipment Number",'<>%1',' ');
-            //      IF SalLine_GTT.ISEMPTY THEN
-            //        ERROR(Text001_L,MsgType_P,SalLine_GTT.FIELDCAPTION(SalLine_GTT."Shipment Number"));
+            //      SalLine_GTT.Reset();
+            //      SalLine_GTT.SetRange("Entry No.",SalHeader_GTT."Entry No.");
+            //      SalLine_GTT.SetFilter("Shipment Number",'<>%1',' ');
+            //      IF SalLine_GTT.IsEmpty() THEN
+            //        Error(Text001_L,MsgType_P,SalLine_GTT.FIELDCAPTION(SalLine_GTT."Shipment Number"));
             // end;
             'ReadBasicServices':
                 SalHeader_GTT.TestField("Shipping Agent Code");
@@ -202,7 +202,7 @@ codeunit 5232723 "Ship. Ag. Label PCH"
             'ReadBasicServices':
                 CreateRequest_ReadBasicServices(XmlBuffer_PTT, SalSetup_PT);
             'ReadAdditionalServices':
-                CreateRequest_ReadAdditionalServices(XmlBuffer_PTT, SalSetup_PT);
+                CreateRequest_ReadAdditionalServices(XmlBuffer_PTT);
             else
                 Error(UnknownMessageTypeErr, MsgType_P);
         end;
@@ -239,7 +239,7 @@ codeunit 5232723 "Ship. Ag. Label PCH"
 
     end;
 
-    local procedure CreateRequest_ReadAdditionalServices(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; SalSetup_PT: Record "Ship. Ag. Label Setup")
+    local procedure CreateRequest_ReadAdditionalServices(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary)
     begin
         StartNode(Buffer_PTT, 'soapenv:Envelope');
         SetAttrib(Buffer_PTT, 'xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"');
@@ -459,7 +459,7 @@ codeunit 5232723 "Ship. Ag. Label PCH"
                 LabelFileName_L := FileName_R;
         end;
 
-        FileName_R := FileName_R + '.' + GetFileExt(SalSetup_PT);
+        FileName_R := FileName_R + '.' + GetFileExt();
         TempFileName_L := TemporaryPath() + FileMgt_LC.GetFileName(FileName_R);
         File_L.WriteMode(true);
         File_L.TextMode(true);
@@ -560,15 +560,15 @@ codeunit 5232723 "Ship. Ag. Label PCH"
         SalSetup_PT.TestField("PCH Webservice User");
         SalSetup_PT.TestField("PCH Webservice Password");
         SalSetup_PT.TestField("PCH def. Pack. Weight");
-        // SalSetup_PT.TESTFIELD("PCH Label File Type");
-        // SalSetup_PT.TESTFIELD("PCH Label Size");
-        // SalSetup_PT.TESTFIELD("PCH Label Layout");
+        // SalSetup_PT.TestField("PCH Label File Type");
+        // SalSetup_PT.TestField("PCH Label Size");
+        // SalSetup_PT.TestField("PCH Label Layout");
 
         ShipAgLabelURL_LT.Get(SalSetup_PT."PCH Url");
         URL_P := ShipAgLabelURL_LT.URL;
     end;
 
-    local procedure GetFileExt(SalSetup_PT: Record "Ship. Ag. Label Setup"): Text
+    local procedure GetFileExt(): Text
     begin
         exit('xml');
     end;

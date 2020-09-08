@@ -16,14 +16,17 @@ page 5407555 "Webshop Activities"
                 Caption = 'Master Data';
                 field("No. of Item Release Errors"; "No. of Item Release Errors")
                 {
+                    Tooltip = 'Specifies the value of the No. of Item Release Errors field.';
                     ApplicationArea = All;
                 }
                 field("No. of open Webshop Changes"; "No. of open Webshop Changes")
                 {
+                    Tooltip = 'Specifies the value of the No. of open Webshop Changes field.';
                     ApplicationArea = All;
                 }
                 field("No.of Error Webshop Import Try"; "No.of Error Webshop Import Try")
                 {
+                    Tooltip = 'Specifies the value of the No.of Error Webshop Import Try field.';
                     ApplicationArea = All;
                 }
             }
@@ -32,16 +35,19 @@ page 5407555 "Webshop Activities"
                 Caption = 'Documents to process';
                 field("No. Webshop Orders to create"; "No. Webshop Orders to create")
                 {
+                    Tooltip = 'Specifies the value of the No. Webshop Orders to create field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
                 field("No. Webshop Res. to create"; "No. Webshop Res. to create")
                 {
+                    Tooltip = 'Specifies the value of the No. Webshop Res. to create field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
                 field("No. Webshop Returns to create"; "No. Webshop Returns to create")
                 {
+                    Tooltip = 'Specifies the value of the No. Webshop Returns to create field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
@@ -51,16 +57,19 @@ page 5407555 "Webshop Activities"
                 Caption = 'Documents';
                 field("No. of created Webshop Orders"; "No. of created Webshop Orders")
                 {
+                    Tooltip = 'Specifies the value of the No. of created Webshop Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents Archive";
                 }
                 field("No. of created Webshop Res."; "No. of created Webshop Res.")
                 {
+                    Tooltip = 'Specifies the value of the No. of created Webshop Res. field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents Archive";
                 }
                 field("No. of created Webshop Returns"; "No. of created Webshop Returns")
                 {
+                    Tooltip = 'Specifies the value of the No. of created Webshop Returns field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents Archive";
                 }
@@ -71,6 +80,7 @@ page 5407555 "Webshop Activities"
                     {
                         ApplicationArea = All;
                         Caption = 'Webshop Channel Statistic';
+                        Tooltip = 'Webshop Channel Statistic';
                         RunObject = Page "Sales per Channel an Period";
                     }
                 }
@@ -80,16 +90,19 @@ page 5407555 "Webshop Activities"
                 Caption = 'incorrect Documents';
                 field("No. of Errors Webshop Orders"; "No. of Errors Webshop Orders")
                 {
+                    Tooltip = 'Specifies the value of the No. of Errors Webshop Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
                 field("No. of Errors Webshop Res."; "No. of Errors Webshop Res.")
                 {
+                    Tooltip = 'Specifies the value of the No. of Errors Webshop Res. field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
                 field("No. of Errors Webshop Returns"; "No. of Errors Webshop Returns")
                 {
+                    Tooltip = 'Specifies the value of the No. of Errors Webshop Returns field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Webshop Documents";
                 }
@@ -99,10 +112,12 @@ page 5407555 "Webshop Activities"
                 Caption = 'Contact';
                 field("No. Webshop Contacts to create"; "No. Webshop Contacts to create")
                 {
+                    Tooltip = 'Specifies the value of the No. Webshop Contacts to create field.';
                     ApplicationArea = All;
                 }
                 field("No. of Errors Webshop Contacts"; "No. of Errors Webshop Contacts")
                 {
+                    Tooltip = 'Specifies the value of the No. of Errors Webshop Contacts field.';
                     ApplicationArea = All;
                 }
             }
@@ -117,8 +132,8 @@ page 5407555 "Webshop Activities"
             {
                 ApplicationArea = Basic, Suite;
                 Caption = 'Set Up Cues';
+                ToolTip = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Set up the cues (status tiles) related to the role.';
 
                 trigger OnAction()
                 var

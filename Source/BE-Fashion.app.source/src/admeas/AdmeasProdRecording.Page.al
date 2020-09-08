@@ -238,6 +238,7 @@ page 5407795 "Admeas. Prod. Recording"
     var
         ShowRef_L: Boolean;
     begin
+        ShowRef_L := false;
         if not ShowRef_L then
             ShowRef_L := true
         else

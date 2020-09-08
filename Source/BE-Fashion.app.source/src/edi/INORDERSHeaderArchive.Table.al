@@ -41,7 +41,7 @@ table 5407722 "IN ORDERS Header Archive"
         field(5; "Error Text"; Text[250])
         {
 
-            CalcFormula = Lookup ("EDI Error Codes Ass. Archive"."Error Description" WHERE("Source Type" = CONST(5079456),
+            CalcFormula = Lookup("EDI Error Codes Ass. Archive"."Error Description" WHERE("Source Type" = CONST(5079456),
                                                                                            "Source No." = FIELD("No."),
                                                                                            "Source Line No." = CONST(0),
                                                                                            "Version No." = FIELD("Version No.")));
@@ -148,7 +148,7 @@ table 5407722 "IN ORDERS Header Archive"
         field(109; "EDI Partner Description"; Text[50])
         {
 
-            CalcFormula = Lookup ("EDI Partner".Description WHERE(Code = FIELD("EDI Partner Code")));
+            CalcFormula = Lookup("EDI Partner".Description WHERE(Code = FIELD("EDI Partner Code")));
             Caption = 'EDI Partner Description';
             Description = 'BEDAV BL 05.04.2016';
             Editable = false;
@@ -417,14 +417,14 @@ table 5407722 "IN ORDERS Header Archive"
 
         /*statt:
         // BEDAV BL 13.02.2017 ...
-        INORDERSLineArchive_LT.RESET;
-        INORDERSLineArchive_LT.SETRANGE("Document No.","Document No.");
-        INORDERSLineArchive_LT.SETRANGE("Version No.","Version No.");
-        INORDERSLineArchive_LT.DELETEALL;
+        INORDERSLineArchive_LT.Reset();
+        INORDERSLineArchive_LT.SetRange("Document No.","Document No.");
+        INORDERSLineArchive_LT.SetRange("Version No.","Version No.");
+        INORDERSLineArchive_LT.DeleteAll();
         {statt:
-         INORDERSLine_LT.RESET;
-         INORDERSLine_LT.SETRANGE("Document No.","No.");
-         INORDERSLine_LT.DELETEALL;
+         INORDERSLine_LT.Reset();
+         INORDERSLine_LT.SetRange("Document No.","No.");
+         INORDERSLine_LT.DeleteAll();
         }
         // ... BEDAV BL 13.02.2017
         */

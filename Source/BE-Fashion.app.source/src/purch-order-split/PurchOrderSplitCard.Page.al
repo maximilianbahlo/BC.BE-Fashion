@@ -127,9 +127,9 @@ page 5407536 "Purch. Order Split Card"
                 trigger OnAction()
                 var
                     OrderSplitMgt_LC: Codeunit "Purch. Order Split Mgt.";
-                    SplitPurchOrderQst: Label 'Do you really want to split the purchase order %2?';
-                    PurchOrderGeneratedMsg: Label 'To purchase order %1 the purchase order %2 was generated.';
-                    NoSplitQtyInsertedErr: Label 'There were no split quantities inserted. ';
+                    SplitPurchOrderQst: Label 'Do you really want to split the purchase order %2?', Comment = '%2';
+                    PurchOrderGeneratedMsg: Label 'To purchase order %1 the purchase order %2 was generated.', Comment = '%1 %2';
+                    NoSplitQtyInsertedErr: Label 'There were no split quantities inserted.';
                 begin
                     TestField(Finished, false);
                     if not OrderSplitMgt_LC.CheckSplitQuantities(Rec) then

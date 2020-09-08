@@ -95,14 +95,14 @@ codeunit 5079261 "Order Correction Mgt."
                 OrderCorrectionLine_LT."Substitute Colour" := TempOrderCorrectionLine_LT."Substitute Colour";
                 OrderCorrectionLine_LT."Substitute Size Run" := TempOrderCorrectionLine_LT."Substitute Size Run";
 
-                ItemVariant2_LT.RESET;
-                ItemVariant2_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
-                ItemVariant2_LT.SETRANGE("Item No.",TempOrderCorrectionLine_LT."Substitute Item No.");
-                ItemVariant2_LT.SETRANGE("Size Run",TempOrderCorrectionLine_LT."Substitute Size Run");
-                ItemVariant2_LT.SETRANGE(Size,ItemVariant_LT.Size);
-                ItemVariant2_LT.SETRANGE(Colour,TempOrderCorrectionLine_LT.Colour);  // BEDAV USC 06.07.15 korrigiert
-                IF ItemVariant2_LT.FINDFIRST THEN
-                  OrderCorrectionLine_LT.VALIDATE("Substitute Size",ItemVariant2_LT.Size);
+                ItemVariant2_LT.Reset();
+                ItemVariant2_LT.SetCurrentKey("Item No.","Size Run",Size,Colour);
+                ItemVariant2_LT.SetRange("Item No.",TempOrderCorrectionLine_LT."Substitute Item No.");
+                ItemVariant2_LT.SetRange("Size Run",TempOrderCorrectionLine_LT."Substitute Size Run");
+                ItemVariant2_LT.SetRange(Size,ItemVariant_LT.Size);
+                ItemVariant2_LT.SetRange(Colour,TempOrderCorrectionLine_LT.Colour);  // BEDAV USC 06.07.15 korrigiert
+                IF ItemVariant2_LT.FindFirst() THEN
+                  OrderCorrectionLine_LT.Validate("Substitute Size",ItemVariant2_LT.Size);
                 */
                 //...beterna MTH 06.08.18
                 OrderCorrectionLine_LT.Insert(true);
@@ -122,7 +122,7 @@ codeunit 5079261 "Order Correction Mgt."
         Count2_L: Integer;
         a_L: Integer;
         QuantityToCancel_L: Decimal;
-        LineTxt: Label 'Line #1####### @2@@@@@@@@@@@@@@@@@@@@@@@';
+        LineTxt: Label 'Line #1####### @2@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
     begin
         CorrectionDocInfoBuffer_PT.DeleteAll();
 
@@ -414,7 +414,7 @@ codeunit 5079261 "Order Correction Mgt."
         QuestionText_L: Text[250];
         EntriesExisting_L: Boolean;
         PostCorrectionDocumentQst: Label 'Post Correction Document %1?', Comment = '%1';
-        DocumentLbl: Label 'Document #3########  #1######## @2@@@@@@@@@@@@@@@@@@';
+        DocumentLbl: Label 'Document #3########  #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1 %2 %3';
     begin
         if AskQuestion_P then begin
             /*
@@ -499,10 +499,10 @@ codeunit 5079261 "Order Correction Mgt."
         OrderCorrectionHeader_PT.Delete(true);
 
         /*
-        IF Print_P THEN BEGIN
+        IF Print_P then begin
           PostOrderCorrectionHeader_LT.SETRECFILTER;
-          PrintCorrectionDocument(PostOrderCorrectionHeader_LT,FALSE,TRUE);
-        END;
+          PrintCorrectionDocument(PostOrderCorrectionHeader_LT,false,TRUE);
+        end;
         */
 
     end;

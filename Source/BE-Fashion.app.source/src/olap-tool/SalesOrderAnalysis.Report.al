@@ -510,8 +510,8 @@ report 5407615 "Sales Order Analysis"
     trigger OnPostReport()
     begin
         //einkommentieren!!!!!!!!!!!!!!
-        //ResultsSalesOrderAnalysis_GT.SETRANGE("Request ID",ParamSalesOrderAnalysis_GT."Request ID");
-        //ResultsSalesOrderAnalysis_GT.DELETEALL;
+        //ResultsSalesOrderAnalysis_GT.SetRange("Request ID",ParamSalesOrderAnalysis_GT."Request ID");
+        //ResultsSalesOrderAnalysis_GT.DeleteAll();
         //einkommentieren!!!!!!!!!!!!!!
     end;
 

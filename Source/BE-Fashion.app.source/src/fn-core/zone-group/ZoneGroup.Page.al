@@ -15,14 +15,17 @@ page 5232656 "Zone Group"
                 field("Code"; Code)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Description)
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Zones assigned"; "No. of Zones assigned")
                 {
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the No. of Zones assigned.';
                 }
             }
         }
@@ -43,6 +46,7 @@ page 5232656 "Zone Group"
                 RunObject = Page "Zone Assigned";
                 RunPageLink = "Zone Group" = FIELD(Code);
                 RunPageView = SORTING("Zone Group", "Location Code");
+                ToolTip = 'Allocated Zones';
             }
         }
     }

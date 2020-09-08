@@ -783,10 +783,10 @@ codeunit 5079311 "Correction Mgt. Item"
             ReturnRecLine_LT.ModifyAll(Season, Item_LT.Season);
 
         /*
-        Window_G.UPDATE(2,PhysInvOrderLine_LT.TABLECAPTION);
-        PhysInvOrderLine_LT.RESET;
-        PhysInvOrderLine_LT.SETCURRENTKEY("Document No.","Item No.");
-        PhysInvOrderLine_LT.SETRANGE("Item No.",Item_LT."No.");
+        Window_G.Update(2,PhysInvOrderLine_LT.TABLECAPTION);
+        PhysInvOrderLine_LT.Reset();
+        PhysInvOrderLine_LT.SetCurrentKey("Document No.","Item No.");
+        PhysInvOrderLine_LT.SetRange("Item No.",Item_LT."No.");
         IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("vendor item no.") THEN
           PhysInvOrderLine_LT.MODIFYALL("vendor item no.",Item_LT."vendor item no.");
         IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
@@ -800,10 +800,10 @@ codeunit 5079311 "Correction Mgt. Item"
         IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
           PhysInvOrderLine_LT.MODIFYALL(Season,Item_LT.Season);
         
-        Window_G.UPDATE(2,PhysInvRecLine_LT.TABLECAPTION);
-        PhysInvRecLine_LT.RESET;
-        PhysInvRecLine_LT.SETCURRENTKEY("Order No.","Item No.");
-        PhysInvRecLine_LT.SETRANGE("Item No.",Item_LT."No.");
+        Window_G.Update(2,PhysInvRecLine_LT.TABLECAPTION);
+        PhysInvRecLine_LT.Reset();
+        PhysInvRecLine_LT.SetCurrentKey("Order No.","Item No.");
+        PhysInvRecLine_LT.SetRange("Item No.",Item_LT."No.");
         IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("vendor item no.") THEN
           PhysInvRecLine_LT.MODIFYALL("vendor item no.",Item_LT."vendor item no.");
         IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN

@@ -13,7 +13,6 @@ codeunit 5079445 "Whse.-Post Shipment Functions"
         WhseShptHeader_LT: Record "Warehouse Shipment Header";
         FashionSetup_LT: Record "Fashion Setup";
         CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
-        LabelPrintJobMgt_LC: Codeunit "Label Print Job Mgt.";
         WhseShipmentMustBeReleasedBeforePrintingErr: Label 'Warehouse Shipment ''%1'' must be released before posting.', Comment = '%1';
     begin
         // beterna SKe 10.05.2019
@@ -158,17 +157,13 @@ codeunit 5079445 "Whse.-Post Shipment Functions"
     var
         PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
-        WhseFreightCostMgt_LC: Codeunit "Whse. Freight Cost Mgt.";
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin
         // beterna SKe 10.05.2019
         // FN-Funktionalität nach WA-Buchung
 
-        // Geb. WA Nebenkosten
-        WhseFreightCostMgt_LC.CreatePostedWhseAdditionalCosts(WarehouseShipmentHeader_PT."No.", WarehouseShipmentHeader_PT."Shipping No."); // BEDAV SF 26.02.16
-
-        //  IF CreateInvoice_G THEN BEGIN
-        //    PostedWhseShpmtHeader_LT.GET(WhseShptHeader."Shipping No.");
+        //  IF CreateInvoice_G then begin
+        //    PostedWhseShpmtHeader_LT.Get(WhseShptHeader."Shipping No.");
         //    CreateInvoiceFromPstdWhseSh_FN(PostedWhseShpmtHeader_LT);
         //  END
 
@@ -226,10 +221,10 @@ codeunit 5079445 "Whse.-Post Shipment Functions"
 
     local procedure CheckPrintJobWhsShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
-        LabelPrintJobMgt_LC: Codeunit "Label Print Job Mgt.";
         Location_LT: Record Location;
-        DocNotFoundQst: Label 'No label print job found for warehouse shipment %1. Should the warehouse shipment be posted?';
-        DocNotFoundErr: Label 'No label print job found for warehouse shipment %1.';
+        LabelPrintJobMgt_LC: Codeunit "Label Print Job Mgt.";
+        DocNotFoundQst: Label 'No label print job found for warehouse shipment %1. Should the warehouse shipment be posted?', Comment = '%1';
+        DocNotFoundErr: Label 'No label print job found for warehouse shipment %1.', Comment = '%1';
     begin
         Location_LT.Reset();
         Location_LT.Get(WarehouseShipmentHeader_PT."Location Code");

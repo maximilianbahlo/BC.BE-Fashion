@@ -132,7 +132,7 @@ codeunit 5138722 "Phys. Invt. Record Header Func"
                 end;
         end;
 
-        //ColoursAssigned_LT.GET(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+        //ColoursAssigned_LT.Get(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
         ColoursAssigned_LT.Get(LastScanItemNo_P, LastScanColour_P);
         // ..beterna DAN 28.09.17
         LastScanColourText_P := ColoursAssigned_LT."Colour Description";

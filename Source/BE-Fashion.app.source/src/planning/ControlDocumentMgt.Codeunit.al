@@ -40,8 +40,8 @@ codeunit 5138635 "Control Document Mgt."
 
         //### wenn nicht gespeicherte Views existieren, dann Warnmeldung!
         //IF PlanDocMgmt_LC.ExistUnsavedLines(DocNo_P) THEN
-        //  IF NOT CONFIRM(Text002_L) THEN
-        //    EXIT;
+        //  if not Confirm(Text002_L) THEN
+        //    exit;
 
         //### wenn nicht aktuelle Views existieren, dann müssen diese zuvor erst noch aktualisiert werden!
         //PlanDocMgmt_LC.UpdateAllOldLines(DocNo_P);
@@ -222,7 +222,7 @@ codeunit 5138635 "Control Document Mgt."
                 RefCubeNew_LT."Last Month" := RefCube_LT."Last Month";
 
                 //### BEDAV ASH 141103... : gleiche Zeilennummer wie PlanCube verwenden!
-                //CLEAR(RefCubeNew_LT."Entry No.");
+                //Clear(RefCubeNew_LT."Entry No.");
                 PlanCube_LT.Reset();
                 PlanCube_LT.SetCurrentKey("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
                 PlanCube_LT.SetRange("Planning Document No.", NewDocNo_P);
@@ -300,8 +300,8 @@ codeunit 5138635 "Control Document Mgt."
 
         OTBEntry_LT.Reset();
         OTBEntry_LT.LockTable();
-        //OTBEntry_LT.SETCURRENTKEY(.....);
-        //OTBEntry_LT.SETRANGE("Purchaser Code", PlanDoc_PT."Purchaser Code");
+        //OTBEntry_LT.SetCurrentKey(.....);
+        //OTBEntry_LT.SetRange("Purchaser Code", PlanDoc_PT."Purchaser Code");
         OTBEntry_LT.SetRange(Season, PlanDoc_PT."Planning Season");
         OTBEntry_LT.SetRange("Financial Year", PlanDoc_PT."Financial Year");
 
@@ -886,7 +886,7 @@ codeunit 5138635 "Control Document Mgt."
             DateRef_LTT.SetRange("Planning Document No.", PlanDoc_PT."No.");
 
             //### Saison filtern:
-            //FashStatEntry_LT.SETFILTER(Season, SeasonFilter_L);
+            //FashStatEntry_LT.SetFilter(Season, SeasonFilter_L);
 
             PlanDocLevel_LT.Reset();
             PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
@@ -1048,14 +1048,14 @@ codeunit 5138635 "Control Document Mgt."
                 //###  - andere Monate: jeweils Start bis Ende des Monats
                 if CalcDate('<-CM>', WorkDate()) <= PlanDoc_PT."Start Date" then begin
                     if RefCube_LT."First Month" then
-                        //PurchStat_LT.SETRANGE("Expected Receipt Date", CALCDATE('<-6M>', PlanDoc_PT."Start Date"), CALCDATE('<+CM>', PlanDoc_PT."Start Date"));
+                        //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-6M>', PlanDoc_PT."Start Date"), CALCDATE('<+CM>', PlanDoc_PT."Start Date"));
                         Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER('
                                         + Format(CalcDate('<' + Format(PlanSetup_LT."Dateformula Outst. Orders") + '>', DateRef_LTT.Date)) + '..'
                                         + Format(CalcDate('<+CM>', DateRef_LTT.Date)) + ')'
                     else
-                        //PurchStat_LT.SETRANGE("Expected Receipt Date", CALCDATE('<-CM>', DateRef_LTT.Date), CALCDATE('<+CM>', DateRef_LTT.Date));
+                        //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-CM>', DateRef_LTT.Date), CALCDATE('<+CM>', DateRef_LTT.Date));
                         Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(DateRef_LTT.Date) + '..' + Format(CalcDate('<+CM>', DateRef_LTT.Date)) + ')';
-                    
+
                     //PurchStat_LT.CALCSUMS("Net Outstanding Amount (LCY)", "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)");
                     //RefCube_LT."Purch. Order Outst. Amt. Net." := PurchStat_LT."Net Outstanding Amount (LCY)";
                     //RefCube_LT."Purch. Order Outst. Amt." := PurchStat_LT."Outst. Gross Sales Amt. (LCY)";
@@ -1084,13 +1084,13 @@ codeunit 5138635 "Control Document Mgt."
                     end else begin
                         //### aktueller Monat:
                         if CalcDate('<-CM>', WorkDate()) = DateRef_LTT.Date then
-                            //PurchStat_LT.SETRANGE("Expected Receipt Date", CALCDATE('<-6M>', DateRef_LTT.Date), CALCDATE('<+CM>', DateRef_LTT.Date));
+                            //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-6M>', DateRef_LTT.Date), CALCDATE('<+CM>', DateRef_LTT.Date));
                             Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER('
                                             + Format(CalcDate('<' + Format(PlanSetup_LT."Dateformula Outst. Orders") + '>', DateRef_LTT.Date)) + '..'
                                             + Format(CalcDate('<+CM>', DateRef_LTT.Date)) + ')'
                         else
                             //### zukünftige Monate:
-                            //PurchStat_LT.SETRANGE("Expected Receipt Date", CALCDATE('<-CM>', DateRef_LTT.Date), CALCDATE('<+CM>', DateRef_LTT.Date));
+                            //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-CM>', DateRef_LTT.Date), CALCDATE('<+CM>', DateRef_LTT.Date));
                             Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(DateRef_LTT.Date) + '..' + Format(CalcDate('<+CM>', DateRef_LTT.Date)) + ')';
 
                         Filtertext_L := DelChr(Filtertext_L, '>', ',');
@@ -1121,7 +1121,7 @@ codeunit 5138635 "Control Document Mgt."
 
                 FieldRef_L := RecRef_L.Field(2);      //### Datum
 
-                //IF RefCube_LT."First Month" THEN BEGIN
+                //IF RefCube_LT."First Month" then begin
                 //### AB berechnen:
                 Filtertext_L := FilterWithoutDate_L;    //### Filter zurücksetzen
                 Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + '..' + Format(CalcDate('<-CM -1D>', DateRef_LTT.Date)) + ')';
@@ -1139,12 +1139,12 @@ codeunit 5138635 "Control Document Mgt."
                 FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Inventory Value (Cost)"));  //### EK Bestand
                 FieldRef_L.CalcField();
                 RefCube_LT."Actual Cost Init. Inv." := FieldRef_L.Value();
-                //END ELSE BEGIN
+                //end else begin
                 //### AB = EB Vormonat
                 //  RefCube_LT."Actual Qty. Init. Inv." := StartInvQty_L;
                 //  RefCube_LT."Actual Sales Init. Inv." := StartInvSales_L;
                 //  RefCube_LT."Actual Cost Init. Inv." := StartInvCost_L;
-                //END;
+                //end;
 
 
                 //### EB berechnen:
@@ -1202,7 +1202,6 @@ codeunit 5138635 "Control Document Mgt."
         PlanCube_LT.SetCurrentKey("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
         PlanCube_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
         if PlanCube_LT.FindSet(true, false) then
-
             repeat
                 //#######################################################################################
                 //### Vergangene Monate: Hochrechnungsfelder mit Ist-Werten füllen + Zeilen fixieren
@@ -1557,14 +1556,14 @@ codeunit 5138635 "Control Document Mgt."
 
         /*
         //### zum Testen: Ausgabe der temp. Tabelle
-        IF NOT CONFIRM ('TempLine_GTT.count: %1', TRUE, OTBStatLine_GTT.COUNT) THEN BEGIN
+        if not CONFIRM ('TempLine_GTT.count: %1', TRUE, OTBStatLine_GTT.COUNT) then begin
           msg := '';
-          IF OTBStatLine_GTT.FIND('-') THEN REPEAT
+          IF OTBStatLine_GTT.Find('-') THEN REPEAT
             msg := msg + '\' + OTBStatLine_GTT.Level1 + ' ' + OTBStatLine_GTT.Level2 + ' ';
-          UNTIL OTBStatLine_GTT.Next() = 0;
-          MESSAGE(msg);
-          EXIT;
-        END;
+          until OTBStatLine_GTT.Next() = 0;
+          Message(msg);
+          exit;
+        end;
         */
 
         PlanStat_LT.Reset();
@@ -1610,7 +1609,7 @@ codeunit 5138635 "Control Document Mgt."
                                 5079226:
                                     PlanStat_LT.SetRange(BrandFilter, Filtertext_P[i_L]);     //### Marke
                                                                                               //### Saison wird IMMER gefiltert!
-                                                                                              //5079230 : OTBBerechnung_LT.SETRANGE(Saisonfilter, Filtertext_G[i_L]);   //### Saison
+                                                                                              //5079230 : OTBBerechnung_LT.SetRange(Saisonfilter, Filtertext_G[i_L]);   //### Saison
                                 5079281:
                                     PlanStat_LT.SetRange(MainWGFilter, Filtertext_P[i_L]);    //### Hauptwarengruppe
                                 5138653:

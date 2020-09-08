@@ -23,7 +23,7 @@ codeunit 5407654 "Post Logistic Correction"
         CancelledByUserErr: Label 'Cancelled by user.';
         PostingDateDifferentToWorkDateQst: Label 'Attention: Posting Date %1 is different to WorkDate() %2.\Continue?', Comment = '%1 %2';
         PostInventoryCorrectionDocumentQst: Label 'Would you like to post the inventory correction document %1?', Comment = '%1';
-        NoPermissionToPostErr: Label 'User %1 has no permission to post correction documents.';
+        NoPermissionToPostErr: Label 'User %1 has no permission to post correction documents.', Comment = '%1';
     begin
         if not Confirm(StrSubstNo(PostInventoryCorrectionDocumentQst, LogisticCorrectionHeader_PT."No.")) then
             Error(CancelledByUserErr);

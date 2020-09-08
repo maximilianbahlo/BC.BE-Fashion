@@ -142,8 +142,9 @@ xmlport 5407545 "Dynamic Attribute Export"
                 field("Webshop Channel"; WebshopChannel_G)
                 {
                     ApplicationArea = All;
-                    Caption = 'Weshop Channel';
+                    Caption = 'Webshop Channel';
                     TableRelation = "Webshop Channel".Code;
+                    ToolTip = 'Specifies the Webshop Channel.';
                 }
             }
         }

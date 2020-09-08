@@ -11,7 +11,7 @@ codeunit 5407545 "Webshop Release Mgt."
     end;
 
     var
-        IsEmptyLbl: Label '%1 is empty.';
+        IsEmptyLbl: Label '%1 is empty.', Comment = '%1';
         NoItemVariantsMarkedForWebshopMsg: Label 'No Item Variants marked for Webshop.';
         ItemLongDescriptionLbl: Label 'Item Long Description';
         ItemShortDescriptionLbl: Label 'Item Short Description';

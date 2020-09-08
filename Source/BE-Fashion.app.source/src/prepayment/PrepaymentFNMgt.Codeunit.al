@@ -72,8 +72,8 @@ codeunit 5407527 "Prepayment FN Mgt."
             Print_L := Selection_L in [2];
         end;
 
-        //IF NOT CONFIRM(Text001_L,FALSE,SalesHeader_LT."Prepayment %",WarehouseShipmentHeader_PT."No.") THEN
-        //  EXIT;
+        //if not Confirm(Text001_L,false,SalesHeader_LT."Prepayment %",WarehouseShipmentHeader_PT."No.") THEN
+        //  exit;
 
         if SalesHeader_LT.Status <> SalesHeader_LT.Status::Open then begin
             ReleaseDocument_L := true;
@@ -165,7 +165,7 @@ codeunit 5407527 "Prepayment FN Mgt."
         // BEDAV DP 07.06.16..
         if ApprovalsMgmt_LC.PrePostApprovalCheckSales(SalesHeader_LT) then begin
             //statt
-            //IF ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) THEN BEGIN
+            //IF ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
             // ..BEDAV DP 07.06.16
             SalesHeader_LT."Prepayment for Whse.Shipm." := WarehouseShipmentHeader_PT."No.";
             SalesHeader_LT.Modify();
@@ -219,8 +219,8 @@ codeunit 5407527 "Prepayment FN Mgt."
             Print_L := Selection_L in [2];
         end;
 
-        //IF NOT CONFIRM(Text001_L,FALSE,SalesHeader_LT."Prepayment %",WarehouseShipmentHeader_PT."No.") THEN
-        //  EXIT;
+        //if not Confirm(Text001_L,false,SalesHeader_LT."Prepayment %",WarehouseShipmentHeader_PT."No.") THEN
+        //  exit;
 
         Window_L.Open(CreatingDocumentTxt);
 
@@ -231,7 +231,7 @@ codeunit 5407527 "Prepayment FN Mgt."
         // BEDAV DP 07.06.16..
         if ApprovalsMgmt_LC.PrePostApprovalCheckSales(SalesHeader_LT) then begin
             //statt
-            //IF ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) THEN BEGIN
+            //IF ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
             // ..BEDAV DP 07.06.16
             SalesHeader_LT."Prepayment for Whse.Shipm." := WarehouseShipmentHeader_PT."No.";
             SalesPostPrepayments_LC.CreditMemo(SalesHeader_LT);

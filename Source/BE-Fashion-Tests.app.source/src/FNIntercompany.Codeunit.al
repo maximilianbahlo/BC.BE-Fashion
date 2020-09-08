@@ -6,7 +6,7 @@ codeunit 92009 "FN Intercompany"
 
     trigger OnRun()
     begin
-        // [FEATURE] [Sales] [Invoice] [Credit Memo] [Purchase] [IC]
+        // [FEATURE] [Sales] [Invoice] [Credit Memo] [Purchase] [intercompany]
     end;
 
     var
@@ -31,7 +31,7 @@ codeunit 92009 "FN Intercompany"
         ICInboxTransaction_LT: Record "IC Inbox Transaction";
     begin
         // beterna SKe 17.06.2019
-        // [FEATURE] [Sales] [IC]
+        // [FEATURE] [Sales] [intercompany]
         // [SCENARIO] Anlage & Freigabe eines Verkaufsauftrags, Prüfung ob IC Inbox im Zielmandanten erstellt wird.
 
         // [GIVEN] FN Test Setup.
@@ -71,7 +71,7 @@ codeunit 92009 "FN Intercompany"
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
         // beterna SKe 17.06.2019
-        // [FEATURE] [Sales] [IC]
+        // [FEATURE] [Sales] [intercompany]
         // [SCENARIO] Anlage & Freigabe eines Verkaufsauftrags, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob EK-Bestellung erstellt wurde.
 
         // [GIVEN] FN Test Setup.
@@ -138,7 +138,7 @@ codeunit 92009 "FN Intercompany"
         NoOfSalesLines_L: Integer;
     begin
         // beterna SKe 17.06.2019
-        // [FEATURE] [Sales] [IC]
+        // [FEATURE] [Sales] [intercompany]
         // [SCENARIO] Anlage & Freigabe eines Verkaufsauftrags, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob EK-Bestellung erstellt wurde.
         // [SCENARIO] Ändern des VK-Auftrages -> Prüfen, ob EK-Bestellung aktualisiert wurde
 
@@ -230,7 +230,7 @@ codeunit 92009 "FN Intercompany"
     // Text001Msg: Label 'Intercompany posting is not supported for directly posted orders (ship/invoice). Please use a warehouse shipment document for posting.';
     begin
         // beterna SKe 26.06.2019
-        // [FEATURE] [Sales] [IC] [Invoice]
+        // [FEATURE] [Sales] [intercompany] [Invoice]
         // [SCENARIO] Verkaufsauftrag buchen (liefern/fakturieren). Prüfen, Einkaufslieferung/-rechnung gebucht worden sind.
 
         // [GIVEN] FN Test Setup.
@@ -283,7 +283,7 @@ codeunit 92009 "FN Intercompany"
         PostedSaleShipmentNo_L: Code[20];
     begin
         // beterna SKe 17.06.2019
-        // [FEATURE] [Sales] [IC]
+        // [FEATURE] [Sales] [intercompany]
         // [SCENARIO] Verkaufsauftrag mit WA anlegen und WA buchen. Prüfen, ob Wareneingang erstellt wird
 
         // [GIVEN] FN Test Setup.
@@ -370,7 +370,7 @@ codeunit 92009 "FN Intercompany"
         NoOfICOutboxTransactions_L: Integer;
     begin
         // beterna SKe 24.06.2019
-        // [FEATURE] [Sales] [IC] [Invoice]
+        // [FEATURE] [Sales] [intercompany] [Invoice]
         // [SCENARIO] Verkaufsauftrag mit WA anlegen und WA buchen. VK-Rechnung erstellen und buchen. Prüfen, ob Geb. EK-Rechnung korrekt ist.
 
         // [GIVEN] FN Test Setup.
@@ -465,7 +465,7 @@ codeunit 92009 "FN Intercompany"
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
         // beterna SKe 17.06.2019
-        // [FEATURE] [Sales] [Purchase] [IC]
+        // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] Anlage & Freigabe eines Verkaufsauftrags, anschließend löschen. Prüfen, ob EK-Bestellung gelöscht wurde
 
         // [GIVEN] FN Test Setup.
@@ -539,7 +539,7 @@ codeunit 92009 "FN Intercompany"
         ICInboxTransaction_LT: Record "IC Inbox Transaction";
     begin
         // beterna SKe 28.06.2019
-        // [FEATURE] [Purchase] [IC]
+        // [FEATURE] [Purchase] [intercompany]
         // [SCENARIO] Einkaufsbestellung anlegen und freigeben
 
         // [GIVEN] FN Test Setup.
@@ -580,7 +580,7 @@ codeunit 92009 "FN Intercompany"
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
         // beterna SKe 28.06.2019
-        // [FEATURE] [Sales] [Purchase] [IC]
+        // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] Anlage & Freigabe einer Einkaufsbestellung, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob VK-Auftrag erstellt wurde.
 
         // [GIVEN] FN Test Setup.
@@ -653,7 +653,7 @@ codeunit 92009 "FN Intercompany"
         NoOfPurchLines_L: Integer;
     begin
         // beterna SKe 28.06.2019
-        // [FEATURE] [Sales] [Purchase] [IC]
+        // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] Anlage & Freigabe einer Einkaufsbestellung, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob VK-Auftrag erstellt wurde.
         // [SCENARIO] Ändern der Einkaufsbestellung -> Prüfen, ob VK-Auftrage aktualisiert wurde
 
@@ -751,7 +751,7 @@ codeunit 92009 "FN Intercompany"
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
         // beterna SKe 28.06.2019
-        // [FEATURE] [Sales] [Purchase] [IC]
+        // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] EK-Bestellung mit WE anlegen und WE buchen. Prüfen, ob Warenausgang erstellt wird
 
         // [GIVEN] FN Test Setup.
@@ -833,7 +833,7 @@ codeunit 92009 "FN Intercompany"
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
         // beterna SKe 01.07.2019
-        // [FEATURE] [Sales] [Purchase] [IC]
+        // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] EK-Bestellung mit WE anlegen und WE buchen. Prüfen, ob Warenausgang erstellt wird
 
         // [GIVEN] FN Test Setup.
@@ -935,7 +935,7 @@ codeunit 92009 "FN Intercompany"
         ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
     begin
         // beterna SKe 28.06.2019
-        // [FEATURE] [Sales] [Purchase] [IC]
+        // [FEATURE] [Sales] [Purchase] [intercompany]
         // [SCENARIO] Anlage & Freigabe einer Einkaufsbestellung, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob VK-Auftrag erstellt wurde.
         // [SCENARIO] Löschen der EK-Bestellung. Prüfen, ob Verkaufsauftrag auch gelöscht wurde.
 
@@ -994,6 +994,80 @@ codeunit 92009 "FN Intercompany"
         SalesHeader_LT.SetRange("IC Source Subtype", PurchaseHeader_LT."Document Type");
         SalesHeader_LT.SetRange("IC Source No.", PurchaseHeader_LT."No.");
         Assert_GC.RecordIsEmpty(SalesHeader_LT);
+    end;
+
+    [Test]
+    procedure CreatePurchReturnOrderAndProcessInbox()
+    var
+        HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
+        ICInboxTransaction_LT: Record "IC Inbox Transaction";
+        ICPartner_LT: Record "IC Partner";
+        ICPartner2_LT: Record "IC Partner";
+        Location_LT: Record Location;
+        PurchaseHeader_LT: Record "Purchase Header";
+        ReturnShipmentLine_LT: Record "Return Shipment Line";
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
+        ICPostingMgt_LC: Codeunit "IC Posting Mgt.";
+        PostedDocumentNo_L: Code[20];
+    begin
+        // beterna SKe 31.08.2020
+        // [FEATURE] [Sales] [Purchase] [intercompany]
+        // [SCENARIO] Anlage & Freigabe einer Einkaufsreklamation, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob VK-Reklamation erstellt wurde.
+
+        // [GIVEN] FN Test Setup.
+        Initialize();
+
+        // [GIVEN] EK-Reklamation anlegen und freigeben.
+        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, false, false);
+        CreateICPartners(ICPartner_LT, ICPartner2_LT, Location_LT.Code); // 1 Eigener Code, 2 Code des Partners
+        LibraryICFN_GC.UpdateICPartnerInCompanyInformation(ICPartner_LT.Code);
+
+        // EK-Reklamation anlegen und freigeben
+        LibraryPurchaseFN_GC.CreatePurchaseReturnOrder_FN(PurchaseHeader_LT, Location_LT.Code, ICPartner_LT."Vendor No.");
+        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+
+        // IC Inbox wird im Gegensatz zum Verkaufsauftrag erst mit Buchung und nicht mit Freigabe erstellt.
+        PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT, true, false);
+
+        // IC Inbox verarbeiten
+        LibraryICFN_GC.UpdateICPartnerInCompanyInformation(ICPartner2_LT.Code);
+        if not FindICInboxTransaction(ICInboxTransaction_LT, ICPartner_LT.Code, ICInboxTransaction_LT."Document Type FN"::"Posted Return Shipment/Receipt", PostedDocumentNo_L) then
+            Error('IC Inbox aus EK-Reklamation nicht gefunden');
+        ICPostingMgt_LC.Run(ICInboxTransaction_LT);
+
+        // [THEN] Verkaufsreklamation muss existieren.
+        SalesHeader_LT.Reset();
+        SalesHeader_LT.SetRange("IC Source Subtype", 0);
+        SalesHeader_LT.SetRange("IC Source No.", PostedDocumentNo_L);
+        SalesHeader_LT.FindFirst();
+        SalesHeader_LT.TestField("Sell-to Customer No.", ICPartner_LT."Customer No.");
+        SalesHeader_LT.TestField("Bill-to Customer No.", ICPartner_LT."Customer No.");
+
+        ReturnShipmentLine_LT.Reset();
+        ReturnShipmentLine_LT.SetRange("Document No.", PostedDocumentNo_L);
+        ReturnShipmentLine_LT.FindSet();
+        repeat
+            SalesLine_LT.Reset();
+            SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
+            SalesLine_LT.SetRange("IC Source No.", ReturnShipmentLine_LT."Document No.");
+            SalesLine_LT.SetRange("IC Source Line No.", ReturnShipmentLine_LT."Line No.");
+            SalesLine_LT.FindFirst();
+            SalesLine_LT.TestField("No.", ReturnShipmentLine_LT."No.");
+            SalesLine_LT.TestField("Variant Code", ReturnShipmentLine_LT."Variant Code");
+            SalesLine_LT.TestField(Quantity, ReturnShipmentLine_LT.Quantity);
+            SalesLine_LT.TestField("Unit Price", ReturnShipmentLine_LT."Direct Unit Cost");
+            SalesLine_LT.TestField("Line Discount %", ReturnShipmentLine_LT."Line Discount %");
+            SalesLine_LT.TestField("Return Reason Code", ReturnShipmentLine_LT."Return Reason Code");
+            SalesLine_LT.TestField("IC Source Company", ICPartner_LT."Inbox Details");
+            SalesLine_LT.TestField("IC Source Subtype", 0);
+            SalesLine_LT.TestField("IC Source No.", ReturnShipmentLine_LT."Document No.");
+            SalesLine_LT.TestField("IC Source Line No.", ReturnShipmentLine_LT."Line No.");
+        until ReturnShipmentLine_LT.Next() = 0;
+
+        // [THEN] Handled IC Inbox Transaktion muss existieren.
+        FindHandledInboxTransaction(HandledICInboxTrans_LT, ICPartner_LT.Code, HandledICInboxTrans_LT."Document Type FN"::"Posted Return Shipment/Receipt", PostedDocumentNo_L)
     end;
 
     local procedure CreateICPartners(var ICPartner_PT: Record "IC Partner"; var ICPartner2_PT: Record "IC Partner"; LocationCode_P: Code[20])

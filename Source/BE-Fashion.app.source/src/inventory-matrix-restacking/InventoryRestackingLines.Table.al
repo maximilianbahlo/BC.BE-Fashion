@@ -227,17 +227,17 @@ table 5407803 "Inventory Restacking Lines"
         Error('Neu lösen');
         /*
         Window_L.OPEN(Text70005);
-        recPar.TESTFIELD("E-Mail");
-        InventoryRestackingLines.RESET;
-        InventoryRestackingLines.SETCURRENTKEY("User ID","From Location");
-        InventoryRestackingLines.SETRANGE("User ID",USERID);
-        InventoryRestackingLines.SETRANGE("From Location",recPar.Code);
+        recPar.TestField("E-Mail");
+        InventoryRestackingLines.Reset();
+        InventoryRestackingLines.SetCurrentKey("User ID","From Location");
+        InventoryRestackingLines.SetRange("User ID",USERID);
+        InventoryRestackingLines.SetRange("From Location",recPar.Code);
         
-        Report.RUN(65502,FALSE,FALSE,InventoryRestackingLines);
-        PurchAndPaySetupLoc.GET();
-        Usersetup_lt.GET(UserId());
+        Report.Run(65502,false,false,InventoryRestackingLines);
+        PurchAndPaySetupLoc.Get();
+        Usersetup_lt.Get(UserId());
         
-        SLEEP(5000);
+        Sleep(5000);
         LF := 10;
         CR := 13;
         
@@ -259,7 +259,7 @@ table 5407803 "Inventory Restacking Lines"
         MailCULoc.AddBodyline(FORMAT(CR));
         MailCULoc.AddBodyline('       ' + recPar.City + ' ' + recPar."Post Code");
         MailCULoc.AddBodyline(FORMAT(CR));
-        CountryLoc.GET(CompanyInfoLoc."Country/Region Code");
+        CountryLoc.Get(CompanyInfoLoc."Country/Region Code");
         MailCULoc.AddBodyline('       ' + CountryLoc.Name);
         MailCULoc.AddBodyline(FORMAT(CR));
         MailCULoc.AddBodyline(FORMAT(CR));
@@ -276,10 +276,10 @@ table 5407803 "Inventory Restacking Lines"
         //MailCULoc.AddBodyline(PurchaserLoc.Name);
         
         MailCULoc.NewMessage(recPar."E-Mail",'','Umschichtung','',PurchAndPaySetupLoc."PDF String Create Reg. Restack" +
-                             FORMAT(recPar.Code + USERID + DELCHR(FORMAT(WORKDATE),'=','.')) + '.pdf',FALSE);
+                             Format(recPar.Code + USERID + DELCHR(FORMAT(WORKDATE),'=','.')) + '.pdf',FALSE);
         
         
-        Window_L.CLOSE;
+        Window_L.Close();
         */
 
     end;

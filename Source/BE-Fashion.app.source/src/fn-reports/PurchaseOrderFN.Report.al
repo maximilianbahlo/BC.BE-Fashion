@@ -6,7 +6,7 @@ report 5079320 "Purchase - Order FN"
     // FN SF 17.04.15 Artikelnr2. schaltbar
     // FN CLI 22.09.15 Druck Lieferantenfarbe
     // BEDAV HW 12.09.16 Picture auskommentiert
-    // beterna USC 12.07.17 #954 IF .. THEN BEGIN .. END ergänzt, sonst kommt es aufgrund fehlender Daten zu Abbruch
+    // beterna USC 12.07.17 #954 IF .. then begin .. END ergänzt, sonst kommt es aufgrund fehlender Daten zu Abbruch
     // FN CLI 13.11.17 Druck Lieferantenartikelnr. wenn Kennzeichen "Kred.-Farben verwenden" gesetzt ist
     // beterna USC 29.12.2017 #1069 CommentLine3 hatte auf Sales Comment Line referenziert anstatt Purch. Comment Line
     // beterna LS  22.06.2018 : Code-Kapselung, Footer, Layoutanpassungen
@@ -561,7 +561,7 @@ report 5079320 "Purchase - Order FN"
                         //...beterna LS 22.06.2018 statt:
                         // FN TB 22.05.14 ...
                         // IF "Purchase Line"."Cross-Reference No." = '' THEN
-                        //  CLEAR(CrossReferenceNoCaption_G)
+                        //  Clear(CrossReferenceNoCaption_G)
                         // ELSE
                         //  CrossReferenceNoCaption_G := YourReferenceLbl;
 
@@ -580,7 +580,7 @@ report 5079320 "Purchase - Order FN"
                             // beterna USC 12.07.17 #954 IF .. THEN BEGIn .. END
                             //FN CLI 13.11.17 ...
                             //statt:
-                            //IF VendorColoursAssigned_LT.GET(ReportItemNo_G,"Purchase Line".Colour,"Purchase Header"."Buy-from Vendor No.","Purchase Line"."Vendor Colour Code") THEN BEGIN
+                            //IF VendorColoursAssigned_LT.Get(ReportItemNo_G,"Purchase Line".Colour,"Purchase Header"."Buy-from Vendor No.","Purchase Line"."Vendor Colour Code") then begin
                             if VendorColoursAssigned_LT.Get("Purchase Line"."No.", "Purchase Line".Colour, "Purchase Header"."Buy-from Vendor No.", "Purchase Line"."Vendor Colour Code") then begin
                                 //... FN CLI 13.11.17
                                 "Purchase Line".Colour := VendorColoursAssigned_LT."Vendor Colour Code";
@@ -598,7 +598,7 @@ report 5079320 "Purchase - Order FN"
 
                     trigger OnPostDataItem()
                     begin
-                        //PurchLine.DELETEALL; wird schon vor Erstellfunktion gemacht
+                        //PurchLine.DeleteAll(); wird schon vor Erstellfunktion gemacht
                     end;
 
                     trigger OnPreDataItem()
@@ -1908,7 +1908,7 @@ report 5079320 "Purchase - Order FN"
                 FormatAddressFields("Purchase Header");
                 FormatDocumentFields("Purchase Header");
                 //...beterna LS 22.06.2018 statt:
-                // IF RespCenter.GET("Responsibility Center") THEN BEGIN
+                // IF RespCenter.Get("Responsibility Center") then begin
                 //  FormatAddr.RespCenter(CompanyAddr,RespCenter);
                 //  CompanyInfo."Phone No." := RespCenter."Phone No.";
                 //  CompanyInfo."Fax No." := RespCenter."Fax No.";
@@ -1918,13 +1918,13 @@ report 5079320 "Purchase - Order FN"
                 DimSetEntry1.SetRange("Dimension Set ID", "Dimension Set ID");
 
                 //beterna LS 22.06.2018
-                // IF "Purchaser Code" = '' THEN BEGIN
-                //  SalesPurchPerson.INIT;
+                // IF "Purchaser Code" = '' then begin
+                //  SalesPurchPerson.Init();
                 //  PurchaserText := '';
-                // END ELSE BEGIN
-                //  SalesPurchPerson.GET("Purchaser Code");
+                // end else begin
+                //  SalesPurchPerson.Get("Purchaser Code");
                 //  PurchaserText := PurchaserLbl
-                // END;
+                // end;
                 //
                 // IF "Your Reference" = '' THEN
                 //  ReferenceText := ''
@@ -1936,43 +1936,43 @@ report 5079320 "Purchase - Order FN"
                 // ELSE
                 //  VATNoText := FIELDCAPTION("VAT Registration No.");
                 //
-                // IF "Currency Code" = '' THEN BEGIN
-                //  GLSetup.TESTFIELD("LCY Code");
+                // IF "Currency Code" = '' then begin
+                //  GLSetup.TestField("LCY Code");
                 //  TotalText := STRSUBSTNO(Total2Lbl,GLSetup."LCY Code");
                 //  TotalInclVATText := STRSUBSTNO(TotalInclVatLbl,GLSetup."LCY Code");
                 //  TotalExclVATText := STRSUBSTNO(TotalExclVatLbl,GLSetup."LCY Code");
                 //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 22.05.14
-                // END ELSE BEGIN
+                // end else begin
                 //  TotalText := STRSUBSTNO(Total2Lbl,"Currency Code");
                 //  TotalInclVATText := STRSUBSTNO(TotalInclVatLbl,"Currency Code");
                 //  TotalExclVATText := STRSUBSTNO(TotalExclVatLbl,"Currency Code");
                 //  CurrencyCode_G := "Currency Code"; // FN TB 22.05.14
-                // END;
+                // end;
                 //
                 // FormatAddr.PurchHeaderBuyFrom(BuyFromAddr,"Purchase Header");
                 // IF "Buy-from Vendor No." <> "Pay-to Vendor No." THEN
                 //  FormatAddr.PurchHeaderPayTo(VendAddr,"Purchase Header");
                 //
                 // IF "Payment Terms Code" = '' THEN
-                //  PaymentTerms.INIT
+                //  PaymentTerms.Init()
                 // ELSE BEGIN
-                //  PaymentTerms.GET("Payment Terms Code");
+                //  PaymentTerms.Get("Payment Terms Code");
                 //  PaymentTerms.TranslateDescription(PaymentTerms,"Language Code");
-                // END;
+                // end;
                 //
                 // IF "Prepmt. Payment Terms Code" = '' THEN
-                //  PrepmtPaymentTerms.INIT
+                //  PrepmtPaymentTerms.Init()
                 // ELSE BEGIN
-                //  PrepmtPaymentTerms.GET("Prepmt. Payment Terms Code");
+                //  PrepmtPaymentTerms.Get("Prepmt. Payment Terms Code");
                 //  PrepmtPaymentTerms.TranslateDescription(PrepmtPaymentTerms,"Language Code");
-                // END;
+                // end;
                 //
                 // IF "Shipment Method Code" = '' THEN
-                //  ShipmentMethod.INIT
+                //  ShipmentMethod.Init()
                 // ELSE BEGIN
-                //  ShipmentMethod.GET("Shipment Method Code");
+                //  ShipmentMethod.Get("Shipment Method Code");
                 //  ShipmentMethod.TranslateDescription(ShipmentMethod,"Language Code");
-                // END;
+                // end;
                 //
                 // FormatAddr.PurchHeaderShipTo(ShipToAddr,"Purchase Header");
 

@@ -192,7 +192,7 @@ codeunit 5138647 "Planning Functions"
         Window_L: Dialog;
         i_L: Integer;
         ValueRedistributionQst: Label 'Existing values will be deleted. New values will be distributed equal. \Continue?';
-        ProgressLbl: Label 'Progress: #1## of #2##';
+        ProgressLbl: Label 'Progress: #1## of #2##', Comment = '%1 %2';
     begin
         //### löscht alle Prozentwerte für die Verteilung in der Puffertabelle
         //### und in der Datumstabelle (Date Ref.) und Verteilt für alle Ebenen
@@ -277,7 +277,7 @@ codeunit 5138647 "Planning Functions"
                         PlanView_RT."Plan Inv. Turnover" := PlanView_RT."Plan Cost of Sales" * 12 /
                                                     ((PlanView_RT."Plan Cost Init. Inv." + PlanView_RT."Plan Cost Closing Inv.") / 2);
             end;
-            //PlanView_RT.MODIFY;
+            //PlanView_RT.Modify();
             exit;
         end;
 
@@ -368,7 +368,7 @@ codeunit 5138647 "Planning Functions"
         else
             PlanView_RT."Plan Inv. Turnover" := 0;
 
-        //PlanView_RT.MODIFY;
+        //PlanView_RT.Modify();
     end;
 
     [Scope('OnPrem')]
@@ -402,7 +402,7 @@ codeunit 5138647 "Planning Functions"
                         PlanView_RT."Ref. Inv. Turnover" := PlanView_RT."Ref. Cost of Sales" * 12 /
                                                     ((PlanView_RT."Ref. Cost Init. Inv." + PlanView_RT."Ref. Cost Closing Inv.") / 2);
             end;
-            //PlanView_PT.MODIFY;
+            //PlanView_PT.Modify();
             exit;
         end;
 
@@ -780,7 +780,7 @@ codeunit 5138647 "Planning Functions"
         TotalDocLevel_LT: Record "Planning Document Level";
         Window: Dialog;
         CouldNotCreateReceiptLevelErr: Label 'Belegebenen konnten nicht angelegt werden.';
-        CreateLevelTxt: Label 'Create level #1#######';
+        CreateLevelTxt: Label 'Create level #1#######', Comment = '%1';
     begin
         //### Funktion zum automatischen Anlegen der Ebenen (laut Einstellung im Planungstyp)
 
@@ -802,7 +802,7 @@ codeunit 5138647 "Planning Functions"
             if PlanLevelInsert_LT.Get(PlanType_LT.Level1) then begin
                 if ShowDialog_P then
                     Window.Update(1, PlanLevelInsert_LT."Index Description");
-                
+
                 CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
                             PlanLevelInsert_LT."Index Code",
                             PlanLevelInsert_LT."Index Table No.",
@@ -816,7 +816,7 @@ codeunit 5138647 "Planning Functions"
             if PlanLevelInsert_LT.Get(PlanType_LT.Level2) then begin
                 if ShowDialog_P then
                     Window.Update(1, PlanLevelInsert_LT."Index Description");
-                
+
                 CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
                             PlanLevelInsert_LT."Index Code",
                             PlanLevelInsert_LT."Index Table No.",
@@ -830,7 +830,7 @@ codeunit 5138647 "Planning Functions"
             if PlanLevelInsert_LT.Get(PlanType_LT.Level3) then begin
                 if ShowDialog_P then
                     Window.Update(1, PlanLevelInsert_LT."Index Description");
-                
+
                 CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
                             PlanLevelInsert_LT."Index Code",
                             PlanLevelInsert_LT."Index Table No.",
@@ -844,7 +844,7 @@ codeunit 5138647 "Planning Functions"
             if PlanLevelInsert_LT.Get(PlanType_LT.Level4) then begin
                 if ShowDialog_P then
                     Window.Update(1, PlanLevelInsert_LT."Index Description");
-                
+
                 CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
                             PlanLevelInsert_LT."Index Code",
                             PlanLevelInsert_LT."Index Table No.",
@@ -857,7 +857,7 @@ codeunit 5138647 "Planning Functions"
             if PlanLevelInsert_LT.Get(PlanType_LT.Level5) then begin
                 if ShowDialog_P then
                     Window.Update(1, PlanLevelInsert_LT."Index Description");
-                
+
                 CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
                             PlanLevelInsert_LT."Index Code",
                             PlanLevelInsert_LT."Index Table No.",
@@ -870,7 +870,7 @@ codeunit 5138647 "Planning Functions"
             if PlanLevelInsert_LT.Get(PlanType_LT.Level6) then begin
                 if ShowDialog_P then
                     Window.Update(1, PlanLevelInsert_LT."Index Description");
-                
+
                 CreateLevelFromTemplate(CreateDateTime(WorkDate(), Time()),
                             PlanLevelInsert_LT."Index Code",
                             PlanLevelInsert_LT."Index Table No.",
@@ -1244,36 +1244,36 @@ codeunit 5138647 "Planning Functions"
                     PlanView_RT.SetRange(Date, 0D)
             else begin   //### drunterliegende Ebene
 
-                //### autom. Filterung
-                if PlanDoc_PT."Auto Filter On Level Changing" then begin
-                    PlanView_RT.SetFilter("Index 1", CurrentView_PT."Index 1");
-                    PlanView_RT.SetFilter("Index 2", CurrentView_PT."Index 2");
-                    PlanView_RT.SetFilter("Index 3", CurrentView_PT."Index 3");
-                    PlanView_RT.SetFilter("Index 4", CurrentView_PT."Index 4");
-                    PlanView_RT.SetFilter("Index 5", CurrentView_PT."Index 5");
-                    PlanView_RT.SetFilter("Index 6", CurrentView_PT."Index 6");
-                    IndexFilter1_R := CurrentView_PT."Index 1";
-                    IndexFilter2_R := CurrentView_PT."Index 2";
-                    IndexFilter3_R := CurrentView_PT."Index 3";
-                    IndexFilter4_R := CurrentView_PT."Index 4";
-                    IndexFilter5_R := CurrentView_PT."Index 5";
-                    IndexFilter6_R := CurrentView_PT."Index 6";
-                end;
+                    //### autom. Filterung
+                    if PlanDoc_PT."Auto Filter On Level Changing" then begin
+                        PlanView_RT.SetFilter("Index 1", CurrentView_PT."Index 1");
+                        PlanView_RT.SetFilter("Index 2", CurrentView_PT."Index 2");
+                        PlanView_RT.SetFilter("Index 3", CurrentView_PT."Index 3");
+                        PlanView_RT.SetFilter("Index 4", CurrentView_PT."Index 4");
+                        PlanView_RT.SetFilter("Index 5", CurrentView_PT."Index 5");
+                        PlanView_RT.SetFilter("Index 6", CurrentView_PT."Index 6");
+                        IndexFilter1_R := CurrentView_PT."Index 1";
+                        IndexFilter2_R := CurrentView_PT."Index 2";
+                        IndexFilter3_R := CurrentView_PT."Index 3";
+                        IndexFilter4_R := CurrentView_PT."Index 4";
+                        IndexFilter5_R := CurrentView_PT."Index 5";
+                        IndexFilter6_R := CurrentView_PT."Index 6";
+                    end;
 
-                PlanView_RT.SetRange("Planning Document Level", Vert_L - Direction_P);
+                    PlanView_RT.SetRange("Planning Document Level", Vert_L - Direction_P);
 
-                //### ist die Ebene eine Datumsebene, dann wird der Datumsfilter übergeben
-                //### (alle Ebenen sind immer entweder mit Datum oder alle ohne Datum)
-                if DateFilterActivated_R then
-                    if PlanDocLevel_LT."Activate Date Level" then
-                        PlanView_RT.SetFilter(Date, '<>%1', 0D)
-                    else begin
-                        DateFilterActivated_R := false;
+                    //### ist die Ebene eine Datumsebene, dann wird der Datumsfilter übergeben
+                    //### (alle Ebenen sind immer entweder mit Datum oder alle ohne Datum)
+                    if DateFilterActivated_R then
+                        if PlanDocLevel_LT."Activate Date Level" then
+                            PlanView_RT.SetFilter(Date, '<>%1', 0D)
+                        else begin
+                            DateFilterActivated_R := false;
+                            PlanView_RT.SetRange(Date, 0D);
+                        end
+                    else
                         PlanView_RT.SetRange(Date, 0D);
-                    end
-                else
-                    PlanView_RT.SetRange(Date, 0D);
-            end;
+                end;
         end;
         // ### nur, wenn es auch wirklich diese Ebene gibt, werden die Filter auch gesetzt, damit
         // ### sparen wir uns das Zurücksetzen im Fehlerfall
@@ -1287,9 +1287,9 @@ codeunit 5138647 "Planning Functions"
             PlanView_RT.CopyFilter("Index 5", CurrentView_PT."Index 5");
             PlanView_RT.CopyFilter("Index 6", CurrentView_PT."Index 6");
             PlanView_RT.CopyFilter(Date, CurrentView_PT.Date);
-            //PlanDocLevel_LT.GET(PlanView_RT."Planning Document No.", PlanView_RT."Planning Document Level vert.");
+            //PlanDocLevel_LT.Get(PlanView_RT."Planning Document No.", PlanView_RT."Planning Document Level vert.");
         end else
-            // ERROR(Text001);
+            // Error(Text001);
             Error('Filter:\ %1', PlanView_RT.GetFilters());
 
         PlanView_RT.FilterGroup := 0;
@@ -1980,7 +1980,7 @@ codeunit 5138647 "Planning Functions"
 
         //### 2. Fall:
         if CopyOption_L = 2 then begin
-            //ERROR(Text001_L);
+            //Error(Text001_L);
 
             //### wie muß man hier vorgehen?
             //### - Verteilung anhand VJ-Werte fällt aus, da evtl. nicht vorhanden (z.B. bei neuer Warengruppe) !

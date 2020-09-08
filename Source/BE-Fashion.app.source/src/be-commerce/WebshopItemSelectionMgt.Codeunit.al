@@ -21,7 +21,7 @@ codeunit 5407546 "Webshop Item Selection Mgt."
         CancelledByUserErr: Label 'Cancelled by user.';
         CalculateWebshopItemAssignmentsLbl: Label 'Calculate Webshop Item Assignments ...';
     begin
-        //Item_PT.TESTFIELD("Webshop Item");
+        //Item_PT.TestField("Webshop Item");
 
         if AskConfirm_P then
             if not Confirm(BuildWebshopAssignmentsQst) then

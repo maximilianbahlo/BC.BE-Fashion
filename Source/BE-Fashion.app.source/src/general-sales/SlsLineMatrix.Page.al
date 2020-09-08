@@ -946,9 +946,9 @@ page 5079313 "Sls. Line Matrix"
                             /*
                             MatrixMgt_LC.DisbandMatrixIntoSalesLine(MatrixBufferTemp_GTT,SalesLine_GT);
                             
-                            MatrixBufferTemp_GTT.RESET;
-                            MatrixBufferTemp_GTT.DELETEALL;
-                            CurrPage.EDITABLE(FALSE);
+                            MatrixBufferTemp_GTT.Reset();
+                            MatrixBufferTemp_GTT.DeleteAll();
+                            CurrPage.EDITABLE(false);
                             */
                             CurrPage.Close();
                         end;
@@ -1346,7 +1346,7 @@ page 5079313 "Sls. Line Matrix"
         SalesLine_GT := SalesLine_PT;
         IsCompleteDocument_G := IsCompleteDocument_P;
         ShowAllColours_G := ShowAllColours_P;
-        EXIT(TRUE);
+        exit(true);
     end;
 
     [Scope('OnPrem')]
@@ -1358,7 +1358,7 @@ page 5079313 "Sls. Line Matrix"
 
         // beterna DAN 05.05.17 nur so funktioniert TAB und ENTER
         Get("Entry No.");
-        //CurrPage.UPDATE(FALSE);
+        //CurrPage.Update(false);
         // ..beterna DAN 05.05.17
     end;
 
@@ -1532,7 +1532,7 @@ page 5079313 "Sls. Line Matrix"
                     RecRef_LTR.GetTable(AvailabilityMatrixLineTemp_GTT);
                     //FN ROP 11.06.18...
                     FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1")));
-                    //statt:FieldRef_LFR := RecRef_LTR.FIELD(FieldNo_P - 801);
+                    //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
                     // ...FN ROP 11.06.18
                     if not Evaluate(InputDec_L, Format(FieldRef_LFR.Value())) then
                         InputDec_L := 0;
@@ -1565,7 +1565,7 @@ page 5079313 "Sls. Line Matrix"
             RecRef_LTR.GetTable(AvailabilityMatrixLineTemp_GTT);
             //FN ROP 11.06.18...
             FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1")));
-            //statt:FieldRef_LFR := RecRef_LTR.FIELD(FieldNo_P - 801);
+            //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
             // ...FN ROP 11.06.18
 
             if not Evaluate(InputDec_L, Format(FieldRef_LFR.Value())) then
@@ -1593,7 +1593,7 @@ page 5079313 "Sls. Line Matrix"
 
                     //FN ROP 11.06.18...
                     FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1")));
-                    //statt:FieldRef_LFR := RecRef_LTR.FIELD(FieldNo_P - 801);
+                    //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
                     // ...FN ROP 11.06.18
 
                     if not Evaluate(InputDec_L, Format(FieldRef_LFR.Value())) then
@@ -1622,7 +1622,7 @@ page 5079313 "Sls. Line Matrix"
 
                     //FN ROP 11.06.18...
                     FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - (MatrixBuffer_PT.FieldNo("Field 1") - AvailabilityMatrixLineTemp_GTT.FieldNo("Field 1")));
-                    //statt:FieldRef_LFR := RecRef_LTR.FIELD(FieldNo_P - 801);
+                    //statt:FieldRef_LFR := RecRef_LTR.Field(FieldNo_P - 801);
                     // ...FN ROP 11.06.18
 
                     if not Evaluate(InputDec_L, Format(FieldRef_LFR.Value())) then
@@ -1802,14 +1802,14 @@ page 5079313 "Sls. Line Matrix"
         Copy(MatrixBuffer_PT, true);
         MatrixBufferForProcesses_GTT.Copy(MatrixBuffer_PT, true);
         //Todo: Prüfen Funktionalität über CU311 - nur dort wird diese Funktion verwendet
-        // MatrixBuffer_PT.RESET;
-        // IF MatrixBuffer_PT.FIND('-') THEN BEGIN
+        // MatrixBuffer_PT.Reset();
+        // IF MatrixBuffer_PT.Find('-') then begin
         //  REPEAT
-        //    MatrixBufferTemp_GTT.INIT;
+        //    MatrixBufferTemp_GTT.Init();
         //    MatrixBufferTemp_GTT.TRANSFERFIELDS(MatrixBuffer_PT);
-        //    MatrixBufferTemp_GTT.INSERT;
-        //  UNTIL MatrixBuffer_PT.Next() = 0;
-        // END;
+        //    MatrixBufferTemp_GTT.Insert();
+        //  until MatrixBuffer_PT.Next() = 0;
+        // end;
     end;
 
     local procedure SetFieldsEditable()

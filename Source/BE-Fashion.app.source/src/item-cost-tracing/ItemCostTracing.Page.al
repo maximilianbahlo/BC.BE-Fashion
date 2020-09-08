@@ -334,12 +334,12 @@ page 5407749 "Item Cost Tracing"
         ItemLedgEntry.CalcFields("Cost Amount (Actual)", "Cost Amount (Expected)");
         TempAvgCostCalcOverview."Cost Amount (Actual)" := ItemLedgEntry."Cost Amount (Actual)";
         TempAvgCostCalcOverview."Cost Amount (Expected)" := ItemLedgEntry."Cost Amount (Expected)";
-        //IF (Quantity <> "Traced Quantity") AND CollectItemLedgEntryInChain(ItemLedgEntry,TempPrevItemLedgEntry) THEN BEGIN
+        //IF (Quantity <> "Traced Quantity") AND CollectItemLedgEntryInChain(ItemLedgEntry,TempPrevItemLedgEntry) then begin
         //  TotalCostAmountActual := 0;
         //  TotalCostAmountExpected := 0;
         //  TotalQuantity := 0;
         //
-        //  IF TempPrevItemLedgEntry.FINDSET THEN
+        //  IF TempPrevItemLedgEntry.FindSet() THEN
         //    REPEAT
         //      GetCostAmount(TempPrevItemLedgEntry,CostAmountActual,CostAmountExpected,IndirCostAmountActual,IndirCostAmountExpected);
         //      TotalQuantity := TotalQuantity + TempPrevItemLedgEntry.Quantity;
@@ -347,19 +347,19 @@ page 5407749 "Item Cost Tracing"
         //      TotalCostAmountExpected := TotalCostAmountExpected + CostAmountExpected;
         //      TotalIndirCostAmountActual := TotalIndirCostAmountActual + IndirCostAmountActual;
         //      TotalIndirCostAmountExpected := TotalIndirCostAmountExpected + IndirCostAmountExpected;
-        //    UNTIL TempPrevItemLedgEntry.Next() = 0;
+        //    until TempPrevItemLedgEntry.Next() = 0;
         //
         //  "Traced Cost Amount (Actual)" := TotalCostAmountActual / TotalQuantity * "Traced Quantity";
         //  "Traced Cost Amount (Expected)" := TotalCostAmountExpected / TotalQuantity * "Traced Quantity";
         //  "Traced Ind. Cost Amt. (Act.)" := TotalIndirCostAmountActual / TotalQuantity * "Traced Quantity";
         //  "Traced Ind. Cost Amt. (Exp.)" := TotalIndirCostAmountExpected / TotalQuantity * "Traced Quantity";
-        //END ELSE BEGIN
+        //end else begin
         GetCostAmount(ItemLedgEntry, CostAmountActual, CostAmountExpected, IndirCostAmountActual, IndirCostAmountExpected);
         TempAvgCostCalcOverview."Traced Cost Amount (Actual)" := CostAmountActual / ItemLedgEntry.Quantity * TempAvgCostCalcOverview."Traced Quantity";
         TempAvgCostCalcOverview."Traced Cost Amount (Expected)" := CostAmountExpected / ItemLedgEntry.Quantity * TempAvgCostCalcOverview."Traced Quantity";
         TempAvgCostCalcOverview."Traced Ind. Cost Amt. (Act.)" := IndirCostAmountActual / ItemLedgEntry.Quantity * TempAvgCostCalcOverview."Traced Quantity";
         TempAvgCostCalcOverview."Traced Ind. Cost Amt. (Exp.)" := IndirCostAmountExpected / ItemLedgEntry.Quantity * TempAvgCostCalcOverview."Traced Quantity";
-        //END;
+        //end;
         TempAvgCostCalcOverview."Entry Type" := ItemLedgEntry."Entry Type";
         TempAvgCostCalcOverview."Document Type" := ItemLedgEntry."Document Type";
         TempAvgCostCalcOverview."Document No." := ItemLedgEntry."Document No.";

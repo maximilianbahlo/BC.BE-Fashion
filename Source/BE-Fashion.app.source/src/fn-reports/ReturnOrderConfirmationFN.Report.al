@@ -542,7 +542,7 @@ report 5079404 "Return Order Confirmation FN"
 
                     trigger OnPostDataItem()
                     begin
-                        //SalesLine.DELETEALL; FN TB 22.07.14, wird schon vor neuem befüllen gemacht
+                        //SalesLine.DeleteAll(); FN TB 22.07.14, wird schon vor neuem befüllen gemacht
                     end;
 
                     trigger OnPreDataItem()

@@ -251,10 +251,10 @@ codeunit 5407730 "Purchase Component Mgt."
         Clear(DecimalBuffer_L);
         KeyDataCalcMgt_LC.GetAverageUnitCostForItemJnlLine(ItemJournalLine_LT, 0, DecimalBuffer_L);
         /*
-        ItemVariant_LT.GET("Item No.","Variant Code");
+        ItemVariant_LT.Get("Item No.","Variant Code");
 
-        PurchaseLine2_LT.GET(PurchOrderComponent_PT."Document Type",PurchOrderComponent_PT."Document No.",PurchOrderComponent_PT."Document Line No.");
-        Vendor_LT.GET("Component Buy-from Vendor No.");
+        PurchaseLine2_LT.Get(PurchOrderComponent_PT."Document Type",PurchOrderComponent_PT."Document No.",PurchOrderComponent_PT."Document Line No.");
+        Vendor_LT.Get("Component Buy-from Vendor No.");
         PurchPriceCalcMgt_LC.GetPurchPrice_FN(PurchaseLine_LT,
                                                "Component Buy-from Vendor No.",
                                                "Item No.",

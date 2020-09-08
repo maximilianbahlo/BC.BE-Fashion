@@ -148,34 +148,34 @@ codeunit 5407709 "EDI Partner Mgt."
 
         /*
         // IN INVRPT Verarbeitungsarten kopieren
-        EDIPartnerINVRPTDocType_LT.RESET;
-        EDIPartnerINVRPTDocType_LT.SETRANGE("EDI Partner Code",EDIPartner_LT.Code);
-        EDIPartnerINVRPTDocType_LT.SETRANGE("EDI Message Type",EDIPartnerINVRPTDocType_LT."EDI Message Type"::INVRPT);
-        IF EDIPartnerINVRPTDocType_LT.FINDSET THEN BEGIN
+        EDIPartnerINVRPTDocType_LT.Reset();
+        EDIPartnerINVRPTDocType_LT.SetRange("EDI Partner Code",EDIPartner_LT.Code);
+        EDIPartnerINVRPTDocType_LT.SetRange("EDI Message Type",EDIPartnerINVRPTDocType_LT."EDI Message Type"::INVRPT);
+        IF EDIPartnerINVRPTDocType_LT.FindSet() then begin
           REPEAT
-            IF NOT CopyEDIPartnerINVRPTDocType_LT.GET(EDIPartner_PT.Code,EDIPartnerINVRPTDocType_LT."EDI Document Type") THEN BEGIN
-              CopyEDIPartnerINVRPTDocType_LT.INIT;
+            if not CopyEDIPartnerINVRPTDocType_LT.Get(EDIPartner_PT.Code,EDIPartnerINVRPTDocType_LT."EDI Document Type") then begin
+              CopyEDIPartnerINVRPTDocType_LT.Init();
               CopyEDIPartnerINVRPTDocType_LT.TRANSFERFIELDS(EDIPartnerINVRPTDocType_LT);
               CopyEDIPartnerINVRPTDocType_LT."EDI Partner Code" := EDIPartner_PT.Code;
-              CopyEDIPartnerINVRPTDocType_LT.INSERT;
-            END;
-          UNTIL EDIPartnerINVRPTDocType_LT.Next() = 0;
-        END;
+              CopyEDIPartnerINVRPTDocType_LT.Insert();
+            end;
+          until EDIPartnerINVRPTDocType_LT.Next() = 0;
+        end;
         
         // IN INVOIC Verarbeitungsarten kopieren
-        EDIPartnerINVRPTDocType_LT.RESET;
-        EDIPartnerINVRPTDocType_LT.SETRANGE("EDI Partner Code",EDIPartner_LT.Code);
-        EDIPartnerINVRPTDocType_LT.SETRANGE("EDI Message Type",EDIPartnerINVRPTDocType_LT."EDI Message Type"::INVOIC);
-        IF EDIPartnerINVRPTDocType_LT.FINDSET THEN BEGIN
+        EDIPartnerINVRPTDocType_LT.Reset();
+        EDIPartnerINVRPTDocType_LT.SetRange("EDI Partner Code",EDIPartner_LT.Code);
+        EDIPartnerINVRPTDocType_LT.SetRange("EDI Message Type",EDIPartnerINVRPTDocType_LT."EDI Message Type"::INVOIC);
+        IF EDIPartnerINVRPTDocType_LT.FindSet() then begin
           REPEAT
-            IF NOT CopyEDIPartnerINVRPTDocType_LT.GET(EDIPartner_PT.Code,EDIPartnerINVRPTDocType_LT."EDI Document Type") THEN BEGIN
-              CopyEDIPartnerINVRPTDocType_LT.INIT;
+            if not CopyEDIPartnerINVRPTDocType_LT.Get(EDIPartner_PT.Code,EDIPartnerINVRPTDocType_LT."EDI Document Type") then begin
+              CopyEDIPartnerINVRPTDocType_LT.Init();
               CopyEDIPartnerINVRPTDocType_LT.TRANSFERFIELDS(EDIPartnerINVRPTDocType_LT);
               CopyEDIPartnerINVRPTDocType_LT."EDI Partner Code" := EDIPartner_PT.Code;
-              CopyEDIPartnerINVRPTDocType_LT.INSERT;
-            END;
-          UNTIL EDIPartnerINVRPTDocType_LT.Next() = 0;
-        END;
+              CopyEDIPartnerINVRPTDocType_LT.Insert();
+            end;
+          until EDIPartnerINVRPTDocType_LT.Next() = 0;
+        end;
         */
 
         // OUT ORDERS Auftragsarten kopieren

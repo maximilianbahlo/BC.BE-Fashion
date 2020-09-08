@@ -1216,6 +1216,7 @@ report 5079395 "NOS Order Matrix"
                     {
                         ApplicationArea = All;
                         Caption = 'Send fax';
+                        ToolTip = 'Specifies the Send fax.';
                     }
                 }
             }

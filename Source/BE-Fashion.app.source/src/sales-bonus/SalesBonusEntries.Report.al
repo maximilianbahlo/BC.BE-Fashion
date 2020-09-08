@@ -142,7 +142,8 @@ report 5079349 "Sales Bonus Entries"
                     field(SetStatus; SetStatus_G)
                     {
                         ApplicationArea = All;
-                        Caption = 'Set status to finishid';
+                        Caption = 'Set status to finished';
+                        ToolTip = 'Specifies if the status should be set to finished.';
                     }
                 }
             }

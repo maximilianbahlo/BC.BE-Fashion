@@ -1107,9 +1107,9 @@ codeunit 5232721 "Ship. Ag. Label DHL Versenden"
         exit('xml');
         /*
         CASE "DHL File Extension" OF
-         "DHL File Extension"::XML : EXIT('xml');
-         "DHL File Extension"::TXT : EXIT('txt');
-        END;
+         "DHL File Extension"::XML : exit('xml');
+         "DHL File Extension"::TXT : exit('txt');
+        end;
         */
     end;
 

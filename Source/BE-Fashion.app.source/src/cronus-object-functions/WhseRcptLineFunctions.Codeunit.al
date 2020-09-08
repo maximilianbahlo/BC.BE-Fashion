@@ -142,7 +142,7 @@ codeunit 5138702 "Whse. Rcpt. Line Functions"
                         WarehouseReceiptHeader_LT.Modify();
                         // ...beterna CLI 09.08.19
                         // beterna CLI 09.08.19...
-                        // IF OverShipAllowed_G THEN BEGIN
+                        // IF OverShipAllowed_G then begin
                         if WarehouseReceiptHeader_LT."Allow Overship" then begin
                             // ...beterna CLI 09.08.19
                             WarehouseReceiptLine_PT.Quantity := WarehouseReceiptLine_PT."Qty. to Receive" + WarehouseReceiptLine_PT."Qty. Received";
@@ -238,9 +238,9 @@ codeunit 5138702 "Whse. Rcpt. Line Functions"
 
             PurchLine_LT.Get(WarehouseReceiptLine_PT."Source Subtype", WarehouseReceiptLine_PT."Source No.", WarehouseReceiptLine_PT."Source Line No.");
             // beterna CLI 08.08.19...
-            // PurchLine_LT.NonPriceActualization_FN(TRUE);
-            // PurchLine_LT.WareHouseAllowOvership_FN(TRUE);
-            // PurchLine_LT.WareHouseAllowChangeQty_FN(TRUE);
+            // PurchLine_LT.NonPriceActualization_FN(true);
+            // PurchLine_LT.WareHouseAllowOvership_FN(true);
+            // PurchLine_LT.WareHouseAllowChangeQty_FN(true);
             // PurchHeader_LT."No Price Actualization" := true;
             // PurchHeader_LT."Whse. Allow Overship" := true;
             // PurchHeader_LT."Whse. Allow Change Qty." := true;
@@ -281,18 +281,18 @@ codeunit 5138702 "Whse. Rcpt. Line Functions"
 
         if PurchLine_PT.Quantity <> 0 then begin
             // beterna GVO 11.04.19...
-            WhseRcptLine_PT.Amount := ROUND(PurchLine_PT.Amount / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. Outstanding");
-            WhseRcptLine_PT."Amount (LCY)" := ROUND(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. Outstanding");
-            WhseRcptLine_PT."Amount Qty. to Receive" := ROUND(PurchLine_PT.Amount / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. to Receive");
-            WhseRcptLine_PT."Amount (LCY) Qty. to Receive" := ROUND(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. to Receive");
+            WhseRcptLine_PT.Amount := Round(PurchLine_PT.Amount / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. Outstanding");
+            WhseRcptLine_PT."Amount (LCY)" := Round(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. Outstanding");
+            WhseRcptLine_PT."Amount Qty. to Receive" := Round(PurchLine_PT.Amount / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. to Receive");
+            WhseRcptLine_PT."Amount (LCY) Qty. to Receive" := Round(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity * WhseRcptLine_PT."Qty. to Receive");
             //statt:
-            //  WhseRcptLine_PT.Amount := ROUND(PurchLine_PT.Amount / PurchLine_PT.Quantity) * WhseRcptLine_PT."Qty. Outstanding";
-            //  WhseRcptLine_PT."Amount (LCY)" := ROUND(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
+            //  WhseRcptLine_PT.Amount := Round(PurchLine_PT.Amount / PurchLine_PT.Quantity) * WhseRcptLine_PT."Qty. Outstanding";
+            //  WhseRcptLine_PT."Amount (LCY)" := Round(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
             //                                    WhseRcptLine_PT."Qty. Outstanding";
             //
-            //  WhseRcptLine_PT."Amount Qty. to Receive" := ROUND(PurchLine_PT.Amount / PurchLine_PT.Quantity) *
+            //  WhseRcptLine_PT."Amount Qty. to Receive" := Round(PurchLine_PT.Amount / PurchLine_PT.Quantity) *
             //                                              WhseRcptLine_PT."Qty. to Receive";
-            //  WhseRcptLine_PT."Amount (LCY) Qty. to Receive" := ROUND(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
+            //  WhseRcptLine_PT."Amount (LCY) Qty. to Receive" := Round(PurchLine_PT."Amount (LCY)" / PurchLine_PT.Quantity) *
             //                                                   WhseRcptLine_PT."Qty. to Receive";
             // ...beterna GVO 11.04.19
         end;

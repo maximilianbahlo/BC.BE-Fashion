@@ -1210,7 +1210,7 @@ page 5138672 "Ingredient Card"
 
                     trigger OnAction()
                     begin
-                        CODEUNIT.Run(CODEUNIT::"Copy Item", Rec);
+                        Codeunit.Run(Codeunit::"Copy Item", Rec);
                     end;
                 }
             }

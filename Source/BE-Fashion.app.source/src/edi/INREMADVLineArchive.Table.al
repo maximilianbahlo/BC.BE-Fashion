@@ -139,7 +139,7 @@ table 5232535 "IN REMADV Line Archive"
         EDIMgt_LC: Codeunit "EDI Mgt.";
     begin
         // beterna BL 16.03.2017 archiv wird nicht archiviert...
-        // RecRef_LTR.GETTABLE(Rec);
+        // RecRef_LTR.GetTable(Rec);
         // EDIMgt_LC.MoveEDIRecordToArchive(RecRef_LTR);
 
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"IN REMADV Line", "Document No.", "Line No."); //beterna BL 16.03.2017

@@ -680,8 +680,8 @@ page 5079294 "Distribution Order Subform"
         Value_L := Format(DistributionLine_GRR.Field(FieldNo_P));
 
         // beterna DAN 09.05.17..
-        // IF Value_L = '' THEN BEGIN
-        //  EXIT(FALSE);
+        // IF Value_L = '' then begin
+        //  exit(false);
         if Value_L = '' then
             if "Line Type" = "Line Type"::Distribute then
                 exit(CheckInventoryRecRef(FieldNo_P))

@@ -1850,7 +1850,7 @@ page 5138671 "Model Card"
 
                     trigger OnAction()
                     begin
-                        CODEUNIT.Run(CODEUNIT::"Copy Item", Rec);
+                        Codeunit.Run(Codeunit::"Copy Item", Rec);
                     end;
                 }
                 separator(Action1140088)

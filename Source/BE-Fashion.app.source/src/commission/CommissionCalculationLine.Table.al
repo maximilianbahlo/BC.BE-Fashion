@@ -196,7 +196,7 @@ table 5079328 "Commission Calculation Line"
         field(25; "Sell-to Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
+            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Sell-to Customer No.")));
             Caption = 'Sell-to Customer Name';
             Editable = false;
             FieldClass = FlowField;
@@ -312,17 +312,17 @@ table 5079328 "Commission Calculation Line"
 
                 // statt:
                 // // beterna MTH 02.05.18...
-                // IF "Currency Code (Document)" <> '' THEN BEGIN
-                //  Currency_LT.GET("Currency Code (Document)");
-                //  Currency_LT.TESTFIELD("Amount Rounding Precision");
+                // IF "Currency Code (Document)" <> '' then begin
+                //  Currency_LT.Get("Currency Code (Document)");
+                //  Currency_LT.TestField("Amount Rounding Precision");
                 //
                 // END ELSE
                 //  Currency_LT.InitRoundingPrecision();
                 //
-                // "Base Amount" := ROUND("Base Amount",Currency_LT."Amount Rounding Precision");
+                // "Base Amount" := Round("Base Amount",Currency_LT."Amount Rounding Precision");
                 //
                 // Currency_LT.InitRoundingPrecision();
-                // "Base Amount (LCY)" := ROUND("Base Amount" / "Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
+                // "Base Amount (LCY)" := Round("Base Amount" / "Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
                 // //"Base Amount (LCY)" := "Base Amount" / "Currency Factor (Document)";
                 // // ...beterna MTH 02.05.18
                 // ...beterna MTH 24.10.18
@@ -353,8 +353,8 @@ table 5079328 "Commission Calculation Line"
                 end else
                     "Base Amount" := Round("Base Amount (LCY)", Currency_LT."Amount Rounding Precision");
                 // statt:
-                // END;
-                // "Base Amount" := ROUND("Base Amount (LCY)" * "Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
+                // end;
+                // "Base Amount" := Round("Base Amount (LCY)" * "Currency Factor (Document)",Currency_LT."Amount Rounding Precision");
                 // ...beterna MTH 24.10.18
 
                 //"Base Amount" := "Base Amount (LCY)" * "Currency Factor (Document)";

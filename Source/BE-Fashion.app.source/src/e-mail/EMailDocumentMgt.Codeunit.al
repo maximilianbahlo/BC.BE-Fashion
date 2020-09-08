@@ -183,8 +183,8 @@ codeunit 5079207 "E - Mail Document Mgt."
     procedure SendEMailDocumentEntryBatch(var EMailDocumentEntry_PT: Record "E - Mail Document Entry"; AskConfirm_P: Boolean)
     var
         WrongFunctionCallErr: Label 'Funktion wurde falsch aufgerufen.';
-        SendMailsQst: Label 'Do you want the E-Mails (No. of Records: %1)?\Continue?';
-        CancelledByUserErr: Label 'Canceled by User.';
+        SendMailsQst: Label 'Do you want the E-Mails (No. of Records: %1)?\Continue?', Comment = '%1';
+        CancelledByUserErr: Label 'Cancelled by User.';
     begin
         //Gefiltert von Page
         if EMailDocumentEntry_PT.GetFilters() = '' then
@@ -536,7 +536,7 @@ codeunit 5079207 "E - Mail Document Mgt."
         FileManagement_LC: Codeunit "File Management";
         ServerAttachmentFilePath_L: Text;
         FileName_L: Text;
-        FilenameTxt: Label '%1.pdf';
+        FilenameTxt: Label '%1.pdf', Comment = '%1';
     begin
         Clear(ServerAttachmentFilePath_L);
         if ReportPDFPathStorage_LT.Get(ReportID_P) and (ReportPDFPathStorage_LT."Storage Mask" <> '')

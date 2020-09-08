@@ -1,4 +1,4 @@
-tableextension 5079200 BETFNLanguage extends Language
+tableextension 5079200 "Language Ext" extends Language
 {
     fields
     {

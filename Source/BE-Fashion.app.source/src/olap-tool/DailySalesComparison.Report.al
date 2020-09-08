@@ -407,7 +407,7 @@ report 5407618 "Daily Sales Comparison"
 
     trigger OnPostReport()
     begin
-        ResultsDailySalesComparison_GT.SETRANGE("Request ID", ParamDailySalesComparison_GT."Request ID");
+        ResultsDailySalesComparison_GT.SetRange("Request ID", ParamDailySalesComparison_GT."Request ID");
         ResultsDailySalesComparison_GT.DELETEALL();
     end;
 

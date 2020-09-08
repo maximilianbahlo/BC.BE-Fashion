@@ -237,7 +237,7 @@ codeunit 5079436 "Sales-Get Shipment Functions"
         SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
         PostedSalesShipmentsSelection_LP: Page "Posted Sales Shipments Select.";
         GetShipmentsLbl: Label 'Get Shipments';
-        GetShipmentsQst: Label 'Get %1 Shipments?';
+        GetShipmentsQst: Label 'Get %1 Shipments?', Comment = '%1';
     begin
         // BEDAV SF 19.02.16
         // "Lieferscheine holen": Verkaufslieferungen auf Kopfebene in Verkaufsrechnung importieren.

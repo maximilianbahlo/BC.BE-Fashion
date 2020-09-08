@@ -53,7 +53,7 @@ table 5079408 "Location Group"
     end;
 
     [Scope('OnPrem')]
-    procedure GetLocationFilter(LocationGroupCode_P: Code[10]; CompanyName_P: Text[30]) LocationFilter_P: Text[1024]
+    procedure GetLocationFilter(LocationGroupCode_P: Code[10]; CompanyName_P: Text) LocationFilter_P: Text
     var
         LocationAssigned_LT: Record "Location assigned";
         Location_LT: Record Location;

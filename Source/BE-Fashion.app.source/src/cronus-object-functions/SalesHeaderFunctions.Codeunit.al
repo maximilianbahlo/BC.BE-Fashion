@@ -186,7 +186,7 @@ codeunit 5079400 "Sales Header Functions"
                 end;
         end;
 
-        //ColoursAssigned_LT.GET(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+        //ColoursAssigned_LT.Get(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
         ColoursAssigned_LT.Get(LastScanItemNo_P, LastScanColour_P);
         // ..beterna DAN 28.09.17
         LastScanColourText_P := ColoursAssigned_LT."Colour Description";
@@ -194,14 +194,14 @@ codeunit 5079400 "Sales Header Functions"
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        //SalesLine_LT.SETRANGE("EAN-Code",EAN_LT.Code);
+        //SalesLine_LT.SetRange("EAN-Code",EAN_LT.Code);
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetRange("No.", ItemNo_L);
         SalesLine_LT.SetRange("Variant Code", VariantCode_L);
         SalesLine_LT.CalcSums(Quantity);
         QtyScannedLastSKU_P := SalesLine_LT.Quantity;
 
-        //SalesLine_LT.SETRANGE("EAN-Code");
+        //SalesLine_LT.SetRange("EAN-Code");
         SalesLine_LT.SetRange("No.");
         SalesLine_LT.SetRange("Variant Code");
         SalesLine_LT.CalcSums(Quantity);
@@ -284,7 +284,7 @@ codeunit 5079400 "Sales Header Functions"
                                               SalesHeader_PT."Document Type"::"Return Order"] then
             Error(WrongDocumentTypeForPostingErr, Format(SalesHeader_PT."Document Type"));
 
-        //SalesHeader_PT.SETRANGE("Document Type",SalesHeader_PT."Document Type"::Invoice);
+        //SalesHeader_PT.SetRange("Document Type",SalesHeader_PT."Document Type"::Invoice);
         if AskConfirm_P then
             if Print_P then
                 if not Confirm(StrSubstNo(PostAndPrintMarkedQst, SalesHeader_PT.Count(), Format(SalesHeader_PT."Document Type"))) then
@@ -581,7 +581,7 @@ codeunit 5079400 "Sales Header Functions"
         // Set "Ship-to Country/Region Code" #deprecated
         // WITH SalesHeader_PT DO BEGIN
         //  "Ship-to Country/Region Code" := Customer_PT."Country/Region Code"; // beterna YB 04.09.17
-        // END;
+        // end;
     end;
 
     [Scope('OnPrem')]

@@ -257,7 +257,7 @@ report 5079411 "Whs.Rec. Ins. not Ordered Pos."
         WhsRecLine_LT.SetRange("No.", WhsRecLine_GT."No.");
         WhsRecLine_LT.FindLast();
         // beterna CLI 09.08.19...
-        // WhsRecLine_LT.AllowingOverShip_FN(TRUE);
+        // WhsRecLine_LT.AllowingOverShip_FN(true);
         WhsRecHeader_LT."Allow Overship" := true;
         WhsRecHeader_LT.Modify();
         // ...beterna CLI 09.08.19

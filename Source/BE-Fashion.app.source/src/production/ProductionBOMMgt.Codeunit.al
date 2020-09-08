@@ -21,7 +21,7 @@ codeunit 5138650 "Production BOM Mgt."
 
     var
         NoSizeFoundToSizeRunErr: Label 'No size %1 found to size run %2.', Comment = '%1 %2';
-        
+
     [Scope('OnPrem')]
     procedure CreateMatrixSize(ProdBomNo_P: Code[20]; Item_PT: Record Item; var ProdBOMMatrixBuffer_PT: Record "Production BOM Matrix Buffer")
     var
@@ -65,8 +65,8 @@ codeunit 5138650 "Production BOM Mgt."
                         SizeRunsAssIngr_LT.SetRange("Item No.", ProdBOMLine_LT."No.");
 
                         // BEDAV USC 15.07.15...
-                        //IF NOT SizeRunsAssIngr_LT.FIND('-') AND (SizeRunsAssIngr_LT.Next() = 0) THEN
-                        //  ERROR(Text001);
+                        //if not SizeRunsAssIngr_LT.Find('-') AND (SizeRunsAssIngr_LT.Next() = 0) THEN
+                        //  Error(Text001);
 
                         if not SizeRunsAssIngr_LT.Find('-') then
                             Error(IngredientHasNoSizeRunErr);
@@ -584,7 +584,7 @@ codeunit 5138650 "Production BOM Mgt."
         I_L: Integer;
         Ges_L: Integer;
         CreateVariantPieceListLbl: Label 'Create Variant Piece List        \';
-        ElementLbl: Label 'Element        #1###################\';
+        ElementLbl: Label 'Element        #1###################\', Comment = '%1';
     begin
         // Löschen der bestehenden Variantenstückliste
         ProdBOMLine_LT.Reset();

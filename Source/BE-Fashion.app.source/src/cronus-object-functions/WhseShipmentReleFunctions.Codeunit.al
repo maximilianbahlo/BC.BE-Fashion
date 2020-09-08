@@ -94,7 +94,7 @@ codeunit 5138677 "Whse.-Shipment Rele. Functions"
     procedure CheckIsBlocked(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
         MyNotification_L: Notification;
-        WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released.\Credit Limit of Customer %2 will be exceed.', Comment = '%1';
+        WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released.\Credit Limit of Customer %2 will be exceed.', Comment = '%1 %2';
     begin
         // beterna SKe 11.07.2019
         // Prüfen ob durch Kreditlimit gesperrt

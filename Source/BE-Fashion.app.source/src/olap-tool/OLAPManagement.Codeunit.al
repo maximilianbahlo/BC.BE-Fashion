@@ -12,7 +12,7 @@ codeunit 5407609 "OLAP - Management"
     var
         DialogMgt_GC: Codeunit "Dialog Mgt.";
         RecordInTableNotFoundErr: Label 'Record %1 in table %2 was not found', Comment = '%1 %2';
-        
+
     [Scope('OnPrem')]
     procedure CreateAnalysisMonthResultTable(var OLAPResultsAnalysisMonth_PT: Record "Results Brief Info by Month"; OLAPParameterAnalysisMonth_PT: Record "Param. Brief Info by Month")
     var
@@ -363,21 +363,21 @@ codeunit 5407609 "OLAP - Management"
 
         //FN CLI 27.01.16 ..
         //Abfrage BI --> Füllen der BI-Felder in Ergebnistabelle
-        //IF CONFIRM(Text001_L) THEN BEGIN
+        //IF Confirm(Text001_L) then begin
 
         //  //Setuptabelle auf Pflichtfelder prüfen
         //  OLAPSetup_LT.GET;
-        //  OLAPSetup_LT.TESTFIELD("OLEDB User");
-        //  OLAPSetup_LT.TESTFIELD("OLEDB PW");
-        //  OLAPSetup_LT.TESTFIELD("Connection Timeout");
-        //  OLAPSetup_LT.TESTFIELD("Command Timeout");
+        //  OLAPSetup_LT.TestField("OLEDB User");
+        //  OLAPSetup_LT.TestField("OLEDB PW");
+        //  OLAPSetup_LT.TestField("Connection Timeout");
+        //  OLAPSetup_LT.TestField("Command Timeout");
 
         //  //ConnectionString erstellen
         //  ConnectionString_L := '';
         //  ConnectionString_L := CreateConnectionString;
 
         //  //SQL Aufruf starten
-        //  CREATE(ODBCConnection_L,FALSE,TRUE);
+        //  CREATE(ODBCConnection_L,false,TRUE);
         //  ODBCConnection_L.ConnectionTimeout := OLAPSetup_LT."Connection Timeout";
         //  ODBCConnection_L.CommandTimeout := OLAPSetup_LT."Command Timeout";
         //  ODBCConnection_L.Open(ConnectionString_L,OLAPSetup_LT."OLEDB User",OLAPSetup_LT."OLEDB PW");
@@ -390,7 +390,7 @@ codeunit 5407609 "OLAP - Management"
 
         //  //Sperren aufheben
         //  COMMIT;
-        //END;
+        //end;
 
         BITestToolParameter_PT.Processed := true;
         BITestToolParameter_PT.Modify();

@@ -128,7 +128,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             if not Try_L then
                                 Error(ErrorInInterfaceErr, SalBufferHeader_PTT."Interface Type", GetLastErrorText());
                         end else
-                            //MESSAGE('Versuche %1',5 - TryCount_L); <- DEBUG
+                            //Message('Versuche %1',5 - TryCount_L); <- DEBUG
                             Try_L := false;
                     end;
                     ShipAgLabelUPS_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
@@ -2063,7 +2063,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         FashionDocumentSourceTables_LT: Record "Fashion Document Source Tables";
         FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
         RecRef_L: RecordRef;
-        ExportDocumentLbl: Label '%1 Export Document';
+        ExportDocumentLbl: Label '%1 Export Document', Comment = '%1';
     begin
         ShipAgLabelSetup_LT.Get();
         if ShipAgLabelSetup_LT."Attachment Type for Exp. Doc." = '' then
@@ -2680,43 +2680,43 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             Response_P.AddText(ResponseText_L);
         end;
 
-        // IF StatusCode <> 'OK' THEN BEGIN
+        // IF StatusCode <> 'OK' then begin
         //  IF ShowError_P THEN
-        //    ERROR(Text002 + 'TODO....');
-        //  EXIT(FALSE);
-        // END;
+        //    Error(Text002 + 'TODO....');
+        //  exit(false);
+        // end;
 
         // TODO: Error Code
         // WebResponse := WebRequest.GetResponse;
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
-        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // IF UpperCase(HttpStatusCode.ToString) <> 'OK' then begin
         //  WebResponse.Close();
         //  IF ShowError_P THEN
-        //    ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
-        //  EXIT(FALSE);
-        // END;
+        //    Error(Text002 + ' ' + Format(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        //  exit(false);
+        // end;
         //
-        // IF WebResponse.ContentLength > 0 THEN BEGIN
+        // IF WebResponse.ContentLength > 0 then begin
         //  ResponseStream := WebResponse.GetResponseStream;
         //
         //  CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
-        //  IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        //  IF (StrPos(LowerCase(WebResponse.ContentEncoding),'gzip') > 0) THEN
         //    ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
-        //  ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        //  ELSE IF (StrPos(LowerCase(WebResponse.ContentEncoding),'deflate') > 0) THEN
         //    ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
         //
         //  IF ConvertCodePage_P THEN
         //    StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
         //  ELSE
         //    StreamReader := StreamReader.StreamReader(ResponseStream);
-        //  Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        //  Response_P.AddText(StreamReader.ReadToEnd);
         //
         //  StreamReader.Close();
         //  ResponseStream.Close();
-        //  StreamReader.Dispose;
-        //  ResponseStream.Dispose;
-        // END;
+        //  StreamReader.Dispose();
+        //  ResponseStream.Dispose();
+        // end;
         //
         // WebResponse.Close();
         exit(true);
@@ -2792,33 +2792,33 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // WebResponse := WebRequest.GetResponse;
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
-        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // IF UpperCase(HttpStatusCode.ToString) <> 'OK' then begin
         // WebResponse.Close();
         // IF ShowError_P THEN
-        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
-        // EXIT(FALSE);
-        // END;
+        //  Error(Text002 + ' ' + Format(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // exit(false);
+        // end;
         //
-        // //IF WebResponse.ContentLength > 0 THEN BEGIN
+        // //IF WebResponse.ContentLength > 0 then begin
         // ResponseStream := WebResponse.GetResponseStream;
         //
         // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
-        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        // IF (StrPos(LowerCase(WebResponse.ContentEncoding),'gzip') > 0) THEN
         //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
-        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        // ELSE IF (StrPos(LowerCase(WebResponse.ContentEncoding),'deflate') > 0) THEN
         //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
         //
         // IF ConvertCodePage_P THEN
         //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
         // ELSE
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
-        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        // Response_P.AddText(StreamReader.ReadToEnd);
         //
         // StreamReader.Close();
         // ResponseStream.Close();
-        // StreamReader.Dispose;
-        // ResponseStream.Dispose;
-        // //END;
+        // StreamReader.Dispose();
+        // ResponseStream.Dispose();
+        // //end;
         //
         // WebResponse.Close();
         exit(true);
@@ -2874,14 +2874,14 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             HttpWebRequestMgt_LC.AddBasicAuthentication(User_P, Pwd_P);
 
         /*
-        IF STRLEN(RequestParameter_P) <> 0 THEN BEGIN
+        IF STRLEN(RequestParameter_P) <> 0 then begin
         IF ContentType_P <> '' THEN
           WebRequest.ContentType(ContentType_P);
         WebRequest.ContentLength := STRLEN(RequestParameter_P);
         RequestStream := WebRequest.GetRequestStream;
         RequestStream.Write(Encoding.UTF8.GetBytes(RequestParameter_P),0,STRLEN(RequestParameter_P));
         RequestStream.Close();
-        END;
+        end;
         */
 
         if StrLen(RequestParameter_P) <> 0 then begin
@@ -2905,33 +2905,33 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // WebResponse := WebRequest.GetResponse;
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
-        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // IF UpperCase(HttpStatusCode.ToString) <> 'OK' then begin
         // WebResponse.Close();
         // IF ShowError_P THEN
-        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
-        // EXIT(FALSE);
-        // END;
+        //  Error(Text002 + ' ' + Format(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // exit(false);
+        // end;
         //
-        // //IF WebResponse.ContentLength > 0 THEN BEGIN
+        // //IF WebResponse.ContentLength > 0 then begin
         // ResponseStream := WebResponse.GetResponseStream;
         //
         // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
-        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        // IF (StrPos(LowerCase(WebResponse.ContentEncoding),'gzip') > 0) THEN
         //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
-        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        // ELSE IF (StrPos(LowerCase(WebResponse.ContentEncoding),'deflate') > 0) THEN
         //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
         //
         // IF ConvertCodePage_P THEN
         //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
         // ELSE
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
-        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        // Response_P.AddText(StreamReader.ReadToEnd);
         //
         // StreamReader.Close();
         // ResponseStream.Close();
-        // StreamReader.Dispose;
-        // ResponseStream.Dispose;
-        // //END;
+        // StreamReader.Dispose();
+        // ResponseStream.Dispose();
+        // //end;
         //
         // WebResponse.Close();
         exit(true);
@@ -2998,33 +2998,33 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // WebResponse := WebRequest.GetResponse;
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
-        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // IF UpperCase(HttpStatusCode.ToString) <> 'OK' then begin
         // WebResponse.Close();
         // IF ShowError_P THEN
-        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
-        // EXIT(FALSE);
-        // END;
+        //  Error(Text002 + ' ' + Format(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // exit(false);
+        // end;
         //
-        // //IF WebResponse.ContentLength > 0 THEN BEGIN
+        // //IF WebResponse.ContentLength > 0 then begin
         // ResponseStream := WebResponse.GetResponseStream;
         //
         // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
-        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        // IF (StrPos(LowerCase(WebResponse.ContentEncoding),'gzip') > 0) THEN
         //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
-        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        // ELSE IF (StrPos(LowerCase(WebResponse.ContentEncoding),'deflate') > 0) THEN
         //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
         //
         // IF ConvertCodePage_P THEN
         //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
         // ELSE
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
-        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        // Response_P.AddText(StreamReader.ReadToEnd);
         //
         // StreamReader.Close();
         // ResponseStream.Close();
-        // StreamReader.Dispose;
-        // ResponseStream.Dispose;
-        // //END;
+        // StreamReader.Dispose();
+        // ResponseStream.Dispose();
+        // //end;
         //
         // WebResponse.Close();
         exit(true);
@@ -3088,33 +3088,33 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // WebResponse := WebRequest.GetResponse;
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
-        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // IF UpperCase(HttpStatusCode.ToString) <> 'OK' then begin
         // WebResponse.Close();
         // IF ShowError_P THEN
-        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
-        // EXIT(FALSE);
-        // END;
+        //  Error(Text002 + ' ' + Format(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // exit(false);
+        // end;
         //
-        // //IF WebResponse.ContentLength > 0 THEN BEGIN   UPS gibt leider keine Länge der Antwort zurück
+        // //IF WebResponse.ContentLength > 0 then begin   UPS gibt leider keine Länge der Antwort zurück
         // ResponseStream := WebResponse.GetResponseStream;
         //
         // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
-        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        // IF (StrPos(LowerCase(WebResponse.ContentEncoding),'gzip') > 0) THEN
         //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
-        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        // ELSE IF (StrPos(LowerCase(WebResponse.ContentEncoding),'deflate') > 0) THEN
         //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
         //
         // IF ConvertCodePage_P THEN
         //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
         // ELSE
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
-        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        // Response_P.AddText(StreamReader.ReadToEnd);
         //
         // StreamReader.Close();
         // ResponseStream.Close();
-        // StreamReader.Dispose;
-        // ResponseStream.Dispose;
-        // //END;
+        // StreamReader.Dispose();
+        // ResponseStream.Dispose();
+        // //end;
         //
         // WebResponse.Close();
         exit(true);
@@ -3177,33 +3177,33 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // WebResponse := WebRequest.GetResponse;
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
-        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // IF UpperCase(HttpStatusCode.ToString) <> 'OK' then begin
         // WebResponse.Close();
         // IF ShowError_P THEN
-        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
-        // EXIT(FALSE);
-        // END;
+        //  Error(Text002 + ' ' + Format(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // exit(false);
+        // end;
         //
-        // IF WebResponse.ContentLength > 0 THEN BEGIN
+        // IF WebResponse.ContentLength > 0 then begin
         // ResponseStream := WebResponse.GetResponseStream;
         //
         // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
-        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        // IF (StrPos(LowerCase(WebResponse.ContentEncoding),'gzip') > 0) THEN
         //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
-        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        // ELSE IF (StrPos(LowerCase(WebResponse.ContentEncoding),'deflate') > 0) THEN
         //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
         //
         // IF ConvertCodePage_P THEN
         //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
         // ELSE
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
-        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        // Response_P.AddText(StreamReader.ReadToEnd);
         //
         // StreamReader.Close();
         // ResponseStream.Close();
-        // StreamReader.Dispose;
-        // ResponseStream.Dispose;
-        // END;
+        // StreamReader.Dispose();
+        // ResponseStream.Dispose();
+        // end;
         //
         // WebResponse.Close();
         exit(true);
@@ -3266,33 +3266,33 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // WebResponse := WebRequest.GetResponse;
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
-        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // IF UpperCase(HttpStatusCode.ToString) <> 'OK' then begin
         // WebResponse.Close();
         // IF ShowError_P THEN
-        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
-        // EXIT(FALSE);
-        // END;
+        //  Error(Text002 + ' ' + Format(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // exit(false);
+        // end;
         //
-        // //IF WebResponse.ContentLength > 0 THEN BEGIN
+        // //IF WebResponse.ContentLength > 0 then begin
         // ResponseStream := WebResponse.GetResponseStream;
         //
         // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
-        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        // IF (StrPos(LowerCase(WebResponse.ContentEncoding),'gzip') > 0) THEN
         //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
-        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        // ELSE IF (StrPos(LowerCase(WebResponse.ContentEncoding),'deflate') > 0) THEN
         //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
         //
         // IF ConvertCodePage_P THEN
         //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer))
         // ELSE
         //  StreamReader := StreamReader.StreamReader(ResponseStream);
-        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        // Response_P.AddText(StreamReader.ReadToEnd);
         //
         // StreamReader.Close();
         // ResponseStream.Close();
-        // StreamReader.Dispose;
-        // ResponseStream.Dispose;
-        // //END;
+        // StreamReader.Dispose();
+        // ResponseStream.Dispose();
+        // //end;
         //
         // WebResponse.Close();
         exit(true);
@@ -3318,14 +3318,14 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         DotNet_Uri_LC.EscapeUriString(URL_P);
         HttpWebRequestMgt_LC.Initialize(URL_P);
 
-        //   IF RqstHdrValue_PTT.FINDSET THEN
+        //   IF RqstHdrValue_PTT.FindSet() THEN
         //    REPEAT
         //      WebRequest.Headers.Add(RqstHdrValue_PTT.Name,RqstHdrValue_PTT.Value);
-        //    UNTIL RqstHdrValue_PTT.NEXT = 0;
+        //    until RqstHdrValue_PTT.Next() = 0;
         //WebRequest.TransferEncoding('chunked');
 
         // TODO beterna KWE 12.07.19 - SendChunked nicht vorhanden in HttpWebRequestMgt.
-        //WebRequest.SendChunked(TRUE);
+        //WebRequest.SendChunked(true);
 
         //  IF (RequestHeaderSingleValueName <> '') AND (RequestHeaderSingleValue <> '') THEN
         //   WebRequest.Headers.Add(RequestHeaderSingleValueName,RequestHeaderSingleValue);
@@ -3364,7 +3364,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
         /*
         //
-        CLEAR(RequestBody_L);
+        Clear(RequestBody_L);
         RequestBody_L := SystemWebHttpUtility.UrlEncode(FORMAT(RequestBody_G));
         Bytes := Encoding.ASCII.GetBytes(FORMAT(RequestBody_L));
         RequestStream.Write(Bytes,0,Bytes.Length);
@@ -3374,33 +3374,33 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // WebResponse := WebRequest.GetResponse;
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
-        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
-        // IF NOT ShowError_P THEN
-        //  MESSAGE(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // IF UpperCase(HttpStatusCode.ToString) <> 'OK' then begin
+        // if not ShowError_P THEN
+        //  Message(Text002 + ' ' + Format(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
         // WebResponse.Close();
-        // EXIT(FALSE);
-        // END;
+        // exit(false);
+        // end;
         //
-        // //IF WebResponse.ContentLength > 0 THEN BEGIN        ... BEDAV BG BSF 12.0.2015 ... hat "0" obwohl Antwort enthalten
+        // //IF WebResponse.ContentLength > 0 then begin        ... BEDAV BG BSF 12.0.2015 ... hat "0" obwohl Antwort enthalten
         // ResponseStream := WebResponse.GetResponseStream;
         //
         // CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
-        // IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+        // IF (StrPos(LowerCase(WebResponse.ContentEncoding),'gzip') > 0) THEN
         //  ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
-        // ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+        // ELSE IF (StrPos(LowerCase(WebResponse.ContentEncoding),'deflate') > 0) THEN
         //  ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
         //
         // IF ConvertCodePage_P THEN
         //  StreamReader := StreamReader.StreamReader(ResponseStream)
         // ELSE
         //  StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions_LC.OEMCodePageServer));
-        // Response_P.ADDTEXT(StreamReader.ReadToEnd);
+        // Response_P.AddText(StreamReader.ReadToEnd);
         //
         // StreamReader.Close();
         // ResponseStream.Close();
-        // StreamReader.Dispose;
-        // ResponseStream.Dispose;
-        // //END;                                               ... BEDAV BG BSF 12.0.2015 ... hat "0" obwohl Antwort enthalten
+        // StreamReader.Dispose();
+        // ResponseStream.Dispose();
+        // //end;                                               ... BEDAV BG BSF 12.0.2015 ... hat "0" obwohl Antwort enthalten
         //
         // WebResponse.Close();
         exit(true);
@@ -3476,30 +3476,30 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // WebResponse := WebRequest.GetResponse;
         // HttpStatusCode := WebResponse.StatusCode;
         // LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
-        // IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        // IF UpperCase(HttpStatusCode.ToString) <> 'OK' then begin
         // WebResponse.Close();
         // IF ShowError_P THEN
-        //  ERROR(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
-        // EXIT(FALSE);
-        // END;
+        //  Error(Text002 + ' ' + Format(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        // exit(false);
+        // end;
         //
         // ResponseStream := WebResponse.GetResponseStream;
         //
         // TempFileName_L := GetFileName(TEMPORARYPATH,'NAV_ZPLCONV','TMP',TRUE);
         // File_L.CREATE(TempFileName_L);
-        // File_L.TEXTMODE(FALSE);
+        // File_L.TEXTMODE(false);
         // File_L.CREATEOUTSTREAM(OutStream_L);
         // ResponseStream.CopyTo(OutStream_L);
-        // File_L.CLOSE;
+        // File_L.Close();
         //
-        // IF GUIALLOWED THEN BEGIN
+        // IF GUIALLOWED then begin
         // FileMgt_LC.DownloadToFile(TempFileName_L,NewFilePath_P);
         // ERASE(TempFileName_L);
         // END ELSE
         // RENAME(TempFileName_L,NewFilePath_P);
         //
         // ResponseStream.Close();
-        // ResponseStream.Dispose;
+        // ResponseStream.Dispose();
         // WebResponse.Close();
         exit(true);
     end;
@@ -4217,7 +4217,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                         // UPS kann auch LBS
                     end;
                     // Umrechnung Pfund - ggf. abhängig von Einrichtung bei Versand aus USA
-                    //"Pack. Weight" := ROUND("Pack. Weight" * 2.20462,0.01,'=');
+                    //"Pack. Weight" := Round("Pack. Weight" * 2.20462,0.01,'=');
                     //"Weight UoM"   := 'LBS';
                     if SalBufferLine_PTT."UPS Packaging Code" = '' then
                         SalBufferLine_PTT."UPS Packaging Code" := '02';
@@ -4554,15 +4554,15 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         /* Benutzerabh. Durcker / PC abhängiger Drucker
         WITH Setup_PT DO BEGIN
           Host_L := FollowMePrinting_LT.HostAssist;
-          CLEAR(FollowMePrinting_LT);
-          IF NOT FollowMePrinting_LT.GET(Host_L,USERID,ReportId_L) THEN
-            IF NOT FollowMePrinting_LT.GET(Host_L,'',ReportId_L) THEN
-              IF NOT FollowMePrinting_LT.GET(Host_L,USERID,0) THEN
-                IF NOT FollowMePrinting_LT.GET(Host_L,'',0) THEN
-                  FollowMePrinting_LT.GET(Host_L,USERID,ReportId_L); // Fehler anzeigen
-          FollowMePrinting_LT.TESTFIELD("Printer Name");
-          EXIT(FollowMePrinting_LT."Printer Name");
-        END;
+          Clear(FollowMePrinting_LT);
+          if not FollowMePrinting_LT.Get(Host_L,USERID,ReportId_L) THEN
+            if not FollowMePrinting_LT.Get(Host_L,'',ReportId_L) THEN
+              if not FollowMePrinting_LT.Get(Host_L,USERID,0) THEN
+                if not FollowMePrinting_LT.Get(Host_L,'',0) THEN
+                  FollowMePrinting_LT.Get(Host_L,USERID,ReportId_L); // Fehler anzeigen
+          FollowMePrinting_LT.TestField("Printer Name");
+          exit(FollowMePrinting_LT."Printer Name");
+        end;
         */
 
         // beterna bsf 02.10.2018
@@ -4628,7 +4628,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         Process_LDN: DotNet Process;
         Command_L: Text;
     begin
-        //EXIT(FALSE);
+        //exit(false);
         Printer_P := StrSubstNo('"%1"', Printer_P);                //01.09.17 GGG
         PdfPath_P := StrSubstNo('"%1"', PdfPath_P);
         SumatraPath_P := StrSubstNo('"%1"', SumatraPath_P);
@@ -4698,7 +4698,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         if not PrintDoc_G.PrinterSettings().IsValid() then
             Error(PrinterNotValidErr, Printer_P);
         PrintDoc_G.Print();
-        //PrintDoc_G.Dispose;
+        //PrintDoc_G.Dispose();
         DotNetPicturePath_G := '';
     end;
 
@@ -4748,7 +4748,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // Mode_L := 1;
         // Wait_L := false;
 
-        // //MESSAGE(STRSUBSTNO('print /D:%1 %2',Printer_P,FilePath_P));
+        // //Message(STRSUBSTNO('print /D:%1 %2',Printer_P,FilePath_P));
 
         // WshShell_L.Run(StrSubstNo('print /D:%1 "%2"', Printer_P, FilePath_P), Mode_L, Wait_L);
         // Clear(WshShell_L);
@@ -5056,7 +5056,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         PackageHeaderArchive_LT.SetCurrentKey("Shipment No.");
         PackageHeaderArchive_LT.SetRange("Shipment No.", PostedWhseShipmentHeader_PT."Whse. Shipment No.");
         // statt:
-        //PackageHeaderArchive_LT.SETRANGE("Shipment No.",PostedWhseShipmentHeader_PT."No.");
+        //PackageHeaderArchive_LT.SetRange("Shipment No.",PostedWhseShipmentHeader_PT."No.");
         PackageHeaderArchive_LT.SetFilter("Tracking ID", '<>%1', '');
         PackageHeaderArchive_LT.SetFilter("No.", PackageNoFilter_P);
         if PackageHeaderArchive_LT.FindSet(false, false) then
@@ -5203,7 +5203,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             PostedWhseShipmentHeader_LT.SetRange("Whse. Shipment No.", PackageHeaderArchive_PT."Shipment No.");
             PostedWhseShipmentHeader_LT.FindFirst();
             // statt:
-            //PostedWhseShipmentHeader_LT.GET(PackageHeaderArchive_PT."Posted Ship. No.");
+            //PostedWhseShipmentHeader_LT.Get(PackageHeaderArchive_PT."Posted Ship. No.");
             RePrintLabel_PstWhseShipment(PostedWhseShipmentHeader_LT, PackageHeaderArchive_PT."No.", AskBeforePrint_P, Preview_P);
         end else
             RePrintLabel_WhseShipment(WarehouseShipmentHeader_LT, PackageHeaderArchive_PT."No.", AskBeforePrint_P, Preview_P);
@@ -5695,7 +5695,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                (AssignedIncoterm_LT.Incoterm <> '') then
             SalBufferHeader_PT.Incoterm := AssignedIncoterm_LT.Incoterm
         else
-            SalBufferHeader_PT.Incoterm := CopyStr(ShipmentMethod_P, 1, 3);
+            SalBufferHeader_PT.Incoterm := CopyStr(ShipmentMethod_P, 1, MaxStrLen(SalBufferHeader_PT.Incoterm));
     end;
 
     local procedure SetBufferHeaderCustomsValue(var SalBufferHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; VariantInputValue_PV: Variant; PackageNoFilter_P: Text)

@@ -137,6 +137,7 @@ report 5079285 "Area Difference List"
                     {
                         ApplicationArea = All;
                         Caption = 'Show all';
+                        ToolTip = 'Specifies if all lines should be shown.';
                     }
                 }
             }

@@ -1042,7 +1042,7 @@ codeunit 5079205 "Whse Receipt Line Matrix Mgmt."
             WhseReceiptLine_LT.Validate(WhseReceiptLine_LT.Quantity, PurchaseLine_PT."Outstanding Quantity");
             if Surplus_L then begin
                 // beterna CLI 09.08.19...
-                // WhseReceiptLine_LT.AllowingOverShip_FN(TRUE);
+                // WhseReceiptLine_LT.AllowingOverShip_FN(true);
                 WhseReceiptHeader_LT.Get(WhseReceiptLine_LT."No.");
                 WhseReceiptHeader_LT."Allow Overship" := true;
                 WhseReceiptHeader_LT.Modify();
@@ -1125,7 +1125,7 @@ codeunit 5079205 "Whse Receipt Line Matrix Mgmt."
         PurchaseLine_LT.SetRange(PurchaseLine_LT."Variant Code", ItemVariant_LT.Code);
         if not PurchaseLine_LT.FindFirst() then begin
             // beterna CLI 08.08.19...
-            // WareHouseAllowOvership_FN(TRUE);
+            // WareHouseAllowOvership_FN(true);
             // PurchaseHeader_PT."Whse. Allow Overship" := true;
             // PurchaseHeader_PT.Modify();
             PurchaseLineFlags_LC.SetWhseAllowOvership(true);

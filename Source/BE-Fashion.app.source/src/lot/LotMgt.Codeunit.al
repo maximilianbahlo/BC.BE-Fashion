@@ -349,7 +349,7 @@ codeunit 5079210 "Lot Mgt."
         if SalesLine_PT."Lot Code" = '' then
             exit;
 
-        //IF NOT HideValidationDialog then
+        //if not HideValidationDialog then
         if not Confirm(DeleteAllSalesLinesQst, false, SalesLine_PT.FieldCaption("Lot Code"), SalesLine_PT."Lot Code") then
             exit;
 
@@ -383,7 +383,7 @@ codeunit 5079210 "Lot Mgt."
         if PurchaseLine_PT."Lot Code" = '' then
             exit;
 
-        //IF NOT HideValidationDialog then
+        //if not HideValidationDialog then
         if not Confirm(DeleteAllPurchaseLinesQst, false, PurchaseLine_PT.FieldCaption("Lot Code"), PurchaseLine_PT."Lot Code") then
             exit;
 

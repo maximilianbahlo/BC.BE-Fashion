@@ -1697,21 +1697,21 @@ page 5079217 "Bundle Card"
 
         if not Found then begin
             // beterna CLI 09.12.2018...
-            //  IF (ProdGroupCode <>'') AND (ItemCatCode<>'') THEN BEGIN
-            //    ItemCatTab.GET(ItemCatCode);
-            //    ProdGroupTab.GET(ItemCatCode,ProdGroupCode);
-            //    FashionPlanTab_GT.SETRANGE("Plan Type",FashionPlanTab_GT."Plan Type"::"Product Group");
-            //    FashionPlanTab_GT.SETRANGE("Product Group Code",ProdGroupCode);
-            //    FashionPlanTab_GT.SETRANGE("Item Category Code",ItemCatCode);
-            //    IF FashionPlanTab_GT.FIND('-') THEN BEGIN
+            //  IF (ProdGroupCode <>'') AND (ItemCatCode<>'') then begin
+            //    ItemCatTab.Get(ItemCatCode);
+            //    ProdGroupTab.Get(ItemCatCode,ProdGroupCode);
+            //    FashionPlanTab_GT.SetRange("Plan Type",FashionPlanTab_GT."Plan Type"::"Product Group");
+            //    FashionPlanTab_GT.SetRange("Product Group Code",ProdGroupCode);
+            //    FashionPlanTab_GT.SetRange("Item Category Code",ItemCatCode);
+            //    IF FashionPlanTab_GT.Find('-') then begin
             //      Found := TRUE;
             //      REPEAT
-            //        FashionPlanTab_GT.MARK(TRUE);
-            //      UNTIL FashionPlanTab_GT.Next() = 0;
-            //    END;
-            //    FashionPlanTab_GT.SETRANGE("Product Group Code");
-            //    FashionPlanTab_GT.SETRANGE("Item Category Code");
-            //  END;
+            //        FashionPlanTab_GT.MARK(true);
+            //      until FashionPlanTab_GT.Next() = 0;
+            //    end;
+            //    FashionPlanTab_GT.SetRange("Product Group Code");
+            //    FashionPlanTab_GT.SetRange("Item Category Code");
+            //  end;
             // ...beterna CLI 09.12.2018
 
             if ItemCatCode <> '' then begin
@@ -1743,7 +1743,7 @@ page 5079217 "Bundle Card"
 
         if Found then begin
             FashionPlanTab_GT.SetRange(FashionPlanTab_GT."Plan Type");
-            //FashionPlanTab_GT.SETRANGE(FashionPlanTab_GT."Product Group Code");  // beterna CLI 09.12.2018
+            //FashionPlanTab_GT.SetRange(FashionPlanTab_GT."Product Group Code");  // beterna CLI 09.12.2018
             FashionPlanTab_GT.SetRange(FashionPlanTab_GT."Item Category Code");
             FashionPlanTab_GT.SetRange(FashionPlanTab_GT.Division);
             FashionPlanTab_GT.MarkedOnly(true);

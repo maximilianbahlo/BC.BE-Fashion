@@ -598,7 +598,7 @@ codeunit 5079202 "Matrix Mgt."
     begin
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Quantity);
-        // Fashion beterna SFI 01.08.18 Ansonsten werden die Mengen von dem aktuellen GG auf die Summe geschrieben MatrixBuffer_PT.SETRANGE("Entry No. Size",EntryNoSize_P);
+        // Fashion beterna SFI 01.08.18 Ansonsten werden die Mengen von dem aktuellen GG auf die Summe geschrieben MatrixBuffer_PT.SetRange("Entry No. Size",EntryNoSize_P);
         if MatrixBuffer_PT.Find('-') then begin
             RecRefTotal_LTR.Open(Database::"Matrix Buffer");
             repeat
@@ -608,7 +608,7 @@ codeunit 5079202 "Matrix Mgt."
 
         MatrixBuffer_PT.Reset();
         MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Total);
-        // Fashion beterna SFI 01.08.18 MatrixBuffer_PT.SETRANGE("Entry No. Size",EntryNoSize_P);
+        // Fashion beterna SFI 01.08.18 MatrixBuffer_PT.SetRange("Entry No. Size",EntryNoSize_P);
         if MatrixBuffer_PT.FindFirst() then begin
             SetTotals(MatrixBuffer_PT, RecRefTotal_LTR);
             RecRefTotal_LTR.Close();
@@ -638,14 +638,13 @@ codeunit 5079202 "Matrix Mgt."
     [Scope('OnPrem')]
     procedure UpdateSizeCaptions(var SizeCaptions_P: array[40] of Code[30]; MatrixBuffer_PT: Record "Matrix Buffer")
     var
-        I_L: Integer;
         RecRef_L: RecordRef;
+        I_L: Integer;
     begin
         Clear(SizeCaptions_P);
-        RecRef_L.GETTABLE(MatrixBuffer_PT);
-        for I_L := 1 to 40 do begin
-            SizeCaptions_P[I_L] := '11,' + CONVERTSTR(MatrixBuffer_PT."Size Run", ',', '.') + ',' + FORMAT(I_L) + ',' + FORMAT(RecRef_L.FIELD(1000 + I_L));
-        end;
+        RecRef_L.GetTable(MatrixBuffer_PT);
+        for I_L := 1 to 40 do
+            SizeCaptions_P[I_L] := '11,' + ConvertStr(MatrixBuffer_PT."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(1000 + I_L));
     end;
 
     [Scope('OnPrem')]
@@ -878,14 +877,14 @@ codeunit 5079202 "Matrix Mgt."
 
                         // BEDAV THK 29.12.15 - nur, wenn Variante nicht existiert
                         // // BEDAV CLI 23.11.15 ..
-                        // END ELSE BEGIN
-                        //  Vendor_LT.GET(PurchaseHeader_GT."Buy-from Vendor No."); // BEDAV THK 29.12.15
-                        //  //Vendor_LT.GET(PurchaseLine_LT."Buy-from Vendor No."); // BEDAV THK 29.12.15
-                        //  IF Vendor_LT."Purchase only allowed Variants" THEN BEGIN
-                        //    FieldRef_LFR := RecRefQuantity_LTR.FIELD(Index_L);
+                        // end else begin
+                        //  Vendor_LT.Get(PurchaseHeader_GT."Buy-from Vendor No."); // BEDAV THK 29.12.15
+                        //  //Vendor_LT.Get(PurchaseLine_LT."Buy-from Vendor No."); // BEDAV THK 29.12.15
+                        //  IF Vendor_LT."Purchase only allowed Variants" then begin
+                        //    FieldRef_LFR := RecRefQuantity_LTR.Field(Index_L);
                         //    FieldRef_LFR.VALUE(FashionSetup_LT."Symb. Invalid Variants Matrix");
                         //    HasChanged_L := TRUE;
-                        //  END;
+                        //  end;
                         // // .. BEDAV CLI 23.11.15
 
                     end;
@@ -1216,20 +1215,20 @@ codeunit 5079202 "Matrix Mgt."
                             ModifyLine_L := true;
                         end;
 
-                        // IF SaveCustoms_L <> PurchaseLine_LT."Customs Surcharge %" THEN BEGIN
-                        // PurchaseLine_LT.VALIDATE("Customs Surcharge %",SaveCustoms_L);
+                        // IF SaveCustoms_L <> PurchaseLine_LT."Customs Surcharge %" then begin
+                        // PurchaseLine_LT.Validate("Customs Surcharge %",SaveCustoms_L);
                         // ModifyLine_L := TRUE;
-                        // END;
+                        // end;
 
-                        // IF SaveFreight_L <> PurchaseLine_LT."Freight Surcharge %" THEN BEGIN
-                        // PurchaseLine_LT.VALIDATE("Freight Surcharge %",SaveFreight_L);
+                        // IF SaveFreight_L <> PurchaseLine_LT."Freight Surcharge %" then begin
+                        // PurchaseLine_LT.Validate("Freight Surcharge %",SaveFreight_L);
                         // ModifyLine_L := TRUE;
-                        // END;
+                        // end;
 
-                        // IF SaveAgency_L <> PurchaseLine_LT."Agency Surcharge %" THEN BEGIN
-                        // PurchaseLine_LT.VALIDATE("Agency Surcharge %",SaveAgency_L);
+                        // IF SaveAgency_L <> PurchaseLine_LT."Agency Surcharge %" then begin
+                        // PurchaseLine_LT.Validate("Agency Surcharge %",SaveAgency_L);
                         // ModifyLine_L := TRUE;
-                        // END;
+                        // end;
 
                         if SaveGrossSalesPrice_L <> PurchaseLine_LT."Gross Sales Price (LCY)" then begin
                             PurchaseLine_LT.Validate("Gross Sales Price (LCY)", SaveGrossSalesPrice_L);
@@ -1284,20 +1283,20 @@ codeunit 5079202 "Matrix Mgt."
                         ModifyLine_L := true;
                     end;
 
-                    // IF SaveCustoms_L <> PurchaseLine_LT."Customs Surcharge %" THEN BEGIN
-                    // PurchaseLine_LT.VALIDATE("Customs Surcharge %",SaveCustoms_L);
+                    // IF SaveCustoms_L <> PurchaseLine_LT."Customs Surcharge %" then begin
+                    // PurchaseLine_LT.Validate("Customs Surcharge %",SaveCustoms_L);
                     // ModifyLine_L := TRUE;
-                    // END;
+                    // end;
 
-                    // IF SaveFreight_L <> PurchaseLine_LT."Freight Surcharge %" THEN BEGIN
-                    // PurchaseLine_LT.VALIDATE("Freight Surcharge %",SaveFreight_L);
+                    // IF SaveFreight_L <> PurchaseLine_LT."Freight Surcharge %" then begin
+                    // PurchaseLine_LT.Validate("Freight Surcharge %",SaveFreight_L);
                     // ModifyLine_L := TRUE;
-                    // END;
+                    // end;
 
-                    // IF SaveAgency_L <> PurchaseLine_LT."Agency Surcharge %" THEN BEGIN
-                    // PurchaseLine_LT.VALIDATE("Agency Surcharge %",SaveAgency_L);
+                    // IF SaveAgency_L <> PurchaseLine_LT."Agency Surcharge %" then begin
+                    // PurchaseLine_LT.Validate("Agency Surcharge %",SaveAgency_L);
                     // ModifyLine_L := TRUE;
-                    // END;
+                    // end;
 
                     if SaveGrossSalesPrice_L <> PurchaseLine_LT."Gross Sales Price (LCY)" then begin
                         PurchaseLine_LT.Validate("Gross Sales Price (LCY)", SaveGrossSalesPrice_L);
@@ -1342,7 +1341,7 @@ codeunit 5079202 "Matrix Mgt."
                     PurchaseLine_LT.Validate(Quantity, Quantity_P);
                 end else begin
                     PurchaseLine_LT.Validate("Lot Code", MatrixBuffer_PT."Lot Code");
-                    //PurchaseLine_LT.MODIFY;
+                    //PurchaseLine_LT.Modify();
                     PurchaseLine_LT.Validate("Lot Quantity", Quantity_P);
                     // beterna CLI 06.08.19...
                     // PurchaseLine_LT.UpdateLotQuantity_FN(PurchaseLine_LT);
@@ -1836,7 +1835,7 @@ codeunit 5079202 "Matrix Mgt."
                 MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Size);
                 if not MatrixBuffer_PT.Find('-') then begin
                     // Fashion beterna SFI 29.06.18 auskommentiert, da bei N Größengängen nur der 1. Größengang funktioniert
-                    // MatrixBuffer_PT.INIT;
+                    // MatrixBuffer_PT.Init();
                     // MatrixBuffer_PT."Entry No." := NextEntryNo_L;
                     // NextEntryNo_L := NextEntryNo_L + 10000;
                     // MatrixBuffer_PT."Item No." := SalesLine_PT."No.";
@@ -1846,11 +1845,11 @@ codeunit 5079202 "Matrix Mgt."
                     // MatrixBuffer_PT."Source Subtype" := SalesLine_PT."Document Type";
                     // MatrixBuffer_PT."Source No." := SalesLine_PT."Document No.";
                     // MatrixBuffer_PT."Entry No. Size" := MatrixBuffer_PT."Entry No.";
-                    // MatrixBuffer_PT.INSERT;
+                    // MatrixBuffer_PT.Insert();
                     //
                     // CurrentEntryNoSize_L := MatrixBuffer_PT."Entry No.";
                     //
-                    // RecRef_LTR.GETTABLE(MatrixBuffer_PT);
+                    // RecRef_LTR.GetTable(MatrixBuffer_PT);
                     //
                     // SetSizes(RecRef_LTR,Item_LT);
                     //
@@ -1892,45 +1891,45 @@ codeunit 5079202 "Matrix Mgt."
                                     end;
                         // ... Fashion beterna SFI 09.07.18
                         //STATT:
-                        // IF ShowAllColours_P OR IsCompleteDocument_P THEN BEGIN
-                        //  IF IsCompleteDocument_P THEN BEGIN
-                        //    SalesLine_LT.RESET;
-                        //    SalesLine_LT.SETCURRENTKEY("Document No.","No.");
-                        //    SalesLine_LT.SETRANGE("Document Type",SalesLine_PT."Document Type");
-                        //    SalesLine_LT.SETRANGE("Document No.",SalesLine_PT."Document No.");
-                        //    SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
-                        //    SalesLine_LT.SETRANGE("No.",SalesLine_PT."No.");
-                        //    SalesLine_LT.SETRANGE(Colour,ColoursAssigned_LT."Colour Code");
-                        //    IF NOT SalesLine_LT.ISEMPTY THEN BEGIN
-                        //      ColoursAssignedTemp_LTT.INIT;
+                        // IF ShowAllColours_P OR IsCompleteDocument_P then begin
+                        //  IF IsCompleteDocument_P then begin
+                        //    SalesLine_LT.Reset();
+                        //    SalesLine_LT.SetCurrentKey("Document No.","No.");
+                        //    SalesLine_LT.SetRange("Document Type",SalesLine_PT."Document Type");
+                        //    SalesLine_LT.SetRange("Document No.",SalesLine_PT."Document No.");
+                        //    SalesLine_LT.SetRange(Type,SalesLine_LT.Type::Item);
+                        //    SalesLine_LT.SetRange("No.",SalesLine_PT."No.");
+                        //    SalesLine_LT.SetRange(Colour,ColoursAssigned_LT."Colour Code");
+                        //    if not SalesLine_LT.IsEmpty() then begin
+                        //      ColoursAssignedTemp_LTT.Init();
                         //      ColoursAssignedTemp_LTT.TRANSFERFIELDS(ColoursAssigned_LT);
-                        //      ColoursAssignedTemp_LTT.INSERT;
-                        //    END;
-                        //  END ELSE BEGIN
-                        //    ColoursAssignedTemp_LTT.INIT;
+                        //      ColoursAssignedTemp_LTT.Insert();
+                        //    end;
+                        //  end else begin
+                        //    ColoursAssignedTemp_LTT.Init();
                         //    ColoursAssignedTemp_LTT.TRANSFERFIELDS(ColoursAssigned_LT);
-                        //    ColoursAssignedTemp_LTT.INSERT;
-                        //  END;
-                        // END ELSE BEGIN
-                        //  IF SalesHeader_LT."Order Type (variable)" = FashionSetup_LT."Sales Reorder Order Type" THEN BEGIN
-                        //    SeasonColour_LT.RESET;
-                        //    SeasonColour_LT.SETRANGE("Item No.",SalesLine_PT."No.");
-                        //    SeasonColour_LT.SETRANGE("Colour Code",ColoursAssigned_LT."Colour Code");
-                        //    SeasonColour_LT.SETFILTER("Season Code",GetSeasonFilterTillCurrSeason(SalesLine_PT."Order Season"));
-                        //    IF NOT SeasonColour_LT.ISEMPTY THEN BEGIN
-                        //      ColoursAssignedTemp_LTT.INIT;
+                        //    ColoursAssignedTemp_LTT.Insert();
+                        //  end;
+                        // end else begin
+                        //  IF SalesHeader_LT."Order Type (variable)" = FashionSetup_LT."Sales Reorder Order Type" then begin
+                        //    SeasonColour_LT.Reset();
+                        //    SeasonColour_LT.SetRange("Item No.",SalesLine_PT."No.");
+                        //    SeasonColour_LT.SetRange("Colour Code",ColoursAssigned_LT."Colour Code");
+                        //    SeasonColour_LT.SetFilter("Season Code",GetSeasonFilterTillCurrSeason(SalesLine_PT."Order Season"));
+                        //    if not SeasonColour_LT.IsEmpty() then begin
+                        //      ColoursAssignedTemp_LTT.Init();
                         //      ColoursAssignedTemp_LTT.TRANSFERFIELDS(ColoursAssigned_LT);
-                        //      ColoursAssignedTemp_LTT.INSERT;
-                        //    END;
-                        //  END ELSE BEGIN
-                        //    IF SeasonColour_LT.GET(SalesLine_PT."No.",ColoursAssigned_LT."Colour Code",
-                        //        SalesLine_PT."Order Season") THEN BEGIN
-                        //      ColoursAssignedTemp_LTT.INIT;
+                        //      ColoursAssignedTemp_LTT.Insert();
+                        //    end;
+                        //  end else begin
+                        //    IF SeasonColour_LT.Get(SalesLine_PT."No.",ColoursAssigned_LT."Colour Code",
+                        //        SalesLine_PT."Order Season") then begin
+                        //      ColoursAssignedTemp_LTT.Init();
                         //      ColoursAssignedTemp_LTT.TRANSFERFIELDS(ColoursAssigned_LT);
-                        //      ColoursAssignedTemp_LTT.INSERT;
-                        //    END;
-                        //  END;
-                        // END;
+                        //      ColoursAssignedTemp_LTT.Insert();
+                        //    end;
+                        //  end;
+                        // end;
                         until ColoursAssigned_LT.Next() = 0;
                     end;
 
@@ -1990,7 +1989,7 @@ codeunit 5079202 "Matrix Mgt."
                                 // beterna THK 07.07.17...
                                 SalesLine_LT.SetFilter("Location Code", LocationFilter_L);
                                 // statt:
-                                //SalesLine_LT.SETRANGE("Location Code",SalesLine_PT."Location Code");  // BEDAV USC 17.07.14
+                                //SalesLine_LT.SetRange("Location Code",SalesLine_PT."Location Code");  // BEDAV USC 17.07.14
                                 // ...beterna THK 07.07.17
                                 if SalesLine_LT.Find('-') then begin
                                     SalesLineFound_L := true;
@@ -2090,11 +2089,11 @@ codeunit 5079202 "Matrix Mgt."
                                                 if SalesLineFound_L then begin
                                                     MatrixBuffer_PT.SetRange("Delivery Date", SalesLineTemp_LTT."Shipment Date");
                                                     MatrixBuffer_PT.SetRange("Delivery Date 2", SalesLineTemp_LTT."Latest Shipment Date");
-                                                    //MatrixBuffer_PT.SETRANGE("Location Code",SalesLineTemp_LTT."Location Code");  // beterna THK 07.07.17
+                                                    //MatrixBuffer_PT.SetRange("Location Code",SalesLineTemp_LTT."Location Code");  // beterna THK 07.07.17
                                                 end else begin
                                                     MatrixBuffer_PT.SetRange("Delivery Date", SalesLine_PT."Shipment Date");
                                                     MatrixBuffer_PT.SetRange("Delivery Date 2", SalesLine_PT."Latest Shipment Date");
-                                                    //MatrixBuffer_PT.SETRANGE("Location Code",SalesLine_PT."Location Code");  // BEDAV USC 17.07.14 SalesLine_PT anstatt SalesHeader_LT  // beterna THK 07.07.17
+                                                    //MatrixBuffer_PT.SetRange("Location Code",SalesLine_PT."Location Code");  // BEDAV USC 17.07.14 SalesLine_PT anstatt SalesHeader_LT  // beterna THK 07.07.17
                                                 end;
 
                                                 if MatrixBuffer_PT.IsEmpty() then begin
@@ -2896,7 +2895,7 @@ codeunit 5079202 "Matrix Mgt."
         else
             MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::"Total Receipt");
         // beterna DAN 17.11.17..
-        //MatrixBuffer_PT.SETRANGE("Entry No. Size",EntryNoSize_P);
+        //MatrixBuffer_PT.SetRange("Entry No. Size",EntryNoSize_P);
         MatrixBuffer_PT.SetRange("Item No.", CurrentMatrixBuffer_LTT."Item No.");
         // ..beterna DAN 17.11.17
         MatrixBuffer_PT.SetRange("Lot Code", CurrentMatrixBuffer_LTT."Lot Code"); // BEDAV THK 29.12.15
@@ -3328,7 +3327,7 @@ codeunit 5079202 "Matrix Mgt."
 
         CountrySizeTranslation_LT.Reset();
         CountrySizeTranslation_LT.SetRange("Size Run", SizesAssigned_PT."Size Run");
-        //CountrySizeTranslation_LT.SETRANGE(Size,SizesAssigned_PT.Size);
+        //CountrySizeTranslation_LT.SetRange(Size,SizesAssigned_PT.Size);
         CountrySizeTranslation_LT.SetRange("Country Code", Country_P);
         CountrySizeTranslation_LT.SetRange("Reference Size", ReferenceSize_P);
         if CountrySizeTranslation_LT.IsEmpty() then
@@ -3420,7 +3419,7 @@ codeunit 5079202 "Matrix Mgt."
     var
         CountrySizeTranslation_LT: Record "Country Size Translation";
         Code_L: Code[10];
-        FormatTxt: Label ' %1%2';
+        FormatTxt: Label ' %1%2', Comment = '%1 %2';
     begin
         Clear(CountrySizeTranslation_LT);
         CountrySizeTranslation_LT.SetRange("Size Run", SizeRunCode_P);
@@ -4089,7 +4088,7 @@ codeunit 5079202 "Matrix Mgt."
     begin
         // BEDAV THK 29.12.15 Parameter geändert - vorher MatrixBuffer_PT
         LotHeader_LT.Reset();
-        //LotHeader_LT.SETRANGE("Item No.",MatrixBuffer_PT."Item No."); // BEDAV THK 29.12.15
+        //LotHeader_LT.SetRange("Item No.",MatrixBuffer_PT."Item No."); // BEDAV THK 29.12.15
         LotHeader_LT.SetRange("Item No.", ItemNo_P);                     // BEDAV THK 29.12.15
         exit(not LotHeader_LT.IsEmpty());
     end;
@@ -4545,7 +4544,7 @@ codeunit 5079202 "Matrix Mgt."
                                                   ColourEntryBuffer_GTT, '', false, NextEntryNo_P, '');
 
                             //beterna MTH 09.08.18...
-                            // RecRef_LTR.GETTABLE(MatrixBuffer_PT);
+                            // RecRef_LTR.GetTable(MatrixBuffer_PT);
                             // SetSizes(RecRef_LTR,Item_LT);
                             // RecRefCurrentSize_LTR := RecRef_LTR;
                             //...beterna MTH 09.08.18
@@ -5386,19 +5385,19 @@ codeunit 5079202 "Matrix Mgt."
                     PrintMatrixContainer_PT.SetRange("Document No.", TempSalesLine_LTT."Document No.");
                     PrintMatrixContainer_PT.SetRange(Type, TempSalesLine_LTT.Type);
                     PrintMatrixContainer_PT.SetRange("No.", TempSalesLine_LTT."No.");
-                    //PrintMatrixContainer_PT.SETRANGE(Description,TempSalesLine_LTT.Description); hängt von No. ab, deshalb unnötig
+                    //PrintMatrixContainer_PT.SetRange(Description,TempSalesLine_LTT.Description); hängt von No. ab, deshalb unnötig
                     PrintMatrixContainer_PT.SetRange(Colour, TempSalesLine_LTT.Colour);
                     PrintMatrixContainer_PT.SetRange("Size Run", TempSalesLine_LTT."Size Run");
                     PrintMatrixContainer_PT.SetRange("Date 1", TempSalesLine_LTT."Shipment Date");
-                    //PrintMatrixContainer_PT.SETRANGE("Date 2",TempSalesLine_LTT."Latest Shipment Date");
+                    //PrintMatrixContainer_PT.SetRange("Date 2",TempSalesLine_LTT."Latest Shipment Date");
                     PrintMatrixContainer_PT.SetRange(Price, TempSalesLine_LTT."Unit Price");
                     PrintMatrixContainer_PT.SetRange("Line Discount %", TempSalesLine_LTT."Line Discount %");
                     PrintMatrixContainer_PT.SetRange("Location Code", TempSalesLine_LTT."Location Code");
                     PrintMatrixContainer_PT.SetRange("VAT Calculation Type", TempSalesLine_LTT."VAT Calculation Type");
                     PrintMatrixContainer_PT.SetRange("VAT Identifier", TempSalesLine_LTT."VAT Identifier");
-                    //PrintMatrixContainer_PT.SETRANGE("Allow Invoice Disc.",TempSalesLine_LTT."Allow Invoice Disc.");
-                    //PrintMatrixContainer_PT.SETRANGE("Lot Code",TempSalesLine_LTT."Lot Code");
-                    //PrintMatrixContainer_PT.SETRANGE("Lot Quantity",TempSalesLine_LTT."Lot Quantity");
+                    //PrintMatrixContainer_PT.SetRange("Allow Invoice Disc.",TempSalesLine_LTT."Allow Invoice Disc.");
+                    //PrintMatrixContainer_PT.SetRange("Lot Code",TempSalesLine_LTT."Lot Code");
+                    //PrintMatrixContainer_PT.SetRange("Lot Quantity",TempSalesLine_LTT."Lot Quantity");
                     if PrintMatrixContainer_PT.FindFirst() then
                         CreateNewLine_L := false
                     else
@@ -5762,11 +5761,11 @@ codeunit 5079202 "Matrix Mgt."
                     PrintMatrixContainer_PT.SetRange("Document No.", SalesInvoiceLine_LT."Document No.");
                     PrintMatrixContainer_PT.SetRange(Type, SalesInvoiceLine_LT.Type);
                     PrintMatrixContainer_PT.SetRange("No.", SalesInvoiceLine_LT."No.");
-                    //PrintMatrixContainer_PT.SETRANGE(Description,SalesInvoiceLine_LT.Description); hängt von No. ab, deshalb unnötig
+                    //PrintMatrixContainer_PT.SetRange(Description,SalesInvoiceLine_LT.Description); hängt von No. ab, deshalb unnötig
                     PrintMatrixContainer_PT.SetRange(Colour, SalesInvoiceLine_LT.Colour);
                     PrintMatrixContainer_PT.SetRange("Size Run", SalesInvoiceLine_LT."Size Run");
-                    //PrintMatrixContainer_PT.SETRANGE("Date 1",SalesInvoiceLine_LT."Shipment Date"); bei Sammelrechnungen nicht nutzbar
-                    //PrintMatrixContainer_PT.SETRANGE("Date 2",SalesInvoiceLine_LT."Latest Shipment Date");
+                    //PrintMatrixContainer_PT.SetRange("Date 1",SalesInvoiceLine_LT."Shipment Date"); bei Sammelrechnungen nicht nutzbar
+                    //PrintMatrixContainer_PT.SetRange("Date 2",SalesInvoiceLine_LT."Latest Shipment Date");
                     PrintMatrixContainer_PT.SetRange(Price, SalesInvoiceLine_LT."Unit Price");
                     PrintMatrixContainer_PT.SetRange("Line Discount %", SalesInvoiceLine_LT."Line Discount %");
                     PrintMatrixContainer_PT.SetRange("Location Code", SalesInvoiceLine_LT."Location Code");
@@ -5774,10 +5773,10 @@ codeunit 5079202 "Matrix Mgt."
                     PrintMatrixContainer_PT.SetRange("Order No.", SalesInvoiceLine_LT."Order No.");
                     PrintMatrixContainer_PT.SetRange("VAT Calculation Type", SalesInvoiceLine_LT."VAT Calculation Type");
                     PrintMatrixContainer_PT.SetRange("VAT Identifier", SalesInvoiceLine_LT."VAT Identifier");
-                    //PrintMatrixContainer_PT.SETRANGE("Allow Invoice Disc.",SalesInvoiceLine_LT."Allow Invoice Disc.");
+                    //PrintMatrixContainer_PT.SetRange("Allow Invoice Disc.",SalesInvoiceLine_LT."Allow Invoice Disc.");
                     // Erstmal keine Verwendung von Lots (wie früher)
-                    //PrintMatrixContainer_PT.SETRANGE("Lot Code",SalesInvoiceLine_LT."Lot Code");
-                    //PrintMatrixContainer_PT.SETRANGE("Lot Quantity",SalesInvoiceLine_LT."Lot Quantity");
+                    //PrintMatrixContainer_PT.SetRange("Lot Code",SalesInvoiceLine_LT."Lot Code");
+                    //PrintMatrixContainer_PT.SetRange("Lot Quantity",SalesInvoiceLine_LT."Lot Quantity");
                     if PrintMatrixContainer_PT.FindFirst() then
                         CreateNewLine_L := false
                     else
@@ -6378,7 +6377,7 @@ codeunit 5079202 "Matrix Mgt."
                 PrintMatrixContainer_PT.SetRange("Line Discount %", PostedWhseShipmentLine_LT."Line Discount %");
                 PrintMatrixContainer_PT.SetRange("Order No.", PostedWhseShipmentLine_LT."Source No.");
                 //FN CLI 15.03.18 ...
-                //statt:  PrintMatrixContainer_PT.SETRANGE("Description 2",FORMAT(PostedWhseShipmentLine_LT."Source Document",0,1)); // Auftrag,Rücksendung,...
+                //statt:  PrintMatrixContainer_PT.SetRange("Description 2",FORMAT(PostedWhseShipmentLine_LT."Source Document",0,1)); // Auftrag,Rücksendung,...
                 PrintMatrixContainer_PT.SetRange("Source Document", PostedWhseShipmentLine_LT."Source Document");
                 //... FN CLI 15.03.18
                 PrintMatrixContainer_PT.SetRange("Unit of Measure", PostedWhseShipmentLine_LT."Unit of Measure Code");
@@ -6398,7 +6397,7 @@ codeunit 5079202 "Matrix Mgt."
                     PrintMatrixContainerBuffer_LT."Line Discount %" := PostedWhseShipmentLine_LT."Line Discount %";
                     PrintMatrixContainerBuffer_LT."Order No." := PostedWhseShipmentLine_LT."Source No.";
                     //FN CLI 15.03.18 ...
-                    //statt:  PrintMatrixContainerBuffer_LT."Description 2" := FORMAT(PostedWhseShipmentLine_LT."Source Document",0,1); // Auftrag,Rücksendung,...
+                    //statt:  PrintMatrixContainerBuffer_LT."Description 2" := Format(PostedWhseShipmentLine_LT."Source Document",0,1); // Auftrag,Rücksendung,...
                     PrintMatrixContainerBuffer_LT."Description 2" := PostedWhseShipmentLine_LT."Description 2";
                     PrintMatrixContainerBuffer_LT."Source Document" := PostedWhseShipmentLine_LT."Source Document"; // Auftrag,Rücksendung,...
                                                                                                                     //... FN CLI 15.03.18

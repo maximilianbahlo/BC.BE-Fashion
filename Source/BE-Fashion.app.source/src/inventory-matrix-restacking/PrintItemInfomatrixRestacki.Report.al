@@ -186,20 +186,20 @@ report 5407802 "Print Item Infomatrix Restacki"
     //     SingelFileName_L: Text[1024];
     begin
         /*
-        IF SendAsMail_G THEN BEGIN
+        IF SendAsMail_G then begin
           FashionSetup_LT.GET;
-          FashionSetup_LT.TESTFIELD(FashionSetup_LT."PDF String Print Restacking");
-          FashionSetup_LT.TESTFIELD(FashionSetup_LT."PDF String Create Restacking");
-          FashionSetup_LT.TESTFIELD(FashionSetup_LT."PDF Restacking Archive Path");
+          FashionSetup_LT.TestField(FashionSetup_LT."PDF String Print Restacking");
+          FashionSetup_LT.TestField(FashionSetup_LT."PDF String Create Restacking");
+          FashionSetup_LT.TestField(FashionSetup_LT."PDF Restacking Archive Path");
         
           File_Name_L := STRSUBSTNO(FashionSetup_LT."PDF String Print Restacking",
                                     {FromLocation_GT.Code,}FromLocation_GT.Code,DELCHR(FORMAT(WORKDATE),'=','.'));
         
           SingelFileName_L :=File_Name_L;
-          WHILE STRPOS(SingelFileName_L,'\') > 0 DO
-            SingelFileName_L := COPYSTR(SingelFileName_L,STRPOS(SingelFileName_L,'\')+1);
+          WHILE StrPos(SingelFileName_L,'\') > 0 DO
+            SingelFileName_L := COPYSTR(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
         
-          IF EXISTS(File_Name_L) THEN BEGIN
+          IF EXISTS(File_Name_L) then begin
             IF Mail_LC.NewMessage(FromLocation_GT."E-Mail",
                                   '',
                                   Text003,
@@ -207,15 +207,15 @@ report 5407802 "Print Item Infomatrix Restacki"
                                   File_Name_L,
                                   TRUE) THEN
         
-              IF NOT File.Rename(File_Name_L,FashionSetup_LT."PDF Restacking Archive Path" + SingelFileName_L) THEN BEGIN
+              if not File.Rename(File_Name_L,FashionSetup_LT."PDF Restacking Archive Path" + SingelFileName_L) then begin
                 File.Erase(File_Name_L);
-              END;
+              end;
         
           END ELSE
-            IF NOT File.Rename(File_Name_L,FashionSetup_LT."PDF Restacking Archive Path" + SingelFileName_L) THEN BEGIN
+            if not File.Rename(File_Name_L,FashionSetup_LT."PDF Restacking Archive Path" + SingelFileName_L) then begin
               File.Erase(File_Name_L);
-            END;
-        END;
+            end;
+        end;
          */
 
     end;

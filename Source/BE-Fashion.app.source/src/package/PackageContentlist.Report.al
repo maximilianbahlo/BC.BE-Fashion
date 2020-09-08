@@ -188,11 +188,11 @@ report 5079414 "Package Contentlist"
                 trigger OnAfterGetRecord()
                 var
                     SizesAssigned_LT: Record "Sizes Assigned";
-                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-                    RecRef_LTR: RecordRef;
-                    PictureMgt_LC: Codeunit "Picture Mgt.";
                     Media_LT: Record Media;
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                    PictureMgt_LC: Codeunit "Picture Mgt.";
                     BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
+                    RecRef_LTR: RecordRef;
                     OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
@@ -218,8 +218,8 @@ report 5079414 "Package Contentlist"
                     // ... FN TB 12.08.14
 
                     // beterna OW 01.07.20 ...
-                    TempBarcodeTenantMedia_GTT.RESET;
-                    TempBarcodeTenantMedia_GTT.DELETEALL;
+                    TempBarcodeTenantMedia_GTT.Reset();
+                    TempBarcodeTenantMedia_GTT.DeleteAll();
                     Clear(BarcodeScanMgt_LC);
                     BarcodeScanMgt_LC.GenerateEANBarcodeFromString(BarcodeTempBlob_GC,
                                                                    TempPackageLine_GTT."EAN-Code",
@@ -558,10 +558,10 @@ report 5079414 "Package Contentlist"
 
                 trigger OnAfterGetRecord()
                 var
-                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
-                    RecRef_LTR: RecordRef;
-                    PictureMgt_LC: Codeunit "Picture Mgt.";
                     Media_LT: Record Media;
+                    FashionDocumentMgt_LC: Codeunit "Fashion Document Mgt.";
+                    PictureMgt_LC: Codeunit "Picture Mgt.";
+                    RecRef_LTR: RecordRef;
                     OutStream_L: OutStream;
                     InStream_L: InStream;
                 begin
@@ -688,11 +688,13 @@ report 5079414 "Package Contentlist"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Company Logo';
+                        ToolTip = 'Specifies the Print Company Logo.';
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
+                        ToolTip = 'Specifies the Print Matrix.';
 
                         trigger OnValidate()
                         begin
@@ -706,12 +708,14 @@ report 5079414 "Package Contentlist"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
+                        Tooltip = 'Specifies the Print Item Picture';
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print all Sizes';
                         Enabled = PrintMatrix_G;
+                        Tooltip = 'Specifies if it should print all sizes.';
 
                         trigger OnValidate()
                         begin
@@ -726,6 +730,7 @@ report 5079414 "Package Contentlist"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
+                        Tooltip = 'Specifies the Compress Sizes.';
 
                         trigger OnValidate()
                         begin

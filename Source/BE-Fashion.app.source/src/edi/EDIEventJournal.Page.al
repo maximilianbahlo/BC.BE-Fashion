@@ -313,16 +313,16 @@ page 5079499 "EDI Event Journal"
             /*
               "Document Type"::"IN SLSRPT":
                 BEGIN
-                  INSLSRPTHeaderArchive_LT.RESET;
-                  INSLSRPTHeaderArchive_LT.SETRANGE("Event No.","Event No.");
+                  INSLSRPTHeaderArchive_LT.Reset();
+                  INSLSRPTHeaderArchive_LT.SetRange("Event No.","Event No.");
                   Page.RunModal(0,INSLSRPTHeaderArchive_LT);
-                END;
+                end;
               "Document Type"::"IN INVRPT":
                 BEGIN
-                  ININVRPTHeaderArchive_LT.RESET;
-                  ININVRPTHeaderArchive_LT.SETRANGE("Event No.","Event No.");
+                  ININVRPTHeaderArchive_LT.Reset();
+                  ININVRPTHeaderArchive_LT.SetRange("Event No.","Event No.");
                   Page.RunModal(0,ININVRPTHeaderArchive_LT);
-                END;
+                end;
             */
             "Document Type"::"IN INVOIC":
                 begin

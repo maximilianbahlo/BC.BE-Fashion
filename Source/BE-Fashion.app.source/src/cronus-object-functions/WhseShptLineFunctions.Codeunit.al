@@ -112,15 +112,15 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
                 PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
         if SalesLine_PT.Quantity <> 0 then begin
             // beterna CLI 19.10.2018...
-            //  WhseShpmtLine_PT.Amount := ROUND(((SalesLine_PT.Amount + SalesLine_PT."Prepmt. Line Amount") / SalesLine_PT.Quantity)
+            //  WhseShpmtLine_PT.Amount := Round(((SalesLine_PT.Amount + SalesLine_PT."Prepmt. Line Amount") / SalesLine_PT.Quantity)
             //                             * WhseShpmtLine_PT."Qty. Outstanding");
-            //  WhseShpmtLine_PT."Amount (LCY)" := ROUND(((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity)
+            //  WhseShpmtLine_PT."Amount (LCY)" := Round(((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity)
             //                                      * WhseShpmtLine_PT."Qty. Outstanding");
             //
-            //  WhseShpmtLine_PT."Amount Qty. to Ship" := ROUND(((SalesLine_PT.Amount + SalesLine_PT."Prepmt. Line Amount")
+            //  WhseShpmtLine_PT."Amount Qty. to Ship" := Round(((SalesLine_PT.Amount + SalesLine_PT."Prepmt. Line Amount")
             //                                               / SalesLine_PT.Quantity) *
             //                                            WhseShpmtLine_PT."Qty. to Ship");
-            //  WhseShpmtLine_PT."Amount (LCY) Qty. to Ship" := ROUND(((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L)
+            //  WhseShpmtLine_PT."Amount (LCY) Qty. to Ship" := Round(((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L)
             //                                                        / SalesLine_PT.Quantity) *
             //                                                        WhseShpmtLine_PT."Qty. to Ship");
             WhseShpmtLine_PT.Amount := Round((SalesLine_PT.Amount / SalesLine_PT.Quantity) * WhseShpmtLine_PT."Qty. Outstanding");
@@ -207,9 +207,9 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
         WhseShipmentCreatePick.SetWhseShipmentLine(WarehouseShipmentLine, WarehouseShipmentHeader);
         WhseShipmentCreatePick.SetHideValidationDialog(HideValidationDialog);
         WhseShipmentCreatePick.UseRequestPage(not HideValidationDialog);
-        Commit;  // Fashion
-        WhseShipmentCreatePick.RunModal;
-        WhseShipmentCreatePick.GetResultMessage;
+        Commit();  // Fashion
+        WhseShipmentCreatePick.RunModal();
+        WhseShipmentCreatePick.GetResultMessage();
         Clear(WhseShipmentCreatePick);
     end;
 }

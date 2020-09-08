@@ -394,7 +394,7 @@ page 5138666 "Planning Entry Analysis"
           "Line Type"::L2 : Style_G := 'Strong';              //### Ebene 2
           "Line Type"::L3 : Style_G := 'StandardAccent';      //### Ebene 3
           "Line Type"::L4 : Style_G := 'None';                //### Ebene 4
-        END;
+        end;
         */
 
         case "Line Type" of

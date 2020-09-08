@@ -202,8 +202,6 @@ codeunit 5079443 "Item Jnl.-Post Line Functions"
 
     [Scope('OnPrem')]
     procedure FillFNFieldsInInsertValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJournalLine_PT: Record "Item Journal Line"; var ItemLedgerEntry_PT: Record "Item Ledger Entry")
-    var
-        LocationFunctions_LC: Codeunit "Location Functions";
     begin
         // beterna SKe 03.05.2019
         // FN-Felder füllen in FillFNFieldsOnInsertValueEntry().
@@ -622,10 +620,10 @@ codeunit 5079443 "Item Jnl.-Post Line Functions"
         //  NewItemLedgerEntry_PT.FDim10 := FDim10;
         //  NewItemLedgerEntry_PT."Retail Consigment Type" := "Retail Consigment Type";  // KONSI BEDAV CZ 12.02.16
         //  // KONSI BEDAV CZ 26.05.16 ...
-        //  IF NewItemLedgerEntry_PT."Retail Consigment Type" IN [NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (Inventory)",NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (No Inventory)"] THEN BEGIN
+        //  IF NewItemLedgerEntry_PT."Retail Consigment Type" IN [NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (Inventory)",NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (No Inventory)"] then begin
         //    NewItemLedgerEntry_PT."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Gr. (Price)";
         //    NewItemLedgerEntry_PT."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
-        //  END;
+        //  end;
         //  // ... KONSI BEDAV CZ 26.05.16
         //TODO: kann ggf. wegfallen, da in OnAfterInitItemLedgEntry_FN bereits behandelt
         if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer) then
