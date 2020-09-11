@@ -166,19 +166,19 @@ report 5079327 "Commission Calculation Agent"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Info';
-                        ToolTip = 'Specifies the Print Item Info.';
+                        ToolTip = 'Specifies if the item information will be printed.';
                     }
                     field(PrintDocInfo; PrintDocInfo_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Doc. Info';
-                        ToolTip = 'Specifies the Print Doc. Info.';
+                        ToolTip = 'Specifies if the document information will be printed.';
                     }
                     field(PrintDetail; PrintDetail_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Detail';
-                        ToolTip = 'Specifies the Print Detail.';
+                        ToolTip = 'Specifies if the details will be printed.';
                     }
                 }
             }

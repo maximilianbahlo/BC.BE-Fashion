@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7321 "Warehouse Shipment Line".
-/// Modules: [cronus-object-functions]
+/// Modules: [cronus-object-functions] [prepayment]
 /// </summary>
 codeunit 5232641 T_7321_WhseShipLine_EH
 {
@@ -8,10 +8,15 @@ codeunit 5232641 T_7321_WhseShipLine_EH
     local procedure OnAfterDelete(var Rec: Record "Warehouse Shipment Line"; RunTrigger: Boolean)
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
+        PrepaymentFNMgt_LC: Codeunit "Prepayment FN Mgt.";
     begin
-        if RunTrigger then
+        if RunTrigger then begin
             // [cronus-object-functions] Delete package lines.
             WhseShptLineFunctions_LC.DeletePackageLines_FN(Rec);
+
+            // [prepayment]
+            PrepaymentFNMgt_LC.CallCheckAllowDeleteWhseShipmentForLine(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", 'OnAfterValidateEvent', 'Qty. to Ship', false, false)]

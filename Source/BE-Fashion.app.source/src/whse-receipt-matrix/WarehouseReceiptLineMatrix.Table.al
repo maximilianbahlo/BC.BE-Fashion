@@ -59,7 +59,7 @@ table 5079280 "Warehouse Receipt Line Matrix"
             DataClassification = CustomerContent;
             Caption = 'Location Filter';
         }
-        field(9; "Item Description"; Text[50])
+        field(9; "Item Description"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Description';
@@ -592,7 +592,7 @@ table 5079280 "Warehouse Receipt Line Matrix"
 
     var
         PurchaseHeaderBuffer_GTT: Record "Purchase Header" temporary;
-        
+
     [Scope('OnPrem')]
     procedure ProcessInput(var WarehouseReceiptLineMatrix_PT: Record "Warehouse Receipt Line Matrix"; var Code_P: Code[20]; FieldNo_P: Integer)
     var

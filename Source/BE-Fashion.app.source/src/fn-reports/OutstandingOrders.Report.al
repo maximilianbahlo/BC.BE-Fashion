@@ -259,7 +259,7 @@ report 5079360 "Outstanding Orders"
                     {
                         ApplicationArea = All;
                         Caption = 'Show Details';
-                        ToolTip = 'Specifies the Show Details.';
+                        ToolTip = 'Specifies if the details will be shown.';
                     }
                 }
             }

@@ -123,7 +123,7 @@ table 5079263 "Post. Order Correction Entry"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(30; Description; Text[50])
+        field(30; Description; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

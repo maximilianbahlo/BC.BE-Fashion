@@ -52,7 +52,8 @@ table 5138687 "Property Template Line"
         field(8; "Property Class"; Code[10])
         {
 
-            CalcFormula = Lookup ("Property Definitions"."Property Class" WHERE(Property = FIELD(Property)));
+            CalcFormula = Lookup ("Property Definitions"."Property Class" WHERE(Property = FIELD(Property),
+                                                                                Type = FIELD(Type)));
             Caption = 'Property Class';
             Editable = false;
             FieldClass = FlowField;
@@ -68,7 +69,7 @@ table 5138687 "Property Template Line"
         field(10; "Property Group Description 2"; Text[30])
         {
 
-            CalcFormula = Lookup ("Property Groups"."Description 2" WHERE(Code = FIELD("Property Group")));
+            CalcFormula = Lookup ("Property Definitions".Description WHERE(Property = FIELD(Property)));
             Caption = 'Property Group Description 2';
             Editable = false;
             FieldClass = FlowField;

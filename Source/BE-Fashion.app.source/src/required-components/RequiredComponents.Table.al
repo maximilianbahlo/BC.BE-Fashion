@@ -19,7 +19,7 @@ table 5138710 "Required Components"
             Caption = 'Item No.';
             TableRelation = Item;
         }
-        field(3; Description; Text[50])
+        field(3; Description; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

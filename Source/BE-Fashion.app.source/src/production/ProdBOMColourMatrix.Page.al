@@ -80,7 +80,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column1; MATRIX_CellData[1] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column1 field.';
+                    Tooltip = 'Specifies the value of the column 1.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[1];
                     Editable = MATRIX_CellEditable1;
@@ -98,7 +98,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column2; MATRIX_CellData[2] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column2 field.';
+                    Tooltip = 'Specifies the value of the column 2.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[2];
                     Editable = MATRIX_CellEditable2;
@@ -116,7 +116,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column3; MATRIX_CellData[3] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column3 field.';
+                    Tooltip = 'Specifies the value of the column 3.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[3];
                     Editable = MATRIX_CellEditable3;
@@ -134,7 +134,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column4; MATRIX_CellData[4] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column4 field.';
+                    Tooltip = 'Specifies the value of the column 4.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[4];
                     Editable = MATRIX_CellEditable4;
@@ -152,7 +152,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column5; MATRIX_CellData[5] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column5 field.';
+                    Tooltip = 'Specifies the value of the column 5.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[5];
                     Editable = MATRIX_CellEditable5;
@@ -170,7 +170,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column6; MATRIX_CellData[6] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column6 field.';
+                    Tooltip = 'Specifies the value of the column 6.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[6];
                     Editable = MATRIX_CellEditable6;
@@ -188,7 +188,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column7; MATRIX_CellData[7] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column7 field.';
+                    Tooltip = 'Specifies the value of the column 7.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[7];
                     Editable = MATRIX_CellEditable7;
@@ -206,7 +206,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column8; MATRIX_CellData[8] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column8 field.';
+                    Tooltip = 'Specifies the value of the column 8.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[8];
                     Editable = MATRIX_CellEditable8;
@@ -224,7 +224,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column9; MATRIX_CellData[9] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column9 field.';
+                    Tooltip = 'Specifies the value of the column 9.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[9];
                     Editable = MATRIX_CellEditable9;
@@ -242,7 +242,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column10; MATRIX_CellData[10] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column10 field.';
+                    Tooltip = 'Specifies the value of the column 10.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[10];
                     Editable = MATRIX_CellEditable10;
@@ -260,7 +260,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column11; MATRIX_CellData[11] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column11 field.';
+                    Tooltip = 'Specifies the value of the column 11.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[11];
                     Editable = MATRIX_CellEditable11;
@@ -278,7 +278,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 }
                 field(Column12; MATRIX_CellData[12] [1])
                 {
-                    Tooltip = 'Specifies the value of the Column12 field.';
+                    Tooltip = 'Specifies the value of the column 12.';
                     ApplicationArea = All;
                     CaptionClass = '3,' + MATRIX_ColumnCaption[12];
                     Editable = MATRIX_CellEditable12;

@@ -20,27 +20,30 @@ page 5232609 "Purchaser Activities"
                 Caption = 'Purchase';
                 field("Purchase Orders - All"; "Purchase Orders - All")
                 {
-                    Tooltip = 'Specifies the value of the Purchase Orders - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
+                    ToolTip = 'Specifies the value of the Purchase Orders - All field';
                 }
                 field("Purchase Orders - Overdue"; "Purchase Orders - Overdue")
                 {
-                    Tooltip = 'Specifies the value of the Purchase Orders - Overdue field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
+                    ToolTip = 'Specifies the value of the Purchase Orders - Overdue field';
+
                 }
                 field("Advices - All"; "Advices - All")
                 {
-                    Tooltip = 'Specifies the value of the Advices - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Advice List";
+                    ToolTip = 'Specifies the value of the Advices - All field';
+
                 }
                 field("Advices - Overdue"; "Advices - Overdue")
                 {
-                    Tooltip = 'Specifies the value of the Advices - Overdue field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Advice List";
+                    ToolTip = 'Specifies the value of the Advices - Overdue field';
+
                 }
 
                 actions
@@ -83,27 +86,31 @@ page 5232609 "Purchaser Activities"
                 Caption = 'Invoice';
                 field("Purchase Invoices - All"; "Purchase Invoices - All")
                 {
-                    Tooltip = 'Specifies the value of the Purchase Invoices - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Invoices";
+                    ToolTip = 'Specifies the value of the Purchase Invoices - All field';
+
                 }
                 field("Purchase Return Orders - All"; "Purchase Return Orders - All")
                 {
-                    Tooltip = 'Specifies the value of the Purchase Return Orders - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Return Order List";
+                    ToolTip = 'Specifies the value of the Purchase Return Orders - All field';
+
                 }
                 field("Purchase Credit Memos - All"; "Purchase Credit Memos - All")
                 {
-                    Tooltip = 'Specifies the value of the Purchase Credit Memos - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Credit Memos";
+                    ToolTip = 'Specifies the value of the Purchase Credit Memos - All field';
+
                 }
                 field("Received Not Invoiced"; "Received Not Invoiced")
                 {
-                    Tooltip = 'Specifies the value of the Received Not Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Purchase Receipts";
+                    ToolTip = 'Specifies the value of the Received Not Invoiced field';
+
                 }
 
                 actions
@@ -139,17 +146,19 @@ page 5232609 "Purchaser Activities"
                 Caption = 'Quality Checks';
                 field("Not Relased QC Documents"; "Not Relased QC Documents")
                 {
-                    Tooltip = 'Specifies the value of the Not Relased QC Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
+                    ToolTip = 'Specifies the value of the Not Relased QC Documents field';
+
                 }
                 field("Not Finished QC Documents"; "Not Finished QC Documents")
                 {
-                    Tooltip = 'Specifies the value of the Not Finished QC Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
+                    ToolTip = 'Specifies the value of the Not Finished QC Documents field';
+
                 }
             }
         }
@@ -164,7 +173,7 @@ page 5232609 "Purchaser Activities"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Set up the cues (status tiles) related to the role.';
+                ToolTip = 'Executes the Set Up Cues action';
 
                 trigger OnAction()
                 var

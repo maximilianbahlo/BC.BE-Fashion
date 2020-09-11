@@ -242,7 +242,7 @@ page 5407703 "Item Selection List"
                 }
                 field("No Check Unit Cost necessary"; "No Check Unit Cost necessary")
                 {
-                    Tooltip = 'Specifies the No Check Unit Cost necessary.';
+                    Tooltip = 'Specifies if a check of the unit cost is necessary.';
                     ApplicationArea = All;
                 }
                 field(Blocked; Blocked)

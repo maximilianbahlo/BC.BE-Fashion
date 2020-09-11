@@ -89,6 +89,17 @@ page 5079252 "Price Management"
                         CurrPage.Update();
                     end;
                 }
+                field("Use Rounded Prices"; "Use Rounded Prices")
+                {
+                }
+                field("Rounded Price Code"; "Rounded Price Code")
+                {
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.SaveRecord;
+                    end;
+                }
             }
             part(Subpage; "Price Management Subform")
             {

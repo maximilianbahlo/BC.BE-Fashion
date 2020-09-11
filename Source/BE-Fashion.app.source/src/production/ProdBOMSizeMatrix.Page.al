@@ -42,7 +42,7 @@ page 5079419 "Prod. BOM Size Matrix"
                 }
                 field("Item_GT.Description"; Item_GT.Description)
                 {
-                    Tooltip = 'Specifies the value of the Item_GT.Description field.';
+                    Tooltip = 'Specifies the value of the item description field.';
                     ApplicationArea = All;
                     Caption = 'Description';
                     Editable = false;
@@ -101,9 +101,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 1" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 1", FieldNo("Field 1"), xRec."Field 1");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 1" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 1", FieldNo("Field 1"), xRec."Field 1");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -122,9 +127,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 2" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 2", FieldNo("Field 2"), xRec."Field 2");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 2" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 2", FieldNo("Field 2"), xRec."Field 2");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -143,9 +153,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 3" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 3", FieldNo("Field 3"), xRec."Field 3");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 3" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 3", FieldNo("Field 3"), xRec."Field 3");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -164,9 +179,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 4" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 4", FieldNo("Field 4"), xRec."Field 4");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 4" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 4", FieldNo("Field 4"), xRec."Field 4");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -185,9 +205,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 5" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 5", FieldNo("Field 5"), xRec."Field 5");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 5" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 5", FieldNo("Field 5"), xRec."Field 5");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -206,9 +231,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 6" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 6", FieldNo("Field 6"), xRec."Field 6");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 6" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 6", FieldNo("Field 6"), xRec."Field 6");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -227,9 +257,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 7" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 7", FieldNo("Field 7"), xRec."Field 7");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 7" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 7", FieldNo("Field 7"), xRec."Field 7");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -248,9 +283,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 8" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 8", FieldNo("Field 8"), xRec."Field 8");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 8" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 8", FieldNo("Field 8"), xRec."Field 8");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -269,9 +309,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 9" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 9", FieldNo("Field 9"), xRec."Field 9");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 9" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 9", FieldNo("Field 9"), xRec."Field 9");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -290,9 +335,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 10" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 10", FieldNo("Field 10"), xRec."Field 10");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 10" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 10", FieldNo("Field 10"), xRec."Field 10");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -311,9 +361,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 11" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 11", FieldNo("Field 11"), xRec."Field 11");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 11" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 11", FieldNo("Field 11"), xRec."Field 11");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -332,9 +387,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 12" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 12", FieldNo("Field 12"), xRec."Field 12");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 12" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 12", FieldNo("Field 12"), xRec."Field 12");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -353,9 +413,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 13" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 13", FieldNo("Field 13"), xRec."Field 13");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 13" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 13", FieldNo("Field 13"), xRec."Field 13");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -374,9 +439,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 14" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 14", FieldNo("Field 14"), xRec."Field 14");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 14" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 14", FieldNo("Field 14"), xRec."Field 14");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -395,9 +465,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 15" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 15", FieldNo("Field 15"), xRec."Field 15");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 15" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 15", FieldNo("Field 15"), xRec."Field 15");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -416,9 +491,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 16" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 16", FieldNo("Field 16"), xRec."Field 16");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 16" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 16", FieldNo("Field 16"), xRec."Field 16");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -437,9 +517,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 17" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 17", FieldNo("Field 17"), xRec."Field 17");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 17" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 17", FieldNo("Field 17"), xRec."Field 17");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -458,9 +543,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 18" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 18", FieldNo("Field 18"), xRec."Field 18");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 18" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 18", FieldNo("Field 18"), xRec."Field 18");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -479,9 +569,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 19" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 19", FieldNo("Field 19"), xRec."Field 19");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 19" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 19", FieldNo("Field 19"), xRec."Field 19");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -500,9 +595,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 20" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 20", FieldNo("Field 20"), xRec."Field 20");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 20" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 20", FieldNo("Field 20"), xRec."Field 20");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -521,9 +621,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 21" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 21", FieldNo("Field 21"), xRec."Field 21");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 21" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 21", FieldNo("Field 21"), xRec."Field 21");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -542,9 +647,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 22" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 22", FieldNo("Field 22"), xRec."Field 22");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 22" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 22", FieldNo("Field 22"), xRec."Field 22");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -563,9 +673,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 23" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 23", FieldNo("Field 23"), xRec."Field 23");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 23" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 23", FieldNo("Field 23"), xRec."Field 23");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -584,9 +699,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 24" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 24", FieldNo("Field 24"), xRec."Field 24");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 24" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 24", FieldNo("Field 24"), xRec."Field 24");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -605,9 +725,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 25" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 25", FieldNo("Field 25"), xRec."Field 25");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 25" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 25", FieldNo("Field 25"), xRec."Field 25");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -626,9 +751,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 26" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 26", FieldNo("Field 26"), xRec."Field 26");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 26" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 26", FieldNo("Field 26"), xRec."Field 26");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -647,9 +777,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 27" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 27", FieldNo("Field 27"), xRec."Field 27");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 27" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 27", FieldNo("Field 27"), xRec."Field 27");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -668,9 +803,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 28" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 28", FieldNo("Field 28"), xRec."Field 28");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 28" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 28", FieldNo("Field 28"), xRec."Field 28");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -689,9 +829,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 29" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 29", FieldNo("Field 29"), xRec."Field 29");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 29" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 29", FieldNo("Field 29"), xRec."Field 29");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -710,9 +855,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 30" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 30", FieldNo("Field 30"), xRec."Field 30");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 30" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 30", FieldNo("Field 30"), xRec."Field 30");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -731,9 +881,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 31" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 31", FieldNo("Field 31"), xRec."Field 31");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 31" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 31", FieldNo("Field 31"), xRec."Field 31");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -752,9 +907,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 32" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 32", FieldNo("Field 32"), xRec."Field 32");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 32" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 32", FieldNo("Field 32"), xRec."Field 32");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -771,11 +931,15 @@ page 5079419 "Prod. BOM Size Matrix"
                     Editable = Field33Editable_G;
                     Style = Strong;
                     StyleExpr = FieldsEmphasize_G;
-
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 33" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 33", FieldNo("Field 33"), xRec."Field 33");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 33" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 33", FieldNo("Field 33"), xRec."Field 33");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -794,9 +958,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 34" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 34", FieldNo("Field 34"), xRec."Field 34");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 34" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 34", FieldNo("Field 34"), xRec."Field 34");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -815,9 +984,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 35" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 35", FieldNo("Field 35"), xRec."Field 35");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 35" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 35", FieldNo("Field 35"), xRec."Field 35");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -836,9 +1010,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 36" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 36", FieldNo("Field 36"), xRec."Field 36");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 36" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 36", FieldNo("Field 36"), xRec."Field 36");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -857,9 +1036,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 37" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 37", FieldNo("Field 3"), xRec."Field 37");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 37" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 37", FieldNo("Field 37"), xRec."Field 37");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -878,9 +1062,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 38" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 38", FieldNo("Field 38"), xRec."Field 38");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 38" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 38", FieldNo("Field 38"), xRec."Field 38");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -899,9 +1088,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 39" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 39", FieldNo("Field 39"), xRec."Field 39");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 39" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 39", FieldNo("Field 39"), xRec."Field 39");
+                        end;
                     end;
 
                     trigger OnValidate()
@@ -920,9 +1114,14 @@ page 5079419 "Prod. BOM Size Matrix"
                     StyleExpr = FieldsEmphasize_G;
 
                     trigger OnLookup(var Text: Text): Boolean
+                    var
+                        Size_L: Code[10];
                     begin
-                        "Field 40" := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
-                        ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 40", FieldNo("Field 40"), xRec."Field 40");
+                        Size_L := ProdBOMMatrix_GC.MatrixSizeLookup(Rec);
+                        if Size_L <> '' then begin
+                            "Field 40" := Size_L;
+                            ProdBOMMatrix_GC.MatrixSizeInsertSize(Rec, ProdBOMMatrixSizeTmp_GT, "Field 40", FieldNo("Field 40"), xRec."Field 40");
+                        end;
                     end;
 
                     trigger OnValidate()

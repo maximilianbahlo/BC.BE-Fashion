@@ -27,7 +27,7 @@ page 5079239 "Agent List"
                 field("Commission %"; "Commission %")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Commission %.';
+                    ToolTip = 'Specifies the value of the Commission % field';
                 }
                 field("Commission Code"; "Commission Code")
                 {
@@ -37,12 +37,12 @@ page 5079239 "Agent List"
                 field("No Commission"; "No Commission")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the No Commission.';
+                    Tooltip = 'Specifies if "no commission" is active.';
                 }
                 field("Only Paid Documents"; "Only Paid Documents")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Only Paid Documents.';
+                    Tooltip = 'Specifies if "Only Paid Documents" is active.';
                 }
                 field(Description; Description)
                 {
@@ -57,17 +57,17 @@ page 5079239 "Agent List"
                 field("Accounting Type"; "Accounting Type")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Accounting Type.';
+                    ToolTip = 'Specifies the value of the Accounting Type field';
                 }
                 field("Assigned No."; "Assigned No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Assigned No..';
+                    ToolTip = 'Specifies the value of the Assigned No. field';
                 }
                 field("G/L Account Commission"; "G/L Account Commission")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the G/L Account Commission.';
+                    ToolTip = 'Specifies the value of the G/L Account Commission field';
                 }
             }
         }

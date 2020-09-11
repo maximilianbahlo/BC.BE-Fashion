@@ -22,7 +22,7 @@ page 5079227 "Brands Assigned"
                 field("Brand Code"; "Brand Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Brand No.';
+                    ToolTip = 'Specifies the Brand Code.';
                 }
                 field("Brand Name"; "Brand Name")
                 {

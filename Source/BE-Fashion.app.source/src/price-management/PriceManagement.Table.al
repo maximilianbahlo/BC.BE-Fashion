@@ -139,14 +139,25 @@ table 5079251 "Price Management"
             trigger OnValidate()
             var
                 PriceManagementLine_LT: Record "Price Management Line";
+                FashionSetup_LT: Record "Fashion Setup";
             begin
                 TestModStatus();
+
+                FashionSetup_LT.Get();
+                if "Use Rounded Prices" then begin
+                    if (FashionSetup_LT."Default Rounded Price Code" <> '') and
+                       ("Rounded Price Code" = '') then
+                        "Rounded Price Code" := FashionSetup_LT."Default Rounded Price Code";
+                end else
+                    "Rounded Price Code" := '';
+                Modify();
 
                 PriceManagementLine_LT.Reset();
                 PriceManagementLine_LT.SetRange("Document No.", "No.");
                 PriceManagementLine_LT.SetRange("Perform Reduction", true);
                 if PriceManagementLine_LT.FindSet(true, false) then
                     repeat
+                        PriceManagementLine_LT."Rounded Price Code" := "Rounded Price Code";
                         PriceManagementLine_LT.Validate("Use Rounded Prices Table", "Use Rounded Prices");
                         PriceManagementLine_LT.Modify();
                     until PriceManagementLine_LT.Next() = 0;
@@ -216,6 +227,25 @@ table 5079251 "Price Management"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Entry No.';
+        }
+        field(5407705; "Rounded Price Code"; Code[10])
+        {
+            Caption = 'Rounded Price Code';
+            DataClassification = ToBeClassified;
+            TableRelation = "Rounded Prices Header".Code;
+
+            trigger OnValidate()
+            var
+                PriceManagementLine_LT: Record "Price Management Line";
+            begin
+                // beterna TK 24.05.2020 #1326 B1060 Eckpreiscode wird nicht unterst´Š¢tzt ...
+                PriceManagementLine_LT.Reset();
+                PriceManagementLine_LT.SetRange("Document No.", "No.");
+                if not PriceManagementLine_LT.IsEmpty() then
+                    PriceManagementLine_LT.ModifyAll("Rounded Price Code", "Rounded Price Code");
+                RecalculateLines(Rec, xRec."Rounded Price Code", Rec."Rounded Price Code");
+                // ... Ende
+            end;
         }
     }
 
@@ -309,6 +339,32 @@ table 5079251 "Price Management"
     begin
         if not (Status = Status::Open) then
             Error(DocumentFinishedErr);
+    end;
+
+    local procedure RecalculateLines(PriceManagement_P: Record "Price Management"; xRoundedPriceCode_P: Code[10]; RoundedPriceCode_P: Code[10])
+    var
+        Item_LT: Record Item;
+        PriceManagementLine_LT: Record "Price Management Line";
+        PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
+    begin
+        // beterna TK 24.05.2020 #1326 B1060 Eckpreiscode wird nicht unterstützt
+        if xRoundedPriceCode_P <> RoundedPriceCode_P then begin
+            PriceManagement_P.TestModStatus();
+            PriceManagementLine_LT.Reset();
+            PriceManagementLine_LT.SetRange("Document No.", PriceManagement_P."No.");
+            if PriceManagementLine_LT.FindSet(true, false) then
+                repeat
+                    if PriceManagementLine_LT."Perform Reduction" then begin
+                        Item_LT.Get(PriceManagementLine_LT."Item No.");
+                        if PriceManagementLine_LT."Colour Code" <> '' then
+                            Item_LT.SetRange("Colour Filter", PriceManagementLine_LT."Colour Code");
+                        PriceManagementMgt_LC.DeleteDetailLines(PriceManagementLine_LT);
+                        PriceManagementMgt_LC.InsertDetailLines(PriceManagementLine_LT, Item_LT);
+                    end;
+                    PriceManagementLine_LT.Modify();
+                until PriceManagementLine_LT.Next() = 0;
+        end;
+        // ...beterna TK 14.09.2017 #1003
     end;
 }
 

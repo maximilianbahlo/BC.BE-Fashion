@@ -1101,6 +1101,12 @@ table 5079200 "Fashion Setup"
             DataClassification = CustomerContent;
             Description = 'beterna KWE 09.12.2019';
         }
+        field(5407860; "Default Rounded Price Code"; Code[10])
+        {
+            Caption = 'Default Rounded Price Code';
+            DataClassification = CustomerContent;
+            TableRelation = "Rounded Prices Header".Code;
+        }
     }
 
     keys

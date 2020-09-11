@@ -31,22 +31,5 @@ codeunit 5407841 C_442_SalesPostPrepayments_EH
         SalesPostPrepaymentFunctions_LC.FillFNFieldsInLineBuffer(PrepaymentInvLineBuffer, SalesHeader, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", 'OnBeforeInvoice', '', false, false)]
-    local procedure OnBeforeInvoice_FN(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
-    var
-        SalesPostPrepaymentFunctions_LC: Codeunit "SalesPost Prepayment Functions";
-    begin
-        // [cronus-object-functions] Call posting codeunit with SuppressCommit.
-        SalesPostPrepaymentFunctions_LC.CallSalesPostPrepaymentsForInvoiceWithSuppressCommit(SalesHeader, Handled);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", 'OnBeforeCreditMemo', '', false, false)]
-    local procedure OnBeforeCreditMemo_FN(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
-    var
-        SalesPostPrepaymentFunctions_LC: Codeunit "SalesPost Prepayment Functions";
-    begin
-        // [cronus-object-functions] Call posting codeunit with SuppressCommit.
-        SalesPostPrepaymentFunctions_LC.CallSalesPostPrepaymentsForCrMemoWithSuppressCommit(SalesHeader, Handled);
-    end;
 }
 

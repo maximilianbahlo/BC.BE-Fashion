@@ -64,28 +64,22 @@ codeunit 5138651 "Calculation Mgt."
         else
             Message(NoLinesForCalculationTemplateFoundErr, CalcTempl_PT.Code);
 
-        if CalcHead_PT."Description Calculation 1" = '' then begin
-            CalcHead_PT."Compare Type" := CalcTempl_PT."Compare Type";
-            CalcHead_PT."Description Calculation 1" := CalcTempl_PT."Description Calculation 1";
-            CalcHead_PT."Compare Code 1" := CalcTempl_PT."Compare Code 1";
-        end;
-        if CalcHead_PT."Description Calculation 2" = '' then begin
-            CalcHead_PT."Description Calculation 2" := CalcTempl_PT."Description Calculation 2";
-            CalcHead_PT."Compare Code 2" := CalcTempl_PT."Compare Code 2";
-        end;
 
-        if CalcHead_PT."Description Calculation 3" = '' then begin
-            CalcHead_PT."Description Calculation 3" := CalcTempl_PT."Description Calculation 3";
-            CalcHead_PT."Compare Code 3" := CalcTempl_PT."Compare Code 3";
-        end;
-        if CalcHead_PT."Description Calculation 4" = '' then begin
-            CalcHead_PT."Description Calculation 4" := CalcTempl_PT."Description Calculation 4";
-            CalcHead_PT."Compare Code 4" := CalcTempl_PT."Compare Code 4";
-        end;
-        if CalcHead_PT."Description Calculation 5" = '' then begin
-            CalcHead_PT."Description Calculation 5" := CalcTempl_PT."Description Calculation 5";
-            CalcHead_PT."Compare Code 5" := CalcTempl_PT."Compare Code 5";
-        end;
+        CalcHead_PT."Compare Type" := CalcTempl_PT."Compare Type";
+        CalcHead_PT."Description Calculation 1" := CalcTempl_PT."Description Calculation 1";
+        CalcHead_PT."Compare Code 1" := CalcTempl_PT."Compare Code 1";
+
+        CalcHead_PT."Description Calculation 2" := CalcTempl_PT."Description Calculation 2";
+        CalcHead_PT."Compare Code 2" := CalcTempl_PT."Compare Code 2";
+
+        CalcHead_PT."Description Calculation 3" := CalcTempl_PT."Description Calculation 3";
+        CalcHead_PT."Compare Code 3" := CalcTempl_PT."Compare Code 3";
+
+        CalcHead_PT."Description Calculation 4" := CalcTempl_PT."Description Calculation 4";
+        CalcHead_PT."Compare Code 4" := CalcTempl_PT."Compare Code 4";
+
+        CalcHead_PT."Description Calculation 5" := CalcTempl_PT."Description Calculation 5";
+        CalcHead_PT."Compare Code 5" := CalcTempl_PT."Compare Code 5";
 
         CalcHead_PT."Calculation from Template" := CalcTempl_PT.Code;
         CalcHead_PT."Calculation Templ. Descr." := CalcTempl_PT.Description;

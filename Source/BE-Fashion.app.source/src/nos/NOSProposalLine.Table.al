@@ -44,7 +44,7 @@ table 5079375 "NOS Proposal Line"
                 end;
             end;
         }
-        field(4; Description; Text[50])
+        field(4; Description; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

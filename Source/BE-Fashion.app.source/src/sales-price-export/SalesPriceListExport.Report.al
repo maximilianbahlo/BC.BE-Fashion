@@ -43,7 +43,7 @@ report 5079304 "Sales Price List Export"
                     {
                         ApplicationArea = All;
                         Caption = 'Pricegroup 1';
-                        ToolTip = 'Specifies the Pricegroup 1.';
+                        ToolTip = 'Specifies the Customer Price Group 1.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -58,7 +58,7 @@ report 5079304 "Sales Price List Export"
                     {
                         ApplicationArea = All;
                         Caption = 'Pricegroup 2';
-                        ToolTip = 'Specifies the Pricegroup 2.';
+                        ToolTip = 'Specifies the Customer Price Group 2.';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var

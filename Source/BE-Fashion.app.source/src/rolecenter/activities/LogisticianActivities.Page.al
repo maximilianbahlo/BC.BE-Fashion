@@ -18,15 +18,17 @@ page 5232610 "Logistician Activities"
                 Caption = 'Inbound';
                 field("Advices - All"; "Advices - All")
                 {
-                    Tooltip = 'Specifies the value of the Advices - All field.';
+
                     ApplicationArea = All;
                     DrillDownPageID = "Advice List";
+                    ToolTip = 'Specifies the value of the Advices - Alle field';
                 }
                 field("Warehouse Receipts - All"; "Warehouse Receipts - All")
                 {
-                    Tooltip = 'Specifies the value of the Warehouse Receipts - All field.';
+
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Receipts";
+                    ToolTip = 'Specifies the value of the Warehouse Receipts - All field';
                 }
 
                 actions
@@ -46,24 +48,30 @@ page 5232610 "Logistician Activities"
                 Caption = 'Outbound';
                 field("Warehouse Shipments - All"; "Warehouse Shipments - All")
                 {
-                    Tooltip = 'Specifies the value of the Warehouse Shipments - All field.';
+
                     ApplicationArea = All;
                     DrillDown = true;
                     DrillDownPageID = "Warehouse Shipment List";
+                    ToolTip = 'Specifies the value of the Warehouse Receipts - All field';
+
                 }
                 field("Whse.Ship.Prepayment to Create"; "Whse.Ship.Prepayment to Create")
                 {
-                    Tooltip = 'Specifies the value of the Whse.Ship.Prepayment to Create field.';
+
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
+                    ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field';
+
                 }
                 field("Whse.Ship.Prepayment not Payed"; "Whse.Ship.Prepayment not Payed")
                 {
-                    Tooltip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field.';
+
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Shipment List";
                     LookupPageID = "Warehouse Shipment List";
+                    ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field';
+
                 }
 
                 actions
@@ -90,10 +98,12 @@ page 5232610 "Logistician Activities"
                 Caption = 'Label Print Jobs';
                 field("Label Print Jobs - All"; "Label Print Jobs - All")
                 {
-                    Tooltip = 'Specifies the value of the Label Print Jobs - All field.';
+
                     ApplicationArea = All;
                     Caption = 'All';
                     DrillDownPageID = "Label Print Jobs";
+                    ToolTip = 'Specifies the value of the All field';
+
                 }
 
                 actions
@@ -113,17 +123,21 @@ page 5232610 "Logistician Activities"
                 Caption = 'Quality Checks';
                 field("Not Relased QC Documents"; "Not Relased QC Documents")
                 {
-                    Tooltip = 'Specifies the value of the Not Relased QC Documents field.';
+
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
+                    ToolTip = 'Specifies the value of the Not Relased QC Documents field';
+
                 }
                 field("Not Finished QC Documents"; "Not Finished QC Documents")
                 {
-                    Tooltip = 'Specifies the value of the Not Finished QC Documents field.';
+
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
+                    ToolTip = 'Specifies the value of the Not Finished QC Documents field';
+
                 }
             }
         }
@@ -138,7 +152,8 @@ page 5232610 "Logistician Activities"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Set up the cues (status tiles) related to the role.';
+                ToolTip = 'Executes the Set Up Cues action';
+
 
                 trigger OnAction()
                 var

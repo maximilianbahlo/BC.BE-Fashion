@@ -24,21 +24,21 @@ page 5079360 "Order Fashion Dim."
                     BlankZero = true;
                     Editable = false;
                     Visible = No1Visible;
-                    ToolTip = 'Specifies the value of the DimNo_G[1] field';
+                    ToolTip = 'Specifies the value of the dimension no. field';
                 }
                 field(Code1; FashDimCode_G[1])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code1Visible;
-                    ToolTip = 'Specifies the value of the FashDimCode_G[1] field';
+                    ToolTip = 'Specifies the value of the fashion dimension code.';
                 }
                 field(Name1; FashDimName_G[1])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name1Visible;
-                    ToolTip = 'Specifies the value of the FashDimName_G[1] field';
+                    ToolTip = 'Specifies the value of the fashion dimension name';
                 }
                 field(No2; DimNo_G[2])
                 {
@@ -46,21 +46,21 @@ page 5079360 "Order Fashion Dim."
                     BlankZero = true;
                     Editable = false;
                     Visible = No2Visible;
-                    ToolTip = 'Specifies the value of the DimNo_G[2] field';
+                    ToolTip = 'Specifies the value of the dimension no.';
                 }
                 field(Code2; FashDimCode_G[2])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code2Visible;
-                    ToolTip = 'Specifies the value of the FashDimCode_G[2] field';
+                    ToolTip = 'Specifies the value of the fashion dimension code.';
                 }
                 field(Name2; FashDimName_G[2])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name2Visible;
-                    ToolTip = 'Specifies the value of the FashDimName_G[2] field';
+                    ToolTip = 'Specifies the value of the fashion dimension name.';
                 }
                 field(No3; DimNo_G[3])
                 {
@@ -68,21 +68,21 @@ page 5079360 "Order Fashion Dim."
                     BlankZero = true;
                     Editable = false;
                     Visible = No3Visible;
-                    ToolTip = 'Specifies the value of the DimNo_G[3] field';
+                    ToolTip = 'Specifies the value of the dimension no.';
                 }
                 field(Code3; FashDimCode_G[3])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code3Visible;
-                    ToolTip = 'Specifies the value of the FashDimCode_G[3] field';
+                    ToolTip = 'Specifies the value of the fashion dimension code.';
                 }
                 field(Name3; FashDimName_G[3])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name3Visible;
-                    ToolTip = 'Specifies the value of the FashDimName_G[3] field';
+                    ToolTip = 'Specifies the value of the fashion dimension name.';
                 }
                 field(No4; DimNo_G[4])
                 {
@@ -90,21 +90,21 @@ page 5079360 "Order Fashion Dim."
                     BlankZero = true;
                     Editable = false;
                     Visible = No4Visible;
-                    ToolTip = 'Specifies the value of the DimNo_G[4] field';
+                    ToolTip = 'Specifies the value of the dimension no.';
                 }
                 field(Code4; FashDimCode_G[4])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code4Visible;
-                    ToolTip = 'Specifies the value of the FashDimCode_G[4] field';
+                    ToolTip = 'Specifies the value of the fashion dimension code.';
                 }
                 field(Name4; FashDimName_G[4])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name4Visible;
-                    ToolTip = 'Specifies the value of the FashDimName_G[4] field';
+                    ToolTip = 'Specifies the value of the fashion dimension name.';
                 }
                 field(No5; DimNo_G[5])
                 {
@@ -112,21 +112,21 @@ page 5079360 "Order Fashion Dim."
                     BlankZero = true;
                     Editable = false;
                     Visible = No5Visible;
-                    ToolTip = 'Specifies the value of the DimNo_G[5] field';
+                    ToolTip = 'Specifies the value of the dimension no.';
                 }
                 field(Code5; FashDimCode_G[5])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code5Visible;
-                    ToolTip = 'Specifies the value of the FashDimCode_G[5] field';
+                    ToolTip = 'Specifies the value of the fashion dimension code.';
                 }
                 field(Name5; FashDimName_G[5])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name5Visible;
-                    ToolTip = 'Specifies the value of the FashDimName_G[5] field';
+                    ToolTip = 'Specifies the value of the fashion dimension name.';
                 }
                 field(No6; DimNo_G[6])
                 {
@@ -134,21 +134,21 @@ page 5079360 "Order Fashion Dim."
                     BlankZero = true;
                     Editable = false;
                     Visible = No6Visible;
-                    ToolTip = 'Specifies the value of the DimNo_G[6] field';
+                    ToolTip = 'Specifies the value of the dimension no.';
                 }
                 field(Code6; FashDimCode_G[6])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code6Visible;
-                    ToolTip = 'Specifies the value of the FashDimCode_G[6] field';
+                    ToolTip = 'Specifies the value of the fashion dimension code.';
                 }
                 field(Name6; FashDimName_G[6])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name6Visible;
-                    ToolTip = 'Specifies the value of the FashDimName_G[6] field';
+                    ToolTip = 'Specifies the value of the fashion dimension name.';
                 }
                 field(No7; DimNo_G[7])
                 {
@@ -156,21 +156,21 @@ page 5079360 "Order Fashion Dim."
                     BlankZero = true;
                     Editable = false;
                     Visible = No7Visible;
-                    ToolTip = 'Specifies the value of the DimNo_G[7] field';
+                    ToolTip = 'Specifies the value of the dimension no.';
                 }
                 field(Code7; FashDimCode_G[7])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code7Visible;
-                    ToolTip = 'Specifies the value of the FashDimCode_G[7] field';
+                    ToolTip = 'Specifies the value of the fashion dimension code.';
                 }
                 field(Name7; FashDimName_G[7])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name7Visible;
-                    ToolTip = 'Specifies the value of the FashDimName_G[7] field';
+                    ToolTip = 'Specifies the value of the fashion dimension name.';
                 }
                 field(No8; DimNo_G[8])
                 {
@@ -178,21 +178,21 @@ page 5079360 "Order Fashion Dim."
                     BlankZero = true;
                     Editable = false;
                     Visible = No8Visible;
-                    ToolTip = 'Specifies the value of the DimNo_G[8] field';
+                    ToolTip = 'Specifies the value of the dimension no.';
                 }
                 field(Code8; FashDimCode_G[8])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code8Visible;
-                    ToolTip = 'Specifies the value of the FashDimCode_G[8] field';
+                    ToolTip = 'Specifies the value of the fashion dimension code.';
                 }
                 field(Name8; FashDimName_G[8])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name8Visible;
-                    ToolTip = 'Specifies the value of the FashDimName_G[8] field';
+                    ToolTip = 'Specifies the value of the fashion dimension name.';
                 }
                 field(No9; DimNo_G[9])
                 {
@@ -200,21 +200,21 @@ page 5079360 "Order Fashion Dim."
                     BlankZero = true;
                     Editable = false;
                     Visible = No9Visible;
-                    ToolTip = 'Specifies the value of the DimNo_G[9] field';
+                    ToolTip = 'Specifies the value of the dimension no.';
                 }
                 field(Code9; FashDimCode_G[9])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code9Visible;
-                    ToolTip = 'Specifies the value of the FashDimCode_G[9] field';
+                    ToolTip = 'Specifies the value of the fashion dimension code.';
                 }
                 field(Name9; FashDimName_G[9])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name9Visible;
-                    ToolTip = 'Specifies the value of the FashDimName_G[9] field';
+                    ToolTip = 'Specifies the value of the fashion dimension name.';
                 }
                 field(No10; DimNo_G[10])
                 {
@@ -222,28 +222,28 @@ page 5079360 "Order Fashion Dim."
                     BlankZero = true;
                     Editable = false;
                     Visible = No10Visible;
-                    ToolTip = 'Specifies the value of the DimNo_G[10] field';
+                    ToolTip = 'Specifies the value of the dimension no.';
                 }
                 field(Code10; FashDimCode_G[10])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code10Visible;
-                    ToolTip = 'Specifies the value of the FashDimCode_G[10] field';
+                    ToolTip = 'Specifies the value of the fashion dimension code';
                 }
                 field(Name10; FashDimName_G[10])
                 {
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name10Visible;
-                    ToolTip = 'Specifies the value of the FashDimName_G[10] field';
+                    ToolTip = 'Specifies the value of the fashion dimension name.';
                 }
                 field(Value1; FashDimValue_G[1])
                 {
                     ApplicationArea = All;
                     Enabled = Value1Enable;
                     Visible = Value1Visible;
-                    ToolTip = 'Specifies the value of the FashDimValue_G[1] field';
+                    ToolTip = 'Specifies the value of the fashion dimension value.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -266,7 +266,7 @@ page 5079360 "Order Fashion Dim."
                     ApplicationArea = All;
                     Enabled = Value2Enable;
                     Visible = Value2Visible;
-                    ToolTip = 'Specifies the value of the FashDimValue_G[2] field';
+                    ToolTip = 'Specifies the value of the fashion dimension value.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -289,7 +289,7 @@ page 5079360 "Order Fashion Dim."
                     ApplicationArea = All;
                     Enabled = Value3Enable;
                     Visible = Value3Visible;
-                    ToolTip = 'Specifies the value of the FashDimValue_G[3] field';
+                    ToolTip = 'Specifies the value of the fashion dimension value.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -312,7 +312,7 @@ page 5079360 "Order Fashion Dim."
                     ApplicationArea = All;
                     Enabled = Value4Enable;
                     Visible = Value4Visible;
-                    ToolTip = 'Specifies the value of the FashDimValue_G[4] field';
+                    ToolTip = 'Specifies the value of the fashion dimension value.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -335,7 +335,7 @@ page 5079360 "Order Fashion Dim."
                     ApplicationArea = All;
                     Enabled = Value5Enable;
                     Visible = Value5Visible;
-                    ToolTip = 'Specifies the value of the FashDimValue_G[5] field';
+                    ToolTip = 'Specifies the value of the fashion dimension value.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -358,7 +358,7 @@ page 5079360 "Order Fashion Dim."
                     ApplicationArea = All;
                     Enabled = Value6Enable;
                     Visible = Value6Visible;
-                    ToolTip = 'Specifies the value of the FashDimValue_G[6] field';
+                    ToolTip = 'Specifies the value of the fashion dimension value.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -381,7 +381,7 @@ page 5079360 "Order Fashion Dim."
                     ApplicationArea = All;
                     Enabled = Value7Enable;
                     Visible = Value7Visible;
-                    ToolTip = 'Specifies the value of the FashDimValue_G[7] field';
+                    ToolTip = 'Specifies the value of the fashion dimension value.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -404,7 +404,7 @@ page 5079360 "Order Fashion Dim."
                     ApplicationArea = All;
                     Enabled = Value8Enable;
                     Visible = Value8Visible;
-                    ToolTip = 'Specifies the value of the FashDimValue_G[8] field';
+                    ToolTip = 'Specifies the value of the fashion dimension value.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -427,7 +427,7 @@ page 5079360 "Order Fashion Dim."
                     ApplicationArea = All;
                     Enabled = Value9Enable;
                     Visible = Value9Visible;
-                    ToolTip = 'Specifies the value of the FashDimValue_G[9] field';
+                    ToolTip = 'Specifies the value of the fashion dimension value.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
@@ -450,7 +450,7 @@ page 5079360 "Order Fashion Dim."
                     ApplicationArea = All;
                     Enabled = Value10Enable;
                     Visible = Value10Visible;
-                    ToolTip = 'Specifies the value of the FashDimValue_G[10] field';
+                    ToolTip = 'Specifies the value of the fashion dimension value.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin

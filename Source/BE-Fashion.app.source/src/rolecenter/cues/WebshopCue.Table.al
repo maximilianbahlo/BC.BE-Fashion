@@ -126,7 +126,7 @@ table 5407542 "Webshop Cue"
             CalcFormula = Count ("Webshop Document Header" WHERE(orderType = CONST('2'),
                                                                  "Has Error" = CONST(false),
                                                                  Skip = CONST(false)));
-            Caption = 'No. Webshop Returnsto create';
+            Caption = 'No. Webshop Returns to create';
             Description = 'BEDAV SF 17.04.15';
             Editable = false;
             FieldClass = FlowField;

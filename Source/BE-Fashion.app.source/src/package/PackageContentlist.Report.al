@@ -688,13 +688,13 @@ report 5079414 "Package Contentlist"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Company Logo';
-                        ToolTip = 'Specifies the Print Company Logo.';
+                        ToolTip = 'Print Company Logo';
                     }
                     field(PrintMatrix; PrintMatrix_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
-                        ToolTip = 'Specifies the Print Matrix.';
+                        ToolTip = 'Print Matrix';
 
                         trigger OnValidate()
                         begin
@@ -708,14 +708,14 @@ report 5079414 "Package Contentlist"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
-                        Tooltip = 'Specifies the Print Item Picture';
+                        Tooltip = 'Print Item Picture';
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print all Sizes';
                         Enabled = PrintMatrix_G;
-                        Tooltip = 'Specifies if it should print all sizes.';
+                        Tooltip = 'Print all Sizes';
 
                         trigger OnValidate()
                         begin
@@ -730,7 +730,7 @@ report 5079414 "Package Contentlist"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
-                        Tooltip = 'Specifies the Compress Sizes.';
+                        Tooltip = 'Compress Sizes.';
 
                         trigger OnValidate()
                         begin

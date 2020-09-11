@@ -115,7 +115,7 @@ table 5407675 "Regist. Whse. Activity Request"
             Editable = false;
             InitValue = 1;
         }
-        field(18; Description; Text[50])
+        field(18; Description; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

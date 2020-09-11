@@ -35,7 +35,7 @@ table 5407607 "In-Season Loc. Cont. Matrix"
             DataClassification = CustomerContent;
             Caption = 'Brand';
         }
-        field(10; Description; Text[50])
+        field(10; Description; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

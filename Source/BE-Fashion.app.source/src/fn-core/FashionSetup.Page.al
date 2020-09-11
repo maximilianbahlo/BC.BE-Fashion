@@ -285,6 +285,11 @@ page 5079200 "Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the default Location Code for Sales Orders.';
                 }
+                field("Default Rounded Price Code"; "Default Rounded Price Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the default Default Rounded Price Code.';
+                }
                 group("Mandatory Fields")
                 {
                     Caption = 'Mandatory Fields';

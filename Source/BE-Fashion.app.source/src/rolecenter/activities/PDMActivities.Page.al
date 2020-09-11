@@ -17,27 +17,27 @@ page 5232619 "PDM Activities"
                 Caption = 'Master Datas';
                 field("Models - All"; "Models - All")
                 {
-                    Tooltip = 'Specifies the value of the Models - All field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Model List";
                     LookupPageID = "Model List";
+                    ToolTip = 'Specifies the value of the All Models field';
                 }
                 field("Ingredients - All"; "Ingredients - All")
                 {
-                    Tooltip = 'Specifies the value of the Ingredients - All field.';
                     ApplicationArea = All;
                     LookupPageId = "Ingredient List";
                     DrillDownPageId = "Ingredient List";
+                    ToolTip = 'Specifies the value of the All Ingredients field';
                 }
                 field("Production BOM - All"; "Production BOM - All")
                 {
-                    Tooltip = 'Specifies the value of the Production BOM - All field.';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the All Production BOM field';
                 }
                 field("Calculations - All"; "Calculations - All")
                 {
-                    Tooltip = 'Specifies the value of the Calculations - All field.';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Calculations - All field';
                 }
 
                 actions
@@ -81,8 +81,8 @@ page 5232619 "PDM Activities"
                 Caption = 'Tasks';
                 field("Modell Procedure Tasks open"; "Modell Procedure Tasks open")
                 {
-                    Tooltip = 'Specifies the value of the Modell Procedure Tasks open field.';
                     ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Modellvorgangsaufgaben offen field';
                 }
             }
             cuegroup(Documents)
@@ -90,17 +90,17 @@ page 5232619 "PDM Activities"
                 Caption = 'Documents';
                 field("Sample Orders"; "Sample Orders")
                 {
-                    Tooltip = 'Specifies the value of the Sample Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                     LookupPageID = "Purchase Order List";
+                    ToolTip = 'Specifies the value of the Sample Orders field';
                 }
                 field("QS Documents"; "QS Documents")
                 {
-                    Tooltip = 'Specifies the value of the QS Documents field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Quality Checks";
                     LookupPageID = "Quality Checks";
+                    ToolTip = 'Specifies the value of the QS Documents field';
                 }
 
                 actions
@@ -127,7 +127,7 @@ page 5232619 "PDM Activities"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Set Up Cues';
                 Image = Setup;
-                ToolTip = 'Set up the cues (status tiles) related to the role.';
+                ToolTip = 'Executes the Set Up Cues action';
 
                 trigger OnAction()
                 var

@@ -121,7 +121,7 @@ page 5407764 "Export Schedule List"
             action("Verarbeite Zeile")
             {
                 ApplicationArea = All;
-                ToolTip = 'Verarbeite Zeile';
+                ToolTip = 'Process Line';
 
                 trigger OnAction()
                 var

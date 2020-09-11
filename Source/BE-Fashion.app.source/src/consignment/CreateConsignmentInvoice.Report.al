@@ -238,7 +238,7 @@ report 5079335 "Create Consignment Invoice"
                     {
                         ApplicationArea = All;
                         Caption = 'Remaining Quantities back to Vendor';
-                        ToolTip = 'Specifies the Remaining Quantities back to Vendor.';
+                        ToolTip = 'Specifies the value of the Remaining Quantities back to Vendor field.';
                     }
                 }
             }

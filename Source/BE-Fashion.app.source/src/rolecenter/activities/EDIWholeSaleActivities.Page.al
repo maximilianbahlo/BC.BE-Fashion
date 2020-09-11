@@ -61,13 +61,13 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'To Create';
                 field("EDI Export Cont. To Create"; "EDI Export Cont. To Create")
                 {
-                    Tooltip = 'Specifies the value of the EDI Export Cont. To Create field.';
+                    Tooltip = 'Specifies the value of the Export Container to Create field.';
                     ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
                 field("EDI Export Con To Create Error"; "EDI Export Con To Create Error")
                 {
-                    Tooltip = 'Specifies the value of the EDI Export Con To Create Error field.';
+                    Tooltip = 'Specifies the value of the Export Container to Create with Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }
@@ -77,7 +77,7 @@ page 5232617 "EDI Whole Sale Activities"
                 Caption = 'To Export';
                 field("EDI Export Cont. To Export"; "EDI Export Cont. To Export")
                 {
-                    Tooltip = 'Specifies the value of the EDI Export Cont. To Export field.';
+                    Tooltip = 'Specifies the value of the Export Container zu exportieren without Error field.';
                     ApplicationArea = All;
                     DrillDownPageID = "EDI Export Handler List";
                 }

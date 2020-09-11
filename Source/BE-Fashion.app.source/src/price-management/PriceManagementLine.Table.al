@@ -460,6 +460,13 @@ table 5079252 "Price Management Line"
                 // ...BEDAV FD 31.01.17
             end;
         }
+        field(5407705; "Rounded Price Code"; Code[10])
+        {
+            Caption = 'Rounded Price Code';
+            DataClassification = ToBeClassified;
+            Editable = false;
+            TableRelation = "Rounded Prices Header".Code;
+        }
     }
 
     keys
@@ -513,6 +520,7 @@ table 5079252 "Price Management Line"
 
         PriceManagement_LT.Get("Document No.");
         "Customer Price Group" := PriceManagement_LT."Customer Price Group";
+        "Rounded Price Code" := PriceManagement_LT."Rounded Price Code";
 
         PriceManagementLine_LT.Reset();
         PriceManagementLine_LT.SetRange("Document No.", "Document No.");

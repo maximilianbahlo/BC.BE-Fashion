@@ -34,7 +34,7 @@ table 5407730 "Admeas. Prod. Recording Line"
             Caption = 'Size Run';
             TableRelation = "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
-        field(6; Description; Text[80])
+        field(6; Description; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

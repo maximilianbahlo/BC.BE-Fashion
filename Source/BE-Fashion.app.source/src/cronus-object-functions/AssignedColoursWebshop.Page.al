@@ -58,7 +58,7 @@ page 5407578 "Assigned Colours Webshop"
                 field("Nos. Seasons"; "Nos. Seasons")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Nos. Seasons.';
+                    Tooltip = 'Specifies the number of seasons.';
                     Visible = false;
                 }
                 field("Last Season"; "Last Season")
@@ -70,12 +70,12 @@ page 5407578 "Assigned Colours Webshop"
                 field(NOS; NOS)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the NOS.';
+                    Tooltip = 'Specifies if the colour is a NOS colour.';
                 }
                 field("Restocking by"; "Restocking by")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Restocking by.';
+                    Tooltip = 'Specifies the restocking option.';
                 }
                 field("NOS Starting Date"; "NOS Starting Date")
                 {

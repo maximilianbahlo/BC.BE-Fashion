@@ -158,7 +158,7 @@ report 5079467 "Create Quote as PRICAT Catalog"
                     {
                         ApplicationArea = All;
                         Caption = 'Create OUT PRICAT';
-                        ToolTip = 'Specifies the Create OUT PRICAT.';
+                        ToolTip = 'Specifies if OUT PRICAT will be created.';
 
                         trigger OnValidate()
                         begin
@@ -170,7 +170,7 @@ report 5079467 "Create Quote as PRICAT Catalog"
                         ApplicationArea = All;
                         Caption = 'Export to file';
                         Editable = ExportToFileEditable;
-                        ToolTip = 'Specifies the Export to file.';
+                        ToolTip = 'Specifies if PRICAT will be exported as file.';
                     }
                 }
             }

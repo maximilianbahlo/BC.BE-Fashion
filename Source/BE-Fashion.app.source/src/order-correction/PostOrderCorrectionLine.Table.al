@@ -121,7 +121,7 @@ table 5079309 "Post. Order Correction Line"
             DataClassification = CustomerContent;
             Caption = 'New Shipment Date';
         }
-        field(30; Description; Text[50])
+        field(30; Description; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

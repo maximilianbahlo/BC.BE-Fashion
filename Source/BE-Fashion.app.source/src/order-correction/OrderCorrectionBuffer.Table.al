@@ -94,7 +94,7 @@ table 5079254 "Order Correction Buffer"
             Caption = 'Substitute Size';
             TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Substitute Size Run"));
         }
-        field(15; Description; Text[50])
+        field(15; Description; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';
@@ -104,7 +104,7 @@ table 5079254 "Order Correction Buffer"
             DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
-        field(17; "Substitute Description"; Text[50])
+        field(17; "Substitute Description"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

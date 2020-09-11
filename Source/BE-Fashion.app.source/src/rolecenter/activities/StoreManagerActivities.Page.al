@@ -40,7 +40,8 @@ page 5232607 "Store Manager Activities"
                 Caption = 'Salesperson';
                 field(Control5079202; Salesperson)
                 {
-                    Tooltip = 'Specifies the value of the Control5079202 field.';
+                    Tooltip = 'Salespersons/Purchasers.';
+                    Caption = 'Salespersons/Purchasers.';
                     ApplicationArea = All;
                     DrillDownPageID = "Salespersons/Purchasers";
                 }

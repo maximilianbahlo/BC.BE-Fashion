@@ -21,7 +21,7 @@ page 5232546 "Location Group"
                 field(Description; Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the description of thelocation group.';
+                    ToolTip = 'Specifies the description of the location group.';
                 }
                 field("No. of Locations assigned"; "No. of Locations assigned")
                 {

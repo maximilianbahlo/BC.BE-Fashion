@@ -32,7 +32,7 @@ table 5232719 "Picking Proposal Presel. Det."
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
         }
-        field(5; Description; Text[50])
+        field(5; Description; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

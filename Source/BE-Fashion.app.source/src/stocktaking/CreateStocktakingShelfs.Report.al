@@ -49,7 +49,7 @@ report 5079386 "Create Stocktaking Shelfs"
                         Caption = 'How much Areas do you want to create?';
                         MaxValue = 10000;
                         MinValue = 1;
-                        ToolTip = 'Specifies how much areas should be created.';
+                        ToolTip = 'How much Areas do you want to create?';
                     }
                 }
             }

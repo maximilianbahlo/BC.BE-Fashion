@@ -44,7 +44,7 @@ table 5079397 "Replenishment Line"
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
-        field(14; "Item Description"; Text[50])
+        field(14; "Item Description"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Description';

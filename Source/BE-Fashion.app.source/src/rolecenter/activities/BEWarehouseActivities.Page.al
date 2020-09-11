@@ -63,13 +63,13 @@ page 5232653 "BE.Warehouse Activities"
                 Caption = 'Transfers';
                 field("From Transfer Orders"; "From Transfer Orders")
                 {
-                    Tooltip = 'Specifies the value of the From Transfer Orders field.';
+                    Tooltip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }
                 field("To Transfer Orders"; "To Transfer Orders")
                 {
-                    Tooltip = 'Specifies the value of the To Transfer Orders field.';
+                    Tooltip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Transfer Orders";
                 }

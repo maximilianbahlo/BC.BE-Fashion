@@ -25,7 +25,7 @@ page 5079226 "Brands List"
                 field("Own Brand"; "Own Brand")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Own Brand.';
+                    ToolTip = 'Specifies if the brand is a home brand.';
                 }
                 field(Picture; Picture)
                 {

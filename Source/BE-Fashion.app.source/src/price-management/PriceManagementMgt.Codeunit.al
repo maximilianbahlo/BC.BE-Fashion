@@ -187,7 +187,7 @@ codeunit 5079252 "Price Management Mgt."
         end;
 
         if PriceMgtDetailLine_PT."Use Rounded Prices Table" then
-            PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := GetRoundedPrice(PriceMgtDetailLine_PT."New Gross Sales Price (LCY)", PriceMgtDetailLine_PT);
+            PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" := GetRoundedPrice(PriceMgtDetailLine_PT."New Gross Sales Price (LCY)", PriceMgtDetailLine_PT, PriceManagementLine_PT);
 
         PriceMgtDetailLine_PT."Exp. New Inventory Sales Value" := PriceMgtDetailLine_PT."Expected Quantity" * PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
         PriceMgtDetailLine_PT."Exp. Reduction Amount" := PriceMgtDetailLine_PT."Exp. New Inventory Sales Value" - PriceMgtDetailLine_PT."Exp. Inventory Sales Value";
@@ -195,13 +195,14 @@ codeunit 5079252 "Price Management Mgt."
 
     end;
 
-    procedure GetRoundedPrice(Price_P: Decimal; PriceMgtDetailLine_PT: Record "Price Management Detail Line"): Decimal
+    procedure GetRoundedPrice(Price_P: Decimal; PriceMgtDetailLine_PT: Record "Price Management Detail Line"; PriceManagementLine_PT: Record "Price Management Line"): Decimal
     var
         RoundedPricesLine_LT: Record "Rounded Prices Line";
     begin
         // Get rounded price for new sales price 
         RoundedPricesLine_LT.Reset();
         RoundedPricesLine_LT.SetCurrentKey("Rounded Price Code", "Price To");
+        RoundedPricesLine_LT.SetRange("Rounded Price Code", PriceManagementLine_PT."Rounded Price Code");
         RoundedPricesLine_LT.SetFilter("Price To", '>=%1', Price_P);
         if RoundedPricesLine_LT.Find('-') then
             exit(RoundedPricesLine_LT."Price On Label")

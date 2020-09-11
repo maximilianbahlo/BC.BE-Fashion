@@ -642,7 +642,7 @@ codeunit 5079203 "Advice Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CreateItemJnlLinePosAdj(AdviceLine_PT: Record "Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; ReasonCode_P: Code[10]; UnitCostLCY_P: Decimal; Quantity_P: Decimal; GenBusPostingGroup_P: Code[10]; DocumentNo_P: Code[20])
+    procedure CreateItemJnlLinePosAdj(AdviceLine_PT: Record "Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; ReasonCode_P: Code[10]; UnitCostLCY_P: Decimal; Quantity_P: Decimal; GenBusPostingGroup_P: Code[20]; DocumentNo_P: Code[20])
     var
         GLSetup_LT: Record "General Ledger Setup";
         FashionSetup_LT: Record "Fashion Setup";
@@ -713,7 +713,7 @@ codeunit 5079203 "Advice Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CreateItemJnlLineNegAdj(AdviceLine_PT: Record "Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; ReasonCode_P: Code[10]; Quantity_P: Decimal; GenBusPostingGroup_P: Code[10]; DocumentNo_P: Code[20])
+    procedure CreateItemJnlLineNegAdj(AdviceLine_PT: Record "Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; ReasonCode_P: Code[10]; Quantity_P: Decimal; GenBusPostingGroup_P: Code[20]; DocumentNo_P: Code[20])
     var
         FashionSetup_LT: Record "Fashion Setup";
         QuantityPositiveErr: Label 'Quantity is positive.';

@@ -276,7 +276,7 @@ page 5232541 "Sales Order Statistic"
                         field("Quantity Shipped"; QuantityShipped_G)
                         {
                             Caption = 'Quantity Shipped';
-                         
+
                             Tooltip = 'Specifies the shipped Quantity.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
@@ -285,7 +285,7 @@ page 5232541 "Sales Order Statistic"
                         field("Amount LCY Shipped"; AmountLCYShipped_G)
                         {
                             Caption = 'Amount LCY Shipped';
-                         
+
                             Tooltip = 'Specifies the shipped Amount (LCY).';
                             BlankZero = true;
                             Editable = false;
@@ -296,9 +296,9 @@ page 5232541 "Sales Order Statistic"
                         Caption = 'Invoiced';
                         field("Quantity Invoiced Col"; QuantityInvoiced_G)
                         {
-                            Caption = 'Quantity Invoiced Col';
-                         
-                            Tooltip = 'Specifies the Quantity Invoiced Col.';
+                            Caption = 'Quantity';
+
+                            Tooltip = 'Specifies the invoiced quantity.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
                             Editable = false;
@@ -306,7 +306,7 @@ page 5232541 "Sales Order Statistic"
                         field("Amount LCY Invoiced"; AmountLCYInvoiced_G)
                         {
                             Caption = 'Amount LCY Invoiced';
-                         
+
                             Tooltip = 'Specifies the invoiced Amount (LCY).';
                             BlankZero = true;
                             Editable = false;
@@ -318,7 +318,7 @@ page 5232541 "Sales Order Statistic"
                         field("Quantity In Whse. Shipm."; QuantityInWhsShipm_G)
                         {
                             Caption = 'Quantity In Whse. Shipm.';
-                         
+
                             Tooltip = 'Specifies the Quantity in Warehouse Shipments.';
                             BlankZero = true;
                             DecimalPlaces = 0 : 2;
@@ -327,7 +327,7 @@ page 5232541 "Sales Order Statistic"
                         field("Amount LCY In Whse. Shipm."; AmountLCYInWhsShipm_G)
                         {
                             Caption = 'Amount LCY In Whse. Shipm.';
-                         
+
                             Tooltip = 'Specifies the Amount (LCY) in Warehouse Shipments.';
                             BlankZero = true;
                             Editable = false;

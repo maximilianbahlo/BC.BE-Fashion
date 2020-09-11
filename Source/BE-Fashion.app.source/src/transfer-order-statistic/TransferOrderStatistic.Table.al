@@ -147,7 +147,7 @@ table 5407540 "Transfer Order Statistic"
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
         }
-        field(102; "Item Description"; Text[50])
+        field(102; "Item Description"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Description';

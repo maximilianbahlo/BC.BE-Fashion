@@ -74,7 +74,7 @@ table 5079202 "Matrix Buffer"
             Caption = 'Price 2';
             DecimalPlaces = 2 : 2;
         }
-        field(11; Description; Text[80])
+        field(11; Description; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';

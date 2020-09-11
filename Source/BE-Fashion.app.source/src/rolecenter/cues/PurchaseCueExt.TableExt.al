@@ -37,7 +37,7 @@ tableextension 5232568 "Purchase Cue Ext" extends "Purchase Cue"
             CalcFormula = Count ("Purchase Header" WHERE("Document Type" = FILTER(Order),
                                                          "Expected Receipt Date" = FIELD("Overdue Date Filter"),
                                                          "Total Outst. Quantity Items" = FILTER(> 0)));
-            Caption = 'Purchase Orders - All';
+            Caption = 'Purchase Orders - Overdue';
             Description = 'FN';
             Editable = false;
             FieldClass = FlowField;

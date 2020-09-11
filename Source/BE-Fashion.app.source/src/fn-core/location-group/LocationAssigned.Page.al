@@ -16,12 +16,12 @@ page 5232554 "Location Assigned"
                 field("Location Code"; "Location Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the location code';
+                    ToolTip = 'Specifies the location code.';
                 }
                 field("Location Name"; "Location Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the location name';
+                    ToolTip = 'Specifies the location name.';
                 }
             }
         }

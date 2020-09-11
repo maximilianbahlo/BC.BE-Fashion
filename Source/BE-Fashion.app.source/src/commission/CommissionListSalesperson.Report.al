@@ -219,7 +219,7 @@ report 5079373 "Commission List Salesperson"
                     {
                         ApplicationArea = All;
                         Caption = 'Print only Totals?';
-                        ToolTip = 'Specifies if it should print only totals.';
+                        ToolTip = 'Specifies if only total will be printed.';
                     }
                 }
             }

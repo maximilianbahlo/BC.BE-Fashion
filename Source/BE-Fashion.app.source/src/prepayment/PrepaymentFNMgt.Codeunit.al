@@ -158,7 +158,7 @@ codeunit 5407527 "Prepayment FN Mgt."
             until WarehouseShipmentLine_LT.Next() = 0;
 
         if ReleaseDocument_L then
-            ReleaseSalesDocument_LC.PerformManualRelease(SalesHeader_LT);
+            ReleaseSalesDocument_LC.PerformManualCheckAndRelease(SalesHeader_LT);
 
         Window_L.Close();
 
@@ -169,6 +169,7 @@ codeunit 5407527 "Prepayment FN Mgt."
             // ..BEDAV DP 07.06.16
             SalesHeader_LT."Prepayment for Whse.Shipm." := WarehouseShipmentHeader_PT."No.";
             SalesHeader_LT.Modify();
+            SalesPostPrepayments_LC.SetSuppressCommit(true);
             SalesPostPrepayments_LC.Invoice(SalesHeader_LT);
             if Print_L then
                 GetReport(SalesHeader_LT, 0);
@@ -234,6 +235,7 @@ codeunit 5407527 "Prepayment FN Mgt."
             //IF ApprovalsManagement_LC.PrePostApprovalCheck(SalesHeader_LT,PurchaseHeader_LT) then begin
             // ..BEDAV DP 07.06.16
             SalesHeader_LT."Prepayment for Whse.Shipm." := WarehouseShipmentHeader_PT."No.";
+            SalesPostPrepayments_LC.SetSuppressCommit(true);
             SalesPostPrepayments_LC.CreditMemo(SalesHeader_LT);
 
             if Print_L then
@@ -262,10 +264,21 @@ codeunit 5407527 "Prepayment FN Mgt."
     [Scope('OnPrem')]
     procedure CallCheckAllowDeleteWhseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
-        ExistingPrepaymentsErr: Label 'Whse. Shipment %1 cannot be deleted, because there are exists Prepayments.', Comment = '%1';
+        ExistingPrepaymentsErr: Label 'Whse. Shipment %1 cannot be deleted, because a prepayment invoice exists.', Comment = '%1';
     begin
         if not CheckAllowDeleteWhseShipment(WarehouseShipmentHeader_PT) then
             Error(ExistingPrepaymentsErr, WarehouseShipmentHeader_PT."No.");
+    end;
+
+    [Scope('OnPrem')]
+    procedure CallCheckAllowDeleteWhseShipmentForLine(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        ExistingPrepaymentsErr: Label 'Whse. Shipment %1 cannot be deleted, because a prepayment invoice exists.';
+    begin
+        WarehouseShipmentHeader_LT.Get(WarehouseShipmentLine_PT."No.");
+        if not CheckAllowDeleteWhseShipment(WarehouseShipmentHeader_LT) then
+            Error(ExistingPrepaymentsErr, WarehouseShipmentHeader_LT."No.");
     end;
 
     [Scope('OnPrem')]

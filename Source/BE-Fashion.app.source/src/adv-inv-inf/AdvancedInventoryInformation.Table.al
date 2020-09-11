@@ -83,7 +83,7 @@ table 5079282 "Advanced Inventory Information"
             DataClassification = CustomerContent;
             Caption = 'Text';
         }
-        field(16; "Item Description"; Text[50])
+        field(16; "Item Description"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Description';
