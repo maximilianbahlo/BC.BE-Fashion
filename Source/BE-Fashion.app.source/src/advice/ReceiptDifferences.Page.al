@@ -253,27 +253,27 @@ page 5407710 "Receipt Differences"
                             end;
 
                             if "Item No." = '' then begin
-                                RcptDiffBuffer_GTT.Reset();
-                                RcptDiffBuffer_GTT.SetRange("Order No.", "Order No.");
-                                RcptDiffBuffer_GTT.SetFilter("Entry No.", '<>%1', "Entry No.");
-                                RcptDiffBuffer_GTT.SetRange("Cr. Memo Created", false);
-                                RcptDiffBuffer_GTT.SetRange(Finished, false);
-                                if RcptDiffBuffer_GTT.Find('-') then begin
-                                    RcptDiffBuffer_GTT.CalcFields(Invoiced);
-                                    xInvoiced_L := RcptDiffBuffer_GTT.Invoiced;
+                                TempRcptDiffBuffer_GTT.Reset();
+                                TempRcptDiffBuffer_GTT.SetRange("Order No.", "Order No.");
+                                TempRcptDiffBuffer_GTT.SetFilter("Entry No.", '<>%1', "Entry No.");
+                                TempRcptDiffBuffer_GTT.SetRange("Cr. Memo Created", false);
+                                TempRcptDiffBuffer_GTT.SetRange(Finished, false);
+                                if TempRcptDiffBuffer_GTT.Find('-') then begin
+                                    TempRcptDiffBuffer_GTT.CalcFields(Invoiced);
+                                    xInvoiced_L := TempRcptDiffBuffer_GTT.Invoiced;
                                     repeat
-                                        RcptDiffBuffer_GTT.CalcFields(Invoiced);
-                                        if RcptDiffBuffer_GTT.Invoiced then begin
-                                            RcptDiffBuffer_GTT."Create Cr. Memo" := "Create Cr. Memo";
-                                            RcptDiffBuffer_GTT.Modify();
+                                        TempRcptDiffBuffer_GTT.CalcFields(Invoiced);
+                                        if TempRcptDiffBuffer_GTT.Invoiced then begin
+                                            TempRcptDiffBuffer_GTT."Create Cr. Memo" := "Create Cr. Memo";
+                                            TempRcptDiffBuffer_GTT.Modify();
                                         end;
 
-                                        if xInvoiced_L <> RcptDiffBuffer_GTT.Invoiced then begin
-                                            RcptDiffBuffer_GTT.ModifyAll("Create Cr. Memo", false);
+                                        if xInvoiced_L <> TempRcptDiffBuffer_GTT.Invoiced then begin
+                                            TempRcptDiffBuffer_GTT.ModifyAll("Create Cr. Memo", false);
                                             Error(NotInvoicedLinesInOrderErr);
                                         end;
-                                        xInvoiced_L := RcptDiffBuffer_GTT.Invoiced;
-                                    until RcptDiffBuffer_GTT.Next() = 0;
+                                        xInvoiced_L := TempRcptDiffBuffer_GTT.Invoiced;
+                                    until TempRcptDiffBuffer_GTT.Next() = 0;
                                 end;
                             end;
                         end;
@@ -301,18 +301,18 @@ page 5407710 "Receipt Differences"
                                 RcptDifference_LT.TestField(Finished, false);
 
                             if "Item No." = '' then begin
-                                RcptDiffBuffer_GTT.Reset();
-                                RcptDiffBuffer_GTT.SetRange("Order No.", "Order No.");
-                                RcptDiffBuffer_GTT.SetFilter("Entry No.", '<>%1', "Entry No.");
-                                RcptDiffBuffer_GTT.SetRange("Create Cr. Memo", false);
-                                if RcptDiffBuffer_GTT.Find('-') then
+                                TempRcptDiffBuffer_GTT.Reset();
+                                TempRcptDiffBuffer_GTT.SetRange("Order No.", "Order No.");
+                                TempRcptDiffBuffer_GTT.SetFilter("Entry No.", '<>%1', "Entry No.");
+                                TempRcptDiffBuffer_GTT.SetRange("Create Cr. Memo", false);
+                                if TempRcptDiffBuffer_GTT.Find('-') then
                                     repeat
-                                        RcptDifference_LT.Get(RcptDiffBuffer_GTT."Diff. Entry No.");
+                                        RcptDifference_LT.Get(TempRcptDiffBuffer_GTT."Diff. Entry No.");
                                         if not RcptDifference_LT.Finished then begin
-                                            RcptDiffBuffer_GTT.Finished := Finished;
-                                            RcptDiffBuffer_GTT.Modify();
+                                            TempRcptDiffBuffer_GTT.Finished := Finished;
+                                            TempRcptDiffBuffer_GTT.Modify();
                                         end;
-                                    until RcptDiffBuffer_GTT.Next() = 0;
+                                    until TempRcptDiffBuffer_GTT.Next() = 0;
                             end;
                         end;
                     end;
@@ -394,7 +394,7 @@ page 5407710 "Receipt Differences"
     end;
 
     var
-        RcptDiffBuffer_GTT: Record "Receipt Difference Buffer" temporary;
+        TempRcptDiffBuffer_GTT: Record "Receipt Difference Buffer" temporary;
         RcptDiffBufferFilter_GT: Record "Receipt Difference Buffer";
         Item_GT: Record Item;
         FilterTokens_GC: Codeunit "Filter Tokens";
@@ -420,7 +420,7 @@ page 5407710 "Receipt Differences"
     begin
         SetShowFinished(ShowFinished_G);
         FillTempTable(Rec);
-        RcptDiffBuffer_GTT.Copy(Rec, true);
+        TempRcptDiffBuffer_GTT.Copy(Rec, true);
 
         CurrPage.Update(false);
     end;

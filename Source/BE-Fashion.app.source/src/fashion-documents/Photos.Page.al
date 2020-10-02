@@ -176,7 +176,7 @@ page 5079338 Photos
         /* USC...
         IF PictureManagement_GC.CheckDir(PDMSetup_LT."Photo Path") then begin
           MarkedOnly(true);
-          IF FIND('-') then begin
+          IF Find('-') then begin
             MaxC_L := Count();
             CurrC_L := 0;
             Window_L.OPEN(Text001_G);
@@ -194,12 +194,12 @@ page 5079338 Photos
           MarkedOnly(false);
           FILTERGROUP(2);
           SETRANGE(Path,'c:\');
-          IF FIND('-') THEN;
+          IF Find('-') THEN;
         
           SETRANGE(Path,UserSetup_GT."Photo Camera Path");
           SETRANGE("Is a file",TRUE);
           SETFILTER(Name,'%1|%2','@' + '*.jpg','@' + '*.jpeg');
-          IF FIND('-') THEN;
+          IF Find('-') THEN;
           FILTERGROUP(0);
         END ELSE
           Error(Text010_G,PDMSetup_LT."Photo Path");
@@ -243,7 +243,7 @@ page 5079338 Photos
           SETRANGE(Path,UserSetup_GT."Photo Camera Path");
           SETRANGE("Is a file",TRUE);
           SETFILTER(Name,'%1|%2','@' + '*.jpg','@' + '*.jpeg');
-          IF FIND('-') THEN;
+          IF Find('-') THEN;
           FILTERGROUP(0);
         end else begin
           CurrPage.Close();
@@ -260,7 +260,7 @@ page 5079338 Photos
             //           SETRANGE(Path,PDMSetup_GT."Photo Path");
             //           SETRANGE("Is a file",TRUE);
             //           SETFILTER(Name,'%1|%2','@' + ItemNo_G + '*.jpg','@' + ItemNo_G + '*.jpeg');
-            //           IF FIND('-') THEN;
+            //           IF Find('-') THEN;
             //           FILTERGROUP(0);
             //         end else begin
             //           CurrPage.Close();
@@ -276,7 +276,7 @@ page 5079338 Photos
             //               SETRANGE("Is a file",TRUE);
             //               SETFILTER(Name,'%1|%2','@_' + VendItemNo_G + '_' + OrderNo_G + '*.jpg',
             //                                      '@_' + VendItemNo_G + '_' + OrderNo_G + '*.jpeg');
-            //               IF FIND('-') THEN;
+            //               IF Find('-') THEN;
             //               FILTERGROUP(0);
             //             end else begin
             //               CurrPage.Close();

@@ -20,7 +20,7 @@ codeunit 5407787 T_7302_BinContent_EH
         WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
     begin
         // [general-whs]
-        WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec, Rec.FIELDNO("Variant Code"));
+        WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec, Rec.FieldNo("Variant Code"));
 
         // [cronus-object-functions]
         BinContentFunctions_LC.SetRegisteringDate(Rec, RunTrigger);

@@ -555,7 +555,7 @@ report 5079403 "Sales - Credit Memo FN"
                         AutoFormatExpression = "Sales Cr.Memo Line".GetCurrencyCode();
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    column(VATAmtLineVATAmtText; TempVATAmountLine.VATAmountText())
                     {
                     }
                     column(DocNo_SalesCrMemoLine; "Document No.")
@@ -594,10 +594,10 @@ report 5079403 "Sales - Credit Memo FN"
                     dataitem("Sales Shipment Buffer"; "Integer")
                     {
                         DataItemTableView = SORTING(Number);
-                        column(SalesShipmentBufferPostingDate; Format(SalesShipmentBuffer."Posting Date"))
+                        column(TempSalesShipmentBufferPostingDate; Format(TempSalesShipmentBuffer."Posting Date"))
                         {
                         }
-                        column(SalesShipmentBufferQuantity; SalesShipmentBuffer.Quantity)
+                        column(TempSalesShipmentBufferQuantity; TempSalesShipmentBuffer.Quantity)
                         {
                             DecimalPlaces = 0 : 5;
                         }
@@ -605,14 +605,14 @@ report 5079403 "Sales - Credit Memo FN"
                         trigger OnAfterGetRecord()
                         begin
                             if Number = 1 then
-                                SalesShipmentBuffer.Find('-')
+                                TempSalesShipmentBuffer.Find('-')
                             else
-                                SalesShipmentBuffer.Next();
+                                TempSalesShipmentBuffer.Next();
                         end;
 
                         trigger OnPreDataItem()
                         begin
-                            SetRange(Number, 1, SalesShipmentBuffer.Count());
+                            SetRange(Number, 1, TempSalesShipmentBuffer.Count());
                         end;
                     }
                     dataitem(DimensionLoop2; "Integer")
@@ -686,7 +686,7 @@ report 5079403 "Sales - Credit Memo FN"
                         NNC_TotalInvDiscAmount += "Inv. Discount Amount";
                         NNC_TotalAmount += Amount;
 
-                        SalesShipmentBuffer.DeleteAll();
+                        TempSalesShipmentBuffer.DeleteAll();
                         PostedReceiptDate := 0D;
                         if Quantity <> 0 then
                             PostedReceiptDate := FindPostedShipmentDate();
@@ -694,19 +694,19 @@ report 5079403 "Sales - Credit Memo FN"
                         if (Type = Type::"G/L Account") and (not ShowInternalInfo) then
                             "No." := '';
 
-                        VATAmountLine.Init();
-                        VATAmountLine."VAT Identifier" := "VAT Identifier";
-                        VATAmountLine."VAT Calculation Type" := "VAT Calculation Type";
-                        VATAmountLine."Tax Group Code" := "Tax Group Code";
-                        VATAmountLine."VAT %" := "VAT %";
-                        VATAmountLine."VAT Base" := Amount;
-                        VATAmountLine."Amount Including VAT" := "Amount Including VAT";
-                        VATAmountLine."Line Amount" := "Line Amount";
+                        TempVATAmountLine.Init();
+                        TempVATAmountLine."VAT Identifier" := "VAT Identifier";
+                        TempVATAmountLine."VAT Calculation Type" := "VAT Calculation Type";
+                        TempVATAmountLine."Tax Group Code" := "Tax Group Code";
+                        TempVATAmountLine."VAT %" := "VAT %";
+                        TempVATAmountLine."VAT Base" := Amount;
+                        TempVATAmountLine."Amount Including VAT" := "Amount Including VAT";
+                        TempVATAmountLine."Line Amount" := "Line Amount";
                         if "Allow Invoice Disc." then
-                            VATAmountLine."Inv. Disc. Base Amount" := "Line Amount";
-                        VATAmountLine."Invoice Discount Amount" := "Inv. Discount Amount";
-                        VATAmountLine."VAT Clause Code" := "VAT Clause Code";
-                        VATAmountLine.InsertLine();
+                            TempVATAmountLine."Inv. Disc. Base Amount" := "Line Amount";
+                        TempVATAmountLine."Invoice Discount Amount" := "Inv. Discount Amount";
+                        TempVATAmountLine."VAT Clause Code" := "VAT Clause Code";
+                        TempVATAmountLine.InsertLine();
 
                         // FN TB 01.07.14 ...
                         if SizesAssigned_LT.Get("Size Run", Size) then
@@ -741,9 +741,9 @@ report 5079403 "Sales - Credit Memo FN"
                             CurrReport.Break();
                         // ... FN TB 01.07.14
 
-                        VATAmountLine.DeleteAll();
-                        SalesShipmentBuffer.Reset();
-                        SalesShipmentBuffer.DeleteAll();
+                        TempVATAmountLine.DeleteAll();
+                        TempSalesShipmentBuffer.Reset();
+                        TempSalesShipmentBuffer.DeleteAll();
                         FirstValueEntryNo := 0;
                         MoreLines := Find('+');
                         while MoreLines and (Description = '') and ("No." = '') and (Quantity = 0) and (Amount = 0) do
@@ -1206,7 +1206,7 @@ report 5079403 "Sales - Credit Memo FN"
                         AutoFormatExpression = "Sales Cr.Memo Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(MatrixLine_VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    column(MatrixLine_VATAmtLineVATAmtText; TempVATAmountLine.VATAmountText())
                     {
                     }
                     column(MatrixLine_TotalAmountVAT; NNC_TotalAmountInclVat - NNC_TotalAmount)
@@ -1242,10 +1242,10 @@ report 5079403 "Sales - Credit Memo FN"
                         dataitem("Sales Shipment Buffer 2"; "Integer")
                         {
                             DataItemTableView = SORTING(Number);
-                            column(MatrixLine_SalesShpBufferPostingDate; Format(SalesShipmentBuffer."Posting Date"))
+                            column(MatrixLine_SalesShpBufferPostingDate; Format(TempSalesShipmentBuffer."Posting Date"))
                             {
                             }
-                            column(MatrixLine_SalesShpBufferQuantity; SalesShipmentBuffer.Quantity)
+                            column(MatrixLine_SalesShpBufferQuantity; TempSalesShipmentBuffer.Quantity)
                             {
                                 DecimalPlaces = 0 : 5;
                             }
@@ -1253,14 +1253,14 @@ report 5079403 "Sales - Credit Memo FN"
                             trigger OnAfterGetRecord()
                             begin
                                 if Number = 1 then
-                                    SalesShipmentBuffer.Find('-')
+                                    TempSalesShipmentBuffer.Find('-')
                                 else
-                                    SalesShipmentBuffer.Next();
+                                    TempSalesShipmentBuffer.Next();
                             end;
 
                             trigger OnPreDataItem()
                             begin
-                                SetRange(Number, 1, SalesShipmentBuffer.Count());
+                                SetRange(Number, 1, TempSalesShipmentBuffer.Count());
                             end;
                         }
                         dataitem(DimensionLoop3; "Integer")
@@ -1416,7 +1416,7 @@ report 5079403 "Sales - Credit Memo FN"
                             PrintNonItemLineCaptions_G := LastLineWasItemLine_L and not (TempPrintMatrixContainer_GTT.Type in [TempPrintMatrixContainer_GTT.Type::Item, TempPrintMatrixContainer_GTT.Type::" "]);
                         end;
 
-                        SalesShipmentBuffer.DeleteAll();
+                        TempSalesShipmentBuffer.DeleteAll();
                         if TempPrintMatrixContainer_GTT.Sum <> 0 then
                             PostedReceiptDate := FindPostedShipmentDateForMatrixLine(TempPrintMatrixContainer_GTT, TempPrintMatrixContainerEntry_GTT);
 
@@ -1448,7 +1448,7 @@ report 5079403 "Sales - Credit Memo FN"
                         PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 20.06.18
                         PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 20.06.18
 
-                        // Summen werden in Funktion CalcVATAmountLines gebildet. Aufruf im Header
+                        // Summen werden in Funktion CalcTempVATAmountLines gebildet. Aufruf im Header
                         // ... FN TB 01.07.14
 
                         ReportNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 28.03.15
@@ -1464,8 +1464,8 @@ report 5079403 "Sales - Credit Memo FN"
 
                         FirstValueEntryNo := 0;
 
-                        SalesShipmentBuffer.Reset();
-                        SalesShipmentBuffer.DeleteAll();
+                        TempSalesShipmentBuffer.Reset();
+                        TempSalesShipmentBuffer.DeleteAll();
                         TempPrintMatrixContainer_GTT.Reset();
                         SetRange(Number, 1, TempPrintMatrixContainer_GTT.Count());
                         // ... FN TB 01.07.14
@@ -1474,56 +1474,56 @@ report 5079403 "Sales - Credit Memo FN"
                 dataitem(VATCounter; "Integer")
                 {
                     DataItemTableView = SORTING(Number);
-                    column(VATAmtLineVATBase; VATAmountLine."VAT Base")
+                    column(VATAmtLineVATBase; TempVATAmountLine."VAT Base")
                     {
                         AutoFormatExpression = "Sales Cr.Memo Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATAmt; VATAmountLine."VAT Amount")
+                    column(VATAmtLineVATAmt; TempVATAmountLine."VAT Amount")
                     {
                         AutoFormatExpression = "Sales Cr.Memo Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineLineAmt; VATAmountLine."Line Amount")
+                    column(VATAmtLineLineAmt; TempVATAmountLine."Line Amount")
                     {
                         AutoFormatExpression = "Sales Cr.Memo Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineInvDiscBaseAmt; VATAmountLine."Inv. Disc. Base Amount")
+                    column(VATAmtLineInvDiscBaseAmt; TempVATAmountLine."Inv. Disc. Base Amount")
                     {
                         AutoFormatExpression = "Sales Cr.Memo Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineInvoiceDiscAmt; VATAmountLine."Invoice Discount Amount")
+                    column(VATAmtLineInvoiceDiscAmt; TempVATAmountLine."Invoice Discount Amount")
                     {
                         AutoFormatExpression = "Sales Cr.Memo Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVAT; VATAmountLine."VAT %")
+                    column(VATAmtLineVAT; TempVATAmountLine."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
-                    column(VATAmtLineVATIdentifier; VATAmountLine."VAT Identifier")
+                    column(VATAmtLineVATIdentifier; TempVATAmountLine."VAT Identifier")
                     {
                     }
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
+                        TempVATAmountLine.GetLine(Number);
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine.Count());
                     end;
                 }
                 dataitem(VATClauseEntryCounter; "Integer")
                 {
                     DataItemTableView = SORTING(Number);
-                    column(VATClauseVATIdentifier; VATAmountLine."VAT Identifier")
+                    column(VATClauseVATIdentifier; TempVATAmountLine."VAT Identifier")
                     {
                     }
-                    column(VATClauseCode; VATAmountLine."VAT Clause Code")
+                    column(VATClauseCode; TempVATAmountLine."VAT Clause Code")
                     {
                     }
                     column(VATClauseDescription; VATClause.Description)
@@ -1532,7 +1532,7 @@ report 5079403 "Sales - Credit Memo FN"
                     column(VATClauseDescription2; VATClause."Description 2")
                     {
                     }
-                    column(VATClauseAmount; VATAmountLine."VAT Amount")
+                    column(VATClauseAmount; TempVATAmountLine."VAT Amount")
                     {
                         AutoFormatExpression = "Sales Cr.Memo Header"."Currency Code";
                         AutoFormatType = 1;
@@ -1540,8 +1540,8 @@ report 5079403 "Sales - Credit Memo FN"
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
-                        if not VATClause.Get(VATAmountLine."VAT Clause Code") then
+                        TempVATAmountLine.GetLine(Number);
+                        if not VATClause.Get(TempVATAmountLine."VAT Clause Code") then
                             CurrReport.Skip();
                         VATClause.TranslateDescription("Sales Cr.Memo Header"."Language Code");
                     end;
@@ -1549,7 +1549,7 @@ report 5079403 "Sales - Credit Memo FN"
                     trigger OnPreDataItem()
                     begin
                         Clear(VATClause);
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine.Count());
                     end;
                 }
                 dataitem(VATCounterLCY; "Integer")
@@ -1569,23 +1569,23 @@ report 5079403 "Sales - Credit Memo FN"
                     {
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATPercentage; VATAmountLine."VAT %")
+                    column(VATAmtLineVATPercentage; TempVATAmountLine."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
-                    column(VATAmtLineVATIdr; VATAmountLine."VAT Identifier")
+                    column(VATAmtLineVATIdr; TempVATAmountLine."VAT Identifier")
                     {
                     }
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
+                        TempVATAmountLine.GetLine(Number);
                         VALVATBaseLCY :=
-                          VATAmountLine.GetBaseLCY(
+                          TempVATAmountLine.GetBaseLCY(
                             "Sales Cr.Memo Header"."Posting Date", "Sales Cr.Memo Header"."Currency Code",
                             "Sales Cr.Memo Header"."Currency Factor");
                         VALVATAmountLCY :=
-                          VATAmountLine.GetAmountLCY(
+                          TempVATAmountLine.GetAmountLCY(
                             "Sales Cr.Memo Header"."Posting Date", "Sales Cr.Memo Header"."Currency Code",
                             "Sales Cr.Memo Header"."Currency Factor");
                     end;
@@ -1600,7 +1600,7 @@ report 5079403 "Sales - Credit Memo FN"
                         then
                             CurrReport.Break();
 
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine.Count());
 
                         if GLSetup."LCY Code" = '' then
                             VALSpecLCYHeader := VatAmountSpecTxt + LocalCurrencyTxt
@@ -1733,21 +1733,21 @@ report 5079403 "Sales - Credit Memo FN"
                 //  //... FN CLI 15.03.18
                 // IF "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
-                //  TotalText := STRSUBSTNO(Text001,GLSetup."LCY Code");
-                //  TotalInclVATText := STRSUBSTNO(Text002,GLSetup."LCY Code");
-                //  TotalExclVATText := STRSUBSTNO(Text007,GLSetup."LCY Code");
+                //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
+                //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
+                //  TotalExclVATText := StrSubstNo(Text007,GLSetup."LCY Code");
                 //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 01.07.14
                 // end else begin
-                //  TotalText := STRSUBSTNO(Text001,"Currency Code");
-                //  TotalInclVATText := STRSUBSTNO(Text002,"Currency Code");
-                //  TotalExclVATText := STRSUBSTNO(Text007,"Currency Code");
+                //  TotalText := StrSubstNo(Text001,"Currency Code");
+                //  TotalInclVATText := StrSubstNo(Text002,"Currency Code");
+                //  TotalExclVATText := StrSubstNo(Text007,"Currency Code");
                 //  CurrencyCode_G := "Currency Code"; // FN TB 01.07.14
                 // end;
                 // FormatAddr.SalesCrMemoBillTo(CustAddr,"Sales Cr.Memo Header");
                 // IF "Applies-to Doc. No." = '' THEN
                 //  AppliedToText := ''
                 // ELSE
-                //  AppliedToText := STRSUBSTNO(Text003,"Applies-to Doc. Type","Applies-to Doc. No.");
+                //  AppliedToText := StrSubstNo(Text003,"Applies-to Doc. Type","Applies-to Doc. No.");
 
 
                 // FN TB 01.07.14 ... TODO: Matrix Container füllen, VAT Amount Lines füllen
@@ -1764,7 +1764,7 @@ report 5079403 "Sales - Credit Memo FN"
                                                                             , CompressSizes_G      //FN ROP 14.06.18
                                                                             , PrintReferenceSize_G //FN ROP 03.07.18
                                                                             );
-                    CalcVATAmountLines("Sales Cr.Memo Header", VATAmountLine);
+                    CalcTempVATAmountLines("Sales Cr.Memo Header", TempVATAmountLine);
                 end;
                 // ... FN TB 01.07.14
 
@@ -1961,11 +1961,11 @@ report 5079403 "Sales - Credit Memo FN"
         GLSetup: Record "General Ledger Setup";
         SalesPurchPerson: Record "Salesperson/Purchaser";
         CompanyInfo: Record "Company Information";
-        VATAmountLine: Record "VAT Amount Line" temporary;
+        TempVATAmountLine: Record "VAT Amount Line" temporary;
         VATClause: Record "VAT Clause";
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        SalesShipmentBuffer: Record "Sales Shipment Buffer" temporary;
+        TempSalesShipmentBuffer: Record "Sales Shipment Buffer" temporary;
         CurrExchRate: Record "Currency Exchange Rate";
         CompanyInfo1: Record "Company Information";
         CompanyInfo2: Record "Company Information";
@@ -2117,7 +2117,7 @@ report 5079403 "Sales - Credit Memo FN"
     procedure FindPostedShipmentDate(): Date
     var
         ReturnReceiptHeader: Record "Return Receipt Header";
-        SalesShipmentBuffer2: Record "Sales Shipment Buffer" temporary;
+        TempSalesShipmentBuffer2: Record "Sales Shipment Buffer" temporary;
     begin
         NextEntryNo := 1;
         if "Sales Cr.Memo Line"."Return Receipt No." <> '' then
@@ -2136,20 +2136,20 @@ report 5079403 "Sales - Credit Memo FN"
                 exit(0D);
         end;
 
-        SalesShipmentBuffer.Reset();
-        SalesShipmentBuffer.SetRange("Document No.", "Sales Cr.Memo Line"."Document No.");
-        SalesShipmentBuffer.SetRange("Line No.", "Sales Cr.Memo Line"."Line No.");
+        TempSalesShipmentBuffer.Reset();
+        TempSalesShipmentBuffer.SetRange("Document No.", "Sales Cr.Memo Line"."Document No.");
+        TempSalesShipmentBuffer.SetRange("Line No.", "Sales Cr.Memo Line"."Line No.");
 
-        if SalesShipmentBuffer.Find('-') then begin
-            SalesShipmentBuffer2 := SalesShipmentBuffer;
-            if SalesShipmentBuffer.Next() = 0 then begin
-                SalesShipmentBuffer.Get(SalesShipmentBuffer2."Document No.", SalesShipmentBuffer2."Line No.", SalesShipmentBuffer2."Entry No.");
-                SalesShipmentBuffer.Delete();
-                exit(SalesShipmentBuffer2."Posting Date");
+        if TempSalesShipmentBuffer.Find('-') then begin
+            TempSalesShipmentBuffer2 := TempSalesShipmentBuffer;
+            if TempSalesShipmentBuffer.Next() = 0 then begin
+                TempSalesShipmentBuffer.Get(TempSalesShipmentBuffer2."Document No.", TempSalesShipmentBuffer2."Line No.", TempSalesShipmentBuffer2."Entry No.");
+                TempSalesShipmentBuffer.Delete();
+                exit(TempSalesShipmentBuffer2."Posting Date");
             end;
-            SalesShipmentBuffer.CalcSums(Quantity);
-            if SalesShipmentBuffer.Quantity <> "Sales Cr.Memo Line".Quantity then begin
-                SalesShipmentBuffer.DeleteAll();
+            TempSalesShipmentBuffer.CalcSums(Quantity);
+            if TempSalesShipmentBuffer.Quantity <> "Sales Cr.Memo Line".Quantity then begin
+                TempSalesShipmentBuffer.DeleteAll();
                 exit("Sales Cr.Memo Header"."Posting Date");
             end;
         end else
@@ -2264,24 +2264,24 @@ report 5079403 "Sales - Credit Memo FN"
     [Scope('OnPrem')]
     procedure AddBufferEntry(SalesCrMemoLine: Record "Sales Cr.Memo Line"; QtyOnShipment: Decimal; PostingDate: Date)
     begin
-        SalesShipmentBuffer.SetRange("Document No.", SalesCrMemoLine."Document No.");
-        SalesShipmentBuffer.SetRange("Line No.", SalesCrMemoLine."Line No.");
-        SalesShipmentBuffer.SetRange("Posting Date", PostingDate);
-        if SalesShipmentBuffer.Find('-') then begin
-            SalesShipmentBuffer.Quantity := SalesShipmentBuffer.Quantity - QtyOnShipment;
-            SalesShipmentBuffer.Modify();
+        TempSalesShipmentBuffer.SetRange("Document No.", SalesCrMemoLine."Document No.");
+        TempSalesShipmentBuffer.SetRange("Line No.", SalesCrMemoLine."Line No.");
+        TempSalesShipmentBuffer.SetRange("Posting Date", PostingDate);
+        if TempSalesShipmentBuffer.Find('-') then begin
+            TempSalesShipmentBuffer.Quantity := TempSalesShipmentBuffer.Quantity - QtyOnShipment;
+            TempSalesShipmentBuffer.Modify();
             exit;
         end;
 
-        SalesShipmentBuffer.Init();
-        SalesShipmentBuffer."Document No." := SalesCrMemoLine."Document No.";
-        SalesShipmentBuffer."Line No." := SalesCrMemoLine."Line No.";
-        SalesShipmentBuffer."Entry No." := NextEntryNo;
-        SalesShipmentBuffer.Type := SalesCrMemoLine.Type;
-        SalesShipmentBuffer."No." := SalesCrMemoLine."No.";
-        SalesShipmentBuffer.Quantity := -QtyOnShipment;
-        SalesShipmentBuffer."Posting Date" := PostingDate;
-        SalesShipmentBuffer.Insert();
+        TempSalesShipmentBuffer.Init();
+        TempSalesShipmentBuffer."Document No." := SalesCrMemoLine."Document No.";
+        TempSalesShipmentBuffer."Line No." := SalesCrMemoLine."Line No.";
+        TempSalesShipmentBuffer."Entry No." := NextEntryNo;
+        TempSalesShipmentBuffer.Type := SalesCrMemoLine.Type;
+        TempSalesShipmentBuffer."No." := SalesCrMemoLine."No.";
+        TempSalesShipmentBuffer.Quantity := -QtyOnShipment;
+        TempSalesShipmentBuffer."Posting Date" := PostingDate;
+        TempSalesShipmentBuffer.Insert();
         NextEntryNo := NextEntryNo + 1
 
     end;
@@ -2346,13 +2346,13 @@ report 5079403 "Sales - Credit Memo FN"
         exit(SalesHeaderNoLbl);
     end;
 
-    local procedure CalcVATAmountLines(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var VATAmountLine_PT: Record "VAT Amount Line")
+    local procedure CalcTempVATAmountLines(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var TempVATAmountLine_PT: Record "VAT Amount Line")
     var
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
     begin
         // FN TB 01.07.14 ...
-        VATAmountLine_PT.Reset();
-        VATAmountLine_PT.DeleteAll();
+        TempVATAmountLine_PT.Reset();
+        TempVATAmountLine_PT.DeleteAll();
 
         NNC_TotalLineAmount := 0;
         NNC_TotalInvDiscAmount := 0;
@@ -2362,19 +2362,19 @@ report 5079403 "Sales - Credit Memo FN"
         SalesCrMemoLine_LT.SetRange(SalesCrMemoLine_LT."Document No.", SalesCrMemoHeader_PT."No.");
         if SalesCrMemoLine_LT.FindSet() then
             repeat
-                VATAmountLine.Init();
-                VATAmountLine."VAT Identifier" := SalesCrMemoLine_LT."VAT Identifier";
-                VATAmountLine."VAT Calculation Type" := SalesCrMemoLine_LT."VAT Calculation Type";
-                VATAmountLine."Tax Group Code" := SalesCrMemoLine_LT."Tax Group Code";
-                VATAmountLine."VAT %" := SalesCrMemoLine_LT."VAT %";
-                VATAmountLine."VAT Base" := SalesCrMemoLine_LT.Amount;
-                VATAmountLine."Amount Including VAT" := SalesCrMemoLine_LT."Amount Including VAT";
-                VATAmountLine."Line Amount" := SalesCrMemoLine_LT."Line Amount";
+                TempVATAmountLine.Init();
+                TempVATAmountLine."VAT Identifier" := SalesCrMemoLine_LT."VAT Identifier";
+                TempVATAmountLine."VAT Calculation Type" := SalesCrMemoLine_LT."VAT Calculation Type";
+                TempVATAmountLine."Tax Group Code" := SalesCrMemoLine_LT."Tax Group Code";
+                TempVATAmountLine."VAT %" := SalesCrMemoLine_LT."VAT %";
+                TempVATAmountLine."VAT Base" := SalesCrMemoLine_LT.Amount;
+                TempVATAmountLine."Amount Including VAT" := SalesCrMemoLine_LT."Amount Including VAT";
+                TempVATAmountLine."Line Amount" := SalesCrMemoLine_LT."Line Amount";
                 if SalesCrMemoLine_LT."Allow Invoice Disc." then
-                    VATAmountLine."Inv. Disc. Base Amount" := SalesCrMemoLine_LT."Line Amount";
-                VATAmountLine."Invoice Discount Amount" := SalesCrMemoLine_LT."Inv. Discount Amount";
-                VATAmountLine."VAT Clause Code" := SalesCrMemoLine_LT."VAT Clause Code";
-                VATAmountLine.InsertLine();
+                    TempVATAmountLine."Inv. Disc. Base Amount" := SalesCrMemoLine_LT."Line Amount";
+                TempVATAmountLine."Invoice Discount Amount" := SalesCrMemoLine_LT."Inv. Discount Amount";
+                TempVATAmountLine."VAT Clause Code" := SalesCrMemoLine_LT."VAT Clause Code";
+                TempVATAmountLine.InsertLine();
 
                 NNC_TotalLineAmount += SalesCrMemoLine_LT."Line Amount";
                 NNC_TotalInvDiscAmount -= SalesCrMemoLine_LT."Inv. Discount Amount";
@@ -2389,7 +2389,7 @@ report 5079403 "Sales - Credit Memo FN"
     procedure FindPostedShipmentDateForMatrixLine(var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry"): Date
     var
         ReturnReceiptHeader: Record "Return Receipt Header";
-        SalesShipmentBuffer2: Record "Sales Shipment Buffer" temporary;
+        TempSalesShipmentBuffer2: Record "Sales Shipment Buffer" temporary;
     begin
         // FN TB 01.07.14 ...
         NextEntryNo := 1;
@@ -2413,20 +2413,20 @@ report 5079403 "Sales - Credit Memo FN"
                 end;
             until PrintMatrixContainerEntry_PT.Next() = 0;
 
-        SalesShipmentBuffer.Reset();
-        SalesShipmentBuffer.SetRange("Document No.", "Sales Cr.Memo Line"."Document No.");
-        SalesShipmentBuffer.SetRange("Line No.", "Sales Cr.Memo Line"."Line No.");
+        TempSalesShipmentBuffer.Reset();
+        TempSalesShipmentBuffer.SetRange("Document No.", "Sales Cr.Memo Line"."Document No.");
+        TempSalesShipmentBuffer.SetRange("Line No.", "Sales Cr.Memo Line"."Line No.");
 
-        if SalesShipmentBuffer.Find('-') then begin
-            SalesShipmentBuffer2 := SalesShipmentBuffer;
-            if SalesShipmentBuffer.Next() = 0 then begin
-                SalesShipmentBuffer.Get(SalesShipmentBuffer2."Document No.", SalesShipmentBuffer2."Line No.", SalesShipmentBuffer2."Entry No.");
-                SalesShipmentBuffer.Delete();
-                exit(SalesShipmentBuffer2."Posting Date");
+        if TempSalesShipmentBuffer.Find('-') then begin
+            TempSalesShipmentBuffer2 := TempSalesShipmentBuffer;
+            if TempSalesShipmentBuffer.Next() = 0 then begin
+                TempSalesShipmentBuffer.Get(TempSalesShipmentBuffer2."Document No.", TempSalesShipmentBuffer2."Line No.", TempSalesShipmentBuffer2."Entry No.");
+                TempSalesShipmentBuffer.Delete();
+                exit(TempSalesShipmentBuffer2."Posting Date");
             end;
-            SalesShipmentBuffer.CalcSums(Quantity);
-            if SalesShipmentBuffer.Quantity <> "Sales Cr.Memo Line".Quantity then begin
-                SalesShipmentBuffer.DeleteAll();
+            TempSalesShipmentBuffer.CalcSums(Quantity);
+            if TempSalesShipmentBuffer.Quantity <> "Sales Cr.Memo Line".Quantity then begin
+                TempSalesShipmentBuffer.DeleteAll();
                 exit("Sales Cr.Memo Header"."Posting Date");
             end;
         end else

@@ -79,9 +79,9 @@ codeunit 5407545 "Webshop Release Mgt."
     procedure CheckItemPerWebshopChannel(WebshopItemSelectionItem_PT: Record "Webshop Item Selection"; SingleCall_P: Boolean)
     var
         WebshopItemSelectionVariant_LT: Record "Webshop Item Selection";
-        ItemError_LTT: Record Item temporary;
-        ItemVariantError_LTT: Record "Item Variant" temporary;
-        ColoursAssigned_LTT: Record "Colours Assigned" temporary;
+        TempItemError_LTT: Record Item temporary;
+        TempItemVariantError_LTT: Record "Item Variant" temporary;
+        TempColoursAssigned_LTT: Record "Colours Assigned" temporary;
         WebshopItemSelectionColour_LT: Record "Webshop Item Selection";
         Item_LT: Record Item;
         WebshopDailySalesPriceMgt_LC: Codeunit "Webshop Daily Sales Price Mgt.";
@@ -108,41 +108,41 @@ codeunit 5407545 "Webshop Release Mgt."
         ErrorExist_L := false;
 
         // Prüfung der Marke
-        CheckBrand(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, ItemError_LTT, ItemVariantError_LTT);
+        CheckBrand(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         // Prüfung der Saison
-        CheckSeason(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, ItemError_LTT, ItemVariantError_LTT);
+        CheckSeason(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         // Prüfung der Beschreibung
-        // CheckDescription(WebshopItemSelectionItem_PT,WebshopItemSelectionVariant_LT,ErrorExist_L,ItemError_LTT,ItemVariantError_LTT);
+        // CheckDescription(WebshopItemSelectionItem_PT,WebshopItemSelectionVariant_LT,ErrorExist_L,TempItemError_LTT,TempItemVariantError_LTT);
 
         // Prüfung Default Store Category
-        CheckAssignedWebshopCategory(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, ItemError_LTT, ItemVariantError_LTT);
+        CheckAssignedWebshopCategory(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         // Prüfung Meta-Titel
-        CheckMetaTitel(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, ItemError_LTT, ItemVariantError_LTT);
+        CheckMetaTitel(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         // Prüfung Kurzbeschreibung
-        CheckShortDescription(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, ItemError_LTT, ItemVariantError_LTT);
+        CheckShortDescription(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         // Prüfung Langbeschreibung
-        CheckLongDescription(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, ItemError_LTT, ItemVariantError_LTT);
+        CheckLongDescription(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         // Prüfung Preise
-        CheckSalesPrices(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, ItemError_LTT, ItemVariantError_LTT);
+        CheckSalesPrices(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         // Prüfung Bilder
-        CheckPicture(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, ItemError_LTT, ItemVariantError_LTT);
+        CheckPicture(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         // Prüfung Webshop-Farbschreibung
-        CheckWebshopColourDescription(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, ItemError_LTT, ItemVariantError_LTT);
+        CheckWebshopColourDescription(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         //Freigabe setzen
         WebshopItemSelectionVariant_LT.FindSet();
         repeat
             Clear(Modify_L);
-            if not ItemVariantError_LTT.Get(WebshopItemSelectionVariant_LT."Item No.", WebshopItemSelectionVariant_LT."Variant Code") then begin   // Variante hat keinen Fehler
-                                                                                                                                                   //Nur freigeben, wenn Freigabe nicht zurückgesetzt wurde
+            if not TempItemVariantError_LTT.Get(WebshopItemSelectionVariant_LT."Item No.", WebshopItemSelectionVariant_LT."Variant Code") then begin   // Variante hat keinen Fehler
+                                                                                                                                                       //Nur freigeben, wenn Freigabe nicht zurückgesetzt wurde
                 if (not WebshopItemSelectionVariant_LT."Manually Reset Released") and (WebshopItemSelectionVariant_LT."Release as from date" <= WorkDate()) then begin
                     if WebshopItemSelectionVariant_LT."First Released Date" = 0D then begin
                         WebshopItemSelectionVariant_LT."First Released Date" := WorkDate();
@@ -179,19 +179,19 @@ codeunit 5407545 "Webshop Release Mgt."
                 end;
             end;
 
-            if not ColoursAssigned_LTT.Get(WebshopItemSelectionVariant_LT."Item No.", WebshopItemSelectionVariant_LT.Colour) then begin
-                ColoursAssigned_LTT.Init();
-                ColoursAssigned_LTT."Item No." := WebshopItemSelectionVariant_LT."Item No.";
-                ColoursAssigned_LTT."Colour Code" := WebshopItemSelectionVariant_LT.Colour;
-                ColoursAssigned_LTT."NOS Starting Date" := WebshopItemSelectionVariant_LT."First Released Date";
-                ColoursAssigned_LTT.NOS := WebshopItemSelectionVariant_LT.Released;
-                ColoursAssigned_LTT.Insert();
+            if not TempColoursAssigned_LTT.Get(WebshopItemSelectionVariant_LT."Item No.", WebshopItemSelectionVariant_LT.Colour) then begin
+                TempColoursAssigned_LTT.Init();
+                TempColoursAssigned_LTT."Item No." := WebshopItemSelectionVariant_LT."Item No.";
+                TempColoursAssigned_LTT."Colour Code" := WebshopItemSelectionVariant_LT.Colour;
+                TempColoursAssigned_LTT."NOS Starting Date" := WebshopItemSelectionVariant_LT."First Released Date";
+                TempColoursAssigned_LTT.NOS := WebshopItemSelectionVariant_LT.Released;
+                TempColoursAssigned_LTT.Insert();
             end else begin
-                if WebshopItemSelectionVariant_LT."First Released Date" < ColoursAssigned_LTT."NOS Starting Date" then
-                    ColoursAssigned_LTT."NOS Starting Date" := WebshopItemSelectionVariant_LT."First Released Date";
+                if WebshopItemSelectionVariant_LT."First Released Date" < TempColoursAssigned_LTT."NOS Starting Date" then
+                    TempColoursAssigned_LTT."NOS Starting Date" := WebshopItemSelectionVariant_LT."First Released Date";
                 if WebshopItemSelectionVariant_LT.Released then
-                    ColoursAssigned_LTT.NOS := WebshopItemSelectionVariant_LT.Released;
-                ColoursAssigned_LTT.Modify();
+                    TempColoursAssigned_LTT.NOS := WebshopItemSelectionVariant_LT.Released;
+                TempColoursAssigned_LTT.Modify();
             end;
 
         until WebshopItemSelectionVariant_LT.Next() = 0;
@@ -206,20 +206,20 @@ codeunit 5407545 "Webshop Release Mgt."
         WebshopItemSelectionItem_PT."First Released Date" := 0D;
         WebshopItemSelectionItem_PT.Released := false;
 
-        if ColoursAssigned_LTT.FindSet() then
+        if TempColoursAssigned_LTT.FindSet() then
             repeat
-                WebshopItemSelectionColour_LT.Get(WebshopItemSelectionItem_PT."Webshop Channel Code", Database::"Colours Assigned", ColoursAssigned_LTT."Item No.", ColoursAssigned_LTT."Colour Code", '');
-                WebshopItemSelectionColour_LT."First Released Date" := ColoursAssigned_LTT."NOS Starting Date";
-                WebshopItemSelectionColour_LT.Released := ColoursAssigned_LTT.NOS;
+                WebshopItemSelectionColour_LT.Get(WebshopItemSelectionItem_PT."Webshop Channel Code", Database::"Colours Assigned", TempColoursAssigned_LTT."Item No.", TempColoursAssigned_LTT."Colour Code", '');
+                WebshopItemSelectionColour_LT."First Released Date" := TempColoursAssigned_LTT."NOS Starting Date";
+                WebshopItemSelectionColour_LT.Released := TempColoursAssigned_LTT.NOS;
                 WebshopItemSelectionColour_LT.Modify();
 
-                // BEDAV BE.Commerce 08.01.15  IF (WebshopItemSelectionItem_PT."First Released Date" = 0D) OR (ColoursAssigned_LTT."NOS Starting Date" < WebshopItemSelectionItem_PT."First Released Date") THEN
-                if (WebshopItemSelectionItem_PT."First Released Date" = 0D) or ((ColoursAssigned_LTT."NOS Starting Date" < WebshopItemSelectionItem_PT."First Released Date") and (ColoursAssigned_LTT."NOS Starting Date" <> 0D)) then
+                // BEDAV BE.Commerce 08.01.15  IF (WebshopItemSelectionItem_PT."First Released Date" = 0D) OR (TempColoursAssigned_LTT."NOS Starting Date" < WebshopItemSelectionItem_PT."First Released Date") THEN
+                if (WebshopItemSelectionItem_PT."First Released Date" = 0D) or ((TempColoursAssigned_LTT."NOS Starting Date" < WebshopItemSelectionItem_PT."First Released Date") and (TempColoursAssigned_LTT."NOS Starting Date" <> 0D)) then
                     // BEDAV BE.Commerce 08.01.
-                    WebshopItemSelectionItem_PT."First Released Date" := ColoursAssigned_LTT."NOS Starting Date";
-                if ColoursAssigned_LTT.NOS then
-                    WebshopItemSelectionItem_PT.Released := ColoursAssigned_LTT.NOS;
-            until ColoursAssigned_LTT.Next() = 0;
+                    WebshopItemSelectionItem_PT."First Released Date" := TempColoursAssigned_LTT."NOS Starting Date";
+                if TempColoursAssigned_LTT.NOS then
+                    WebshopItemSelectionItem_PT.Released := TempColoursAssigned_LTT.NOS;
+            until TempColoursAssigned_LTT.Next() = 0;
 
         WebshopItemSelectionItem_PT.Modify();
     end;
@@ -528,7 +528,7 @@ codeunit 5407545 "Webshop Release Mgt."
     procedure CheckSalesPrices(WebshopItemSelectionItem_PT: Record "Webshop Item Selection"; var WebshopItemSelectionVariant_PT: Record "Webshop Item Selection"; var ErrorExist_P: Boolean; var ItemError_PTT: Record Item temporary; var ItemVariantError_PTT: Record "Item Variant" temporary)
     var
         ItemEventJournal_LT: Record "Item Event Journal";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         ItemVariant_LT: Record "Item Variant";
         CustomerPriceGroup_LT: Record "Customer Price Group";
         WebshopPropertiesAssigned_LT: Record "Webshop Properties Assigned";
@@ -555,7 +555,7 @@ codeunit 5407545 "Webshop Release Mgt."
 
                     ItemVariant_LT.Get(WebshopItemSelectionVariant_PT."Item No.", WebshopItemSelectionVariant_PT."Variant Code");
                     Clear(SalesPriceCalcMgt_LC);
-                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT,
+                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
                                                           '',//Customer
                                                           WebshopItemSelectionVariant_PT."Item No.",
                                                           ItemVariant_LT,
@@ -564,8 +564,8 @@ codeunit 5407545 "Webshop Release Mgt."
                                                           CustomerPriceGroup_LT.Code,
                                                           WorkDate());
 
-                    if SalesLine_LTT."Unit Price" <= 0 then begin
-                        ErrorText_L := StrSubstNo(IsEmptyLbl, SalesLine_LTT.FieldCaption("Unit Price")) + StrSubstNo(PriceGroupLbl, CustomerPriceGroup_LT.Code);
+                    if TempSalesLine_LTT."Unit Price" <= 0 then begin
+                        ErrorText_L := StrSubstNo(IsEmptyLbl, TempSalesLine_LTT.FieldCaption("Unit Price")) + StrSubstNo(PriceGroupLbl, CustomerPriceGroup_LT.Code);
                         WebshopMgt_LC.CreateItemEventJournalEntry(ItemEventJournal_LT,
                                                                   Item_LT."No.",
                                                                   2,                    // Source Type 2 = Variante
@@ -599,7 +599,7 @@ codeunit 5407545 "Webshop Release Mgt."
     var
         Item_LT: Record Item;
         ItemEventJournal_LT: Record "Item Event Journal";
-        ColoursAssigned_LLT: Record "Colours Assigned" temporary;
+        TempColoursAssigned_LTT: Record "Colours Assigned" temporary;
         FashionDocument_LT: Record "Fashion Document";
         WebshopItemSelectionVariant_LT: Record "Webshop Item Selection";
         WebshopPropertiesAssigned_LT: Record "Webshop Properties Assigned";
@@ -610,11 +610,11 @@ codeunit 5407545 "Webshop Release Mgt."
         // Alle Farben der Webshop-Varianten
         WebshopItemSelectionVariant_PT.FindSet();
         repeat
-            if not ColoursAssigned_LLT.Get(WebshopItemSelectionVariant_PT."Item No.", WebshopItemSelectionVariant_PT.Colour) then begin
-                ColoursAssigned_LLT.Init();
-                ColoursAssigned_LLT."Item No." := WebshopItemSelectionVariant_PT."Item No.";
-                ColoursAssigned_LLT."Colour Code" := WebshopItemSelectionVariant_PT.Colour;
-                ColoursAssigned_LLT.Insert();
+            if not TempColoursAssigned_LTT.Get(WebshopItemSelectionVariant_PT."Item No.", WebshopItemSelectionVariant_PT.Colour) then begin
+                TempColoursAssigned_LTT.Init();
+                TempColoursAssigned_LTT."Item No." := WebshopItemSelectionVariant_PT."Item No.";
+                TempColoursAssigned_LTT."Colour Code" := WebshopItemSelectionVariant_PT.Colour;
+                TempColoursAssigned_LTT.Insert();
             end;
         until WebshopItemSelectionVariant_PT.Next() = 0;
 
@@ -626,20 +626,20 @@ codeunit 5407545 "Webshop Release Mgt."
         if WebshopPropertiesAssigned_LT.FindSet() then    // für alle dem Kanal zugeordneten Dateianhangstypen
             repeat
 
-                if ColoursAssigned_LLT.FindSet() then
+                if TempColoursAssigned_LTT.FindSet() then
                     repeat
                         FashionDocument_LT.Reset();
                         FashionDocument_LT.SetCurrentKey("Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Source Table");  // beterna CLI 05.11.2018 #1062
                         FashionDocument_LT.SetRange("Source Table", Database::"Colours Assigned");
-                        FashionDocument_LT.SetRange("Source Field 1", ColoursAssigned_LLT."Item No.");
-                        FashionDocument_LT.SetRange("Source Field 2", ColoursAssigned_LLT."Colour Code");
+                        FashionDocument_LT.SetRange("Source Field 1", TempColoursAssigned_LTT."Item No.");
+                        FashionDocument_LT.SetRange("Source Field 2", TempColoursAssigned_LTT."Colour Code");
                         FashionDocument_LT.SetRange("Attachment Type", WebshopPropertiesAssigned_LT."Destination Code 1");
                         if FashionDocument_LT.IsEmpty() then begin
                             ErrorText_L := StrSubstNo(IsEmptyLbl, FashionDocument_LT.TableCaption() + ' Bild für Dateianhangstyp ' + WebshopPropertiesAssigned_LT."Destination Code 1");
                             WebshopMgt_LC.CreateItemEventJournalEntry(ItemEventJournal_LT,
-                                                                      ColoursAssigned_LLT."Item No.",
+                                                                      TempColoursAssigned_LTT."Item No.",
                                                                       1,                                  // Source Type 1 = Farbe
-                                                                      ColoursAssigned_LLT."Colour Code",  // Source No.
+                                                                      TempColoursAssigned_LTT."Colour Code",  // Source No.
                                                                       ErrorText_L,
                                                                       Database::Attachment,
                                                                       WebshopItemSelectionItem_PT."Webshop Channel Code",
@@ -650,8 +650,8 @@ codeunit 5407545 "Webshop Release Mgt."
                             Clear(WebshopItemSelectionVariant_LT);
                             WebshopItemSelectionVariant_LT.SetRange("Webshop Channel Code", WebshopItemSelectionItem_PT."Webshop Channel Code");
                             WebshopItemSelectionVariant_LT.SetRange("Source Type", Database::"Item Variant");
-                            WebshopItemSelectionVariant_LT.SetRange("Source Code 1", ColoursAssigned_LLT."Item No.");
-                            WebshopItemSelectionVariant_LT.SetRange(Colour, ColoursAssigned_LLT."Colour Code");
+                            WebshopItemSelectionVariant_LT.SetRange("Source Code 1", TempColoursAssigned_LTT."Item No.");
+                            WebshopItemSelectionVariant_LT.SetRange(Colour, TempColoursAssigned_LTT."Colour Code");
                             WebshopItemSelectionVariant_LT.SetRange("Webshop Item", true);    // nur Webshop-Varianten prüfen
 
                             if WebshopItemSelectionVariant_LT.FindSet() then
@@ -668,7 +668,7 @@ codeunit 5407545 "Webshop Release Mgt."
                                 ItemError_PTT.Insert();
                             end;
                         end;
-                    until ColoursAssigned_LLT.Next() = 0;
+                    until TempColoursAssigned_LTT.Next() = 0;
 
             until WebshopPropertiesAssigned_LT.Next() = 0;
     end;
@@ -678,7 +678,7 @@ codeunit 5407545 "Webshop Release Mgt."
     var
         Item_LT: Record Item;
         ItemEventJournal_LT: Record "Item Event Journal";
-        ColoursAssigned_LLT: Record "Colours Assigned" temporary;
+        TempColoursAssigned_LTT: Record "Colours Assigned" temporary;
         ColoursAssigned_LT: Record "Colours Assigned";
         WebshopItemSelectionVariant_LT: Record "Webshop Item Selection";
         WebshopPropertiesAssigned_LT: Record "Webshop Properties Assigned";
@@ -691,11 +691,11 @@ codeunit 5407545 "Webshop Release Mgt."
         // Alle Farben der Webshop-Varianten
         WebshopItemSelectionVariant_PT.FindSet();
         repeat
-            if not ColoursAssigned_LLT.Get(WebshopItemSelectionVariant_PT."Item No.", WebshopItemSelectionVariant_PT.Colour) then begin
-                ColoursAssigned_LLT.Init();
-                ColoursAssigned_LLT."Item No." := WebshopItemSelectionVariant_PT."Item No.";
-                ColoursAssigned_LLT."Colour Code" := WebshopItemSelectionVariant_PT.Colour;
-                ColoursAssigned_LLT.Insert();
+            if not TempColoursAssigned_LTT.Get(WebshopItemSelectionVariant_PT."Item No.", WebshopItemSelectionVariant_PT.Colour) then begin
+                TempColoursAssigned_LTT.Init();
+                TempColoursAssigned_LTT."Item No." := WebshopItemSelectionVariant_PT."Item No.";
+                TempColoursAssigned_LTT."Colour Code" := WebshopItemSelectionVariant_PT.Colour;
+                TempColoursAssigned_LTT.Insert();
             end;
         until WebshopItemSelectionVariant_PT.Next() = 0;
 
@@ -708,9 +708,9 @@ codeunit 5407545 "Webshop Release Mgt."
         if WebshopPropertiesAssigned_LT.FindSet() then
             repeat
 
-                if ColoursAssigned_LLT.FindSet() then
+                if TempColoursAssigned_LTT.FindSet() then
                     repeat
-                        ColoursAssigned_LT.Get(ColoursAssigned_LLT."Item No.", ColoursAssigned_LLT."Colour Code");
+                        ColoursAssigned_LT.Get(TempColoursAssigned_LTT."Item No.", TempColoursAssigned_LTT."Colour Code");
                         if WebshopTextMgt_LC.GetWebshopDescription(Database::"Colours Assigned",
                                                                    ColoursAssigned_LT."Item No.",
                                                                    ColoursAssigned_LT."Colour Code",
@@ -720,9 +720,9 @@ codeunit 5407545 "Webshop Release Mgt."
 
                             ErrorText_L := StrSubstNo(IsEmptyLbl, WebshopDescriptionLbl + ' Farbe');
                             WebshopMgt_LC.CreateItemEventJournalEntry(ItemEventJournal_LT,
-                                                                      ColoursAssigned_LLT."Item No.",
+                                                                      TempColoursAssigned_LTT."Item No.",
                                                                       1,                                  // Source Type 1 = Farbe
-                                                                      ColoursAssigned_LLT."Colour Code",  // Source No.
+                                                                      TempColoursAssigned_LTT."Colour Code",  // Source No.
                                                                       ErrorText_L,
                                                                       Database::"Colours Assigned",
                                                                       WebshopItemSelectionItem_PT."Webshop Channel Code",
@@ -733,8 +733,8 @@ codeunit 5407545 "Webshop Release Mgt."
                             Clear(WebshopItemSelectionVariant_LT);
                             WebshopItemSelectionVariant_LT.SetRange("Webshop Channel Code", WebshopItemSelectionItem_PT."Webshop Channel Code");
                             WebshopItemSelectionVariant_LT.SetRange("Source Type", Database::"Item Variant");
-                            WebshopItemSelectionVariant_LT.SetRange("Source Code 1", ColoursAssigned_LLT."Item No.");
-                            WebshopItemSelectionVariant_LT.SetRange(Colour, ColoursAssigned_LLT."Colour Code");
+                            WebshopItemSelectionVariant_LT.SetRange("Source Code 1", TempColoursAssigned_LTT."Item No.");
+                            WebshopItemSelectionVariant_LT.SetRange(Colour, TempColoursAssigned_LTT."Colour Code");
                             WebshopItemSelectionVariant_LT.SetRange("Webshop Item", true);    // nur Webshop-Varianten prüfen
 
                             if WebshopItemSelectionVariant_LT.FindSet() then
@@ -752,7 +752,7 @@ codeunit 5407545 "Webshop Release Mgt."
                                 ItemError_PTT.Insert();
                             end;
                         end;
-                    until ColoursAssigned_LLT.Next() = 0;
+                    until TempColoursAssigned_LTT.Next() = 0;
             until WebshopPropertiesAssigned_LT.Next() = 0;
     end;
 

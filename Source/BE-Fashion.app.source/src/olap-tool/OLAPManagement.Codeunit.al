@@ -382,14 +382,14 @@ codeunit 5407609 "OLAP - Management"
         //  ODBCConnection_L.CommandTimeout := OLAPSetup_LT."Command Timeout";
         //  ODBCConnection_L.Open(ConnectionString_L,OLAPSetup_LT."OLEDB User",OLAPSetup_LT."OLEDB PW");
 
-        //  COMMIT;
-        //  ODBCConnection_L.Execute(STRSUBSTNO('EXEC bv_BI_Testtool ''%1'',''%2''',COMPANYNAME,BITestToolParameter_PT."Request ID"));
+        //  Commit();
+        //  ODBCConnection_L.Execute(StrSubstNo('EXEC bv_BI_Testtool ''%1'',''%2''',COMPANYNAME,BITestToolParameter_PT."Request ID"));
 
         //  //Verbindung beenden
         //  ODBCConnection_L.Close();
 
         //  //Sperren aufheben
-        //  COMMIT;
+        //  Commit();
         //end;
 
         BITestToolParameter_PT.Processed := true;

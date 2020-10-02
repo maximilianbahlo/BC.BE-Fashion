@@ -302,7 +302,7 @@ codeunit 5079203 "Advice Mgt."
         ItemJournalLine_LT: Record "Item Journal Line";
         WhseReceiptLine_LT: Record "Warehouse Receipt Line";
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        TrackingSpecificationTemp_LTT: Record "Tracking Specification" temporary;
+        TempTrackingSpecificationTemp_LTT: Record "Tracking Specification" temporary;
         WhseReceiptHeader_LT: Record "Warehouse Receipt Header";
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         CheckAdviceLineOverShip_LT: Record "Advice Line";
@@ -448,7 +448,7 @@ codeunit 5079203 "Advice Mgt."
                     WhseReceiptLine_LT.FindFirst();
 
                     WhsePostReceipt_LC.CreatePostedRcptLine(WhseReceiptLine_LT, PostedWhseReceiptHeader_LT, PostedWhseReceiptLine_LT,
-                      TrackingSpecificationTemp_LTT);
+                      TempTrackingSpecificationTemp_LTT);
                 end;
 
             until AdviceLine_LT.Next() = 0;
@@ -790,10 +790,10 @@ codeunit 5079203 "Advice Mgt."
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-        PurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
+        TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
         IsHandled: Boolean;
-        CancelAdviceQst: Label 'Would you like to canceled the completly Advice\Continue?';
-        CancelledByUserErr: Label 'Canceled by User.';
+        CancelAdviceQst: Label 'Would you like to cancel the completed Advice\Continue?';
+        CancelledByUserErr: Label 'Cancelled by User.';
     begin
         IsHandled := false;
         OnBeforeUndoReceiptFromAdvice(AdviceHeader_PT, IsHandled);
@@ -804,9 +804,8 @@ codeunit 5079203 "Advice Mgt."
         if not Confirm(CancelAdviceQst) then
             Error(CancelledByUserErr);
 
-
-        PurchRcptHeader_LTT.Reset();
-        PurchRcptHeader_LTT.DeleteAll();
+        TempPurchRcptHeader_LTT.Reset();
+        TempPurchRcptHeader_LTT.DeleteAll();
 
         //Geb. WE sammeln, welche betroffen sind.
         PostedWhseReceiptHeader_LT.Reset();
@@ -818,10 +817,10 @@ codeunit 5079203 "Advice Mgt."
             PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseReceiptHeader_LT."No.");
             PostedWhseReceiptLine_LT.FindSet();
             repeat
-                if not PurchRcptHeader_LTT.Get(PostedWhseReceiptLine_LT."Posted Source No.") then begin
-                    PurchRcptHeader_LTT.Init();
-                    PurchRcptHeader_LTT."No." := PostedWhseReceiptLine_LT."Posted Source No.";
-                    PurchRcptHeader_LTT.Insert();
+                if not TempPurchRcptHeader_LTT.Get(PostedWhseReceiptLine_LT."Posted Source No.") then begin
+                    TempPurchRcptHeader_LTT.Init();
+                    TempPurchRcptHeader_LTT."No." := PostedWhseReceiptLine_LT."Posted Source No.";
+                    TempPurchRcptHeader_LTT.Insert();
                 end;
             until PostedWhseReceiptLine_LT.Next() = 0;
             PostedWhseReceiptHeader_LT.Canceled := true;
@@ -831,12 +830,12 @@ codeunit 5079203 "Advice Mgt."
         CancelAdvice(AdviceHeader_PT."No.");
 
         //Lieferung stornieren
-        PurchRcptHeader_LTT.Reset();
-        PurchRcptHeader_LTT.FindSet();
+        TempPurchRcptHeader_LTT.Reset();
+        TempPurchRcptHeader_LTT.FindSet();
         repeat
-            PurchRcptHeader_LT.Get(PurchRcptHeader_LTT."No.");
+            PurchRcptHeader_LT.Get(TempPurchRcptHeader_LTT."No.");
             UndoCompleteReceipt(PurchRcptHeader_LT);
-        until PurchRcptHeader_LTT.Next() = 0;
+        until TempPurchRcptHeader_LTT.Next() = 0;
 
         OnAfterUndoReceiptFromAdvice(AdviceHeader_PT);
     end;
@@ -1158,7 +1157,7 @@ codeunit 5079203 "Advice Mgt."
     procedure UpdateOrderTypeAdvHeader(var AdvHeader_PT: Record "Advice Header")
     var
         AdvLine_LT: Record "Advice Line";
-        OrderType_LTT: Record "Order Type" temporary;
+        TempOrderType_LTT: Record "Order Type" temporary;
     begin
         AdvHeader_PT."Order Type (variable)" := '';
 
@@ -1166,11 +1165,11 @@ codeunit 5079203 "Advice Mgt."
         AdvLine_LT.SetRange("Document No.", AdvHeader_PT."No.");
         if AdvLine_LT.Find('-') then
             repeat
-                if not OrderType_LTT.Get(OrderType_LTT.Type::Purchase, AdvLine_LT."Order Type (variable)") then begin
-                    OrderType_LTT.Init();
-                    OrderType_LTT.Type := OrderType_LTT.Type::Purchase;
-                    OrderType_LTT.Code := AdvLine_LT."Order Type (variable)";
-                    OrderType_LTT.Insert();
+                if not TempOrderType_LTT.Get(TempOrderType_LTT.Type::Purchase, AdvLine_LT."Order Type (variable)") then begin
+                    TempOrderType_LTT.Init();
+                    TempOrderType_LTT.Type := TempOrderType_LTT.Type::Purchase;
+                    TempOrderType_LTT.Code := AdvLine_LT."Order Type (variable)";
+                    TempOrderType_LTT.Insert();
 
                     if AdvHeader_PT."Order Type (variable)" = '' then
                         AdvHeader_PT."Order Type (variable)" := AdvLine_LT."Order Type (variable)"

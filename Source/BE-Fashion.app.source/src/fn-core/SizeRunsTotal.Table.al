@@ -36,12 +36,12 @@ table 5079205 "Size Runs Total"
             trigger OnValidate()
             var
                 SizeRunGroup_LT: Record "Size Run Group";
-                SizesAssignedTemp_LTT: Record "Sizes Assigned" temporary;
+                TempSizesAssigned_LTT: Record "Sizes Assigned" temporary;
             begin
                 if "Size Run Group" <> '' then begin
                     SizeRunGroup_LT.Get("Size Run Group");
-                    SizeRunGroup_LT.CreateSizesAssignedComp(SizesAssignedTemp_LTT, Code);
-                    SizeRunGroup_LT.CheckSizeRunGroup(SizeRunGroup_LT, SizesAssignedTemp_LTT);
+                    SizeRunGroup_LT.CreateSizesAssignedComp(TempSizesAssigned_LTT, Code);
+                    SizeRunGroup_LT.CheckSizeRunGroup(SizeRunGroup_LT, TempSizesAssigned_LTT);
                 end;
             end;
         }

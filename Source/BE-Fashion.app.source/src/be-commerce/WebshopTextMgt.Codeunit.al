@@ -14,7 +14,7 @@ codeunit 5407544 "Webshop Text Mgt."
     procedure EditText(Item_PT: Record Item; ColourCode_P: Code[35]; LanguageCode_P: Code[10]; Type_P: Integer; WebshopChannel_P: Code[20]): Boolean
     var
         TableTranslation_LT: Record "Table Translation";
-        TableTranslation_LTT: Record "Table Translation" temporary;
+        TempTableTranslation_LTT: Record "Table Translation" temporary;
         WebshopChannel_LT: Record "Webshop Channel";
         BLOBTextEditMgt_LC: Codeunit "BLOB TextEdit Mgt.";
         RecRef_LRR: RecordRef;
@@ -33,45 +33,45 @@ codeunit 5407544 "Webshop Text Mgt."
         ConfirmExtTypeConversion_L := WebshopChannel_LT."Confirm Ext.Type Conversion";
 
         // Text editieren
-        TableTranslation_LTT.Reset();
-        TableTranslation_LTT.DeleteAll();
+        TempTableTranslation_LTT.Reset();
+        TempTableTranslation_LTT.DeleteAll();
 
-        Clear(TableTranslation_LTT);
+        Clear(TempTableTranslation_LTT);
         if GetText(Item_PT, ColourCode_P, LanguageCode_P, Type_P, WebshopChannel_P, TableTranslation_LT) then begin
             TextExists_L := true;
             TableTranslation_LT.CalcFields("Formatted Text");
-            TableTranslation_LTT := TableTranslation_LT;
-            TableTranslation_LTT.Insert();
+            TempTableTranslation_LTT := TableTranslation_LT;
+            TempTableTranslation_LTT.Insert();
         end else begin
             TextExists_L := false;
-            TableTranslation_LTT.Init();
-            TableTranslation_LTT."Table ID" := Database::Item;
-            TableTranslation_LTT.Code := WebshopChannel_P;
-            TableTranslation_LTT."Code 2" := Item_PT."No.";
-            TableTranslation_LTT."Code 3" := ColourCode_P;
-            TableTranslation_LTT."Language Code" := LanguageCode_P;
-            TableTranslation_LTT."Line Type" := Type_P;
-            TableTranslation_LTT.Insert();
+            TempTableTranslation_LTT.Init();
+            TempTableTranslation_LTT."Table ID" := Database::Item;
+            TempTableTranslation_LTT.Code := WebshopChannel_P;
+            TempTableTranslation_LTT."Code 2" := Item_PT."No.";
+            TempTableTranslation_LTT."Code 3" := ColourCode_P;
+            TempTableTranslation_LTT."Language Code" := LanguageCode_P;
+            TempTableTranslation_LTT."Line Type" := Type_P;
+            TempTableTranslation_LTT.Insert();
         end;
 
-        RecRef_LRR.GetTable(TableTranslation_LTT);
-        if (not BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR, TableTranslation_LTT.FieldNo("Formatted Text"), false, false, UseInternalEditor_L, Caption_L, ConfirmExtTypeConversion_L))
+        RecRef_LRR.GetTable(TempTableTranslation_LTT);
+        if (not BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR, TempTableTranslation_LTT.FieldNo("Formatted Text"), false, false, UseInternalEditor_L, Caption_L, ConfirmExtTypeConversion_L))
         and not BLOBTextEditMgt_LC.IsEmptyBLOBText() then
-            //IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),false,false,UseInternalEditor_L,Caption_L)) AND NOT BLOBTextEditMgt_LC.IsEmptyBLOBText() then begin
+            //IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),false,false,UseInternalEditor_L,Caption_L)) AND NOT BLOBTextEditMgt_LC.IsEmptyBLOBText() then begin
             exit(false); // keine Änderung
 
-        RecRef_LRR.SetTable(TableTranslation_LTT);
+        RecRef_LRR.SetTable(TempTableTranslation_LTT);
         if BLOBTextEditMgt_LC.IsEmptyBLOBText() then
             // bei leerem Text kann der Datensatz gelöscht werden
             if TextExists_L then
                 TableTranslation_LT.Delete(true)
             else
                 if TextExists_L then begin
-                    TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+                    TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
                     TableTranslation_LT.Modify(true);
                 end else begin
                     FindOrCreateText(Item_PT, ColourCode_P, LanguageCode_P, Type_P, WebshopChannel_P, TableTranslation_LT);
-                    TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+                    TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
                     //Nicht Notwending, da in FindorCreate ExtendedTextLine_LT."Colour Code" := ExtendedTextLine_LTT."Colour Code";
                     TableTranslation_LT.Modify(true);
                 end;
@@ -80,14 +80,14 @@ codeunit 5407544 "Webshop Text Mgt."
         /*
         IF UseInternalEditor_L then begin
           // nicht formatierter Langtext ...
-          BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE);
+          BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),FALSE);
           CurrentBigText_L := BigText_L;//Ursprungstextmerken!
           if not DotNetDialogFunctions_LC.BigTextDialog(false,80,BigText_L) then begin
             exit(false);
           end;
         
-          BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),BigText_L,false,FALSE);
-          RecRef_LRR.SETTABLE(TableTranslation_LTT);
+          BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),BigText_L,false,FALSE);
+          RecRef_LRR.SETTABLE(TempTableTranslation_LTT);
         
           // nun nur noch hier für intnernen Editor
           IF BigText_L.Length() = 0 then begin
@@ -98,11 +98,11 @@ codeunit 5407544 "Webshop Text Mgt."
           end else begin
             if not BLOBTextEditMgt_LC.CompareBigText(BigText_L,CurrentBigText_L) then begin
               IF TextExists_L then begin
-                TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+                TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
                 TableTranslation_LT.Modify(true);
               end else begin
                 FindOrCreateText(Item_PT,ColourCode_P,LanguageCode_P,Type_P,WebshopChannel_P,TableTranslation_LT);
-                TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+                TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
                 //Nicht Notwending, da in FindorCreate ExtendedTextLine_LT."Colour Code" := ExtendedTextLine_LTT."Colour Code";
                 TableTranslation_LT.Modify(true);
               end;
@@ -115,11 +115,11 @@ codeunit 5407544 "Webshop Text Mgt."
         end else begin
         
           // test HTML Editor
-          IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),false,false,FALSE)) AND
+          IF (NOT BLOBTextEditMgt_LC.EditBLOB(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),false,false,FALSE)) AND
              (NOT BLOBTextEditMgt_LC.IsEmptyBLOBText) then begin
             exit(false); // keine Änderung
           end;
-          RecRef_LRR.SETTABLE(TableTranslation_LTT);
+          RecRef_LRR.SETTABLE(TempTableTranslation_LTT);
           IF BLOBTextEditMgt_LC.IsEmptyBLOBText() then begin
         
             // bei leerem Text kann der Datensatz gelöscht werden
@@ -128,11 +128,11 @@ codeunit 5407544 "Webshop Text Mgt."
             end;
           end else begin
             IF TextExists_L then begin
-              TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+              TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
               TableTranslation_LT.Modify(true);
             end else begin
               FindOrCreateText(Item_PT,ColourCode_P,LanguageCode_P,Type_P,WebshopChannel_P,TableTranslation_LT);
-              TableTranslation_LT."Formatted Text" := TableTranslation_LTT."Formatted Text";
+              TableTranslation_LT."Formatted Text" := TempTableTranslation_LTT."Formatted Text";
               //Nicht Notwending, da in FindorCreate ExtendedTextLine_LT."Colour Code" := ExtendedTextLine_LTT."Colour Code";
               TableTranslation_LT.Modify(true);
             end;
@@ -145,7 +145,7 @@ codeunit 5407544 "Webshop Text Mgt."
           // formatierter RTF-Text - kann von Webshop jedoch wahrscheinlichen interpretiert werden ...
         
           //Rückgabewert in NAV ist dann nicht mehr interpretierbar!!!
-          TableTranslation_LTT."Formatted Text".CREATEINSTREAM(InStream);
+          TempTableTranslation_LTT."Formatted Text".CREATEINSTREAM(InStream);
           Clear(TempBlob2_LTT);
           TempBlob2_LTT.Blob.CREATEOUTSTREAM(OutStream);
           Clear(TempBlob_LTT);
@@ -156,12 +156,12 @@ codeunit 5407544 "Webshop Text Mgt."
             TempBlob2_LTT.Blob.CREATEINSTREAM(InStream);
             if not InStream.EOS then begin
               // hier sind evtl. direkte Zuweisungen der Blobs möglich    ExtendedTextLine_LTT."Formatted Text" := TempBlob2_LTT.Blob
-              TableTranslation_LTT."Formatted Text".CREATEOUTSTREAM(OutStream);
+              TempTableTranslation_LTT."Formatted Text".CREATEOUTSTREAM(OutStream);
               COPYSTREAM(OutStream,InStream);
         
-              BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),FALSE);
-              //BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TableTranslation_LTT.FIELDNO("Formatted Text"),BigText_L,false,FALSE);
-              //RecRef_LRR.SETTABLE(TableTranslation_LTT);
+              BLOBTextEditMgt_LC.BLOBtoText(BigText_L,RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),FALSE);
+              //BLOBTextEditMgt_LC.TextToBlob(RecRef_LRR,TempTableTranslation_LTT.FieldNo("Formatted Text"),BigText_L,false,FALSE);
+              //RecRef_LRR.SETTABLE(TempTableTranslation_LTT);
         
             end;
           end;

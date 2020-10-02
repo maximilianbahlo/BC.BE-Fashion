@@ -41,14 +41,14 @@ codeunit 5407549 "Webshop Availability Mgt."
     procedure CalcSingleWebshopItemAvailability(Item_PT: Record Item; CalcSingleItem_P: Boolean; CalcFromNAS_P: Boolean; VariantCode_P: Code[10])
     var
         WebshopChannel_LT: Record "Webshop Channel";
-        WebshopAvailability_LTT: Record "Webshop Availability" temporary;
+        TempWebshopAvailability_LTT: Record "Webshop Availability" temporary;
         WebshopAvailability_LT: Record "Webshop Availability";
     begin
         if not Item_PT."Webshop Item" then
             exit;
 
-        WebshopAvailability_LTT.Reset();
-        WebshopAvailability_LTT.DeleteAll();
+        TempWebshopAvailability_LTT.Reset();
+        TempWebshopAvailability_LTT.DeleteAll();
 
         if CalcSingleItem_P and CalcFromNAS_P then begin
             WebshopAvailability_LT.Reset();
@@ -62,7 +62,7 @@ codeunit 5407549 "Webshop Availability Mgt."
         WebshopChannel_LT.SetFilter("Location Group Webshop", '<>%1', '');
         if WebshopChannel_LT.FindSet() then
             repeat
-                CalcPerWebshopChannel(WebshopChannel_LT.Code, WebshopChannel_LT."Location Group Webshop", Item_PT, VariantCode_P, WebshopAvailability_LTT, CalcFromNAS_P);
+                CalcPerWebshopChannel(WebshopChannel_LT.Code, WebshopChannel_LT."Location Group Webshop", Item_PT, VariantCode_P, TempWebshopAvailability_LTT, CalcFromNAS_P);
             until WebshopChannel_LT.Next() = 0;
 
         // Filialgruppe
@@ -70,7 +70,7 @@ codeunit 5407549 "Webshop Availability Mgt."
         WebshopChannel_LT.SetFilter(WebshopChannel_LT."Loc. Group Branch Inventory", '<>%1', '');
         if WebshopChannel_LT.FindSet() then
             repeat
-                CalcPerWebshopChannel(WebshopChannel_LT.Code, WebshopChannel_LT."Loc. Group Branch Inventory", Item_PT, VariantCode_P, WebshopAvailability_LTT, CalcFromNAS_P);
+                CalcPerWebshopChannel(WebshopChannel_LT.Code, WebshopChannel_LT."Loc. Group Branch Inventory", Item_PT, VariantCode_P, TempWebshopAvailability_LTT, CalcFromNAS_P);
             until WebshopChannel_LT.Next() = 0;
     end;
 
@@ -164,7 +164,7 @@ codeunit 5407549 "Webshop Availability Mgt."
                             WebshopAvailability_LT.Insert();
                         end else begin
                             // Nur Datensatz schreiben,wenn Verfügbarkeit > 0! -->derzeit deaktiviert
-                            // if (WebshopAvailability_LTT.Quantity > 0 ) then begin  // enn Menge 4 war, und nach der Berechnung 0, muss die 0 Tagsüber eingetragen werden, damit die Änderung dem Shop mitgeteilt werden kann!
+                            // if (TempWebshopAvailability_LTT.Quantity > 0 ) then begin  // enn Menge 4 war, und nach der Berechnung 0, muss die 0 Tagsüber eingetragen werden, damit die Änderung dem Shop mitgeteilt werden kann!
                             WebshopAvailability_LT."Calculate Date" := WorkDate();
                             WebshopAvailability_LT."Calculate Time" := Time();
                             WebshopAvailability_LT."Old Quantity" := WebshopAvailability_LT.Quantity; // Alte Menge merken

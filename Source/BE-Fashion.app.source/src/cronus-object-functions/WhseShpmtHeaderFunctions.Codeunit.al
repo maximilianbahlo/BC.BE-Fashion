@@ -268,7 +268,7 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
     procedure DeleteWarehouseActivityHeaders(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
-        WarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
+        TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
     begin
         // beterna SFI 18.04.20
@@ -280,30 +280,30 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
         WarehouseActivityLine_LT.SetRange("Whse. Document No.", WarehouseShipmentHeader_PT."No.");
         WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
         if WarehouseActivityLine_LT.FindSet(true, true) then begin
-            WarehouseActivityHeader_LTT.Reset();
-            WarehouseActivityHeader_LTT.DeleteAll();
+            TempWarehouseActivityHeader_LTT.Reset();
+            TempWarehouseActivityHeader_LTT.DeleteAll();
             repeat
-                if not WarehouseActivityHeader_LTT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.") then begin
-                    WarehouseActivityHeader_LTT.Init();
-                    WarehouseActivityHeader_LTT.Type := WarehouseActivityLine_LT."Activity Type";
-                    WarehouseActivityHeader_LTT."No." := WarehouseActivityLine_LT."No.";
-                    WarehouseActivityHeader_LTT.Insert();
+                if not TempWarehouseActivityHeader_LTT.Get(WarehouseActivityLine_LT."Activity Type", WarehouseActivityLine_LT."No.") then begin
+                    TempWarehouseActivityHeader_LTT.Init();
+                    TempWarehouseActivityHeader_LTT.Type := WarehouseActivityLine_LT."Activity Type";
+                    TempWarehouseActivityHeader_LTT."No." := WarehouseActivityLine_LT."No.";
+                    TempWarehouseActivityHeader_LTT.Insert();
                 end;
                 WarehouseActivityLine_LT.Delete(true);
 
             until WarehouseActivityLine_LT.Next() = 0;
             //Kopf prüfen ob leer, dann auch löschen
-            WarehouseActivityHeader_LTT.Reset();
-            WarehouseActivityHeader_LTT.FindSet(false, false);
+            TempWarehouseActivityHeader_LTT.Reset();
+            TempWarehouseActivityHeader_LTT.FindSet(false, false);
             repeat
                 WarehouseActivityLine_LT.Reset();
-                WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_LTT.Type);
-                WarehouseActivityLine_LT.SetRange("No.", WarehouseActivityHeader_LTT."No.");
+                WarehouseActivityLine_LT.SetRange("Activity Type", TempWarehouseActivityHeader_LTT.Type);
+                WarehouseActivityLine_LT.SetRange("No.", TempWarehouseActivityHeader_LTT."No.");
                 if WarehouseActivityLine_LT.IsEmpty then begin
-                    WarehouseActivityHeader_LT.Get(WarehouseActivityHeader_LTT.Type, WarehouseActivityHeader_LTT."No.");
+                    WarehouseActivityHeader_LT.Get(TempWarehouseActivityHeader_LTT.Type, TempWarehouseActivityHeader_LTT."No.");
                     WarehouseActivityHeader_LT.Delete(true);
                 end;
-            until WarehouseActivityHeader_LTT.Next() = 0;
+            until TempWarehouseActivityHeader_LTT.Next() = 0;
         end;
     end;
 }

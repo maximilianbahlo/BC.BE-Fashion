@@ -9,7 +9,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     end;
 
     var
-        AdvancedInventoryInformation_GTT: Record "Advanced Inventory Information" temporary;
+        TempAdvancedInventoryInformation_GTT: Record "Advanced Inventory Information" temporary;
         ItemNoFilter_G: Text[1024];
         ColourFilter_G: Text[1024];
         LocationFilter_G: Text[1024];
@@ -341,7 +341,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     [Scope('OnPrem')]
     procedure CopyMainInventoryLineInformations(var AdvancedInventoryInformation_PTT: Record "Advanced Inventory Information" temporary)
     begin
-        AdvancedInventoryInformation_GTT := AdvancedInventoryInformation_PTT;
+        TempAdvancedInventoryInformation_GTT := AdvancedInventoryInformation_PTT;
     end;
 
     [Scope('OnPrem')]
@@ -350,7 +350,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         Item_LT: Record Item;
         ColoursAssigned_LT: Record "Colours Assigned";
         SizeRunsAssigned_LT: Record "Size Runs Assigned";
-        ItemVariant_LTT: Record "Item Variant" temporary;
+        TempItemVariant_LTT: Record "Item Variant" temporary;
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         TextArray_L: array[5] of Text[100];
         CountArray_L: array[5] of Integer;
@@ -404,8 +404,8 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                             repeat
 
                                 //### Prüfe ob Artikel/Farbe/GG überhaupt Variante besitzt
-                                if CheckIfVariantExist(Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run", ItemVariant_LTT) and
-                                  (CheckIfInventoryForLocationExist(LocationFilter_G, ItemVariant_LTT) or
+                                if CheckIfVariantExist(Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run", TempItemVariant_LTT) and
+                                  (CheckIfInventoryForLocationExist(LocationFilter_G, TempItemVariant_LTT) or
                                    CheckIfSalesQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
                                    CheckIfPurchaseQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
                                    CheckIfAssemblyOutputQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
@@ -421,11 +421,11 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                                                             ColoursAssigned_LT."Colour Code",
                                                             SizeRunsAssigned_LT."Size Run",
                                                             NextEntryNo_L,
-                                                            ItemVariant_LTT,
+                                                            TempItemVariant_LTT,
                                                             Item_LT);
 
                                     //### Bestandszeilen pro Lagerort
-                                    InsertLocationInventoryLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, ItemVariant_LTT, Item_LT);
+                                    InsertLocationInventoryLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, TempItemVariant_LTT, Item_LT);
 
                                     //### VK-Aufträge
                                     InsertSalesOrderLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
@@ -724,7 +724,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
             repeat
                 if CheckIfInventoryForLocationExist(Location_LT.Code, ItemVariant_PTT) then begin
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
                     AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
                     NextEntryNo_R += 1;
                     AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::Location;
@@ -775,13 +775,13 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         SalesOrderTxt: Label '%1 - Sales Order %2 - %3', Comment = '%1, %2, %3';
     begin
         if CheckIfSalesQuantityExist(LocationFilter_P,
-                                     AdvancedInventoryInformation_GTT."Item No.",
-                                     AdvancedInventoryInformation_GTT.Colour,
-                                     AdvancedInventoryInformation_GTT."Size Run") then begin
+                                     TempAdvancedInventoryInformation_GTT."Item No.",
+                                     TempAdvancedInventoryInformation_GTT.Colour,
+                                     TempAdvancedInventoryInformation_GTT."Size Run") then begin
             AdvancedInvInformationSO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationSO_LQ.SetRange(No_Filter, AdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationSO_LQ.SetRange(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationSO_LQ.SetRange(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+            AdvancedInvInformationSO_LQ.SetRange(No_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
+            AdvancedInvInformationSO_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
+            AdvancedInvInformationSO_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
             AdvancedInvInformationSO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
             AdvancedInvInformationSO_LQ.Open();
 
@@ -794,7 +794,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
                     //### Auftragsdetails:
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
                     AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
                     NextEntryNo_R += 1;
                     AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Sales Order Detail";
@@ -850,13 +850,13 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         //### Detailzeilen EK-Bestellungen:
 
         if CheckIfPurchaseQuantityExist(LocationFilter_P,
-                                        AdvancedInventoryInformation_GTT."Item No.",
-                                        AdvancedInventoryInformation_GTT.Colour,
-                                        AdvancedInventoryInformation_GTT."Size Run") then begin
+                                        TempAdvancedInventoryInformation_GTT."Item No.",
+                                        TempAdvancedInventoryInformation_GTT.Colour,
+                                        TempAdvancedInventoryInformation_GTT."Size Run") then begin
             AdvancedInvInformationPO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationPO_LQ.SetRange(No_Filter, AdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationPO_LQ.SetRange(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationPO_LQ.SetRange(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+            AdvancedInvInformationPO_LQ.SetRange(No_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
+            AdvancedInvInformationPO_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
+            AdvancedInvInformationPO_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
             AdvancedInvInformationPO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
             AdvancedInvInformationPO_LQ.Open();
 
@@ -867,7 +867,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                     xDate_L := AdvancedInvInformationPO_LQ.Expected_Receipt_Date;
 
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
                     AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
                     NextEntryNo_R += 1;
                     AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order Detail";
@@ -923,13 +923,13 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     begin
         //### Detailzeilen EK-Bestellungen:
         if CheckIfAdviceQuantityExist(LocationFilter_P,
-                                      AdvancedInventoryInformation_GTT."Item No.",
-                                      AdvancedInventoryInformation_GTT.Colour,
-                                      AdvancedInventoryInformation_GTT."Size Run") then begin
+                                      TempAdvancedInventoryInformation_GTT."Item No.",
+                                      TempAdvancedInventoryInformation_GTT.Colour,
+                                      TempAdvancedInventoryInformation_GTT."Size Run") then begin
             AdvancedInvInformationAD_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationAD_LQ.SetRange(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationAD_LQ.SetRange(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationAD_LQ.SetRange(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+            AdvancedInvInformationAD_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
+            AdvancedInvInformationAD_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
+            AdvancedInvInformationAD_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
             AdvancedInvInformationAD_LQ.SetFilter(OutstQtyBase_Filter, '>0');
             AdvancedInvInformationAD_LQ.Open();
 
@@ -940,7 +940,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                     xDate_L := AdvancedInvInformationAD_LQ.Expected_Receipt_Date;
 
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
                     AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
                     NextEntryNo_R += 1;
                     AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Advice Order Detail";
@@ -995,13 +995,13 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     begin
         //### Detailzeilen FA Zugang:
         if CheckIfProductionOutputQuantityExist(LocationFilter_P,
-                                                AdvancedInventoryInformation_GTT."Item No.",
-                                                AdvancedInventoryInformation_GTT.Colour,
-                                                AdvancedInventoryInformation_GTT."Size Run") then begin
+                                                TempAdvancedInventoryInformation_GTT."Item No.",
+                                                TempAdvancedInventoryInformation_GTT.Colour,
+                                                TempAdvancedInventoryInformation_GTT."Size Run") then begin
             AdvancedInvInformationPRO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationPRO_LQ.SetRange(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationPRO_LQ.SetRange(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationPRO_LQ.SetRange(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+            AdvancedInvInformationPRO_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
+            AdvancedInvInformationPRO_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
+            AdvancedInvInformationPRO_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
             AdvancedInvInformationPRO_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
             AdvancedInvInformationPRO_LQ.Open();
 
@@ -1012,7 +1012,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                     xDate_L := AdvancedInvInformationPRO_LQ.Due_Date;
 
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
                     AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
                     NextEntryNo_R += 1;
                     AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Production Output Detail";
@@ -1067,13 +1067,13 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     begin
         //### Detailzeilen FA Verbrauch:
         if CheckIfProductionConsumptionQuantityExist(LocationFilter_P,
-                                                      AdvancedInventoryInformation_GTT."Item No.",
-                                                      AdvancedInventoryInformation_GTT.Colour,
-                                                      AdvancedInventoryInformation_GTT."Size Run") then begin
+                                                      TempAdvancedInventoryInformation_GTT."Item No.",
+                                                      TempAdvancedInventoryInformation_GTT.Colour,
+                                                      TempAdvancedInventoryInformation_GTT."Size Run") then begin
             AdvancedInvInformationPRL_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationPRL_LQ.SetRange(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationPRL_LQ.SetRange(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationPRL_LQ.SetRange(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+            AdvancedInvInformationPRL_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
+            AdvancedInvInformationPRL_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
+            AdvancedInvInformationPRL_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
             AdvancedInvInformationPRL_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
             AdvancedInvInformationPRL_LQ.Open();
 
@@ -1084,7 +1084,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                     xDate_L := AdvancedInvInformationPRL_LQ.Due_Date;
 
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
                     AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
                     NextEntryNo_R += 1;
                     AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption Detail";
@@ -1138,13 +1138,13 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         //### Montageverbrauch Detailzeilen
 
         if CheckIfAssemblyConsumptionQuantityExist(LocationFilter_P,
-                                                  AdvancedInventoryInformation_GTT."Item No.",
-                                                  AdvancedInventoryInformation_GTT.Colour,
-                                                  AdvancedInventoryInformation_GTT."Size Run") then begin
+                                                  TempAdvancedInventoryInformation_GTT."Item No.",
+                                                  TempAdvancedInventoryInformation_GTT.Colour,
+                                                  TempAdvancedInventoryInformation_GTT."Size Run") then begin
             AdvancedInvInformationAC_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationAC_LQ.SetRange(No_Filter, AdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationAC_LQ.SetRange(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationAC_LQ.SetRange(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+            AdvancedInvInformationAC_LQ.SetRange(No_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
+            AdvancedInvInformationAC_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
+            AdvancedInvInformationAC_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
             AdvancedInvInformationAC_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
             AdvancedInvInformationAC_LQ.Open();
             while AdvancedInvInformationAC_LQ.Read() do
@@ -1153,7 +1153,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
                     //### Montagedetails
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
                     AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
                     NextEntryNo_R += 1;
                     AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons. Detail";
@@ -1210,13 +1210,13 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         //### Montagezugänge
 
         if CheckIfAssemblyOutputQuantityExist(LocationFilter_P,
-                                              AdvancedInventoryInformation_GTT."Item No.",
-                                              AdvancedInventoryInformation_GTT.Colour,
-                                              AdvancedInventoryInformation_GTT."Size Run") then begin
+                                              TempAdvancedInventoryInformation_GTT."Item No.",
+                                              TempAdvancedInventoryInformation_GTT.Colour,
+                                              TempAdvancedInventoryInformation_GTT."Size Run") then begin
             AdvancedInvInformationAO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationAO_LQ.SetRange(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationAO_LQ.SetRange(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationAO_LQ.SetRange(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+            AdvancedInvInformationAO_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
+            AdvancedInvInformationAO_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
+            AdvancedInvInformationAO_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
             AdvancedInvInformationAO_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
             AdvancedInvInformationAO_LQ.Open();
 
@@ -1228,7 +1228,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                     xDate_L := AdvancedInvInformationAO_LQ.Due_Date;
 
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
                     AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
                     NextEntryNo_R += 1;
                     AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output Detail";
@@ -1281,13 +1281,13 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     begin
         //### Funktion erstellt nur Detailzeilen (mit KW und Belegnummern); die Summenzeilen werden erst später eingefügt
         if CheckIfTransferShipmentQuantityExist(LocationFilter_P,
-                                                AdvancedInventoryInformation_GTT."Item No.",
-                                                AdvancedInventoryInformation_GTT.Colour,
-                                                AdvancedInventoryInformation_GTT."Size Run") then begin
+                                                TempAdvancedInventoryInformation_GTT."Item No.",
+                                                TempAdvancedInventoryInformation_GTT.Colour,
+                                                TempAdvancedInventoryInformation_GTT."Size Run") then begin
             AdvancedInvInformationTR_LQ.SetFilter(From_Location_Filter, LocationFilter_P);
-            AdvancedInvInformationTR_LQ.SetRange(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationTR_LQ.SetRange(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationTR_LQ.SetRange(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+            AdvancedInvInformationTR_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
+            AdvancedInvInformationTR_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
+            AdvancedInvInformationTR_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
             AdvancedInvInformationTR_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
             AdvancedInvInformationTR_LQ.Open();
 
@@ -1300,7 +1300,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
                     //### Detailzeilen (Belege):
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
                     AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
                     NextEntryNo_R += 1;
                     AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment Detail";
@@ -1352,13 +1352,13 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     begin
         //### Funktion erstellt nur Detailzeilen (mit KW und Belegnummern);
         if CheckIfTransferReceiptQuantityExist(LocationFilter_P,
-                                               AdvancedInventoryInformation_GTT."Item No.",
-                                               AdvancedInventoryInformation_GTT.Colour,
-                                               AdvancedInventoryInformation_GTT."Size Run") then begin
+                                               TempAdvancedInventoryInformation_GTT."Item No.",
+                                               TempAdvancedInventoryInformation_GTT.Colour,
+                                               TempAdvancedInventoryInformation_GTT."Size Run") then begin
             AdvancedInvInformationTR_LQ.SetFilter(To_Location_Filter, LocationFilter_P);
-            AdvancedInvInformationTR_LQ.SetRange(ItemNo_Filter, AdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationTR_LQ.SetRange(Colour_Filter, AdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationTR_LQ.SetRange(Size_Run_Filter, AdvancedInventoryInformation_GTT."Size Run");
+            AdvancedInvInformationTR_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
+            AdvancedInvInformationTR_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
+            AdvancedInvInformationTR_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
             AdvancedInvInformationTR_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
             AdvancedInvInformationTR_LQ.Open();
 
@@ -1372,7 +1372,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
                     //### Detailzeilen (Belege):
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
                     AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
                     NextEntryNo_R += 1;
                     AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt Detail";
@@ -1484,7 +1484,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
             repeat
 
                 //FN ROP 13.06.18...
-                FieldRef_LFR := RecordRef_LRR.Field((AdvancedInventoryInformation_GTT.FieldNo("Variant 1") - 1) + FieldCounter_L);
+                FieldRef_LFR := RecordRef_LRR.Field((TempAdvancedInventoryInformation_GTT.FieldNo("Variant 1") - 1) + FieldCounter_L);
                 //statt:FieldRef_LFR := RecordRef_LRR.Field(100 + FieldCounter_L);
                 // ...FN ROP 13.06.18
 
@@ -1769,7 +1769,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
         //### Funktion erstellt nur Kopfzeile (mit KW und Zeilenart) zu bereits vorhandenen Detailzeilen
 
         AdvancedInventoryInformation_RTT.Init();
-        AdvancedInventoryInformation_RTT := AdvancedInventoryInformation_GTT;
+        AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
 
         //### anhand der übergebenen Detailzeile die entsprechende Zeilenart der Summenzeile auswählen:
         case AdvancedInventoryInformationDetail_PTT."Line Type" of
@@ -2117,26 +2117,26 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
     local procedure ResortTempTable(var AdvancedInventoryInformation_RTT: Record "Advanced Inventory Information" temporary; GroupLocations_P: Boolean)
     var
         Location_LT: Record Location;
-        AdvancedInvInfo_LTT: Record "Advanced Inventory Information" temporary;
-        LastLine_LTT: Record "Advanced Inventory Information" temporary;
-        TheoreticalInventory_LTT: Record "Advanced Inventory Information" temporary;
+        TempAdvancedInvInfo_LTT: Record "Advanced Inventory Information" temporary;
+        TempLastLine_LTT: Record "Advanced Inventory Information" temporary;
+        TempTheoreticalInventory_LTT: Record "Advanced Inventory Information" temporary;
         NewEntryNo_L: Integer;
     begin
-        AdvancedInvInfo_LTT.Reset();
-        AdvancedInvInfo_LTT.DeleteAll();
+        TempAdvancedInvInfo_LTT.Reset();
+        TempAdvancedInvInfo_LTT.DeleteAll();
 
         //### temp. Arbeitstabelle erstellen:
         AdvancedInventoryInformation_RTT.Reset();
         if AdvancedInventoryInformation_RTT.FindSet() then
             repeat
-                AdvancedInvInfo_LTT.Init();
-                AdvancedInvInfo_LTT.TransferFields(AdvancedInventoryInformation_RTT);
+                TempAdvancedInvInfo_LTT.Init();
+                TempAdvancedInvInfo_LTT.TransferFields(AdvancedInventoryInformation_RTT);
 
                 //fehlerhafte Lagerorte rausschmeißen:
                 if Location_LT.Get(AdvancedInventoryInformation_RTT."Location Code") or
                   (AdvancedInventoryInformation_RTT."Line Type 2" in
                     [AdvancedInventoryInformation_RTT."Line Type 2"::Inventory, AdvancedInventoryInformation_RTT."Line Type 2"::Location]) then
-                    AdvancedInvInfo_LTT.Insert();
+                    TempAdvancedInvInfo_LTT.Insert();
 
             until AdvancedInventoryInformation_RTT.Next() = 0;
 
@@ -2146,7 +2146,7 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
 
 
         //### Zieltabelle wieder füllen mit neuer Sortierung/Gruppierung/etc. :
-        AdvancedInvInfo_LTT.Reset();
+        TempAdvancedInvInfo_LTT.Reset();
 
         NewEntryNo_L := 0;
 
@@ -2157,9 +2157,9 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
             //################################
             //### mit Lagerortgruppierung: ###
             //################################
-            AdvancedInvInfo_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Location Code", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
+            TempAdvancedInvInfo_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Location Code", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
 
-            if AdvancedInvInfo_LTT.FindSet() then begin
+            if TempAdvancedInvInfo_LTT.FindSet() then begin
                 repeat
                     NewEntryNo_L += 1;
 
@@ -2167,54 +2167,54 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                     //### wenn KW-Wechsel :
                     //### - wenn letzte Zeile eine Detailzeile war, dann theor. Bestand einfügen
                     //### - sonst: theor. Bestand zurücksetzen
-                    if (AdvancedInvInfo_LTT."Calendar Week Sorting" <> LastLine_LTT."Calendar Week Sorting") or
-                        (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") or
-                        (AdvancedInvInfo_LTT."Line Type" = AdvancedInvInfo_LTT."Line Type"::Inventory) then
-                        if (LastLine_LTT."Line Type 2" = LastLine_LTT."Line Type 2"::Detail) then
-                            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L);
+                    if (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
+                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") or
+                        (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory) then
+                        if (TempLastLine_LTT."Line Type 2" = TempLastLine_LTT."Line Type 2"::Detail) then
+                            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TempTheoreticalInventory_LTT, TempLastLine_LTT, NewEntryNo_L);
 
                     //### theoret. Bestand bei Artikel-/Farb-/GG-Wechsel zurücksetzen (bei Lagerortgruppierung auf bei Lagerortwechsel):
-                    if (AdvancedInvInfo_LTT."Item No." <> LastLine_LTT."Item No.") or
-                        (AdvancedInvInfo_LTT.Colour <> LastLine_LTT.Colour) or
-                        (AdvancedInvInfo_LTT."Size Run" <> LastLine_LTT."Size Run") then
-                        InitTheoreticalInventoryLine(TheoreticalInventory_LTT, AdvancedInvInfo_LTT);
+                    if (TempAdvancedInvInfo_LTT."Item No." <> TempLastLine_LTT."Item No.") or
+                        (TempAdvancedInvInfo_LTT.Colour <> TempLastLine_LTT.Colour) or
+                        (TempAdvancedInvInfo_LTT."Size Run" <> TempLastLine_LTT."Size Run") then
+                        InitTheoreticalInventoryLine(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
 
                     //### bei Lagerortwechsel :
-                    if (LastLine_LTT."Location Code" <> AdvancedInvInfo_LTT."Location Code") then begin
+                    if (TempLastLine_LTT."Location Code" <> TempAdvancedInvInfo_LTT."Location Code") then begin
 
                         //### Zeile für theor. Bestand initialisieren:
-                        InitTheoreticalInventoryLine(TheoreticalInventory_LTT, AdvancedInvInfo_LTT);
+                        InitTheoreticalInventoryLine(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
 
                         //### Leerzeile nach Bestandszeilen:
-                        if (LastLine_LTT."Location Code" <> '') then
+                        if (TempLastLine_LTT."Location Code" <> '') then
                             InsertEmptyLine(AdvancedInventoryInformation_RTT, NewEntryNo_L, true);
                     end;
 
                     //### Summenzeilen einfügen:
-                    if (AdvancedInvInfo_LTT."Line Type" <> LastLine_LTT."Line Type") or
-                        (AdvancedInvInfo_LTT."Calendar Week Sorting" <> LastLine_LTT."Calendar Week Sorting") or
-                        (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") then
+                    if (TempAdvancedInvInfo_LTT."Line Type" <> TempLastLine_LTT."Line Type") or
+                        (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
+                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") then
                         InsertTotalLine(AdvancedInventoryInformation_RTT,
                                         NewEntryNo_L,
-                                        AdvancedInvInfo_LTT."Location Code",
-                                        AdvancedInvInfo_LTT);
+                                        TempAdvancedInvInfo_LTT."Location Code",
+                                        TempAdvancedInvInfo_LTT);
 
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT.TransferFields(AdvancedInvInfo_LTT);
+                    AdvancedInventoryInformation_RTT.TransferFields(TempAdvancedInvInfo_LTT);
                     AdvancedInventoryInformation_RTT."Entry No." := NewEntryNo_L;
                     AdvancedInventoryInformation_RTT.Insert();
 
                     //### theoretischen Bestand hochrechnen:
-                    if AdvancedInvInfo_LTT."Line Type 2" in [AdvancedInvInfo_LTT."Line Type 2"::Location, AdvancedInvInfo_LTT."Line Type 2"::Detail] then
-                        UpdateTheorecitalInventory(TheoreticalInventory_LTT, AdvancedInvInfo_LTT);
+                    if TempAdvancedInvInfo_LTT."Line Type 2" in [TempAdvancedInvInfo_LTT."Line Type 2"::Location, TempAdvancedInvInfo_LTT."Line Type 2"::Detail] then
+                        UpdateTheorecitalInventory(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
 
                     //### letzte Zeile merken für Leerzeilen etc.:
-                    LastLine_LTT := AdvancedInvInfo_LTT;
-                until AdvancedInvInfo_LTT.Next() = 0;
+                    TempLastLine_LTT := TempAdvancedInvInfo_LTT;
+                until TempAdvancedInvInfo_LTT.Next() = 0;
 
                 //### nochmal theor. Bestand:
                 NewEntryNo_L += 1;
-                InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L);
+                InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TempTheoreticalInventory_LTT, TempLastLine_LTT, NewEntryNo_L);
             end;
 
 
@@ -2224,9 +2224,9 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
             //### ohne Lagerortgruppierung: ###
             //#################################
 
-            AdvancedInvInfo_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
+            TempAdvancedInvInfo_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
 
-            if AdvancedInvInfo_LTT.FindSet() then
+            if TempAdvancedInvInfo_LTT.FindSet() then
                 repeat
                     NewEntryNo_L += 1;
 
@@ -2234,47 +2234,47 @@ codeunit 5079208 "Advanced Inv.Information Mgt."
                     //### wenn KW-Wechsel :
                     //### - wenn letzte Zeile eine Detailzeile war, dann theor. Bestand einfügen
                     //### - sonst: theor. Bestand zurücksetzen
-                    if (AdvancedInvInfo_LTT."Calendar Week Sorting" <> LastLine_LTT."Calendar Week Sorting") or
-                        (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") or
-                        (AdvancedInvInfo_LTT."Line Type" = AdvancedInvInfo_LTT."Line Type"::Inventory) then
-                        if (LastLine_LTT."Line Type 2" = LastLine_LTT."Line Type 2"::Detail) then
-                            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L);
+                    if (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
+                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") or
+                        (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory) then
+                        if (TempLastLine_LTT."Line Type 2" = TempLastLine_LTT."Line Type 2"::Detail) then
+                            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TempTheoreticalInventory_LTT, TempLastLine_LTT, NewEntryNo_L);
 
                     //### theoret. Bestand bei Artikel-/Farb-/GG-Wechsel zurücksetzen (bei Lagerortgruppierung auf bei Lagerortwechsel):
-                    if (AdvancedInvInfo_LTT."Item No." <> LastLine_LTT."Item No.") or
-                        (AdvancedInvInfo_LTT.Colour <> LastLine_LTT.Colour) or
-                        (AdvancedInvInfo_LTT."Size Run" <> LastLine_LTT."Size Run") then
-                        InitTheoreticalInventoryLine(TheoreticalInventory_LTT, AdvancedInvInfo_LTT);
+                    if (TempAdvancedInvInfo_LTT."Item No." <> TempLastLine_LTT."Item No.") or
+                        (TempAdvancedInvInfo_LTT.Colour <> TempLastLine_LTT.Colour) or
+                        (TempAdvancedInvInfo_LTT."Size Run" <> TempLastLine_LTT."Size Run") then
+                        InitTheoreticalInventoryLine(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
 
                     //### Leerzeile vor Bestandszeilen:
-                    if (AdvancedInvInfo_LTT."Line Type" = AdvancedInvInfo_LTT."Line Type"::Inventory) then
+                    if (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory) then
                         InsertEmptyLine(AdvancedInventoryInformation_RTT, NewEntryNo_L, true);
 
                     //### Summenzeilen einfügen:
-                    if (AdvancedInvInfo_LTT."Line Type" <> LastLine_LTT."Line Type") or
-                        (AdvancedInvInfo_LTT."Calendar Week Sorting" <> LastLine_LTT."Calendar Week Sorting") or
-                        (AdvancedInvInfo_LTT."Calendar Year Sorting" <> LastLine_LTT."Calendar Year Sorting") then
+                    if (TempAdvancedInvInfo_LTT."Line Type" <> TempLastLine_LTT."Line Type") or
+                        (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
+                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") then
                         InsertTotalLine(AdvancedInventoryInformation_RTT,
                                         NewEntryNo_L,
                                         '',
-                                        AdvancedInvInfo_LTT);
+                                        TempAdvancedInvInfo_LTT);
 
                     AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT.TransferFields(AdvancedInvInfo_LTT);
+                    AdvancedInventoryInformation_RTT.TransferFields(TempAdvancedInvInfo_LTT);
                     AdvancedInventoryInformation_RTT."Entry No." := NewEntryNo_L;
                     AdvancedInventoryInformation_RTT.Insert();
 
                     //### theoretischen Bestand hochrechnen:
-                    if AdvancedInvInfo_LTT."Line Type 2" in [AdvancedInvInfo_LTT."Line Type 2"::Location, AdvancedInvInfo_LTT."Line Type 2"::Detail] then
-                        UpdateTheorecitalInventory(TheoreticalInventory_LTT, AdvancedInvInfo_LTT);
+                    if TempAdvancedInvInfo_LTT."Line Type 2" in [TempAdvancedInvInfo_LTT."Line Type 2"::Location, TempAdvancedInvInfo_LTT."Line Type 2"::Detail] then
+                        UpdateTheorecitalInventory(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
 
                     //### letzte Zeile merken für Leerzeilen etc.:
-                    LastLine_LTT := AdvancedInvInfo_LTT;
-                until AdvancedInvInfo_LTT.Next() = 0;
+                    TempLastLine_LTT := TempAdvancedInvInfo_LTT;
+                until TempAdvancedInvInfo_LTT.Next() = 0;
 
             //### nochmal theor. Bestand:
             NewEntryNo_L += 1;
-            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TheoreticalInventory_LTT, LastLine_LTT, NewEntryNo_L);
+            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TempTheoreticalInventory_LTT, TempLastLine_LTT, NewEntryNo_L);
         end;
         //### ...BEDAV SCH ASH 151124
     end;

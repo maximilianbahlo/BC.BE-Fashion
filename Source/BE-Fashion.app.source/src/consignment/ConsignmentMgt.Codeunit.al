@@ -709,20 +709,20 @@ codeunit 5407705 "Consignment Mgt."
     [Scope('OnPrem')]
     procedure StartCalcSlsrptEntries(var PurchaseHeader_PT: Record "Purchase Header")
     var
-        EDIExportEntry_LTT: Record "EDI Export Entry" temporary;
+        TempEDIExportEntry_LTT: Record "EDI Export Entry" temporary;
         ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
         OUTSLSRPTEntryList_LP: Page "OUT SLSRPT Entry List";
     begin
         // Startet die Berchnung der Temp. OUT SLSRPT Liste aus dem EK-Rechnungsbeleg/EK-Gutschriftsbeleg heraus
         Clear(ConsignmentMgt_LC);
-        ConsignmentMgt_LC.CalcSlsrptEntries(PurchaseHeader_PT, EDIExportEntry_LTT);
+        ConsignmentMgt_LC.CalcSlsrptEntries(PurchaseHeader_PT, TempEDIExportEntry_LTT);
 
         Clear(OUTSLSRPTEntryList_LP);
-        OUTSLSRPTEntryList_LP.SetTempRecord(EDIExportEntry_LTT);
+        OUTSLSRPTEntryList_LP.SetTempRecord(TempEDIExportEntry_LTT);
         OUTSLSRPTEntryList_LP.LookupMode(true);
         if OUTSLSRPTEntryList_LP.RunModal() = Action::LookupOK then begin
-            OUTSLSRPTEntryList_LP.GetFocusTempRec(EDIExportEntry_LTT);
-            ConsignmentMgt_LC.StartCallFromPurchDocuments(PurchaseHeader_PT, EDIExportEntry_LTT, false, false);
+            OUTSLSRPTEntryList_LP.GetFocusTempRec(TempEDIExportEntry_LTT);
+            ConsignmentMgt_LC.StartCallFromPurchDocuments(PurchaseHeader_PT, TempEDIExportEntry_LTT, false, false);
         end;
     end;
 
@@ -793,27 +793,27 @@ codeunit 5407705 "Consignment Mgt."
     [Scope('OnPrem')]
     procedure StartCallFromPurchDocuments(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "EDI Export Entry"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
-        PurchaseHeader_LTT: Record "Purchase Header" temporary;
+        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
     begin
         // Liste der OUT SLSRPT Posten wurde im NAV im Beleg EK-Rechnung/EK-Gutschrift über "OUT SLSRPT Posten holen" gestartet
         // Startet die Verarbeitung dafür
-        PurchaseHeader_LTT.Reset();
-        PurchaseHeader_LTT.DeleteAll();
+        TempPurchaseHeader_LTT.Reset();
+        TempPurchaseHeader_LTT.DeleteAll();
 
-        PurchaseHeader_LTT.Init();
-        PurchaseHeader_LTT.TransferFields(PurchaseHeader_PT);
-        PurchaseHeader_LTT.Insert();
+        TempPurchaseHeader_LTT.Init();
+        TempPurchaseHeader_LTT.TransferFields(PurchaseHeader_PT);
+        TempPurchaseHeader_LTT.Insert();
 
-        StartCreatePurchInvFromOutSlsrptEntry(PurchaseHeader_LTT, EDIExportEntry_PT, ShowRequest_P, CreateRcptReturnShptLines_P);
+        StartCreatePurchInvFromOutSlsrptEntry(TempPurchaseHeader_LTT, EDIExportEntry_PT, ShowRequest_P, CreateRcptReturnShptLines_P);
     end;
 
     [Scope('OnPrem')]
     procedure StartCreatePurchInvFromOutSlsrptEntry(var PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "EDI Export Entry"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
         EDIExportEntry_LT: Record "EDI Export Entry";
-        EDIExportEntry_LTT: Record "EDI Export Entry" temporary;
-        ReturnShipmentLine_LTT: Record "Return Shipment Line" temporary;
-        PurchRcptLine_LTT: Record "Purch. Rcpt. Line" temporary;
+        TempEDIExportEntry_LTT: Record "EDI Export Entry" temporary;
+        TempReturnShipmentLine_LTT: Record "Return Shipment Line" temporary;
+        TempPurchRcptLine_LTT: Record "Purch. Rcpt. Line" temporary;
         Vendor_LT: Record Vendor;
         ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
@@ -829,16 +829,16 @@ codeunit 5407705 "Consignment Mgt."
         ConsignmentMgt_LC.CreateAndPostShipReceivePurchHeader(EDIExportEntry_LT, '', PurchaseHeader_PT."Buy-from Vendor No.", PurchaseHeader_PT."Location Code", '');
 
         // 1. Komprimieren der OUT SLSRPT Posten
-        CompressOutSlsrptEntries(PurchaseHeader_PT, EDIExportEntry_PT, EDIExportEntry_LTT);
+        CompressOutSlsrptEntries(PurchaseHeader_PT, EDIExportEntry_PT, TempEDIExportEntry_LTT);
 
         Vendor_LT.Get(PurchaseHeader_PT."Buy-from Vendor No.");
 
         // 2. aus Komprimierten Zeilen die EK-Rechnung/EK-Gutschrift erstellen
-        EDIExportEntry_LTT.Reset();
-        if EDIExportEntry_LTT.FindSet() then begin
+        TempEDIExportEntry_LTT.Reset();
+        if TempEDIExportEntry_LTT.FindSet() then begin
 
             Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(EDIExportEntry_LTT.Count(), 'Übernehme Posten: ');
+            DialogMgt_LC.OpenDialog(TempEDIExportEntry_LTT.Count(), 'Übernehme Posten: ');
 
             repeat
 
@@ -854,25 +854,25 @@ codeunit 5407705 "Consignment Mgt."
                 // !! PurchaseHeader_PT.SetRange("Document Type",PurchaseHeader_PT."Document Type"::Invoice);
                 // !! PurchaseHeader_PT.FindFirst();
 
-                if EDIExportEntry_LTT."Retail Consigment Type" = EDIExportEntry_LTT."Retail Consigment Type"::"Consignment (Inventory)" then
+                if TempEDIExportEntry_LTT."Retail Consigment Type" = TempEDIExportEntry_LTT."Retail Consigment Type"::"Consignment (Inventory)" then
 
                     // Bestandsgeführter Konsignationswarelieferant
                     case PurchaseHeader_PT."Document Type" of
                         PurchaseHeader_PT."Document Type"::Invoice:
                             CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT,                          // zugeh. EK-Rechnung
-                                                             EDIExportEntry_LTT,                         // zugeh. OUT SLSRPT Nr.
+                                                             TempEDIExportEntry_LTT,                         // zugeh. OUT SLSRPT Nr.
                                                              '',                                         // zugeh. Buchungszeitraum
                                                              '',                                         // Filter, ob nur VK/bzw. Kundenrückgaben angezeigt werden sollen
-                                                             PurchRcptLine_LTT,
+                                                             TempPurchRcptLine_LTT,
                                                              ShowRequest_P,
                                                              CreateRcptReturnShptLines_P);
 
                         PurchaseHeader_PT."Document Type"::"Credit Memo":
                             CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT,                          // zugeh. EK-Rechnung
-                                                             EDIExportEntry_LTT,                         // zugeh. OUT SLSRPT Nr.
+                                                             TempEDIExportEntry_LTT,                         // zugeh. OUT SLSRPT Nr.
                                                              '',                                         // zugeh. Buchungszeitraum
                                                              '',                                         // Filter, ob nur VK/bzw. Kundenrückgaben angezeigt werden sollen
-                                                             ReturnShipmentLine_LTT,
+                                                             TempReturnShipmentLine_LTT,
                                                              ShowRequest_P,
                                                              CreateRcptReturnShptLines_P);
                     end
@@ -880,9 +880,9 @@ codeunit 5407705 "Consignment Mgt."
                 else
                     // Nicht Bestandsgeführter Konsignationswarelieferant
                     // Erstelle EK-Rechnungszeile:
-                    CreatePurchInvLine(PurchaseHeader_PT, PurchRcptLine_LTT, -EDIExportEntry_LTT.Quantity, EDIExportEntry_LTT."Exp. Direct Unit Cost", NextLineNo_L, EDIExportEntry_LTT, false, false);
+                    CreatePurchInvLine(PurchaseHeader_PT, TempPurchRcptLine_LTT, -TempEDIExportEntry_LTT.Quantity, TempEDIExportEntry_LTT."Exp. Direct Unit Cost", NextLineNo_L, TempEDIExportEntry_LTT, false, false);
 
-            until EDIExportEntry_LTT.Next() = 0;
+            until TempEDIExportEntry_LTT.Next() = 0;
             DialogMgt_LC.CloseDialog();
         end;
     end;
@@ -890,12 +890,12 @@ codeunit 5407705 "Consignment Mgt."
     [Scope('OnPrem')]
     procedure CompressOutSlsrptEntries(var PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "EDI Export Entry"; var EDIExportEntry2_PT: Record "EDI Export Entry")
     var
-        EDIExportEntry_LTT: Record "EDI Export Entry" temporary;
+        TempEDIExportEntry_LTT: Record "EDI Export Entry" temporary;
     begin
         // Komprimieren der OUT SLSRPT Entries auf Artikelnr., Variante, Lagerort, Gar. EK-Preis
 
-        EDIExportEntry_LTT.Reset();
-        EDIExportEntry_LTT.DeleteAll();
+        TempEDIExportEntry_LTT.Reset();
+        TempEDIExportEntry_LTT.DeleteAll();
 
         if EDIExportEntry_PT.FindSet() then
             repeat
@@ -1193,18 +1193,18 @@ codeunit 5407705 "Consignment Mgt."
     procedure CreateAndPostShipReceivePurchHeader(var EDIExportEntry_PT: Record "EDI Export Entry"; EntryNoFilter_P: Text; VendorNoFilter_P: Text; LocationCodeFilter_P: Text; PostingDateFilter_P: Text)
     var
         Vendor_LT: Record Vendor;
-        RetPurchOrdHeader_LTT: Record "Purchase Header" temporary;
-        PurchOrdHeader_LTT: Record "Purchase Header" temporary;
+        TempRetPurchOrdHeader_LTT: Record "Purchase Header" temporary;
+        TempPurchOrdHeader_LTT: Record "Purchase Header" temporary;
         EDISetup_LT: Record "EDI Setup";
         LineNo_L: Integer;
     begin
         // Erstellt EK-Reklamation/EK-Bestellung
 
-        RetPurchOrdHeader_LTT.Reset();
-        RetPurchOrdHeader_LTT.DeleteAll();
+        TempRetPurchOrdHeader_LTT.Reset();
+        TempRetPurchOrdHeader_LTT.DeleteAll();
 
-        PurchOrdHeader_LTT.Reset();
-        PurchOrdHeader_LTT.DeleteAll();
+        TempPurchOrdHeader_LTT.Reset();
+        TempPurchOrdHeader_LTT.DeleteAll();
 
         EDISetup_LT.Get();
 
@@ -1222,21 +1222,21 @@ codeunit 5407705 "Consignment Mgt."
 
                 // Für Kundenretouren werden je nach Einstellung am Kreditor EK-Reklamationen oder EK-Bestellungen angelegt.
                 // 1. Erstellt den EK-Bestellkopf/EK-Reklamationskopf ...
-                CreatePurchHeader(PurchOrdHeader_LTT, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Location Code", EDIExportEntry_PT."Posting Date",
-                                  PurchOrdHeader_LTT."Document Type"::Order, Database::"EDI Export Entry", '', 0, EDIExportEntry_PT.Brand);
+                CreatePurchHeader(TempPurchOrdHeader_LTT, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Location Code", EDIExportEntry_PT."Posting Date",
+                                  TempPurchOrdHeader_LTT."Document Type"::Order, Database::"EDI Export Entry", '', 0, EDIExportEntry_PT.Brand);
 
                 // 2. Prüfen, ob EK-Reklamation zu erstellen ist ...
                 if CheckProcessPOSReturnSale(EDIExportEntry_PT."Vendor No.", true) = Vendor_LT."Process POS Return Sale per"::"Purchase Ret. Order" then
-                    CreatePurchHeader(PurchOrdHeader_LTT, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Location Code", EDIExportEntry_PT."Posting Date",
-                                      PurchOrdHeader_LTT."Document Type"::"Return Order", Database::"EDI Export Entry", '', 0, EDIExportEntry_PT.Brand);
+                    CreatePurchHeader(TempPurchOrdHeader_LTT, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Location Code", EDIExportEntry_PT."Posting Date",
+                                      TempPurchOrdHeader_LTT."Document Type"::"Return Order", Database::"EDI Export Entry", '', 0, EDIExportEntry_PT.Brand);
 
                 // 3. Erstellt EK-Belegzeilen
-                CreatePurchLine(PurchOrdHeader_LTT, LineNo_L, EDIExportEntry_PT, EDISetup_LT."Def. Return Reason Code");
+                CreatePurchLine(TempPurchOrdHeader_LTT, LineNo_L, EDIExportEntry_PT, EDISetup_LT."Def. Return Reason Code");
 
             until EDIExportEntry_PT.Next() = 0;
 
         // 4. Buchen der EK-Bestellungen ...
-        PostPurchHeader(PurchOrdHeader_LTT);
+        PostPurchHeader(TempPurchOrdHeader_LTT);
     end;
 
     [Scope('OnPrem')]

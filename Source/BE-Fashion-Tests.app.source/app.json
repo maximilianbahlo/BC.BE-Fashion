@@ -36,12 +36,6 @@
       "version": "16.2.13509.13779"
     },
     {
-      "id": "437dbf0e-84ff-417a-965d-ed2bb9650972",
-      "publisher": "Microsoft",
-      "name": "Base Application",
-      "version": "16.2.13509.13779"
-    },
-    {
       "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
       "publisher": "BE-terna GmbH",
       "name": "BE-Fashion",
@@ -50,6 +44,7 @@
   ],
   "screenshots": [],
   "platform": "16.0.0.0",
+  "application": "16.0.0.0",
   "idRanges": [
   {
     "from": 92000,

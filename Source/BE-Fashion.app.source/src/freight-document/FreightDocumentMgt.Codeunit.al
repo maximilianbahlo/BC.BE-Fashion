@@ -661,7 +661,7 @@ codeunit 5407716 "Freight Document Mgt."
     local procedure CheckAssignedLogisticDocumentCompletely(FreightDocumentHeader_PT: Record "Freight Document Header")
     var
         FreightDocumentLine_LT: Record "Freight Document Line";
-        WarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
+        TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
         CheckFreightDocumentLine_LT: Record "Freight Document Line";
         PackageHeader_LT: Record "Package Header";
         PackageHeaderArchive_LT: Record "Package Header Archive";
@@ -676,49 +676,49 @@ codeunit 5407716 "Freight Document Mgt."
             exit;
 
         //Welche WA's sind betroffen / sammeln
-        WarehouseShipmentHeader_LTT.Reset();
-        WarehouseShipmentHeader_LTT.DeleteAll();
-        if not WarehouseShipmentHeader_LTT.IsTemporary() then
+        TempWarehouseShipmentHeader_LTT.Reset();
+        TempWarehouseShipmentHeader_LTT.DeleteAll();
+        if not TempWarehouseShipmentHeader_LTT.IsTemporary() then
             Error('Programmierfehler');
 
         FreightDocumentLine_LT.FindSet(false, false);
         repeat
-            if not WarehouseShipmentHeader_LTT.Get(FreightDocumentLine_LT."Logistic Document") then begin
-                WarehouseShipmentHeader_LTT.Init();
-                WarehouseShipmentHeader_LTT."No." := FreightDocumentLine_LT."Logistic Document";
-                WarehouseShipmentHeader_LTT."Create Posted Header" := FreightDocumentLine_LT.Type = FreightDocumentLine_LT.Type::"Posted Package";
-                WarehouseShipmentHeader_LTT.Insert();
+            if not TempWarehouseShipmentHeader_LTT.Get(FreightDocumentLine_LT."Logistic Document") then begin
+                TempWarehouseShipmentHeader_LTT.Init();
+                TempWarehouseShipmentHeader_LTT."No." := FreightDocumentLine_LT."Logistic Document";
+                TempWarehouseShipmentHeader_LTT."Create Posted Header" := FreightDocumentLine_LT.Type = FreightDocumentLine_LT.Type::"Posted Package";
+                TempWarehouseShipmentHeader_LTT.Insert();
             end;
         until FreightDocumentLine_LT.Next() = 0;
 
 
         //Zu einem WA / geb. WA alle Pakete vorhanden im Beleg
-        WarehouseShipmentHeader_LTT.Reset();
-        WarehouseShipmentHeader_LTT.FindSet();
+        TempWarehouseShipmentHeader_LTT.Reset();
+        TempWarehouseShipmentHeader_LTT.FindSet();
         repeat
             //Ladelistenzeile pro WA
             CheckFreightDocumentLine_LT.Reset();
             CheckFreightDocumentLine_LT.SetRange("Document No.", FreightDocumentHeader_PT."No.");
-            CheckFreightDocumentLine_LT.SetRange("Logistic Document", WarehouseShipmentHeader_LTT."No.");
+            CheckFreightDocumentLine_LT.SetRange("Logistic Document", TempWarehouseShipmentHeader_LTT."No.");
 
-            if WarehouseShipmentHeader_LTT."Create Posted Header" then begin
+            if TempWarehouseShipmentHeader_LTT."Create Posted Header" then begin
                 //geb Pakete zu einem WA
                 PackageHeaderArchive_LT.Reset();
                 PackageHeaderArchive_LT.SetCurrentKey("Posted Ship. No.");
-                PackageHeaderArchive_LT.SetRange("Posted Ship. No.", WarehouseShipmentHeader_LTT."No.");
+                PackageHeaderArchive_LT.SetRange("Posted Ship. No.", TempWarehouseShipmentHeader_LTT."No.");
 
                 if PackageHeaderArchive_LT.Count() <> CheckFreightDocumentLine_LT.Count() then
-                    Error(NotEveryPackageAddedToPostedWHSShipmentErr, WarehouseShipmentHeader_LTT."No.", CheckFreightDocumentLine_LT.Count(), PackageHeaderArchive_LT.Count());
+                    Error(NotEveryPackageAddedToPostedWHSShipmentErr, TempWarehouseShipmentHeader_LTT."No.", CheckFreightDocumentLine_LT.Count(), PackageHeaderArchive_LT.Count());
             end else begin
                 //Pakete zu einem WA
                 PackageHeader_LT.Reset();
                 PackageHeader_LT.SetCurrentKey("Shipment No.");
-                PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_LTT."No.");
+                PackageHeader_LT.SetRange("Shipment No.", TempWarehouseShipmentHeader_LTT."No.");
 
                 if PackageHeader_LT.Count() <> CheckFreightDocumentLine_LT.Count() then
-                    Error(NotEveryPackageAddedToWHSShipmentErr, WarehouseShipmentHeader_LTT."No.", CheckFreightDocumentLine_LT.Count(), PackageHeader_LT.Count());
+                    Error(NotEveryPackageAddedToWHSShipmentErr, TempWarehouseShipmentHeader_LTT."No.", CheckFreightDocumentLine_LT.Count(), PackageHeader_LT.Count());
             end;
-        until WarehouseShipmentHeader_LTT.Next() = 0;
+        until TempWarehouseShipmentHeader_LTT.Next() = 0;
     end;
 
     local procedure CheckIsTypAllowed(FreightDocumentHeader_PT: Record "Freight Document Header"; Type_P: Option " ",Package,"Posted Package",Warehouse,"Posted Warehouse"; ShowError_P: Boolean): Boolean

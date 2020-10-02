@@ -109,7 +109,7 @@ xmlport 5407543 "Inventory Export"
     trigger OnPostXmlPort()
     begin
         //if not "Webshop Item Selection".IsEmpty() then begin
-        //  "Webshop Item Selection".MODIFYALL("Inventory Sent to Webshop",TRUE);
+        //  "Webshop Item Selection".ModifyAll("Inventory Sent to Webshop",TRUE);
         //end;
         WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT, false, '');
         DialogMgt_GC.CloseDialog();

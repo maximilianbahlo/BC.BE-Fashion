@@ -138,34 +138,34 @@ page 5232582 "Purchase Order Lines"
                 PurchaseLine_GT.FindSet();
                 repeat
                     if PurchaseLine_GT.Colour <> PrevColour_G then begin
-                        if PurchaseColHdLine_GTT."Line No." <> 0 then begin
-                            Rec := PurchaseColHdLine_GTT;
+                        if TempPurchaseColHdLine_GTT."Line No." <> 0 then begin
+                            Rec := TempPurchaseColHdLine_GTT;
                             Insert();
                         end;
 
-                        PurchaseColHdLine_GTT.Init();
-                        PurchaseColHdLine_GTT."Document Type" := PurchaseLine_GT."Document Type";
-                        PurchaseColHdLine_GTT."Document No." := PurchaseLine_GT."Document No.";
+                        TempPurchaseColHdLine_GTT.Init();
+                        TempPurchaseColHdLine_GTT."Document Type" := PurchaseLine_GT."Document Type";
+                        TempPurchaseColHdLine_GTT."Document No." := PurchaseLine_GT."Document No.";
 
-                        PurchaseColHdLine_GTT."Line No." := PurchaseLine_GT."Line No." - ((PurchaseLine_GT."Line No." - LastLineNo_L) div 2);
+                        TempPurchaseColHdLine_GTT."Line No." := PurchaseLine_GT."Line No." - ((PurchaseLine_GT."Line No." - LastLineNo_L) div 2);
 
-                        PurchaseColHdLine_GTT.Type := PurchaseColHdLine_GTT.Type::" ";
-                        PurchaseColHdLine_GTT."No." := PurchaseLine_GT."No.";
-                        PurchaseColHdLine_GTT.Description := PurchaseLine_GT.Description;
-                        PurchaseColHdLine_GTT.Colour := PurchaseLine_GT.Colour;
-                        PurchaseColHdLine_GTT."Colour Description" := PurchaseLine_GT."Colour Description";
-                        PurchaseColHdLine_GTT."Statistic Colour Code" := PurchaseLine_GT."Statistic Colour Code";  // BEDAV USC 16.10.15
-                        PurchaseColHdLine_GTT.Quantity := PurchaseLine_GT.Quantity;
+                        TempPurchaseColHdLine_GTT.Type := TempPurchaseColHdLine_GTT.Type::" ";
+                        TempPurchaseColHdLine_GTT."No." := PurchaseLine_GT."No.";
+                        TempPurchaseColHdLine_GTT.Description := PurchaseLine_GT.Description;
+                        TempPurchaseColHdLine_GTT.Colour := PurchaseLine_GT.Colour;
+                        TempPurchaseColHdLine_GTT."Colour Description" := PurchaseLine_GT."Colour Description";
+                        TempPurchaseColHdLine_GTT."Statistic Colour Code" := PurchaseLine_GT."Statistic Colour Code";  // BEDAV USC 16.10.15
+                        TempPurchaseColHdLine_GTT.Quantity := PurchaseLine_GT.Quantity;
 
-                        PurchaseColHdLine_GTT."Vendor Item No." := PurchaseLine_GT."Vendor Item No.";
-                        PurchaseColHdLine_GTT."Item Category Code" := PurchaseLine_GT."Item Category Code";
-                        PurchaseColHdLine_GTT.Brand := PurchaseLine_GT.Brand;
-                        PurchaseColHdLine_GTT."Statistic Colour Code" := PurchaseLine_GT."Statistic Colour Code";  // BEDAV USC 16.10.15
-                        PurchaseColHdLine_GTT."Size Run" := PurchaseLine_GT."Size Run";
+                        TempPurchaseColHdLine_GTT."Vendor Item No." := PurchaseLine_GT."Vendor Item No.";
+                        TempPurchaseColHdLine_GTT."Item Category Code" := PurchaseLine_GT."Item Category Code";
+                        TempPurchaseColHdLine_GTT.Brand := PurchaseLine_GT.Brand;
+                        TempPurchaseColHdLine_GTT."Statistic Colour Code" := PurchaseLine_GT."Statistic Colour Code";  // BEDAV USC 16.10.15
+                        TempPurchaseColHdLine_GTT."Size Run" := PurchaseLine_GT."Size Run";
 
                         PrevColour_G := PurchaseLine_GT.Colour;
                     end else
-                        PurchaseColHdLine_GTT.Quantity := PurchaseColHdLine_GTT.Quantity + PurchaseLine_GT.Quantity;
+                        TempPurchaseColHdLine_GTT.Quantity := TempPurchaseColHdLine_GTT.Quantity + PurchaseLine_GT.Quantity;
 
                     Rec := PurchaseLine_GT;
                     "No. of Order" := 1;
@@ -174,8 +174,8 @@ page 5232582 "Purchase Order Lines"
                     LastLineNo_L := PurchaseLine_GT."Line No.";
                 until PurchaseLine_GT.Next() = 0;
 
-                if PurchaseColHdLine_GTT."Line No." <> 0 then begin
-                    Rec := PurchaseColHdLine_GTT;
+                if TempPurchaseColHdLine_GTT."Line No." <> 0 then begin
+                    Rec := TempPurchaseColHdLine_GTT;
                     if Insert() then;
                 end;
 
@@ -185,7 +185,7 @@ page 5232582 "Purchase Order Lines"
 
     var
         PurchaseLine_GT: Record "Purchase Line";
-        PurchaseColHdLine_GTT: Record "Purchase Line" temporary;
+        TempPurchaseColHdLine_GTT: Record "Purchase Line" temporary;
         [InDataSet]
         DocType_G: Integer;
         DocNo_G: Code[20];

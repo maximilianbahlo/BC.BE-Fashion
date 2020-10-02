@@ -40,11 +40,10 @@ codeunit 5138666 "Whse.-Post Receipt FN"
     var
         WhseRcptHeader: Record "Warehouse Receipt Header";
         WhseRcptLine: Record "Warehouse Receipt Line";
-        WhseRcptLineBuf: Record "Warehouse Receipt Line" temporary;
+        TempWhseRcptLineBuf: Record "Warehouse Receipt Line" temporary;
         TransHeader: Record "Transfer Header";
         SalesHeader: Record "Sales Header";
         PurchHeader: Record "Purchase Header";
-        TempWhseJnlLine: Record "Warehouse Journal Line" temporary;
         Location: Record Location;
         ItemUnitOfMeasure: Record "Item Unit of Measure";
         WhseRqst: Record "Warehouse Request";
@@ -109,7 +108,7 @@ codeunit 5138666 "Whse.-Post Receipt FN"
         WhseRcptHeader."Create Posted Header" := true;
         OnCodeOnBeforeWhseRcptHeaderModify(WhseRcptHeader, WhseRcptLine);
         WhseRcptHeader.Modify();
-        // Fashion : COMMIT;
+        // Fashion : Commit();
         WhseRcptLine.SetCurrentKey(WhseRcptLine."No.", WhseRcptLine."Source Type", WhseRcptLine."Source Subtype", WhseRcptLine."Source No.", WhseRcptLine."Source Line No.");
         WhseRcptLine.FindSet(true, true);
         repeat
@@ -121,7 +120,7 @@ codeunit 5138666 "Whse.-Post Receipt FN"
             // InitSourceDocumentHeader;
             InitSourceDocumentHeader();
             InitSourceDocumentLines(WhseRcptLine);
-            // Fashion : COMMIT;
+            // Fashion : Commit();
             CounterSourceDocTotal := CounterSourceDocTotal + 1;
 
             OnBeforePostSourceDocument(WhseRcptLine, PurchHeader, SalesHeader, TransHeader);
@@ -521,14 +520,14 @@ codeunit 5138666 "Whse.-Post Receipt FN"
         Message(MessageText, CounterSourceDocOK, CounterSourceDocTotal, CounterPutAways);
     end;
 
-    local procedure UpdateWhseRcptLineBuf(WhseRcptLine2: Record "Warehouse Receipt Line")
+    local procedure UpdateTempWhseRcptLineBuf(WhseRcptLine2: Record "Warehouse Receipt Line")
     begin
-        WhseRcptLineBuf."No." := WhseRcptLine2."No.";
-        WhseRcptLineBuf."Line No." := WhseRcptLine2."Line No.";
-        if not WhseRcptLineBuf.Find() then begin
-            WhseRcptLineBuf.Init();
-            WhseRcptLineBuf := WhseRcptLine2;
-            WhseRcptLineBuf.Insert();
+        TempWhseRcptLineBuf."No." := WhseRcptLine2."No.";
+        TempWhseRcptLineBuf."Line No." := WhseRcptLine2."Line No.";
+        if not TempWhseRcptLineBuf.Find() then begin
+            TempWhseRcptLineBuf.Init();
+            TempWhseRcptLineBuf := WhseRcptLine2;
+            TempWhseRcptLineBuf.Insert();
         end;
 
     end;
@@ -752,7 +751,7 @@ codeunit 5138666 "Whse.-Post Receipt FN"
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
         SourcePurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeaderCreated_LTT: Record "Purchase Header" temporary;
+        TempPurchaseHeaderCreated_LTT: Record "Purchase Header" temporary;
         PurchaseHeader_LT: Record "Purchase Header";
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         PurchGetReceipt_LC: Codeunit "Purch.-Get Receipt";
@@ -772,12 +771,12 @@ codeunit 5138666 "Whse.-Post Receipt FN"
                     // WE kann unterschiedliche Zahlungbedingungen haben
                     SourcePurchaseHeader_LT.Get(SourcePurchaseHeader_LT."Document Type"::Order, PostedWhseReceiptLine_LT."Source No.");
 
-                    PurchaseHeaderCreated_LTT.Reset();
-                    PurchaseHeaderCreated_LTT.SetRange("Document Type", PurchaseHeaderCreated_LTT."Document Type"::Invoice);
-                    PurchaseHeaderCreated_LTT.SetRange("Pay-to Vendor No.", SourcePurchaseHeader_LT."Pay-to Vendor No.");
-                    PurchaseHeaderCreated_LTT.SetRange("Payment Terms Code", SourcePurchaseHeader_LT."Payment Terms Code");
-                    PurchaseHeaderCreated_LTT.SetRange("Payment Method Code", SourcePurchaseHeader_LT."Payment Method Code");
-                    if not PurchaseHeaderCreated_LTT.FindFirst() then begin
+                    TempPurchaseHeaderCreated_LTT.Reset();
+                    TempPurchaseHeaderCreated_LTT.SetRange("Document Type", TempPurchaseHeaderCreated_LTT."Document Type"::Invoice);
+                    TempPurchaseHeaderCreated_LTT.SetRange("Pay-to Vendor No.", SourcePurchaseHeader_LT."Pay-to Vendor No.");
+                    TempPurchaseHeaderCreated_LTT.SetRange("Payment Terms Code", SourcePurchaseHeader_LT."Payment Terms Code");
+                    TempPurchaseHeaderCreated_LTT.SetRange("Payment Method Code", SourcePurchaseHeader_LT."Payment Method Code");
+                    if not TempPurchaseHeaderCreated_LTT.FindFirst() then begin
                         Clear(PurchaseHeader_LT);
                         PurchaseHeader_LT.Init();
                         PurchaseHeader_LT."No." := '';
@@ -850,11 +849,11 @@ codeunit 5138666 "Whse.-Post Receipt FN"
 
                         PurchaseHeader_LT.Modify();
 
-                        PurchaseHeaderCreated_LTT.Init();
-                        PurchaseHeaderCreated_LTT.TransferFields(PurchaseHeader_LT);
-                        PurchaseHeaderCreated_LTT.Insert();
+                        TempPurchaseHeaderCreated_LTT.Init();
+                        TempPurchaseHeaderCreated_LTT.TransferFields(PurchaseHeader_LT);
+                        TempPurchaseHeaderCreated_LTT.Insert();
                     end else
-                        PurchaseHeader_LT.Get(PurchaseHeaderCreated_LTT."Document Type", PurchaseHeaderCreated_LTT."No.");
+                        PurchaseHeader_LT.Get(TempPurchaseHeaderCreated_LTT."Document Type", TempPurchaseHeaderCreated_LTT."No.");
 
                     PurchRcptLine_LT.Reset();
                     PurchRcptLine_LT.SetRange("Document No.", PostedWhseReceiptLine_LT."Posted Source No.");
@@ -900,8 +899,8 @@ codeunit 5138666 "Whse.-Post Receipt FN"
         PostedWhsRecHeader_LT: Record "Posted Whse. Receipt Header";
         PostedWhsRecLine_LT: Record "Posted Whse. Receipt Line";
         ItemJnlLine_LT: Record "Item Journal Line";
-        AdviceHeader_LTT: Record "Advice Header" temporary;
-        AdviceLine_LTT: Record "Advice Line" temporary;
+        TempAdviceHeader_LTT: Record "Advice Header" temporary;
+        TempAdviceLine_LTT: Record "Advice Line" temporary;
         AdviceLine_LT: Record "Advice Line";
         AdviceMgt_LC: Codeunit "Advice Mgt.";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
@@ -925,24 +924,24 @@ codeunit 5138666 "Whse.-Post Receipt FN"
             repeat
                 Index_L := Index_L + 1;
                 Dialog_L.Update(1, Round(Index_L / Count_L * 10000, 1));
-                Clear(AdviceHeader_LTT);
-                Clear(AdviceLine_LTT);
+                Clear(TempAdviceHeader_LTT);
+                Clear(TempAdviceLine_LTT);
 
-                AdviceHeader_LTT."Target Location Code" := PostedWhsRecLine_LT."Location Code";
+                TempAdviceHeader_LTT."Target Location Code" := PostedWhsRecLine_LT."Location Code";
 
-                AdviceLine_LTT."Document No." := PostedWhsRecLine_LT."No.";
-                AdviceLine_LTT."Item No." := PostedWhsRecLine_LT."Item No.";
-                AdviceLine_LTT."Variant Code" := PostedWhsRecLine_LT."Variant Code";
-                AdviceLine_LTT."Qty.to Receive Part QM" := PostedWhsRecLine_LT."Qty. to Receive Part QM";
-                AdviceLine_LTT."Line No." := PostedWhsRecLine_LT."Line No.";
-                AdviceLine_LTT."Origin Order No." := PostedWhsRecLine_LT."Order No.";
+                TempAdviceLine_LTT."Document No." := PostedWhsRecLine_LT."No.";
+                TempAdviceLine_LTT."Item No." := PostedWhsRecLine_LT."Item No.";
+                TempAdviceLine_LTT."Variant Code" := PostedWhsRecLine_LT."Variant Code";
+                TempAdviceLine_LTT."Qty.to Receive Part QM" := PostedWhsRecLine_LT."Qty. to Receive Part QM";
+                TempAdviceLine_LTT."Line No." := PostedWhsRecLine_LT."Line No.";
+                TempAdviceLine_LTT."Origin Order No." := PostedWhsRecLine_LT."Order No.";
 
                 Clear(AdviceMgt_LC);
                 Clear(ItemJnlLine_LT);
-                AdviceMgt_LC.CreateItemJnlLineTransferQM(AdviceHeader_LTT,
-                                                            AdviceLine_LTT,
+                AdviceMgt_LC.CreateItemJnlLineTransferQM(TempAdviceHeader_LTT,
+                                                            TempAdviceLine_LTT,
                                                             ItemJnlLine_LT,
-                                                            AdviceLine_LTT."Document No.");
+                                                            TempAdviceLine_LTT."Document No.");
                 Clear(ItemJnlPostLine_LC);
                 ItemJnlPostLine_LC.Run(ItemJnlLine_LT);
 
@@ -1061,19 +1060,19 @@ codeunit 5138666 "Whse.-Post Receipt FN"
 
     local procedure RegisterWhseJnlLines_FN()
     var
-        WarehouseJournalLine_LTT: Record "Warehouse Journal Line" temporary;
+        TempWarehouseJournalLine_LTT: Record "Warehouse Journal Line" temporary;
         WarehouseJournalLineBuffer_LC: Codeunit "Warehouse Journal Line Buffer";
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
     begin
         // beterna SKe 14.06.2019
         // Nachgelagerte Lagerplatzpostenbuchung: Whse Jnl Line registrieren
-        WarehouseJournalLineBuffer_LC.GetWhseJnlLinesFromBuffer_FN(WarehouseJournalLine_LTT);
-        WarehouseJournalLine_LTT.Reset();
-        if WarehouseJournalLine_LTT.FindSet() then begin
+        WarehouseJournalLineBuffer_LC.GetWhseJnlLinesFromBuffer_FN(TempWarehouseJournalLine_LTT);
+        TempWarehouseJournalLine_LTT.Reset();
+        if TempWarehouseJournalLine_LTT.FindSet() then begin
             repeat
                 Clear(WhseJnlRegisterLine_LC);
-                WhseJnlRegisterLine_LC.RegisterWhseJnlLine(WarehouseJournalLine_LTT);
-            until WarehouseJournalLine_LTT.Next() = 0;
+                WhseJnlRegisterLine_LC.RegisterWhseJnlLine(TempWarehouseJournalLine_LTT);
+            until TempWarehouseJournalLine_LTT.Next() = 0;
             WarehouseJournalLineBuffer_LC.ClearBuffer();
         end;
     end;

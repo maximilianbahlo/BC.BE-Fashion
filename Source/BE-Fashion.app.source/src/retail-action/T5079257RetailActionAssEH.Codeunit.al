@@ -10,9 +10,9 @@ codeunit 5407849 T_5079257_RetailActionAss_EH
     var
         RetailActionMgt_GC: Codeunit "Retail Action Mgt.";
 
-    [EventSubscriber(ObjectType::Table, 5079257, 'OnAfterValidateEvent', 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Retail Action Assigned", 'OnAfterValidateEvent', 'Item No.', false, false)]
     [Scope('OnPrem')]
-    procedure OnAfterValidateItemNo(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateItemNo(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
             exit;
@@ -25,9 +25,9 @@ codeunit 5407849 T_5079257_RetailActionAss_EH
         RetailActionMgt_GC.UpdatePrices(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079257, 'OnAfterValidateEvent', 'Order No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Retail Action Assigned", 'OnAfterValidateEvent', 'Order No.', false, false)]
     [Scope('OnPrem')]
-    procedure OnAfterValidateOrderNo(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateOrderNo(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
             exit;
@@ -37,9 +37,9 @@ codeunit 5407849 T_5079257_RetailActionAss_EH
         RetailActionMgt_GC.CalcExpectedReceiptDate(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079257, 'OnAfterValidateEvent', 'Unit Price', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Retail Action Assigned", 'OnAfterValidateEvent', 'Unit Price', false, false)]
     [Scope('OnPrem')]
-    procedure OnAfterValidateUnitPrice(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateUnitPrice(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
             exit;
@@ -48,9 +48,9 @@ codeunit 5407849 T_5079257_RetailActionAss_EH
         RetailActionMgt_GC.UpdateReduction(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079257, 'OnAfterValidateEvent', 'Campaign Unit Price', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Retail Action Assigned", 'OnAfterValidateEvent', 'Campaign Unit Price', false, false)]
     [Scope('OnPrem')]
-    procedure OnAfterValidateCampaignPrice(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateCampaignPrice(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
             exit;
@@ -62,9 +62,9 @@ codeunit 5407849 T_5079257_RetailActionAss_EH
         RetailActionMgt_GC.UpdateReduction(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079257, 'OnAfterValidateEvent', 'Reduction', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Retail Action Assigned", 'OnAfterValidateEvent', 'Reduction', false, false)]
     [Scope('OnPrem')]
-    procedure OnAfterValidateReduction(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateReduction(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
             exit;
@@ -73,7 +73,7 @@ codeunit 5407849 T_5079257_RetailActionAss_EH
         RetailActionMgt_GC.UpdatePrices(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079257, 'OnAfterValidateEvent', 'Action Reduction %', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Retail Action Assigned", 'OnAfterValidateEvent', 'Action Reduction %', false, false)]
     local procedure OnAfterValidateActionReduction(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
@@ -83,9 +83,9 @@ codeunit 5407849 T_5079257_RetailActionAss_EH
         RetailActionMgt_GC.UpdatePrices(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079257, 'OnAfterValidateEvent', 'Colour Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Retail Action Assigned", 'OnAfterValidateEvent', 'Colour Code', false, false)]
     [Scope('OnPrem')]
-    procedure OnAfterValidateColourCode(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
+    local procedure OnAfterValidateColourCode(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
             exit;
@@ -97,7 +97,7 @@ codeunit 5407849 T_5079257_RetailActionAss_EH
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079257, 'OnAfterValidateEvent', 'Canceled', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Retail Action Assigned", 'OnAfterValidateEvent', 'Canceled', false, false)]
     local procedure OnAfterValidateCanceled(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
@@ -107,7 +107,7 @@ codeunit 5407849 T_5079257_RetailActionAss_EH
         RetailActionMgt_GC.TestStatusOpen_RA(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5079257, 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Retail Action Assigned", 'OnBeforeModifyEvent', '', false, false)]
     local procedure OnBeforeModifyRetailAction(var Rec: Record "Retail Action Assigned"; var xRec: Record "Retail Action Assigned"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary() then

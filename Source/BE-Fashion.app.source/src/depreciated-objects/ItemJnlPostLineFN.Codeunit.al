@@ -25,13 +25,13 @@ codeunit 5079440 "Item Jnl.-Post Line FN"
         NextLineNo_G := 10000;
         CreateWarehouseLineBuffer_FN(Rec);
         IsHandled_L := false;
-        OnBeforePostWhseJnlLineBuffer(Rec, WhseJournalLine_GTT, IsHandled_L);
+        OnBeforePostWhseJnlLineBuffer(Rec, TempWhseJournalLine_GTT, IsHandled_L);
         if not IsHandled_L then
-            PostWhseJnlLineBuffer(WhseJournalLine_GTT);
+            PostWhseJnlLineBuffer(TempWhseJournalLine_GTT);
     end;
 
     var
-        WhseJournalLine_GTT: Record "Warehouse Journal Line" temporary;
+        TempWhseJournalLine_GTT: Record "Warehouse Journal Line" temporary;
         GlobalItemLedgEntry_G: Integer;
         NextLineNo_G: Integer;
 
@@ -40,7 +40,7 @@ codeunit 5079440 "Item Jnl.-Post Line FN"
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
     begin
         // beterna SKe 30.04.2019
-        WhseJournalLine_GTT.DeleteAll();
+        TempWhseJournalLine_GTT.DeleteAll();
         ItemJnlPostLine_LC.RunWithCheck(ItemJournalLine_PT);
         GlobalItemLedgEntry_G := ItemJournalLine_PT."Item Shpt. Entry No.";
     end;
@@ -168,7 +168,7 @@ codeunit 5079440 "Item Jnl.-Post Line FN"
             WhseJournalLine_LT."Item Category Code" := ItemJnlLine_PT."Item Category Code";
             WhseJournalLine_LT."Item No. 2" := ItemJnlLine_PT."Item No. 2";
 
-            FillWhseJnlLineBuffer(WhseJournalLine_LT, WhseJournalLine_GTT);
+            FillWhseJnlLineBuffer(WhseJournalLine_LT, TempWhseJournalLine_GTT);
         end;
 
     end;

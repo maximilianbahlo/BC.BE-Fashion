@@ -125,7 +125,7 @@ codeunit 5079222 "Copy Item Mgt."
     /// <summary>
     /// Delete copied item variant data if only selected variants should be copied
     /// </summary>
-    /// <param name="CopyItemBuffer_PT">buffer table from page copy item<</param>
+    /// <param name="CopyItemBuffer_PT">buffer table from page copy item</param>
     /// <param name="FromItemNo">source item no.</param>
     /// <param name="ToItemNo">target item no.</param> 
     [Obsolete('Should be replaced by the new implementation (V16) of price calculation.', '16.0')]
@@ -183,7 +183,7 @@ codeunit 5079222 "Copy Item Mgt."
     /// <summary>
     /// Use ingredient no. series if the source item is an ingredient.
     /// </summary>
-    /// <param name="CopyItemBuffer">buffer table from page copy item<</param>
+    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
     procedure SetIngredientNoSeries(var CopyItemBuffer_PT: Record "Copy Item Buffer")
     var
         Item_LT: Record Item;

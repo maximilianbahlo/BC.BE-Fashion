@@ -151,7 +151,7 @@ codeunit 5138713 "Create Prod. Order Lines Func."
 
     local procedure CopyFromSalesOrder(SalesHeader: Record "Sales Header"): Boolean
     var
-        SalesPlanLine: Record "Sales Planning Line" temporary;
+        TempSalesPlanLine_LTT: Record "Sales Planning Line" temporary;
         Location: Record Location;
         LeadTimeMgt: Codeunit "Lead-Time Management";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
@@ -172,19 +172,19 @@ codeunit 5138713 "Create Prod. Order Lines Func."
                    ((SalesLine."Outstanding Quantity" - SalesLine."Reserved Quantity") <> 0)
                 then
                     if IsReplSystemProdOrder(SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code") then begin
-                        SalesPlanLine.Init();
-                        SalesPlanLine."Sales Order No." := SalesLine."Document No.";
-                        SalesPlanLine."Sales Order Line No." := SalesLine."Line No.";
-                        SalesPlanLine.Validate("Item No.", SalesLine."No.");
-                        OnCopyFromSalesOrderOnBeforeSalesPlanLineInsert(SalesLine, SalesPlanLine);
-                        SalesPlanLine.Insert();
+                        TempSalesPlanLine_LTT.Init();
+                        TempSalesPlanLine_LTT."Sales Order No." := SalesLine."Document No.";
+                        TempSalesPlanLine_LTT."Sales Order Line No." := SalesLine."Line No.";
+                        TempSalesPlanLine_LTT.Validate("Item No.", SalesLine."No.");
+                        OnCopyFromSalesOrderOnBeforeTempSalesPlanLine_LTTInsert(SalesLine, TempSalesPlanLine_LTT);
+                        TempSalesPlanLine_LTT.Insert();
                     end;
             until SalesLine.Next() = 0;
 
-        SalesPlanLine.SetCurrentKey("Low-Level Code");
-        if SalesPlanLine.FindSet() then
+        TempSalesPlanLine_LTT.SetCurrentKey("Low-Level Code");
+        if TempSalesPlanLine_LTT.FindSet() then
             repeat
-                SalesLine.Get(SalesHeader."Document Type", SalesPlanLine."Sales Order No.", SalesPlanLine."Sales Order Line No.");
+                SalesLine.Get(SalesHeader."Document Type", TempSalesPlanLine_LTT."Sales Order No.", TempSalesPlanLine_LTT."Sales Order Line No.");
                 SalesLine.CalcFields("Reserved Quantity");
 
                 InitProdOrderLine(SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code");
@@ -219,9 +219,9 @@ codeunit 5138713 "Create Prod. Order Lines Func."
                       ProdOrderLine."Remaining Qty. (Base)" - ProdOrderLine."Reserved Qty. (Base)");
                 end;
                 CopyDimFromSalesLine(SalesLine, ProdOrderLine);
-                OnCopyFromSalesOrderOnBeforeProdOrderLineModify(ProdOrderLine, SalesLine, SalesPlanLine);
+                OnCopyFromSalesOrderOnBeforeProdOrderLineModify(ProdOrderLine, SalesLine, TempSalesPlanLine_LTT);
                 ProdOrderLine.Modify();
-            until (SalesPlanLine.Next() = 0);
+            until (TempSalesPlanLine_LTT.Next() = 0);
         exit(not ErrorOccured);
     end;
 
@@ -619,7 +619,7 @@ codeunit 5138713 "Create Prod. Order Lines Func."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCopyFromSalesOrderOnBeforeSalesPlanLineInsert(var SalesLine: Record "Sales Line"; SalesPlanningLine: Record "Sales Planning Line")
+    local procedure OnCopyFromSalesOrderOnBeforeTempSalesPlanLine_LTTInsert(var SalesLine: Record "Sales Line"; SalesPlanningLine: Record "Sales Planning Line")
     begin
     end;
 

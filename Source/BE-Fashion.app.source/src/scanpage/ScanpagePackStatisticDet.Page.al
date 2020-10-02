@@ -83,9 +83,9 @@ page 5407515 "Scanpage Pack. Statistic Det."
     var
         Found_L: Boolean;
     begin
-        PackageLine_GTT.Copy(Rec);
-        Found_L := PackageLine_GTT.Find(Which);
-        Rec := PackageLine_GTT;
+        TempPackageLine_GTT.Copy(Rec);
+        Found_L := TempPackageLine_GTT.Find(Which);
+        Rec := TempPackageLine_GTT;
         exit(Found_L);
     end;
 
@@ -93,15 +93,15 @@ page 5407515 "Scanpage Pack. Statistic Det."
     var
         ResultSteps_L: Integer;
     begin
-        PackageLine_GTT.Copy(Rec);
-        ResultSteps_L := PackageLine_GTT.Next(Steps);
-        Rec := PackageLine_GTT;
+        TempPackageLine_GTT.Copy(Rec);
+        ResultSteps_L := TempPackageLine_GTT.Next(Steps);
+        Rec := TempPackageLine_GTT;
         exit(ResultSteps_L);
     end;
 
     var
         PackageHeader_GT: Record "Package Header";
-        PackageLine_GTT: Record "Package Line" temporary;
+        TempPackageLine_GTT: Record "Package Line" temporary;
 
     [Scope('OnPrem')]
     procedure SetPackageHeader(PackageHeader_PT: Record "Package Header")
@@ -119,18 +119,18 @@ page 5407515 "Scanpage Pack. Statistic Det."
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
         if PackageLine_LT.Find('-') then
             repeat
-                PackageLine_GTT.Reset();
-                PackageLine_GTT.SetRange("Document No.", PackageLine_LT."Document No.");
-                PackageLine_GTT.SetRange("EAN-Code", PackageLine_LT."EAN-Code");
-                if not PackageLine_GTT.FindFirst() then begin
-                    PackageLine_GTT.Init();
-                    PackageLine_GTT.TransferFields(PackageLine_LT);
-                    PackageLine_GTT.Quantity := 0;
-                    PackageLine_GTT.Insert();
+                TempPackageLine_GTT.Reset();
+                TempPackageLine_GTT.SetRange("Document No.", PackageLine_LT."Document No.");
+                TempPackageLine_GTT.SetRange("EAN-Code", PackageLine_LT."EAN-Code");
+                if not TempPackageLine_GTT.FindFirst() then begin
+                    TempPackageLine_GTT.Init();
+                    TempPackageLine_GTT.TransferFields(PackageLine_LT);
+                    TempPackageLine_GTT.Quantity := 0;
+                    TempPackageLine_GTT.Insert();
                 end;
 
-                PackageLine_GTT.Quantity := PackageLine_GTT.Quantity + PackageLine_LT.Quantity;
-                PackageLine_GTT.Modify();
+                TempPackageLine_GTT.Quantity := TempPackageLine_GTT.Quantity + PackageLine_LT.Quantity;
+                TempPackageLine_GTT.Modify();
             until PackageLine_LT.Next() = 0;
     end;
 }

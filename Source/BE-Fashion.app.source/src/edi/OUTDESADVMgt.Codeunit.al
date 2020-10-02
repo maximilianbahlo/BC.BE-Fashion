@@ -21,7 +21,7 @@ codeunit 5079460 "OUT DESADV Mgt."
     end;
 
     var
-        OUTDESADVHeaderTemp_GT: Record "OUT DESADV Header" temporary;
+        TempOUTDESADVHeader_GTT: Record "OUT DESADV Header" temporary;
         HideDialog_G: Boolean;
 
     [Scope('OnPrem')]
@@ -30,7 +30,7 @@ codeunit 5079460 "OUT DESADV Mgt."
         EDISetup_LT: Record "EDI Setup";
         OUTDESADVLine_LT: Record "OUT DESADV Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
-        GLN_LTT: Record GLN temporary;
+        TempGLN_LTT: Record GLN temporary;
         OUTDESADVHeader_LT: Record "OUT DESADV Header";
         OUTDESADVHeader2_LT: Record "OUT DESADV Header";
         EDIExportHandler_LT: Record "EDI Export Handler";
@@ -50,44 +50,44 @@ codeunit 5079460 "OUT DESADV Mgt."
         FileCreated_L: Boolean;
         ExportingToFileTxt: Label 'Exporting to file';
     begin
-        if OUTDESADVHeaderTemp_GT.IsEmpty() then
+        if TempOUTDESADVHeader_GTT.IsEmpty() then
             exit;
 
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
 
-        OUTDESADVHeaderTemp_GT.Reset();
-        OUTDESADVHeaderTemp_GT.SetCurrentKey("ID Receiver");
-        if OUTDESADVHeaderTemp_GT.FindSet(true, false) then
+        TempOUTDESADVHeader_GTT.Reset();
+        TempOUTDESADVHeader_GTT.SetCurrentKey("ID Receiver");
+        if TempOUTDESADVHeader_GTT.FindSet(true, false) then
             repeat
-                if (not GLN_LTT.Get(OUTDESADVHeaderTemp_GT."ID Receiver")) or
+                if (not TempGLN_LTT.Get(TempOUTDESADVHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
                     EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT DESADV", FileCreated_L);
 
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, OUTDESADVHeaderTemp_GT."Message Name", OUTDESADVHeaderTemp_GT."ID Receiver", OUTDESADVHeaderTemp_GT."No.",
+                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTDESADVHeader_GTT."Message Name", TempOUTDESADVHeader_GTT."ID Receiver", TempOUTDESADVHeader_GTT."No.",
                                                      EDIEventJournal_LT."Document Type"::"OUT DESADV", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
                     then
                         exit;
 
                     // Datei Kopfsatz
-                    RecRef_LTR.GetTable(OUTDESADVHeaderTemp_GT);
-                    LastFieldNo_L := OUTDESADVHeaderTemp_GT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTDESADVHeaderTemp_GT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
+                    RecRef_LTR.GetTable(TempOUTDESADVHeader_GTT);
+                    LastFieldNo_L := TempOUTDESADVHeader_GTT.FieldNo("ID Sender");
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTDESADVHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
                         File_L.Write(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
-                        GLN_LTT.Init();
-                        GLN_LTT.GLN := OUTDESADVHeaderTemp_GT."ID Receiver";
-                        GLN_LTT.Insert();
+                        TempGLN_LTT.Init();
+                        TempGLN_LTT.GLN := TempOUTDESADVHeader_GTT."ID Receiver";
+                        TempGLN_LTT.Insert();
                     end;                                  //beterna DAN 18.09.17
                 end;
 
 
                 // OUT VERPAC
                 VERPACLine_LT.Reset();
-                VERPACLine_LT.SetRange("Document No.", OUTDESADVHeaderTemp_GT."No.");
+                VERPACLine_LT.SetRange("Document No.", TempOUTDESADVHeader_GTT."No.");
                 if VERPACLine_LT.FindSet() then begin
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(VERPACLine_LT);
                     if not HideDialog_G then
@@ -99,7 +99,7 @@ codeunit 5079460 "OUT DESADV Mgt."
                         if not HideDialog_G then
                             DialogMgt_LC.UpdateDialog(0);
 
-                        if OUTDESADVHeaderTemp_GT."Send Package Data" = OUTDESADVHeaderTemp_GT."Send Package Data"::Detail then begin
+                        if TempOUTDESADVHeader_GTT."Send Package Data" = TempOUTDESADVHeader_GTT."Send Package Data"::Detail then begin
                             // OUT DESADV Zeilen
                             SetHideDialog(true);
                             ExportOUTDesadvLine(File_L, ConstSeparator_L, VERPACLine_LT."Source No.");
@@ -112,13 +112,13 @@ codeunit 5079460 "OUT DESADV Mgt."
                 end;
 
                 // OUT DESADV Zeilen exportieren, wenn wenn keine Paketdetails gesendet werden sollen
-                if not (OUTDESADVHeaderTemp_GT."Send Package Data" = OUTDESADVHeaderTemp_GT."Send Package Data"::Detail) then begin
+                if not (TempOUTDESADVHeader_GTT."Send Package Data" = TempOUTDESADVHeader_GTT."Send Package Data"::Detail) then begin
                     SetHideDialog(true);
                     ExportOUTDesadvLine(File_L, ConstSeparator_L, VERPACLine_LT."Source No.");
                     SetHideDialog(false);
                 end;
 
-                OUTDESADVHeader_LT.Get(OUTDESADVHeaderTemp_GT."No.");
+                OUTDESADVHeader_LT.Get(TempOUTDESADVHeader_GTT."No.");
                 OUTDESADVHeader_LT."File created" := true;
                 OUTDESADVHeader_LT."File Creation Date" := FileDate_L;
                 OUTDESADVHeader_LT."File Creation Time" := FileTime_L;
@@ -133,7 +133,7 @@ codeunit 5079460 "OUT DESADV Mgt."
                 if OUTDESADVHeader2_LT.IsEmpty() then
                     EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTDESADVHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
-            until OUTDESADVHeaderTemp_GT.Next() = 0;
+            until TempOUTDESADVHeader_GTT.Next() = 0;
 
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT DESADV", FileCreated_L);
     end;
@@ -150,7 +150,7 @@ codeunit 5079460 "OUT DESADV Mgt."
     begin
         // Positionsdaten
         OUTDESADVLine_LT.Reset();
-        OUTDESADVLine_LT.SetRange("Document No.", OUTDESADVHeaderTemp_GT."No.");
+        OUTDESADVLine_LT.SetRange("Document No.", TempOUTDESADVHeader_GTT."No.");
         OUTDESADVLine_LT.SetFilter("Source No.", SourceNoFilter_P);
         if OUTDESADVLine_LT.FindSet() then begin
             LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTDESADVLine_LT);
@@ -182,9 +182,9 @@ codeunit 5079460 "OUT DESADV Mgt."
         EDIExportHandler_LT.Get(OUTDESADVHeader_PT."Export Entry No.");
         EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Export);
 
-        OUTDESADVHeaderTemp_GT.Init();
-        OUTDESADVHeaderTemp_GT.TransferFields(OUTDESADVHeader_LT);
-        OUTDESADVHeaderTemp_GT.Insert();
+        TempOUTDESADVHeader_GTT.Init();
+        TempOUTDESADVHeader_GTT.TransferFields(OUTDESADVHeader_LT);
+        TempOUTDESADVHeader_GTT.Insert();
     end;
 
     [Scope('OnPrem')]
@@ -454,11 +454,11 @@ codeunit 5079460 "OUT DESADV Mgt."
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         SalesShipmentHeader2_LT: Record "Sales Shipment Header";
-        SalesShipmentHeader_LTT: Record "Sales Shipment Header" temporary;
+        TempSalesShipmentHeader_LTT: Record "Sales Shipment Header" temporary;
         SalesShipmentLine_LT: Record "Sales Shipment Line";
         EDIPartner_LT: Record "EDI Partner";
         PackageHeaderArchive_LT: Record "Package Header Archive";
-        PackageHeaderArchive_LTT: Record "Package Header Archive" temporary;
+        TempPackageHeaderArchive_LTT: Record "Package Header Archive" temporary;
         PackageLineArchive_LT: Record "Package Line Archive";
         OUTDESADVHeader_LT: Record "OUT DESADV Header";
         EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
@@ -477,11 +477,11 @@ codeunit 5079460 "OUT DESADV Mgt."
             repeat
                 PostedWhseShipmentLine_LT.TestField("Destination No.", SalesShipmentHeader_LT."Sell-to Customer No.");
                 if SalesShipmentHeader2_LT.Get(PostedWhseShipmentLine_LT."Posted Source No.") and
-                   not SalesShipmentHeader_LTT.Get(PostedWhseShipmentLine_LT."Posted Source No.")
+                   not TempSalesShipmentHeader_LTT.Get(PostedWhseShipmentLine_LT."Posted Source No.")
                 then begin
-                    SalesShipmentHeader_LTT.Init();
-                    SalesShipmentHeader_LTT.TransferFields(SalesShipmentHeader2_LT);
-                    SalesShipmentHeader_LTT.Insert();
+                    TempSalesShipmentHeader_LTT.Init();
+                    TempSalesShipmentHeader_LTT.TransferFields(SalesShipmentHeader2_LT);
+                    TempSalesShipmentHeader_LTT.Insert();
                 end;
 
                 if EDIPartner_LT."Send Package Data" in [EDIPartner_LT."Send Package Data"::Detail, EDIPartner_LT."Send Package Data"::Basic] then begin
@@ -489,12 +489,12 @@ codeunit 5079460 "OUT DESADV Mgt."
                     PackageHeaderArchive_LT.SetCurrentKey("Shipment No.");
                     PackageHeaderArchive_LT.SetRange("Shipment No.", PostedWhseShipmentLine_LT."Whse. Shipment No.");
                     if PackageHeaderArchive_LT.FindFirst() and
-                       not PackageHeaderArchive_LTT.Get(PackageHeaderArchive_LT."No.")
+                       not TempPackageHeaderArchive_LTT.Get(PackageHeaderArchive_LT."No.")
                     then
                         repeat
-                            PackageHeaderArchive_LTT.Init();
-                            PackageHeaderArchive_LTT.TransferFields(PackageHeaderArchive_LT);
-                            PackageHeaderArchive_LTT.Insert();
+                            TempPackageHeaderArchive_LTT.Init();
+                            TempPackageHeaderArchive_LTT.TransferFields(PackageHeaderArchive_LT);
+                            TempPackageHeaderArchive_LTT.Insert();
                         until PackageHeaderArchive_LT.Next() = 0;
                 end;
 
@@ -504,39 +504,39 @@ codeunit 5079460 "OUT DESADV Mgt."
         case EDIPartner_LT."Send Package Data" of
             EDIPartner_LT."Send Package Data"::"No Package", EDIPartner_LT."Send Package Data"::Basic:
                 begin
-                    SalesShipmentHeader_LTT.Reset();
-                    if SalesShipmentHeader_LTT.FindSet() then begin
-                        CreateDESADVHeader(OUTDESADVHeader_LT, EDIExportHandler_PT, SalesShipmentHeader_LTT, Database::"Posted Whse. Shipment Header", PostedWhseShipmentHeader_PT."No.");
-                        CreateVERPAC(OUTDESADVHeader_LT, PostedWhseShipmentHeader_PT, PackageHeaderArchive_LTT, EDIPartner_LT);
+                    TempSalesShipmentHeader_LTT.Reset();
+                    if TempSalesShipmentHeader_LTT.FindSet() then begin
+                        CreateDESADVHeader(OUTDESADVHeader_LT, EDIExportHandler_PT, TempSalesShipmentHeader_LTT, Database::"Posted Whse. Shipment Header", PostedWhseShipmentHeader_PT."No.");
+                        CreateVERPAC(OUTDESADVHeader_LT, PostedWhseShipmentHeader_PT, TempPackageHeaderArchive_LTT, EDIPartner_LT);
                         repeat
                             SalesShipmentLine_LT.Reset();
-                            SalesShipmentLine_LT.SetRange("Document No.", SalesShipmentHeader_LTT."No.");
+                            SalesShipmentLine_LT.SetRange("Document No.", TempSalesShipmentHeader_LTT."No.");
                             SalesShipmentLine_LT.SetRange(Type, SalesShipmentLine_LT.Type::Item);
                             SalesShipmentLine_LT.SetFilter(Quantity, '>%1', 0);
                             if SalesShipmentLine_LT.FindSet() then
                                 repeat
                                     NextLineNo_L := NextLineNo_L + 1;
-                                    CreateDESADVLineFromSShpmtLine(OUTDESADVHeader_LT, NextLineNo_L, SalesShipmentLine_LT, SalesShipmentHeader_LTT, SalesShipmentLine_LT.Quantity,
+                                    CreateDESADVLineFromSShpmtLine(OUTDESADVHeader_LT, NextLineNo_L, SalesShipmentLine_LT, TempSalesShipmentHeader_LTT, SalesShipmentLine_LT.Quantity,
                                                                    Database::"Posted Whse. Shipment Line", 0, PostedWhseShipmentLine_LT."No.", PostedWhseShipmentLine_LT."Line No.");
                                 until SalesShipmentLine_LT.Next() = 0;
-                        until SalesShipmentHeader_LTT.Next() = 0;
+                        until TempSalesShipmentHeader_LTT.Next() = 0;
                     end;
                 end;
             EDIPartner_LT."Send Package Data"::Detail:
                 begin
                     // --> DESADV kann pro WA-Zeile mehrere DESADV-Zeilen enthalten, da eine WA-Zeile in mehreren Paketen vorkommen kann
-                    SalesShipmentHeader_LTT.Reset();
-                    if SalesShipmentHeader_LTT.FindSet() then begin
-                        CreateDESADVHeader(OUTDESADVHeader_LT, EDIExportHandler_PT, SalesShipmentHeader_LTT, Database::"Posted Whse. Shipment Header", PostedWhseShipmentHeader_PT."No.");
-                        CreateVERPAC(OUTDESADVHeader_LT, PostedWhseShipmentHeader_PT, PackageHeaderArchive_LTT, EDIPartner_LT);
+                    TempSalesShipmentHeader_LTT.Reset();
+                    if TempSalesShipmentHeader_LTT.FindSet() then begin
+                        CreateDESADVHeader(OUTDESADVHeader_LT, EDIExportHandler_PT, TempSalesShipmentHeader_LTT, Database::"Posted Whse. Shipment Header", PostedWhseShipmentHeader_PT."No.");
+                        CreateVERPAC(OUTDESADVHeader_LT, PostedWhseShipmentHeader_PT, TempPackageHeaderArchive_LTT, EDIPartner_LT);
                     end;
 
-                    PackageHeaderArchive_LTT.Reset();
-                    if PackageHeaderArchive_LTT.FindSet() then
+                    TempPackageHeaderArchive_LTT.Reset();
+                    if TempPackageHeaderArchive_LTT.FindSet() then
                         repeat
 
                             PackageLineArchive_LT.Reset();
-                            PackageLineArchive_LT.SetRange("Document No.", PackageHeaderArchive_LTT."No.");
+                            PackageLineArchive_LT.SetRange("Document No.", TempPackageHeaderArchive_LTT."No.");
                             if PackageLineArchive_LT.FindSet() then
                                 repeat
 
@@ -556,12 +556,12 @@ codeunit 5079460 "OUT DESADV Mgt."
 
                                     // 3. OUT DESADV Zeile schreiben
                                     NextLineNo_L := NextLineNo_L + 1;
-                                    CreateDESADVLineFromSShpmtLine(OUTDESADVHeader_LT, NextLineNo_L, SalesShipmentLine_LT, SalesShipmentHeader_LTT, PackageLineArchive_LT.Quantity,
+                                    CreateDESADVLineFromSShpmtLine(OUTDESADVHeader_LT, NextLineNo_L, SalesShipmentLine_LT, TempSalesShipmentHeader_LTT, PackageLineArchive_LT.Quantity,
                                                                    Database::"Package Line Archive", 0, PackageLineArchive_LT."Document No.", PackageLineArchive_LT."Line No.");
 
                                 until PackageLineArchive_LT.Next() = 0;
 
-                        until PackageHeaderArchive_LTT.Next() = 0;
+                        until TempPackageHeaderArchive_LTT.Next() = 0;
                 end;
         end;
     end;

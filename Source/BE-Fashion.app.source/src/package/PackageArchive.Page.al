@@ -273,6 +273,26 @@ page 5232567 "Package Archive"
                     RunPageView = SORTING("Whse. Shipment No.");
                 }
             }
+            group("&Print")
+            {
+                Caption = '&Print';
+                action("Print Shipping Label again")
+                {
+                    Caption = 'Print Shipping Label again';
+                    ToolTip = 'Print Shipping Label again';
+                    Image = BarCode;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
+                    begin
+                        SalMgt_LC.GetLabel_PackageArchive(Rec, true);
+                    end;
+                }
+            }
         }
     }
 }

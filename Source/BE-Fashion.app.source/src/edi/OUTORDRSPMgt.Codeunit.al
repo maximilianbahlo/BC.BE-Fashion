@@ -18,13 +18,13 @@ codeunit 5079457 "OUT ORDRSP Mgt."
     end;
 
     var
-        OUTORDRSPHeaderTemp_GT: Record "OUT ORDRSP Header" temporary;
+        TempOUTORDRSPHeader_GTT: Record "OUT ORDRSP Header" temporary;
         HideDialog_G: Boolean;
 
     [Scope('OnPrem')]
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
-        GLN_LTT: Record GLN temporary;
+        TempGLN_LTT: Record GLN temporary;
         EDISetup_LT: Record "EDI Setup";
         OUTORDRSPLine_LT: Record "OUT ORDRSP Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
@@ -46,43 +46,43 @@ codeunit 5079457 "OUT ORDRSP Mgt."
         FileCreated_L: Boolean;
         ExportingToFileTxt: Label 'Exporting to file';
     begin
-        if OUTORDRSPHeaderTemp_GT.IsEmpty() then
+        if TempOUTORDRSPHeader_GTT.IsEmpty() then
             exit;
 
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
 
-        OUTORDRSPHeaderTemp_GT.Reset();
-        OUTORDRSPHeaderTemp_GT.SetCurrentKey("ID Receiver");
-        if OUTORDRSPHeaderTemp_GT.FindSet(true, false) then
+        TempOUTORDRSPHeader_GTT.Reset();
+        TempOUTORDRSPHeader_GTT.SetCurrentKey("ID Receiver");
+        if TempOUTORDRSPHeader_GTT.FindSet(true, false) then
             repeat
-                if (not GLN_LTT.Get(OUTORDRSPHeaderTemp_GT."ID Receiver")) or
+                if (not TempGLN_LTT.Get(TempOUTORDRSPHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
                     EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT ORDERS", FileCreated_L);
 
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, OUTORDRSPHeaderTemp_GT."Message Name", OUTORDRSPHeaderTemp_GT."ID Receiver", OUTORDRSPHeaderTemp_GT."No.",
+                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTORDRSPHeader_GTT."Message Name", TempOUTORDRSPHeader_GTT."ID Receiver", TempOUTORDRSPHeader_GTT."No.",
                                                      EDIEventJournal_LT."Document Type"::"OUT ORDRSP", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
                     then
                         exit;
 
                     // Datei Kopfsatz
-                    RecRef_LTR.GetTable(OUTORDRSPHeaderTemp_GT);
-                    LastFieldNo_L := OUTORDRSPHeaderTemp_GT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTORDRSPHeaderTemp_GT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
+                    RecRef_LTR.GetTable(TempOUTORDRSPHeader_GTT);
+                    LastFieldNo_L := TempOUTORDRSPHeader_GTT.FieldNo("ID Sender");
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDRSPHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
                         File_L.Write(Line_L);
 
                     if SummarizedExport_P then begin   // beterna DAN 05.09.17
-                        GLN_LTT.Init();
-                        GLN_LTT.GLN := OUTORDRSPHeaderTemp_GT."ID Receiver";
-                        GLN_LTT.Insert();
+                        TempGLN_LTT.Init();
+                        TempGLN_LTT.GLN := TempOUTORDRSPHeader_GTT."ID Receiver";
+                        TempGLN_LTT.Insert();
                     end;                               // beterna DAN 05.09.17
                 end;
 
                 // Positionsdaten
                 OUTORDRSPLine_LT.Reset();
-                OUTORDRSPLine_LT.SetRange("Document No.", OUTORDRSPHeaderTemp_GT."No.");
+                OUTORDRSPLine_LT.SetRange("Document No.", TempOUTORDRSPHeader_GTT."No.");
                 if OUTORDRSPLine_LT.FindSet() then begin
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTORDRSPLine_LT);
                     if not HideDialog_G then
@@ -98,7 +98,7 @@ codeunit 5079457 "OUT ORDRSP Mgt."
                         DialogMgt_LC.CloseDialog();
                 end;
 
-                OUTORDRSPHeader_LT.Get(OUTORDRSPHeaderTemp_GT."No.");
+                OUTORDRSPHeader_LT.Get(TempOUTORDRSPHeader_GTT."No.");
                 OUTORDRSPHeader_LT."File created" := true;
                 OUTORDRSPHeader_LT."File Creation Date" := FileDate_L;
                 OUTORDRSPHeader_LT."File Creation Time" := FileTime_L;
@@ -113,7 +113,7 @@ codeunit 5079457 "OUT ORDRSP Mgt."
                 if OUTORDRSPHeader2_LT.IsEmpty() then
                     EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
-            until OUTORDRSPHeaderTemp_GT.Next() = 0;
+            until TempOUTORDRSPHeader_GTT.Next() = 0;
 
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT ORDRSP", FileCreated_L);
     end;
@@ -132,9 +132,9 @@ codeunit 5079457 "OUT ORDRSP Mgt."
         EDIExportHandler_LT.Get(OUTORDRSPHeader_LT."Export Entry No.");
         EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Export);
 
-        OUTORDRSPHeaderTemp_GT.Init();
-        OUTORDRSPHeaderTemp_GT.TransferFields(OUTORDRSPHeader_LT);
-        OUTORDRSPHeaderTemp_GT.Insert();
+        TempOUTORDRSPHeader_GTT.Init();
+        TempOUTORDRSPHeader_GTT.TransferFields(OUTORDRSPHeader_LT);
+        TempOUTORDRSPHeader_GTT.Insert();
     end;
 
     [Scope('OnPrem')]

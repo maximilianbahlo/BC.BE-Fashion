@@ -11,7 +11,7 @@ codeunit 5079245 "Label Print Job Mgt."
     var
         PurchaseLine_LT: Record "Purchase Line";
         LabelPrintJobHeader_LT: Record "Label Print Job Header";
-        LabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
+        TempLabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         PrinterName_L: Text;
@@ -40,8 +40,8 @@ codeunit 5079245 "Label Print Job Mgt."
         if not ConfirmDialog(HideDialog_L, PurchOrdLbl, PurchaseHeader_PT."No.") then
             exit;
 
-        LabelPrintJobHeader_LTT.Reset();
-        LabelPrintJobHeader_LTT.DeleteAll();
+        TempLabelPrintJobHeader_LTT.Reset();
+        TempLabelPrintJobHeader_LTT.DeleteAll();
 
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
@@ -60,12 +60,12 @@ codeunit 5079245 "Label Print Job Mgt."
                 // Pro Etikettentyp ein Etikettendruckauftrag
                 xLabelPrintJobNo_L := LabelPrintJobHeader_LT."No.";
 
-                if CreateNewLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, PurchaseLine_LT."Label Type") then begin
+                if CreateNewLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, PurchaseLine_LT."Label Type") then begin
                     OnBeforeCreateLabelPrintJobHeaderFromPurchaseOrder(PurchaseHeader_PT, PurchaseLine_LT, LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L);
                     CreateLabelPrintJobHeader(LabelPrintJobHeader_LT, Database::"Purchase Header", PurchaseHeader_PT."Document Type".AsInteger(), PurchaseHeader_PT."No.", LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L,
                                               0, '', 0D);
 
-                    CreateTempLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
+                    CreateTempLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
                 end;
 
                 if xLabelPrintJobNo_L <> LabelPrintJobHeader_LT."No." then
@@ -93,8 +93,8 @@ codeunit 5079245 "Label Print Job Mgt."
             exit;
         end;
 
-        ReleaseAndPrintLabelPrintJobs(LabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
-        OpenLabelPrintJobs(LabelPrintJobHeader_LTT, OpenCard_L);
+        ReleaseAndPrintLabelPrintJobs(TempLabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
+        OpenLabelPrintJobs(TempLabelPrintJobHeader_LTT, OpenCard_L);
     end;
 
 
@@ -104,7 +104,7 @@ codeunit 5079245 "Label Print Job Mgt."
         Item_LT: Record Item;
         PurchaseLine_LT: Record "Purchase Line";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        LabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
+        TempLabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
         LabelPrintJobHeader_LT: Record "Label Print Job Header";
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
@@ -134,8 +134,8 @@ codeunit 5079245 "Label Print Job Mgt."
         if not ConfirmDialog(HideDialog_L, WhseRecLbl, WarehouseReceiptHeader_PT."No.") then
             exit;
 
-        LabelPrintJobHeader_LTT.Reset();
-        LabelPrintJobHeader_LTT.DeleteAll();
+        TempLabelPrintJobHeader_LTT.Reset();
+        TempLabelPrintJobHeader_LTT.DeleteAll();
 
         WarehouseReceiptLine_LT.Reset();
         WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_PT."No.");
@@ -150,11 +150,11 @@ codeunit 5079245 "Label Print Job Mgt."
                 // Pro Etikettentyp ein Etikettendruckauftrag
                 xLabelPrintJobNo_L := LabelPrintJobHeader_LT."No.";
                 Item_LT.Get(WarehouseReceiptLine_LT."Item No.");
-                if CreateNewLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."Label Type") then begin
+                if CreateNewLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."Label Type") then begin
                     OnBeforeCreateLabelPrintJobHeaderFromWarehouseReceipt(WarehouseReceiptHeader_PT, WarehouseReceiptLine_LT, LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L);
                     CreateLabelPrintJobHeader(LabelPrintJobHeader_LT, Database::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_PT."No.", LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L, 0, '', 0D);
 
-                    CreateTempLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
+                    CreateTempLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
                 end;
 
                 if xLabelPrintJobNo_L <> LabelPrintJobHeader_LT."No." then
@@ -191,8 +191,8 @@ codeunit 5079245 "Label Print Job Mgt."
             exit;
         end;
 
-        ReleaseAndPrintLabelPrintJobs(LabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
-        OpenLabelPrintJobs(LabelPrintJobHeader_LTT, OpenCard_L);
+        ReleaseAndPrintLabelPrintJobs(TempLabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
+        OpenLabelPrintJobs(TempLabelPrintJobHeader_LTT, OpenCard_L);
     end;
 
 
@@ -202,7 +202,7 @@ codeunit 5079245 "Label Print Job Mgt."
         Item_LT: Record Item;
         PurchaseLine_LT: Record "Purchase Line";
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        LabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
+        TempLabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
         LabelPrintJobHeader_LT: Record "Label Print Job Header";
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
@@ -233,8 +233,8 @@ codeunit 5079245 "Label Print Job Mgt."
         if not ConfirmDialog(HideDialog_L, PstWhseRecLbl, PostedWhseReceiptHeader_PT."No.") then
             exit;
 
-        LabelPrintJobHeader_LTT.Reset();
-        LabelPrintJobHeader_LTT.DeleteAll();
+        TempLabelPrintJobHeader_LTT.Reset();
+        TempLabelPrintJobHeader_LTT.DeleteAll();
 
         PostedWhseReceiptLine_LT.Reset();
         PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseReceiptHeader_PT."No.");
@@ -249,11 +249,11 @@ codeunit 5079245 "Label Print Job Mgt."
                 // Pro Etikettentyp ein Etikettendruckauftrag
                 xLabelPrintJobNo_L := LabelPrintJobHeader_LT."No.";
                 Item_LT.Get(PostedWhseReceiptLine_LT."Item No.");
-                if CreateNewLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."Label Type") then begin
+                if CreateNewLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."Label Type") then begin
                     OnBeforeCreateLabelPrintJobHeaderFromPostedWarehouseReceipt(PostedWhseReceiptHeader_PT, PostedWhseReceiptLine_LT, LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L);
                     CreateLabelPrintJobHeader(LabelPrintJobHeader_LT, Database::"Posted Whse. Receipt Header", 0, PostedWhseReceiptHeader_PT."No.", LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L, 0, '', 0D);
 
-                    CreateTempLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
+                    CreateTempLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
                 end;
 
                 if xLabelPrintJobNo_L <> LabelPrintJobHeader_LT."No." then
@@ -298,8 +298,8 @@ codeunit 5079245 "Label Print Job Mgt."
             exit;
         end;
 
-        ReleaseAndPrintLabelPrintJobs(LabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
-        OpenLabelPrintJobs(LabelPrintJobHeader_LTT, OpenCard_L);
+        ReleaseAndPrintLabelPrintJobs(TempLabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
+        OpenLabelPrintJobs(TempLabelPrintJobHeader_LTT, OpenCard_L);
     end;
 
 
@@ -308,7 +308,7 @@ codeunit 5079245 "Label Print Job Mgt."
         Item_LT: Record Item;
         SalesLine_LT: Record "Sales Line";
         LabelPrintJobHeader_LT: Record "Label Print Job Header";
-        LabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
+        TempLabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         PrinterName_L: Text;
@@ -337,8 +337,8 @@ codeunit 5079245 "Label Print Job Mgt."
         if not ConfirmDialog(HideDialog_L, SalesOrderLbl, SalesHeader_PT."No.") then
             exit;
 
-        LabelPrintJobHeader_LTT.Reset();
-        LabelPrintJobHeader_LTT.DeleteAll();
+        TempLabelPrintJobHeader_LTT.Reset();
+        TempLabelPrintJobHeader_LTT.DeleteAll();
 
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
@@ -358,12 +358,12 @@ codeunit 5079245 "Label Print Job Mgt."
                 xLabelPrintJobNo_L := LabelPrintJobHeader_LT."No.";
                 Item_LT.Get(SalesLine_LT."No.");
 
-                if CreateNewLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."Label Type") then begin
+                if CreateNewLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."Label Type") then begin
                     OnBeforeCreateLabelPrintJobHeaderFromSalesOrder(SalesHeader_PT, SalesLine_LT, LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L);
                     CreateLabelPrintJobHeader(LabelPrintJobHeader_LT, Database::"Sales Header", SalesHeader_PT."Document Type".AsInteger(), SalesHeader_PT."No.", LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L,
                                               0, '', 0D);
 
-                    CreateTempLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
+                    CreateTempLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
                 end;
 
                 if xLabelPrintJobNo_L <> LabelPrintJobHeader_LT."No." then
@@ -391,8 +391,8 @@ codeunit 5079245 "Label Print Job Mgt."
             exit;
         end;
 
-        ReleaseAndPrintLabelPrintJobs(LabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
-        OpenLabelPrintJobs(LabelPrintJobHeader_LTT, OpenCard_L);
+        ReleaseAndPrintLabelPrintJobs(TempLabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
+        OpenLabelPrintJobs(TempLabelPrintJobHeader_LTT, OpenCard_L);
     end;
 
 
@@ -402,7 +402,7 @@ codeunit 5079245 "Label Print Job Mgt."
         Item_LT: Record Item;
         SalesLine_LT: Record "Sales Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        LabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
+        TempLabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
         LabelPrintJobHeader_LT: Record "Label Print Job Header";
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
@@ -433,8 +433,8 @@ codeunit 5079245 "Label Print Job Mgt."
         if not ConfirmDialog(HideDialog_L, WhseShipLabelLbl, WarehouseShipmentHeader_PT."No.") then
             exit;
 
-        LabelPrintJobHeader_LTT.Reset();
-        LabelPrintJobHeader_LTT.DeleteAll();
+        TempLabelPrintJobHeader_LTT.Reset();
+        TempLabelPrintJobHeader_LTT.DeleteAll();
 
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
@@ -449,11 +449,11 @@ codeunit 5079245 "Label Print Job Mgt."
                 // Pro Etikettentyp ein Etikettendruckauftrag
                 xLabelPrintJobNo_L := LabelPrintJobHeader_LT."No.";
                 Item_LT.Get(WarehouseShipmentLine_LT."Item No.");
-                if CreateNewLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."Label Type") then begin
+                if CreateNewLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."Label Type") then begin
                     OnBeforeCreateLabelPrintJobHeaderFromWarehouseShipment(WarehouseShipmentHeader_PT, WarehouseShipmentLine_LT, LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L);
                     CreateLabelPrintJobHeader(LabelPrintJobHeader_LT, Database::"Warehouse Shipment Header", 0, WarehouseShipmentHeader_PT."No.", LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L, 0, '', 0D);
 
-                    CreateTempLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
+                    CreateTempLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
                 end;
 
                 if xLabelPrintJobNo_L <> LabelPrintJobHeader_LT."No." then
@@ -490,8 +490,8 @@ codeunit 5079245 "Label Print Job Mgt."
             exit;
         end;
 
-        ReleaseAndPrintLabelPrintJobs(LabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
-        OpenLabelPrintJobs(LabelPrintJobHeader_LTT, OpenCard_L);
+        ReleaseAndPrintLabelPrintJobs(TempLabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
+        OpenLabelPrintJobs(TempLabelPrintJobHeader_LTT, OpenCard_L);
     end;
 
 
@@ -502,7 +502,7 @@ codeunit 5079245 "Label Print Job Mgt."
         LabelPrintJobHeader_LT: Record "Label Print Job Header";
         LabelPrintJobLine_LT: Record "Label Print Job Line";
         LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
-        LabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
+        TempLabelPrintJobHeader_LTT: Record "Label Print Job Header" temporary;
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         LabelPrintJobInventory_LQ: Query "Label Print Job Inventory";
         LabelPrintJobBinContent_LQ: Query "Label Print Job Bin Content";
@@ -532,8 +532,8 @@ codeunit 5079245 "Label Print Job Mgt."
         if not ConfirmDialog(HideDialog_L, PriceMgtLbl, PriceManagement_PT."No.") then
             exit;
 
-        LabelPrintJobHeader_LTT.Reset();
-        LabelPrintJobHeader_LTT.DeleteAll();
+        TempLabelPrintJobHeader_LTT.Reset();
+        TempLabelPrintJobHeader_LTT.DeleteAll();
 
         PriceManagementDetailLine_LT.Reset();
         PriceManagementDetailLine_LT.SetRange("Document No.", PriceManagement_PT."No.");
@@ -548,12 +548,12 @@ codeunit 5079245 "Label Print Job Mgt."
                 // Pro Etikettentyp ein Etikettendruckauftrag
                 xLabelPrintJobNo_L := LabelPrintJobHeader_LT."No.";
                 Item_LT.Get(PriceManagementDetailLine_LT."Item No.");
-                if CreateNewLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."Label Type") then begin
+                if CreateNewLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."Label Type") then begin
                     OnBeforeCreateLabelPrintJobHeaderFromPriceManagement(PriceManagement_PT, PriceManagementDetailLine_LT, LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L);
                     CreateLabelPrintJobHeader(LabelPrintJobHeader_LT, Database::"Price Management", 0, PriceManagement_PT."No.", LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L, 1,
                                               PriceManagement_PT."Customer Price Group", PriceManagement_PT."Reduction Date");
 
-                    CreateTempLabelPrintJobHeader(LabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
+                    CreateTempLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
                 end;
 
                 if xLabelPrintJobNo_L <> LabelPrintJobHeader_LT."No." then
@@ -635,8 +635,8 @@ codeunit 5079245 "Label Print Job Mgt."
             exit;
         end;
 
-        ReleaseAndPrintLabelPrintJobs(LabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
-        OpenLabelPrintJobs(LabelPrintJobHeader_LTT, OpenCard_L);
+        ReleaseAndPrintLabelPrintJobs(TempLabelPrintJobHeader_LTT, HideDialog_L, Release_L, Print_L);
+        OpenLabelPrintJobs(TempLabelPrintJobHeader_LTT, OpenCard_L);
     end;
 
 

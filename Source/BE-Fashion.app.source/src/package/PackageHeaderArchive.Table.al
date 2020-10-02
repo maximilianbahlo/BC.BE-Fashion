@@ -145,7 +145,7 @@ table 5079423 "Package Header Archive"
             Description = 'FN';
             Editable = false;
         }
-        field(5407509; "Ship-to Name"; Text[50])
+        field(5407509; "Ship-to Name"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Name';
@@ -159,7 +159,7 @@ table 5079423 "Package Header Archive"
             Description = 'FN';
             Editable = false;
         }
-        field(5407511; "Ship-to Address"; Text[50])
+        field(5407511; "Ship-to Address"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Address';
@@ -180,7 +180,7 @@ table 5079423 "Package Header Archive"
             Description = 'FN';
             Editable = false;
         }
-        field(5407514; "Ship-to Contact"; Text[50])
+        field(5407514; "Ship-to Contact"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Contact';

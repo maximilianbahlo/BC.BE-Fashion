@@ -80,7 +80,7 @@ codeunit 5138632 "Fashion Stat. Entries Mgmt."
         PlanSetup_LT: Record "Planning Setup";
         ValueEntry_LT: Record "Value Entry";
         FashStatEntry_LT: Record "Fashion Statistic Entry";
-        FSE_LTT: Record "Fashion Statistic Entry" temporary;
+        TempFSE_LTT: Record "Fashion Statistic Entry" temporary;
         LastNo_L: Integer;
     begin
 
@@ -114,13 +114,13 @@ codeunit 5138632 "Fashion Stat. Entries Mgmt."
 
         if ValueEntry_LT.Find('-') then begin
 
-            FSE_LTT.Reset();
-            FSE_LTT.DeleteAll();
+            TempFSE_LTT.Reset();
+            TempFSE_LTT.DeleteAll();
             LastNo_L := 0;
             TempCounter_G := 0;
 
             repeat
-                ProcessNewEntryAdvancedTemp(ValueEntry_LT, LastNo_L, FSE_LTT);
+                ProcessNewEntryAdvancedTemp(ValueEntry_LT, LastNo_L, TempFSE_LTT);
                 Counter_G += 1;
                 CounterActual_G += 1;
 
@@ -134,22 +134,22 @@ codeunit 5138632 "Fashion Stat. Entries Mgmt."
 
                         //### nach vorgegebener Anzahl Posten wird die temp. Statistik in die echte Tabelle
                         //### übernommen und die Postennr. im Setup gespeichert
-                        TransferTempTable(FSE_LTT);
+                        TransferTempTable(TempFSE_LTT);
 
                         PlanSetup_LT."Last Value Entry in FSE" := ValueEntry_LT."Entry No.";
                         PlanSetup_LT.Modify();
                         Commit();
 
                         //### temp. Tab. wieder löschen + Zähler zurücksetzen:
-                        FSE_LTT.Reset();
-                        FSE_LTT.DeleteAll();
+                        TempFSE_LTT.Reset();
+                        TempFSE_LTT.DeleteAll();
                         TempCounter_G := 0;
                     end;
 
                 end;
             until ValueEntry_LT.Next() = 0;
 
-            TransferTempTable(FSE_LTT);
+            TransferTempTable(TempFSE_LTT);
             PlanSetup_LT."Last Value Entry in FSE" := ValueEntry_LT."Entry No.";
             PlanSetup_LT.Modify();
         end;

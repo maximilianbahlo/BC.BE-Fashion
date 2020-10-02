@@ -11,7 +11,7 @@ codeunit 5079469 "OUT SLSRPT Mgt."
     end;
 
     var
-        OUTSLSRPTHeaderTemp_GT: Record "OUT SLSRPT Header" temporary;
+        TempOUTSLSRPTHeader_GTT: Record "OUT SLSRPT Header" temporary;
         HideDialog_G: Boolean;
 
     [Scope('OnPrem')]
@@ -21,7 +21,7 @@ codeunit 5079469 "OUT SLSRPT Mgt."
         EDISetup_LT: Record "EDI Setup";
         OUTSLSRPTLine_LT: Record "OUT SLSRPT Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
-        GLN_LTT: Record GLN temporary;
+        TempGLN_LTT: Record GLN temporary;
         OUTSLSRPTHeader_LT: Record "OUT SLSRPT Header";
         OUTSLSRPTHeader2_LT: Record "OUT SLSRPT Header";
         EDIExportHandler_LT: Record "EDI Export Handler";
@@ -40,49 +40,49 @@ codeunit 5079469 "OUT SLSRPT Mgt."
         FileCreated_L: Boolean;
         ExportingToFileLbl: Label 'Exporting to file';
     begin
-        if OUTSLSRPTHeaderTemp_GT.IsEmpty() then
+        if TempOUTSLSRPTHeader_GTT.IsEmpty() then
             exit;
 
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
 
-        OUTSLSRPTHeaderTemp_GT.Reset();
-        OUTSLSRPTHeaderTemp_GT.SetCurrentKey("ID Receiver");
-        if OUTSLSRPTHeaderTemp_GT.FindSet(true, false) then
+        TempOUTSLSRPTHeader_GTT.Reset();
+        TempOUTSLSRPTHeader_GTT.SetCurrentKey("ID Receiver");
+        if TempOUTSLSRPTHeader_GTT.FindSet(true, false) then
             repeat
-                if (not GLN_LTT.Get(OUTSLSRPTHeaderTemp_GT."ID Receiver")) or
+                if (not TempGLN_LTT.Get(TempOUTSLSRPTHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
                     EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", FileCreated_L);
 
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, OUTSLSRPTHeaderTemp_GT."Message Name", OUTSLSRPTHeaderTemp_GT."ID Receiver", OUTSLSRPTHeaderTemp_GT."No.",
+                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTSLSRPTHeader_GTT."Message Name", TempOUTSLSRPTHeader_GTT."ID Receiver", TempOUTSLSRPTHeader_GTT."No.",
                                                      EDIEventJournal_LT."Document Type"::"OUT SLSRPT", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
                     then
                         exit;
 
                     // Datei Kopfsatz
-                    RecRef_LTR.GetTable(OUTSLSRPTHeaderTemp_GT);
-                    LastFieldNo_L := OUTSLSRPTHeaderTemp_GT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTSLSRPTHeaderTemp_GT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
+                    RecRef_LTR.GetTable(TempOUTSLSRPTHeader_GTT);
+                    LastFieldNo_L := TempOUTSLSRPTHeader_GTT.FieldNo("ID Sender");
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTSLSRPTHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
                         File_L.Write(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
-                        GLN_LTT.Init();
-                        GLN_LTT.GLN := OUTSLSRPTHeaderTemp_GT."ID Receiver";
-                        GLN_LTT.Insert();
+                        TempGLN_LTT.Init();
+                        TempGLN_LTT.GLN := TempOUTSLSRPTHeader_GTT."ID Receiver";
+                        TempGLN_LTT.Insert();
                     end;                                  //beterna DAN 18.09.17
                 end;
 
                 // Kopfsatz des Beleges
-                RecRef_LTR.GetTable(OUTSLSRPTHeaderTemp_GT);
-                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTSLSRPTHeaderTemp_GT);
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTSLSRPTHeaderTemp_GT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                RecRef_LTR.GetTable(TempOUTSLSRPTHeader_GTT);
+                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTSLSRPTHeader_GTT);
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTSLSRPTHeader_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
                     File_L.Write(Line_L);
 
                 // Positionsdaten
                 OUTSLSRPTLine_LT.Reset();
-                OUTSLSRPTLine_LT.SetRange("Document No.", OUTSLSRPTHeaderTemp_GT."No.");
+                OUTSLSRPTLine_LT.SetRange("Document No.", TempOUTSLSRPTHeader_GTT."No.");
                 if OUTSLSRPTLine_LT.FindSet() then begin
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTSLSRPTLine_LT);
                     if not HideDialog_G then
@@ -98,7 +98,7 @@ codeunit 5079469 "OUT SLSRPT Mgt."
                         DialogMgt_LC.CloseDialog();
                 end;
 
-                OUTSLSRPTHeader_LT.Get(OUTSLSRPTHeaderTemp_GT."No.");
+                OUTSLSRPTHeader_LT.Get(TempOUTSLSRPTHeader_GTT."No.");
                 OUTSLSRPTHeader_LT."File created" := true;
                 OUTSLSRPTHeader_LT."File Creation Date" := FileDate_L;
                 OUTSLSRPTHeader_LT."File Creation Time" := FileTime_L;
@@ -107,7 +107,7 @@ codeunit 5079469 "OUT SLSRPT Mgt."
                 OUTSLSRPTHeader_LT.Modify();
 
                 EDIExportEntry_LT.Reset();
-                EDIExportEntry_LT.SetRange("OUT Document No.", OUTSLSRPTHeaderTemp_GT."No.");
+                EDIExportEntry_LT.SetRange("OUT Document No.", TempOUTSLSRPTHeader_GTT."No.");
                 if not EDIExportEntry_LT.IsEmpty() then
                     EDIExportEntry_LT.ModifyAll("OUT Document Exported", true);
 
@@ -120,7 +120,7 @@ codeunit 5079469 "OUT SLSRPT Mgt."
                     EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTSLSRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
             // ... BEDAV CZ 15.03.16
 
-            until OUTSLSRPTHeaderTemp_GT.Next() = 0;
+            until TempOUTSLSRPTHeader_GTT.Next() = 0;
 
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT SLSRPT", FileCreated_L);
     end;
@@ -139,9 +139,9 @@ codeunit 5079469 "OUT SLSRPT Mgt."
         EDIExportHandler_LT.Get(OUTSLSRPTHeader_LT."Export Entry No.");
         EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Export);
 
-        OUTSLSRPTHeaderTemp_GT.Init();
-        OUTSLSRPTHeaderTemp_GT.TransferFields(OUTSLSRPTHeader_LT);
-        OUTSLSRPTHeaderTemp_GT.Insert();
+        TempOUTSLSRPTHeader_GTT.Init();
+        TempOUTSLSRPTHeader_GTT.TransferFields(OUTSLSRPTHeader_LT);
+        TempOUTSLSRPTHeader_GTT.Insert();
     end;
 
     [Scope('OnPrem')]
@@ -620,7 +620,7 @@ codeunit 5079469 "OUT SLSRPT Mgt."
                 // EAN Prüfen, ob gefüllt !!
                 IF EDIExportLine_LT.EAN = '' then begin
                   EDIExportHandler_PT."Has Error" := TRUE;
-                  ErrorText_L := STRSUBSTNO(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION(EAN));
+                  ErrorText_L := StrSubstNo(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION(EAN));
                   EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
                                                       EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION(EAN));
                 end;
@@ -648,7 +648,7 @@ codeunit 5079469 "OUT SLSRPT Mgt."
             /*
             IF EDIExportLine_LT."Realized Gross Sales Price" = 0 then begin
               EDIExportHandler_PT."Has Error" := TRUE;
-              ErrorText_L := STRSUBSTNO(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
+              ErrorText_L := StrSubstNo(Text003_L,EDIExportLine_LT."Document No.",EDIExportLine_LT."Line No.",EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
               EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler",'',EDIExportHandler_PT."Entry No.",
                                                   EDIErrorCodesSetup_LT."Default Error Code",ErrorText_L,EDIExportLine_LT.FIELDCAPTION("Realized Gross Sales Price"));
             end;

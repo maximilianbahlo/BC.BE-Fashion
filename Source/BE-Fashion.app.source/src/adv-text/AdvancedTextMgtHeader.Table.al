@@ -420,38 +420,38 @@ table 5232600 "Advanced Text Mgt. Header"
     procedure EditTextLines()
     var
         AdvancedTextMgtLine_LT: Record "Advanced Text Mgt. Line";
-        CommentLine_LTT: Record "Comment Line" temporary;
+        TempCommentLine_LTT: Record "Comment Line" temporary;
         BigTextDialog_LP: Page "Bigtext Dialog";
         LineDistance_L: Integer;
     begin
         LineDistance_L := 10000;
 
-        CommentLine_LTT.Reset();
-        CommentLine_LTT.DeleteAll();
+        TempCommentLine_LTT.Reset();
+        TempCommentLine_LTT.DeleteAll();
 
         AdvancedTextMgtLine_LT.Reset();
         AdvancedTextMgtLine_LT.SetRange("Advanced Text Mgt. No.", "Entry No.");
         if AdvancedTextMgtLine_LT.FindSet(false, false) then
             repeat
-                CommentLine_LTT."Line No." := CommentLine_LTT."Line No." + 1;
-                CommentLine_LTT.Comment := AdvancedTextMgtLine_LT.Text;
-                CommentLine_LTT.Insert();
+                TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
+                TempCommentLine_LTT.Comment := AdvancedTextMgtLine_LT.Text;
+                TempCommentLine_LTT.Insert();
             until AdvancedTextMgtLine_LT.Next() = 0;
 
         // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
-        BigTextDialog_LP.AddBigTextLines(CommentLine_LTT);
+        BigTextDialog_LP.AddBigTextLines(TempCommentLine_LTT);
         if BigTextDialog_LP.RunModal() = Action::OK then begin
-            BigTextDialog_LP.GetBigTextLines(CommentLine_LTT);
+            BigTextDialog_LP.GetBigTextLines(TempCommentLine_LTT);
             if not AdvancedTextMgtLine_LT.IsEmpty() then
                 AdvancedTextMgtLine_LT.DeleteAll();
-            if CommentLine_LTT.Find('-') then
+            if TempCommentLine_LTT.Find('-') then
                 repeat
                     AdvancedTextMgtLine_LT.Init();
                     AdvancedTextMgtLine_LT."Advanced Text Mgt. No." := "Entry No.";
                     AdvancedTextMgtLine_LT."Line No." := AdvancedTextMgtLine_LT."Line No." + LineDistance_L;
-                    AdvancedTextMgtLine_LT.Text := CommentLine_LTT.Comment;
+                    AdvancedTextMgtLine_LT.Text := TempCommentLine_LTT.Comment;
                     AdvancedTextMgtLine_LT.Insert(true);
-                until CommentLine_LTT.Next() = 0;
+                until TempCommentLine_LTT.Next() = 0;
         end;
     end;
 

@@ -1401,73 +1401,73 @@ codeunit 5407541 "Webshop Mgt."
     var
         WebshopOrderHistoryHeader_LT: Record "Webshop Order History Header";
         SalesHeader_LT: Record "Sales Header";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
         PackageLine_LT: Record "Package Line";
-        PackageHeader_LTT: Record "Package Header" temporary;
+        TempPackageHeader_LTT: Record "Package Header" temporary;
         PackageHeader_LT: Record "Package Header";
     begin
         // Aufträge sammeln!
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.DeleteAll();
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.DeleteAll();
 
         PostedWhseShipmentLine_LT.Reset();
         PostedWhseShipmentLine_LT.SetRange("No.", PostedWhseShipmentHeader_PT."No.");
         PostedWhseShipmentLine_LT.SetRange("Source Type", Database::"Sales Line");
         if PostedWhseShipmentLine_LT.FindSet() then
             repeat
-                if not SalesHeader_LTT.Get(PostedWhseShipmentLine_LT."Source Document", PostedWhseShipmentLine_LT."Source No.") then begin
-                    SalesHeader_LTT.Init();
-                    SalesHeader_LTT."Document Type" := PostedWhseShipmentLine_LT."Source Document";
-                    SalesHeader_LTT."No." := PostedWhseShipmentLine_LT."Source No.";
+                if not TempSalesHeader_LTT.Get(PostedWhseShipmentLine_LT."Source Document", PostedWhseShipmentLine_LT."Source No.") then begin
+                    TempSalesHeader_LTT.Init();
+                    TempSalesHeader_LTT."Document Type" := PostedWhseShipmentLine_LT."Source Document";
+                    TempSalesHeader_LTT."No." := PostedWhseShipmentLine_LT."Source No.";
 
-                    if SalesHeader_LT.Get(SalesHeader_LTT."Document Type", SalesHeader_LTT."No.") then begin
+                    if SalesHeader_LT.Get(TempSalesHeader_LTT."Document Type", TempSalesHeader_LTT."No.") then begin
                         if CheckAllowedInsertHistoricalData(SalesHeader_LT) then
-                            SalesHeader_LTT."Block Order" := true;  // Auftrag für Historical Data i.O.
+                            TempSalesHeader_LTT."Block Order" := true;  // Auftrag für Historical Data i.O.
 
-                        SalesHeader_LTT."External Document No." := SalesHeader_LT."External Document No.";
-                        SalesHeader_LTT."Webshop Channel Code" := SalesHeader_LT."Webshop Channel Code";
+                        TempSalesHeader_LTT."External Document No." := SalesHeader_LT."External Document No.";
+                        TempSalesHeader_LTT."Webshop Channel Code" := SalesHeader_LT."Webshop Channel Code";
                     end;
 
-                    SalesHeader_LTT.Insert();
+                    TempSalesHeader_LTT.Insert();
                 end;
 
             until PostedWhseShipmentLine_LT.Next() = 0;
 
         // Pro Auftrag eine Historical Header eintragen und nur dessen Zeilen!  Zusatz: Pro Auftragspaket!
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.SetRange("Block Order", true);
-        if SalesHeader_LTT.FindSet() then begin
-            PackageHeader_LTT.Reset();
-            PackageHeader_LTT.DeleteAll();
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.SetRange("Block Order", true);
+        if TempSalesHeader_LTT.FindSet() then begin
+            TempPackageHeader_LTT.Reset();
+            TempPackageHeader_LTT.DeleteAll();
             repeat
                 // Pakat pro Auftrag finden
                 PackageLine_LT.Reset();
                 PackageLine_LT.SetCurrentKey("Shipment No.", "Shipment Line No.");
                 PackageLine_LT.SetRange("Shipment No.", PostedWhseShipmentHeader_PT."Whse. Shipment No.");
                 PackageLine_LT.SetRange("Source Type", Database::"Sales Line");
-                PackageLine_LT.SetRange("Source No.", SalesHeader_LTT."No.");
+                PackageLine_LT.SetRange("Source No.", TempSalesHeader_LTT."No.");
                 if PackageLine_LT.FindSet() then
                     repeat
-                        if not PackageHeader_LTT.Get(PackageLine_LT."Document No.") then begin
-                            PackageHeader_LTT.Init();
-                            PackageHeader_LTT."No." := PackageLine_LT."Document No.";
-                            PackageHeader_LTT.Insert();
+                        if not TempPackageHeader_LTT.Get(PackageLine_LT."Document No.") then begin
+                            TempPackageHeader_LTT.Init();
+                            TempPackageHeader_LTT."No." := PackageLine_LT."Document No.";
+                            TempPackageHeader_LTT.Insert();
 
-                            PackageHeader_LT.Get(PackageHeader_LTT."No.");
+                            PackageHeader_LT.Get(TempPackageHeader_LTT."No.");
 
                             Clear(WebshopOrderHistoryHeader_LT);
                             WebshopOrderHistoryHeader_LT.Init();
-                            WebshopOrderHistoryHeader_LT."Webshop Channel Code" := SalesHeader_LTT."Webshop Channel Code";
-                            WebshopOrderHistoryHeader_LT."Webshop Order No." := SalesHeader_LTT."External Document No.";
-                            WebshopOrderHistoryHeader_LT."Sales Order No." := SalesHeader_LTT."No.";
+                            WebshopOrderHistoryHeader_LT."Webshop Channel Code" := TempSalesHeader_LTT."Webshop Channel Code";
+                            WebshopOrderHistoryHeader_LT."Webshop Order No." := TempSalesHeader_LTT."External Document No.";
+                            WebshopOrderHistoryHeader_LT."Sales Order No." := TempSalesHeader_LTT."No.";
                             WebshopOrderHistoryHeader_LT."Created at" := CurrentDateTime();
                             WebshopOrderHistoryHeader_LT.Type := WebshopOrderHistoryHeader_LT.Type::Ship;
                             WebshopOrderHistoryHeader_LT."Posted Document No." := PostedWhseShipmentHeader_PT."No.";
                             WebshopOrderHistoryHeader_LT."Tracking No." := PackageHeader_LT."Tracking ID";
                             WebshopOrderHistoryHeader_LT."Package No." := PackageHeader_LT."No.";
                             WebshopOrderHistoryHeader_LT.Insert(true);
-                            InsertHistoricalWhseShipmentLine(WebshopOrderHistoryHeader_LT, PackageHeader_LT, SalesHeader_LTT."No.");
+                            InsertHistoricalWhseShipmentLine(WebshopOrderHistoryHeader_LT, PackageHeader_LT, TempSalesHeader_LTT."No.");
                         end;
                     until PackageLine_LT.Next() = 0
                 else begin
@@ -1475,18 +1475,18 @@ codeunit 5407541 "Webshop Mgt."
                     Clear(WebshopOrderHistoryHeader_LT);
                     Clear(WebshopOrderHistoryHeader_LT);
                     WebshopOrderHistoryHeader_LT.Init();
-                    WebshopOrderHistoryHeader_LT."Webshop Channel Code" := SalesHeader_LTT."Webshop Channel Code";
-                    WebshopOrderHistoryHeader_LT."Webshop Order No." := SalesHeader_LTT."External Document No.";
-                    WebshopOrderHistoryHeader_LT."Sales Order No." := SalesHeader_LTT."No.";
+                    WebshopOrderHistoryHeader_LT."Webshop Channel Code" := TempSalesHeader_LTT."Webshop Channel Code";
+                    WebshopOrderHistoryHeader_LT."Webshop Order No." := TempSalesHeader_LTT."External Document No.";
+                    WebshopOrderHistoryHeader_LT."Sales Order No." := TempSalesHeader_LTT."No.";
                     WebshopOrderHistoryHeader_LT."Created at" := CurrentDateTime();
                     WebshopOrderHistoryHeader_LT.Type := WebshopOrderHistoryHeader_LT.Type::Ship;
                     WebshopOrderHistoryHeader_LT."Posted Document No." := PostedWhseShipmentHeader_PT."No.";
                     WebshopOrderHistoryHeader_LT."Tracking No." := '';
                     WebshopOrderHistoryHeader_LT."Package No." := '';
                     WebshopOrderHistoryHeader_LT.Insert(true);
-                    InsertHistoricalWhseShipmentLine(WebshopOrderHistoryHeader_LT, PackageHeader_LT, SalesHeader_LTT."No.");
+                    InsertHistoricalWhseShipmentLine(WebshopOrderHistoryHeader_LT, PackageHeader_LT, TempSalesHeader_LTT."No.");
                 end;
-            until SalesHeader_LTT.Next() = 0;
+            until TempSalesHeader_LTT.Next() = 0;
         end;
     end;
 
@@ -1609,12 +1609,12 @@ codeunit 5407541 "Webshop Mgt."
         WebshopOrderHistoryHeader_LT: Record "Webshop Order History Header";
         SalesHeader_LT: Record "Sales Header";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
     begin
         //BEDAV bf SF 11.09.15
         // pro Rechnungskopf, können mehrere Aufträge vorhanden sein. Aufträge sammeln und pro Auftrag ein Historiy Header anlegen mit der selben gebuchten Nummer!
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.DeleteAll();
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.DeleteAll();
 
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
@@ -1624,43 +1624,43 @@ codeunit 5407541 "Webshop Mgt."
         if SalesInvoiceLine_LT.FindSet() then
             repeat
 
-                if not SalesHeader_LTT.Get(SalesHeader_LTT."Document Type"::Order, SalesInvoiceLine_LT."Order No.") then begin
-                    SalesHeader_LTT.Init();
-                    SalesHeader_LTT."Document Type" := SalesHeader_LTT."Document Type"::Order;
-                    SalesHeader_LTT."No." := SalesInvoiceLine_LT."Order No.";
+                if not TempSalesHeader_LTT.Get(TempSalesHeader_LTT."Document Type"::Order, SalesInvoiceLine_LT."Order No.") then begin
+                    TempSalesHeader_LTT.Init();
+                    TempSalesHeader_LTT."Document Type" := TempSalesHeader_LTT."Document Type"::Order;
+                    TempSalesHeader_LTT."No." := SalesInvoiceLine_LT."Order No.";
 
-                    if SalesHeader_LT.Get(SalesHeader_LTT."Document Type", SalesHeader_LTT."No.") then begin
+                    if SalesHeader_LT.Get(TempSalesHeader_LTT."Document Type", TempSalesHeader_LTT."No.") then begin
                         if CheckAllowedInsertHistoricalData(SalesHeader_LT) then
-                            SalesHeader_LTT."Block Order" := true;  // Auftrag für Historical Data i.O.
+                            TempSalesHeader_LTT."Block Order" := true;  // Auftrag für Historical Data i.O.
 
-                        SalesHeader_LTT."External Document No." := SalesHeader_LT."External Document No.";
-                        SalesHeader_LTT."Webshop Channel Code" := SalesHeader_LT."Webshop Channel Code";
+                        TempSalesHeader_LTT."External Document No." := SalesHeader_LT."External Document No.";
+                        TempSalesHeader_LTT."Webshop Channel Code" := SalesHeader_LT."Webshop Channel Code";
                     end;
 
-                    SalesHeader_LTT.Insert();
+                    TempSalesHeader_LTT.Insert();
                 end;
 
             until SalesInvoiceLine_LT.Next() = 0;
 
         // Pro Auftrag eine Historical Header eintragen und nur dessen Zeilen!
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.SetRange("Block Order", true);
-        if SalesHeader_LTT.FindSet() then
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.SetRange("Block Order", true);
+        if TempSalesHeader_LTT.FindSet() then
             repeat
                 Clear(WebshopOrderHistoryHeader_LT);
                 WebshopOrderHistoryHeader_LT.Init();
-                WebshopOrderHistoryHeader_LT."Webshop Channel Code" := SalesHeader_LTT."Webshop Channel Code";
-                WebshopOrderHistoryHeader_LT."Webshop Order No." := SalesHeader_LTT."External Document No.";
-                WebshopOrderHistoryHeader_LT."Sales Order No." := SalesHeader_LTT."No.";
+                WebshopOrderHistoryHeader_LT."Webshop Channel Code" := TempSalesHeader_LTT."Webshop Channel Code";
+                WebshopOrderHistoryHeader_LT."Webshop Order No." := TempSalesHeader_LTT."External Document No.";
+                WebshopOrderHistoryHeader_LT."Sales Order No." := TempSalesHeader_LTT."No.";
                 WebshopOrderHistoryHeader_LT."Created at" := CurrentDateTime();
                 WebshopOrderHistoryHeader_LT.Type := WebshopOrderHistoryHeader_LT.Type::Invoice;
                 WebshopOrderHistoryHeader_LT."Posted Document No." := SalesInvoiceHeader_PT."No.";
                 WebshopOrderHistoryHeader_LT."Tracking No." := '';
                 WebshopOrderHistoryHeader_LT."Package No." := '';
                 WebshopOrderHistoryHeader_LT.Insert(true);
-                InsertHistoricalSalesInvoiceLine(WebshopOrderHistoryHeader_LT, SalesInvoiceHeader_PT, SalesHeader_LTT."No.");
+                InsertHistoricalSalesInvoiceLine(WebshopOrderHistoryHeader_LT, SalesInvoiceHeader_PT, TempSalesHeader_LTT."No.");
 
-            until SalesHeader_LTT.Next() = 0;
+            until TempSalesHeader_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -1730,11 +1730,11 @@ codeunit 5407541 "Webshop Mgt."
         WebshopOrderHistoryHeader_LT: Record "Webshop Order History Header";
         SalesHeader_LT: Record "Sales Header";
         ReturnReceiptLine_LT: Record "Return Receipt Line";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
     begin
         // pro Rücksendungskopf, können mehrere Aufträge vorhanden sein. Aufträge sammeln und pro Auftrag ein Historiy Header anlegen mit der selben gebuchten Nummer!
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.DeleteAll();
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.DeleteAll();
 
         ReturnReceiptLine_LT.Reset();
         ReturnReceiptLine_LT.SetRange("Document No.", ReturnReceiptHeader_PT."No.");
@@ -1743,43 +1743,43 @@ codeunit 5407541 "Webshop Mgt."
         if ReturnReceiptLine_LT.FindSet() then
             repeat
 
-                if not SalesHeader_LTT.Get(SalesHeader_LTT."Document Type"::Order, ReturnReceiptLine_LT."Returned Sales Order No.") then begin
-                    SalesHeader_LTT.Init();
-                    SalesHeader_LTT."Document Type" := SalesHeader_LTT."Document Type"::Order;
-                    SalesHeader_LTT."No." := ReturnReceiptLine_LT."Returned Sales Order No.";
+                if not TempSalesHeader_LTT.Get(TempSalesHeader_LTT."Document Type"::Order, ReturnReceiptLine_LT."Returned Sales Order No.") then begin
+                    TempSalesHeader_LTT.Init();
+                    TempSalesHeader_LTT."Document Type" := TempSalesHeader_LTT."Document Type"::Order;
+                    TempSalesHeader_LTT."No." := ReturnReceiptLine_LT."Returned Sales Order No.";
 
-                    if SalesHeader_LT.Get(SalesHeader_LTT."Document Type", SalesHeader_LTT."No.") then begin
+                    if SalesHeader_LT.Get(TempSalesHeader_LTT."Document Type", TempSalesHeader_LTT."No.") then begin
                         if CheckAllowedInsertHistoricalData(SalesHeader_LT) then
-                            SalesHeader_LTT."Block Order" := true;  // Auftrag für Historical Data i.O.
+                            TempSalesHeader_LTT."Block Order" := true;  // Auftrag für Historical Data i.O.
 
-                        SalesHeader_LTT."External Document No." := SalesHeader_LT."External Document No.";
-                        SalesHeader_LTT."Webshop Channel Code" := SalesHeader_LT."Webshop Channel Code";
+                        TempSalesHeader_LTT."External Document No." := SalesHeader_LT."External Document No.";
+                        TempSalesHeader_LTT."Webshop Channel Code" := SalesHeader_LT."Webshop Channel Code";
                     end;
 
-                    SalesHeader_LTT.Insert();
+                    TempSalesHeader_LTT.Insert();
                 end;
 
             until ReturnReceiptLine_LT.Next() = 0;
 
         // Pro Auftrag eine Historical Header eintragen und nur dessen Zeilen!
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.SetRange("Block Order", true);
-        if SalesHeader_LTT.FindSet() then
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.SetRange("Block Order", true);
+        if TempSalesHeader_LTT.FindSet() then
             repeat
                 Clear(WebshopOrderHistoryHeader_LT);
                 WebshopOrderHistoryHeader_LT.Init();
-                WebshopOrderHistoryHeader_LT."Webshop Channel Code" := SalesHeader_LTT."Webshop Channel Code";
-                WebshopOrderHistoryHeader_LT."Webshop Order No." := SalesHeader_LTT."External Document No.";
-                WebshopOrderHistoryHeader_LT."Sales Order No." := SalesHeader_LTT."No.";
+                WebshopOrderHistoryHeader_LT."Webshop Channel Code" := TempSalesHeader_LTT."Webshop Channel Code";
+                WebshopOrderHistoryHeader_LT."Webshop Order No." := TempSalesHeader_LTT."External Document No.";
+                WebshopOrderHistoryHeader_LT."Sales Order No." := TempSalesHeader_LTT."No.";
                 WebshopOrderHistoryHeader_LT."Created at" := CurrentDateTime();
                 WebshopOrderHistoryHeader_LT.Type := WebshopOrderHistoryHeader_LT.Type::Return;
                 WebshopOrderHistoryHeader_LT."Posted Document No." := ReturnReceiptHeader_PT."No.";
                 WebshopOrderHistoryHeader_LT."Tracking No." := '';
                 WebshopOrderHistoryHeader_LT."Package No." := '';
                 WebshopOrderHistoryHeader_LT.Insert(true);
-                InsertHistoricalReturnReceiptLine(WebshopOrderHistoryHeader_LT, ReturnReceiptHeader_PT, SalesHeader_LTT."No.");
+                InsertHistoricalReturnReceiptLine(WebshopOrderHistoryHeader_LT, ReturnReceiptHeader_PT, TempSalesHeader_LTT."No.");
 
-            until SalesHeader_LTT.Next() = 0;
+            until TempSalesHeader_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -1847,12 +1847,12 @@ codeunit 5407541 "Webshop Mgt."
     var
         WebshopOrderHistoryHeader_LT: Record "Webshop Order History Header";
         SalesHeader_LT: Record "Sales Header";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
     begin
         // pro Gutschriftskopf, können mehrere Aufträge vorhanden sein. Aufträge sammeln und pro Auftrag ein Historiy Header anlegen mit der selben gebuchten Nummer!
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.DeleteAll();
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.DeleteAll();
 
         SalesCrMemoLine_LT.Reset();
         SalesCrMemoLine_LT.SetRange("Document No.", SalesCrMemoHeader_PT."No.");
@@ -1861,34 +1861,34 @@ codeunit 5407541 "Webshop Mgt."
         if SalesCrMemoLine_LT.FindSet() then
             repeat
 
-                if not SalesHeader_LTT.Get(SalesHeader_LTT."Document Type"::Order, SalesCrMemoLine_LT."Returned Sales Order No.") then begin
-                    SalesHeader_LTT.Init();
-                    SalesHeader_LTT."Document Type" := SalesHeader_LTT."Document Type"::Order;
-                    SalesHeader_LTT."No." := SalesCrMemoLine_LT."Returned Sales Order No.";
+                if not TempSalesHeader_LTT.Get(TempSalesHeader_LTT."Document Type"::Order, SalesCrMemoLine_LT."Returned Sales Order No.") then begin
+                    TempSalesHeader_LTT.Init();
+                    TempSalesHeader_LTT."Document Type" := TempSalesHeader_LTT."Document Type"::Order;
+                    TempSalesHeader_LTT."No." := SalesCrMemoLine_LT."Returned Sales Order No.";
 
-                    if SalesHeader_LT.Get(SalesHeader_LTT."Document Type", SalesHeader_LTT."No.") then begin
+                    if SalesHeader_LT.Get(TempSalesHeader_LTT."Document Type", TempSalesHeader_LTT."No.") then begin
                         if CheckAllowedInsertHistoricalData(SalesHeader_LT) then
-                            SalesHeader_LTT."Block Order" := true; //Auftrag für Historical Data i.O.
+                            TempSalesHeader_LTT."Block Order" := true; //Auftrag für Historical Data i.O.
 
-                        SalesHeader_LTT."External Document No." := SalesHeader_LT."External Document No.";
-                        SalesHeader_LTT."Webshop Channel Code" := SalesHeader_LT."Webshop Channel Code";
+                        TempSalesHeader_LTT."External Document No." := SalesHeader_LT."External Document No.";
+                        TempSalesHeader_LTT."Webshop Channel Code" := SalesHeader_LT."Webshop Channel Code";
                     end;
 
-                    SalesHeader_LTT.Insert();
+                    TempSalesHeader_LTT.Insert();
                 end;
 
             until SalesCrMemoLine_LT.Next() = 0;
 
         // Pro Auftrag eine Historical Header eintragen und nur dessen Zeilen!
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.SetRange("Block Order", true);
-        if SalesHeader_LTT.FindSet() then
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.SetRange("Block Order", true);
+        if TempSalesHeader_LTT.FindSet() then
             repeat
                 Clear(WebshopOrderHistoryHeader_LT);
                 WebshopOrderHistoryHeader_LT.Init();
-                WebshopOrderHistoryHeader_LT."Webshop Channel Code" := SalesHeader_LTT."Webshop Channel Code";
-                WebshopOrderHistoryHeader_LT."Webshop Order No." := SalesHeader_LTT."External Document No.";
-                WebshopOrderHistoryHeader_LT."Sales Order No." := SalesHeader_LTT."No.";
+                WebshopOrderHistoryHeader_LT."Webshop Channel Code" := TempSalesHeader_LTT."Webshop Channel Code";
+                WebshopOrderHistoryHeader_LT."Webshop Order No." := TempSalesHeader_LTT."External Document No.";
+                WebshopOrderHistoryHeader_LT."Sales Order No." := TempSalesHeader_LTT."No.";
 
                 WebshopOrderHistoryHeader_LT."Created at" := CurrentDateTime();
                 WebshopOrderHistoryHeader_LT.Type := WebshopOrderHistoryHeader_LT.Type::Credit;
@@ -1897,8 +1897,8 @@ codeunit 5407541 "Webshop Mgt."
                 WebshopOrderHistoryHeader_LT."Package No." := '';
                 WebshopOrderHistoryHeader_LT.Insert(true);
 
-                InsertHistoricalCreditMemoLine(WebshopOrderHistoryHeader_LT, SalesCrMemoHeader_PT, SalesHeader_LTT."No.");
-            until SalesHeader_LTT.Next() = 0;
+                InsertHistoricalCreditMemoLine(WebshopOrderHistoryHeader_LT, SalesCrMemoHeader_PT, TempSalesHeader_LTT."No.");
+            until TempSalesHeader_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]

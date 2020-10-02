@@ -20,6 +20,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(No1; DimNo_G[1])
                 {
+                    Caption = 'No1';
                     ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
@@ -28,6 +29,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Code1; FashDimCode_G[1])
                 {
+                    Caption = 'Code1';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code1Visible;
@@ -35,6 +37,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Name1; FashDimName_G[1])
                 {
+                    Caption = 'Name1';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name1Visible;
@@ -42,6 +45,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(No2; DimNo_G[2])
                 {
+                    Caption = 'No2';
                     ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
@@ -50,6 +54,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Code2; FashDimCode_G[2])
                 {
+                    Caption = 'Code2';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code2Visible;
@@ -57,6 +62,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Name2; FashDimName_G[2])
                 {
+                    Caption = 'Name2';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name2Visible;
@@ -64,6 +70,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(No3; DimNo_G[3])
                 {
+                    Caption = 'No3';
                     ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
@@ -72,6 +79,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Code3; FashDimCode_G[3])
                 {
+                    Caption = 'Code3';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code3Visible;
@@ -79,6 +87,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Name3; FashDimName_G[3])
                 {
+                    Caption = 'Name3';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name3Visible;
@@ -86,6 +95,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(No4; DimNo_G[4])
                 {
+                    Caption = 'No4';
                     ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
@@ -94,6 +104,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Code4; FashDimCode_G[4])
                 {
+                    Caption = 'Code4';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code4Visible;
@@ -101,6 +112,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Name4; FashDimName_G[4])
                 {
+                    Caption = 'Name4';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name4Visible;
@@ -108,6 +120,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(No5; DimNo_G[5])
                 {
+                    Caption = 'No5';
                     ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
@@ -116,6 +129,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Code5; FashDimCode_G[5])
                 {
+                    Caption = 'Code5';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code5Visible;
@@ -123,6 +137,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Name5; FashDimName_G[5])
                 {
+                    Caption = 'Name5';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name5Visible;
@@ -130,6 +145,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(No6; DimNo_G[6])
                 {
+                    Caption = 'No6';
                     ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
@@ -138,6 +154,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Code6; FashDimCode_G[6])
                 {
+                    Caption = 'Code6';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code6Visible;
@@ -145,6 +162,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Name6; FashDimName_G[6])
                 {
+                    Caption = 'Name6';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name6Visible;
@@ -152,6 +170,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(No7; DimNo_G[7])
                 {
+                    Caption = 'No7';
                     ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
@@ -160,6 +179,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Code7; FashDimCode_G[7])
                 {
+                    Caption = 'Code7';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code7Visible;
@@ -167,6 +187,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Name7; FashDimName_G[7])
                 {
+                    Caption = 'Name7';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name7Visible;
@@ -174,6 +195,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(No8; DimNo_G[8])
                 {
+                    Caption = 'No8';
                     ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
@@ -182,6 +204,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Code8; FashDimCode_G[8])
                 {
+                    Caption = 'Code8';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code8Visible;
@@ -189,6 +212,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Name8; FashDimName_G[8])
                 {
+                    Caption = 'Name8';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name8Visible;
@@ -196,6 +220,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(No9; DimNo_G[9])
                 {
+                    Caption = 'No9';
                     ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
@@ -204,6 +229,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Code9; FashDimCode_G[9])
                 {
+                    Caption = 'Code9';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code9Visible;
@@ -211,6 +237,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Name9; FashDimName_G[9])
                 {
+                    Caption = 'Name9';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name9Visible;
@@ -218,6 +245,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(No10; DimNo_G[10])
                 {
+                    Caption = 'No10';
                     ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
@@ -226,6 +254,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Code10; FashDimCode_G[10])
                 {
+                    Caption = 'Code10';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Code10Visible;
@@ -233,6 +262,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Name10; FashDimName_G[10])
                 {
+                    Caption = 'Name10';
                     ApplicationArea = All;
                     Editable = false;
                     Visible = Name10Visible;
@@ -240,6 +270,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Value1; FashDimValue_G[1])
                 {
+                    Caption = 'Value1';
                     ApplicationArea = All;
                     Enabled = Value1Enable;
                     Visible = Value1Visible;
@@ -263,6 +294,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Value2; FashDimValue_G[2])
                 {
+                    Caption = 'Value2';
                     ApplicationArea = All;
                     Enabled = Value2Enable;
                     Visible = Value2Visible;
@@ -286,6 +318,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Value3; FashDimValue_G[3])
                 {
+                    Caption = 'Value3';
                     ApplicationArea = All;
                     Enabled = Value3Enable;
                     Visible = Value3Visible;
@@ -309,6 +342,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Value4; FashDimValue_G[4])
                 {
+                    Caption = 'Value4';
                     ApplicationArea = All;
                     Enabled = Value4Enable;
                     Visible = Value4Visible;
@@ -332,6 +366,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Value5; FashDimValue_G[5])
                 {
+                    Caption = 'Value5';
                     ApplicationArea = All;
                     Enabled = Value5Enable;
                     Visible = Value5Visible;
@@ -355,6 +390,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Value6; FashDimValue_G[6])
                 {
+                    Caption = 'Value6';
                     ApplicationArea = All;
                     Enabled = Value6Enable;
                     Visible = Value6Visible;
@@ -378,6 +414,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Value7; FashDimValue_G[7])
                 {
+                    Caption = 'Value7';
                     ApplicationArea = All;
                     Enabled = Value7Enable;
                     Visible = Value7Visible;
@@ -401,6 +438,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Value8; FashDimValue_G[8])
                 {
+                    Caption = 'Value8';
                     ApplicationArea = All;
                     Enabled = Value8Enable;
                     Visible = Value8Visible;
@@ -424,6 +462,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Value9; FashDimValue_G[9])
                 {
+                    Caption = 'Value9';
                     ApplicationArea = All;
                     Enabled = Value9Enable;
                     Visible = Value9Visible;
@@ -447,6 +486,7 @@ page 5079360 "Order Fashion Dim."
                 }
                 field(Value10; FashDimValue_G[10])
                 {
+                    Caption = 'Value10';
                     ApplicationArea = All;
                     Enabled = Value10Enable;
                     Visible = Value10Visible;
@@ -670,7 +710,6 @@ page 5079360 "Order Fashion Dim."
         [InDataSet]
         Value10Enable: Boolean;
 
-    [Scope('OnPrem')]
     procedure DefFashDim(PurchLine_PT: Record "Purchase Line") DimExists_P: Boolean
     var
         DefaultDimCat_LT: Record "Fashion Default Dimension";
@@ -844,7 +883,6 @@ page 5079360 "Order Fashion Dim."
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure ValidFashDim()
     begin
         FDim1 := FashDimValue_G[1];

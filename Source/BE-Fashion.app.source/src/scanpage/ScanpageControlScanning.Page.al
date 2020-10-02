@@ -1261,7 +1261,7 @@ page 5407509 "Scanpage Control Scanning"
         // if Multiplier_G > 1 then begin
         //     /*aktuell nicht verwendet!
         //     if not Item_GT."Whs. Shipm. Scanfactor allowed" then begin
-        //       SetError(STRSUBSTNO(Text036,ItemNo_P));
+        //       SetError(StrSubstNo(Text036,ItemNo_P));
         //       ClearValues(2);
         //       exit(false);
         //     end;
@@ -1448,11 +1448,11 @@ page 5407509 "Scanpage Control Scanning"
         if QtyTotalToPack_G > 0 then
             /*
             if not UserSetup_LT.Get(UserId()) then begin
-              SetError(STRSUBSTNO(Text002_L,USERID));
+              SetError(StrSubstNo(Text002_L,USERID));
               exit(false);
             end;
             if not UserSetup_LT."Allow Underdel. Shipment" then begin
-              SetError(STRSUBSTNO(Text003_L,USERID));
+              SetError(StrSubstNo(Text003_L,USERID));
               exit(false);
             end;
             */

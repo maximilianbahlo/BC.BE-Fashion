@@ -17,40 +17,40 @@ report 5079412 "Sales Orders To Ship Statistic"
             column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
             {
             }
-            column(SOToShipStatTmp_GT__Sell_to_Customer_No__; SOToShipStatTmp_GTT."Sell-to Customer No.")
+            column(SOToShipStatTmp_GT__Sell_to_Customer_No__; TempSOToShipStat_GTT."Sell-to Customer No.")
             {
             }
             column(Cust_GT_Name; Cust_GT.Name)
             {
             }
-            column(SOToShipStatTmp_GT__Document_No__; SOToShipStatTmp_GTT."Document No.")
+            column(SOToShipStatTmp_GT__Document_No__; TempSOToShipStat_GTT."Document No.")
             {
             }
-            column(SOToShipStatTmp_GT__Order_Amount_Total_; SOToShipStatTmp_GTT."Order Amount Total")
+            column(SOToShipStatTmp_GT__Order_Amount_Total_; TempSOToShipStat_GTT."Order Amount Total")
             {
             }
-            column(SOToShipStatTmp_GT__Order_Quantity_Total_; SOToShipStatTmp_GTT."Order Quantity Total")
+            column(SOToShipStatTmp_GT__Order_Quantity_Total_; TempSOToShipStat_GTT."Order Quantity Total")
             {
                 DecimalPlaces = 0 : 2;
             }
-            column(SOToShipStatTmp_GT__Currency_Code_; SOToShipStatTmp_GTT."Currency Code")
+            column(SOToShipStatTmp_GT__Currency_Code_; TempSOToShipStat_GTT."Currency Code")
             {
             }
-            column(SOToShipStatTmp_GT__Order_Quantity_shipped_; SOToShipStatTmp_GTT."Order Quantity shipped")
+            column(SOToShipStatTmp_GT__Order_Quantity_shipped_; TempSOToShipStat_GTT."Order Quantity shipped")
             {
                 DecimalPlaces = 0 : 2;
             }
             column(AmountShipped_G; AmountShipped_G)
             {
             }
-            column(SOToShipStatTmp_GT__Order_Quantity_Outstanding_; SOToShipStatTmp_GTT."Order Quantity Outstanding")
+            column(SOToShipStatTmp_GT__Order_Quantity_Outstanding_; TempSOToShipStat_GTT."Order Quantity Outstanding")
             {
                 DecimalPlaces = 0 : 2;
             }
             column(OrderAmountOutst_G; OrderAmountOutst_G)
             {
             }
-            column(SOToShipStatTmp_GT__Quantity_in_Whs_Shipm__; SOToShipStatTmp_GTT."Quantity in Whs.Shipm.")
+            column(SOToShipStatTmp_GT__Quantity_in_Whs_Shipm__; TempSOToShipStat_GTT."Quantity in Whs.Shipm.")
             {
                 DecimalPlaces = 0 : 2;
             }
@@ -115,24 +115,24 @@ report 5079412 "Sales Orders To Ship Statistic"
             trigger OnAfterGetRecord()
             begin
                 if FirstLineZeile_G then
-                    if SOToShipStatTmp_GTT.Find('-') then
+                    if TempSOToShipStat_GTT.Find('-') then
                         FirstLineZeile_G := false
                     else
-                        SOToShipStatTmp_GTT.Next(1);
+                        TempSOToShipStat_GTT.Next(1);
 
-                Cust_GT.Get(SOToShipStatTmp_GTT."Sell-to Customer No.");
+                Cust_GT.Get(TempSOToShipStat_GTT."Sell-to Customer No.");
                 SumLineAmount();
 
-                TotalQtyOrder_G := TotalQtyOrder_G + SOToShipStatTmp_GTT."Order Quantity Total";
-                TotalQtyOutst_G := TotalQtyOutst_G + SOToShipStatTmp_GTT."Order Quantity Outstanding";
-                TotalQtyAllocated_G := TotalQtyAllocated_G + SOToShipStatTmp_GTT."Quantity in Whs.Shipm.";
+                TotalQtyOrder_G := TotalQtyOrder_G + TempSOToShipStat_GTT."Order Quantity Total";
+                TotalQtyOutst_G := TotalQtyOutst_G + TempSOToShipStat_GTT."Order Quantity Outstanding";
+                TotalQtyAllocated_G := TotalQtyAllocated_G + TempSOToShipStat_GTT."Quantity in Whs.Shipm.";
             end;
 
             trigger OnPreDataItem()
             begin
-                SOToShipStatTmp_GTT.Reset();
-                SOToShipStatTmp_GTT.SetCurrentKey("Sell-to Customer No.");
-                SetRange(Number, 1, SOToShipStatTmp_GTT.Count());
+                TempSOToShipStat_GTT.Reset();
+                TempSOToShipStat_GTT.SetCurrentKey("Sell-to Customer No.");
+                SetRange(Number, 1, TempSOToShipStat_GTT.Count());
                 FirstLineZeile_G := true;
             end;
         }
@@ -163,7 +163,7 @@ report 5079412 "Sales Orders To Ship Statistic"
     end;
 
     var
-        SOToShipStatTmp_GTT: Record "Sales Orders To Ship Statisti" temporary;
+        TempSOToShipStat_GTT: Record "Sales Orders To Ship Statisti" temporary;
         Cust_GT: Record Customer;
         CompInfo_GT: Record "Company Information";
         GLSetup_GT: Record "General Ledger Setup";
@@ -193,9 +193,9 @@ report 5079412 "Sales Orders To Ship Statistic"
     begin
         if SOToShipStatTmp_PT.Find('-') then
             repeat
-                SOToShipStatTmp_GTT.Init();
-                SOToShipStatTmp_GTT.TransferFields(SOToShipStatTmp_PT);
-                SOToShipStatTmp_GTT.Insert();
+                TempSOToShipStat_GTT.Init();
+                TempSOToShipStat_GTT.TransferFields(SOToShipStatTmp_PT);
+                TempSOToShipStat_GTT.Insert();
             until SOToShipStatTmp_PT.Next() = 0;
     end;
 
@@ -209,8 +209,8 @@ report 5079412 "Sales Orders To Ship Statistic"
         Clear(OrderAmountAllocated_G);
 
         SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SOToShipStatTmp_GTT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SOToShipStatTmp_GTT."Document No.");
+        SalesLine_LT.SetRange("Document Type", TempSOToShipStat_GTT."Document Type");
+        SalesLine_LT.SetRange("Document No.", TempSOToShipStat_GTT."Document No.");
         if SalesLine_LT.Find('-') then
             repeat
 

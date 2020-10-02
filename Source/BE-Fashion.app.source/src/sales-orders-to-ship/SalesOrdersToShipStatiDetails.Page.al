@@ -240,9 +240,9 @@ page 5232549 SalesOrdersToShipStatiDetails
     var
         Found_L: Boolean;
     begin
-        SOToShipStatDet_GTTmp.Copy(Rec);
-        Found_L := SOToShipStatDet_GTTmp.Find(Which);
-        Rec := SOToShipStatDet_GTTmp;
+        TempSOToShipStatDet_GTT.Copy(Rec);
+        Found_L := TempSOToShipStatDet_GTT.Find(Which);
+        Rec := TempSOToShipStatDet_GTT;
         exit(Found_L);
     end;
 
@@ -250,9 +250,9 @@ page 5232549 SalesOrdersToShipStatiDetails
     var
         ResultSteps_L: Integer;
     begin
-        SOToShipStatDet_GTTmp.Copy(Rec);
-        ResultSteps_L := SOToShipStatDet_GTTmp.Next(Steps);
-        Rec := SOToShipStatDet_GTTmp;
+        TempSOToShipStatDet_GTT.Copy(Rec);
+        ResultSteps_L := TempSOToShipStatDet_GTT.Next(Steps);
+        Rec := TempSOToShipStatDet_GTT;
         exit(ResultSteps_L);
     end;
 
@@ -260,14 +260,14 @@ page 5232549 SalesOrdersToShipStatiDetails
     var
         SalesHeader_LT: Record "Sales Header";
     begin
-        if SOToShipStatDet_GTTmp.FindFirst() then begin
+        if TempSOToShipStatDet_GTT.FindFirst() then begin
             repeat
-                OrderQty_G := OrderQty_G + SOToShipStatDet_GTTmp."Order Quantity Total";
-                NotAllocatedOrderQty_G := NotAllocatedOrderQty_G + SOToShipStatDet_GTTmp."Order Quantity not allocated";
-                QtyInWhsShipToPack_G := QtyInWhsShipToPack_G + SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. To Pack";
-            until SOToShipStatDet_GTTmp.Next() = 0;
+                OrderQty_G := OrderQty_G + TempSOToShipStatDet_GTT."Order Quantity Total";
+                NotAllocatedOrderQty_G := NotAllocatedOrderQty_G + TempSOToShipStatDet_GTT."Order Quantity not allocated";
+                QtyInWhsShipToPack_G := QtyInWhsShipToPack_G + TempSOToShipStatDet_GTT."Quantity in Whs.Shipm. To Pack";
+            until TempSOToShipStatDet_GTT.Next() = 0;
 
-            SalesHeader_LT.Get(SOToShipStatDet_GTTmp."Document Type", SOToShipStatDet_GTTmp."Document No.");
+            SalesHeader_LT.Get(TempSOToShipStatDet_GTT."Document Type", TempSOToShipStatDet_GTT."Document No.");
             OrderNo_G := SalesHeader_LT."No.";
             SellTo_G := SalesHeader_LT."Sell-to Customer No.";
             SellToName_G := SalesHeader_LT."Sell-to Customer Name";
@@ -275,7 +275,7 @@ page 5232549 SalesOrdersToShipStatiDetails
     end;
 
     var
-        SOToShipStatDet_GTTmp: Record SalesOrdersToShipStatiDetail temporary;
+        TempSOToShipStatDet_GTT: Record SalesOrdersToShipStatiDetail temporary;
         OrderQty_G: Decimal;
         NotAllocatedOrderQty_G: Decimal;
         QtyInWhsShipToPack_G: Decimal;
@@ -310,7 +310,7 @@ page 5232549 SalesOrdersToShipStatiDetails
         end;
         if SalesLine_LT.Find('-') then
             repeat
-                if not SOToShipStatDet_GTTmp.Get(SalesLine_LT."Document Type",
+                if not TempSOToShipStatDet_GTT.Get(SalesLine_LT."Document Type",
                                                  SalesLine_LT."Document No.",
                                                  SalesLine_LT."No.",
                                                  SalesLine_LT."Size Run",
@@ -318,19 +318,19 @@ page 5232549 SalesOrdersToShipStatiDetails
                                                  SalesLine_LT.Colour,
                                                  SalesLine_LT."Shipment Date")
                 then begin
-                    SOToShipStatDet_GTTmp.Init();
-                    SOToShipStatDet_GTTmp."Document Type" := SalesLine_LT."Document Type";
-                    SOToShipStatDet_GTTmp."Document No." := SalesLine_LT."Document No.";
-                    SOToShipStatDet_GTTmp."Item No." := SalesLine_LT."No.";
-                    SOToShipStatDet_GTTmp."Size Run" := SalesLine_LT."Size Run";
-                    SOToShipStatDet_GTTmp.Size := SalesLine_LT.Size;
-                    SOToShipStatDet_GTTmp.Colour := SalesLine_LT.Colour;
-                    SOToShipStatDet_GTTmp."Shipment Date" := SalesLine_LT."Shipment Date";
-                    SOToShipStatDet_GTTmp.Insert();
+                    TempSOToShipStatDet_GTT.Init();
+                    TempSOToShipStatDet_GTT."Document Type" := SalesLine_LT."Document Type";
+                    TempSOToShipStatDet_GTT."Document No." := SalesLine_LT."Document No.";
+                    TempSOToShipStatDet_GTT."Item No." := SalesLine_LT."No.";
+                    TempSOToShipStatDet_GTT."Size Run" := SalesLine_LT."Size Run";
+                    TempSOToShipStatDet_GTT.Size := SalesLine_LT.Size;
+                    TempSOToShipStatDet_GTT.Colour := SalesLine_LT.Colour;
+                    TempSOToShipStatDet_GTT."Shipment Date" := SalesLine_LT."Shipment Date";
+                    TempSOToShipStatDet_GTT.Insert();
                 end;
 
-                SOToShipStatDet_GTTmp."Order Quantity Total" := SOToShipStatDet_GTTmp."Order Quantity Total" + SalesLine_LT.Quantity;
-                SOToShipStatDet_GTTmp."Order Quantity Outstanding" := SOToShipStatDet_GTTmp."Order Quantity Outstanding" +
+                TempSOToShipStatDet_GTT."Order Quantity Total" := TempSOToShipStatDet_GTT."Order Quantity Total" + SalesLine_LT.Quantity;
+                TempSOToShipStatDet_GTT."Order Quantity Outstanding" := TempSOToShipStatDet_GTT."Order Quantity Outstanding" +
                                                                       SalesLine_LT."Outstanding Quantity";
 
                 WhsShipLine_LT.Reset();
@@ -341,7 +341,7 @@ page 5232549 SalesOrdersToShipStatiDetails
                 WhsShipLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
                 WhsShipLine_LT.CalcSums("Qty. Outstanding");
 
-                SOToShipStatDet_GTTmp."Quantity in Whs.Shipm." := SOToShipStatDet_GTTmp."Quantity in Whs.Shipm." +
+                TempSOToShipStatDet_GTT."Quantity in Whs.Shipm." := TempSOToShipStatDet_GTT."Quantity in Whs.Shipm." +
                                                                   WhsShipLine_LT."Qty. Outstanding";
 
                 PackageLine_LT.Reset();
@@ -351,14 +351,14 @@ page 5232549 SalesOrdersToShipStatiDetails
                 PackageLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
                 PackageLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
                 PackageLine_LT.CalcSums(Quantity);
-                SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. Packed" := SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. Packed" +
+                TempSOToShipStatDet_GTT."Quantity in Whs.Shipm. Packed" := TempSOToShipStatDet_GTT."Quantity in Whs.Shipm. Packed" +
                                                                           PackageLine_LT.Quantity;
-                SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. To Pack" := SOToShipStatDet_GTTmp."Quantity in Whs.Shipm." -
-                                                                          SOToShipStatDet_GTTmp."Quantity in Whs.Shipm. Packed";
+                TempSOToShipStatDet_GTT."Quantity in Whs.Shipm. To Pack" := TempSOToShipStatDet_GTT."Quantity in Whs.Shipm." -
+                                                                          TempSOToShipStatDet_GTT."Quantity in Whs.Shipm. Packed";
 
-                SOToShipStatDet_GTTmp."Order Quantity not allocated" := SOToShipStatDet_GTTmp."Order Quantity Outstanding" -
-                                                                      SOToShipStatDet_GTTmp."Quantity in Whs.Shipm.";
-                SOToShipStatDet_GTTmp.Modify();
+                TempSOToShipStatDet_GTT."Order Quantity not allocated" := TempSOToShipStatDet_GTT."Order Quantity Outstanding" -
+                                                                      TempSOToShipStatDet_GTT."Quantity in Whs.Shipm.";
+                TempSOToShipStatDet_GTT.Modify();
             until SalesLine_LT.Next() = 0;
     end;
 

@@ -231,10 +231,10 @@ page 5232548 "Sales Orders To Ship StatLines"
                     group("Selected Documents")
                     {
                         Caption = 'Selected Documents';
-                        field("SOToShipStat_GTT.COUNT"; SOToShipStat_GTT.Count())
+                        field("TempSOToShipStat_GTT.COUNT"; TempSOToShipStat_GTT.Count())
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the SOToShipStat_GTT.COUNT.';
+                            Tooltip = 'Specifies the TempSOToShipStat_GTT.COUNT.';
                             Editable = false;
                         }
                     }
@@ -308,7 +308,7 @@ page 5232548 "Sales Orders To Ship StatLines"
                         PrintSOToShip_LR: Report "Sales Orders To Ship Statistic";
                     begin
                         Clear(PrintSOToShip_LR);
-                        PrintSOToShip_LR.GetLinesToPrint(SOToShipStat_GTT);
+                        PrintSOToShip_LR.GetLinesToPrint(TempSOToShipStat_GTT);
                         PrintSOToShip_LR.RunModal();
                     end;
                 }
@@ -327,9 +327,9 @@ page 5232548 "Sales Orders To Ship StatLines"
     var
         Found_L: Boolean;
     begin
-        SOToShipStat_GTT.Copy(Rec);
-        Found_L := SOToShipStat_GTT.Find(Which);
-        Rec := SOToShipStat_GTT;
+        TempSOToShipStat_GTT.Copy(Rec);
+        Found_L := TempSOToShipStat_GTT.Find(Which);
+        Rec := TempSOToShipStat_GTT;
         exit(Found_L);
     end;
 
@@ -343,14 +343,14 @@ page 5232548 "Sales Orders To Ship StatLines"
     var
         ResultSteps_L: Integer;
     begin
-        SOToShipStat_GTT.Copy(Rec);
-        ResultSteps_L := SOToShipStat_GTT.Next(Steps);
-        Rec := SOToShipStat_GTT;
+        TempSOToShipStat_GTT.Copy(Rec);
+        ResultSteps_L := TempSOToShipStat_GTT.Next(Steps);
+        Rec := TempSOToShipStat_GTT;
         exit(ResultSteps_L);
     end;
 
     var
-        SOToShipStat_GTT: Record "Sales Orders To Ship Statisti" temporary;
+        TempSOToShipStat_GTT: Record "Sales Orders To Ship Statisti" temporary;
         f: Dialog;
         i: Integer;
         ges: Integer;
@@ -386,27 +386,27 @@ page 5232548 "Sales Orders To Ship StatLines"
                 i := i + 1;
                 f.Update(1, Round(i / ges * 10000, 1));
 
-                SOToShipStat_GTT.Init();
-                SOToShipStat_GTT."Document Type" := SalesHeader_LT."Document Type";
-                SOToShipStat_GTT."Document No." := SalesHeader_LT."No.";
-                SOToShipStat_GTT."Sell-to Customer No." := SalesHeader_LT."Sell-to Customer No.";
-                SOToShipStat_GTT."Bill-to Customer No." := SalesHeader_LT."Bill-to Customer No.";
-                SOToShipStat_GTT."Currency Code" := SalesHeader_LT."Currency Code";
-                SOToShipStat_GTT."Shipment Date" := SalesHeader_LT."Shipment Date";
-                SOToShipStat_GTT."Order Type (variable)" := SalesHeader_LT."Order Type (variable)";
+                TempSOToShipStat_GTT.Init();
+                TempSOToShipStat_GTT."Document Type" := SalesHeader_LT."Document Type";
+                TempSOToShipStat_GTT."Document No." := SalesHeader_LT."No.";
+                TempSOToShipStat_GTT."Sell-to Customer No." := SalesHeader_LT."Sell-to Customer No.";
+                TempSOToShipStat_GTT."Bill-to Customer No." := SalesHeader_LT."Bill-to Customer No.";
+                TempSOToShipStat_GTT."Currency Code" := SalesHeader_LT."Currency Code";
+                TempSOToShipStat_GTT."Shipment Date" := SalesHeader_LT."Shipment Date";
+                TempSOToShipStat_GTT."Order Type (variable)" := SalesHeader_LT."Order Type (variable)";
 
                 SalesHeader_LT.CalcFields("Order Quantity", "Order Amount", "Outstanding Order Quantity");
-                SOToShipStat_GTT."Order Quantity Total" := SalesHeader_LT."Order Quantity";
-                SOToShipStat_GTT."Order Amount Total" := SalesHeader_LT."Order Amount";
-                SOToShipStat_GTT."Order Quantity Outstanding" := SalesHeader_LT."Outstanding Order Quantity";
+                TempSOToShipStat_GTT."Order Quantity Total" := SalesHeader_LT."Order Quantity";
+                TempSOToShipStat_GTT."Order Amount Total" := SalesHeader_LT."Order Amount";
+                TempSOToShipStat_GTT."Order Quantity Outstanding" := SalesHeader_LT."Outstanding Order Quantity";
 
                 SalesLine_LT.Reset();
                 SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
                 SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
                 SalesLine_LT.CalcSums("Quantity Shipped", "Quantity Invoiced");
 
-                SOToShipStat_GTT."Order Quantity shipped" := SalesLine_LT."Quantity Shipped";
-                SOToShipStat_GTT."Order Quantity invoiced" := SalesLine_LT."Quantity Invoiced";
+                TempSOToShipStat_GTT."Order Quantity shipped" := SalesLine_LT."Quantity Shipped";
+                TempSOToShipStat_GTT."Order Quantity invoiced" := SalesLine_LT."Quantity Invoiced";
 
                 WhsShipLine_LT.Reset();
                 WhsShipLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
@@ -414,10 +414,10 @@ page 5232548 "Sales Orders To Ship StatLines"
                 WhsShipLine_LT.SetRange("Source Subtype", 1);
                 WhsShipLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
                 WhsShipLine_LT.CalcSums("Qty. Outstanding");
-                SOToShipStat_GTT."Quantity in Whs.Shipm." := WhsShipLine_LT."Qty. Outstanding";
+                TempSOToShipStat_GTT."Quantity in Whs.Shipm." := WhsShipLine_LT."Qty. Outstanding";
 
-                SOToShipStat_GTT."Order Quantity not allocated" := SOToShipStat_GTT."Order Quantity Outstanding" -
-                                                                   SOToShipStat_GTT."Quantity in Whs.Shipm.";
+                TempSOToShipStat_GTT."Order Quantity not allocated" := TempSOToShipStat_GTT."Order Quantity Outstanding" -
+                                                                   TempSOToShipStat_GTT."Quantity in Whs.Shipm.";
 
                 PackageLine_LT.Reset();
                 PackageLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
@@ -425,14 +425,14 @@ page 5232548 "Sales Orders To Ship StatLines"
                 PackageLine_LT.SetRange("Source Subtype", 1);
                 PackageLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
                 PackageLine_LT.CalcSums(Quantity);
-                SOToShipStat_GTT."Quantity in Whs.Shipm. Packed" := PackageLine_LT.Quantity;
+                TempSOToShipStat_GTT."Quantity in Whs.Shipm. Packed" := PackageLine_LT.Quantity;
 
-                SOToShipStat_GTT."Quantity in Whs.Shipm. To Pack" := SOToShipStat_GTT."Quantity in Whs.Shipm." -
-                                                                       SOToShipStat_GTT."Quantity in Whs.Shipm. Packed";
+                TempSOToShipStat_GTT."Quantity in Whs.Shipm. To Pack" := TempSOToShipStat_GTT."Quantity in Whs.Shipm." -
+                                                                       TempSOToShipStat_GTT."Quantity in Whs.Shipm. Packed";
 
-                SOToShipStat_GTT."Agent No." := SalesHeader_LT."Agent No.";
-                SOToShipStat_GTT.Status := SalesHeader_LT.Status;
-                SOToShipStat_GTT.Insert();
+                TempSOToShipStat_GTT."Agent No." := SalesHeader_LT."Agent No.";
+                TempSOToShipStat_GTT.Status := SalesHeader_LT.Status;
+                TempSOToShipStat_GTT.Insert();
 
             until SalesHeader_LT.Next() = 0;
             f.Close();
@@ -441,25 +441,25 @@ page 5232548 "Sales Orders To Ship StatLines"
 
     local procedure ModifyTempRecord()
     begin
-        SOToShipStat_GTT := Rec;
-        SOToShipStat_GTT.Modify();
+        TempSOToShipStat_GTT := Rec;
+        TempSOToShipStat_GTT.Modify();
     end;
 
     [Scope('OnPrem')]
     procedure CalcValues()
     begin
-        SOToShipStat_GTT.CalcSums("Order Quantity Total",
+        TempSOToShipStat_GTT.CalcSums("Order Quantity Total",
                                   "Order Quantity invoiced",
                                   "Quantity in Whs.Shipm.",
                                   "Order Quantity Outstanding",
                                   "Quantity in Whs.Shipm. Packed",
                                   "Quantity in Whs.Shipm. To Pack");
-        Qty_G := SOToShipStat_GTT."Order Quantity Total";
-        QtyAss_G := SOToShipStat_GTT."Quantity in Whs.Shipm.";
-        PackedQty_G := SOToShipStat_GTT."Quantity in Whs.Shipm. Packed";
-        NotPackedQty_G := SOToShipStat_GTT."Quantity in Whs.Shipm. To Pack";
-        QtyInv_G := SOToShipStat_GTT."Order Quantity invoiced";
-        OutstQty_G := SOToShipStat_GTT."Order Quantity Outstanding";
+        Qty_G := TempSOToShipStat_GTT."Order Quantity Total";
+        QtyAss_G := TempSOToShipStat_GTT."Quantity in Whs.Shipm.";
+        PackedQty_G := TempSOToShipStat_GTT."Quantity in Whs.Shipm. Packed";
+        NotPackedQty_G := TempSOToShipStat_GTT."Quantity in Whs.Shipm. To Pack";
+        QtyInv_G := TempSOToShipStat_GTT."Order Quantity invoiced";
+        OutstQty_G := TempSOToShipStat_GTT."Order Quantity Outstanding";
     end;
 }
 

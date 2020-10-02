@@ -243,15 +243,15 @@ table 5079219 "Event Subscription Buffer"
 
     local procedure GetEventType(var EventSubscription_PT: Record "Event Subscription"): Integer
     var
-        EventSubscriptionBuffer_LT: Record "Event Subscription Buffer" temporary;
+        TempEventSubscriptionBuffer_LT: Record "Event Subscription Buffer" temporary;
     begin
         case EventSubscription_PT."Event Type" of
             EventSubscription_PT."Event Type"::Business:
-                exit(EventSubscriptionBuffer_LT."Event Type"::Business);
+                exit(TempEventSubscriptionBuffer_LT."Event Type"::Business);
             EventSubscription_PT."Event Type"::Integration:
-                exit(EventSubscriptionBuffer_LT."Event Type"::Integration);
+                exit(TempEventSubscriptionBuffer_LT."Event Type"::Integration);
             EventSubscription_PT."Event Type"::"Trigger":
-                exit(EventSubscriptionBuffer_LT."Event Type"::"Trigger");
+                exit(TempEventSubscriptionBuffer_LT."Event Type"::"Trigger");
         end;
     end;
 }

@@ -273,7 +273,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 1"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -283,7 +283,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 1"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -293,7 +293,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 2"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -303,7 +303,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 2"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -313,7 +313,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 3"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -323,7 +323,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 3"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -333,7 +333,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 4"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -343,7 +343,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 4"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -353,7 +353,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 5"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -363,7 +363,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 5"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -373,7 +373,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 6"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -383,7 +383,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 6"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -393,7 +393,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 7"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -403,7 +403,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 7"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -413,7 +413,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 8"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -423,7 +423,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 8"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -433,7 +433,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 9"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -443,7 +443,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 9"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -453,7 +453,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 10"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -463,7 +463,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 10"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -473,7 +473,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 11"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -483,7 +483,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 11"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -493,7 +493,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 12"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -503,7 +503,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 12"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -513,7 +513,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 13"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -523,7 +523,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 13"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -533,7 +533,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 14"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -543,7 +543,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 14"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -553,7 +553,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 15"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -563,7 +563,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 15"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -573,7 +573,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 16"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -583,7 +583,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 16"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -593,7 +593,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 17"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -603,7 +603,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 17"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -613,7 +613,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 18"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -623,7 +623,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 18"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -633,7 +633,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 19"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -643,7 +643,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 19"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -653,7 +653,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 20"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -663,7 +663,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 20"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -673,7 +673,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 21"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -683,7 +683,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 21"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -693,7 +693,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 22"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -703,7 +703,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 22"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -713,7 +713,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 23"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -723,7 +723,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 23"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -733,7 +733,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 24"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -743,7 +743,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 24"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -753,7 +753,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 25"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -763,7 +763,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 25"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -773,7 +773,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 26"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -783,7 +783,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 26"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -793,7 +793,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 27"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -803,7 +803,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 27"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -813,7 +813,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 28"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -823,7 +823,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 28"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -833,7 +833,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 29"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -843,7 +843,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 29"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -853,7 +853,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 30"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -863,7 +863,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 30"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -873,7 +873,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 31"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -883,7 +883,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 31"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -893,7 +893,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 32"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -903,7 +903,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 32"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -913,7 +913,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 33"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -923,7 +923,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 33"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -933,7 +933,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 34"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -943,7 +943,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 34"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -953,7 +953,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 35"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -963,7 +963,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 35"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -973,7 +973,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 36"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -983,7 +983,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 36"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -993,7 +993,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 37"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -1003,7 +1003,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 37"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -1013,7 +1013,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 38"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -1023,7 +1023,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 38"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -1033,7 +1033,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 39"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -1043,7 +1043,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 39"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -1053,7 +1053,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 40"),
                                                                            "From Location" = FIELD("Location Code")));
             Editable = false;
@@ -1063,7 +1063,7 @@ table 5407802 "Inventory Matrix Restacking"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Sum ("Inventory Restacking Lines".Quantity WHERE("Item No." = FIELD("Item No."),
                                                                            "Variant Code" = FIELD("Variant 40"),
                                                                            "To Location" = FIELD("Location Code")));
             Editable = false;
@@ -1377,7 +1377,7 @@ table 5407802 "Inventory Matrix Restacking"
                 PrintItemInfomatrix_LR.SetPDF(TRUE, InvRestackingLines2_LT."From Location");
                 PrintItemInfomatrix_LR.SETTABLEVIEW(InvRestackingLines2_LT);
                 PrintItemInfomatrix_LR.USEREQUESTFORM(false);
-                PrintItemInfomatrix_LR.RUNMODAL;
+                PrintItemInfomatrix_LR.RunModal();
                 Sleep(2000);
                 PrintItemInfomatrix_LR.SendAsMail(InvRestackingLines2_LT."From Location", '');
         
@@ -1389,7 +1389,7 @@ table 5407802 "Inventory Matrix Restacking"
           end;
         
           IF OldPrinter_L = '' THEN
-            PrinterSelection_LT.DELETE
+            PrinterSelection_LT.Delete()
           ELSE BEGIN
             PrinterSelection_LT."Printer Name" := OldPrinter_L;
             PrinterSelection_LT.Modify();

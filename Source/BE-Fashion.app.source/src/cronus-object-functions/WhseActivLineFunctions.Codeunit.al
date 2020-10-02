@@ -221,7 +221,7 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
         // beterna KWE 22.08.2019
         // Übernommen aus TAB5767 "Warehouse Activity Line" - OnInsert().
         // Fashion WHS
-        VerifyFashionAttributes_FN(WarehouseActivityLine_PT, WarehouseActivityLine_PT.FIELDNO("Variant Code"));  // beterna THK 11.05.20
+        VerifyFashionAttributes_FN(WarehouseActivityLine_PT, WarehouseActivityLine_PT.FieldNo("Variant Code"));  // beterna THK 11.05.20
     end;
 
     [Scope('OnPrem')]

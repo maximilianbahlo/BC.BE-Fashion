@@ -8,19 +8,19 @@ codeunit 5407721 T_5407798_FTHeader_EH
     begin
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnBeforeInsertEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnBeforeInsertEvent', '', false, false)]
     local procedure OnBeforeInsertEvent(var Rec: Record "File Transfer Header"; RunTrigger: Boolean)
     var
-        xFileTransferHeader_LTT: Record "File Transfer Header" temporary;
+        TempxFileTransferHeader_LTT: Record "File Transfer Header" temporary;
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
     begin
         if Rec.IsTemporary() then
             exit;
-        xFileTransferHeader_LTT.Init();
-        FileTransferMgt_LC.InitFileTransferHeader(Rec, xFileTransferHeader_LTT);
+        TempxFileTransferHeader_LTT.Init();
+        FileTransferMgt_LC.InitFileTransferHeader(Rec, TempxFileTransferHeader_LTT);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnBeforeDeleteEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnBeforeDeleteEvent', '', false, false)]
     local procedure OnBeforeDeleteEvent(var Rec: Record "File Transfer Header"; RunTrigger: Boolean)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -30,7 +30,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
         FileTransferMgt_LC.DeleteFileTransferLines(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnBeforeModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnBeforeModifyEvent', '', false, false)]
     local procedure OnBeforeModifyEvent(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; RunTrigger: Boolean)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -42,7 +42,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
         FileTransferMgt_LC.SetUserModified(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterModifyEvent', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterModifyEvent', '', false, false)]
     local procedure OnAfterModifyEvent(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; RunTrigger: Boolean)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -54,7 +54,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             // FileTransferMgt_LC.SetUserModified(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'Transfer Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'Transfer Type', false, false)]
     local procedure OnAfterValidateTransferType(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -65,7 +65,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             FileTransferMgt_LC.UpdateFileTransferLine(Rec, Rec.FieldNo("Transfer Type"));
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'No.', false, false)]
     local procedure OnAfterValidateNo(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -75,7 +75,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
         FileTransferMgt_LC.InitFileTransferHeader(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'Status', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'Status', false, false)]
     local procedure OnAfterValidateStatus(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -86,7 +86,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             FileTransferMgt_LC.CheckFileTransfer(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'Server', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'Server', false, false)]
     local procedure OnAfterValidateServer(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -97,7 +97,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             FileTransferMgt_LC.UpdateFileTransferLine(Rec, Rec.FieldNo(Server));
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'Port', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'Port', false, false)]
     local procedure OnAfterValidatePort(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -108,7 +108,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             FileTransferMgt_LC.UpdateFileTransferLine(Rec, Rec.FieldNo(Port));
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'Username', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'Username', false, false)]
     local procedure OnAfterValidateUsername(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -119,7 +119,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             FileTransferMgt_LC.UpdateFileTransferLine(Rec, Rec.FieldNo(Username));
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'Password', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'Password', false, false)]
     local procedure OnAfterValidatePassword(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -130,7 +130,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             FileTransferMgt_LC.UpdateFileTransferLine(Rec, Rec.FieldNo(Password));
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'COMMIT Before Transfer', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'COMMIT Before Transfer', false, false)]
     local procedure OnAfterValidateCOMMITBeforeTransfer(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -141,7 +141,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             FileTransferMgt_LC.UpdateFileTransferLine(Rec, Rec.FieldNo("COMMIT Before Transfer"));
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'COMMIT After Transfer', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'COMMIT After Transfer', false, false)]
     local procedure OnAfterValidateCOMMITAfterTransfer(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -152,7 +152,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             FileTransferMgt_LC.UpdateFileTransferLine(Rec, Rec.FieldNo("COMMIT After Transfer"));
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'Deactivate MD5 Check', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'Deactivate MD5 Check', false, false)]
     local procedure OnAfterValidateDeactivateMD5Check(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -163,7 +163,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             FileTransferMgt_LC.UpdateFileTransferLine(Rec, Rec.FieldNo("Deactivate MD5 Check"));
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'Sleep Time Between Files', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'Sleep Time Between Files', false, false)]
     local procedure OnAfterValidateSleepTimeBetweenFiles(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";
@@ -174,7 +174,7 @@ codeunit 5407721 T_5407798_FTHeader_EH
             FileTransferMgt_LC.UpdateFileTransferLine(Rec, Rec.FieldNo("Sleep Time Between Files"));
     end;
 
-    [EventSubscriber(ObjectType::Table, 5407798, 'OnAfterValidateEvent', 'Max. No. of Filetransfers', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"File Transfer Header", 'OnAfterValidateEvent', 'Max. No. of Filetransfers', false, false)]
     local procedure OnAfterValidateMaxNoofFiletransfers(var Rec: Record "File Transfer Header"; var xRec: Record "File Transfer Header"; CurrFieldNo: Integer)
     var
         FileTransferMgt_LC: Codeunit "File Transfer Mgt.";

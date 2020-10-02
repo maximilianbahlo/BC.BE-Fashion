@@ -960,7 +960,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
                                                           '',
                                                           '')
                   then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,STRSUBSTNO(Text011_L,WebshopDocumentHeader_PT."Ship-to Country/Region Code",WebshopDocumentHeader_PT."Webshop Channel Code"),WebshopDocumentLine_LT,FALSE);
+                    WriteErrorLine(WebshopDocumentHeader_PT,StrSubstNo(Text011_L,WebshopDocumentHeader_PT."Ship-to Country/Region Code",WebshopDocumentHeader_PT."Webshop Channel Code"),WebshopDocumentLine_LT,FALSE);
                     exit(false);
                   end;
                   // Sachkonto / Resource muss in der Einrichtung angegeben sein
@@ -1095,7 +1095,7 @@ codeunit 5407552 "Webshop Document Import Mgt."
                                                           '',
                                                           '')
                   then begin
-                    WriteErrorLine(WebshopDocumentHeader_PT,STRSUBSTNO(Text011_L,WebshopDocumentHeader_PT."Ship-to Country/Region Code",WebshopDocumentHeader_PT."Webshop Channel Code"),WebshopDocumentLine_LT,FALSE);
+                    WriteErrorLine(WebshopDocumentHeader_PT,StrSubstNo(Text011_L,WebshopDocumentHeader_PT."Ship-to Country/Region Code",WebshopDocumentHeader_PT."Webshop Channel Code"),WebshopDocumentLine_LT,FALSE);
                     exit(false);
                   end;
                   // Sachkonto / Resource muss in der Einrichtung angegeben sein

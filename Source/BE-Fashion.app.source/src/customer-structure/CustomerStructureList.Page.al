@@ -469,7 +469,7 @@ page 5407529 "Customer Structure List"
             //         /*
             //         Customer_LT.Get("Customer No.");
             //         CopyCustomer_LR.SetSourceCustomer(Customer_LT);
-            //         CopyCustomer_LR.RUNMODAL;
+            //         CopyCustomer_LR.RunModal();
             //         */
             //     end;
             // }

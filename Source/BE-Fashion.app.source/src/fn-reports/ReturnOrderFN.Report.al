@@ -239,36 +239,36 @@ report 5079321 "Return Order FN"
                     column(TypeInt; TypeInt)
                     {
                     }
-                    column(LineAmt_PurchLine; PurchLine."Line Amount")
+                    column(LineAmt_TempPurchLine; TempPurchLine."Line Amount")
                     {
                         AutoFormatExpression = "Purchase Line"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(Description_PurchLine; "Purchase Line".Description)
+                    column(Description_TempPurchLine; "Purchase Line".Description)
                     {
                     }
-                    column(Description_PurchLineCaption; "Purchase Line".FieldCaption(Description))
+                    column(Description_TempPurchLineCaption; "Purchase Line".FieldCaption(Description))
                     {
                     }
-                    column(No_PurchLine; ReportItemNo_G)
+                    column(No_TempPurchLine; ReportItemNo_G)
                     {
                     }
-                    column(No_PurchLineCaption; "Purchase Line".FieldCaption("No."))
+                    column(No_TempPurchLineCaption; "Purchase Line".FieldCaption("No."))
                     {
                     }
-                    column(Quantity_PurchLine; "Purchase Line".Quantity)
+                    column(Quantity_TempPurchLine; "Purchase Line".Quantity)
                     {
                     }
-                    column(Quantity_PurchLineCaption; "Purchase Line".FieldCaption(Quantity))
+                    column(Quantity_TempPurchLineCaption; "Purchase Line".FieldCaption(Quantity))
                     {
                     }
-                    column(UnitofMeasure_PurchLine; "Purchase Line"."Unit of Measure")
+                    column(UnitofMeasure_TempPurchLine; "Purchase Line"."Unit of Measure")
                     {
                     }
-                    column(UnitofMeasure_PurchLineCaption; "Purchase Line".FieldCaption("Unit of Measure"))
+                    column(UnitofMeasure_TempPurchLineCaption; "Purchase Line".FieldCaption("Unit of Measure"))
                     {
                     }
-                    column(DirectUnitCost_PurchLine; "Purchase Line"."Direct Unit Cost")
+                    column(DirectUnitCost_TempPurchLine; "Purchase Line"."Direct Unit Cost")
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 2;
@@ -276,30 +276,30 @@ report 5079321 "Return Order FN"
                     column(DirectUnitCostCaption; DirectUnitCostCaptionLbl)
                     {
                     }
-                    column(LineDiscount_PurchLine; "Purchase Line"."Line Discount %")
+                    column(LineDiscount_TempPurchLine; "Purchase Line"."Line Discount %")
                     {
                     }
                     column(DiscPercentCaption; DiscPercentCaptionLbl)
                     {
                     }
-                    column(AllowInvDisc_PurchLine; "Purchase Line"."Allow Invoice Disc.")
+                    column(AllowInvDisc_TempPurchLine; "Purchase Line"."Allow Invoice Disc.")
                     {
                     }
-                    column(VATIdentifier_PurchLine; "Purchase Line"."VAT Identifier")
+                    column(VATIdentifier_TempPurchLine; "Purchase Line"."VAT Identifier")
                     {
                     }
-                    column(VATIdentifier_PurchLineCaption; "Purchase Line".FieldCaption("VAT Identifier"))
+                    column(VATIdentifier_TempPurchLineCaption; "Purchase Line".FieldCaption("VAT Identifier"))
                     {
                     }
-                    column(AllInvDiscYesNo_PurchLine; Format("Purchase Line"."Allow Invoice Disc."))
+                    column(AllInvDiscYesNo_TempPurchLine; Format("Purchase Line"."Allow Invoice Disc."))
                     {
                     }
-                    column(PurchLineInvDiscountAmt; -PurchLine."Inv. Discount Amount")
+                    column(TempPurchLineInvDiscountAmt; -TempPurchLine."Inv. Discount Amount")
                     {
                         AutoFormatExpression = "Purchase Line"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(PurchLineLnAmtInvDiscAmt; PurchLine."Line Amount" - PurchLine."Inv. Discount Amount")
+                    column(TempPurchLineLnAmtInvDiscAmt; TempPurchLine."Line Amount" - TempPurchLine."Inv. Discount Amount")
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 1;
@@ -322,7 +322,7 @@ report 5079321 "Return Order FN"
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    column(VATAmtLineVATAmtText; TempVATAmountLine.VATAmountText())
                     {
                     }
                     column(VATAmt; VATAmount)
@@ -330,7 +330,7 @@ report 5079321 "Return Order FN"
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(PurchLnLnAmtInvDiscAmtVATAmt; PurchLine."Line Amount" - PurchLine."Inv. Discount Amount" + VATAmount)
+                    column(PurchLnLnAmtInvDiscAmtVATAmt; TempPurchLine."Line Amount" - TempPurchLine."Inv. Discount Amount" + VATAmount)
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 1;
@@ -356,7 +356,7 @@ report 5079321 "Return Order FN"
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(AllowInvDisc_PurchLineCaption; "Purchase Line".FieldCaption("Allow Invoice Disc."))
+                    column(AllowInvDisc_TempPurchLineCaption; "Purchase Line".FieldCaption("Allow Invoice Disc."))
                     {
                     }
                     column(AllowInvoiceDiscCaption; AllowInvoiceDiscCaptionLbl)
@@ -365,7 +365,7 @@ report 5079321 "Return Order FN"
                     column(AmtCaption; AmtCaptionLbl)
                     {
                     }
-                    column(PurchLineInvDiscAmtCaption; PurchLineInvDiscAmtCaptionLbl)
+                    column(TempPurchLineInvDiscAmtCaption; TempPurchLineInvDiscAmtCaptionLbl)
                     {
                     }
                     column(SubtotalCaption; SubtotalCaptionLbl)
@@ -407,10 +407,10 @@ report 5079321 "Return Order FN"
                     column(LineNo_PurchaseLine; "Purchase Line"."Line No.")
                     {
                     }
-                    column(ReturnReasonDescription_PurchLineCaption; ReturnReasonLbl)
+                    column(ReturnReasonDescription_TempPurchLineCaption; ReturnReasonLbl)
                     {
                     }
-                    column(ReturnReasonDescription_PurchLine; ReturnReasonDescription_G)
+                    column(ReturnReasonDescription_TempPurchLine; ReturnReasonDescription_G)
                     {
                     }
                     dataitem(DimensionLoop2; "Integer")
@@ -491,12 +491,12 @@ report 5079321 "Return Order FN"
                         OutStream_L: OutStream;
                     begin
                         if Number = 1 then
-                            PurchLine.Find('-')
+                            TempPurchLine.Find('-')
                         else
-                            PurchLine.Next();
-                        "Purchase Line" := PurchLine;
+                            TempPurchLine.Next();
+                        "Purchase Line" := TempPurchLine;
 
-                        if (PurchLine.Type = PurchLine.Type::"G/L Account") and (not ShowInternalInfo) then
+                        if (TempPurchLine.Type = TempPurchLine.Type::"G/L Account") and (not ShowInternalInfo) then
                             "Purchase Line"."No." := '';
 
                         TypeInt := "Purchase Line".Type.AsInteger();
@@ -556,7 +556,7 @@ report 5079321 "Return Order FN"
 
                     trigger OnPostDataItem()
                     begin
-                        //PurchLine.DeleteAll(); FN TB: wird schon vor Zeilenaufbaufunktion gemacht
+                        //TempPurchLine.DeleteAll(); FN TB: wird schon vor Zeilenaufbaufunktion gemacht
                     end;
 
                     trigger OnPreDataItem()
@@ -566,16 +566,16 @@ report 5079321 "Return Order FN"
                             CurrReport.Break();
                         // ... FN TB 23.07.14
 
-                        MoreLines := PurchLine.Find('+');
-                        while MoreLines and (PurchLine.Description = '') and (PurchLine."Description 2" = '') and
-                              (PurchLine."No." = '') and (PurchLine.Quantity = 0) and
-                              (PurchLine.Amount = 0)
+                        MoreLines := TempPurchLine.Find('+');
+                        while MoreLines and (TempPurchLine.Description = '') and (TempPurchLine."Description 2" = '') and
+                              (TempPurchLine."No." = '') and (TempPurchLine.Quantity = 0) and
+                              (TempPurchLine.Amount = 0)
                         do
-                            MoreLines := PurchLine.Next(-1) <> 0;
+                            MoreLines := TempPurchLine.Next(-1) <> 0;
                         if not MoreLines then
                             CurrReport.Break();
-                        PurchLine.SetRange("Line No.", 0, PurchLine."Line No.");
-                        SetRange(Number, 1, PurchLine.Count());
+                        TempPurchLine.SetRange("Line No.", 0, TempPurchLine."Line No.");
+                        SetRange(Number, 1, TempPurchLine.Count());
                     end;
                 }
                 dataitem("Print Matrix Loop"; "Integer")
@@ -913,7 +913,7 @@ report 5079321 "Return Order FN"
                     column(MatrixLine_SubtotalCaption; SubtotalCaptionLbl)
                     {
                     }
-                    column(MatrixLine_PurchLineInvDiscAmtCaption; PurchLineInvDiscAmtCaptionLbl)
+                    column(MatrixLine_TempPurchLineInvDiscAmtCaption; TempPurchLineInvDiscAmtCaptionLbl)
                     {
                     }
                     column(MatrixLine_TotalExclVATText; TotalExclVATText)
@@ -922,7 +922,7 @@ report 5079321 "Return Order FN"
                     column(MatrixLine_TotalInclVATText; TotalInclVATText)
                     {
                     }
-                    column(MatrixLine_VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    column(MatrixLine_VATAmtLineVATAmtText; TempVATAmountLine.VATAmountText())
                     {
                     }
                     column(MatrixLine_VATDiscountAmountCaption; VATDiscAmtCaptionLbl)
@@ -972,7 +972,7 @@ report 5079321 "Return Order FN"
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
                         DataItemTableView = SORTING(Number);
-                        column(MatrixLine_Size_PurchLine; PurchLine.Size)
+                        column(MatrixLine_Size_TempPurchLine; TempPurchLine.Size)
                         {
                         }
                         dataitem(DimensionLoop3; "Integer")
@@ -1021,7 +1021,7 @@ report 5079321 "Return Order FN"
                                 if not ShowInternalInfo then
                                     CurrReport.Break();
 
-                                DimSetEntry2.SetRange("Dimension Set ID", PurchLine."Dimension Set ID");
+                                DimSetEntry2.SetRange("Dimension Set ID", TempPurchLine."Dimension Set ID");
                             end;
                         }
                         dataitem("Purch. Comment Line 3"; "Purch. Comment Line")
@@ -1041,7 +1041,7 @@ report 5079321 "Return Order FN"
                             begin
                                 // FN TB 22.07.14 ...
                                 if FirstCommentLine_G then begin
-                                    SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, PurchLine.Size);
+                                    SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, TempPurchLine.Size);
                                     FirstCommentLine_G := false;
                                 end else
                                     Clear(SizeFromComment_G);
@@ -1051,8 +1051,8 @@ report 5079321 "Return Order FN"
                             trigger OnPreDataItem()
                             begin
                                 // FN TB 22.07.14 ...
-                                SetRange("No.", PurchLine."Document No.");
-                                SetRange("Document Line No.", PurchLine."Line No.");
+                                SetRange("No.", TempPurchLine."Document No.");
+                                SetRange("Document Line No.", TempPurchLine."Line No.");
 
                                 FirstCommentLine_G := true;
                                 // ... FN TB 22.07.14
@@ -1067,7 +1067,7 @@ report 5079321 "Return Order FN"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            PurchLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempPurchLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
                             // ... FN TB 22.07.14
                         end;
@@ -1177,36 +1177,36 @@ report 5079321 "Return Order FN"
                 dataitem(VATCounter; "Integer")
                 {
                     DataItemTableView = SORTING(Number);
-                    column(VATAmtLineVATBase; VATAmountLine."VAT Base")
+                    column(VATAmtLineVATBase; TempVATAmountLine."VAT Base")
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATAmt; VATAmountLine."VAT Amount")
+                    column(VATAmtLineVATAmt; TempVATAmountLine."VAT Amount")
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineLineAmt; VATAmountLine."Line Amount")
+                    column(VATAmtLineLineAmt; TempVATAmountLine."Line Amount")
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineInvDiscBaseAmt; VATAmountLine."Inv. Disc. Base Amount")
+                    column(VATAmtLineInvDiscBaseAmt; TempVATAmountLine."Inv. Disc. Base Amount")
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineInvDiscAmt; VATAmountLine."Invoice Discount Amount")
+                    column(VATAmtLineInvDiscAmt; TempVATAmountLine."Invoice Discount Amount")
                     {
                         AutoFormatExpression = "Purchase Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVAT; VATAmountLine."VAT %")
+                    column(VATAmtLineVAT; TempVATAmountLine."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
-                    column(VATAmtLineVATIdentifier; VATAmountLine."VAT Identifier")
+                    column(VATAmtLineVATIdentifier; TempVATAmountLine."VAT Identifier")
                     {
                     }
                     column(VATPercentCaption; VATPercentCaptionLbl)
@@ -1239,14 +1239,14 @@ report 5079321 "Return Order FN"
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
+                        TempVATAmountLine.GetLine(Number);
                     end;
 
                     trigger OnPreDataItem()
                     begin
                         if VATAmount = 0 then
                             CurrReport.Break();
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine.Count());
                     end;
                 }
                 dataitem(VATCounterLCY; "Integer")
@@ -1266,11 +1266,11 @@ report 5079321 "Return Order FN"
                     {
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVAT1; VATAmountLine."VAT %")
+                    column(VATAmtLineVAT1; TempVATAmountLine."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
-                    column(VATAmtLineVATIdentifier1; VATAmountLine."VAT Identifier")
+                    column(VATAmtLineVATIdentifier1; TempVATAmountLine."VAT Identifier")
                     {
                     }
                     column(VATIdentifierCaption1; VATIdentifierCaption1Lbl)
@@ -1291,25 +1291,25 @@ report 5079321 "Return Order FN"
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
+                        TempVATAmountLine.GetLine(Number);
 
                         VALVATBaseLCY := Round(CurrExchRate.ExchangeAmtFCYToLCY(
                               "Purchase Header"."Posting Date", "Purchase Header"."Currency Code",
-                              VATAmountLine."VAT Base", "Purchase Header"."Currency Factor"));
+                              TempVATAmountLine."VAT Base", "Purchase Header"."Currency Factor"));
                         VALVATAmountLCY := Round(CurrExchRate.ExchangeAmtFCYToLCY(
                               "Purchase Header"."Posting Date", "Purchase Header"."Currency Code",
-                              VATAmountLine."VAT Amount", "Purchase Header"."Currency Factor"));
+                              TempVATAmountLine."VAT Amount", "Purchase Header"."Currency Factor"));
                     end;
 
                     trigger OnPreDataItem()
                     begin
                         if (not GLSetup."Print VAT specification in LCY") or
                            ("Purchase Header"."Currency Code" = '') or
-                           (VATAmountLine.GetTotalVATAmount() = 0)
+                           (TempVATAmountLine.GetTotalVATAmount() = 0)
                         then
                             CurrReport.Break();
 
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine.Count());
 
                         if GLSetup."LCY Code" = '' then
                             VALSpecLCYHeader := VatAmountSpecificationLbl + LocalCurrencyLbl
@@ -1465,22 +1465,22 @@ report 5079321 "Return Order FN"
                               22, "No.", 0, 0, Database::Vendor, "Buy-from Vendor No.", "Purchaser Code", '', "Posting Description", '');
 
                 // aus OnAfterGetRecord vom CopyLoop geholt ...
-                Clear(PurchLine);
+                Clear(TempPurchLine);
                 Clear(PurchPost);
-                PurchLine.DeleteAll();
-                VATAmountLine.DeleteAll();
-                PurchPost.GetPurchLines("Purchase Header", PurchLine, 0);
-                PurchLine.CalcVATAmountLines(0, "Purchase Header", PurchLine, VATAmountLine);
-                PurchLine.UpdateVATOnLines(0, "Purchase Header", PurchLine, VATAmountLine);
-                VATAmount := VATAmountLine.GetTotalVATAmount();
-                VATBaseAmount := VATAmountLine.GetTotalVATBase();
+                TempPurchLine.DeleteAll();
+                TempVATAmountLine.DeleteAll();
+                PurchPost.GetPurchLines("Purchase Header", TempPurchLine, 0);
+                TempPurchLine.CalcVATAmountLines(0, "Purchase Header", TempPurchLine, TempVATAmountLine);
+                TempPurchLine.UpdateVATOnLines(0, "Purchase Header", TempPurchLine, TempVATAmountLine);
+                VATAmount := TempVATAmountLine.GetTotalVATAmount();
+                VATBaseAmount := TempVATAmountLine.GetTotalVATBase();
                 VATDiscountAmount :=
-                  VATAmountLine.GetTotalVATDiscount("Purchase Header"."Currency Code", "Purchase Header"."Prices Including VAT");
-                TotalAmountInclVAT := VATAmountLine.GetTotalAmountInclVAT();
+                  TempVATAmountLine.GetTotalVATDiscount("Purchase Header"."Currency Code", "Purchase Header"."Prices Including VAT");
+                TotalAmountInclVAT := TempVATAmountLine.GetTotalAmountInclVAT();
                 // ... aus OnAfterGetRecord vom Copyloop
-                TotalSubTotal := VATAmountLine.GetTotalLineAmount(false, ''); // 2. Parameter (Currency Code) egal, wenn 1. = FALSE
-                TotalInvoiceDiscountAmount := VATAmountLine.GetTotalInvDiscAmount();
-                TotalAmount := VATAmountLine.GetTotalVATBase();
+                TotalSubTotal := TempVATAmountLine.GetTotalLineAmount(false, ''); // 2. Parameter (Currency Code) egal, wenn 1. = FALSE
+                TotalInvoiceDiscountAmount := TempVATAmountLine.GetTotalInvDiscAmount();
+                TotalAmount := TempVATAmountLine.GetTotalVATBase();
 
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
@@ -1618,8 +1618,8 @@ report 5079321 "Return Order FN"
         GLSetup: Record "General Ledger Setup";
         CompanyInfo: Record "Company Information";
         SalesPurchPerson: Record "Salesperson/Purchaser";
-        VATAmountLine: Record "VAT Amount Line" temporary;
-        PurchLine: Record "Purchase Line" temporary;
+        TempVATAmountLine: Record "VAT Amount Line" temporary;
+        TempPurchLine: Record "Purchase Line" temporary;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
         RespCenter: Record "Responsibility Center";
@@ -1694,7 +1694,7 @@ report 5079321 "Return Order FN"
         ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
         DirectUnitCostCaptionLbl: Label 'Direct Unit Cost';
         AmtCaptionLbl: Label 'Amount';
-        PurchLineInvDiscAmtCaptionLbl: Label 'Invoice Discount Amount';
+        TempPurchLineInvDiscAmtCaptionLbl: Label 'Invoice Discount Amount';
         SubtotalCaptionLbl: Label 'Subtotal';
         VATDiscAmtCaptionLbl: Label 'Payment Discount on VAT';
         PhoneNoCaptionLbl: Label 'Phone No.';

@@ -977,7 +977,7 @@ codeunit 5079468 "IN INVOIC Mgt."
         ELSE BEGIN
           ININVOICLine_PT."Has Error" := TRUE;
           EDIMgt_LC.CreateAssignedErrorCode(Database::"IN INVOIC Line",ININVOICLine_PT."Document No.",ININVOICLine_PT."Line No.",
-                                              EDIErrorCodesSetup_LT."Error in Lines",STRSUBSTNO(Text002_L,ININVOICLine_PT.FIELDCAPTION("Gross Price"),ININVOICLine_PT."Gross Price"),ININVOICLine_PT.FIELDCAPTION("Gross Price"));
+                                              EDIErrorCodesSetup_LT."Error in Lines",StrSubstNo(Text002_L,ININVOICLine_PT.FIELDCAPTION("Gross Price"),ININVOICLine_PT."Gross Price"),ININVOICLine_PT.FIELDCAPTION("Gross Price"));
         end;
         */
 
@@ -1399,7 +1399,7 @@ codeunit 5079468 "IN INVOIC Mgt."
         AddHeaderChargesToPurchInvCrM(ININVOICHeader_PT, PurchaseHeader_LT);
 
         // 1.1. Belegerstellung abgeschlossen
-        // COMMIT;
+        // Commit();
 
         // 2. Versuchen, erstellte EK-Belege freizugeben
         ReleasePurchDocuments(ININVOICHeader_PT, PurchaseHeader_LTT);

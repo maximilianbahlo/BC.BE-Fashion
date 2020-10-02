@@ -22,8 +22,8 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
     end;
 
     var
-        SalHeader_GTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalLine_GTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalHeader_GTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalLine_GTT: Record "Ship. Ag. Label Buffer Line" temporary;
         RunMode_G: Integer;
 
     [Scope('OnPrem')]
@@ -65,14 +65,14 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
     begin
         GetSetup(SalSetup_LT, URL_L);
 
-        SalHeader_GTT.Reset();
-        SalHeader_GTT.SetRange("Interface Type", SalHeader_GTT."Interface Type"::"DHL Intraship");
-        if SalHeader_GTT.FindSet() then begin
+        TempSalHeader_GTT.Reset();
+        TempSalHeader_GTT.SetRange("Interface Type", TempSalHeader_GTT."Interface Type"::"DHL Intraship");
+        if TempSalHeader_GTT.FindSet() then begin
             SalMgt_LC.EventJnlStart(EDIEventJournal_LT, SalSetup_LT);
             repeat
 
                 if SalSetup_LT."DHL Test Mode Intras." and (SalSetup_LT."Mail for Test Mode" <> '') then
-                    SalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
+                    TempSalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
 
                 BuildRequestBuffer(SalSetup_LT, MsgType_P, XmlBuffer_LTT);
 
@@ -81,7 +81,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
                                                                  'REQUEST_' + MsgType_P,
                                                                  RequestText_L,
                                                                  GetFileExt(SalSetup_LT),
-                                                                 SalHeader_GTT."Interface Type");
+                                                                 TempSalHeader_GTT."Interface Type");
 
                 SalMgt_LC.SetRequestHeaderValue(HeaderValue_LTT, 'Accept-Encoding', 'gzip,deflate');
                 if SalMgt_LC.SendHttpRequestDotNet_DHL_Intra(URL_L,
@@ -100,7 +100,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
                     ResponseFileName_L := SaveResponseToFile(SalSetup_LT, 'RESPONSE_' + MsgType_P, ResponseText_L, MsgType_P);
                 end else
                     Error(RequestNotPossibleErr, MsgType_P, SalMgt_LC.GetLastHttpStatus());
-            until SalHeader_GTT.Next() = 0;
+            until TempSalHeader_GTT.Next() = 0;
             SalMgt_LC.EventJnlFinish(EDIEventJournal_LT, SalSetup_LT, RequestFileName_L);
         end;
     end;
@@ -110,44 +110,44 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         ShippingAgent_LT: Record "Shipping Agent";
         MessageTypeMustBeSpecifiedErr: Label 'For message type %1 %2 must be specified.', Comment = '%1 %2';
     begin
-        ShippingAgent_LT.Get(SalHeader_GTT."Shipping Agent Code");
+        ShippingAgent_LT.Get(TempSalHeader_GTT."Shipping Agent Code");
         ShippingAgent_LT.TestField("Interface Type", ShippingAgent_LT."Interface Type"::"DHL Intraship");
 
         case MsgType_P of
             'createShipmentDD':
                 begin
-                    SalHeader_GTT.TestField("Shipment Date");
+                    TempSalHeader_GTT.TestField("Shipment Date");
 
-                    SalHeader_GTT.TestField("To Name");                         // Adressprüfung
-                    if SalHeader_GTT."DHL Receiver Type" = SalHeader_GTT."DHL Receiver Type"::Address then
-                        SalHeader_GTT.TestField("To Address");
-                    SalHeader_GTT.TestField("To City");
-                    SalHeader_GTT.TestField("To Post Code");
-                    SalHeader_GTT.TestField("To Country/Region Code");
+                    TempSalHeader_GTT.TestField("To Name");                         // Adressprüfung
+                    if TempSalHeader_GTT."DHL Receiver Type" = TempSalHeader_GTT."DHL Receiver Type"::Address then
+                        TempSalHeader_GTT.TestField("To Address");
+                    TempSalHeader_GTT.TestField("To City");
+                    TempSalHeader_GTT.TestField("To Post Code");
+                    TempSalHeader_GTT.TestField("To Country/Region Code");
 
-                    if SalHeader_GTT."Is COD" then begin
-                        SalLine_GTT.Reset();
-                        SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-                        SalHeader_GTT."DHL Multipack" := SalLine_GTT.Count() > 1;   // bei Nachnahme mit mehreren Paketen -> Multipack
-                        SalHeader_GTT."DHL allow partially delivery" := false;    // mehrere Nachnahme-Pakete immer zusammen ausliefern
+                    if TempSalHeader_GTT."Is COD" then begin
+                        TempSalLine_GTT.Reset();
+                        TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+                        TempSalHeader_GTT."DHL Multipack" := TempSalLine_GTT.Count() > 1;   // bei Nachnahme mit mehreren Paketen -> Multipack
+                        TempSalHeader_GTT."DHL allow partially delivery" := false;    // mehrere Nachnahme-Pakete immer zusammen ausliefern
                     end;
 
                 end;
             'getLabelDD':
                 begin
-                    SalLine_GTT.Reset();
-                    SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-                    SalLine_GTT.SetFilter("Request - Shipment Number", '<>%1', ' ');
-                    if SalLine_GTT.IsEmpty() then
-                        Error(MessageTypeMustBeSpecifiedErr, MsgType_P, SalLine_GTT.FieldCaption(SalLine_GTT."Request - Shipment Number"));
+                    TempSalLine_GTT.Reset();
+                    TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+                    TempSalLine_GTT.SetFilter("Request - Shipment Number", '<>%1', ' ');
+                    if TempSalLine_GTT.IsEmpty() then
+                        Error(MessageTypeMustBeSpecifiedErr, MsgType_P, TempSalLine_GTT.FieldCaption(TempSalLine_GTT."Request - Shipment Number"));
                 end;
             'deleteShipmentDD':
                 begin
-                    SalLine_GTT.Reset();
-                    SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-                    SalLine_GTT.SetFilter("Request - Shipment Number", '<>%1', ' ');
-                    if SalLine_GTT.IsEmpty() then
-                        Error(MessageTypeMustBeSpecifiedErr, MsgType_P, SalLine_GTT.FieldCaption(SalLine_GTT."Request - Shipment Number"));
+                    TempSalLine_GTT.Reset();
+                    TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+                    TempSalLine_GTT.SetFilter("Request - Shipment Number", '<>%1', ' ');
+                    if TempSalLine_GTT.IsEmpty() then
+                        Error(MessageTypeMustBeSpecifiedErr, MsgType_P, TempSalLine_GTT.FieldCaption(TempSalLine_GTT."Request - Shipment Number"));
                 end;
         end;
     end;
@@ -193,13 +193,13 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         ValueNode(Buffer_PTT, 'cis:minorRelease', '0');
         EndinNode(Buffer_PTT, 'cis:Version');
 
-        SalLine_GTT.Reset();
-        SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-        SalLine_GTT.FindSet();
-        if not SalHeader_GTT."DHL Multipack" then
+        TempSalLine_GTT.Reset();
+        TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+        TempSalLine_GTT.FindSet();
+        if not TempSalHeader_GTT."DHL Multipack" then
             repeat
                 BuildTagShipmentOrder(Buffer_PTT, SalSetup_PT);
-            until SalLine_GTT.Next() = 0
+            until TempSalLine_GTT.Next() = 0
         else
             BuildTagShipmentOrder(Buffer_PTT, SalSetup_PT);
 
@@ -214,27 +214,27 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         MultipieceShipmentMustHaveAtleastTwoPackagesErr: Label 'A multiple-piece shipment must have at least two packages.';
     begin
         StartNode(Buffer_PTT, 'ShipmentOrder');
-        ValueNode(Buffer_PTT, 'SequenceNumber', Format(SalLine_GTT."Line No."));
+        ValueNode(Buffer_PTT, 'SequenceNumber', Format(TempSalLine_GTT."Line No."));
         StartNode(Buffer_PTT, 'Shipment');
         StartNode(Buffer_PTT, 'ShipmentDetails');
-        ValueNode(Buffer_PTT, 'ProductCode', SalHeader_GTT."DHL ProductCode");       // "EPN" normles Inlands DHL Paket
-        ValueNode(Buffer_PTT, 'ShipmentDate', GetDate(SalHeader_GTT."Shipment Date"));
+        ValueNode(Buffer_PTT, 'ProductCode', TempSalHeader_GTT."DHL ProductCode");       // "EPN" normles Inlands DHL Paket
+        ValueNode(Buffer_PTT, 'ShipmentDate', GetDate(TempSalHeader_GTT."Shipment Date"));
         ValueNode(Buffer_PTT, 'cis:EKP', SalSetup_PT."DHL Cis EKP Intras.");             // 5000000000
         StartNode(Buffer_PTT, 'Attendance');
         ValueNode(Buffer_PTT, 'cis:partnerID', SalSetup_PT."DHL Cis Partner ID Intras.");     // '01'
         EndinNode(Buffer_PTT, 'Attendance');
-        if SalLine_GTT."Reference No." <> '' then
-            ValueNode(Buffer_PTT, 'CustomerReference', SalLine_GTT."Reference No.");
+        if TempSalLine_GTT."Reference No." <> '' then
+            ValueNode(Buffer_PTT, 'CustomerReference', TempSalLine_GTT."Reference No.");
 
-        if SalHeader_GTT."DHL Multipack" then begin
-            SalLine_GTT.Reset();
-            SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-            if SalLine_GTT.Count() = 1 then
+        if TempSalHeader_GTT."DHL Multipack" then begin
+            TempSalLine_GTT.Reset();
+            TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+            if TempSalLine_GTT.Count() = 1 then
                 Error(MultipieceShipmentMustHaveAtleastTwoPackagesErr);
-            SalLine_GTT.FindSet();
+            TempSalLine_GTT.FindSet();
             repeat
                 BuildTagShipmentItem(Buffer_PTT);
-            until SalLine_GTT.Next() = 0;
+            until TempSalLine_GTT.Next() = 0;
             StartNode(Buffer_PTT, 'Service');
             StartNode(Buffer_PTT, 'ServiceGroupDHLPaket');
             ValueNode(Buffer_PTT, 'Multipack', 'TRUE');
@@ -242,9 +242,9 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
             EndinNode(Buffer_PTT, 'Service');
             // EPN-Mehrpaketsendung kann einzeln ausgeliefert werden
             // wenn nicht Nachnahme vereinbart ist
-            if SalHeader_GTT."DHL allow partially delivery" and
-               (SalHeader_GTT."DHL ProductCode" = 'EPN') and
-               (SalHeader_GTT."Is COD" = false) then begin
+            if TempSalHeader_GTT."DHL allow partially delivery" and
+               (TempSalHeader_GTT."DHL ProductCode" = 'EPN') and
+               (TempSalHeader_GTT."Is COD" = false) then begin
                 StartNode(Buffer_PTT, 'Service');
                 StartNode(Buffer_PTT, 'ServiceGroupDHLPaket');
                 ValueNode(Buffer_PTT, 'ParticularDelivery', 'TRUE');
@@ -254,7 +254,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         end else
             BuildTagShipmentItem(Buffer_PTT);
 
-        if SalHeader_GTT."DHL ProductCode" = 'RPN' then begin   // Regiopaket Österreich
+        if TempSalHeader_GTT."DHL ProductCode" = 'RPN' then begin   // Regiopaket Österreich
             StartNode(Buffer_PTT, 'Service');
             StartNode(Buffer_PTT, 'ServiceGroupDHLPaket');
             ValueNode(Buffer_PTT, 'accountOwner ', 'TRUE');
@@ -262,25 +262,25 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
             EndinNode(Buffer_PTT, 'Service');
         end;
 
-        if SalHeader_GTT."Is COD" then begin                    // Nachnahme
+        if TempSalHeader_GTT."Is COD" then begin                    // Nachnahme
             StartNode(Buffer_PTT, 'Service');
             StartNode(Buffer_PTT, 'ServiceGroupOther');
             StartNode(Buffer_PTT, 'COD');
-            ValueNode(Buffer_PTT, 'CODAmount', SalMgt_LC.DecUsFormat(SalHeader_GTT."COD Amount"));
-            ValueNode(Buffer_PTT, 'CODCurrency', SalHeader_GTT."COD Currency Code");
+            ValueNode(Buffer_PTT, 'CODAmount', SalMgt_LC.DecUsFormat(TempSalHeader_GTT."COD Amount"));
+            ValueNode(Buffer_PTT, 'CODCurrency', TempSalHeader_GTT."COD Currency Code");
             EndinNode(Buffer_PTT, 'COD');
             EndinNode(Buffer_PTT, 'ServiceGroupOther');
             EndinNode(Buffer_PTT, 'Service');
 
             StartNode(Buffer_PTT, 'BankData');                      // Bankdaten
-            ValueNode(Buffer_PTT, 'cis:accountOwner', SalHeader_GTT."Bank Account Owner");
-            ValueNode(Buffer_PTT, 'cis:accountNumber', DelChr(SalHeader_GTT."Bank Account Number", '=', ' '));
-            ValueNode(Buffer_PTT, 'cis:bankCode', DelChr(SalHeader_GTT."Bank Code", '=', ' '));
-            ValueNode(Buffer_PTT, 'cis:bankName', SalHeader_GTT."Bank Name");
-            ValueNode(Buffer_PTT, 'cis:iban', DelChr(SalHeader_GTT."Bank Iban", '=', ' ')); // keine Leerzeichen in IBAN
-            if SalHeader_GTT."Bank Note" <> '' then
-                ValueNode(Buffer_PTT, 'cis:note', SalHeader_GTT."Bank Note");
-            ValueNode(Buffer_PTT, 'cis:bic', DelChr(SalHeader_GTT."Bank Bic", '=', ' '));
+            ValueNode(Buffer_PTT, 'cis:accountOwner', TempSalHeader_GTT."Bank Account Owner");
+            ValueNode(Buffer_PTT, 'cis:accountNumber', DelChr(TempSalHeader_GTT."Bank Account Number", '=', ' '));
+            ValueNode(Buffer_PTT, 'cis:bankCode', DelChr(TempSalHeader_GTT."Bank Code", '=', ' '));
+            ValueNode(Buffer_PTT, 'cis:bankName', TempSalHeader_GTT."Bank Name");
+            ValueNode(Buffer_PTT, 'cis:iban', DelChr(TempSalHeader_GTT."Bank Iban", '=', ' ')); // keine Leerzeichen in IBAN
+            if TempSalHeader_GTT."Bank Note" <> '' then
+                ValueNode(Buffer_PTT, 'cis:note', TempSalHeader_GTT."Bank Note");
+            ValueNode(Buffer_PTT, 'cis:bic', DelChr(TempSalHeader_GTT."Bank Bic", '=', ' '));
             EndinNode(Buffer_PTT, 'BankData');
         end;
 
@@ -288,34 +288,34 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         StartNode(Buffer_PTT, 'Shipper');
         StartNode(Buffer_PTT, 'Company');
         StartNode(Buffer_PTT, 'cis:Company');
-        ValueNode(Buffer_PTT, 'cis:name1', SalHeader_GTT."From Name");
-        if SalHeader_GTT."From Name 2" <> '' then
-            ValueNode(Buffer_PTT, 'cis:name2', SalHeader_GTT."From Name 2");
+        ValueNode(Buffer_PTT, 'cis:name1', TempSalHeader_GTT."From Name");
+        if TempSalHeader_GTT."From Name 2" <> '' then
+            ValueNode(Buffer_PTT, 'cis:name2', TempSalHeader_GTT."From Name 2");
         EndinNode(Buffer_PTT, 'cis:Company');
         EndinNode(Buffer_PTT, 'Company');
         StartNode(Buffer_PTT, 'Address');
-        if SalHeader_GTT."From Address 2" <> '' then
+        if TempSalHeader_GTT."From Address 2" <> '' then
             ValueNode(Buffer_PTT, 'cis:streetName',
-              SalHeader_GTT."From Address" + ' ' + SalHeader_GTT."From Address 2")
+              TempSalHeader_GTT."From Address" + ' ' + TempSalHeader_GTT."From Address 2")
         else
-            ValueNode(Buffer_PTT, 'cis:streetName', SalHeader_GTT."From Address");
-        ValueNode(Buffer_PTT, 'cis:streetNumber', SalHeader_GTT."From Street No.");
+            ValueNode(Buffer_PTT, 'cis:streetName', TempSalHeader_GTT."From Address");
+        ValueNode(Buffer_PTT, 'cis:streetNumber', TempSalHeader_GTT."From Street No.");
         StartNode(Buffer_PTT, 'cis:Zip');
-        ValueNode(Buffer_PTT, 'cis:germany', SalHeader_GTT."From Post Code");
+        ValueNode(Buffer_PTT, 'cis:germany', TempSalHeader_GTT."From Post Code");
         //ValueNode(Buffer_PTT,'cis:england','');
         //ValueNode(Buffer_PTT,'cis:other','');
         EndinNode(Buffer_PTT, 'cis:Zip');
-        ValueNode(Buffer_PTT, 'cis:city', SalHeader_GTT."From City");
+        ValueNode(Buffer_PTT, 'cis:city', TempSalHeader_GTT."From City");
         StartNode(Buffer_PTT, 'cis:Origin');
-        ValueNode(Buffer_PTT, 'cis:countryISOCode', SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."From Country/Region Code"));
+        ValueNode(Buffer_PTT, 'cis:countryISOCode', SalMgt_LC.GetCountryIsoCode(TempSalHeader_GTT."From Country/Region Code"));
         EndinNode(Buffer_PTT, 'cis:Origin');
         EndinNode(Buffer_PTT, 'Address');
         StartNode(Buffer_PTT, 'Communication');
-        if SalHeader_GTT."From Email" <> '' then
-            ValueNode(Buffer_PTT, 'cis:email', SalHeader_GTT."From Email");
-        if SalHeader_GTT."From Contact" <> '' then
-            ValueNode(Buffer_PTT, 'cis:contactPerson', SalHeader_GTT."From Contact");
-        ValueNode(Buffer_PTT, 'cis:phone', SalHeader_GTT."From Phone");
+        if TempSalHeader_GTT."From Email" <> '' then
+            ValueNode(Buffer_PTT, 'cis:email', TempSalHeader_GTT."From Email");
+        if TempSalHeader_GTT."From Contact" <> '' then
+            ValueNode(Buffer_PTT, 'cis:contactPerson', TempSalHeader_GTT."From Contact");
+        ValueNode(Buffer_PTT, 'cis:phone', TempSalHeader_GTT."From Phone");
         EndinNode(Buffer_PTT, 'Communication');
         EndinNode(Buffer_PTT, 'Shipper');
         StartNode(Buffer_PTT, 'Receiver');
@@ -325,59 +325,59 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         //ValueNode(Buffer_PTT,'cis:lastname' ,'Meier');
         //EndinNode(Buffer_PTT,'cis:Person');
         StartNode(Buffer_PTT, 'cis:Company');
-        ValueNode(Buffer_PTT, 'cis:name1', SalHeader_GTT."To Name");
-        if SalHeader_GTT."To Name 2" <> '' then
-            ValueNode(Buffer_PTT, 'cis:name2', SalHeader_GTT."To Name 2");
+        ValueNode(Buffer_PTT, 'cis:name1', TempSalHeader_GTT."To Name");
+        if TempSalHeader_GTT."To Name 2" <> '' then
+            ValueNode(Buffer_PTT, 'cis:name2', TempSalHeader_GTT."To Name 2");
         EndinNode(Buffer_PTT, 'cis:Company');
         EndinNode(Buffer_PTT, 'Company');
 
-        case SalHeader_GTT."DHL Receiver Type" of
-            SalHeader_GTT."DHL Receiver Type"::Address:
+        case TempSalHeader_GTT."DHL Receiver Type" of
+            TempSalHeader_GTT."DHL Receiver Type"::Address:
                 begin
                     StartNode(Buffer_PTT, 'Address');
-                    if SalHeader_GTT."To Address 2" <> '' then
-                        ValueNode(Buffer_PTT, 'cis:streetName', SalHeader_GTT."To Address" + ' ' +
-                          SalHeader_GTT."To Address 2")
+                    if TempSalHeader_GTT."To Address 2" <> '' then
+                        ValueNode(Buffer_PTT, 'cis:streetName', TempSalHeader_GTT."To Address" + ' ' +
+                          TempSalHeader_GTT."To Address 2")
                     else
-                        ValueNode(Buffer_PTT, 'cis:streetName', SalHeader_GTT."To Address");
-                    ValueNode(Buffer_PTT, 'cis:streetNumber', SalHeader_GTT."To Street No.");
+                        ValueNode(Buffer_PTT, 'cis:streetName', TempSalHeader_GTT."To Address");
+                    ValueNode(Buffer_PTT, 'cis:streetNumber', TempSalHeader_GTT."To Street No.");
                     StartNode(Buffer_PTT, 'cis:Zip');
-                    ValueNode(Buffer_PTT, 'cis:other', SalHeader_GTT."To Post Code");
+                    ValueNode(Buffer_PTT, 'cis:other', TempSalHeader_GTT."To Post Code");
                     EndinNode(Buffer_PTT, 'cis:Zip');
-                    ValueNode(Buffer_PTT, 'cis:city', SalHeader_GTT."To City");
+                    ValueNode(Buffer_PTT, 'cis:city', TempSalHeader_GTT."To City");
                     StartNode(Buffer_PTT, 'cis:Origin');
-                    ValueNode(Buffer_PTT, 'cis:countryISOCode', SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."To Country/Region Code"));
+                    ValueNode(Buffer_PTT, 'cis:countryISOCode', SalMgt_LC.GetCountryIsoCode(TempSalHeader_GTT."To Country/Region Code"));
                     EndinNode(Buffer_PTT, 'cis:Origin');
                     EndinNode(Buffer_PTT, 'Address');
                 end;
-            SalHeader_GTT."DHL Receiver Type"::Packstation:
+            TempSalHeader_GTT."DHL Receiver Type"::Packstation:
                 begin
                     StartNode(Buffer_PTT, 'Packstation');
-                    ValueNode(Buffer_PTT, 'PackstationNumber', SalHeader_GTT."DHL Packstation No.");
-                    ValueNode(Buffer_PTT, 'PostNumber', SalHeader_GTT."DHL Post No.");
-                    ValueNode(Buffer_PTT, 'Zip', SalHeader_GTT."To Post Code");
-                    ValueNode(Buffer_PTT, 'City', SalHeader_GTT."To City");
+                    ValueNode(Buffer_PTT, 'PackstationNumber', TempSalHeader_GTT."DHL Packstation No.");
+                    ValueNode(Buffer_PTT, 'PostNumber', TempSalHeader_GTT."DHL Post No.");
+                    ValueNode(Buffer_PTT, 'Zip', TempSalHeader_GTT."To Post Code");
+                    ValueNode(Buffer_PTT, 'City', TempSalHeader_GTT."To City");
                     EndinNode(Buffer_PTT, 'Packstation');
                 end;
-            SalHeader_GTT."DHL Receiver Type"::"Post Office":
+            TempSalHeader_GTT."DHL Receiver Type"::"Post Office":
                 begin
                     StartNode(Buffer_PTT, 'Postfiliale');
-                    ValueNode(Buffer_PTT, 'PostfilialNumber', SalHeader_GTT."DHL Shop No.");
-                    ValueNode(Buffer_PTT, 'PostNumber', SalHeader_GTT."DHL Post No.");
-                    ValueNode(Buffer_PTT, 'Zip', SalHeader_GTT."To Post Code");
-                    ValueNode(Buffer_PTT, 'City', SalHeader_GTT."To City");
+                    ValueNode(Buffer_PTT, 'PostfilialNumber', TempSalHeader_GTT."DHL Shop No.");
+                    ValueNode(Buffer_PTT, 'PostNumber', TempSalHeader_GTT."DHL Post No.");
+                    ValueNode(Buffer_PTT, 'Zip', TempSalHeader_GTT."To Post Code");
+                    ValueNode(Buffer_PTT, 'City', TempSalHeader_GTT."To City");
                     EndinNode(Buffer_PTT, 'Postfiliale');
                 end;
         end;
 
         StartNode(Buffer_PTT, 'Communication');
-        if SalHeader_GTT."To Email" <> '' then
-            ValueNode(Buffer_PTT, 'cis:email', SalHeader_GTT."To Email")
+        if TempSalHeader_GTT."To Email" <> '' then
+            ValueNode(Buffer_PTT, 'cis:email', TempSalHeader_GTT."To Email")
         else
-            if SalHeader_GTT."To Contact" <> '' then
-                ValueNode(Buffer_PTT, 'cis:contactPerson', SalHeader_GTT."To Contact")
+            if TempSalHeader_GTT."To Contact" <> '' then
+                ValueNode(Buffer_PTT, 'cis:contactPerson', TempSalHeader_GTT."To Contact")
             else
-                ValueNode(Buffer_PTT, 'cis:phone', SalHeader_GTT."To Phone");
+                ValueNode(Buffer_PTT, 'cis:phone', TempSalHeader_GTT."To Phone");
         EndinNode(Buffer_PTT, 'Communication');
 
         EndinNode(Buffer_PTT, 'Receiver');
@@ -390,13 +390,13 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
     begin
         StartNode(Buffer_PTT, 'ShipmentItem');
-        ValueNode(Buffer_PTT, 'WeightInKG', SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Weight"));
-        if SalLine_GTT."Pack. Length" > 0 then
-            ValueNode(Buffer_PTT, 'LengthInCM', SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Length"));
-        if SalLine_GTT."Pack. Width" > 0 then
-            ValueNode(Buffer_PTT, 'WidthInCM', SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Width"));
-        if SalLine_GTT."Pack. Height" > 0 then
-            ValueNode(Buffer_PTT, 'HeightInCM', SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Height"));
+        ValueNode(Buffer_PTT, 'WeightInKG', SalMgt_LC.DecUsFormat(TempSalLine_GTT."Pack. Weight"));
+        if TempSalLine_GTT."Pack. Length" > 0 then
+            ValueNode(Buffer_PTT, 'LengthInCM', SalMgt_LC.DecUsFormat(TempSalLine_GTT."Pack. Length"));
+        if TempSalLine_GTT."Pack. Width" > 0 then
+            ValueNode(Buffer_PTT, 'WidthInCM', SalMgt_LC.DecUsFormat(TempSalLine_GTT."Pack. Width"));
+        if TempSalLine_GTT."Pack. Height" > 0 then
+            ValueNode(Buffer_PTT, 'HeightInCM', SalMgt_LC.DecUsFormat(TempSalLine_GTT."Pack. Height"));
         ValueNode(Buffer_PTT, 'PackageType', 'PK');
         EndinNode(Buffer_PTT, 'ShipmentItem');
     end;
@@ -421,16 +421,16 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         ValueNode(Buffer_PTT, 'cis:minorRelease', '0');
         EndinNode(Buffer_PTT, 'cis:Version');
 
-        SalLine_GTT.Reset();
-        SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-        SalLine_GTT.FindSet();
+        TempSalLine_GTT.Reset();
+        TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+        TempSalLine_GTT.FindSet();
         repeat
-            if SalLine_GTT."Request - Shipment Number" <> '' then begin
+            if TempSalLine_GTT."Request - Shipment Number" <> '' then begin
                 StartNode(Buffer_PTT, 'ShipmentNumber');
-                ValueNode(Buffer_PTT, 'cis:shipmentNumber', SalLine_GTT."Request - Shipment Number");
+                ValueNode(Buffer_PTT, 'cis:shipmentNumber', TempSalLine_GTT."Request - Shipment Number");
                 EndinNode(Buffer_PTT, 'ShipmentNumber');
             end;
-        until SalLine_GTT.Next() = 0;
+        until TempSalLine_GTT.Next() = 0;
 
         EndinNode(Buffer_PTT, 'de:GetLabelDDRequest');
         EndinNode(Buffer_PTT, 'soapenv:Body');
@@ -457,16 +457,16 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         ValueNode(Buffer_PTT, 'cis:minorRelease', '0');
         EndinNode(Buffer_PTT, 'cis:Version');
 
-        SalLine_GTT.Reset();
-        SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-        SalLine_GTT.FindSet();
+        TempSalLine_GTT.Reset();
+        TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+        TempSalLine_GTT.FindSet();
         repeat
-            if SalLine_GTT."Request - Shipment Number" <> '' then begin
+            if TempSalLine_GTT."Request - Shipment Number" <> '' then begin
                 StartNode(Buffer_PTT, 'ShipmentNumber');
-                ValueNode(Buffer_PTT, 'cis:shipmentNumber', SalLine_GTT."Request - Shipment Number");
+                ValueNode(Buffer_PTT, 'cis:shipmentNumber', TempSalLine_GTT."Request - Shipment Number");
                 EndinNode(Buffer_PTT, 'ShipmentNumber');
             end;
-        until SalLine_GTT.Next() = 0;
+        until TempSalLine_GTT.Next() = 0;
 
         EndinNode(Buffer_PTT, 'de:DeleteShipmentDDRequest');
         EndinNode(Buffer_PTT, 'soapenv:Body');
@@ -491,7 +491,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         FileName_R := '';
         SalSetup_PT.TestField("DHL Archive Response Intras.");
         if GuiAllowed() then
-            Window_L.Open(StrSubstNo(PrintLabelLbl, Format(SalHeader_GTT."Interface Type")) + '#1###############################');
+            Window_L.Open(StrSubstNo(PrintLabelLbl, Format(TempSalHeader_GTT."Interface Type")) + '#1###############################');
         FileName_R := SalMgt_LC.GetFileName(SalMgt_LC.GetSalUrl(SalSetup_PT."DHL Archive Response Intras."), FileNamePart_P, '', true);
 
         case MsgType_P of
@@ -519,13 +519,13 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
                     DotNet_XmlDocument_LC.InitXmlDocument();
                     DotNet_XmlDocument_LC.Load(InStream_L);
 
-                    SalLine_GTT.Reset();
-                    SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-                    SalLine_GTT.FindSet(true);
-                    if not SalHeader_GTT."DHL Multipack" then
+                    TempSalLine_GTT.Reset();
+                    TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+                    TempSalLine_GTT.FindSet(true);
+                    if not TempSalHeader_GTT."DHL Multipack" then
                         repeat
                             GetRespValues_CreateShipmentDD(DotNet_XmlDocument_LC, SalSetup_PT, LabelFileName_L, ErrorMsg_L);
-                        until SalLine_GTT.Next() = 0
+                        until TempSalLine_GTT.Next() = 0
                     else
                         GetRespValues_CreateShipmentDD(DotNet_XmlDocument_LC, SalSetup_PT, LabelFileName_L, ErrorMsg_L);
                 end;
@@ -534,12 +534,12 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
                     File_L.CreateInStream(InStream_L);
                     DotNet_XmlDocument_LC.InitXmlDocument();
                     DotNet_XmlDocument_LC.Load(InStream_L);
-                    SalLine_GTT.Reset();
-                    SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-                    SalLine_GTT.FindSet(true);
+                    TempSalLine_GTT.Reset();
+                    TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+                    TempSalLine_GTT.FindSet(true);
                     repeat
                         GetRespValues_GetLabelDD(DotNet_XmlDocument_LC, SalSetup_PT, LabelFileName_L);
-                    until SalLine_GTT.Next() = 0;
+                    until TempSalLine_GTT.Next() = 0;
                 end;
         end;
 
@@ -571,19 +571,19 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         xPath_L: Text;
         NodeNotFoundErr: Label 'Node %1 not found.', Comment = '%1';
     begin
-        xPath_L := '//shipmentNumber[text()=''' + SalLine_GTT."Request - Shipment Number" + ''']/following::Labelurl[1]';
+        xPath_L := '//shipmentNumber[text()=''' + TempSalLine_GTT."Request - Shipment Number" + ''']/following::Labelurl[1]';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
-            SalLine_GTT."Label Url" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 250);
-            SalLine_GTT."Label Path" := LabelFileName_P + Format(SalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."DHL Label File Type Intras.");
-            //  SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
-            if SalHeader_GTT."Print Label" then
-                SalMgt_LC.PrintFile(SalSetup_PT, SalLine_GTT."Label Path",
-                                    SalMgt_LC.GetPrinter(SalSetup_PT, SalHeader_GTT."Interface Type"),
+            TempSalLine_GTT."Label Url" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 250);
+            TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."DHL Label File Type Intras.");
+            //  SalMgt_LC.DownloadFile(TempSalLine_GTT."Label Url",TempSalLine_GTT."Label Path");
+            if TempSalHeader_GTT."Print Label" then
+                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
+                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
                                     SalSetup_PT."DHL Label File Type Intras.",
                                     SalSetup_PT."Interface Type"::"DHL Intraship", false);
         end else
             Message(NodeNotFoundErr, 'Labelurl');
-        SalLine_GTT.Modify();
+        TempSalLine_GTT.Modify();
     end;
 
     local procedure GetRespValues_CreateShipmentDD(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; SalSetup_PT: Record "Ship. Ag. Label Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
@@ -599,15 +599,15 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
     begin
         ErrorMsg_P := '';
 
-        xPath_L := '//SequenceNumber[text()=' + Format(SalLine_GTT."Line No.") + ']/following-sibling::ShipmentNumber/shipmentNumber';
+        xPath_L := '//SequenceNumber[text()=' + Format(TempSalLine_GTT."Line No.") + ']/following-sibling::ShipmentNumber/shipmentNumber';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-            SalLine_GTT."Response - Shipment Number" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
+            TempSalLine_GTT."Response - Shipment Number" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
         else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'shipmentNumber');
             exit(ErrorMsg_P = '');
         end;
-        xPath_L := '//SequenceNumber[text()=' + Format(SalLine_GTT."Line No.") + ']/following-sibling::PieceInformation/PieceNumber/licensePlate';
-        if SalHeader_GTT."DHL Multipack" then begin
+        xPath_L := '//SequenceNumber[text()=' + Format(TempSalLine_GTT."Line No.") + ']/following-sibling::PieceInformation/PieceNumber/licensePlate';
+        if TempSalHeader_GTT."DHL Multipack" then begin
             SalMgt_LC.FindNodeList(DotNet_XmlDocument_PC, DotNet_XmlNodeList_LC, xPath_L);
             if not DotNet_XmlNodeList_LC.IsDotNetNull() then begin
                 Loop2_L := 0;
@@ -615,12 +615,12 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
                     DotNet_XmlNodeList_LC.Item(Loop_L - 1, DotNet_XmlNode_LC);
                     Loop2_L += 1;
                     if Loop2_L > 1 then begin
-                        SalLine_LTT.Copy(SalLine_GTT, true);
+                        SalLine_LTT.Copy(TempSalLine_GTT, true);
                         SalLine_LTT.Next(Loop2_L - 1);
                         SalLine_LTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
                         SalLine_LTT.Modify();
                     end else
-                        SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
+                        TempSalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
                 end;
             end else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'licensePlate');
@@ -628,21 +628,21 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
             end;
         end else
             if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-                SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
+                TempSalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
             else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'licensePlate');
                 exit(ErrorMsg_P = '');
             end;
 
-        xPath_L := '//SequenceNumber[text()=' + Format(SalLine_GTT."Line No.") + ']/following-sibling::Labelurl';
+        xPath_L := '//SequenceNumber[text()=' + Format(TempSalLine_GTT."Line No.") + ']/following-sibling::Labelurl';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
-            SalLine_GTT."Label Url" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 250);
-            SalLine_GTT."Label Path" := LabelFileName_P + Format(SalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."DHL Label File Type Intras.");
-            //  SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
+            TempSalLine_GTT."Label Url" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 250);
+            TempSalLine_GTT."Label Path" := LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '.' + Format(SalSetup_PT."DHL Label File Type Intras.");
+            //  SalMgt_LC.DownloadFile(TempSalLine_GTT."Label Url",TempSalLine_GTT."Label Path");
 
-            if SalHeader_GTT."Print Label" then
-                SalMgt_LC.PrintFile(SalSetup_PT, SalLine_GTT."Label Path",
-                                    SalMgt_LC.GetPrinter(SalSetup_PT, SalHeader_GTT."Interface Type"),
+            if TempSalHeader_GTT."Print Label" then
+                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
+                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
                                     SalSetup_PT."DHL Label File Type Intras.",
                                     SalSetup_PT."Interface Type"::"DHL Intraship", false);
 
@@ -650,7 +650,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'Labelurl');
             exit(ErrorMsg_P = '');
         end;
-        SalLine_GTT.Modify();
+        TempSalLine_GTT.Modify();
         exit(true);
     end;
 
@@ -712,25 +712,25 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
 
     local procedure CopyLabelBufferToGlobal(var SalHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary)
     begin
-        SalHeader_GTT.Reset();
-        SalHeader_GTT.DeleteAll();
-        SalLine_GTT.Reset();
-        SalLine_GTT.DeleteAll();
+        TempSalHeader_GTT.Reset();
+        TempSalHeader_GTT.DeleteAll();
+        TempSalLine_GTT.Reset();
+        TempSalLine_GTT.DeleteAll();
 
         SalHeader_PTT.Reset();
         if SalHeader_PTT.FindSet() then
             repeat
-                SalHeader_GTT.Init();
-                SalHeader_GTT := SalHeader_PTT;
-                SalHeader_GTT.Insert();
+                TempSalHeader_GTT.Init();
+                TempSalHeader_GTT := SalHeader_PTT;
+                TempSalHeader_GTT.Insert();
             until SalHeader_PTT.Next() = 0;
 
         SalLine_PTT.Reset();
         if SalLine_PTT.FindSet() then
             repeat
-                SalLine_GTT.Init();
-                SalLine_GTT := SalLine_PTT;
-                SalLine_GTT.Insert();
+                TempSalLine_GTT.Init();
+                TempSalLine_GTT := SalLine_PTT;
+                TempSalLine_GTT.Insert();
             until SalLine_PTT.Next() = 0;
     end;
 
@@ -742,21 +742,21 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
         SalLine_PTT.Reset();
         SalLine_PTT.DeleteAll();
 
-        SalHeader_GTT.Reset();
-        if SalHeader_GTT.FindSet() then
+        TempSalHeader_GTT.Reset();
+        if TempSalHeader_GTT.FindSet() then
             repeat
                 SalHeader_PTT.Init();
-                SalHeader_PTT := SalHeader_GTT;
+                SalHeader_PTT := TempSalHeader_GTT;
                 SalHeader_PTT.Insert();
-            until SalHeader_GTT.Next() = 0;
+            until TempSalHeader_GTT.Next() = 0;
 
-        SalLine_GTT.Reset();
-        if SalLine_GTT.FindSet() then
+        TempSalLine_GTT.Reset();
+        if TempSalLine_GTT.FindSet() then
             repeat
                 SalLine_PTT.Init();
-                SalLine_PTT := SalLine_GTT;
+                SalLine_PTT := TempSalLine_GTT;
                 SalLine_PTT.Insert();
-            until SalLine_GTT.Next() = 0;
+            until TempSalLine_GTT.Next() = 0;
     end;
 
     local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])

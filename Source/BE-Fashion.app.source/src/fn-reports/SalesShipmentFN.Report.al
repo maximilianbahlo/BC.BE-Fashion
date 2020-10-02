@@ -554,7 +554,7 @@ report 5079402 "Sales - Shipment FN"
                         // Item Tracking:
                         if ShowLotSN then begin
                             ItemTrackingDocMgt.SetRetrieveAsmItemTracking(true);
-                            TrackingSpecCount := ItemTrackingDocMgt.RetrieveDocumentItemTracking(TrackingSpecBuffer, "Sales Shipment Header"."No.",
+                            TrackingSpecCount := ItemTrackingDocMgt.RetrieveDocumentItemTracking(TempTrackingSpecBuffer_GTT, "Sales Shipment Header"."No.",
                                 Database::"Sales Shipment Header", 0);
                             ItemTrackingDocMgt.SetRetrieveAsmItemTracking(false);
                         end;
@@ -1193,19 +1193,19 @@ report 5079402 "Sales - Shipment FN"
                 dataitem(ItemTrackingLine; "Integer")
                 {
                     DataItemTableView = SORTING(Number);
-                    column(TrackingSpecBufferNo; TrackingSpecBuffer."Item No.")
+                    column(TempTrackingSpecBuffer_GTTNo; TempTrackingSpecBuffer_GTT."Item No.")
                     {
                     }
-                    column(TrackingSpecBufferDesc; TrackingSpecBuffer.Description)
+                    column(TempTrackingSpecBuffer_GTTDesc; TempTrackingSpecBuffer_GTT.Description)
                     {
                     }
-                    column(TrackingSpecBufferLotNo; TrackingSpecBuffer."Lot No.")
+                    column(TempTrackingSpecBuffer_GTTLotNo; TempTrackingSpecBuffer_GTT."Lot No.")
                     {
                     }
-                    column(TrackingSpecBufferSerNo; TrackingSpecBuffer."Serial No.")
+                    column(TempTrackingSpecBuffer_GTTSerNo; TempTrackingSpecBuffer_GTT."Serial No.")
                     {
                     }
-                    column(TrackingSpecBufferQty; TrackingSpecBuffer."Quantity (Base)")
+                    column(TempTrackingSpecBuffer_GTTQty; TempTrackingSpecBuffer_GTT."Quantity (Base)")
                     {
                     }
                     column(ShowTotal; ShowTotal)
@@ -1240,29 +1240,29 @@ report 5079402 "Sales - Shipment FN"
                     trigger OnAfterGetRecord()
                     begin
                         if Number = 1 then
-                            TrackingSpecBuffer.FindSet()
+                            TempTrackingSpecBuffer_GTT.FindSet()
                         else
-                            TrackingSpecBuffer.Next();
+                            TempTrackingSpecBuffer_GTT.Next();
 
-                        if not ShowCorrectionLines and TrackingSpecBuffer.Correction then
+                        if not ShowCorrectionLines and TempTrackingSpecBuffer_GTT.Correction then
                             CurrReport.Skip();
-                        if TrackingSpecBuffer.Correction then
-                            TrackingSpecBuffer."Quantity (Base)" := -TrackingSpecBuffer."Quantity (Base)";
+                        if TempTrackingSpecBuffer_GTT.Correction then
+                            TempTrackingSpecBuffer_GTT."Quantity (Base)" := -TempTrackingSpecBuffer_GTT."Quantity (Base)";
 
                         ShowTotal := false;
-                        if ItemTrackingAppendix.IsStartNewGroup(TrackingSpecBuffer) then
+                        if ItemTrackingAppendix.IsStartNewGroup(TempTrackingSpecBuffer_GTT) then
                             ShowTotal := true;
 
                         ShowGroup := false;
-                        if (TrackingSpecBuffer."Source Ref. No." <> OldRefNo) or
-                           (TrackingSpecBuffer."Item No." <> OldNo)
+                        if (TempTrackingSpecBuffer_GTT."Source Ref. No." <> OldRefNo) or
+                           (TempTrackingSpecBuffer_GTT."Item No." <> OldNo)
                         then begin
-                            OldRefNo := TrackingSpecBuffer."Source Ref. No.";
-                            OldNo := TrackingSpecBuffer."Item No.";
+                            OldRefNo := TempTrackingSpecBuffer_GTT."Source Ref. No.";
+                            OldNo := TempTrackingSpecBuffer_GTT."Item No.";
                             TotalQty := 0;
                         end else
                             ShowGroup := true;
-                        TotalQty += TrackingSpecBuffer."Quantity (Base)";
+                        TotalQty += TempTrackingSpecBuffer_GTT."Quantity (Base)";
                     end;
 
                     trigger OnPreDataItem()
@@ -1271,7 +1271,7 @@ report 5079402 "Sales - Shipment FN"
                             CurrReport.Break();
                         // CurrReport.NewPage;
                         SetRange(Number, 1, TrackingSpecCount);
-                        TrackingSpecBuffer.SetCurrentKey("Source ID", "Source Type", "Source Subtype", "Source Batch Name",
+                        TempTrackingSpecBuffer_GTT.SetCurrentKey("Source ID", "Source Type", "Source Subtype", "Source Batch Name",
                           "Source Prod. Order Line", "Source Ref. No.");
                     end;
                 }
@@ -1577,7 +1577,7 @@ report 5079402 "Sales - Shipment FN"
         SalesSetup: Record "Sales & Receivables Setup";
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        TrackingSpecBuffer: Record "Tracking Specification" temporary;
+        TempTrackingSpecBuffer_GTT: Record "Tracking Specification" temporary;
         RespCenter: Record "Responsibility Center";
         PostedAsmHeader: Record "Posted Assembly Header";
         PostedAsmLine: Record "Posted Assembly Line";

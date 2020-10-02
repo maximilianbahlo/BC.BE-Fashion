@@ -32,9 +32,9 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
     [Scope('OnPrem')]
     procedure CalculateSingleItem(Item_PT: Record Item)
     var
-        WebshopDailySalesPrice_LTT: Record "Webshop Daily Sales Price" temporary;
+        TempWebshopDailySalesPrice_LTT: Record "Webshop Daily Sales Price" temporary;
         WebshopItemSelection_LT: Record "Webshop Item Selection";
-        WebshopChannel_LTT: Record "Webshop Channel" temporary;
+        TempWebshopChannel_LTT: Record "Webshop Channel" temporary;
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
         PriceChanged_L: Boolean;
     begin
@@ -42,11 +42,11 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
         if not Item_PT."Webshop Item" then
             exit;
 
-        WebshopDailySalesPrice_LTT.Reset();
-        WebshopDailySalesPrice_LTT.DeleteAll();
+        TempWebshopDailySalesPrice_LTT.Reset();
+        TempWebshopDailySalesPrice_LTT.DeleteAll();
 
-        WebshopChannel_LTT.Reset();
-        WebshopChannel_LTT.DeleteAll();
+        TempWebshopChannel_LTT.Reset();
+        TempWebshopChannel_LTT.DeleteAll();
 
         Clear(PriceChanged_L);
 
@@ -57,20 +57,20 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
         if WebshopItemSelection_LT.FindSet() then
             repeat
                 if CalcItemVariantSelection(WebshopItemSelection_LT) then
-                    if not WebshopChannel_LTT.Get(WebshopItemSelection_LT."Webshop Channel Code") then begin
-                        WebshopChannel_LTT.Init();
-                        WebshopChannel_LTT.Code := WebshopItemSelection_LT."Webshop Channel Code";
-                        WebshopChannel_LTT.Insert();
+                    if not TempWebshopChannel_LTT.Get(WebshopItemSelection_LT."Webshop Channel Code") then begin
+                        TempWebshopChannel_LTT.Init();
+                        TempWebshopChannel_LTT.Code := WebshopItemSelection_LT."Webshop Channel Code";
+                        TempWebshopChannel_LTT.Insert();
                     end;
             until (WebshopItemSelection_LT.Next() = 0);
 
         // Update pro Channel auslösen
-        WebshopChannel_LTT.Reset();
-        if WebshopChannel_LTT.FindSet() then
+        TempWebshopChannel_LTT.Reset();
+        if TempWebshopChannel_LTT.FindSet() then
             repeat
                 Clear(WebshopMgt_LC);
-                WebshopMgt_LC.SetUpdatePrice(Item_PT."No.", WebshopChannel_LTT.Code);
-            until WebshopChannel_LTT.Next() = 0;
+                WebshopMgt_LC.SetUpdatePrice(Item_PT."No.", TempWebshopChannel_LTT.Code);
+            until TempWebshopChannel_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -79,7 +79,7 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
         WebshopItemSelection_LT: Record "Webshop Item Selection";
         WebshopPropertiesAssigned_LT: Record "Webshop Properties Assigned";
         WebshopDailySalesPrice_LT: Record "Webshop Daily Sales Price";
-        WebshopDailySalesPrice_LTT: Record "Webshop Daily Sales Price" temporary;
+        TempWebshopDailySalesPrice_LTT: Record "Webshop Daily Sales Price" temporary;
         CustomerPriceGroup_LT: Record "Customer Price Group";
         ItemVariant_LT: Record "Item Variant";
         SalesLine_LTT: Record "Sales Line" temporary;
@@ -92,8 +92,8 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
                                     WebshopItemSelection_PT."Source Code 2",
                                     WebshopItemSelection_PT."Source Code 3");
 
-        WebshopDailySalesPrice_LTT.Reset();
-        WebshopDailySalesPrice_LTT.DeleteAll();
+        TempWebshopDailySalesPrice_LTT.Reset();
+        TempWebshopDailySalesPrice_LTT.DeleteAll();
 
         Clear(UpdatePrize_L);
 
@@ -108,10 +108,10 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
         if WebshopPropertiesAssigned_LT.FindSet() then
             repeat
                 //Preise pro Variante Preisgruppe merken (da die öfters vorkommen kann)
-                if not WebshopDailySalesPrice_LTT.Get('',
+                if not TempWebshopDailySalesPrice_LTT.Get('',
                                                        WebshopItemSelection_LT."Item No.",
                                                        WebshopItemSelection_LT."Variant Code",
-                                                       WebshopDailySalesPrice_LTT."Sales Type"::"Customer Price Group",
+                                                       TempWebshopDailySalesPrice_LTT."Sales Type"::"Customer Price Group",
                                                        WebshopPropertiesAssigned_LT."Customer Price Group")   // WebshopPropertiesAssigned_LT."Destination Code 1")
                 then begin
                     Clear(SalesPriceCalcFunctions_LC);
@@ -126,23 +126,23 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
                                                           WebshopPropertiesAssigned_LT."Customer Price Group",   // WebshopPropertiesAssigned_LT."Destination Code 1",
                                                           WorkDate());
 
-                    WebshopDailySalesPrice_LTT.Init();
-                    WebshopDailySalesPrice_LTT."Webshop Channel Code" := '';
-                    WebshopDailySalesPrice_LTT."Item No." := ItemVariant_LT."Item No.";
-                    WebshopDailySalesPrice_LTT."Item Variant" := ItemVariant_LT.Code;
-                    WebshopDailySalesPrice_LTT."Sales Type" := WebshopDailySalesPrice_LTT."Sales Type"::"Customer Price Group";
-                    WebshopDailySalesPrice_LTT."Sales Code" := WebshopPropertiesAssigned_LT."Customer Price Group";   // WebshopPropertiesAssigned_LT."Destination Code 1";
-                    WebshopDailySalesPrice_LTT.Currency := CustomerPriceGroup_LT."Currency Code";
-                    WebshopDailySalesPrice_LTT."Price Includes VAT" := CustomerPriceGroup_LT."Price Includes VAT"; //BEDAV SF 16.02.16
-                    WebshopDailySalesPrice_LTT."Current Unit Price" := SalesLine_LTT."Unit Price";
-                    WebshopDailySalesPrice_LTT."Current Label Price" := SalesLine_LTT."Label Price (LCY)";
-                    WebshopDailySalesPrice_LTT.Insert();
+                    TempWebshopDailySalesPrice_LTT.Init();
+                    TempWebshopDailySalesPrice_LTT."Webshop Channel Code" := '';
+                    TempWebshopDailySalesPrice_LTT."Item No." := ItemVariant_LT."Item No.";
+                    TempWebshopDailySalesPrice_LTT."Item Variant" := ItemVariant_LT.Code;
+                    TempWebshopDailySalesPrice_LTT."Sales Type" := TempWebshopDailySalesPrice_LTT."Sales Type"::"Customer Price Group";
+                    TempWebshopDailySalesPrice_LTT."Sales Code" := WebshopPropertiesAssigned_LT."Customer Price Group";   // WebshopPropertiesAssigned_LT."Destination Code 1";
+                    TempWebshopDailySalesPrice_LTT.Currency := CustomerPriceGroup_LT."Currency Code";
+                    TempWebshopDailySalesPrice_LTT."Price Includes VAT" := CustomerPriceGroup_LT."Price Includes VAT"; //BEDAV SF 16.02.16
+                    TempWebshopDailySalesPrice_LTT."Current Unit Price" := SalesLine_LTT."Unit Price";
+                    TempWebshopDailySalesPrice_LTT."Current Label Price" := SalesLine_LTT."Label Price (LCY)";
+                    TempWebshopDailySalesPrice_LTT.Insert();
                 end;
 
                 if not WebshopDailySalesPrice_LT.Get(WebshopItemSelection_LT."Webshop Channel Code",
                                                       WebshopItemSelection_LT."Item No.",
                                                       WebshopItemSelection_LT."Variant Code",
-                                                      WebshopDailySalesPrice_LTT."Sales Type"::"Customer Price Group",
+                                                      TempWebshopDailySalesPrice_LTT."Sales Type"::"Customer Price Group",
                                                       WebshopPropertiesAssigned_LT."Customer Price Group")   // WebshopPropertiesAssigned_LT."Destination Code 1")
                 then begin
                     WebshopDailySalesPrice_LT.Init();
@@ -152,8 +152,8 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
                     WebshopDailySalesPrice_LT.Validate("Sales Type", WebshopDailySalesPrice_LT."Sales Type"::"Customer Price Group");
                     WebshopDailySalesPrice_LT.Validate("Sales Code", WebshopPropertiesAssigned_LT."Customer Price Group");   //WebshopPropertiesAssigned_LT."Destination Code 1");
                     WebshopDailySalesPrice_LT."Item No. 2" := WebshopItemSelection_LT."Item No. 2";
-                    WebshopDailySalesPrice_LT.Currency := WebshopDailySalesPrice_LTT.Currency;
-                    WebshopDailySalesPrice_LT."Price Includes VAT" := WebshopDailySalesPrice_LTT."Price Includes VAT"; //BEDAV SF 16.02.16
+                    WebshopDailySalesPrice_LT.Currency := TempWebshopDailySalesPrice_LTT.Currency;
+                    WebshopDailySalesPrice_LT."Price Includes VAT" := TempWebshopDailySalesPrice_LTT."Price Includes VAT"; //BEDAV SF 16.02.16
                     WebshopDailySalesPrice_LT."Calculate Date" := CurrentDateTime();
                     WebshopDailySalesPrice_LT.Insert();
                 end;
@@ -161,8 +161,8 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
                 WebshopDailySalesPrice_LT."Old Unit Price" := WebshopDailySalesPrice_LT."Current Unit Price";   // Bei Neuanlage leer
                 WebshopDailySalesPrice_LT."Old Label Price" := WebshopDailySalesPrice_LT."Current Label Price";  // Bei Neuanlage leer
 
-                WebshopDailySalesPrice_LT."Current Unit Price" := WebshopDailySalesPrice_LTT."Current Unit Price";
-                WebshopDailySalesPrice_LT."Current Label Price" := WebshopDailySalesPrice_LTT."Current Label Price";
+                WebshopDailySalesPrice_LT."Current Unit Price" := TempWebshopDailySalesPrice_LTT."Current Unit Price";
+                WebshopDailySalesPrice_LT."Current Label Price" := TempWebshopDailySalesPrice_LTT."Current Label Price";
                 WebshopDailySalesPrice_LT."Calculate Date" := CurrentDateTime();
 
                 WebshopDailySalesPrice_LT.Modify();

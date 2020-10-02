@@ -4,7 +4,7 @@ codeunit 5079261 "Order Correction Mgt."
     // BEDAV USC 06.07.15 Setrange in GetAllVariantsinCorrectionLine korrigiert
     // BEDAV SF 22.02.16 bei Austausch Preis/Rabatt erhalten lassen
     // beterna USC 03.07.17 in Fkt. GetNewLineNo
-    //                       - FINDFIRST anstatt FINDSET (#948)
+    //                       - FindFirst() anstatt FindSet() (#948)
     //                       - CASE Purchase Line ergänzt (#948)...
     // beterna MTH 06.08.18 Finden der zugehörigen Variante beim Ersatzartikel
 
@@ -346,12 +346,12 @@ codeunit 5079261 "Order Correction Mgt."
                     SalesLine_LT.SetRange("Document Type", DocumentType_P);
                     SalesLine_LT.SetRange("Document No.", DocumentNo_P);
                     SalesLine_LT.SetFilter("Line No.", '>%1', DocumentLineNo_P);
-                    if SalesLine_LT.FindFirst() then  // beterna USC 03.07.17 FINDFIRST anstatt FINDSET (#948)
+                    if SalesLine_LT.FindFirst() then  // beterna USC 03.07.17 FindFirst() anstatt FindSet() (#948)
                         exit(DocumentLineNo_P + Round((SalesLine_LT."Line No." - DocumentLineNo_P) / 2, 1))
                     else
                         exit(DocumentLineNo_P + 10000);
                 end;
-            // beterna USC 03.07.17 CASE Purchase Line ergänzt (#948)...
+            // beterna USC 03.07.17 Case Purchase Line ergänzt (#948)...
             Database::"Purchase Line":
                 begin
                     PurchaseLine_LT.Reset();

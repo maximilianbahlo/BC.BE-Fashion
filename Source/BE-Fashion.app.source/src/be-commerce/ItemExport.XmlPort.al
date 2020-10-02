@@ -105,17 +105,17 @@ xmlport 5407541 "Item Export"
                                     RecRef_LRR: RecordRef;
                                 begin
                                     if Integer.Number = 1 then
-                                        TableTranslationDescriptions_GTT.Find('-')
+                                        TempTableTranslationDescriptions_GTT.Find('-')
                                     else
-                                        TableTranslationDescriptions_GTT.Next();
+                                        TempTableTranslationDescriptions_GTT.Next();
 
-                                    TableTranslationDescriptions_GTT.CalcFields("Formatted Text");
+                                    TempTableTranslationDescriptions_GTT.CalcFields("Formatted Text");
                                     TempTenantMedia_LTT.Init();
                                     TempTenantMedia_LTT.ID := CreateGuid();
-                                    TempTenantMedia_LTT.Height := TableTranslationDescriptions_GTT."Line Type";
-                                    TempTenantMedia_LTT.Content := TableTranslationDescriptions_GTT."Formatted Text";
+                                    TempTenantMedia_LTT.Height := TempTableTranslationDescriptions_GTT."Line Type";
+                                    TempTenantMedia_LTT.Content := TempTableTranslationDescriptions_GTT."Formatted Text";
                                     TempTenantMedia_LTT.Insert();
-                                    DescrType_G := Format(TableTranslationDescriptions_GTT."Line Type");
+                                    DescrType_G := Format(TempTableTranslationDescriptions_GTT."Line Type");
 
                                     RecRef_LRR.GetTable(TempTenantMedia_LTT);
                                     BLOBTextEditMgt_LC.BLOBtoText(DescrText_G, RecRef_LRR, TempTenantMedia_LTT.FieldNo(Content), false);
@@ -125,8 +125,8 @@ xmlport 5407541 "Item Export"
                                 var
                                     WebshopTextMgt_LC: Codeunit "Webshop Text Mgt.";
                                 begin
-                                    WebshopTextMgt_LC.GetTexts(Item_GT, '', "Webshop Properties Assigned"."Destination Code 1", "Webshop Item Selection"."Webshop Channel Code", TableTranslationDescriptions_GTT);
-                                    Integer.SetRange(Number, 1, TableTranslationDescriptions_GTT.Count());
+                                    WebshopTextMgt_LC.GetTexts(Item_GT, '', "Webshop Properties Assigned"."Destination Code 1", "Webshop Item Selection"."Webshop Channel Code", TempTableTranslationDescriptions_GTT);
+                                    Integer.SetRange(Number, 1, TempTableTranslationDescriptions_GTT.Count());
                                 end;
                             }
                         }
@@ -135,8 +135,8 @@ xmlport 5407541 "Item Export"
                         var
                             WebshopTextMgt_LC: Codeunit "Webshop Text Mgt.";
                         begin
-                            Clear(TableTranslationDescriptions_GTT);
-                            TableTranslationDescriptions_GTT.DeleteAll();
+                            Clear(TempTableTranslationDescriptions_GTT);
+                            TempTableTranslationDescriptions_GTT.DeleteAll();
                             // Meta Titel ...
                             MetaTitle_G := WebshopTextMgt_LC.GetMetaTitle(Item_GT, "Webshop Properties Assigned"."Destination Code 1", "Webshop Item Selection"."Webshop Channel Code");
                             // ... Meta Titel
@@ -532,7 +532,7 @@ xmlport 5407541 "Item Export"
     var
         WebshopEventJournal_GT: Record "Webshop Event Journal";
         WebshopSetup_GT: Record "Webshop Setup";
-        TableTranslationDescriptions_GTT: Record "Table Translation" temporary;
+        TempTableTranslationDescriptions_GTT: Record "Table Translation" temporary;
         Item_GT: Record Item;
         ItemVariant_GT: Record "Item Variant";
         DialogMgt_GC: Codeunit "Dialog Mgt.";

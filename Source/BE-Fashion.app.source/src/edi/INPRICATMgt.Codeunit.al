@@ -542,7 +542,7 @@ codeunit 5079464 "IN PRICAT Mgt."
         IF EDISetup_LT."Create Prices" = EDISetup_LT."Create Prices"::" " then begin
           INPRICATLine_PT."Has Error" := TRUE;
           EDIMgt_LC.CreateAssignedErrorCode(Database::"IN PRICAT Line",INPRICATLine_PT."Document No.",INPRICATLine_PT."Line No.",
-                                              EDIErrorCodesSetup_LT."Default Error Code",STRSUBSTNO(Text005_L,EDISetup_LT.FIELDCAPTION("Create Prices"),EDISetup_LT.TABLECAPTION),EDISetup_LT.FIELDCAPTION("Create Prices"));
+                                              EDIErrorCodesSetup_LT."Default Error Code",StrSubstNo(Text005_L,EDISetup_LT.FIELDCAPTION("Create Prices"),EDISetup_LT.TABLECAPTION),EDISetup_LT.FIELDCAPTION("Create Prices"));
         end else begin
         
           // ! ToDo
@@ -1488,7 +1488,7 @@ codeunit 5079464 "IN PRICAT Mgt."
         PurchasePrice_LT: Record "Purchase Price";
         SalesPrice_LT: Record "Sales Price";
         ItemVariant_LT: Record "Item Variant";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         PriceManagementMgt_LC: Codeunit "Price Management Mgt.";
         Date_L: Date;
@@ -1511,7 +1511,7 @@ codeunit 5079464 "IN PRICAT Mgt."
 
                         ItemVariant_LT.Get(INPRICATLine_PT."Item No. (internal)", INPRICATLine_PT."Variant Code (internal)");
                         Clear(SalesPriceCalcFunctions_LC);
-                        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT,
+                        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
                                                               '',
                                                               INPRICATLine_PT."Item No. (internal)",
                                                               ItemVariant_LT,
@@ -1520,7 +1520,7 @@ codeunit 5079464 "IN PRICAT Mgt."
                                                               FashionSetup_LT."Retail Price Group",
                                                               Date_L);
 
-                        if SalesLine_LTT."Unit Price" <> INPRICATLine_PT."Suggested Retail Price (int.)" then begin
+                        if TempSalesLine_LTT."Unit Price" <> INPRICATLine_PT."Suggested Retail Price (int.)" then begin
 
                             Clear(PriceManagementMgt_LC);
                             PriceManagementMgt_LC.SetCreatedFromParameter(Database::"IN PRICAT Header");

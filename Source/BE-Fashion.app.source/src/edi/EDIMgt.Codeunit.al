@@ -39,7 +39,7 @@ codeunit 5079459 "EDI Mgt."
     var
         FashionSetup_LT: Record "Fashion Setup";
         EDISetup_LT: Record "EDI Setup";
-        File_LTT: Record File temporary;
+        TempFile_LTT: Record File temporary;
         NextLineNo_L: Integer;
         FileName_L: Text[250];
         ImportPath_L: Text;
@@ -60,35 +60,35 @@ codeunit 5079459 "EDI Mgt."
 
         // beterna SKe 19.07.2019 ... auskommentiert für Business Central
         // IF GUIALLOWED then begin
-        // //  DotNetFunctions_LC.GetFileListClient(ImportPath_L,File_LTT);
+        // //  DotNetFunctions_LC.GetFileListClient(ImportPath_L,TempFile_LTT);
         // end else begin
-        // //  DotNetFunctions_LC.GetFileListServer(ImportPath_L,File_LTT);
+        // //  DotNetFunctions_LC.GetFileListServer(ImportPath_L,TempFile_LTT);
         // end;
         // ... beterna SKe 19.07.2019
 
-        File_LTT.Reset();
-        if File_LTT.Find('-') then
+        TempFile_LTT.Reset();
+        if TempFile_LTT.Find('-') then
             repeat
                 EDIFileBrowser_PT.Init();
                 NextLineNo_L := NextLineNo_L + 1;
                 EDIFileBrowser_PT."Entry No." := NextLineNo_L;
 
                 // Bei Temporärer File-Tabelle kann '\' am Ende der Pfadangabe fehlen
-                if CopyStr(File_LTT.Path, StrLen(File_LTT.Path), 1) <> '\' then
-                    FileName_L := File_LTT.Path + '\' + File_LTT.Name
+                if CopyStr(TempFile_LTT.Path, StrLen(TempFile_LTT.Path), 1) <> '\' then
+                    FileName_L := TempFile_LTT.Path + '\' + TempFile_LTT.Name
                 else
-                    FileName_L := File_LTT.Path + File_LTT.Name;
+                    FileName_L := TempFile_LTT.Path + TempFile_LTT.Name;
 
                 GetFileInformations(FileName_L, EDIFileBrowser_PT);
                 EDIFileBrowser_PT.Insert();
-            until File_LTT.Next() = 0;
+            until TempFile_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
     procedure InitFileImportFromBrowser(var EDIFileBrowser_PT: Record "EDI File Browser")
     var
         EventJournalEntry_LT: Record "EDI Event Journal";
-        EDIFileBrowserTemp_LT: Record "EDI File Browser" temporary;
+        TempEDIFileBrowser_LTT: Record "EDI File Browser" temporary;
         EDISetup_LT: Record "EDI Setup";
         EDIMgt_LC: Codeunit "EDI Mgt.";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
@@ -105,11 +105,11 @@ codeunit 5079459 "EDI Mgt."
             DialogMgt_LC.OpenDialog(EDIFileBrowser_PT.Count(), ImportFilesTxt);
             repeat
                 DialogMgt_LC.UpdateDialog(0);
-                GetFileInformations(EDIFileBrowser_PT."File Name", EDIFileBrowserTemp_LT);
+                GetFileInformations(EDIFileBrowser_PT."File Name", TempEDIFileBrowser_LTT);
                 Clear(EDIMgt_LC);
                 EDIMgt_LC.SetHideDialog(true);
                 if EDIFileBrowser_PT."For Current Company" then
-                    case EDIFileBrowserTemp_LT."Message Name" of
+                    case TempEDIFileBrowser_LTT."Message Name" of
                         EDISetup_LT."ORDERS Message name":
                             EDIMgt_LC.ImportSingleEDIFile(EDISetup_LT."ORDERS Message name", EDIFileBrowser_PT."File Name");
                         EDISetup_LT."SLSRPT Message name":

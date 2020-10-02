@@ -472,7 +472,7 @@ page 5407804 "Inventory Matrix Restacking"
             PurchaseLine.SetFilter("Size Run", GetFilter("Size Run Filter"));
         if GetFilter("Sizes Filter") <> '' then
             PurchaseLine.SetFilter(Size, GetFilter("Sizes Filter"));
-        if PurchaseLine.FindFirst() then //BEDAV LOS 07.01.11 statt FIND('-')
+        if PurchaseLine.FindFirst() then //BEDAV LOS 07.01.11 statt Find('-')
             NextShipment := PurchaseLine."Expected Receipt Date"
         else
             NextShipment := 0D;

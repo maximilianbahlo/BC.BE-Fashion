@@ -111,29 +111,29 @@ report 5138644 "Cost of BOM"
                     begin
                         BOMQty := Quantity[Level] * QtyPerUnitOfMeasure * BomComponent[Level].Quantity;
 
-                        CostOfBOMTmp_GTT.Init();
-                        CostOfBOMTmp_GTT."Prod. BOM" := BomComponent[Level]."Production BOM No.";
-                        CostOfBOMTmp_GTT."Line No." := LineNo_G;
+                        TempCostOfBOM_GTT.Init();
+                        TempCostOfBOM_GTT."Prod. BOM" := BomComponent[Level]."Production BOM No.";
+                        TempCostOfBOM_GTT."Line No." := LineNo_G;
 
-                        CostOfBOMAtachLineTmp_GTT.Reset();
-                        CostOfBOMAtachLineTmp_GTT.SetRange(Level, Level - 1);
-                        if CostOfBOMAtachLineTmp_GTT.Find('+') then
-                            CostOfBOMTmp_GTT."Attach to Line No." := CostOfBOMAtachLineTmp_GTT."Line No.";
+                        TempCostOfBOMAtachLine_GTT.Reset();
+                        TempCostOfBOMAtachLine_GTT.SetRange(Level, Level - 1);
+                        if TempCostOfBOMAtachLine_GTT.Find('+') then
+                            TempCostOfBOM_GTT."Attach to Line No." := TempCostOfBOMAtachLine_GTT."Line No.";
 
-                        CostOfBOMTmp_GTT."Model No." := BomComponent[Level]."Model No.";
-                        CostOfBOMTmp_GTT."Model Variant" := BomComponent[Level]."Model Variant";
-                        CostOfBOMTmp_GTT."Ingredient No." := BomComponent[Level]."No.";
-                        CostOfBOMTmp_GTT."Ingredient Variant" := BomComponent[Level]."Variant Code";
+                        TempCostOfBOM_GTT."Model No." := BomComponent[Level]."Model No.";
+                        TempCostOfBOM_GTT."Model Variant" := BomComponent[Level]."Model Variant";
+                        TempCostOfBOM_GTT."Ingredient No." := BomComponent[Level]."No.";
+                        TempCostOfBOM_GTT."Ingredient Variant" := BomComponent[Level]."Variant Code";
 
                         Item_LT.Get(BomComponent[Level]."No.");
-                        CostOfBOMTmp_GTT."Ingredient Replenishment Syst" := Item_LT."Replenishment System";
-                        CostOfBOMTmp_GTT.Level := Level;
-                        CostOfBOMTmp_GTT."BOM Qty Total." := BOMQty;
-                        CostOfBOMTmp_GTT.Insert();
+                        TempCostOfBOM_GTT."Ingredient Replenishment Syst" := Item_LT."Replenishment System";
+                        TempCostOfBOM_GTT.Level := Level;
+                        TempCostOfBOM_GTT."BOM Qty Total." := BOMQty;
+                        TempCostOfBOM_GTT.Insert();
 
-                        CostOfBOMAtachLineTmp_GTT.Init();
-                        CostOfBOMAtachLineTmp_GTT.TransferFields(CostOfBOMTmp_GTT);
-                        CostOfBOMAtachLineTmp_GTT.Insert();
+                        TempCostOfBOMAtachLine_GTT.Init();
+                        TempCostOfBOMAtachLine_GTT.TransferFields(TempCostOfBOM_GTT);
+                        TempCostOfBOMAtachLine_GTT.Insert();
                     end;
 
                     trigger OnPostDataItem()
@@ -268,16 +268,16 @@ report 5138644 "Cost of BOM"
 
                 Item_LT.Get(ItemNo_G);
 
-                CostOfBOMTmp_GTT.Init();
-                CostOfBOMTmp_GTT."Line No." := LineNo_G;
+                TempCostOfBOM_GTT.Init();
+                TempCostOfBOM_GTT."Line No." := LineNo_G;
 
-                CostOfBOMTmp_GTT."Model No." := ItemNo_G;
-                CostOfBOMTmp_GTT."Model Variant" := ModelVariant_G;
-                CostOfBOMTmp_GTT."Ingredient Replenishment Syst" := Item_LT."Replenishment System";
+                TempCostOfBOM_GTT."Model No." := ItemNo_G;
+                TempCostOfBOM_GTT."Model Variant" := ModelVariant_G;
+                TempCostOfBOM_GTT."Ingredient Replenishment Syst" := Item_LT."Replenishment System";
 
-                CostOfBOMTmp_GTT.Level := 0;
+                TempCostOfBOM_GTT.Level := 0;
 
-                CostOfBOMTmp_GTT.Insert();
+                TempCostOfBOM_GTT.Insert();
             end;
         }
         dataitem(CalcUnitCost; "Integer")
@@ -289,52 +289,52 @@ report 5138644 "Cost of BOM"
                 Item_LT: Record Item;
             begin
                 // 1. EK Preis auf alle Einkaufsartikel schreiben
-                CostOfBOMTmp_GTT.Reset();
-                CostOfBOMTmp_GTT.SetRange("Ingredient Replenishment Syst", CostOfBOMTmp_GTT."Ingredient Replenishment Syst"::Purchase);
-                if CostOfBOMTmp_GTT.Find('-') then
+                TempCostOfBOM_GTT.Reset();
+                TempCostOfBOM_GTT.SetRange("Ingredient Replenishment Syst", TempCostOfBOM_GTT."Ingredient Replenishment Syst"::Purchase);
+                if TempCostOfBOM_GTT.Find('-') then
                     repeat
                         // EK Preisfindung umstellen + mit Menge multiplizieren
-                        Item_LT.Get(CostOfBOMTmp_GTT."Ingredient No.");
-                        CostOfBOMTmp_GTT."Unit Cost" := Item_LT."Last Direct Cost";
-                        CostOfBOMTmp_GTT."Unit Amount" := CostOfBOMTmp_GTT."Unit Cost" * CostOfBOMTmp_GTT."BOM Qty Total.";
-                        CostOfBOMTmp_GTT.Modify();
-                    until CostOfBOMTmp_GTT.Next() = 0;
+                        Item_LT.Get(TempCostOfBOM_GTT."Ingredient No.");
+                        TempCostOfBOM_GTT."Unit Cost" := Item_LT."Last Direct Cost";
+                        TempCostOfBOM_GTT."Unit Amount" := TempCostOfBOM_GTT."Unit Cost" * TempCostOfBOM_GTT."BOM Qty Total.";
+                        TempCostOfBOM_GTT.Modify();
+                    until TempCostOfBOM_GTT.Next() = 0;
 
-                // CostOfBOMAtachLineTmp_GTT aktualisieren
-                CostOfBOMAtachLineTmp_GTT.Reset();
-                CostOfBOMAtachLineTmp_GTT.DeleteAll();
+                // TempCostOfBOMAtachLine_GTT aktualisieren
+                TempCostOfBOMAtachLine_GTT.Reset();
+                TempCostOfBOMAtachLine_GTT.DeleteAll();
 
-                CostOfBOMTmp_GTT.Reset();
-                CostOfBOMTmp_GTT.Find('-');
+                TempCostOfBOM_GTT.Reset();
+                TempCostOfBOM_GTT.Find('-');
                 repeat
-                    CostOfBOMAtachLineTmp_GTT.Init();
-                    CostOfBOMAtachLineTmp_GTT.TransferFields(CostOfBOMTmp_GTT);
-                    CostOfBOMAtachLineTmp_GTT.Insert();
-                until CostOfBOMTmp_GTT.Next() = 0;
+                    TempCostOfBOMAtachLine_GTT.Init();
+                    TempCostOfBOMAtachLine_GTT.TransferFields(TempCostOfBOM_GTT);
+                    TempCostOfBOMAtachLine_GTT.Insert();
+                until TempCostOfBOM_GTT.Next() = 0;
 
                 // 2. für Baugruppen den Preis aus Einkausartikeln zusammenrechnen u. von höchster Ebene rückwärts addieren
-                CostOfBOMTmp_GTT.Reset();
-                CostOfBOMTmp_GTT.SetCurrentKey(Level);
-                CostOfBOMTmp_GTT.Ascending(false);
-                CostOfBOMTmp_GTT.SetRange("Ingredient Replenishment Syst", CostOfBOMTmp_GTT."Ingredient Replenishment Syst"::"Prod. Order");
-                if CostOfBOMTmp_GTT.Find('-') then
+                TempCostOfBOM_GTT.Reset();
+                TempCostOfBOM_GTT.SetCurrentKey(Level);
+                TempCostOfBOM_GTT.Ascending(false);
+                TempCostOfBOM_GTT.SetRange("Ingredient Replenishment Syst", TempCostOfBOM_GTT."Ingredient Replenishment Syst"::"Prod. Order");
+                if TempCostOfBOM_GTT.Find('-') then
                     repeat
                         // Filtern auf Zugehörige Zeilennr.
-                        CostOfBOMAtachLineTmp_GTT.Reset();
-                        CostOfBOMAtachLineTmp_GTT.SetRange("Attach to Line No.", CostOfBOMTmp_GTT."Line No.");
-                        if CostOfBOMAtachLineTmp_GTT.Find('-') then
+                        TempCostOfBOMAtachLine_GTT.Reset();
+                        TempCostOfBOMAtachLine_GTT.SetRange("Attach to Line No.", TempCostOfBOM_GTT."Line No.");
+                        if TempCostOfBOMAtachLine_GTT.Find('-') then
                             repeat
-                                CostOfBOMTmp_GTT."Unit Amount" := CostOfBOMTmp_GTT."Unit Amount" + CostOfBOMAtachLineTmp_GTT."Unit Amount";
-                                CostOfBOMTmp_GTT.Modify();
-                            until CostOfBOMAtachLineTmp_GTT.Next() = 0;
+                                TempCostOfBOM_GTT."Unit Amount" := TempCostOfBOM_GTT."Unit Amount" + TempCostOfBOMAtachLine_GTT."Unit Amount";
+                                TempCostOfBOM_GTT.Modify();
+                            until TempCostOfBOMAtachLine_GTT.Next() = 0;
 
                         // Wert auf anderer Tmp.Tab. aktualisieren
-                        CostOfBOMAtachLineTmp_GTT.Reset();
-                        CostOfBOMAtachLineTmp_GTT.Get(CostOfBOMTmp_GTT."Line No.");
-                        CostOfBOMAtachLineTmp_GTT."Unit Amount" := CostOfBOMTmp_GTT."Unit Amount";
-                        CostOfBOMAtachLineTmp_GTT.Modify();
+                        TempCostOfBOMAtachLine_GTT.Reset();
+                        TempCostOfBOMAtachLine_GTT.Get(TempCostOfBOM_GTT."Line No.");
+                        TempCostOfBOMAtachLine_GTT."Unit Amount" := TempCostOfBOM_GTT."Unit Amount";
+                        TempCostOfBOMAtachLine_GTT.Modify();
 
-                    until CostOfBOMTmp_GTT.Next() = 0;
+                    until TempCostOfBOM_GTT.Next() = 0;
 
                 /*
                 // Test für Ergebnisse
@@ -357,19 +357,19 @@ report 5138644 "Cost of BOM"
         dataitem(PrintCost; "Integer")
         {
             DataItemTableView = SORTING(Number);
-            column(PADSTR____CostOfBOMTmp_GT_Level________FORMAT_CostOfBOMTmp_GT_Level_; PadStr('', CostOfBOMTmp_GTT.Level, ' ') + Format(CostOfBOMTmp_GTT.Level))
+            column(PADSTR____CostOfBOMTmp_GT_Level________FORMAT_CostOfBOMTmp_GT_Level_; PadStr('', TempCostOfBOM_GTT.Level, ' ') + Format(TempCostOfBOM_GTT.Level))
             {
             }
             column(NoToPrint_G; NoToPrint_G)
             {
             }
-            column(CostOfBOMTmp_GT__Unit_Cost_; CostOfBOMTmp_GTT."Unit Cost")
+            column(CostOfBOMTmp_GT__Unit_Cost_; TempCostOfBOM_GTT."Unit Cost")
             {
             }
-            column(CostOfBOMTmp_GT__BOM_Qty_Total__; CostOfBOMTmp_GTT."BOM Qty Total.")
+            column(CostOfBOMTmp_GT__BOM_Qty_Total__; TempCostOfBOM_GTT."BOM Qty Total.")
             {
             }
-            column(CostOfBOMTmp_GT__Unit_Amount_; CostOfBOMTmp_GTT."Unit Amount")
+            column(CostOfBOMTmp_GT__Unit_Amount_; TempCostOfBOM_GTT."Unit Amount")
             {
             }
             column(Item_GT_Description; Item_GT.Description)
@@ -388,29 +388,29 @@ report 5138644 "Cost of BOM"
             trigger OnAfterGetRecord()
             begin
                 if FirstLineZeile_G then
-                    if CostOfBOMTmp_GTT.Find('-') then
+                    if TempCostOfBOM_GTT.Find('-') then
                         FirstLineZeile_G := false
                     else
-                        CostOfBOMTmp_GTT.Next(1);
+                        TempCostOfBOM_GTT.Next(1);
 
                 Item_GT.Reset();
-                if not Item_GT.Get(CostOfBOMTmp_GTT."Ingredient No.") then
-                    Item_GT.Get(CostOfBOMTmp_GTT."Model No.");
+                if not Item_GT.Get(TempCostOfBOM_GTT."Ingredient No.") then
+                    Item_GT.Get(TempCostOfBOM_GTT."Model No.");
 
                 IngredientVariant_GT.Reset();
-                if not IngredientVariant_GT.Get(CostOfBOMTmp_GTT."Ingredient No.", CostOfBOMTmp_GTT."Ingredient Variant") then
-                    IngredientVariant_GT.Get(CostOfBOMTmp_GTT."Model No.", CostOfBOMTmp_GTT."Model Variant");
+                if not IngredientVariant_GT.Get(TempCostOfBOM_GTT."Ingredient No.", TempCostOfBOM_GTT."Ingredient Variant") then
+                    IngredientVariant_GT.Get(TempCostOfBOM_GTT."Model No.", TempCostOfBOM_GTT."Model Variant");
 
-                if CostOfBOMTmp_GTT."Ingredient No." <> '' then
-                    NoToPrint_G := CostOfBOMTmp_GTT."Ingredient No."
+                if TempCostOfBOM_GTT."Ingredient No." <> '' then
+                    NoToPrint_G := TempCostOfBOM_GTT."Ingredient No."
                 else
-                    NoToPrint_G := CostOfBOMTmp_GTT."Model No.";
+                    NoToPrint_G := TempCostOfBOM_GTT."Model No.";
             end;
 
             trigger OnPreDataItem()
             begin
-                CostOfBOMTmp_GTT.Reset();
-                SetRange(Number, 1, CostOfBOMTmp_GTT.Count());
+                TempCostOfBOM_GTT.Reset();
+                SetRange(Number, 1, TempCostOfBOM_GTT.Count());
                 FirstLineZeile_G := true;
             end;
         }
@@ -493,8 +493,8 @@ report 5138644 "Cost of BOM"
         ModelVariant_GT: Record "Item Variant";
         Item_GT: Record Item;
         IngredientVariant_GT: Record "Item Variant";
-        CostOfBOMTmp_GTT: Record "Cost of BOM" temporary;
-        CostOfBOMAtachLineTmp_GTT: Record "Cost of BOM" temporary;
+        TempCostOfBOM_GTT: Record "Cost of BOM" temporary;
+        TempCostOfBOMAtachLine_GTT: Record "Cost of BOM" temporary;
         UOMMgt: Codeunit "Unit of Measure Management";
         VersionMgt: Codeunit VersionManagement;
         AsOfLbl: Label 'As of ';

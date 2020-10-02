@@ -99,7 +99,7 @@ codeunit 5138637 "Reference Value Mgt."
             else
                 PlanDocLevel_LT.SetFilter("Activate Date Level", '=%1', true);
 
-            //IF PlanDocLevel_LT.FINDfirst then begin
+            //IF PlanDocLevel_LT.FindFirst() then begin
             PlanDocLevel_LT.FindFirst();
 
             repeat
@@ -314,19 +314,19 @@ codeunit 5138637 "Reference Value Mgt."
 
                 /*
                 //### Zugänge mit zu WE rechnen:
-                    FieldRef_L := RecRef_L.Field(PlanStat_LT.FIELDNO("FSE Adjmt. Quantity"));     // Menge WE - A Quantity
+                    FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Adjmt. Quantity"));     // Menge WE - A Quantity
                     FieldRef_L.CALCFIELD;
                     if not EVALUATE(DecVar_L, Format(FieldRef_L.Value())) then
                       DecVar_L := 0;
                     RefCube_LT."Vgl. Menge WE (Limit)" -= DecVar_L;
 
-                    FieldRef_L := RecRef_L.Field(PlanStat_LT.FIELDNO("FSE Adjmt. Value (Cost)"));     // EK WE - A Cost Amount
+                    FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Adjmt. Value (Cost)"));     // EK WE - A Cost Amount
                     FieldRef_L.CALCFIELD;
                     if not EVALUATE(DecVar_L, Format(FieldRef_L.Value())) then
                       DecVar_L := 0;
                     RefCube_LT."Vgl. EK WE (Limit)" -= DecVar_L;
 
-                    FieldRef_L := RecRef_L.Field(PlanStat_LT.FIELDNO("FSE Adjmt. Value"));       // VK WE - A Inventory Value Sales
+                    FieldRef_L := RecRef_L.Field(PlanStat_LT.FieldNo("FSE Adjmt. Value"));       // VK WE - A Inventory Value Sales
                     FieldRef_L.CALCFIELD;
                     if not EVALUATE(DecVar_L, Format(FieldRef_L.Value())) then
                       DecVar_L := 0;

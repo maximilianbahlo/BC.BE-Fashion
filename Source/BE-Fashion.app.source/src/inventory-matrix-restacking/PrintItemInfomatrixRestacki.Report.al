@@ -192,7 +192,7 @@ report 5407802 "Print Item Infomatrix Restacki"
           FashionSetup_LT.TestField(FashionSetup_LT."PDF String Create Restacking");
           FashionSetup_LT.TestField(FashionSetup_LT."PDF Restacking Archive Path");
         
-          File_Name_L := STRSUBSTNO(FashionSetup_LT."PDF String Print Restacking",
+          File_Name_L := StrSubstNo(FashionSetup_LT."PDF String Print Restacking",
                                     {FromLocation_GT.Code,}FromLocation_GT.Code,DELCHR(FORMAT(WORKDATE),'=','.'));
         
           SingelFileName_L :=File_Name_L;

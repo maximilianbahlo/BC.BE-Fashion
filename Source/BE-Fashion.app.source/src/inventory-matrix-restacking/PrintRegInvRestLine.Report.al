@@ -214,7 +214,7 @@ report 5407803 "Print Reg. Inv. Rest. Line"
           PDFSetup_LT.TestField("PDF String Create Reg. Restack");
           PDFSetup_LT.TestField("PDF Archive Path");
           PDFSetup_LT.TestField("PDF Max Trial");
-          File_Name_L := STRSUBSTNO(PDFSetup_LT."PDF String Print Reg. Restack",
+          File_Name_L := StrSubstNo(PDFSetup_LT."PDF String Print Reg. Restack",
                                     (FromLocation_GT.Code + USERID),  // + DELCHR(Format(Time()),'=',':')) Wunsch Jarsinski JH 070909
                                     DELCHR(FORMAT(WORKDATE),'=','.'));
           SingelFileName_L := File_Name_L;
@@ -229,7 +229,7 @@ report 5407803 "Print Reg. Inv. Rest. Line"
           Time1_L := TIME;
           Time2_L := TIME;
         
-          WHILE NOT EXISTS(File_Name_L) AND (((Time2_L - Time1_L) / 1000) <= MaxTrials_L) DO BEGIN
+          WHILE NOT EXISTS(File_Name_L) AND (((Time2_L - Time1_L) / 1000) <= MaxTrials_L) do begin
             Sleep(100);
             Time2_L := TIME;
           end;

@@ -92,7 +92,7 @@ codeunit 5138651 "Calculation Mgt."
         CalcTempl_LT: Record "Calculation Template Header";
         CalcTemplLine_LT: Record "Calculation Template Line";
         CalcLine_LT: Record "Calculation Line";
-        SourceCalcLineTmp_LT: Record "Calculation Line" temporary;
+        TempSourceCalcLine_LTT: Record "Calculation Line" temporary;
         CalcLineNew_LT: Record "Calculation Line";
         F_L: Dialog;
         I_L: Integer;
@@ -114,7 +114,7 @@ codeunit 5138651 "Calculation Mgt."
                 CalcHeader_PT.TestField("Calculation from Template");
                 CalcTempl_LT.Get(CalcHeader_PT."Calculation from Template");
 
-                SourceCalcLineTmp_LT.DeleteAll();
+                TempSourceCalcLine_LTT.DeleteAll();
 
                 CalcLine_LT.Reset();
                 CalcLine_LT.SetRange("No.", CalcHeader_PT."No.");
@@ -132,34 +132,34 @@ codeunit 5138651 "Calculation Mgt."
                                 Error(CalculationTemplateStructureChangedErr, CalcHeader_PT."No.");
 
                             // alte manuelle Eingaben merken
-                            SourceCalcLineTmp_LT.Init();
-                            SourceCalcLineTmp_LT.TransferFields(CalcLine_LT);
-                            SourceCalcLineTmp_LT.Insert();
+                            TempSourceCalcLine_LTT.Init();
+                            TempSourceCalcLine_LTT.TransferFields(CalcLine_LT);
+                            TempSourceCalcLine_LTT.Insert();
                         end;
                     until CalcLine_LT.Next() = 0;
 
                 CalculateTemplImpToCalculation(CalcHeader_PT, CalcTempl_LT);
 
                 // alte manuelle Eingaben wieder zurück holen
-                SourceCalcLineTmp_LT.Reset();
-                if SourceCalcLineTmp_LT.Find('-') then
+                TempSourceCalcLine_LTT.Reset();
+                if TempSourceCalcLine_LTT.Find('-') then
                     repeat
-                        if SourceCalcLineTmp_LT."Line Type" in [SourceCalcLineTmp_LT."Line Type"::"Manueller Betrag",
-                                                                SourceCalcLineTmp_LT."Line Type"::"Manuelle %",
-                                                                SourceCalcLineTmp_LT."Line Type"::Ausgangswert]
+                        if TempSourceCalcLine_LTT."Line Type" in [TempSourceCalcLine_LTT."Line Type"::"Manueller Betrag",
+                                                                TempSourceCalcLine_LTT."Line Type"::"Manuelle %",
+                                                                TempSourceCalcLine_LTT."Line Type"::Ausgangswert]
                         then begin
                             CalcLineNew_LT.Reset();
-                            CalcLineNew_LT.SetRange("No.", SourceCalcLineTmp_LT."No.");
-                            CalcLineNew_LT.SetRange("Row No.", SourceCalcLineTmp_LT."Row No.");
+                            CalcLineNew_LT.SetRange("No.", TempSourceCalcLine_LTT."No.");
+                            CalcLineNew_LT.SetRange("Row No.", TempSourceCalcLine_LTT."Row No.");
                             CalcLineNew_LT.Find('-');
-                            CalcLineNew_LT."Calculation 1" := SourceCalcLineTmp_LT."Calculation 1";
-                            CalcLineNew_LT."Calculation 2" := SourceCalcLineTmp_LT."Calculation 2";
-                            CalcLineNew_LT."Calculation 3" := SourceCalcLineTmp_LT."Calculation 3";
-                            CalcLineNew_LT."Calculation 4" := SourceCalcLineTmp_LT."Calculation 4";
-                            CalcLineNew_LT."Calculation 5" := SourceCalcLineTmp_LT."Calculation 5";
+                            CalcLineNew_LT."Calculation 1" := TempSourceCalcLine_LTT."Calculation 1";
+                            CalcLineNew_LT."Calculation 2" := TempSourceCalcLine_LTT."Calculation 2";
+                            CalcLineNew_LT."Calculation 3" := TempSourceCalcLine_LTT."Calculation 3";
+                            CalcLineNew_LT."Calculation 4" := TempSourceCalcLine_LTT."Calculation 4";
+                            CalcLineNew_LT."Calculation 5" := TempSourceCalcLine_LTT."Calculation 5";
                             CalcLineNew_LT.Modify();
                         end;
-                    until SourceCalcLineTmp_LT.Next() = 0;
+                    until TempSourceCalcLine_LTT.Next() = 0;
 
                 // Kalkulation neu durchrechnen
                 CalculateTopDown(CalcHeader_PT);

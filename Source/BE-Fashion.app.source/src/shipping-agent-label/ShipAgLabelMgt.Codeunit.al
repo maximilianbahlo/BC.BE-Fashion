@@ -167,8 +167,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     local procedure CreateShipment_WhseShipmentLoop(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean; CreateReturnLabel_P: Boolean) CreateReturnLabel_R: Boolean
     var
         ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
-        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         PackageHeader_LT: Record "Package Header";
         ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
         NextCounter_L: Integer;
@@ -181,34 +181,34 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     begin
         // Kopf Buffer füllen..............................................
         // Buffer initial befüllen...
-        InitBufferHeader(SalBufferHeader_LTT, WarehouseShipmentHeader_PT."Shipping Agent Code", WarehouseShipmentHeader_PT."Shipping Agent Service Code", WarehouseShipmentHeader_PT."Shipment Date", PrintLabel_P);
+        InitBufferHeader(TempSalBufferHeader_LTT, WarehouseShipmentHeader_PT."Shipping Agent Code", WarehouseShipmentHeader_PT."Shipping Agent Service Code", WarehouseShipmentHeader_PT."Shipment Date", PrintLabel_P);
         // Von Adressfelder füllen...
-        SetBufferHeaderFromAdressFields(SalBufferHeader_LTT, WarehouseShipmentHeader_PT."Location Code");
+        SetBufferHeaderFromAdressFields(TempSalBufferHeader_LTT, WarehouseShipmentHeader_PT."Location Code");
         // An Adressfelder füllen...
-        SetBufferHeaderToAdressFields(SalBufferHeader_LTT, WarehouseShipmentHeader_PT);
+        SetBufferHeaderToAdressFields(TempSalBufferHeader_LTT, WarehouseShipmentHeader_PT);
         // An Packstation / Postfiliale füllen...
         if not CreateReturnLabel_P then
-            SetBufferHeaderDHLReceivingType(SalBufferHeader_LTT, WarehouseShipmentHeader_PT);
+            SetBufferHeaderDHLReceivingType(TempSalBufferHeader_LTT, WarehouseShipmentHeader_PT);
         // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
-        CreateReturnLabel_R := SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_P);
+        CreateReturnLabel_R := SetBufferHeaderShippingAgentServiceFields(TempSalBufferHeader_LTT, CreateReturnLabel_P);
         // für Retourenlabel die Adressen tauschen
         if CreateReturnLabel_P then
-            SetBufferHeaderSwitchAdressFields(SalBufferHeader_LTT);
+            SetBufferHeaderSwitchAdressFields(TempSalBufferHeader_LTT);
         // Nachnahme Felder füllen...
         CODAmount_L := GetCODAmount(WarehouseShipmentHeader_PT);
         CODText_L := StrSubstNo(WhseShipLbl, WarehouseShipmentHeader_PT."No.");
-        SetBufferHeaderCODFields(SalBufferHeader_LTT, WarehouseShipmentHeader_PT."Payment Method Code", CODAmount_L, WarehouseShipmentHeader_PT."Currency Code", CODText_L);
-        SalBufferHeader_LTT."Own Auth. Type" := SalBufferHeader_LTT."Own Auth. Type"::Location;
-        SalBufferHeader_LTT."Own Auth. Code" := WarehouseShipmentHeader_PT."Location Code";
-        SalBufferHeader_LTT."Ext. Doc. No." := WarehouseShipmentHeader_PT."External Document No.";
-        SalBufferHeader_LTT."Ship. Reference No." := WarehouseShipmentHeader_PT."No.";
+        SetBufferHeaderCODFields(TempSalBufferHeader_LTT, WarehouseShipmentHeader_PT."Payment Method Code", CODAmount_L, WarehouseShipmentHeader_PT."Currency Code", CODText_L);
+        TempSalBufferHeader_LTT."Own Auth. Type" := TempSalBufferHeader_LTT."Own Auth. Type"::Location;
+        TempSalBufferHeader_LTT."Own Auth. Code" := WarehouseShipmentHeader_PT."Location Code";
+        TempSalBufferHeader_LTT."Ext. Doc. No." := WarehouseShipmentHeader_PT."External Document No.";
+        TempSalBufferHeader_LTT."Ship. Reference No." := WarehouseShipmentHeader_PT."No.";
         // Felder für Zollanmeldung
-        SetBufferHeaderCustomsValue(SalBufferHeader_LTT, WarehouseShipmentHeader_PT, PackageNoFilter_P);
-        SetBufferHeaderIncoterm(SalBufferHeader_LTT, WarehouseShipmentHeader_PT."Shipment Method Code");
+        SetBufferHeaderCustomsValue(TempSalBufferHeader_LTT, WarehouseShipmentHeader_PT, PackageNoFilter_P);
+        SetBufferHeaderIncoterm(TempSalBufferHeader_LTT, WarehouseShipmentHeader_PT."Shipment Method Code");
         // Buffer in Tabelle speichern....
-        InsertBufferHeader(SalBufferHeader_LTT);
+        InsertBufferHeader(TempSalBufferHeader_LTT);
         // Prüfungen Kopf Buffer......
-        CheckBufferHeader(SalBufferHeader_LTT, true);
+        CheckBufferHeader(TempSalBufferHeader_LTT, true);
         // Zeilen Buffer füllen..............................................
         // Wenn es einen Package No. Filter gibt, dann werden NUR Paketköpfe verwendet. Andernfalls wird geprüft, ob es Pakete gibt und wenn nicht, dann wird NUR EIN Paket auf Basis des WAs erstellt.
         PackageHeader_LT.Reset();
@@ -218,8 +218,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             PackageHeader_LT.SetFilter("No.", PackageNoFilter_P);
         if PackageHeader_LT.FindSet(false, false) then
             repeat
-                SetBufferLineFields(SalBufferLine_LTT,
-                                    SalBufferHeader_LTT,
+                SetBufferLineFields(TempSalBufferLine_LTT,
+                                    TempSalBufferHeader_LTT,
                                     PackageHeader_LT,
                                     NextCounter_L,
                                     PackageHeader_LT."No.",
@@ -234,11 +234,11 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                     // Paketinhaltstext
                                     '');
                 // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-                CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
             until PackageHeader_LT.Next() = 0
         else begin
-            SetBufferLineFields(SalBufferLine_LTT,
-                                SalBufferHeader_LTT,
+            SetBufferLineFields(TempSalBufferLine_LTT,
+                                TempSalBufferHeader_LTT,
                                 WarehouseShipmentHeader_PT,
                                 NextCounter_L,
                                 WarehouseShipmentHeader_PT."No.",
@@ -253,75 +253,75 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                 // Paketinhaltstext
                                 '');
             // Tracking ID --> nur für Nachdruck oder Sendungsverfolgung
-            CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+            CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
 
         end;
         // XML Port und WEB Service erstellen / Verarbeiten / Etikett drucken
-        CreateShipment(SalBufferHeader_LTT, SalBufferLine_LTT);
+        CreateShipment(TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
         // Tracking ID auf Paket / Beleg schreiben......
-        SalBufferLine_LTT.Reset();
-        if SalBufferLine_LTT.FindSet() then
+        TempSalBufferLine_LTT.Reset();
+        if TempSalBufferLine_LTT.FindSet() then
             repeat
                 if not FindShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
-                                                   SalBufferLine_LTT."Response - Tracking-ID",
-                                                   SalBufferHeader_LTT, SalBufferLine_LTT) then
+                                                   TempSalBufferLine_LTT."Response - Tracking-ID",
+                                                   TempSalBufferHeader_LTT, TempSalBufferLine_LTT) then
                     InsertShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
-                                                  SalBufferLine_LTT."Response - Tracking-ID",
-                                                  SalBufferHeader_LTT, SalBufferLine_LTT);
+                                                  TempSalBufferLine_LTT."Response - Tracking-ID",
+                                                  TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
                 case true of
-                    PackageHeader_LT.Get(SalBufferLine_LTT."Package No."):
-                        if (SalBufferLine_LTT."Response - Tracking-ID" <> '') and (SalBufferLine_LTT."Response - Tracking-ID" <> PackageHeader_LT."Tracking ID") then begin
+                    PackageHeader_LT.Get(TempSalBufferLine_LTT."Package No."):
+                        if (TempSalBufferLine_LTT."Response - Tracking-ID" <> '') and (TempSalBufferLine_LTT."Response - Tracking-ID" <> PackageHeader_LT."Tracking ID") then begin
                             if not CreateReturnLabel_P then begin
-                                PackageHeader_LT."Tracking ID" := SalBufferLine_LTT."Response - Tracking-ID";
-                                //PackageHeader_LT."UPS Total Charge" := SalBufferLine_LTT."Total Charge";
+                                PackageHeader_LT."Tracking ID" := TempSalBufferLine_LTT."Response - Tracking-ID";
+                                //PackageHeader_LT."UPS Total Charge" := TempSalBufferLine_LTT."Total Charge";
                                 PackageHeader_LT.Modify();
                             end;
                             // hier ggf. im Else-Zweig die Retouren-Trackingnr. auf ein separates Feld schreiben
-                            if SalBufferLine_LTT."Label Path" <> '' then begin
+                            if TempSalBufferLine_LTT."Label Path" <> '' then begin
                                 ShipAgLabelSetup_LT.Get();
                                 if ShipAgLabelSetup_LT."Create FN Document" then
-                                    CreateFashionAttachLabel(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Package Header", PackageHeader_LT, CreateReturnLabel_P);
+                                    CreateFashionAttachLabel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, Database::"Package Header", PackageHeader_LT, CreateReturnLabel_P);
                                 if ShipAgLabelSetup_LT."Create Link" then
                                     if CreateReturnLabel_P then
-                                        PackageHeader_LT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_LTT."Interface Type")))
+                                        PackageHeader_LT.AddLink(TempSalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(TempSalBufferHeader_LTT."Interface Type")))
                                     else
-                                        PackageHeader_LT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                        PackageHeader_LT.AddLink(TempSalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(TempSalBufferHeader_LTT."Interface Type")));
                             end;
-                            if SalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
+                            if TempSalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
                                 ShipAgLabelSetup_LT.Get();
                                 if ShipAgLabelSetup_LT."Create FN Document" then
-                                    CreateFashionAttachExpDoc(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Package Header", PackageHeader_LT);
+                                    CreateFashionAttachExpDoc(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, Database::"Package Header", PackageHeader_LT);
                                 if ShipAgLabelSetup_LT."Create Link" then
-                                    PackageHeader_LT.AddLink(SalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                    PackageHeader_LT.AddLink(TempSalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(TempSalBufferHeader_LTT."Interface Type")));
                             end;
                         end;
-                    WarehouseShipmentHeader_PT."No." = SalBufferLine_LTT."Package No.":
-                        if (SalBufferLine_LTT."Response - Tracking-ID" <> '') and (SalBufferLine_LTT."Response - Tracking-ID" <> WarehouseShipmentHeader_PT."Last Tracking ID") then begin
+                    WarehouseShipmentHeader_PT."No." = TempSalBufferLine_LTT."Package No.":
+                        if (TempSalBufferLine_LTT."Response - Tracking-ID" <> '') and (TempSalBufferLine_LTT."Response - Tracking-ID" <> WarehouseShipmentHeader_PT."Last Tracking ID") then begin
                             if not CreateReturnLabel_P then begin
-                                WarehouseShipmentHeader_PT."Last Tracking ID" := SalBufferLine_LTT."Response - Tracking-ID";
+                                WarehouseShipmentHeader_PT."Last Tracking ID" := TempSalBufferLine_LTT."Response - Tracking-ID";
                                 WarehouseShipmentHeader_PT.Modify();
                             end;
                             // hier ggf. im Else-Zweig die Retouren-Trackingnr. auf ein separates Feld schreiben
-                            if SalBufferLine_LTT."Label Path" <> '' then begin
+                            if TempSalBufferLine_LTT."Label Path" <> '' then begin
                                 ShipAgLabelSetup_LT.Get();
                                 if ShipAgLabelSetup_LT."Create FN Document" then
-                                    CreateFashionAttachLabel(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", WarehouseShipmentHeader_PT, CreateReturnLabel_P);
+                                    CreateFashionAttachLabel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, Database::"Warehouse Shipment Header", WarehouseShipmentHeader_PT, CreateReturnLabel_P);
                                 if ShipAgLabelSetup_LT."Create Link" then
                                     if CreateReturnLabel_P then
-                                        WarehouseShipmentHeader_PT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_LTT."Interface Type")))
+                                        WarehouseShipmentHeader_PT.AddLink(TempSalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(TempSalBufferHeader_LTT."Interface Type")))
                                     else
-                                        WarehouseShipmentHeader_PT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                        WarehouseShipmentHeader_PT.AddLink(TempSalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(TempSalBufferHeader_LTT."Interface Type")));
                             end;
-                            if SalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
+                            if TempSalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
                                 ShipAgLabelSetup_LT.Get();
                                 if ShipAgLabelSetup_LT."Create FN Document" then
-                                    CreateFashionAttachExpDoc(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", WarehouseShipmentHeader_PT);
+                                    CreateFashionAttachExpDoc(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, Database::"Warehouse Shipment Header", WarehouseShipmentHeader_PT);
                                 if ShipAgLabelSetup_LT."Create Link" then
-                                    WarehouseShipmentHeader_PT.AddLink(SalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                    WarehouseShipmentHeader_PT.AddLink(TempSalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(TempSalBufferHeader_LTT."Interface Type")));
                             end;
                         end;
                 end;
-            until SalBufferLine_LTT.Next() = 0;
+            until TempSalBufferLine_LTT.Next() = 0;
 
     end;
 
@@ -338,8 +338,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     local procedure CreateShipment_PstWhseShipmentLoop(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean; CreateReturnLabel_P: Boolean) CreateReturnLabel_R: Boolean
     var
         ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
-        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         PackageHeaderArchive_LT: Record "Package Header Archive";
         NextCounter_L: Integer;
         CODAmount_L: Decimal;
@@ -351,34 +351,34 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     begin
         // Kopf Buffer füllen..............................................
         // Buffer initial befüllen...
-        InitBufferHeader(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT."Shipping Agent Code", PostedWhseShipmentHeader_PT."Shipping Agent Service Code", PostedWhseShipmentHeader_PT."Shipment Date", PrintLabel_P);
+        InitBufferHeader(TempSalBufferHeader_LTT, PostedWhseShipmentHeader_PT."Shipping Agent Code", PostedWhseShipmentHeader_PT."Shipping Agent Service Code", PostedWhseShipmentHeader_PT."Shipment Date", PrintLabel_P);
         // Von Adressfelder füllen...
-        SetBufferHeaderFromAdressFields(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT."Location Code");
+        SetBufferHeaderFromAdressFields(TempSalBufferHeader_LTT, PostedWhseShipmentHeader_PT."Location Code");
         // An Adressfelder füllen...
-        SetBufferHeaderToAdressFields(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT);
+        SetBufferHeaderToAdressFields(TempSalBufferHeader_LTT, PostedWhseShipmentHeader_PT);
         // An Packstation / Postfiliale füllen...
         if not CreateReturnLabel_P then
-            SetBufferHeaderDHLReceivingType(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT);
+            SetBufferHeaderDHLReceivingType(TempSalBufferHeader_LTT, PostedWhseShipmentHeader_PT);
         // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
-        CreateReturnLabel_R := SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_P);
+        CreateReturnLabel_R := SetBufferHeaderShippingAgentServiceFields(TempSalBufferHeader_LTT, CreateReturnLabel_P);
         // für Retourenlabel die Adressen tauschen
         if CreateReturnLabel_P then
-            SetBufferHeaderSwitchAdressFields(SalBufferHeader_LTT);
+            SetBufferHeaderSwitchAdressFields(TempSalBufferHeader_LTT);
         // Nachnahme Felder füllen...
         CODAmount_L := GetCODAmount(PostedWhseShipmentHeader_PT);
         CODText_L := StrSubstNo(WHSShipLbl, PostedWhseShipmentHeader_PT."No.");
-        SetBufferHeaderCODFields(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT."Payment Method Code", CODAmount_L, PostedWhseShipmentHeader_PT."Currency Code", CODText_L);
-        SalBufferHeader_LTT."Own Auth. Type" := SalBufferHeader_LTT."Own Auth. Type"::Location;
-        SalBufferHeader_LTT."Own Auth. Code" := PostedWhseShipmentHeader_PT."Location Code";
-        SalBufferHeader_LTT."Ext. Doc. No." := PostedWhseShipmentHeader_PT."External Document No.";
-        SalBufferHeader_LTT."Ship. Reference No." := PostedWhseShipmentHeader_PT."No.";
+        SetBufferHeaderCODFields(TempSalBufferHeader_LTT, PostedWhseShipmentHeader_PT."Payment Method Code", CODAmount_L, PostedWhseShipmentHeader_PT."Currency Code", CODText_L);
+        TempSalBufferHeader_LTT."Own Auth. Type" := TempSalBufferHeader_LTT."Own Auth. Type"::Location;
+        TempSalBufferHeader_LTT."Own Auth. Code" := PostedWhseShipmentHeader_PT."Location Code";
+        TempSalBufferHeader_LTT."Ext. Doc. No." := PostedWhseShipmentHeader_PT."External Document No.";
+        TempSalBufferHeader_LTT."Ship. Reference No." := PostedWhseShipmentHeader_PT."No.";
         // Felder für Zollanmeldung
-        SetBufferHeaderCustomsValue(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT, PackageNoFilter_P);
-        SetBufferHeaderIncoterm(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT."Shipment Method Code");
+        SetBufferHeaderCustomsValue(TempSalBufferHeader_LTT, PostedWhseShipmentHeader_PT, PackageNoFilter_P);
+        SetBufferHeaderIncoterm(TempSalBufferHeader_LTT, PostedWhseShipmentHeader_PT."Shipment Method Code");
         // Buffer in Tabelle speichern....
-        InsertBufferHeader(SalBufferHeader_LTT);
+        InsertBufferHeader(TempSalBufferHeader_LTT);
         // Prüfungen Kopf Buffer......
-        CheckBufferHeader(SalBufferHeader_LTT, true);
+        CheckBufferHeader(TempSalBufferHeader_LTT, true);
         // Zeilen Buffer füllen..............................................
         // Wenn es einen Package No. Filter gibt, dann werden NUR Paketköpfe verwendet. Andernfalls wird geprüft, ob es Pakete gibt und wenn nicht, dann wird NUR EIN Paket auf Basis des WAs erstellt.
         PackageHeaderArchive_LT.Reset();
@@ -388,8 +388,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             PackageHeaderArchive_LT.SetFilter("No.", PackageNoFilter_P);
         if PackageHeaderArchive_LT.FindSet(false, false) then
             repeat
-                SetBufferLineFields(SalBufferLine_LTT,
-                                    SalBufferHeader_LTT,
+                SetBufferLineFields(TempSalBufferLine_LTT,
+                                    TempSalBufferHeader_LTT,
                                     PackageHeaderArchive_LT,
                                     NextCounter_L,
                                     PackageHeaderArchive_LT."No.",
@@ -405,11 +405,11 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                     // Paketinhaltstext
                                     '');
                 // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-                CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
             until PackageHeaderArchive_LT.Next() = 0
         else begin
-            SetBufferLineFields(SalBufferLine_LTT,
-                                SalBufferHeader_LTT,
+            SetBufferLineFields(TempSalBufferLine_LTT,
+                                TempSalBufferHeader_LTT,
                                 PostedWhseShipmentHeader_PT,
                                 NextCounter_L,
                                 PostedWhseShipmentHeader_PT."No.",
@@ -425,69 +425,69 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                 // Paketinhaltstext
                                 '');
             // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-            CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+            CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
 
         end;
         // XML Port und WEB Service erstellen / Verarbeiten / Etikett drucken
-        CreateShipment(SalBufferHeader_LTT, SalBufferLine_LTT);
+        CreateShipment(TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
         // Tracking ID auf Paket / Beleg schreiben......
-        SalBufferLine_LTT.Reset();
-        if SalBufferLine_LTT.FindSet() then
+        TempSalBufferLine_LTT.Reset();
+        if TempSalBufferLine_LTT.FindSet() then
             repeat
                 case true of
-                    PackageHeaderArchive_LT.Get(SalBufferLine_LTT."Package No."):
-                        if (SalBufferLine_LTT."Response - Tracking-ID" <> '') and (SalBufferLine_LTT."Response - Tracking-ID" <> PackageHeaderArchive_LT."Tracking ID") then begin
+                    PackageHeaderArchive_LT.Get(TempSalBufferLine_LTT."Package No."):
+                        if (TempSalBufferLine_LTT."Response - Tracking-ID" <> '') and (TempSalBufferLine_LTT."Response - Tracking-ID" <> PackageHeaderArchive_LT."Tracking ID") then begin
                             if not CreateReturnLabel_P then begin
-                                PackageHeaderArchive_LT.Validate("Tracking ID", SalBufferLine_LTT."Response - Tracking-ID");
-                                //PackageHeader_LT."UPS Total Charge" := SalBufferLine_LTT."Total Charge";
+                                PackageHeaderArchive_LT.Validate("Tracking ID", TempSalBufferLine_LTT."Response - Tracking-ID");
+                                //PackageHeader_LT."UPS Total Charge" := TempSalBufferLine_LTT."Total Charge";
                                 PackageHeaderArchive_LT.Modify();
                             end;
                             // hier ggf. im Else-Zweig die Retourentrackingnr. auf ein separates Feld schreiben
-                            if SalBufferLine_LTT."Label Path" <> '' then begin
+                            if TempSalBufferLine_LTT."Label Path" <> '' then begin
                                 ShipAgLabelSetup_LT.Get();
                                 if ShipAgLabelSetup_LT."Create FN Document" then
-                                    CreateFashionAttachLabel(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Package Header Archive", PackageHeaderArchive_LT, CreateReturnLabel_P);
+                                    CreateFashionAttachLabel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, Database::"Package Header Archive", PackageHeaderArchive_LT, CreateReturnLabel_P);
                                 if ShipAgLabelSetup_LT."Create Link" then
                                     if CreateReturnLabel_P then
-                                        PackageHeaderArchive_LT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_LTT."Interface Type")))
+                                        PackageHeaderArchive_LT.AddLink(TempSalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(TempSalBufferHeader_LTT."Interface Type")))
                                     else
-                                        PackageHeaderArchive_LT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                        PackageHeaderArchive_LT.AddLink(TempSalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(TempSalBufferHeader_LTT."Interface Type")));
                             end;
-                            if SalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
+                            if TempSalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
                                 ShipAgLabelSetup_LT.Get();
                                 if ShipAgLabelSetup_LT."Create FN Document" then
-                                    CreateFashionAttachExpDoc(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Package Header Archive", PackageHeaderArchive_LT);
+                                    CreateFashionAttachExpDoc(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, Database::"Package Header Archive", PackageHeaderArchive_LT);
                                 if ShipAgLabelSetup_LT."Create Link" then
-                                    PackageHeaderArchive_LT.AddLink(SalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                    PackageHeaderArchive_LT.AddLink(TempSalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(TempSalBufferHeader_LTT."Interface Type")));
                             end;
                         end;
-                    PostedWhseShipmentHeader_PT."No." = SalBufferLine_LTT."Package No.":
-                        if (SalBufferLine_LTT."Response - Tracking-ID" <> '') and (SalBufferLine_LTT."Response - Tracking-ID" <> PostedWhseShipmentHeader_PT."Last Tracking ID") then begin
+                    PostedWhseShipmentHeader_PT."No." = TempSalBufferLine_LTT."Package No.":
+                        if (TempSalBufferLine_LTT."Response - Tracking-ID" <> '') and (TempSalBufferLine_LTT."Response - Tracking-ID" <> PostedWhseShipmentHeader_PT."Last Tracking ID") then begin
                             if not CreateReturnLabel_P then begin
-                                PostedWhseShipmentHeader_PT."Last Tracking ID" := SalBufferLine_LTT."Response - Tracking-ID";
+                                PostedWhseShipmentHeader_PT."Last Tracking ID" := TempSalBufferLine_LTT."Response - Tracking-ID";
                                 PostedWhseShipmentHeader_PT.Modify();
                             end;
                             // hier ggf. im Else-Zweig die Retourentrackingnr. auf ein separates Feld schreiben
-                            if SalBufferLine_LTT."Label Path" <> '' then begin
+                            if TempSalBufferLine_LTT."Label Path" <> '' then begin
                                 ShipAgLabelSetup_LT.Get();
                                 if ShipAgLabelSetup_LT."Create FN Document" then
-                                    CreateFashionAttachLabel(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", PostedWhseShipmentHeader_PT, CreateReturnLabel_P);
+                                    CreateFashionAttachLabel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, Database::"Warehouse Shipment Header", PostedWhseShipmentHeader_PT, CreateReturnLabel_P);
                                 if ShipAgLabelSetup_LT."Create Link" then
                                     if CreateReturnLabel_P then
-                                        PostedWhseShipmentHeader_PT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_LTT."Interface Type")))
+                                        PostedWhseShipmentHeader_PT.AddLink(TempSalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(TempSalBufferHeader_LTT."Interface Type")))
                                     else
-                                        PostedWhseShipmentHeader_PT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                        PostedWhseShipmentHeader_PT.AddLink(TempSalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(TempSalBufferHeader_LTT."Interface Type")));
                             end;
-                            if SalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
+                            if TempSalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
                                 ShipAgLabelSetup_LT.Get();
                                 if ShipAgLabelSetup_LT."Create FN Document" then
-                                    CreateFashionAttachExpDoc(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", PostedWhseShipmentHeader_PT);
+                                    CreateFashionAttachExpDoc(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, Database::"Warehouse Shipment Header", PostedWhseShipmentHeader_PT);
                                 if ShipAgLabelSetup_LT."Create Link" then
-                                    PostedWhseShipmentHeader_PT.AddLink(SalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                    PostedWhseShipmentHeader_PT.AddLink(TempSalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(TempSalBufferHeader_LTT."Interface Type")));
                             end;
                         end;
                 end;
-            until SalBufferLine_LTT.Next() = 0;
+            until TempSalBufferLine_LTT.Next() = 0;
 
     end;
 
@@ -535,8 +535,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
     local procedure CreateShipment_SalesHeaderLoop(SalesHeader_PT: Record "Sales Header"; PrintLabel_P: Boolean; CreateReturnLabel_P: Boolean) CreateReturnLabel_R: Boolean
     var
-        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
         ShipToLocation_LT: Record Location;
         NextCounter_L: Integer;
@@ -549,58 +549,58 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     begin
         // Kopf Buffer füllen..............................................
         // Buffer initial befüllen...
-        InitBufferHeader(SalBufferHeader_LTT, SalesHeader_PT."Shipping Agent Code", SalesHeader_PT."Shipping Agent Service Code", SalesHeader_PT."Shipment Date", PrintLabel_P);
+        InitBufferHeader(TempSalBufferHeader_LTT, SalesHeader_PT."Shipping Agent Code", SalesHeader_PT."Shipping Agent Service Code", SalesHeader_PT."Shipment Date", PrintLabel_P);
 
         if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::"Return Order" then begin
             // Von Adressfelder füllen...
-            SetBufferHeaderFromAdressFields(SalBufferHeader_LTT, SalesHeader_PT);
+            SetBufferHeaderFromAdressFields(TempSalBufferHeader_LTT, SalesHeader_PT);
             // Sell-to Felder
             // An Adressfelder füllen...
             if ShipToLocation_LT.Get(SalesHeader_PT."Location Code") then
-                SetBufferHeaderToAdressFields(SalBufferHeader_LTT, ShipToLocation_LT)
+                SetBufferHeaderToAdressFields(TempSalBufferHeader_LTT, ShipToLocation_LT)
             // Lief.-an Lagerort
             else
-                SetBufferHeaderToAdressFields(SalBufferHeader_LTT, '');
+                SetBufferHeaderToAdressFields(TempSalBufferHeader_LTT, '');
             // Firmendaten
-            SalBufferHeader_LTT.Pickup := true;
+            TempSalBufferHeader_LTT.Pickup := true;
             // Abholauftrag
-            SalBufferHeader_LTT."Pickup Date" := SalesHeader_PT."Shipment Date";
+            TempSalBufferHeader_LTT."Pickup Date" := SalesHeader_PT."Shipment Date";
             // Abholdatum
-            if SalBufferHeader_LTT."Pickup Date" = 0D then
-                SalBufferHeader_LTT."Pickup Date" := WorkDate();
+            if TempSalBufferHeader_LTT."Pickup Date" = 0D then
+                TempSalBufferHeader_LTT."Pickup Date" := WorkDate();
         end else begin
             // Von Adressfelder füllen...
-            SetBufferHeaderFromAdressFields(SalBufferHeader_LTT, '');
+            SetBufferHeaderFromAdressFields(TempSalBufferHeader_LTT, '');
             // hier ggf. Lagerort angeben bei '' Firmendaten
             // An Adressfelder füllen...
-            SetBufferHeaderToAdressFields(SalBufferHeader_LTT, SalesHeader_PT);
+            SetBufferHeaderToAdressFields(TempSalBufferHeader_LTT, SalesHeader_PT);
             // Ship-to Felder
         end;
         // An Packstation / Postfiliale füllen...
-        SetBufferHeaderDHLReceivingType(SalBufferHeader_LTT, SalesHeader_PT);
+        SetBufferHeaderDHLReceivingType(TempSalBufferHeader_LTT, SalesHeader_PT);
         // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
-        CreateReturnLabel_R := SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_P);
+        CreateReturnLabel_R := SetBufferHeaderShippingAgentServiceFields(TempSalBufferHeader_LTT, CreateReturnLabel_P);
 
         if SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::"Return Order" then
             // für Retourenlabel die Adressen tauschen
             if CreateReturnLabel_P then
-                SetBufferHeaderSwitchAdressFields(SalBufferHeader_LTT);
+                SetBufferHeaderSwitchAdressFields(TempSalBufferHeader_LTT);
 
-        SalBufferHeader_LTT."Ext. Doc. No." := SalesHeader_PT."External Document No.";
+        TempSalBufferHeader_LTT."Ext. Doc. No." := SalesHeader_PT."External Document No.";
         // Nachnahme Felder füllen...
         CODAmount_L := GetCODAmount(SalesHeader_PT);
         CODText_L := StrSubstNo(ReceiptNoLbl, SalesHeader_PT."No.");
-        SetBufferHeaderCODFields(SalBufferHeader_LTT, SalesHeader_PT."Payment Method Code", CODAmount_L, SalesHeader_PT."Currency Code", CODText_L);
+        SetBufferHeaderCODFields(TempSalBufferHeader_LTT, SalesHeader_PT."Payment Method Code", CODAmount_L, SalesHeader_PT."Currency Code", CODText_L);
         // Felder für Zollanmeldung
-        SetBufferHeaderCustomsValue(SalBufferHeader_LTT, SalesHeader_PT, '');
-        SetBufferHeaderIncoterm(SalBufferHeader_LTT, SalesHeader_PT."Shipment Method Code");
+        SetBufferHeaderCustomsValue(TempSalBufferHeader_LTT, SalesHeader_PT, '');
+        SetBufferHeaderIncoterm(TempSalBufferHeader_LTT, SalesHeader_PT."Shipment Method Code");
         // Buffer in Tabelle speichern....
-        InsertBufferHeader(SalBufferHeader_LTT);
+        InsertBufferHeader(TempSalBufferHeader_LTT);
         // Prüfungen Kopf Buffer......
-        CheckBufferHeader(SalBufferHeader_LTT, true);
+        CheckBufferHeader(TempSalBufferHeader_LTT, true);
         // Zeilen Buffer füllen..............................................
-        SetBufferLineFields(SalBufferLine_LTT,
-                            SalBufferHeader_LTT,
+        SetBufferLineFields(TempSalBufferLine_LTT,
+                            TempSalBufferHeader_LTT,
                             SalesHeader_PT,
                             NextCounter_L,
                             SalesHeader_PT."No.",
@@ -615,41 +615,41 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             // Paketinhaltstext
                             '');
         // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-        CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+        CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
         // XML Port und WEB Service erstellen / Verarbeiten / Etikett drucken
-        CreateShipment(SalBufferHeader_LTT, SalBufferLine_LTT);
+        CreateShipment(TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
         // Tracking ID auf Paket / Beleg schreiben......
-        SalBufferLine_LTT.Reset();
-        if SalBufferLine_LTT.FindSet() then
+        TempSalBufferLine_LTT.Reset();
+        if TempSalBufferLine_LTT.FindSet() then
             repeat
                 case true of
-                    SalesHeader_PT."No." = SalBufferLine_LTT."Package No.":
-                        if (SalBufferLine_LTT."Response - Tracking-ID" <> '') and (SalBufferLine_LTT."Response - Tracking-ID" <> SalesHeader_PT."Last Tracking ID") then begin
+                    SalesHeader_PT."No." = TempSalBufferLine_LTT."Package No.":
+                        if (TempSalBufferLine_LTT."Response - Tracking-ID" <> '') and (TempSalBufferLine_LTT."Response - Tracking-ID" <> SalesHeader_PT."Last Tracking ID") then begin
                             if not CreateReturnLabel_P then begin
-                                SalesHeader_PT."Last Tracking ID" := SalBufferLine_LTT."Response - Tracking-ID";
+                                SalesHeader_PT."Last Tracking ID" := TempSalBufferLine_LTT."Response - Tracking-ID";
                                 SalesHeader_PT.Modify();
                             end;
                             // hier ggf. im Else-Zweig die Retourentrackingnr. auf ein separates Feld schreiben
-                            if SalBufferLine_LTT."Label Path" <> '' then begin
+                            if TempSalBufferLine_LTT."Label Path" <> '' then begin
                                 ShipAgLabelSetup_LT.Get();
                                 if ShipAgLabelSetup_LT."Create FN Document" then
-                                    CreateFashionAttachLabel(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", SalesHeader_PT, CreateReturnLabel_P);
+                                    CreateFashionAttachLabel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, Database::"Warehouse Shipment Header", SalesHeader_PT, CreateReturnLabel_P);
                                 if ShipAgLabelSetup_LT."Create Link" then
                                     if CreateReturnLabel_P then
-                                        SalesHeader_PT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(SalBufferHeader_LTT."Interface Type")))
+                                        SalesHeader_PT.AddLink(TempSalBufferLine_LTT."Label Path", StrSubstNo(ReturnLabelLbl, Format(TempSalBufferHeader_LTT."Interface Type")))
                                     else
-                                        SalesHeader_PT.AddLink(SalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                        SalesHeader_PT.AddLink(TempSalBufferLine_LTT."Label Path", StrSubstNo(ShippingLabelLbl, Format(TempSalBufferHeader_LTT."Interface Type")));
                             end;
-                            if SalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
+                            if TempSalBufferLine_LTT."Exp. Doc. Path" <> '' then begin
                                 ShipAgLabelSetup_LT.Get();
                                 if ShipAgLabelSetup_LT."Create FN Document" then
-                                    CreateFashionAttachExpDoc(SalBufferHeader_LTT, SalBufferLine_LTT, Database::"Warehouse Shipment Header", SalesHeader_PT);
+                                    CreateFashionAttachExpDoc(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, Database::"Warehouse Shipment Header", SalesHeader_PT);
                                 if ShipAgLabelSetup_LT."Create Link" then
-                                    SalesHeader_PT.AddLink(SalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(SalBufferHeader_LTT."Interface Type")));
+                                    SalesHeader_PT.AddLink(TempSalBufferLine_LTT."Exp. Doc. Path", StrSubstNo(ExportDocumentLbl, Format(TempSalBufferHeader_LTT."Interface Type")));
                             end;
                         end;
                 end;
-            until SalBufferLine_LTT.Next() = 0;
+            until TempSalBufferLine_LTT.Next() = 0;
 
     end;
 
@@ -771,24 +771,24 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     [Scope('OnPrem')]
     procedure GetLabel_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean)
     var
-        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         PackageHeader_LT: Record "Package Header";
         NextCounter_L: Integer;
         CreateReturnLabel_L: Boolean;
     begin
         // Kopf Buffer füllen..............................................
         // Buffer initial bewfüllen...
-        InitBufferHeader(SalBufferHeader_LTT, WarehouseShipmentHeader_PT."Shipping Agent Code", WarehouseShipmentHeader_PT."Shipping Agent Service Code", WarehouseShipmentHeader_PT."Shipment Date", PrintLabel_P);
+        InitBufferHeader(TempSalBufferHeader_LTT, WarehouseShipmentHeader_PT."Shipping Agent Code", WarehouseShipmentHeader_PT."Shipping Agent Service Code", WarehouseShipmentHeader_PT."Shipment Date", PrintLabel_P);
         // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
         CreateReturnLabel_L := false;
-        SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+        SetBufferHeaderShippingAgentServiceFields(TempSalBufferHeader_LTT, CreateReturnLabel_L);
 
-        SalBufferHeader_LTT."Ext. Doc. No." := WarehouseShipmentHeader_PT."External Document No.";
+        TempSalBufferHeader_LTT."Ext. Doc. No." := WarehouseShipmentHeader_PT."External Document No.";
         // Buffer in Tabelle speichern....
-        InsertBufferHeader(SalBufferHeader_LTT);
+        InsertBufferHeader(TempSalBufferHeader_LTT);
 
-        CheckBufferHeader(SalBufferHeader_LTT, true);
+        CheckBufferHeader(TempSalBufferHeader_LTT, true);
         // Zeilen Buffer füllen..............................................
         // Wenn es einen Package No. Filter gibt, dann werden NUR Paketköpfe verwendet. Andernfalls wird geprüft, ob es Pakete gibt und wenn nicht, dann wird NUR EIN Paket auf Basis des WAs erstellt.
         PackageHeader_LT.Reset();
@@ -798,8 +798,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
         if PackageHeader_LT.FindSet(false, false) then
             repeat
-                SetBufferLineFields(SalBufferLine_LTT,
-                                    SalBufferHeader_LTT,
+                SetBufferLineFields(TempSalBufferLine_LTT,
+                                    TempSalBufferHeader_LTT,
                                     PackageHeader_LT,
                                     NextCounter_L,
                                     PackageHeader_LT."No.",
@@ -814,12 +814,12 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                     // Paketinhaltstext
                                     PackageHeader_LT."Tracking ID");
                 // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-                CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
             until PackageHeader_LT.Next() = 0
         else
             if WarehouseShipmentHeader_PT."Last Tracking ID" <> '' then begin
-                SetBufferLineFields(SalBufferLine_LTT,
-                                    SalBufferHeader_LTT,
+                SetBufferLineFields(TempSalBufferLine_LTT,
+                                    TempSalBufferHeader_LTT,
                                     WarehouseShipmentHeader_PT,
                                     NextCounter_L,
                                     WarehouseShipmentHeader_PT."No.",
@@ -834,19 +834,19 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                     // Paketinhaltstext
                                     WarehouseShipmentHeader_PT."Last Tracking ID");
                 // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-                CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
             end;
         // Label nochmals abrufen und ggf. drucken.....
-        if not SalBufferLine_LTT.IsEmpty() then
-            GetLabel(SalBufferHeader_LTT, SalBufferLine_LTT);
+        if not TempSalBufferLine_LTT.IsEmpty() then
+            GetLabel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
 
     end;
 
     [Scope('OnPrem')]
     procedure GetLabel_PstdWhseShipment(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; PackageNoFilter_P: Text; PrintLabel_P: Boolean)
     var
-        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         PackageHeaderArchive_LT: Record "Package Header Archive";
         NextCounter_L: Integer;
         CreateReturnLabel_L: Boolean;
@@ -854,16 +854,16 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // beterna LF JU 04.04.18 #167
         // Kopf Buffer füllen..............................................
         // Buffer initial bewfüllen...
-        InitBufferHeader(SalBufferHeader_LTT, PostedWhseShipmentHeader_PT."Shipping Agent Code", PostedWhseShipmentHeader_PT."Shipping Agent Service Code", PostedWhseShipmentHeader_PT."Shipment Date", PrintLabel_P);
+        InitBufferHeader(TempSalBufferHeader_LTT, PostedWhseShipmentHeader_PT."Shipping Agent Code", PostedWhseShipmentHeader_PT."Shipping Agent Service Code", PostedWhseShipmentHeader_PT."Shipment Date", PrintLabel_P);
         // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
         CreateReturnLabel_L := false;
-        SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+        SetBufferHeaderShippingAgentServiceFields(TempSalBufferHeader_LTT, CreateReturnLabel_L);
 
-        SalBufferHeader_LTT."Ext. Doc. No." := PostedWhseShipmentHeader_PT."External Document No.";
+        TempSalBufferHeader_LTT."Ext. Doc. No." := PostedWhseShipmentHeader_PT."External Document No.";
         // Buffer in Tabelle speichern....
-        InsertBufferHeader(SalBufferHeader_LTT);
+        InsertBufferHeader(TempSalBufferHeader_LTT);
 
-        CheckBufferHeader(SalBufferHeader_LTT, true);
+        CheckBufferHeader(TempSalBufferHeader_LTT, true);
         // Zeilen Buffer füllen..............................................
         // Wenn es einen Package No. Filter gibt, dann werden NUR Paketköpfe verwendet. Andernfalls wird geprüft, ob es Pakete gibt und wenn nicht, dann wird NUR EIN Paket auf Basis des WAs erstellt.
         PackageHeaderArchive_LT.Reset();
@@ -873,8 +873,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         PackageHeaderArchive_LT.SetFilter("Tracking ID", '<>%1', '');
         if PackageHeaderArchive_LT.FindSet(false, false) then
             repeat
-                SetBufferLineFields(SalBufferLine_LTT,
-                                    SalBufferHeader_LTT,
+                SetBufferLineFields(TempSalBufferLine_LTT,
+                                    TempSalBufferHeader_LTT,
                                     PackageHeaderArchive_LT,
                                     NextCounter_L,
                                     PackageHeaderArchive_LT."No.",
@@ -889,12 +889,12 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                     // Paketinhaltstext
                                     PackageHeaderArchive_LT."Tracking ID");
                 // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-                CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
             until PackageHeaderArchive_LT.Next() = 0
         else
             if PostedWhseShipmentHeader_PT."Last Tracking ID" <> '' then begin
-                SetBufferLineFields(SalBufferLine_LTT,
-                                    SalBufferHeader_LTT,
+                SetBufferLineFields(TempSalBufferLine_LTT,
+                                    TempSalBufferHeader_LTT,
                                     PostedWhseShipmentHeader_PT,
                                     NextCounter_L,
                                     PostedWhseShipmentHeader_PT."No.",
@@ -910,11 +910,11 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                     // Paketinhaltstext
                                     PostedWhseShipmentHeader_PT."Last Tracking ID");
                 // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-                CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
             end;
         // Label nochmals abrufen und ggf. drucken.....
-        if not SalBufferLine_LTT.IsEmpty() then
-            GetLabel(SalBufferHeader_LTT, SalBufferLine_LTT);
+        if not TempSalBufferLine_LTT.IsEmpty() then
+            GetLabel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
 
     end;
 
@@ -997,24 +997,24 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     [Scope('OnPrem')]
     procedure DeleteShipment_WhseShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; PackageNoFilter_P: Text)
     var
-        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         PackageHeader_LT: Record "Package Header";
         NextCounter_L: Integer;
         CreateReturnLabel_L: Boolean;
     begin
         // Kopf Buffer füllen..............................................
         // Buffer initial bewfüllen...
-        InitBufferHeader(SalBufferHeader_LTT, WarehouseShipmentHeader_PT."Shipping Agent Code", WarehouseShipmentHeader_PT."Shipping Agent Service Code", WarehouseShipmentHeader_PT."Shipment Date", false);
+        InitBufferHeader(TempSalBufferHeader_LTT, WarehouseShipmentHeader_PT."Shipping Agent Code", WarehouseShipmentHeader_PT."Shipping Agent Service Code", WarehouseShipmentHeader_PT."Shipment Date", false);
         // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
         CreateReturnLabel_L := false;
-        SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+        SetBufferHeaderShippingAgentServiceFields(TempSalBufferHeader_LTT, CreateReturnLabel_L);
 
-        SalBufferHeader_LTT."Ext. Doc. No." := WarehouseShipmentHeader_PT."External Document No.";
+        TempSalBufferHeader_LTT."Ext. Doc. No." := WarehouseShipmentHeader_PT."External Document No.";
         // Buffer in Tabelle speichern....
-        InsertBufferHeader(SalBufferHeader_LTT);
+        InsertBufferHeader(TempSalBufferHeader_LTT);
 
-        CheckBufferHeader(SalBufferHeader_LTT, true);
+        CheckBufferHeader(TempSalBufferHeader_LTT, true);
         // Zeilen Buffer füllen..............................................
         // Wenn es einen Package No. Filter gibt, dann werden NUR Paketköpfe verwendet. Andernfalls wird geprüft, ob es Pakete gibt und wenn nicht, dann wird NUR EIN Paket auf Basis des WAs erstellt.
         PackageHeader_LT.Reset();
@@ -1024,8 +1024,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         PackageHeader_LT.SetFilter("Tracking ID", '<>%1', '');
         if PackageHeader_LT.FindSet(false, false) then
             repeat
-                SetBufferLineFields(SalBufferLine_LTT,
-                                    SalBufferHeader_LTT,
+                SetBufferLineFields(TempSalBufferLine_LTT,
+                                    TempSalBufferHeader_LTT,
                                     PackageHeader_LT,
                                     NextCounter_L,
                                     PackageHeader_LT."No.",
@@ -1040,12 +1040,12 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                     // Paketinhaltstext
                                     PackageHeader_LT."Tracking ID");
                 // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-                CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
             until PackageHeader_LT.Next() = 0
         else
             if WarehouseShipmentHeader_PT."Last Tracking ID" <> '' then begin
-                SetBufferLineFields(SalBufferLine_LTT,
-                                    SalBufferHeader_LTT,
+                SetBufferLineFields(TempSalBufferLine_LTT,
+                                    TempSalBufferHeader_LTT,
                                     WarehouseShipmentHeader_PT,
                                     NextCounter_L,
                                     WarehouseShipmentHeader_PT."No.",
@@ -1060,11 +1060,11 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                     // Paketinhaltstext
                                     WarehouseShipmentHeader_PT."Last Tracking ID");
                 // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-                CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+                CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
             end;
         // Label nochmals abrufen und ggf. drucken.....
-        if not SalBufferLine_LTT.IsEmpty() then
-            DeleteShipment(SalBufferHeader_LTT, SalBufferLine_LTT);
+        if not TempSalBufferLine_LTT.IsEmpty() then
+            DeleteShipment(TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
 
     end;
 
@@ -1170,8 +1170,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     [Scope('OnPrem')]
     procedure TrackParcel_Package(PackageHeader_PT: Record "Package Header")
     var
-        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         SalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
         ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
         ShippingAgentTackingEvent_LT: Record "Shipping Agent Tacking Event";
@@ -1180,17 +1180,17 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     begin
         // Kopf Buffer füllen..............................................
         // Buffer initial befüllen...
-        InitBufferHeader(SalBufferHeader_LTT, PackageHeader_PT."Shipping Agent Code", PackageHeader_PT."Shipping Agent Service Code", PackageHeader_PT."Shipment Date", false);
+        InitBufferHeader(TempSalBufferHeader_LTT, PackageHeader_PT."Shipping Agent Code", PackageHeader_PT."Shipping Agent Service Code", PackageHeader_PT."Shipment Date", false);
         // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
         CreateReturnLabel_L := false;
-        SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+        SetBufferHeaderShippingAgentServiceFields(TempSalBufferHeader_LTT, CreateReturnLabel_L);
         // Buffer in Tabelle speichern....
-        InsertBufferHeader(SalBufferHeader_LTT);
+        InsertBufferHeader(TempSalBufferHeader_LTT);
         // Prüfungen Kopf Buffer......
-        CheckBufferHeader(SalBufferHeader_LTT, true);
+        CheckBufferHeader(TempSalBufferHeader_LTT, true);
         // Zeilen Buffer füllen..............................................
-        SetBufferLineFields(SalBufferLine_LTT,
-                            SalBufferHeader_LTT,
+        SetBufferLineFields(TempSalBufferLine_LTT,
+                            TempSalBufferHeader_LTT,
                             PackageHeader_PT,
                             NextCounter_L,
                             PackageHeader_PT."No.",
@@ -1205,27 +1205,27 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             // Paketinhaltstext
                             PackageHeader_PT."Tracking ID");
         // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-        CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+        CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
         // XML erstellen und WEB Service abrufen
-        TrackParcel(SalBufferHeader_LTT, SalBufferLine_LTT, SalTracking_LTT);
+        TrackParcel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, SalTracking_LTT);
         // Versand-Paketstatus speichern
-        SalBufferHeader_LTT.Reset();
-        if SalBufferHeader_LTT.FindFirst() then
+        TempSalBufferHeader_LTT.Reset();
+        if TempSalBufferHeader_LTT.FindFirst() then
             repeat
-                SalBufferLine_LTT.Reset();
-                SalBufferLine_LTT.SetRange("Entry No.", SalBufferHeader_LTT."Entry No.");
-                if SalBufferLine_LTT.FindFirst() then
+                TempSalBufferLine_LTT.Reset();
+                TempSalBufferLine_LTT.SetRange("Entry No.", TempSalBufferHeader_LTT."Entry No.");
+                if TempSalBufferLine_LTT.FindFirst() then
                     repeat
                         if not FindShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
-                                                           SalBufferLine_LTT."Response - Tracking-ID",
-                                                           SalBufferHeader_LTT, SalBufferLine_LTT) then
+                                                           TempSalBufferLine_LTT."Response - Tracking-ID",
+                                                           TempSalBufferHeader_LTT, TempSalBufferLine_LTT) then
                             InsertShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
-                                                          SalBufferLine_LTT."Response - Tracking-ID",
-                                                          SalBufferHeader_LTT, SalBufferLine_LTT);
+                                                          TempSalBufferLine_LTT."Response - Tracking-ID",
+                                                          TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
 
                         SalTracking_LTT.Reset();
-                        SalTracking_LTT.SetRange("Entry No.", SalBufferLine_LTT."Entry No.");
-                        SalTracking_LTT.SetRange("Label Line No.", SalBufferLine_LTT."Line No.");
+                        SalTracking_LTT.SetRange("Entry No.", TempSalBufferLine_LTT."Entry No.");
+                        SalTracking_LTT.SetRange("Label Line No.", TempSalBufferLine_LTT."Line No.");
                         if SalTracking_LTT.FindSet() then begin
                             ShippingAgentTackingEvent_LT.Reset();
                             ShippingAgentTackingEvent_LT.SetRange("Entry No.", ShippingAgentTackingNo_LT."Entry No.");
@@ -1236,18 +1236,18 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             until SalTracking_LTT.Next() = 0;
                             ShippingAgentTackingSetRecentEvent(ShippingAgentTackingNo_LT, ShippingAgentTackingEvent_LT);
                         end;
-                    until SalBufferLine_LTT.Next() = 0;
+                    until TempSalBufferLine_LTT.Next() = 0;
                 ShippingAgentTackingNoSetDelivered(ShippingAgentTackingNo_LT);
                 ShippingAgentTackingNo_LT.Modify();
-            until SalBufferHeader_LTT.Next() = 0;
+            until TempSalBufferHeader_LTT.Next() = 0;
 
     end;
 
     [Scope('OnPrem')]
     procedure TrackParcel_PackageArchive(PackageHeaderArchive_PT: Record "Package Header Archive")
     var
-        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         SalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
         ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
         ShippingAgentTackingEvent_LT: Record "Shipping Agent Tacking Event";
@@ -1256,17 +1256,17 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     begin
         // Kopf Buffer füllen..............................................
         // Buffer initial befüllen...
-        InitBufferHeader(SalBufferHeader_LTT, PackageHeaderArchive_PT."Shipping Agent Code", PackageHeaderArchive_PT."Shipping Agent Service Code", PackageHeaderArchive_PT."Shipment Date", false);
+        InitBufferHeader(TempSalBufferHeader_LTT, PackageHeaderArchive_PT."Shipping Agent Code", PackageHeaderArchive_PT."Shipping Agent Service Code", PackageHeaderArchive_PT."Shipment Date", false);
         // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
         CreateReturnLabel_L := false;
-        SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+        SetBufferHeaderShippingAgentServiceFields(TempSalBufferHeader_LTT, CreateReturnLabel_L);
         // Buffer in Tabelle speichern....
-        InsertBufferHeader(SalBufferHeader_LTT);
+        InsertBufferHeader(TempSalBufferHeader_LTT);
         // Prüfungen Kopf Buffer......
-        CheckBufferHeader(SalBufferHeader_LTT, true);
+        CheckBufferHeader(TempSalBufferHeader_LTT, true);
         // Zeilen Buffer füllen..............................................
-        SetBufferLineFields(SalBufferLine_LTT,
-                            SalBufferHeader_LTT,
+        SetBufferLineFields(TempSalBufferLine_LTT,
+                            TempSalBufferHeader_LTT,
                             PackageHeaderArchive_PT,
                             NextCounter_L,
                             PackageHeaderArchive_PT."No.",
@@ -1281,27 +1281,27 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             // Paketinhaltstext
                             PackageHeaderArchive_PT."Tracking ID");
         // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-        CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+        CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
         // XML erstellen und WEB Service abrufen
-        TrackParcel(SalBufferHeader_LTT, SalBufferLine_LTT, SalTracking_LTT);
+        TrackParcel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, SalTracking_LTT);
         // Versand-Paketstatus speichern
-        SalBufferHeader_LTT.Reset();
-        if SalBufferHeader_LTT.FindFirst() then
+        TempSalBufferHeader_LTT.Reset();
+        if TempSalBufferHeader_LTT.FindFirst() then
             repeat
-                SalBufferLine_LTT.Reset();
-                SalBufferLine_LTT.SetRange("Entry No.", SalBufferHeader_LTT."Entry No.");
-                if SalBufferLine_LTT.FindFirst() then
+                TempSalBufferLine_LTT.Reset();
+                TempSalBufferLine_LTT.SetRange("Entry No.", TempSalBufferHeader_LTT."Entry No.");
+                if TempSalBufferLine_LTT.FindFirst() then
                     repeat
                         if not FindShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
-                                                           SalBufferLine_LTT."Response - Tracking-ID",
-                                                           SalBufferHeader_LTT, SalBufferLine_LTT) then
+                                                           TempSalBufferLine_LTT."Response - Tracking-ID",
+                                                           TempSalBufferHeader_LTT, TempSalBufferLine_LTT) then
                             InsertShippingAgentTrackingNo(ShippingAgentTackingNo_LT,
-                                                          SalBufferLine_LTT."Response - Tracking-ID",
-                                                          SalBufferHeader_LTT, SalBufferLine_LTT);
+                                                          TempSalBufferLine_LTT."Response - Tracking-ID",
+                                                          TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
 
                         SalTracking_LTT.Reset();
-                        SalTracking_LTT.SetRange("Entry No.", SalBufferLine_LTT."Entry No.");
-                        SalTracking_LTT.SetRange("Label Line No.", SalBufferLine_LTT."Line No.");
+                        SalTracking_LTT.SetRange("Entry No.", TempSalBufferLine_LTT."Entry No.");
+                        SalTracking_LTT.SetRange("Label Line No.", TempSalBufferLine_LTT."Line No.");
                         if SalTracking_LTT.FindSet() then begin
                             ShippingAgentTackingEvent_LT.Reset();
                             ShippingAgentTackingEvent_LT.SetRange("Entry No.", ShippingAgentTackingNo_LT."Entry No.");
@@ -1312,18 +1312,18 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             until SalTracking_LTT.Next() = 0;
                             ShippingAgentTackingSetRecentEvent(ShippingAgentTackingNo_LT, ShippingAgentTackingEvent_LT);
                         end;
-                    until SalBufferLine_LTT.Next() = 0;
+                    until TempSalBufferLine_LTT.Next() = 0;
                 ShippingAgentTackingNoSetDelivered(ShippingAgentTackingNo_LT);
                 ShippingAgentTackingNo_LT.Modify();
-            until SalBufferHeader_LTT.Next() = 0;
+            until TempSalBufferHeader_LTT.Next() = 0;
 
     end;
 
     [Scope('OnPrem')]
     procedure TrackParcel_TrackingNo(ShippingAgentTackingNo_PT: Record "Shipping Agent Tacking No.")
     var
-        SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         SalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
         ShippingAgentTackingEvent_LT: Record "Shipping Agent Tacking Event";
         NextCounter_L: Integer;
@@ -1331,17 +1331,17 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     begin
         // Kopf Buffer füllen..............................................
         // Buffer initial befüllen...
-        InitBufferHeader(SalBufferHeader_LTT, ShippingAgentTackingNo_PT."Shipping Agent Code", ShippingAgentTackingNo_PT."Shipping Agent Service Code", ShippingAgentTackingNo_PT."Shipment Date", false);
+        InitBufferHeader(TempSalBufferHeader_LTT, ShippingAgentTackingNo_PT."Shipping Agent Code", ShippingAgentTackingNo_PT."Shipping Agent Service Code", ShippingAgentTackingNo_PT."Shipment Date", false);
         // Steuernde Felder aus der Zustellertransportart & Transportartoptionen füllen...
         CreateReturnLabel_L := false;
-        SetBufferHeaderShippingAgentServiceFields(SalBufferHeader_LTT, CreateReturnLabel_L);
+        SetBufferHeaderShippingAgentServiceFields(TempSalBufferHeader_LTT, CreateReturnLabel_L);
         // Buffer in Tabelle speichern....
-        InsertBufferHeader(SalBufferHeader_LTT);
+        InsertBufferHeader(TempSalBufferHeader_LTT);
         // Prüfungen Kopf Buffer......
-        CheckBufferHeader(SalBufferHeader_LTT, true);
+        CheckBufferHeader(TempSalBufferHeader_LTT, true);
         // Zeilen Buffer füllen..............................................
-        SetBufferLineFields(SalBufferLine_LTT,
-                            SalBufferHeader_LTT,
+        SetBufferLineFields(TempSalBufferLine_LTT,
+                            TempSalBufferHeader_LTT,
                             '',
                             // SourceDoc_PV
                             NextCounter_L,
@@ -1357,24 +1357,24 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             // Paketinhaltstext
                             ShippingAgentTackingNo_PT."Tracking-ID");
         // Tracking ID --> für Nachdruck oder Sendungsverfolgung
-        SalBufferLine_LTT."Source Document" := ShippingAgentTackingNo_PT."Source Document";
-        SalBufferLine_LTT."Source No." := ShippingAgentTackingNo_PT."Source No.";
-        SalBufferLine_LTT."Request - Shipment Number" := ShippingAgentTackingNo_PT."Shipment Number";
+        TempSalBufferLine_LTT."Source Document" := ShippingAgentTackingNo_PT."Source Document";
+        TempSalBufferLine_LTT."Source No." := ShippingAgentTackingNo_PT."Source No.";
+        TempSalBufferLine_LTT."Request - Shipment Number" := ShippingAgentTackingNo_PT."Shipment Number";
 
-        CheckBufferLine(SalBufferHeader_LTT, SalBufferLine_LTT, true);
+        CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
         // XML erstellen und WEB Service abrufen
-        TrackParcel(SalBufferHeader_LTT, SalBufferLine_LTT, SalTracking_LTT);
+        TrackParcel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, SalTracking_LTT);
         // Versand-Paketstatus speichern
-        SalBufferHeader_LTT.Reset();
-        if SalBufferHeader_LTT.FindFirst() then
+        TempSalBufferHeader_LTT.Reset();
+        if TempSalBufferHeader_LTT.FindFirst() then
             repeat
-                SalBufferLine_LTT.Reset();
-                SalBufferLine_LTT.SetRange("Entry No.", SalBufferHeader_LTT."Entry No.");
-                if SalBufferLine_LTT.FindFirst() then
+                TempSalBufferLine_LTT.Reset();
+                TempSalBufferLine_LTT.SetRange("Entry No.", TempSalBufferHeader_LTT."Entry No.");
+                if TempSalBufferLine_LTT.FindFirst() then
                     repeat
                         SalTracking_LTT.Reset();
-                        SalTracking_LTT.SetRange("Entry No.", SalBufferLine_LTT."Entry No.");
-                        SalTracking_LTT.SetRange("Label Line No.", SalBufferLine_LTT."Line No.");
+                        SalTracking_LTT.SetRange("Entry No.", TempSalBufferLine_LTT."Entry No.");
+                        SalTracking_LTT.SetRange("Label Line No.", TempSalBufferLine_LTT."Line No.");
                         if SalTracking_LTT.FindSet() then begin
                             ShippingAgentTackingEvent_LT.Reset();
                             ShippingAgentTackingEvent_LT.SetRange("Entry No.", ShippingAgentTackingNo_PT."Entry No.");
@@ -1385,10 +1385,10 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                             until SalTracking_LTT.Next() = 0;
                             ShippingAgentTackingSetRecentEvent(ShippingAgentTackingNo_PT, ShippingAgentTackingEvent_LT);
                         end;
-                    until SalBufferLine_LTT.Next() = 0;
+                    until TempSalBufferLine_LTT.Next() = 0;
                 ShippingAgentTackingNoSetDelivered(ShippingAgentTackingNo_PT);
                 ShippingAgentTackingNo_PT.Modify();
-            until SalBufferHeader_LTT.Next() = 0;
+            until TempSalBufferHeader_LTT.Next() = 0;
 
     end;
 
@@ -2874,12 +2874,12 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
             HttpWebRequestMgt_LC.AddBasicAuthentication(User_P, Pwd_P);
 
         /*
-        IF STRLEN(RequestParameter_P) <> 0 then begin
+        IF StrLen(RequestParameter_P) <> 0 then begin
         IF ContentType_P <> '' THEN
           WebRequest.ContentType(ContentType_P);
-        WebRequest.ContentLength := STRLEN(RequestParameter_P);
+        WebRequest.ContentLength := StrLen(RequestParameter_P);
         RequestStream := WebRequest.GetRequestStream;
-        RequestStream.Write(Encoding.UTF8.GetBytes(RequestParameter_P),0,STRLEN(RequestParameter_P));
+        RequestStream.Write(Encoding.UTF8.GetBytes(RequestParameter_P),0,StrLen(RequestParameter_P));
         RequestStream.Close();
         end;
         */
@@ -4552,7 +4552,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         end;
 
         /* Benutzerabh. Durcker / PC abhängiger Drucker
-        WITH Setup_PT DO BEGIN
+        WITH Setup_PT do begin
           Host_L := FollowMePrinting_LT.HostAssist;
           Clear(FollowMePrinting_LT);
           if not FollowMePrinting_LT.Get(Host_L,USERID,ReportId_L) THEN
@@ -4748,7 +4748,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // Mode_L := 1;
         // Wait_L := false;
 
-        // //Message(STRSUBSTNO('print /D:%1 %2',Printer_P,FilePath_P));
+        // //Message(StrSubstNo('print /D:%1 %2',Printer_P,FilePath_P));
 
         // WshShell_L.Run(StrSubstNo('print /D:%1 "%2"', Printer_P, FilePath_P), Mode_L, Wait_L);
         // Clear(WshShell_L);
@@ -5212,8 +5212,8 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     [Scope('OnPrem')]
     procedure RePrintLabel_SalesHeader(SalesHeader_PT: Record "Sales Header"; Preview_P: Boolean)
     // var
-    //     SalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
-    //     SalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+    //     TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+    //     TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
     begin
         Error('Funktion muss zunächst realisiert werden.');
     end;

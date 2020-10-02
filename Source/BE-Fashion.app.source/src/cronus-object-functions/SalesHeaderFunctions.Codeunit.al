@@ -579,7 +579,7 @@ codeunit 5079400 "Sales Header Functions"
     begin
         // beterna SKe 02.09.2019
         // Set "Ship-to Country/Region Code" #deprecated
-        // WITH SalesHeader_PT DO BEGIN
+        // WITH SalesHeader_PT do begin
         //  "Ship-to Country/Region Code" := Customer_PT."Country/Region Code"; // beterna YB 04.09.17
         // end;
     end;

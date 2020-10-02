@@ -855,7 +855,7 @@ page 5407553 "Job Queue Statistic"
         end;
         JobQueueEntriesChangecompan_LP.SetCompany("Company Name");
         JobQueueEntriesChangecompan_LP.SetRec(JobQueueEntry_LT);
-        JobQueueEntriesChangecompan_LP.RUN;
+        JobQueueEntriesChangecompan_LP.Run();
         */
         //... BEDAV CLI 29.08.16
 

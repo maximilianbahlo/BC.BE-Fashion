@@ -264,58 +264,58 @@ report 5079404 "Return Order Confirmation FN"
                     column(TypeInt; TypeInt)
                     {
                     }
-                    column(SalesLineNo; SalesLineNo)
+                    column(TempSalesLineNo; TempSalesLineNo)
                     {
                     }
-                    column(SalesLineLineNo; SalesLineLineNo)
+                    column(TempSalesLineLineNo; TempSalesLineLineNo)
                     {
                     }
-                    column(SalesLineLineAmt; SalesLine."Line Amount")
+                    column(TempSalesLineLineAmt; TempSalesLine."Line Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(Desc_SalesLine; "Sales Line".Description)
+                    column(Desc_TempSalesLine; "Sales Line".Description)
                     {
                     }
-                    column(No_SalesLine; ReportNo_G)
+                    column(No_TempSalesLine; ReportNo_G)
                     {
                     }
-                    column(Qty_SalesLine; "Sales Line".Quantity)
+                    column(Qty_TempSalesLine; "Sales Line".Quantity)
                     {
                     }
-                    column(UOM_SalesLine; "Sales Line"."Unit of Measure")
+                    column(UOM_TempSalesLine; "Sales Line"."Unit of Measure")
                     {
                     }
-                    column(UnitPrice_SalesLine; "Sales Line"."Unit Price")
+                    column(UnitPrice_TempSalesLine; "Sales Line"."Unit Price")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 2;
                     }
-                    column(LineDisc_SalesLine; "Sales Line"."Line Discount %")
+                    column(LineDisc_TempSalesLine; "Sales Line"."Line Discount %")
                     {
                     }
-                    column(AllowInvDisc_SalesLine; "Sales Line"."Allow Invoice Disc.")
+                    column(AllowInvDisc_TempSalesLine; "Sales Line"."Allow Invoice Disc.")
                     {
                         IncludeCaption = false;
                     }
-                    column(VATIdentifier_SalesLine; "Sales Line"."VAT Identifier")
+                    column(VATIdentifier_TempSalesLine; "Sales Line"."VAT Identifier")
                     {
                     }
-                    column(AllowInvDiscYesNo_SalesLine; Format("Sales Line"."Allow Invoice Disc."))
+                    column(AllowInvDiscYesNo_TempSalesLine; Format("Sales Line"."Allow Invoice Disc."))
                     {
                     }
-                    column(SalesLineInvDiscAmt; -SalesLine."Inv. Discount Amount")
-                    {
-                        AutoFormatExpression = "Sales Header"."Currency Code";
-                        AutoFormatType = 1;
-                    }
-                    column(SalesLineAmtAfterLineDisc; SalesLine."Line Amount" - SalesLine."Inv. Discount Amount")
+                    column(TempSalesLineInvDiscAmt; -TempSalesLine."Inv. Discount Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(SalesLineAmtExclVATAmount; SalesLine."Line Amount" - SalesLine."Inv. Discount Amount" + VATAmount)
+                    column(TempSalesLineAmtAfterLineDisc; TempSalesLine."Line Amount" - TempSalesLine."Inv. Discount Amount")
+                    {
+                        AutoFormatExpression = "Sales Header"."Currency Code";
+                        AutoFormatType = 1;
+                    }
+                    column(TempSalesLineAmtExclVATAmount; TempSalesLine."Line Amount" - TempSalesLine."Inv. Discount Amount" + VATAmount)
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
@@ -343,19 +343,19 @@ report 5079404 "Return Order Confirmation FN"
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(Desc_SalesLineCaption; "Sales Line".FieldCaption(Description))
+                    column(Desc_TempSalesLineCaption; "Sales Line".FieldCaption(Description))
                     {
                     }
-                    column(No_SalesLineCaption; "Sales Line".FieldCaption("No."))
+                    column(No_TempSalesLineCaption; "Sales Line".FieldCaption("No."))
                     {
                     }
-                    column(Qty_SalesLineCaption; "Sales Line".FieldCaption(Quantity))
+                    column(Qty_TempSalesLineCaption; "Sales Line".FieldCaption(Quantity))
                     {
                     }
-                    column(UOM_SalesLineCaption; "Sales Line".FieldCaption("Unit of Measure"))
+                    column(UOM_TempSalesLineCaption; "Sales Line".FieldCaption("Unit of Measure"))
                     {
                     }
-                    column(VATIdentifier_SalesLineCaption; "Sales Line".FieldCaption("VAT Identifier"))
+                    column(VATIdentifier_TempSalesLineCaption; "Sales Line".FieldCaption("VAT Identifier"))
                     {
                     }
                     column(UnitPriceCaption; UnitPriceCaptionLbl)
@@ -367,7 +367,7 @@ report 5079404 "Return Order Confirmation FN"
                     column(SubtotalCaption; SubtotalCaptionLbl)
                     {
                     }
-                    column(SalesLineInvDiscAmtCaptn; SalesLineInvDiscAmtCaptnLbl)
+                    column(TempSalesLineInvDiscAmtCaptn; TempSalesLineInvDiscAmtCaptnLbl)
                     {
                     }
                     column(TotalExclVATText; TotalExclVATText)
@@ -376,7 +376,7 @@ report 5079404 "Return Order Confirmation FN"
                     column(TotalInclVATText; TotalInclVATText)
                     {
                     }
-                    column(VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    column(VATAmtLineVATAmtText; TempVATAmountLine.VATAmountText())
                     {
                     }
                     column(VATDiscountAmountCaption; VATDiscountAmountCaptionLbl)
@@ -385,31 +385,31 @@ report 5079404 "Return Order Confirmation FN"
                     column(TotalText; TotalText)
                     {
                     }
-                    column(SalesLineLineDiscCaption; SalesLineLineDiscCaptionLbl)
+                    column(TempSalesLineLineDiscCaption; TempSalesLineLineDiscCaptionLbl)
                     {
                     }
                     column(PricesInclVAT_SalesHdr; "Sales Header"."Prices Including VAT")
                     {
                     }
-                    column(SizeRun_SalesLineCaption; SrLbl)
+                    column(SizeRun_TempSalesLineCaption; SrLbl)
                     {
                     }
-                    column(SizeRun_SalesLine; "Sales Line"."Size Run")
+                    column(SizeRun_TempSalesLine; "Sales Line"."Size Run")
                     {
                     }
-                    column(Size_SalesLineCaption; "Sales Line".FieldCaption(Size))
+                    column(Size_TempSalesLineCaption; "Sales Line".FieldCaption(Size))
                     {
                     }
-                    column(Size_SalesLine; "Sales Line".Size)
+                    column(Size_TempSalesLine; "Sales Line".Size)
                     {
                     }
-                    column(Colour_SalesLineCaption; ColourLbl)
+                    column(Colour_TempSalesLineCaption; ColourLbl)
                     {
                     }
-                    column(Colour_SalesLine; "Sales Line".Colour)
+                    column(Colour_TempSalesLine; "Sales Line".Colour)
                     {
                     }
-                    column(ColourDescription_SalesLine; "Sales Line"."Colour Description")
+                    column(ColourDescription_TempSalesLine; "Sales Line"."Colour Description")
                     {
                     }
                     column(Picture_Item; TempTenantMedia_GTT.Content)
@@ -498,18 +498,18 @@ report 5079404 "Return Order Confirmation FN"
                         InStream_L: InStream;
                     begin
                         if Number = 1 then
-                            SalesLine.Find('-')
+                            TempSalesLine.Find('-')
                         else
-                            SalesLine.Next();
-                        "Sales Line" := SalesLine;
+                            TempSalesLine.Next();
+                        "Sales Line" := TempSalesLine;
 
-                        if (SalesLine.Type = SalesLine.Type::"G/L Account") and (not ShowInternalInfo) then begin
-                            SalesLineNo := "Sales Line"."No.";
+                        if (TempSalesLine.Type = TempSalesLine.Type::"G/L Account") and (not ShowInternalInfo) then begin
+                            TempSalesLineNo := "Sales Line"."No.";
                             "Sales Line"."No." := '';
                         end;
 
                         TypeInt := "Sales Line".Type.AsInteger();
-                        SalesLineLineNo := "Sales Line"."Line No.";
+                        TempSalesLineLineNo := "Sales Line"."Line No.";
 
                         // FN TB 12.08.14 ...
                         Clear(TempBlob_GC);
@@ -542,7 +542,7 @@ report 5079404 "Return Order Confirmation FN"
 
                     trigger OnPostDataItem()
                     begin
-                        //SalesLine.DeleteAll(); FN TB 22.07.14, wird schon vor neuem befüllen gemacht
+                        //TempSalesLine.DeleteAll(); FN TB 22.07.14, wird schon vor neuem befüllen gemacht
                     end;
 
                     trigger OnPreDataItem()
@@ -552,16 +552,16 @@ report 5079404 "Return Order Confirmation FN"
                             CurrReport.Break();
                         // ... FN TB 22.07.14
 
-                        MoreLines := SalesLine.Find('+');
-                        while MoreLines and (SalesLine.Description = '') and (SalesLine."Description 2" = '') and
-                              (SalesLine."No." = '') and (SalesLine.Quantity = 0) and
-                              (SalesLine.Amount = 0)
+                        MoreLines := TempSalesLine.Find('+');
+                        while MoreLines and (TempSalesLine.Description = '') and (TempSalesLine."Description 2" = '') and
+                              (TempSalesLine."No." = '') and (TempSalesLine.Quantity = 0) and
+                              (TempSalesLine.Amount = 0)
                         do
-                            MoreLines := SalesLine.Next(-1) <> 0;
+                            MoreLines := TempSalesLine.Next(-1) <> 0;
                         if not MoreLines then
                             CurrReport.Break();
-                        SalesLine.SetRange("Line No.", 0, SalesLine."Line No.");
-                        SetRange(Number, 1, SalesLine.Count());
+                        TempSalesLine.SetRange("Line No.", 0, TempSalesLine."Line No.");
+                        SetRange(Number, 1, TempSalesLine.Count());
                     end;
                 }
                 dataitem("Print Matrix Loop"; "Integer")
@@ -600,7 +600,7 @@ report 5079404 "Return Order Confirmation FN"
                     column(MatrixLine_UnitPrice; TempPrintMatrixContainer_GTT.Price)
                     {
                     }
-                    column(MatrixLine_LineDiscountCaption; SalesLineLineDiscCaptionLbl)
+                    column(MatrixLine_LineDiscountCaption; TempSalesLineLineDiscCaptionLbl)
                     {
                     }
                     column(MatrixLine_LineDiscount; TempPrintMatrixContainer_GTT."Line Discount %")
@@ -899,7 +899,7 @@ report 5079404 "Return Order Confirmation FN"
                     column(MatrixLine_SubtotalCaption; SubtotalCaptionLbl)
                     {
                     }
-                    column(MatrixLine_SalesLineInvDiscAmtCaptn; SalesLineInvDiscAmtCaptnLbl)
+                    column(MatrixLine_TempSalesLineInvDiscAmtCaptn; TempSalesLineInvDiscAmtCaptnLbl)
                     {
                     }
                     column(MatrixLine_TotalExclVATText; TotalExclVATText)
@@ -908,7 +908,7 @@ report 5079404 "Return Order Confirmation FN"
                     column(MatrixLine_TotalInclVATText; TotalInclVATText)
                     {
                     }
-                    column(MatrixLine_VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    column(MatrixLine_VATAmtLineVATAmtText; TempVATAmountLine.VATAmountText())
                     {
                     }
                     column(MatrixLine_VATDiscountAmountCaption; VATDiscountAmountCaptionLbl)
@@ -952,7 +952,7 @@ report 5079404 "Return Order Confirmation FN"
                     dataitem("Print Matrix Entry Loop"; "Integer")
                     {
                         DataItemTableView = SORTING(Number);
-                        column(MatrixLine_Size_SalesLine; SalesLine.Size)
+                        column(MatrixLine_Size_TempSalesLine; TempSalesLine.Size)
                         {
                         }
                         dataitem(DimensionLoop3; "Integer")
@@ -1001,7 +1001,7 @@ report 5079404 "Return Order Confirmation FN"
                                 if not ShowInternalInfo then
                                     CurrReport.Break();
 
-                                DimSetEntry2.SetRange("Dimension Set ID", SalesLine."Dimension Set ID");
+                                DimSetEntry2.SetRange("Dimension Set ID", TempSalesLine."Dimension Set ID");
                             end;
                         }
                         dataitem("Sales Comment Line 3"; "Sales Comment Line")
@@ -1021,7 +1021,7 @@ report 5079404 "Return Order Confirmation FN"
                             begin
                                 // FN TB 22.07.14 ...
                                 if FirstCommentLine_G then begin
-                                    SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, SalesLine.Size);
+                                    SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, TempSalesLine.Size);
                                     FirstCommentLine_G := false;
                                 end else
                                     Clear(SizeFromComment_G);
@@ -1031,8 +1031,8 @@ report 5079404 "Return Order Confirmation FN"
                             trigger OnPreDataItem()
                             begin
                                 // FN TB 22.07.14 ...
-                                SetRange("No.", SalesLine."Document No.");
-                                SetRange("Document Line No.", SalesLine."Line No.");
+                                SetRange("No.", TempSalesLine."Document No.");
+                                SetRange("Document Line No.", TempSalesLine."Line No.");
 
                                 FirstCommentLine_G := true;
                                 // ... FN TB 22.07.14
@@ -1047,7 +1047,7 @@ report 5079404 "Return Order Confirmation FN"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            SalesLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempSalesLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
                             // ... FN TB 22.07.14
                         end;
@@ -1130,36 +1130,36 @@ report 5079404 "Return Order Confirmation FN"
                 dataitem(VATCounter; "Integer")
                 {
                     DataItemTableView = SORTING(Number);
-                    column(VATAmtLineVATBase; VATAmountLine."VAT Base")
+                    column(VATAmtLineVATBase; TempVATAmountLine."VAT Base")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATAmt; VATAmountLine."VAT Amount")
+                    column(VATAmtLineVATAmt; TempVATAmountLine."VAT Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineLineAmt; VATAmountLine."Line Amount")
+                    column(VATAmtLineLineAmt; TempVATAmountLine."Line Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineInvDiscBaseAmt; VATAmountLine."Inv. Disc. Base Amount")
+                    column(VATAmtLineInvDiscBaseAmt; TempVATAmountLine."Inv. Disc. Base Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineInvDiscAmt; VATAmountLine."Invoice Discount Amount")
+                    column(VATAmtLineInvDiscAmt; TempVATAmountLine."Invoice Discount Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATPercentage; VATAmountLine."VAT %")
+                    column(VATAmtLineVATPercentage; TempVATAmountLine."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
-                    column(VATAmtLineVATIdentifier; VATAmountLine."VAT Identifier")
+                    column(VATAmtLineVATIdentifier; TempVATAmountLine."VAT Identifier")
                     {
                     }
                     column(VATAmtSpecificationCaptn; VATAmtSpecificationCaptnLbl)
@@ -1195,14 +1195,14 @@ report 5079404 "Return Order Confirmation FN"
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
+                        TempVATAmountLine.GetLine(Number);
                     end;
 
                     trigger OnPreDataItem()
                     begin
                         if VATAmount = 0 then
                             CurrReport.Break();
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine.Count());
                     end;
                 }
                 dataitem(VATCounterLCY; "Integer")
@@ -1222,11 +1222,11 @@ report 5079404 "Return Order Confirmation FN"
                     {
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATPercentage2; VATAmountLine."VAT %")
+                    column(VATAmtLineVATPercentage2; TempVATAmountLine."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
-                    column(VATAmtLineVATIdentifier2; VATAmountLine."VAT Identifier")
+                    column(VATAmtLineVATIdentifier2; TempVATAmountLine."VAT Identifier")
                     {
                     }
                     column(VALTotalCaption; TotalCaptionLbl)
@@ -1247,25 +1247,25 @@ report 5079404 "Return Order Confirmation FN"
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
+                        TempVATAmountLine.GetLine(Number);
 
                         VALVATBaseLCY := Round(CurrExchRate.ExchangeAmtFCYToLCY(
                               "Sales Header"."Posting Date", "Sales Header"."Currency Code",
-                              VATAmountLine."VAT Base", "Sales Header"."Currency Factor"));
+                              TempVATAmountLine."VAT Base", "Sales Header"."Currency Factor"));
                         VALVATAmountLCY := Round(CurrExchRate.ExchangeAmtFCYToLCY(
                               "Sales Header"."Posting Date", "Sales Header"."Currency Code",
-                              VATAmountLine."VAT Amount", "Sales Header"."Currency Factor"));
+                              TempVATAmountLine."VAT Amount", "Sales Header"."Currency Factor"));
                     end;
 
                     trigger OnPreDataItem()
                     begin
                         if (not GLSetup."Print VAT specification in LCY") or
                            ("Sales Header"."Currency Code" = '') or
-                           (VATAmountLine.GetTotalVATAmount() = 0)
+                           (TempVATAmountLine.GetTotalVATAmount() = 0)
                         then
                             CurrReport.Break();
 
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine.Count());
 
                         if GLSetup."LCY Code" = '' then
                             VALSpecLCYHeader := VatAmountSpecificationLbl + LocalCurrencyLbl
@@ -1410,20 +1410,20 @@ report 5079404 "Return Order Confirmation FN"
                 // FN TB 22.07.14 ...
 
                 // aus OnAfterGetRecord vom CopyLoop geholt ...
-                Clear(SalesLine);
+                Clear(TempSalesLine);
                 Clear(SalesPost);
-                SalesLine.DeleteAll();
-                VATAmountLine.DeleteAll();
-                SalesPost.GetSalesLines("Sales Header", SalesLine, 0);
-                SalesLine.CalcVATAmountLines(0, "Sales Header", SalesLine, VATAmountLine);
-                SalesLine.UpdateVATOnLines(0, "Sales Header", SalesLine, VATAmountLine);
-                VATAmount := VATAmountLine.GetTotalVATAmount();
-                VATBaseAmount := VATAmountLine.GetTotalVATBase();
+                TempSalesLine.DeleteAll();
+                TempVATAmountLine.DeleteAll();
+                SalesPost.GetSalesLines("Sales Header", TempSalesLine, 0);
+                TempSalesLine.CalcVATAmountLines(0, "Sales Header", TempSalesLine, TempVATAmountLine);
+                TempSalesLine.UpdateVATOnLines(0, "Sales Header", TempSalesLine, TempVATAmountLine);
+                VATAmount := TempVATAmountLine.GetTotalVATAmount();
+                VATBaseAmount := TempVATAmountLine.GetTotalVATBase();
                 VATDiscountAmount :=
-                  VATAmountLine.GetTotalVATDiscount("Sales Header"."Currency Code", "Sales Header"."Prices Including VAT");
-                TotalAmountInclVAT := VATAmountLine.GetTotalAmountInclVAT();
-                TotalLineAmount_G := VATAmountLine.GetTotalLineAmount(false, ''); // FN TB 22.07.14
-                TotalInvDiscAmount_G := VATAmountLine.GetTotalInvDiscAmount(); // FN TB 22.07.14
+                  TempVATAmountLine.GetTotalVATDiscount("Sales Header"."Currency Code", "Sales Header"."Prices Including VAT");
+                TotalAmountInclVAT := TempVATAmountLine.GetTotalAmountInclVAT();
+                TotalLineAmount_G := TempVATAmountLine.GetTotalLineAmount(false, ''); // FN TB 22.07.14
+                TotalInvDiscAmount_G := TempVATAmountLine.GetTotalInvDiscAmount(); // FN TB 22.07.14
                 // ... aus OnAfterGetRecord
 
                 if PrintMatrix_G then begin
@@ -1614,8 +1614,8 @@ report 5079404 "Return Order Confirmation FN"
         CompanyInfo1: Record "Company Information";
         CompanyInfo2: Record "Company Information";
         CompanyInfo3: Record "Company Information";
-        VATAmountLine: Record "VAT Amount Line" temporary;
-        SalesLine: Record "Sales Line" temporary;
+        TempVATAmountLine: Record "VAT Amount Line" temporary;
+        TempSalesLine: Record "Sales Line" temporary;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
         RespCenter: Record "Responsibility Center";
@@ -1670,16 +1670,16 @@ report 5079404 "Return Order Confirmation FN"
         LocalCurrencyLbl: Label 'Local Currency';
         ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
         TypeInt: Integer;
-        SalesLineNo: Code[20];
-        SalesLineLineNo: Integer;
+        TempSalesLineNo: Code[20];
+        TempSalesLineLineNo: Integer;
         [InDataSet]
         LogInteractionEnable: Boolean;
         AmountCaptionLbl: Label 'Amount';
         UnitPriceCaptionLbl: Label 'Unit Price';
         SubtotalCaptionLbl: Label 'Subtotal';
-        SalesLineInvDiscAmtCaptnLbl: Label 'Invoice Discount Amount';
+        TempSalesLineInvDiscAmtCaptnLbl: Label 'Invoice Discount Amount';
         VATDiscountAmountCaptionLbl: Label 'Payment Discount on VAT';
-        SalesLineLineDiscCaptionLbl: Label 'Disc. %';
+        TempSalesLineLineDiscCaptionLbl: Label 'Disc. %';
         PhNoCaptionLbl: Label 'Phone No.';
         FaxNoCaptionLbl: Label 'Fax No.';
         VATRegNoCaptionLbl: Label 'VAT Reg. No.';

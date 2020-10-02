@@ -140,7 +140,7 @@ table 5079208 "Sizes Assigned"
     procedure CheckForSizeRunGroup(SizesAssigned_PT: Record "Sizes Assigned"; AlterationType_P: Option Insert,Modify,Delete)
     var
         SizeRunGroup_LT: Record "Size Run Group";
-        SizesAssignedTemp_LTT: Record "Sizes Assigned" temporary;
+        TempSizesAssigned_LTT: Record "Sizes Assigned" temporary;
         SizesRunsTotal_LT: Record "Size Runs Total";
         SizesAssigned_LT: Record "Sizes Assigned";
         Cnt_L: Integer;
@@ -150,9 +150,9 @@ table 5079208 "Sizes Assigned"
         SizesRunsTotal_LT.Get(SizesAssigned_PT."Size Run");
         if SizesRunsTotal_LT."Size Run Group" <> '' then begin
             SizeRunGroup_LT.Get(SizesRunsTotal_LT."Size Run Group");
-            SizeRunGroup_LT.CreateSizesAssignedComp(SizesAssignedTemp_LTT, SizesRunsTotal_LT.Code);
-            SizeRunGroup_LT.AlterSizesAssignedComp(SizesAssignedTemp_LTT, Rec, AlterationType_P);
-            SizeRunGroup_LT.CheckSizeRunGroup(SizeRunGroup_LT, SizesAssignedTemp_LTT);
+            SizeRunGroup_LT.CreateSizesAssignedComp(TempSizesAssigned_LTT, SizesRunsTotal_LT.Code);
+            SizeRunGroup_LT.AlterSizesAssignedComp(TempSizesAssigned_LTT, Rec, AlterationType_P);
+            SizeRunGroup_LT.CheckSizeRunGroup(SizeRunGroup_LT, TempSizesAssigned_LTT);
         end;
 
         //FN ROP 07.06.18...

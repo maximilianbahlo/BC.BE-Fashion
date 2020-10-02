@@ -869,7 +869,7 @@ table 5079331 "Sales Line Matrix"
                 SumMatrixLineRef_LTR.GetTable(SumMatrixLine_LT);
                 //FN ROP 12.06.18...
                 for FieldNo_L := SumMatrixLine_LT.FieldNo("Field 1") to SumMatrixLine_LT.FieldNo("Field 40") do begin
-                    //statt:FOR FieldNo_L := 401 TO 420 DO BEGIN
+                    //statt:FOR FieldNo_L := 401 TO 420 do begin
                     // ...FN ROP 12.06.18
                     SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.Field(FieldNo_L);
                     SumMatrixLineFieldRef_L.Value('');
@@ -911,7 +911,7 @@ table 5079331 "Sales Line Matrix"
                 xSizeLine_L := MatrixLine_LT."Size Line Line No.";
                 //FN ROP 12.06.18...
                 for FieldNo_L := SumMatrixLine_LT.FieldNo("Field 1") to SumMatrixLine_LT.FieldNo("Field 40") do begin
-                    //statt:FOR FieldNo_L := 401 TO 420 DO BEGIN
+                    //statt:FOR FieldNo_L := 401 TO 420 do begin
                     // ...FN ROP 12.06.18
                     SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.Field(FieldNo_L);
                     MatrixLineFieldRef_G := MatrixLineRef_GTR.Field(FieldNo_L);
@@ -1333,7 +1333,7 @@ table 5079331 "Sales Line Matrix"
 
                 //FN ROP 12.06.18...
                 for FieldNo_L := MatrixLine_LT.FieldNo("Field 1") to MatrixLine_LT.FieldNo("Field 40") do begin
-                    //statt:FOR FieldNo_L := 401 TO 420 DO BEGIN
+                    //statt:FOR FieldNo_L := 401 TO 420 do begin
                     // ...FN ROP 12.06.18
                     MatrixLineFieldRefSize_G := MatrixLineRef_GTR.Field(FieldNo_L);
                     Clear(Quantity_L);
@@ -1443,7 +1443,7 @@ table 5079331 "Sales Line Matrix"
         MatrixLineRef_GTR.GetTable(MatrixLine_PT);
         //FN ROP 12.06.18...
         for FieldNo_L := MatrixLine_LT.FieldNo("Field 1") to MatrixLine_LT.FieldNo("Field 40") do begin
-            //statt:FOR FieldNo_L := 401 TO 420 DO BEGIN
+            //statt:FOR FieldNo_L := 401 TO 420 do begin
             // ...FN ROP 12.06.18
             MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
             if Format(MatrixLineFieldRefSize_G.Value()) <> '' then begin
@@ -1539,7 +1539,7 @@ table 5079331 "Sales Line Matrix"
         MatrixLineRef_GTR.GetTable(MatrixLine_PT);
         //FN ROP 12.06.18...
         for FieldNo_L := MatrixLine_PT.FieldNo(MatrixLine_PT."Field 1") to MatrixLine_PT.FieldNo(MatrixLine_PT."Field 40") do begin
-            //statt:FOR FieldNo_L := MatrixLine_PT.FIELDNO(MatrixLine_PT."Field 1") TO MatrixLine_PT.FIELDNO(MatrixLine_PT."Field 20") DO BEGIN
+            //statt:FOR FieldNo_L := MatrixLine_PT.FieldNo(MatrixLine_PT."Field 1") TO MatrixLine_PT.FieldNo(MatrixLine_PT."Field 20") do begin
             // ...FN ROP 12.06.18
             SizeCode_L := '';
             MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
@@ -1716,7 +1716,7 @@ table 5079331 "Sales Line Matrix"
             LotSizeLineRef_LTR.GetTable(LotSizeLine_LT);
             //FN ROP 12.06.18...
             for i_L := LotSizeLine_LT.FieldNo("Field 1") to LotSizeLine_LT.FieldNo("Field 40") do begin
-                //statt:FOR i_L := LotSizeLine_LT.FIELDNO("Field 1") TO  LotSizeLine_LT.FIELDNO("Field 20") DO BEGIN
+                //statt:FOR i_L := LotSizeLine_LT.FieldNo("Field 1") TO  LotSizeLine_LT.FieldNo("Field 20") do begin
                 // ...FN ROP 12.06.18
                 SizeCode_L := '';
                 SizeQty_L := 0;
@@ -1738,7 +1738,7 @@ table 5079331 "Sales Line Matrix"
                             CheckThisSize := true;
                             //FN ROP 12.06.18...
                             i_L := LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 40") + 1;
-                            //statt:i_L := LotSizeLine_LT.FIELDNO(LotSizeLine_LT."Field 20") + 1;
+                            //statt:i_L := LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 20") + 1;
                             // ...FN ROP 12.06.18
                         end;
                     end;

@@ -124,7 +124,7 @@ codeunit 5232606 "Innercompany Posting Mgt."
         TransferLine_LT: Record "Transfer Line";
         TargetLocation_LT: Record Location;
         SourceLocation_LT: Record Location;
-        Location_LTT: Record Location temporary;
+        TempLocation_LTT: Record Location temporary;
         Item_LT: Record Item;
         PurchPost_LC: Codeunit "Purch.-Post";
         SalesPost_LC: Codeunit "Sales-Post";
@@ -157,15 +157,15 @@ codeunit 5232606 "Innercompany Posting Mgt."
         if Inbound_P then begin
             TargetLocation_LT.TestField("Buy-from Vendor No.");
             TargetLocation_LT.TestField("Sell-to Customer No.");
-            Location_LTT := TargetLocation_LT;
+            TempLocation_LTT := TargetLocation_LT;
         end else begin
             SourceLocation_LT.TestField("Buy-from Vendor No.");
             SourceLocation_LT.TestField("Sell-to Customer No.");
-            Location_LTT := SourceLocation_LT;
+            TempLocation_LTT := SourceLocation_LT;
             TransferHeader_PT.TestField("Return Reason Code");
         end;
 
-        CheckCustomerAndVendor(Location_LTT);
+        CheckCustomerAndVendor(TempLocation_LTT);
 
         if (TargetLocation_LT."Transfer with Invoice/Cr. Memo" or SourceLocation_LT."Transfer with Invoice/Cr. Memo") then begin
             TransferLine_LT.Reset();
@@ -182,7 +182,7 @@ codeunit 5232606 "Innercompany Posting Mgt."
 
                 PostAsInvoiceSalesHeader_LT.Insert(true);
 
-                PostAsInvoiceSalesHeader_LT.Validate("Sell-to Customer No.", Location_LTT."Sell-to Customer No.");
+                PostAsInvoiceSalesHeader_LT.Validate("Sell-to Customer No.", TempLocation_LTT."Sell-to Customer No.");
                 PostAsInvoiceSalesHeader_LT."Your Reference" := TransferHeader_PT."No.";
 
                 PostAsInvoiceSalesHeader_LT.Validate("Order Date", TransferHeader_PT."Posting Date");
@@ -217,7 +217,7 @@ codeunit 5232606 "Innercompany Posting Mgt."
                 PostAsInvoicePurchHeader_LT."Vendor Invoice No." := PostAsInvoiceSalesHeader_LT."No.";
                 PostAsInvoicePurchHeader_LT.Insert(true);
 
-                PostAsInvoicePurchHeader_LT.Validate("Buy-from Vendor No.", Location_LTT."Buy-from Vendor No.");
+                PostAsInvoicePurchHeader_LT.Validate("Buy-from Vendor No.", TempLocation_LTT."Buy-from Vendor No.");
                 PostAsInvoicePurchHeader_LT."Your Reference" := TransferHeader_PT."No.";
                 PostAsInvoicePurchHeader_LT.Validate("Order Date", TransferHeader_PT."Posting Date");
                 PostAsInvoicePurchHeader_LT.Validate("Posting Date", TransferHeader_PT."Posting Date");

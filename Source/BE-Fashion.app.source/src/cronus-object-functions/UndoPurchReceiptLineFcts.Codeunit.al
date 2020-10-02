@@ -68,12 +68,12 @@ codeunit 5138681 "Undo Purch. Receipt Line Fcts."
     [Scope('OnPrem')]
     procedure UpdateReceivedNotInvoicedOnWhseRecHeader(var PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
-        PurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
+        TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
     begin
         // beterna SKe 15.07.2019
         // Setzt "Received Not Invoiced" bei Storno der Einkauslieferzeile
-        GetCanceledWhseReceiveHeaders(PurchRcptLine_PT, PurchRcptHeader_LTT);
-        ModifyWhseReceiveHeaders(PurchRcptLine_PT, PurchRcptHeader_LTT);
+        GetCanceledWhseReceiveHeaders(PurchRcptLine_PT, TempPurchRcptHeader_LTT);
+        ModifyWhseReceiveHeaders(PurchRcptLine_PT, TempPurchRcptHeader_LTT);
     end;
 
     [Scope('OnPrem')]

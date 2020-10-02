@@ -7,7 +7,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
     //                   Commit nach Dateitransaktion
     // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)
     // BEDAV BL 23.12.2016 : Fkt. CheckINSLSRPTLine angepasst, Get() auf Customer ergänzt (#759)
-    // BEDAV BL 24.01.2017 : SalesHeader.Find() vor SalesPost.RUN
+    // BEDAV BL 24.01.2017 : SalesHeader.Find() vor SalesPost.Run()
     // BEDAV BL 27.02.2017 : Reklamationsgrund bei Reklamation in Zeilen füllen, Lagerort muss leer oder gleich Umlagerungslagerort sein
     // beterna BL 30.07.2018 : CreateItemJournalLine - Real. Brutto VK mitschreiben (#1031)
     //                         #1056 - Fehlermeldungen angepasst
@@ -29,7 +29,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
         INSLSRPTLine_LT: Record "IN SLSRPT Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
         EDISetup_LT: Record "EDI Setup";
-        INSLSRPTHeaderTemp_LT: Record "IN SLSRPT Header" temporary;
+        TempINSLSRPTHeader_LTT: Record "IN SLSRPT Header" temporary;
         FileManagement_LC: Codeunit "File Management";
         EDIMgt_LC: Codeunit "EDI Mgt.";
         DialogMgt_L: Codeunit "Dialog Mgt.";
@@ -128,9 +128,9 @@ codeunit 5079462 "IN SLSRPT Mgt."
                             INSLSRPTHeader_LT."No." := '';
                             INSLSRPTHeader_LT.Insert(true);
 
-                            INSLSRPTHeaderTemp_LT.Init();
-                            INSLSRPTHeaderTemp_LT.TransferFields(INSLSRPTHeader_LT);
-                            INSLSRPTHeaderTemp_LT.Insert();
+                            TempINSLSRPTHeader_LTT.Init();
+                            TempINSLSRPTHeader_LTT.TransferFields(INSLSRPTHeader_LT);
+                            TempINSLSRPTHeader_LTT.Insert();
 
                             NextLineNo_L := 10000;
 
@@ -239,7 +239,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
     var
         EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
         INSLSRPTLine_LT: Record "IN SLSRPT Line";
-        CheckedCustomer_LTT: Record Customer temporary;
+        TempCheckedCustomer_LTT: Record Customer temporary;
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         EDIMgt_LC: Codeunit "EDI Mgt.";
         ErrorText_L: Text;
@@ -278,14 +278,14 @@ codeunit 5079462 "IN SLSRPT Mgt."
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(INSLSRPTLine_LT.Count(), CheckLinesTxt);
 
-            CheckedCustomer_LTT.Reset();
-            CheckedCustomer_LTT.DeleteAll();
+            TempCheckedCustomer_LTT.Reset();
+            TempCheckedCustomer_LTT.DeleteAll();
 
             repeat
                 if not HideDialog_G then
                     DialogMgt_LC.UpdateDialog(0);
 
-                if not CheckINSLSRPTLine(INSLSPRTHeader_PT, INSLSRPTLine_LT, CheckedCustomer_LTT) and
+                if not CheckINSLSRPTLine(INSLSPRTHeader_PT, INSLSRPTLine_LT, TempCheckedCustomer_LTT) and
                    not HasAtLeastOneError_L
                 then begin
                     INSLSPRTHeader_PT."Has Error" := true;
@@ -658,7 +658,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDIPartner_LT.FieldCaption("SLSRPT Invoice Posting Date"));
                 /* statt:
                 INSLSRPTHeader_PT."Has Error" := TRUE;
-                INSLSRPTHeader_PT."Error Text" := STRSUBSTNO(Text006_L,EDIPartner_LT.FIELDCAPTION("SLSRPT Invoice Posting Date"));
+                INSLSRPTHeader_PT."Error Text" := StrSubstNo(Text006_L,EDIPartner_LT.FIELDCAPTION("SLSRPT Invoice Posting Date"));
                 exit(false);
                 */
                 // ... beterna BL 30.07.2018

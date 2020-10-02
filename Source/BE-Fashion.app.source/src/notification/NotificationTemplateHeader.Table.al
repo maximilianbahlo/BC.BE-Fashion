@@ -287,14 +287,13 @@ table 5232610 "Notification Template Header"
                     end;
             until NOTTempReceipassigned_LT.Next() = 0;
 
-        if MailCreated_L then begin
+        if MailCreated_L then
             if not SMTPMail_LC.Send() then
-                if GuiAllowed() then BEGIN
+                if GuiAllowed() then begin
                     SendResult_L := SMTPMail_LC.GetLastSendMailErrorText;
                     if SendResult_L <> '' then
                         Message(SendResult_L);
-                END;
-        end;
+                end;
     end;
 
     local procedure SetURL(var RecordLink_PT: Record "Record Link"; RecRef_P: RecordRef; PageNo_P: Integer)
@@ -324,9 +323,9 @@ table 5232610 "Notification Template Header"
 
 
         //!!  IF Status = Status::Error THEN
-        //!!    s := STRSUBSTNO(ErrorText1,Description) + lf + ErrorText2 + ' ' + GetErrorMessage
+        //!!    s := StrSubstNo(ErrorText1,Description) + lf + ErrorText2 + ' ' + GetErrorMessage
         //!!  ELSE
-        //!!    s := STRSUBSTNO(Text001,Description);
+        //!!    s := StrSubstNo(Text001,Description);
         s := NotificationText_P;
 
         DotNet_Encoding_LC.UTF8();

@@ -591,7 +591,7 @@ table 5079280 "Warehouse Receipt Line Matrix"
     end;
 
     var
-        PurchaseHeaderBuffer_GTT: Record "Purchase Header" temporary;
+        TempPurchaseHeaderBuffer_GTT: Record "Purchase Header" temporary;
 
     [Scope('OnPrem')]
     procedure ProcessInput(var WarehouseReceiptLineMatrix_PT: Record "Warehouse Receipt Line Matrix"; var Code_P: Code[20]; FieldNo_P: Integer)
@@ -612,28 +612,28 @@ table 5079280 "Warehouse Receipt Line Matrix"
         PurchaseHeader_LT: Record "Purchase Header";
         ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
     begin
-        PurchaseHeaderBuffer_GTT.Reset();
-        if PurchaseHeaderBuffer_GTT.Find('-') then
+        TempPurchaseHeaderBuffer_GTT.Reset();
+        if TempPurchaseHeaderBuffer_GTT.Find('-') then
             repeat
-                PurchaseHeader_LT.Get(PurchaseHeaderBuffer_GTT."Document Type", PurchaseHeaderBuffer_GTT."No.");
+                PurchaseHeader_LT.Get(TempPurchaseHeaderBuffer_GTT."Document Type", TempPurchaseHeaderBuffer_GTT."No.");
                 ReleasePurchDoc_LC.Run(PurchaseHeader_LT);
-            until PurchaseHeaderBuffer_GTT.Next() = 0;
+            until TempPurchaseHeaderBuffer_GTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
     procedure CheckInsertedLinesForDelete()
     var
         PurchaseLine_LT: Record "Purchase Line";
-        PurchaseLineBuffer_LTT: Record "Purchase Line" temporary;
+        TempPurchaseLineBuffer_LTT: Record "Purchase Line" temporary;
     begin
-        PurchaseLineBuffer_LTT.Reset();
-        if PurchaseLineBuffer_LTT.Find('-') then
+        TempPurchaseLineBuffer_LTT.Reset();
+        if TempPurchaseLineBuffer_LTT.Find('-') then
             repeat
-                if PurchaseLine_LT.Get(PurchaseLineBuffer_LTT."Document Type", PurchaseLineBuffer_LTT."Document No.", PurchaseLineBuffer_LTT."Line No.")
+                if PurchaseLine_LT.Get(TempPurchaseLineBuffer_LTT."Document Type", TempPurchaseLineBuffer_LTT."Document No.", TempPurchaseLineBuffer_LTT."Line No.")
                   and (PurchaseLine_LT.Quantity = 0)
                 then
                     PurchaseLine_LT.Delete(true)
-            until PurchaseLineBuffer_LTT.Next() = 0;
+            until TempPurchaseLineBuffer_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]

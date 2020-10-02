@@ -501,8 +501,8 @@ table 5407691 "Receipt Difference Buffer"
         PurchaseLine_LT: Record "Purchase Line";
         PurchInvLine_LT: Record "Purch. Inv. Line";
         GeneralPostingSetup_LT: Record "General Posting Setup";
-        RcptDiffBuffer_LTT: Record "Receipt Difference Buffer" temporary;
-        PurchInvHeader_LTT: Record "Purch. Inv. Header" temporary;
+        TempRcptDiffBuffer_LTT: Record "Receipt Difference Buffer" temporary;
+        TempPurchInvHeader_LTT: Record "Purch. Inv. Header" temporary;
         PurchInvHeader_LT: Record "Purch. Inv. Header";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         FilterTokens_LC: Codeunit "Filter Tokens";
@@ -523,36 +523,36 @@ table 5407691 "Receipt Difference Buffer"
         EnterCreditMemoPostingDateTxt: Label 'Please enter the Credit Memo Posting Date:';
         PostingDateInvalidErr: Label 'Posting Date %1 is invalid.', Comment = '%1';
     begin
-        RcptDiffBuffer_LTT.Reset();
-        RcptDiffBuffer_LTT.DeleteAll();
-        RcptDiffBuffer_LTT.Copy(RcptDiffBuffer_PT, true);
+        TempRcptDiffBuffer_LTT.Reset();
+        TempRcptDiffBuffer_LTT.DeleteAll();
+        TempRcptDiffBuffer_LTT.Copy(RcptDiffBuffer_PT, true);
 
-        RcptDiffBuffer_LTT.Reset();
-        RcptDiffBuffer_LTT.SetCurrentKey("Buy-From Vendor No.", "Pay-To Vendor No.");
-        RcptDiffBuffer_LTT.SetRange("Create Cr. Memo", true);
-        RcptDiffBuffer_LTT.SetFilter("Item No.", '<>%1', '');
-        if RcptDiffBuffer_LTT.FindSet() then
+        TempRcptDiffBuffer_LTT.Reset();
+        TempRcptDiffBuffer_LTT.SetCurrentKey("Buy-From Vendor No.", "Pay-To Vendor No.");
+        TempRcptDiffBuffer_LTT.SetRange("Create Cr. Memo", true);
+        TempRcptDiffBuffer_LTT.SetFilter("Item No.", '<>%1', '');
+        if TempRcptDiffBuffer_LTT.FindSet() then
             repeat
                 PurchInvLine_LT.Reset();
                 PurchInvLine_LT.SetCurrentKey("Order No.", "No.", "Variant Code", Type);
-                PurchInvLine_LT.SetRange("Order No.", RcptDiffBuffer_LTT."Order No.");
+                PurchInvLine_LT.SetRange("Order No.", TempRcptDiffBuffer_LTT."Order No.");
                 PurchInvLine_LT.SetRange(Type, PurchInvLine_LT.Type::Item);
-                PurchInvLine_LT.SetFilter("No.", RcptDiffBuffer_LTT."Item No.");
-                PurchInvLine_LT.SetFilter("Variant Code", RcptDiffBuffer_LTT."Variant Code");
+                PurchInvLine_LT.SetFilter("No.", TempRcptDiffBuffer_LTT."Item No.");
+                PurchInvLine_LT.SetFilter("Variant Code", TempRcptDiffBuffer_LTT."Variant Code");
                 if PurchInvLine_LT.FindFirst() then begin
-                    if not PurchInvHeader_LTT.Get(PurchInvLine_LT."Document No.") then begin
+                    if not TempPurchInvHeader_LTT.Get(PurchInvLine_LT."Document No.") then begin
                         PurchInvHeader_LT.Get(PurchInvLine_LT."Document No.");
-                        PurchInvHeader_LTT.Init();
-                        PurchInvHeader_LTT := PurchInvHeader_LT;
-                        PurchInvHeader_LTT.Insert();
+                        TempPurchInvHeader_LTT.Init();
+                        TempPurchInvHeader_LTT := PurchInvHeader_LT;
+                        TempPurchInvHeader_LTT.Insert();
                     end;
 
-                    RcptDiffBuffer_PT.Get(RcptDiffBuffer_LTT."Entry No.");
-                    RcptDiffBuffer_PT."Currency Code" := PurchInvHeader_LTT."Currency Code";
-                    RcptDiffBuffer_PT."Currency Factor" := PurchInvHeader_LTT."Currency Factor";
+                    RcptDiffBuffer_PT.Get(TempRcptDiffBuffer_LTT."Entry No.");
+                    RcptDiffBuffer_PT."Currency Code" := TempPurchInvHeader_LTT."Currency Code";
+                    RcptDiffBuffer_PT."Currency Factor" := TempPurchInvHeader_LTT."Currency Factor";
                     RcptDiffBuffer_PT.Modify();
                 end;
-            until RcptDiffBuffer_LTT.Next() = 0;
+            until TempRcptDiffBuffer_LTT.Next() = 0;
 
         AssignedDocString_L := InputDialog(EnterCreditMemoPostingDateTxt);
 
@@ -642,22 +642,22 @@ table 5407691 "Receipt Difference Buffer"
                     end;
 
                     if xOrderNo_L <> RcptDiffBuffer_PT."Order No." then begin
-                        RcptDiffBuffer_LTT.Reset();
-                        RcptDiffBuffer_LTT.CopyFilters(RcptDiffBuffer_PT);
-                        RcptDiffBuffer_LTT.SetRange("Order No.", RcptDiffBuffer_PT."Order No.");
-                        if RcptDiffBuffer_LTT.Find('-') then
+                        TempRcptDiffBuffer_LTT.Reset();
+                        TempRcptDiffBuffer_LTT.CopyFilters(RcptDiffBuffer_PT);
+                        TempRcptDiffBuffer_LTT.SetRange("Order No.", RcptDiffBuffer_PT."Order No.");
+                        if TempRcptDiffBuffer_LTT.Find('-') then
                             repeat
                                 // Rechnungszeile holen
-                                // TotalAmount_L += Round(-RcptDiffBuffer_LTT."Total Amount"); //ML THK 30.08.12
+                                // TotalAmount_L += Round(-TempRcptDiffBuffer_LTT."Total Amount"); //ML THK 30.08.12
 
                                 RcptDifferences_LT.LockTable();
-                                RcptDifferences_LT.Get(RcptDiffBuffer_LTT."Diff. Entry No.");
+                                RcptDifferences_LT.Get(TempRcptDiffBuffer_LTT."Diff. Entry No.");
                                 RcptDifferences_LT."Purch. Credit Memo Created" := true;
                                 RcptDifferences_LT."Purch. Credit Memo No." := PurchaseHeader_LT."No.";
 
                                 RcptDifferences_LT.Finished := true;
                                 RcptDifferences_LT.Modify();
-                            until RcptDiffBuffer_LTT.Next() = 0;
+                            until TempRcptDiffBuffer_LTT.Next() = 0;
                     end;
 
                     PurchaseLine_LT.Validate(Quantity, -RcptDiffBuffer_PT."Total Difference");

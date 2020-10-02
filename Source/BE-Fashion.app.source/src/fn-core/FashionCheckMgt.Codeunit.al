@@ -258,8 +258,8 @@ codeunit 5079310 "Fashion Check Mgt."
                     Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
             /*
             RecRefToDelete_PTR.Name() = LotLine_LT.TABLENAME : BEGIN
-              IF FindTransactions(FORMAT(RecRefToDelete_PTR.Field(LotLine_LT.FIELDNO("Item No."))),'',
-                 Format(RecRefToDelete_PTR.Field(LotLine_LT.FIELDNO("Lot Code"))),'','','',
+              IF FindTransactions(FORMAT(RecRefToDelete_PTR.Field(LotLine_LT.FieldNo("Item No."))),'',
+                 Format(RecRefToDelete_PTR.Field(LotLine_LT.FieldNo("Lot Code"))),'','','',
                  ErrorMessageTableCaption_L)
               THEN
                 Error(Text001_L,RecRefToDelete_PTR.Caption(),RecRefToDelete_PTR.GetPosition(),ErrorMessageTableCaption_L);
@@ -695,8 +695,8 @@ codeunit 5079310 "Fashion Check Mgt."
                     Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
         /*
         RecRefToModify_PTR.NAME = LotLine_LT.TABLENAME : BEGIN
-          IF FindTransactions(FORMAT(RecRefToModify_PTR.Field(LotLine_LT.FIELDNO("Item No."))),'',
-             Format(RecRefToModify_PTR.Field(LotLine_LT.FIELDNO("Lot Code"))),'','','',
+          IF FindTransactions(FORMAT(RecRefToModify_PTR.Field(LotLine_LT.FieldNo("Item No."))),'',
+             Format(RecRefToModify_PTR.Field(LotLine_LT.FieldNo("Lot Code"))),'','','',
              ErrorMessageTableCaption_L)
           THEN
             Error(Text001_L,RecRefToModify_PTR.CAPTION,RecRefToModify_PTR.GetPosition(),ErrorMessageTableCaption_L);

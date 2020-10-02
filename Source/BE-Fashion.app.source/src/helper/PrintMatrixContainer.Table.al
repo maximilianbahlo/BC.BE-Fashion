@@ -1682,7 +1682,7 @@ table 5079403 "Print Matrix Container"
         for LoopCounter_L := PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 1") to
                             //FN ROP 07.06.18...
                             PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 40")
-        //statt:PrintMatrixContainer_PT.FIELDNO(PrintMatrixContainer_PT."Size 20")
+        //statt:PrintMatrixContainer_PT.FieldNo(PrintMatrixContainer_PT."Size 20")
         // ...FN ROP 07.06.18
         do begin
             SizeCount_L := SizeCount_L + 1;

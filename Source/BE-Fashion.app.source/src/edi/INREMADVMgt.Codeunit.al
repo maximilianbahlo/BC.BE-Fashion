@@ -13,7 +13,7 @@ codeunit 5138652 "IN REMADV Mgt."
         INREMADVLine_LT: Record "IN REMADV Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
         EDISetup_LT: Record "EDI Setup";
-        INREMADVHeaderTemp_LTT: Record "IN REMADV Header" temporary;
+        TempINREMADVHeader_LTT: Record "IN REMADV Header" temporary;
         FileManagement_LC: Codeunit "File Management";
         EDIMgt_LC: Codeunit "EDI Mgt.";
         ConstSeparator_L: Text[1];
@@ -96,9 +96,9 @@ codeunit 5138652 "IN REMADV Mgt."
                             INREMADVHeader_LT.TransferFields(INREMADVHeaderBuffer_LT);
                             INREMADVHeader_LT.Insert(true);
 
-                            INREMADVHeaderTemp_LTT.Init();
-                            INREMADVHeaderTemp_LTT.TransferFields(INREMADVHeader_LT);
-                            INREMADVHeaderTemp_LTT.Insert();
+                            TempINREMADVHeader_LTT.Init();
+                            TempINREMADVHeader_LTT.TransferFields(INREMADVHeader_LT);
+                            TempINREMADVHeader_LTT.Insert();
 
                             NextLineNo_L := 10000;
 
@@ -184,12 +184,12 @@ codeunit 5138652 "IN REMADV Mgt."
         end;
 
 
-        INREMADVHeaderTemp_LTT.Reset();
-        if INREMADVHeaderTemp_LTT.Find('-') then
+        TempINREMADVHeader_LTT.Reset();
+        if TempINREMADVHeader_LTT.Find('-') then
             repeat
-                INREMADVHeader_LT.Get(INREMADVHeaderTemp_LTT."No.");
+                INREMADVHeader_LT.Get(TempINREMADVHeader_LTT."No.");
                 CheckINREMADV(INREMADVHeader_LT);
-            until INREMADVHeaderTemp_LTT.Next() = 0;
+            until TempINREMADVHeader_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]

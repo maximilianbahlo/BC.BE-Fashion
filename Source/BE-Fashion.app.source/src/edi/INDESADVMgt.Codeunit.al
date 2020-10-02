@@ -22,11 +22,11 @@ codeunit 5079467 "IN DESADV Mgt."
         INDESADVHeader_LT: Record "IN DESADV Header";
         INDESADVLine_LT: Record "IN DESADV Line";
         INDESADVHeaderBuffer_LT: Record "IN DESADV Header";
-        INDESADVHeaderTemp_LT: Record "IN DESADV Header" temporary;
+        TempINDESADVHeader_LTT: Record "IN DESADV Header" temporary;
         INDESADVLineSearch_LT: Record "IN DESADV Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
         EDISetup_LT: Record "EDI Setup";
-        VERPACLine_LTT: Record "VERPAC Line" temporary;
+        TempVERPACLine_LTT: Record "VERPAC Line" temporary;
         VERPACLine_LT: Record "VERPAC Line";
         EDIMgt_LC: Codeunit "EDI Mgt.";
         FileManagement_LC: Codeunit "File Management";
@@ -120,27 +120,27 @@ codeunit 5079467 "IN DESADV Mgt."
                         end;
                     ConstKeyVerpac_L:
                         begin
-                            VERPACLine_LTT.Init();
-                            VERPACLine_LTT."Record Key" := 'VERPAC';
-                            VERPACLine_LTT."Document No." := INDESADVHeaderTemp_LT."No.";
-                            VERPACLine_LTT."Hierarchical ID No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT."No. of packages per hierarchy" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT."Packing Type" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT."Total Net Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT."Total Gross Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT."Measuring Unit Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT.Length := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT.Width := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT.Height := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT."Measuring Unit of Dimensions" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT."Label Indicator Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT."First ID NVE" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
-                            VERPACLine_LTT."Last ID NVE" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT.Init();
+                            TempVERPACLine_LTT."Record Key" := 'VERPAC';
+                            TempVERPACLine_LTT."Document No." := TempINDESADVHeader_LTT."No.";
+                            TempVERPACLine_LTT."Hierarchical ID No." := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."No. of packages per hierarchy" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Packing Type" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Total Net Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Total Gross Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Measuring Unit Weight" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT.Length := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT.Width := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT.Height := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Measuring Unit of Dimensions" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Label Indicator Code" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."First ID NVE" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
+                            TempVERPACLine_LTT."Last ID NVE" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
 
                             VerpacLineNo_L := VerpacLineNo_L + 10000;
-                            VERPACLine_LTT."Line No." := VerpacLineNo_L;
+                            TempVERPACLine_LTT."Line No." := VerpacLineNo_L;
 
-                            VERPACLine_LTT.Insert();
+                            TempVERPACLine_LTT.Insert();
 
                             CreateVerpacLine_L := true;
 
@@ -178,11 +178,11 @@ codeunit 5079467 "IN DESADV Mgt."
                             INDESADVLine_LT.EPC := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
                             INDESADVLine_LT.EK := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
 
-                            INDESADVHeaderTemp_LT.Reset();
-                            INDESADVHeaderTemp_LT.SetCurrentKey("GLN Vendor (internal)", "Delivery Receipt No. (int.)");
-                            INDESADVHeaderTemp_LT.SetRange("GLN Vendor (internal)", INDESADVLine_LT."GLN Vendor");
-                            INDESADVHeaderTemp_LT.SetRange("Delivery Receipt No. (int.)", INDESADVLine_LT."Delivery Receipt No.");
-                            if not INDESADVHeaderTemp_LT.FindFirst() then begin
+                            TempINDESADVHeader_LTT.Reset();
+                            TempINDESADVHeader_LTT.SetCurrentKey("GLN Vendor (internal)", "Delivery Receipt No. (int.)");
+                            TempINDESADVHeader_LTT.SetRange("GLN Vendor (internal)", INDESADVLine_LT."GLN Vendor");
+                            TempINDESADVHeader_LTT.SetRange("Delivery Receipt No. (int.)", INDESADVLine_LT."Delivery Receipt No.");
+                            if not TempINDESADVHeader_LTT.FindFirst() then begin
                                 INDESADVHeader_LT.Init();
                                 INDESADVHeader_LT.TransferFields(INDESADVHeaderBuffer_LT);
                                 INDESADVHeader_LT."No." := '';
@@ -190,13 +190,13 @@ codeunit 5079467 "IN DESADV Mgt."
                                 INDESADVHeader_LT."Delivery Receipt No. (int.)" := INDESADVLine_LT."Delivery Receipt No.";
                                 INDESADVHeader_LT.Insert(true);
 
-                                INDESADVHeaderTemp_LT.Init();
-                                INDESADVHeaderTemp_LT.TransferFields(INDESADVHeader_LT);
-                                INDESADVHeaderTemp_LT.Insert();
+                                TempINDESADVHeader_LTT.Init();
+                                TempINDESADVHeader_LTT.TransferFields(INDESADVHeader_LT);
+                                TempINDESADVHeader_LTT.Insert();
 
                                 NextLineNo_L := 10000;
                             end else begin
-                                INDESADVHeader_LT.Get(INDESADVHeaderTemp_LT."No.");
+                                INDESADVHeader_LT.Get(TempINDESADVHeader_LTT."No.");
                                 INDESADVLineSearch_LT.Reset();
                                 INDESADVLineSearch_LT.SetRange("Document No.", INDESADVHeader_LT."No.");
                                 INDESADVLineSearch_LT.LockTable();
@@ -208,7 +208,7 @@ codeunit 5079467 "IN DESADV Mgt."
 
                             INDESADVLine_LT."Document No." := INDESADVHeader_LT."No.";
                             INDESADVLine_LT."Line No." := NextLineNo_L;
-                            INDESADVLine_LT."VERPAC Line No." := VERPACLine_LTT."Line No.";
+                            INDESADVLine_LT."VERPAC Line No." := TempVERPACLine_LTT."Line No.";
                             NextLineNo_L := NextLineNo_L + 10000;
 
                             INDESADVLine_LT."Origin EAN" := INDESADVLine_LT.EAN;
@@ -217,8 +217,8 @@ codeunit 5079467 "IN DESADV Mgt."
 
                             if CreateVerpacLine_L then begin
                                 VERPACLine_LT.Init();
-                                VERPACLine_LTT."Document No." := INDESADVHeaderTemp_LT."No.";
-                                VERPACLine_LT.TransferFields(VERPACLine_LTT);
+                                TempVERPACLine_LTT."Document No." := TempINDESADVHeader_LTT."No.";
+                                VERPACLine_LT.TransferFields(TempVERPACLine_LTT);
                                 VERPACLine_LT.Insert();
                                 CreateVerpacLine_L := false;
                             end;
@@ -256,7 +256,7 @@ codeunit 5079467 "IN DESADV Mgt."
 
         Commit();
 
-        BatchProcessInDESADV(INDESADVHeaderTemp_LT, true);
+        BatchProcessInDESADV(TempINDESADVHeader_LTT, true);
     end;
 
     [Scope('OnPrem')]
@@ -629,7 +629,7 @@ codeunit 5079467 "IN DESADV Mgt."
     [Scope('OnPrem')]
     procedure ProcessInDESADV(var INDESADVHeader_PT: Record "IN DESADV Header"; FileImport_P: Boolean): Boolean
     var
-        INDESADVLine_LTT: Record "IN DESADV Line" temporary;
+        TempINDESADVLine_LTT: Record "IN DESADV Line" temporary;
         EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
         ErrorInCheckingProcessMsg: Label 'IN DESADV Document %1 could not be processed, because there are error in checking process.', Comment = '%1';
         NoProcessOnFileImportMsg: Label 'No Process on File Import.';
@@ -658,14 +658,14 @@ codeunit 5079467 "IN DESADV Mgt."
             Error(WHSReceiptDocumentHasBeenCreatedErr, INDESADVHeader_PT."No.");
 
         //Kompremieren der IN DESADV Zeilen
-        CompressInDESADVLine(INDESADVHeader_PT, INDESADVLine_LTT);
+        CompressInDESADVLine(INDESADVHeader_PT, TempINDESADVLine_LTT);
 
         //Verarbeite für EK-Bestellung
-        if not ProcessInDESADVforPurchaseOrder(INDESADVHeader_PT, INDESADVLine_LTT, true) then
+        if not ProcessInDESADVforPurchaseOrder(INDESADVHeader_PT, TempINDESADVLine_LTT, true) then
             exit(false);
 
         //Verarbeite Für WE-Erstellung
-        ProcessInDESADVforWhseReceipt(INDESADVHeader_PT, INDESADVLine_LTT);
+        ProcessInDESADVforWhseReceipt(INDESADVHeader_PT, TempINDESADVLine_LTT);
 
         INDESADVHeader_PT."Document created" := true;
         INDESADVHeader_PT."Document Creation Date" := WorkDate();
@@ -723,7 +723,7 @@ codeunit 5079467 "IN DESADV Mgt."
     [Scope('OnPrem')]
     procedure StartManualProcessInDESADVforPurchaseOrder(var INDESADVHeader_PT: Record "IN DESADV Header"): Boolean
     var
-        INDESADVLine_LTT: Record "IN DESADV Line" temporary;
+        TempINDESADVLine_LTT: Record "IN DESADV Line" temporary;
     begin
         //Manuelle Verarbeitung einer IN DESADV zum finden der EK-Bestellzeilen
         if not CheckINDESADV(INDESADVHeader_PT) then
@@ -732,9 +732,9 @@ codeunit 5079467 "IN DESADV Mgt."
         INDESADVHeader_PT.TestField("Document created", false);
 
         //Kompremieren der IN DESADV Zeilen
-        CompressInDESADVLine(INDESADVHeader_PT, INDESADVLine_LTT);
+        CompressInDESADVLine(INDESADVHeader_PT, TempINDESADVLine_LTT);
 
-        if ProcessInDESADVforPurchaseOrder(INDESADVHeader_PT, INDESADVLine_LTT, false) then
+        if ProcessInDESADVforPurchaseOrder(INDESADVHeader_PT, TempINDESADVLine_LTT, false) then
             exit(CheckINDESADV(INDESADVHeader_PT));
 
         exit(false);
@@ -1088,7 +1088,7 @@ codeunit 5079467 "IN DESADV Mgt."
     [Scope('OnPrem')]
     procedure CreateWhseReceipts(var INDESADVHeader_PT: Record "IN DESADV Header"; var INDESADVLine_PT: Record "IN DESADV Line")
     var
-        INDESADVLine_LTT: Record "IN DESADV Line" temporary;
+        TempINDESADVLine_LTT: Record "IN DESADV Line" temporary;
         WhseRqst_LT: Record "Warehouse Request";
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         GetSourceDocuments_LR: Report "Get Source Documents";
@@ -1101,7 +1101,7 @@ codeunit 5079467 "IN DESADV Mgt."
         if INDESADVLine_PT.FindSet() then
             repeat
                 //Ein WE-Kopf pro Lagerort + Lieferschein anlegen
-                if INDESADVLine_LTT."Location Code (internal)" <> INDESADVLine_PT."Location Code (internal)" then begin
+                if TempINDESADVLine_LTT."Location Code (internal)" <> INDESADVLine_PT."Location Code (internal)" then begin
                     Clear(GetSourceDocuments_LR);
 
                     //Suchen des Whse. Requests....
@@ -1146,10 +1146,10 @@ codeunit 5079467 "IN DESADV Mgt."
 
                     // WarehouseReceiptHeader_LT.Modify();
 
-                    // Clear(INDESADVLine_LTT);
-                    // INDESADVLine_LTT.Init();
-                    // INDESADVLine_LTT.TransferFields(INDESADVLine_PT);
-                    // INDESADVLine_LTT.Insert();
+                    // Clear(TempINDESADVLine_LTT);
+                    // TempINDESADVLine_LTT.Init();
+                    // TempINDESADVLine_LTT.TransferFields(INDESADVLine_PT);
+                    // TempINDESADVLine_LTT.Insert();
                 end;
 
                 //Erstellung der WE-Zeilen

@@ -208,15 +208,15 @@ page 5407767 "OUT SLSRPT Entry List"
     [Scope('OnPrem')]
     procedure CalcEdiExportSlsrptLines(var EDIExportHeader_PT: Record "EDI Export Header")
     var
-        OUTSLSRPTEntry_LTT: Record "EDI Export Entry" temporary;
+        TempOUTSLSRPTEntry_LTT: Record "EDI Export Entry" temporary;
         OUTSLSRPTMgt_LC: Codeunit "OUT SLSRPT Mgt.";
     begin
-        OUTSLSRPTEntry_LTT.Reset();
+        TempOUTSLSRPTEntry_LTT.Reset();
 
         Clear(OUTSLSRPTMgt_LC);
-        OUTSLSRPTEntry_LTT.Copy(Rec, true);
-        CurrPage.SetSelectionFilter(OUTSLSRPTEntry_LTT);
-        // !! OUTSLSRPTMgt_LC.CreateEdiExportSlsrptLine(EDIExportHeader_PT,OUTSLSRPTEntry_LTT);
+        TempOUTSLSRPTEntry_LTT.Copy(Rec, true);
+        CurrPage.SetSelectionFilter(TempOUTSLSRPTEntry_LTT);
+        // !! OUTSLSRPTMgt_LC.CreateEdiExportSlsrptLine(EDIExportHeader_PT,TempOUTSLSRPTEntry_LTT);
     end;
 
     [Scope('OnPrem')]

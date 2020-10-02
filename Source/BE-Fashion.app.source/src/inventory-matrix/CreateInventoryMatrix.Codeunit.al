@@ -1051,7 +1051,7 @@ codeunit 5079330 "Create Inventory Matrix"
                 for i_L := InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 1") to
                             //FN ROP 12.06.18...
                             InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 40") do begin
-                    //statt:InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Field 20") DO
+                    //statt:InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 20") DO
                     // ...FN ROP 12.06.18
                     Count_L := Count_L + 1;
                     Item_LT.Get(InventoryMatrix_PT."Item No.");
@@ -1147,7 +1147,7 @@ codeunit 5079330 "Create Inventory Matrix"
         for i_L := InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 1") to
                     //FN ROP 12.06.18...
                     InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 40") do begin
-            //statt:InventoryMatrix_PT.FIELDNO(InventoryMatrix_PT."Field 20") DO
+            //statt:InventoryMatrix_PT.FieldNo(InventoryMatrix_PT."Field 20") DO
             // ...FN ROP 12.06.18
             Count_L := Count_L + 1;
             FieldRef_L := RecRef_L.Field(InventoryMatrix_PT.FieldNo("Field 1") + Count_L - 1);

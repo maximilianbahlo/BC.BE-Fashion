@@ -10,7 +10,7 @@ codeunit 5079393 "Substitute Order Mgt."
     [Scope('OnPrem')]
     procedure CreateSubstOrderFromReturnOrd(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; HideDialog_P: Boolean)
     var
-        SalesHeaderCreated_LTT: Record "Sales Header" temporary;
+        TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
         NewSalesHeader_LT: Record "Sales Header";
         NewSalesLine_LT: Record "Sales Line";
         ReleaseSalesDoc_LC: Codeunit "Release Sales Document";
@@ -36,11 +36,11 @@ codeunit 5079393 "Substitute Order Mgt."
                 Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
                 CreateSalesOrderHeader(SalesHeader_PT, NewSalesHeader_LT);
 
-                if not SalesHeaderCreated_LTT.Get(NewSalesHeader_LT."Document Type", NewSalesHeader_LT."No.") then begin
-                    SalesHeaderCreated_LTT.Init();
-                    SalesHeaderCreated_LTT."Document Type" := NewSalesHeader_LT."Document Type";
-                    SalesHeaderCreated_LTT."No." := NewSalesHeader_LT."No.";
-                    SalesHeaderCreated_LTT.Insert();
+                if not TempSalesHeaderCreated_LTT.Get(NewSalesHeader_LT."Document Type", NewSalesHeader_LT."No.") then begin
+                    TempSalesHeaderCreated_LTT.Init();
+                    TempSalesHeaderCreated_LTT."Document Type" := NewSalesHeader_LT."Document Type";
+                    TempSalesHeaderCreated_LTT."No." := NewSalesHeader_LT."No.";
+                    TempSalesHeaderCreated_LTT.Insert();
                     NoOfSalesOrderCreated_L := NoOfSalesOrderCreated_L + 1;
                 end;
 
@@ -54,14 +54,14 @@ codeunit 5079393 "Substitute Order Mgt."
             until SalesLine_PT.Next() = 0;
             Window_L.Close();
 
-            SalesHeaderCreated_LTT.Reset();
-            if SalesHeaderCreated_LTT.Find('-') then begin
+            TempSalesHeaderCreated_LTT.Reset();
+            if TempSalesHeaderCreated_LTT.Find('-') then begin
                 repeat
                     NewSalesHeader_LT.Reset();
-                    NewSalesHeader_LT.Get(SalesHeaderCreated_LTT."Document Type", SalesHeaderCreated_LTT."No.");
+                    NewSalesHeader_LT.Get(TempSalesHeaderCreated_LTT."Document Type", TempSalesHeaderCreated_LTT."No.");
                     Clear(ReleaseSalesDoc_LC);
                     ReleaseSalesDoc_LC.PerformManualRelease(NewSalesHeader_LT);
-                until SalesHeaderCreated_LTT.Next() = 0;
+                until TempSalesHeaderCreated_LTT.Next() = 0;
 
                 if not HideDialog_P then begin
                     NewSalesHeader_LT.Get(NewSalesHeader_LT."Document Type", NewSalesHeader_LT."No.");

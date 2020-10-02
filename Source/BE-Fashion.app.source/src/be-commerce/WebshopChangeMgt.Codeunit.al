@@ -96,11 +96,11 @@ codeunit 5407547 "Webshop Change Mgt."
         SalesLine_LT: Record "Sales Line";
         ItemVariant_LT: Record "Item Variant";
         DynamicAttribute_LT: Record "Dynamic Attribute";
-        DynamicAttribute_LTT: Record "Dynamic Attribute" temporary;
+        TempDynamicAttribute_LTT: Record "Dynamic Attribute" temporary;
         WebshopCategory_LT: Record "Webshop Category";
-        WebshopCategory_LTT: Record "Webshop Category" temporary;
+        TempWebshopCategory_LTT: Record "Webshop Category" temporary;
         Contact_LT: Record Contact;
-        Contact_LTT: Record Contact temporary;
+        TempContact_LTT: Record Contact temporary;
         ReturnReceiptLine_LT: Record "Return Receipt Line";
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         WebshopDailySalesPrice_LT: Record "Webshop Daily Sales Price";
@@ -110,7 +110,7 @@ codeunit 5407547 "Webshop Change Mgt."
         WebshopDocumentHeaderArch_LT: Record "Webshop Document Header Arch.";
         Location_LT: Record Location;
         FreeTextAttribute_LT: Record "Free Text Attribute";
-        FreeTextAttribute_LTT: Record "Free Text Attribute" temporary;
+        TempFreeTextAttribute_LTT: Record "Free Text Attribute" temporary;
         WebshopChannel_LT: Record "Webshop Channel";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
         BLOBTextEditMgt_LC: Codeunit "BLOB TextEdit Mgt.";
@@ -186,65 +186,65 @@ codeunit 5407547 "Webshop Change Mgt."
 
             Database::"Dynamic Attribute":
                 if DynamicAttribute_LT.Get(WebshopChangeQueue_PT.Code) then
-                    if not DynamicAttribute_LTT.Get(DynamicAttribute_LT.Code) then begin
-                        DynamicAttribute_LTT.Init();
-                        DynamicAttribute_LTT.Code := DynamicAttribute_LT.Code;
-                        DynamicAttribute_LTT.Insert();
+                    if not TempDynamicAttribute_LTT.Get(DynamicAttribute_LT.Code) then begin
+                        TempDynamicAttribute_LTT.Init();
+                        TempDynamicAttribute_LTT.Code := DynamicAttribute_LT.Code;
+                        TempDynamicAttribute_LTT.Insert();
                     end
                     else
                         //Falls Attribut gelöscht wurde, kann kein GET mehr gemacht werden!
-                        if not DynamicAttribute_LTT.Get(WebshopChangeQueue_PT.Code) then begin
-                            DynamicAttribute_LTT.Init();
-                            DynamicAttribute_LTT.Code := WebshopChangeQueue_PT.Code;
-                            DynamicAttribute_LTT.Insert();
+                        if not TempDynamicAttribute_LTT.Get(WebshopChangeQueue_PT.Code) then begin
+                            TempDynamicAttribute_LTT.Init();
+                            TempDynamicAttribute_LTT.Code := WebshopChangeQueue_PT.Code;
+                            TempDynamicAttribute_LTT.Insert();
                         end;
 
             Database::"Free Text Attribute":
                 if FreeTextAttribute_LT.Get(WebshopChangeQueue_PT.Code) then
-                    if not FreeTextAttribute_LTT.Get(DynamicAttribute_LT.Code) then begin
-                        FreeTextAttribute_LTT.Init();
-                        FreeTextAttribute_LTT.Code := FreeTextAttribute_LT.Code;
-                        FreeTextAttribute_LTT.Insert();
+                    if not TempFreeTextAttribute_LTT.Get(DynamicAttribute_LT.Code) then begin
+                        TempFreeTextAttribute_LTT.Init();
+                        TempFreeTextAttribute_LTT.Code := FreeTextAttribute_LT.Code;
+                        TempFreeTextAttribute_LTT.Insert();
                     end
                     else
                         //Falls Attribut gelöscht wurde, kann kein GET mehr gemacht werden!
-                        if not FreeTextAttribute_LTT.Get(WebshopChangeQueue_PT.Code) then begin
-                            FreeTextAttribute_LTT.Init();
-                            FreeTextAttribute_LTT.Code := WebshopChangeQueue_PT.Code;
-                            FreeTextAttribute_LTT.Insert();
+                        if not TempFreeTextAttribute_LTT.Get(WebshopChangeQueue_PT.Code) then begin
+                            TempFreeTextAttribute_LTT.Init();
+                            TempFreeTextAttribute_LTT.Code := WebshopChangeQueue_PT.Code;
+                            TempFreeTextAttribute_LTT.Insert();
                         end;
 
             Database::"Webshop Category":
                 if WebshopCategory_LT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopChangeQueue_PT.Code) then
-                    if not WebshopCategory_LTT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopCategory_LT.Code) then begin
-                        WebshopCategory_LTT.Init();
-                        WebshopCategory_LTT."Webshop Channel Code" := WebshopChangeQueue_PT."Webshop Channel Code";
-                        WebshopCategory_LTT.Code := WebshopCategory_LT.Code;
-                        WebshopCategory_LTT.Insert();
+                    if not TempWebshopCategory_LTT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopCategory_LT.Code) then begin
+                        TempWebshopCategory_LTT.Init();
+                        TempWebshopCategory_LTT."Webshop Channel Code" := WebshopChangeQueue_PT."Webshop Channel Code";
+                        TempWebshopCategory_LTT.Code := WebshopCategory_LT.Code;
+                        TempWebshopCategory_LTT.Insert();
                     end
                     else
                         //Falls Marke gelöscht
-                        if not WebshopCategory_LTT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopChangeQueue_PT.Code) then begin
-                            WebshopCategory_LTT.Init();
-                            WebshopCategory_LTT."Webshop Channel Code" := WebshopChangeQueue_PT."Webshop Channel Code";
-                            WebshopCategory_LTT.Code := WebshopChangeQueue_PT.Code;
-                            WebshopCategory_LTT.Insert();
+                        if not TempWebshopCategory_LTT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopChangeQueue_PT.Code) then begin
+                            TempWebshopCategory_LTT.Init();
+                            TempWebshopCategory_LTT."Webshop Channel Code" := WebshopChangeQueue_PT."Webshop Channel Code";
+                            TempWebshopCategory_LTT.Code := WebshopChangeQueue_PT.Code;
+                            TempWebshopCategory_LTT.Insert();
                         end;
 
             Database::Contact:
                 if Contact_LT.Get(WebshopChangeQueue_PT.Code) then
-                    if not Contact_LTT.Get(Contact_LT."No.") then begin
-                        Contact_LTT.Init();
-                        Contact_LTT."No." := Contact_LT."No.";
-                        Contact_LTT.Insert();
+                    if not TempContact_LTT.Get(Contact_LT."No.") then begin
+                        TempContact_LTT.Init();
+                        TempContact_LTT."No." := Contact_LT."No.";
+                        TempContact_LTT.Insert();
                     end
                     else
                         // Falls Kontakt gelöscht wurde
-                        if not Contact_LTT.Get(WebshopChangeQueue_PT.Code) then begin
-                            Contact_LTT.Init();
+                        if not TempContact_LTT.Get(WebshopChangeQueue_PT.Code) then begin
+                            TempContact_LTT.Init();
                             Contact_LT.Init();
-                            Contact_LTT."No." := WebshopChangeQueue_PT.Code;
-                            Contact_LTT.Insert();
+                            TempContact_LTT."No." := WebshopChangeQueue_PT.Code;
+                            TempContact_LTT.Insert();
                         end;
 
             Database::"Return Receipt Line":
@@ -347,19 +347,19 @@ codeunit 5407547 "Webshop Change Mgt."
 
             // Dyn. Attribute
             HTTPSetup_GT."Update Dyn.Attribute Command":
-                Successfull_L := Send_UpdateDynamicAttribut(DynamicAttribute_LTT, Response_L);
+                Successfull_L := Send_UpdateDynamicAttribut(TempDynamicAttribute_LTT, Response_L);
 
             // Freitextattribute
             HTTPSetup_GT."Update Freetext Attr. Command":
-                Successfull_L := Send_UpdateFreetextAttribut(FreeTextAttribute_LTT, Response_L);
+                Successfull_L := Send_UpdateFreetextAttribut(TempFreeTextAttribute_LTT, Response_L);
 
             // Store Kategorien
             HTTPSetup_GT."Update Store Category Command":
-                Successfull_L := Send_UpdateWebshopCategory(WebshopCategory_LTT, Response_L);
+                Successfull_L := Send_UpdateWebshopCategory(TempWebshopCategory_LTT, Response_L);
 
             // Kontakt
             HTTPSetup_GT."Update Contact Command":
-                Successfull_L := Send_UpdateContact(Contact_LTT, Response_L);
+                Successfull_L := Send_UpdateContact(TempContact_LTT, Response_L);
 
             // Verkauf Storno
             HTTPSetup_GT."Update Sale Cancel Command":
@@ -1455,7 +1455,7 @@ codeunit 5407547 "Webshop Change Mgt."
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Voucher Command");
         
         IF HTTPSetup_GT."COMMIT Befor Send" THEN
-          COMMIT;  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+          Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
         
         IF HTTPSetup_GT."Send HTTP-Requests" AND
            HTTPSetup_GT."Activate Voucher Request"
@@ -1477,7 +1477,7 @@ codeunit 5407547 "Webshop Change Mgt."
         EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
         
         IF HTTPSetup_GT."COMMIT Befor Send" THEN
-          COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+          Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
         
         exit(true);
         */
@@ -1506,7 +1506,7 @@ codeunit 5407547 "Webshop Change Mgt."
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Discount Reason Command");
         
         IF HTTPSetup_GT."COMMIT Befor Send" THEN
-          COMMIT;   //  Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+          Commit();   //  Damit bekannt ist, welche Request überhaupt gesendet werden sollten
         
         IF HTTPSetup_GT."Send HTTP-Requests" AND
            HTTPSetup_GT."Activate Disc.Reason Request"
@@ -1528,7 +1528,7 @@ codeunit 5407547 "Webshop Change Mgt."
         EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
         
         IF HTTPSetup_GT."COMMIT Befor Send" THEN
-          COMMIT;   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+          Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
         
         exit(true);
         */
@@ -1780,7 +1780,7 @@ codeunit 5407547 "Webshop Change Mgt."
     var
         HTTPSetup_LT: Record "HTTP Setup";
         HTTPRequestEventJournal_LT: Record "HTTP Request Event Journal";
-        HTTPRequestCommand_LTT: Record "HTTP Request Command" temporary;
+        TempHTTPRequestCommand_LTT: Record "HTTP Request Command" temporary;
         HTTPRequestEventJournal_LP: Page "HTTP Request Event Journal";
         Filter_L: Text;
         TextTxt: Label '%1|%2', Comment = '%1 %2';
@@ -1789,27 +1789,27 @@ codeunit 5407547 "Webshop Change Mgt."
         if HTTPSetup_LT.FindSet() then
             repeat
                 if HTTPSetup_LT."Update Item Command" <> '' then
-                    if not HTTPRequestCommand_LTT.Get(HTTPSetup_LT."Update Item Command") then begin
-                        HTTPRequestCommand_LTT.Init();
-                        HTTPRequestCommand_LTT.Request := HTTPSetup_LT."Update Item Command";
-                        HTTPRequestCommand_LTT.Insert();
+                    if not TempHTTPRequestCommand_LTT.Get(HTTPSetup_LT."Update Item Command") then begin
+                        TempHTTPRequestCommand_LTT.Init();
+                        TempHTTPRequestCommand_LTT.Request := HTTPSetup_LT."Update Item Command";
+                        TempHTTPRequestCommand_LTT.Insert();
                     end;
                 if HTTPSetup_LT."Update Price Command" <> '' then
-                    if not HTTPRequestCommand_LTT.Get(HTTPSetup_LT."Update Price Command") then begin
-                        HTTPRequestCommand_LTT.Init();
-                        HTTPRequestCommand_LTT.Request := HTTPSetup_LT."Update Price Command";
-                        HTTPRequestCommand_LTT.Insert();
+                    if not TempHTTPRequestCommand_LTT.Get(HTTPSetup_LT."Update Price Command") then begin
+                        TempHTTPRequestCommand_LTT.Init();
+                        TempHTTPRequestCommand_LTT.Request := HTTPSetup_LT."Update Price Command";
+                        TempHTTPRequestCommand_LTT.Insert();
                     end;
             until HTTPSetup_LT.Next() = 0;
 
-        if HTTPRequestCommand_LTT.FindSet() then
+        if TempHTTPRequestCommand_LTT.FindSet() then
             repeat
-                if StrLen(Filter_L + HTTPRequestCommand_LTT.Request) < 1024 then
+                if StrLen(Filter_L + TempHTTPRequestCommand_LTT.Request) < 1024 then
                     if Filter_L <> '' then
-                        Filter_L := StrSubstNo(TextTxt, Filter_L, HTTPRequestCommand_LTT.Request)
+                        Filter_L := StrSubstNo(TextTxt, Filter_L, TempHTTPRequestCommand_LTT.Request)
                     else
-                        Filter_L := HTTPRequestCommand_LTT.Request;
-            until HTTPRequestCommand_LTT.Next() = 0;
+                        Filter_L := TempHTTPRequestCommand_LTT.Request;
+            until TempHTTPRequestCommand_LTT.Next() = 0;
 
         if Filter_L <> '' then begin
             Clear(HTTPRequestEventJournal_LT);

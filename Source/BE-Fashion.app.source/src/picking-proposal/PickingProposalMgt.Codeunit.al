@@ -886,7 +886,7 @@ codeunit 5232714 "Picking Proposal Mgt."
     var
         PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
         PickingProposalPresOrder_LT: Record "Picking Proposal Preselection";
-        PickingPropQtyBuffer_LTT: Record "Picking Prop. Qty. Buffer" temporary;
+        TempPickingPropQtyBuffer_LTT: Record "Picking Prop. Qty. Buffer" temporary;
         PickProposalItemPreselect_LT: Record "Picking Proposal Item Presel.";
         SalesLine_LT: Record "Sales Line";
         PickingProposal_LQ: Query "Picking Proposal";
@@ -901,8 +901,8 @@ codeunit 5232714 "Picking Proposal Mgt."
         PickingProposalHeader_PT.TestField("No.");
         PickingProposalHeader_PT.TestField(Status, PickingProposalHeader_PT.Status::Open);
 
-        PickingPropQtyBuffer_LTT.Reset();
-        PickingPropQtyBuffer_LTT.DeleteAll();
+        TempPickingPropQtyBuffer_LTT.Reset();
+        TempPickingPropQtyBuffer_LTT.DeleteAll();
 
         Dialog_L.Open(CalculateValuesLbl);
         if CalledFromSingleOrder_P then begin
@@ -945,7 +945,7 @@ codeunit 5232714 "Picking Proposal Mgt."
                 SalesLine_LT.CalcFields("Outst. Qty. in Whs. (Base)");
                 if (SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."Outst. Qty. in Whs. (Base)" > 0) and (not ExistsSourceNoInPickingProp_L) then begin //BEDAV SF 17.11.16 + ExistsSourceNoInPickingProp_L
                     NextLineNo_L := NextLineNo_L + 1;
-                    CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, PickingPropQtyBuffer_LTT);
+                    CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, TempPickingPropQtyBuffer_LTT);
                 end;
 
             end;
@@ -982,7 +982,7 @@ codeunit 5232714 "Picking Proposal Mgt."
                     SalesLine_LT.CalcFields("Outst. Qty. in Whs. (Base)");
                     if SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."Outst. Qty. in Whs. (Base)" > 0 then begin
                         NextLineNo_L := NextLineNo_L + 1;
-                        CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, PickingPropQtyBuffer_LTT);
+                        CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, TempPickingPropQtyBuffer_LTT);
                     end;
 
                 end;
@@ -1917,7 +1917,7 @@ codeunit 5232714 "Picking Proposal Mgt."
         if WhseShpmtHeaderTemp_LTT.FindFirst() then begin
             if ShowWhseShipments_P then begin
                 //BEDAV LT 29.02.16 wenn ShowWhseShipments_P dann WA´s ohne Rückfrage anzeigen, da sonst Sperren entstehen wenn Confirm nicht bestätigt wird
-                //IF Confirm(STRSUBSTNO(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) then begin
+                //IF Confirm(StrSubstNo(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) then begin
                 Clear(WhsShipHeader_LT);
                 WhsShipHeader_LT.SetRange("No.", WhseShpmtHeaderTemp_LTT."No.");
                 Clear(WarehouseShipment_LF);

@@ -221,70 +221,70 @@ page 5138664 "Planning Statistic Card"
                 group(Control1117300020)
                 {
                     Caption = 'Statistic Entries';
-                    field("FSE Sale Quantity"; PlanStat_GTT."FSE Sale Quantity")
+                    field("FSE Sale Quantity"; TempPlanStat_GTT."FSE Sale Quantity")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Sale Quantity.';
                         Caption = 'FSE sale quantity';
                         Editable = false;
                     }
-                    field("FSE Sale Value (Cost)"; PlanStat_GTT."FSE Sale Value (Cost)")
+                    field("FSE Sale Value (Cost)"; TempPlanStat_GTT."FSE Sale Value (Cost)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Sale Value (Cost).';
                         Caption = 'FSE sale value (cost)';
                         Editable = false;
                     }
-                    field("FSE Sale Value"; PlanStat_GTT."FSE Sale Value")
+                    field("FSE Sale Value"; TempPlanStat_GTT."FSE Sale Value")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Sale Value.';
                         Caption = 'FSE sale value';
                         Editable = false;
                     }
-                    field("FSE Purchase Quantity"; PlanStat_GTT."FSE Purchase Quantity")
+                    field("FSE Purchase Quantity"; TempPlanStat_GTT."FSE Purchase Quantity")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Purchase Quantity.';
                         Caption = 'FSE purchase quantity';
                         Editable = false;
                     }
-                    field("FSE Purchase Value (Cost)"; PlanStat_GTT."FSE Purchase Value (Cost)")
+                    field("FSE Purchase Value (Cost)"; TempPlanStat_GTT."FSE Purchase Value (Cost)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Purchase Value (Cost).';
                         Caption = 'FSE purchase value (cost)';
                         Editable = false;
                     }
-                    field("FSE Purchase Value"; PlanStat_GTT."FSE Purchase Value")
+                    field("FSE Purchase Value"; TempPlanStat_GTT."FSE Purchase Value")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Purchase Value.';
                         Caption = 'FSE purchase value';
                         Editable = false;
                     }
-                    field("FSE Inventory Quantity"; PlanStat_GTT."FSE Inventory Quantity")
+                    field("FSE Inventory Quantity"; TempPlanStat_GTT."FSE Inventory Quantity")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Inventory Quantity.';
                         Caption = 'FSE inventory quantity';
                         Editable = false;
                     }
-                    field("FSE Inventory Value (Cost)"; PlanStat_GTT."FSE Inventory Value (Cost)")
+                    field("FSE Inventory Value (Cost)"; TempPlanStat_GTT."FSE Inventory Value (Cost)")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Inventory Value (Cost).';
                         Caption = 'FSE inventory value (cost)';
                         Editable = false;
                     }
-                    field("FSE Inventory Value"; PlanStat_GTT."FSE Inventory Value")
+                    field("FSE Inventory Value"; TempPlanStat_GTT."FSE Inventory Value")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Inventory Value.';
                         Caption = 'FSE inventory value';
                         Editable = false;
                     }
-                    field("FSE Gross Discount"; PlanStat_GTT."FSE Gross Discount")
+                    field("FSE Gross Discount"; TempPlanStat_GTT."FSE Gross Discount")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Gross Discount.';
@@ -292,14 +292,14 @@ page 5138664 "Planning Statistic Card"
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
-                    field("FSE G.S.P. Reduction"; PlanStat_GTT."FSE G.S.P. Reduction")
+                    field("FSE G.S.P. Reduction"; TempPlanStat_GTT."FSE G.S.P. Reduction")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE G.S.P. Reduction.';
                         Caption = 'FSE reduction';
                         Editable = false;
                     }
-                    field("FSE Change in GS-Prices"; PlanStat_GTT."FSE Change in GS-Prices")
+                    field("FSE Change in GS-Prices"; TempPlanStat_GTT."FSE Change in GS-Prices")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the FSE Change in GS-Prices.';
@@ -346,11 +346,11 @@ page 5138664 "Planning Statistic Card"
 
     trigger OnOpenPage()
     begin
-        PlanStat_GTT.Init();
+        TempPlanStat_GTT.Init();
     end;
 
     var
-        PlanStat_GTT: Record "Planning Statistic" temporary;
+        TempPlanStat_GTT: Record "Planning Statistic" temporary;
         DateFilter_G: Text;
         LocFilter_G: Text;
         BrandFilter_G: Text;
@@ -363,17 +363,17 @@ page 5138664 "Planning Statistic Card"
     [Scope('OnPrem')]
     procedure UpdateValues()
     begin
-        PlanStat_GTT.Reset();
-        PlanStat_GTT.SetFilter(DateFilter, DateFilter_G);
-        PlanStat_GTT.SetFilter(LocFilter, LocFilter_G);
-        PlanStat_GTT.SetFilter(ItemCatFilter, ItemCatFilter_G);
-        PlanStat_GTT.SetFilter(SeasonFilter, SeasonFilter_G);
-        PlanStat_GTT.SetFilter(CountryFilter, CountryFilter_G);
-        PlanStat_GTT.SetFilter(DivisFilter, DivisFilter_G);
-        PlanStat_GTT.SetFilter(MainWGFilter, MainWGFilter_G);
-        PlanStat_GTT.SetFilter(BrandFilter, BrandFilter_G);
+        TempPlanStat_GTT.Reset();
+        TempPlanStat_GTT.SetFilter(DateFilter, DateFilter_G);
+        TempPlanStat_GTT.SetFilter(LocFilter, LocFilter_G);
+        TempPlanStat_GTT.SetFilter(ItemCatFilter, ItemCatFilter_G);
+        TempPlanStat_GTT.SetFilter(SeasonFilter, SeasonFilter_G);
+        TempPlanStat_GTT.SetFilter(CountryFilter, CountryFilter_G);
+        TempPlanStat_GTT.SetFilter(DivisFilter, DivisFilter_G);
+        TempPlanStat_GTT.SetFilter(MainWGFilter, MainWGFilter_G);
+        TempPlanStat_GTT.SetFilter(BrandFilter, BrandFilter_G);
 
-        PlanStat_GTT.CalcFields("FSE Sale Quantity",
+        TempPlanStat_GTT.CalcFields("FSE Sale Quantity",
                                 "FSE Sale Value (Cost)",
                                 "FSE Sale Value",
                                 "FSE Purchase Quantity",

@@ -238,9 +238,9 @@ report 5079360 "Outstanding Orders"
             begin
                 GLSetup_GT.Get();
 
-                DetailBuffer_GTT.Reset();
-                DetailBuffer_GTT.DeleteAll();
-                PurchaseLineFilter_GTT.CopyFilters(PurchLine);
+                TempDetailBuffer_GTT.Reset();
+                TempDetailBuffer_GTT.DeleteAll();
+                TempPurchaseLineFilter_GTT.CopyFilters(PurchLine);
             end;
         }
     }
@@ -278,8 +278,8 @@ report 5079360 "Outstanding Orders"
         Colour_GT: Record Colour;
         Vendor_GT: Record Vendor;
         GLSetup_GT: Record "General Ledger Setup";
-        DetailBuffer_GTT: Record "Purchase Line" temporary;
-        PurchaseLineFilter_GTT: Record "Purchase Line" temporary;
+        TempDetailBuffer_GTT: Record "Purchase Line" temporary;
+        TempPurchaseLineFilter_GTT: Record "Purchase Line" temporary;
         PurchaseHeader_LT: Record "Purchase Header";
         CurrencyText_G: Text[30];
         ShowDetails_G: Boolean;
@@ -308,17 +308,17 @@ report 5079360 "Outstanding Orders"
     [Scope('OnPrem')]
     procedure IsDetail(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     begin
-        DetailBuffer_GTT.SetRange("Order Date", PurchaseLine_PT."Order Date");
-        DetailBuffer_GTT.SetRange("Document No.", PurchaseLine_PT."Document No.");
-        DetailBuffer_GTT.SetRange("Document Type", PurchaseLine_PT."Document Type");
-        DetailBuffer_GTT.SetRange("No.", PurchaseLine_PT."No.");
-        DetailBuffer_GTT.SetRange("Buy-from Vendor No.", PurchaseLine_PT."Buy-from Vendor No.");
-        DetailBuffer_GTT.SetRange("Location Code", PurchaseLine_PT."Location Code");
-        DetailBuffer_GTT.SetRange("Expected Receipt Date", PurchaseLine_PT."Expected Receipt Date");
-        if DetailBuffer_GTT.IsEmpty() then begin
-            DetailBuffer_GTT.Init();
-            DetailBuffer_GTT := PurchaseLine_PT;
-            DetailBuffer_GTT.Insert();
+        TempDetailBuffer_GTT.SetRange("Order Date", PurchaseLine_PT."Order Date");
+        TempDetailBuffer_GTT.SetRange("Document No.", PurchaseLine_PT."Document No.");
+        TempDetailBuffer_GTT.SetRange("Document Type", PurchaseLine_PT."Document Type");
+        TempDetailBuffer_GTT.SetRange("No.", PurchaseLine_PT."No.");
+        TempDetailBuffer_GTT.SetRange("Buy-from Vendor No.", PurchaseLine_PT."Buy-from Vendor No.");
+        TempDetailBuffer_GTT.SetRange("Location Code", PurchaseLine_PT."Location Code");
+        TempDetailBuffer_GTT.SetRange("Expected Receipt Date", PurchaseLine_PT."Expected Receipt Date");
+        if TempDetailBuffer_GTT.IsEmpty() then begin
+            TempDetailBuffer_GTT.Init();
+            TempDetailBuffer_GTT := PurchaseLine_PT;
+            TempDetailBuffer_GTT.Insert();
             CalcQuantity(PurchaseLine_PT);
             exit(true);
         end;
@@ -331,7 +331,7 @@ report 5079360 "Outstanding Orders"
         PurchaseLine2_LT: Record "Purchase Line";
     begin
         PurchaseLine2_LT.Reset();
-        PurchaseLine2_LT.CopyFilters(PurchaseLineFilter_GTT);
+        PurchaseLine2_LT.CopyFilters(TempPurchaseLineFilter_GTT);
         PurchaseLine2_LT.SetRange("Order Date", PurchaseLine_PT."Order Date");
         PurchaseLine2_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
         PurchaseLine2_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");

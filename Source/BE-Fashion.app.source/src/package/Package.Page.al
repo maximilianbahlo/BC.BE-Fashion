@@ -349,8 +349,8 @@ page 5232550 Package
                 action(Action5079248)
                 {
                     ApplicationArea = All;
-                    Caption = 'Create Shipping Label';
-                    Tooltip = 'Create Shipping Label';
+                    Caption = 'Print Shipping Label again';
+                    Tooltip = 'Print Shipping Label again';
                     Image = BarCode;
                     Promoted = true;
                     PromotedCategory = Process;

@@ -265,14 +265,14 @@ codeunit 5407858 "Barcode Management"
 
     procedure EncodeCode39(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PC: Codeunit "Temp Blob")
     var
-        BarcodeHelper_LTT: Record "Barcode Helper" temporary;
+        TempBarcodeHelper_LTT: Record "Barcode Helper" temporary;
         OutStream_L: OutStream;
         I_L: Integer;
         Cols_L: Integer;
         Rows_L: Integer;
     begin
         Clear(BarcodeBinary_G);
-        Clear(BarcodeHelper_LTT);
+        Clear(TempBarcodeHelper_LTT);
 
         // check size
         if not (Size_P in [1, 2, 3, 4, 5]) then
@@ -281,29 +281,29 @@ codeunit 5407858 "Barcode Management"
         if IncludeLabel_P then
             Error(LabelIsCurrentlyNotSupportedErr);
 
-        InitCode39(BarcodeHelper_LTT);
+        InitCode39(TempBarcodeHelper_LTT);
 
         // check digit
         // TODO
 
         // start sign
-        BarcodeHelper_LTT.Get('*');
-        BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+        TempBarcodeHelper_LTT.Get('*');
+        BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
 
         // separator
         BarcodeBinary_G.AddText('0');
 
         for I_L := 1 to StrLen(Code_P) do begin
-            BarcodeHelper_LTT.Get(Code_P[I_L]);
-            BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+            TempBarcodeHelper_LTT.Get(Code_P[I_L]);
+            BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
 
             // separator
             BarcodeBinary_G.AddText('0');
         end;
 
         // stop sign
-        BarcodeHelper_LTT.Get('*');
-        BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+        TempBarcodeHelper_LTT.Get('*');
+        BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
 
         Cols_L := BarcodeBinary_G.Length();
         Rows_L := Round(BarcodeBinary_G.Length() * 0.25, 1, '>');
@@ -315,7 +315,7 @@ codeunit 5407858 "Barcode Management"
 
     procedure EncodeCode128(Code_P: Text; IncludeLabel_P: Boolean; Size_P: Integer; var TempBlob_PC: Codeunit "Temp Blob")
     var
-        BarcodeHelper_LTT: Record "Barcode Helper" temporary;
+        TempBarcodeHelper_LTT: Record "Barcode Helper" temporary;
         OutStream_L: OutStream;
         Cols_L: Integer;
         Rows_L: Integer;
@@ -331,8 +331,8 @@ codeunit 5407858 "Barcode Management"
         IsEAN14_L: Boolean;
     begin
         Clear(BarcodeBinary_G);
-        Clear(BarcodeHelper_LTT);
-        BarcodeHelper_LTT.DeleteAll();
+        Clear(TempBarcodeHelper_LTT);
+        TempBarcodeHelper_LTT.DeleteAll();
         Clear(Charset_L);
 
         // check size
@@ -343,7 +343,7 @@ codeunit 5407858 "Barcode Management"
             Error(LabelIsCurrentlyNotSupportedErr);
 
         // initialize encoding table
-        InitCode128(BarcodeHelper_LTT);
+        InitCode128(TempBarcodeHelper_LTT);
 
         // check for EAN-14
         IsEAN14_L := (StrLen(Code_P) = 16) and (Format(Code_P[1]) + Format(Code_P[2]) = '01');
@@ -352,7 +352,7 @@ codeunit 5407858 "Barcode Management"
         BarcodeBinary_G.AddText('0000000000');
 
         for I_L := 1 to StrLen(Code_P) do begin
-            BarcodeHelper_LTT.Reset();
+            TempBarcodeHelper_LTT.Reset();
             CodeIsNumber_L := false;
             J_L += 1;
 
@@ -370,17 +370,17 @@ codeunit 5407858 "Barcode Management"
                 // consecutive numbers use Charset C
                 if (Charset_L <> 'C') then begin
                     if (I_L = 1) then begin
-                        BarcodeHelper_LTT.Get('STARTC');
-                        Evaluate(CodeNumber_L, BarcodeHelper_LTT.Value);
+                        TempBarcodeHelper_LTT.Get('STARTC');
+                        Evaluate(CodeNumber_L, TempBarcodeHelper_LTT.Value);
                         Checksum_L := CodeNumber_L;
                     end else begin
-                        BarcodeHelper_LTT.Get('CODEC');
-                        Evaluate(CodeNumber_L, BarcodeHelper_LTT.Value);
+                        TempBarcodeHelper_LTT.Get('CODEC');
+                        Evaluate(CodeNumber_L, TempBarcodeHelper_LTT.Value);
                         Checksum_L += CodeNumber_L * J_L;
                         J_L += 1;
                     end;
 
-                    BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+                    BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
                     Charset_L := 'C';
                 end;
             end else
@@ -388,78 +388,78 @@ codeunit 5407858 "Barcode Management"
                 if UpperCase(Code_P) = Code_P then begin
                     if (Charset_L <> 'A') then begin
                         if (I_L = 1) then begin
-                            BarcodeHelper_LTT.Get('STARTA');
-                            Evaluate(CodeNumber_L, BarcodeHelper_LTT.Value);
+                            TempBarcodeHelper_LTT.Get('STARTA');
+                            Evaluate(CodeNumber_L, TempBarcodeHelper_LTT.Value);
                             Checksum_L := CodeNumber_L;
                         end else begin
-                            BarcodeHelper_LTT.Get('FNC4');
-                            Evaluate(CodeNumber_L, BarcodeHelper_LTT.Value);
+                            TempBarcodeHelper_LTT.Get('FNC4');
+                            Evaluate(CodeNumber_L, TempBarcodeHelper_LTT.Value);
                             Checksum_L += CodeNumber_L * J_L;
                             J_L += 1;
                         end;
 
-                        BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+                        BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
                         Charset_L := 'A';
                     end;
                 end else
                     // case sensitive uses Charset B
                     if (Charset_L <> 'B') then begin
                         if (I_L = 1) then begin
-                            BarcodeHelper_LTT.Get('STARTB');
-                            Evaluate(CodeNumber_L, BarcodeHelper_LTT.Value);
+                            TempBarcodeHelper_LTT.Get('STARTB');
+                            Evaluate(CodeNumber_L, TempBarcodeHelper_LTT.Value);
                             Checksum_L := CodeNumber_L;
                         end else begin
-                            BarcodeHelper_LTT.Get('CODEB');
-                            Evaluate(CodeNumber_L, BarcodeHelper_LTT.Value);
+                            TempBarcodeHelper_LTT.Get('CODEB');
+                            Evaluate(CodeNumber_L, TempBarcodeHelper_LTT.Value);
                             Checksum_L += CodeNumber_L * J_L;
                             J_L += 1;
                         end;
 
-                        BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+                        BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
                         Charset_L := 'B';
                     end;
 
-            BarcodeHelper_LTT.Reset();
+            TempBarcodeHelper_LTT.Reset();
 
             case Charset_L of
                 'A':
                     begin
-                        BarcodeHelper_LTT.Get(Format(Code_P[I_L]));
-                        Evaluate(CodeNumber_L, BarcodeHelper_LTT.Value);
+                        TempBarcodeHelper_LTT.Get(Format(Code_P[I_L]));
+                        Evaluate(CodeNumber_L, TempBarcodeHelper_LTT.Value);
 
                         Checksum_L += CodeNumber_L * J_L;
-                        BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+                        BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
                     end;
                 'B':
                     begin
-                        BarcodeHelper_LTT.SetCurrentKey(CharB);
-                        BarcodeHelper_LTT.SetRange(CharB, Format(Code_P[I_L]));
-                        BarcodeHelper_LTT.FindFirst();
+                        TempBarcodeHelper_LTT.SetCurrentKey(CharB);
+                        TempBarcodeHelper_LTT.SetRange(CharB, Format(Code_P[I_L]));
+                        TempBarcodeHelper_LTT.FindFirst();
 
-                        Evaluate(CodeNumber_L, BarcodeHelper_LTT.Value);
+                        Evaluate(CodeNumber_L, TempBarcodeHelper_LTT.Value);
                         Checksum_L += CodeNumber_L * J_L;
 
-                        BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+                        BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
                     end;
                 'C':
                     begin
                         // EAN-14 application identifier needs FNC1
                         if (I_L = 1) and (IsEAN14_L) then begin
-                            BarcodeHelper_LTT.Get('FNC1');
-                            Evaluate(CodeNumber_L, BarcodeHelper_LTT.Value);
+                            TempBarcodeHelper_LTT.Get('FNC1');
+                            Evaluate(CodeNumber_L, TempBarcodeHelper_LTT.Value);
                             Checksum_L += CodeNumber_L;
-                            BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+                            BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
                             J_L += 1;
                         end;
 
-                        BarcodeHelper_LTT.SetCurrentKey(Value);
-                        BarcodeHelper_LTT.SetRange(Value, (Format(Code_P[I_L]) + Format(Code_P[I_L + 1])));
-                        BarcodeHelper_LTT.FindFirst();
+                        TempBarcodeHelper_LTT.SetCurrentKey(Value);
+                        TempBarcodeHelper_LTT.SetRange(Value, (Format(Code_P[I_L]) + Format(Code_P[I_L + 1])));
+                        TempBarcodeHelper_LTT.FindFirst();
 
-                        Evaluate(CodeNumber_L, BarcodeHelper_LTT.Value);
+                        Evaluate(CodeNumber_L, TempBarcodeHelper_LTT.Value);
                         Checksum_L += CodeNumber_L * J_L;
 
-                        BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+                        BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
                         I_L += 1;
                     end;
             end;
@@ -467,20 +467,20 @@ codeunit 5407858 "Barcode Management"
 
         CheckDigit_L := Checksum_L mod 103;
 
-        BarcodeHelper_LTT.Reset();
-        BarcodeHelper_LTT.SetCurrentKey(Value);
+        TempBarcodeHelper_LTT.Reset();
+        TempBarcodeHelper_LTT.SetCurrentKey(Value);
 
         if CheckDigit_L <= 9 then
-            BarcodeHelper_LTT.SetRange(Value, '0' + Format(CheckDigit_L))
+            TempBarcodeHelper_LTT.SetRange(Value, '0' + Format(CheckDigit_L))
         else
-            BarcodeHelper_LTT.SetRange(Value, Format(CheckDigit_L));
+            TempBarcodeHelper_LTT.SetRange(Value, Format(CheckDigit_L));
 
-        BarcodeHelper_LTT.FindFirst();
-        BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+        TempBarcodeHelper_LTT.FindFirst();
+        BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
 
         // stop sign
-        BarcodeHelper_LTT.Get('STOP');
-        BarcodeBinary_G.AddText(BarcodeHelper_LTT.Encoding);
+        TempBarcodeHelper_LTT.Get('STOP');
+        BarcodeBinary_G.AddText(TempBarcodeHelper_LTT.Encoding);
 
         // termination bar
         BarcodeBinary_G.AddText('11');

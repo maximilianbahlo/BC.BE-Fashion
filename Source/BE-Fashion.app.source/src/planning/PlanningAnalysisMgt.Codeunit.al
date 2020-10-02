@@ -8,9 +8,9 @@ codeunit 5138642 "Planning Analysis Mgt."
     [Scope('OnPrem')]
     procedure CreateTempPlanningEntryTable(var PlanEntryInfoTemp_RTT: Record "Planning Entry Info temp." temporary; FilterArray_P: array[100] of Text; HideEmptyLines_P: Boolean; CreateByQuery_P: Boolean)
     var
-        PlanEntryInfoTemp_LTT: Record "Planning Entry Info temp." temporary;
+        TempPlanEntryInfo_LTT: Record "Planning Entry Info temp." temporary;
         TempValueTable_LTT: Record "Planning Entry Info temp." temporary;
-        TotalLines_LTT: Record "Planning Entry Info temp." temporary;
+        TempTotalLines_LTT: Record "Planning Entry Info temp." temporary;
         LineNo_L: Integer;
         Window_L: Dialog;
         TotalTxt: Label 'Total';
@@ -25,8 +25,8 @@ codeunit 5138642 "Planning Analysis Mgt."
         PlanEntryInfoTemp_RTT.DeleteAll();
 
         //### Zwischentabelle:
-        PlanEntryInfoTemp_LTT.Reset();
-        PlanEntryInfoTemp_LTT.DeleteAll();
+        TempPlanEntryInfo_LTT.Reset();
+        TempPlanEntryInfo_LTT.DeleteAll();
 
         Clear(LineNo_L);
 
@@ -34,13 +34,13 @@ codeunit 5138642 "Planning Analysis Mgt."
         //### STEP 1: Detailzeilen sammeln:
 
         if CreateByQuery_P then
-            FillDetailTableByQuery(PlanEntryInfoTemp_LTT, TempValueTable_LTT, FilterArray_P, LineNo_L, HideEmptyLines_P)        //### statisch befüllen über Query (schneller)
+            FillDetailTableByQuery(TempPlanEntryInfo_LTT, TempValueTable_LTT, FilterArray_P, LineNo_L, HideEmptyLines_P)        //### statisch befüllen über Query (schneller)
         else
-            FillDetailTableCustomized(PlanEntryInfoTemp_LTT, TempValueTable_LTT, FilterArray_P, LineNo_L, HideEmptyLines_P);    //### dynamisch efüllen (langsamer)
+            FillDetailTableCustomized(TempPlanEntryInfo_LTT, TempValueTable_LTT, FilterArray_P, LineNo_L, HideEmptyLines_P);    //### dynamisch efüllen (langsamer)
 
 
         // TEST...
-        //MergeTempTables(PlanEntryInfoTemp_RTT, PlanEntryInfoTemp_LTT, TotalLines_LTT);
+        //MergeTempTables(PlanEntryInfoTemp_RTT, TempPlanEntryInfo_LTT, TempTotalLines_LTT);
         //exit;
         // ...TEST
 
@@ -52,18 +52,18 @@ codeunit 5138642 "Planning Analysis Mgt."
         LineNo_L += 1000;    //### Zeilen später einfach zu bestehender Tabelle hinzufügen
 
         //### alle Detailzeilen der temp. Tab. durchlaufen und pro Zeile die passenden übergeordneten Summenzeilen REKURSIV anlegen (wenn noch nicht vorhanden):
-        PlanEntryInfoTemp_LTT.Reset();
-        if PlanEntryInfoTemp_LTT.FindSet() then
+        TempPlanEntryInfo_LTT.Reset();
+        if TempPlanEntryInfo_LTT.FindSet() then
             repeat
-                //### prüfe, ob übergeordnete Zeile existiert (in TotalLines_LTT), falls nicht, dann anlegen und Summe aus TempTableForCalcTotals_LTT:
-                CheckAddTotalLinesRecursive(PlanEntryInfoTemp_LTT, TotalLines_LTT, TempValueTable_LTT, LineNo_L);
-            until PlanEntryInfoTemp_LTT.Next() = 0;
+                //### prüfe, ob übergeordnete Zeile existiert (in TempTotalLines_LTT), falls nicht, dann anlegen und Summe aus TempTableForCalcTotals_LTT:
+                CheckAddTotalLinesRecursive(TempPlanEntryInfo_LTT, TempTotalLines_LTT, TempValueTable_LTT, LineNo_L);
+            until TempPlanEntryInfo_LTT.Next() = 0;
 
 
         //###################################################################################
         //### STEP 3: temp. Tabellen (Basistabelle aus Query und generierte Tabelle mit Summenzeilen) zusammenfügen:
 
-        MergeTempTables(PlanEntryInfoTemp_RTT, PlanEntryInfoTemp_LTT, TotalLines_LTT);
+        MergeTempTables(PlanEntryInfoTemp_RTT, TempPlanEntryInfo_LTT, TempTotalLines_LTT);
 
 
 

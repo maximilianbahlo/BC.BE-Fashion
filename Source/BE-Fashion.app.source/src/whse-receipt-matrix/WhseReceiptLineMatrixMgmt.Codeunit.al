@@ -954,7 +954,7 @@ codeunit 5079205 "Whse Receipt Line Matrix Mgmt."
 
             //FN ROP 12.06.18...
             for i := WhseReceiptLineMatrix_LT.FieldNo("Field 1") to WhseReceiptLineMatrix_LT.FieldNo("Field 40") do begin
-                //FOR i := WhseReceiptLineMatrix_LT.FIELDNO("Field 1") TO WhseReceiptLineMatrix_LT.FIELDNO("Field 20") DO BEGIN
+                //FOR i := WhseReceiptLineMatrix_LT.FieldNo("Field 1") TO WhseReceiptLineMatrix_LT.FieldNo("Field 20") do begin
                 // ...FN ROP 12.06.18
                 FRSize_L := RRSize_L.Field(i);
                 FR_L := RR_L.Field(i);

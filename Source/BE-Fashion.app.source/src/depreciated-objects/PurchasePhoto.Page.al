@@ -225,7 +225,7 @@ page 5079337 "Purchase Photo"
                     ERASE(PDMSetup_GT."Temp Photo Path" + FileTab_GT.Name);
                   99:
                     BEGIN
-                      COMMIT;
+                      Commit();
                       CurrPage.Close();
                       Sleep(2000);
                     end;
@@ -239,7 +239,7 @@ page 5079337 "Purchase Photo"
                     ERASE(FileTab_GT.Path + FileTab_GT.Name);
                   99:
                     BEGIN
-                      COMMIT;
+                      Commit();
                       CurrPage.Close();
                       Sleep(2000);
                     end;

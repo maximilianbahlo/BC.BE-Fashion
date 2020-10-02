@@ -797,7 +797,7 @@ codeunit 5232605 "IC Posting Mgt."
         ICSetup_LT: Record "IC Setup";
         DestGLSetup_LT: Record "General Ledger Setup";
         GLEntry_LT: Record "G/L Entry";
-        SalesInvoiceLine_LTT: Record "Sales Invoice Line" temporary;
+        TempSalesInvoiceLine_LTT: Record "Sales Invoice Line" temporary;
         PurchGetReceipt_LC: Codeunit "Purch.-Get Receipt";
         PurchPost_LC: Codeunit "Purch.-Post";
         ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
@@ -911,9 +911,9 @@ codeunit 5232605 "IC Posting Mgt."
                         PurchLine_LT.TestField("VAT %", SalesInvoiceLine_LT."VAT %");
                     // ...BEDAV USC 17.10.14
                 end else begin
-                    SalesInvoiceLine_LTT.Init();
-                    SalesInvoiceLine_LTT.TransferFields(SalesInvoiceLine_LT);
-                    SalesInvoiceLine_LTT.Insert();
+                    TempSalesInvoiceLine_LTT.Init();
+                    TempSalesInvoiceLine_LTT.TransferFields(SalesInvoiceLine_LT);
+                    TempSalesInvoiceLine_LTT.Insert();
                 end;
             until SalesInvoiceLine_LT.Next() = 0;
         end;
@@ -928,13 +928,13 @@ codeunit 5232605 "IC Posting Mgt."
         SalesInvoiceLine_LT.SetFilter("No.", '<>%1', '');
         if SalesInvoiceLine_LT.Find('-') then
             repeat
-                SalesInvoiceLine_LTT.Init();
-                SalesInvoiceLine_LTT.TransferFields(SalesInvoiceLine_LT);
-                SalesInvoiceLine_LTT.Insert();
+                TempSalesInvoiceLine_LTT.Init();
+                TempSalesInvoiceLine_LTT.TransferFields(SalesInvoiceLine_LT);
+                TempSalesInvoiceLine_LTT.Insert();
             until SalesInvoiceLine_LT.Next() = 0;
 
-        SalesInvoiceLine_LTT.Reset();
-        if SalesInvoiceLine_LTT.Find('-') then begin
+        TempSalesInvoiceLine_LTT.Reset();
+        if TempSalesInvoiceLine_LTT.Find('-') then begin
             AtLeastOneLineCreated_L := true;
 
             PurchLine_LT.Reset();
@@ -955,46 +955,46 @@ codeunit 5232605 "IC Posting Mgt."
                 NextLineNo_L := NextLineNo_L + 10000;
 
                 PurchLine_LT.Insert(true);
-                PurchLine_LT.Validate(Type, SalesInvoiceLine_LTT.Type);
+                PurchLine_LT.Validate(Type, TempSalesInvoiceLine_LTT.Type);
 
                 case PurchLine_LT.Type of
                     PurchLine_LT.Type::"G/L Account":
                         // beterna CLI 08.07.2019...#1322
-                        // statt: PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesInvoiceLine_LTT."No."));
-                        if (SalesInvoiceLine_LTT."IC Partner Ref. Type" = SalesInvoiceLine_LTT."IC Partner Ref. Type"::"G/L Account") and
-                            (SalesInvoiceLine_LTT."IC Partner Reference" <> '')
+                        // statt: PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesInvoiceLine_LTT."No."));
+                        if (TempSalesInvoiceLine_LTT."IC Partner Ref. Type" = TempSalesInvoiceLine_LTT."IC Partner Ref. Type"::"G/L Account") and
+                            (TempSalesInvoiceLine_LTT."IC Partner Reference" <> '')
                         then
-                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesInvoiceLine_LTT."IC Partner Reference"))
+                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesInvoiceLine_LTT."IC Partner Reference"))
                         else
-                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesInvoiceLine_LTT."No."));
+                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesInvoiceLine_LTT."No."));
                     // ...beterna CLI 08.07.2019
                     PurchLine_LT.Type::Item,
                   PurchLine_LT.Type::"Charge (Item)": // BEDAV THK 28.02.17
-                        PurchLine_LT.Validate("No.", SalesInvoiceLine_LTT."No.");
+                        PurchLine_LT.Validate("No.", TempSalesInvoiceLine_LTT."No.");
                 end;
 
-                if SalesInvoiceLine_LTT."Variant Code" <> '' then
-                    PurchLine_LT.Validate("Variant Code", SalesInvoiceLine_LTT."Variant Code");
+                if TempSalesInvoiceLine_LTT."Variant Code" <> '' then
+                    PurchLine_LT.Validate("Variant Code", TempSalesInvoiceLine_LTT."Variant Code");
 
-                PurchLine_LT.Validate(Quantity, SalesInvoiceLine_LTT.Quantity);
-                PurchLine_LT.Validate("Direct Unit Cost", SalesInvoiceLine_LTT."Unit Price");
-                PurchLine_LT.Validate("Line Discount %", SalesInvoiceLine_LTT."Line Discount %");
-                PurchLine_LT.Validate("Inv. Discount Amount", SalesInvoiceLine_LTT."Inv. Discount Amount");
+                PurchLine_LT.Validate(Quantity, TempSalesInvoiceLine_LTT.Quantity);
+                PurchLine_LT.Validate("Direct Unit Cost", TempSalesInvoiceLine_LTT."Unit Price");
+                PurchLine_LT.Validate("Line Discount %", TempSalesInvoiceLine_LTT."Line Discount %");
+                PurchLine_LT.Validate("Inv. Discount Amount", TempSalesInvoiceLine_LTT."Inv. Discount Amount");
 
-                PurchLine_LT."Posted Sales Doc. No." := SalesInvoiceLine_LTT."Document No.";
-                PurchLine_LT."Posted Sales Doc. Line No." := SalesInvoiceLine_LTT."Line No.";
-                if SalesInvoiceLine_LTT."Shortcut Dimension 1 Code" <> '' then
-                    PurchLine_LT.Validate("Shortcut Dimension 1 Code", SalesInvoiceLine_LTT."Shortcut Dimension 1 Code");
+                PurchLine_LT."Posted Sales Doc. No." := TempSalesInvoiceLine_LTT."Document No.";
+                PurchLine_LT."Posted Sales Doc. Line No." := TempSalesInvoiceLine_LTT."Line No.";
+                if TempSalesInvoiceLine_LTT."Shortcut Dimension 1 Code" <> '' then
+                    PurchLine_LT.Validate("Shortcut Dimension 1 Code", TempSalesInvoiceLine_LTT."Shortcut Dimension 1 Code");
 
                 PurchLine_LT.Modify();
 
                 // BEDAV USC 17.10.14...
-                // PurchLine_LT.TestField("VAT %",SalesInvoiceLine_LTT."VAT %");
-                PurchLine_LT.TestField("VAT Calculation Type", SalesInvoiceLine_LTT."VAT Calculation Type");
+                // PurchLine_LT.TestField("VAT %",TempSalesInvoiceLine_LTT."VAT %");
+                PurchLine_LT.TestField("VAT Calculation Type", TempSalesInvoiceLine_LTT."VAT Calculation Type");
                 if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
-                    PurchLine_LT.TestField("VAT %", SalesInvoiceLine_LTT."VAT %");
+                    PurchLine_LT.TestField("VAT %", TempSalesInvoiceLine_LTT."VAT %");
             // ...BEDAV USC 17.10.14
-            until SalesInvoiceLine_LTT.Next() = 0;
+            until TempSalesInvoiceLine_LTT.Next() = 0;
         end;
 
         SalesInvoiceLine_LT.SetRange(Type, SalesInvoiceLine_LT.Type::" ");

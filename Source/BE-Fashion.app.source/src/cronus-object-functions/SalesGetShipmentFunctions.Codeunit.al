@@ -23,7 +23,7 @@ codeunit 5079436 "Sales-Get Shipment Functions"
     [Scope('OnPrem')]
     procedure ProcessOnBeforeTransferLineToSalesDoc(var SalesShipmentHeader_PT: Record "Sales Shipment Header"; var SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesHeader_PT: Record "Sales Header"; var TransferLine_P: Boolean)
     var
-        SalesHeaderCreated_LTT: Record "Sales Header" temporary;
+        TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
     begin
         // beterna SKe 10.04.2019
         // FN-Funktionen vor Übernahme der Verkaufslieferzeilen in die Verkaufsrechnung. Ausgelagert aus CU 64.
@@ -34,8 +34,8 @@ codeunit 5079436 "Sales-Get Shipment Functions"
             TransferLine_P := CheckSalesHeaderInFieldsWithSalesShpHeader_FN(1,
                                                                       SalesHeader_PT,
                                                                       SalesShipmentHeader_PT,
-                                                                      SalesHeaderCreated_LTT);  // wird für Typ 1 nicht verwendet
-                                                                                                // ...BEDAV SF 23.02.16
+                                                                      TempSalesHeaderCreated_LTT);  // wird für Typ 1 nicht verwendet
+                                                                                                    // ...BEDAV SF 23.02.16
     end;
 
     local procedure IsEmptyInvoice_FN(SalesHeader_PT: Record "Sales Header"): Boolean

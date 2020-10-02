@@ -328,7 +328,7 @@ table 5079410 "Purchase Order Statistic"
     procedure OpenPurchOrderStatistik(DocumentNoFilter_P: Text; BuyfromVendorNoFilter_P: Text; TargetBuyfromVendorNoFilter_P: Text; LocationCodeFilter_P: Text; OrderTypeFilter_P: Text; StatusFilter_P: Text; OrderSeasonFilter_P: Text; ExpWhsReceiptDateFilter_P: Text; ItemNoFilter_P: Text; ItemNo2Filter_P: Text; BrandFilter_P: Text; ColourFilter_P: Text; SizeRunFilter_P: Text)
     var
         PurchaseOrderStatistic_LT: Record "Purchase Order Statistic";
-        PurchaseOrderStatistic_LTT: Record "Purchase Order Statistic" temporary;
+        TempPurchaseOrderStatistic_LTT: Record "Purchase Order Statistic" temporary;
         PurchaseOrderStatistic_LP: Page "Purchase Order Statistic";
     begin
         PurchaseOrderStatistic_LT.Reset();
@@ -346,12 +346,12 @@ table 5079410 "Purchase Order Statistic"
         PurchaseOrderStatistic_LT.SetFilter("Size Run Filter", SizeRunFilter_P);
 
         // Temp. Rec erzeugen....
-        PurchaseOrderStatistic_LTT.DeleteAll();
-        PurchaseOrderStatistic_LTT.CreateLinesWithQuery(PurchaseOrderStatistic_LT, PurchaseOrderStatistic_LTT);
+        TempPurchaseOrderStatistic_LTT.DeleteAll();
+        TempPurchaseOrderStatistic_LTT.CreateLinesWithQuery(PurchaseOrderStatistic_LT, TempPurchaseOrderStatistic_LTT);
 
         // Temp. Rec anzeigen....
         Clear(PurchaseOrderStatistic_LP);
-        PurchaseOrderStatistic_LP.CopyTempRec_FN(PurchaseOrderStatistic_LTT);
+        PurchaseOrderStatistic_LP.CopyTempRec_FN(TempPurchaseOrderStatistic_LTT);
         PurchaseOrderStatistic_LP.RunModal();
     end;
 

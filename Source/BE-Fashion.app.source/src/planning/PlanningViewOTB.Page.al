@@ -1425,7 +1425,7 @@ page 5138669 "Planning View OTB"
                 //     trigger OnAction()
                 //     begin
                 //         //Umsatzplanung_LR.SetDocNo("Planning Document No.");
-                //         //Umsatzplanung_LR.RUNMODAL();
+                //         //Umsatzplanung_LR.RunModal();
                 //         //Clear(Umsatzplanung_LR);
                 //     end;
                 // }
@@ -1563,7 +1563,7 @@ page 5138669 "Planning View OTB"
         IF PlanDoc_LT."Last Update Control Doc." = 0DT THEN
           msg_L := Text001_L
         ELSE
-          msg_L := STRSUBSTNO(Text002_L, Format(PlanDoc_LT."Last Update Control Doc."));
+          msg_L := StrSubstNo(Text002_L, Format(PlanDoc_LT."Last Update Control Doc."));
         IF Confirm(msg_L, false, PlanDoc_LT."Last Update Control Doc.") then begin
           UpdateOTB();
         end;

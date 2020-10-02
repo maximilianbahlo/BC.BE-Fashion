@@ -587,14 +587,14 @@ page 5079314 "Availability Information"
                 RecRef_LTR.GetTable(AvailabilityMatrixLine_PT);
                 //FN ROP 11.06.18...
                 for Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 1") to AvailabilityMatrixLine_PT.FieldNo("Field 40") do begin
-                    //statt:FOR Index_L := AvailabilityMatrixLine_PT.FIELDNO("Field 1") TO AvailabilityMatrixLine_PT.FIELDNO("Field 20") DO BEGIN
+                    //statt:FOR Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 1") TO AvailabilityMatrixLine_PT.FieldNo("Field 20") do begin
                     // ...FN ROP 11.06.18
                     FieldRef_LFR := RecRef_LTR.Field(Index_L);
                     if Format(FieldRef_LFR.Value()) = SizeCode_P then begin
                         SizeIndex_L := Index_L;
                         //FN ROP 12.06.18...
                         Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 40");
-                        //statt:Index_L := AvailabilityMatrixLine_PT.FIELDNO("Field 20");
+                        //statt:Index_L := AvailabilityMatrixLine_PT.FieldNo("Field 20");
                         // ...FN ROP 12.06.18
                     end;
                 end;

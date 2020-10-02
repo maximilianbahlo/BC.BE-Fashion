@@ -326,7 +326,7 @@ page 5232540 "Sales Order Statistic Filter"
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var
-        SalesOrderStatistic_LTT: Record "Sales Order Statistic" temporary;
+        TempSalesOrderStatistic_LTT: Record "Sales Order Statistic" temporary;
         SalesOrderStatistic_LP: Page "Sales Order Statistic";
         CalcStatisticsQst: Label 'Do you want to calculate the statistics?\Continue.';
     begin
@@ -335,12 +335,12 @@ page 5232540 "Sales Order Statistic Filter"
 
         if CloseAction in [Action::OK, Action::LookupOK] then begin
             // Temp. Rec erzeugen....
-            SalesOrderStatistic_LTT.DeleteAll();
-            SalesOrderStatistic_LTT.CreateLinesWithQuery(Rec, SalesOrderStatistic_LTT);
+            TempSalesOrderStatistic_LTT.DeleteAll();
+            TempSalesOrderStatistic_LTT.CreateLinesWithQuery(Rec, TempSalesOrderStatistic_LTT);
 
             // Temp. Rec anzeigen....
             Clear(SalesOrderStatistic_LP);
-            SalesOrderStatistic_LP.CopyTempRec(SalesOrderStatistic_LTT);
+            SalesOrderStatistic_LP.CopyTempRec(TempSalesOrderStatistic_LTT);
             SalesOrderStatistic_LP.RunModal();
         end;
     end;

@@ -1334,7 +1334,7 @@ codeunit 5407520 "Search Mgt."
 
     local procedure DetailSearchArchSalesOrders(var DocumentSearch_PT: Record "Document Search"; SalesHeaderArchive_PT: Record "Sales Header Archive"): Boolean
     var
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesLine_LT: Record "Sales Line Archive";
         Copy_L: Boolean;
         ArchivedOrderLbl: Label 'Arch. order %1', Comment = '%1';
@@ -1378,9 +1378,9 @@ codeunit 5407520 "Search Mgt."
                                  DocumentSearch_PT
                                  );
 
-            SalesHeaderTemp_LTT.Init();
-            SalesHeaderTemp_LTT.TransferFields(SalesHeaderArchive_PT);
-            GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+            TempSalesHeader_LTT.Init();
+            TempSalesHeader_LTT.TransferFields(SalesHeaderArchive_PT);
+            GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                       DocumentSearch_PT."Entry No.",
                                       DocumentSearch_PT,
                                       DocumentSearch_PT."Document No.",
@@ -1393,7 +1393,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchSalesInvoices(var DocumentSearch_PT: Record "Document Search"; SalesHeader_PT: Record "Sales Header"): Boolean
     var
         SalesLine_LT: Record "Sales Line";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
         InvoiceLbl: Label 'Invoice %1', Comment = '%1';
@@ -1439,27 +1439,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                if SalesHeaderTemp_LTT.Find('-') then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                if TempSalesHeader_LTT.Find('-') then
                     repeat
-                        InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                        InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
+                        GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until SalesHeaderTemp_LTT.Next() = 0
+                    until TempSalesHeader_LTT.Next() = 0
                 else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                        if SalesHeaderTemp_LTT.Find('-') then
+                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                        if TempSalesHeader_LTT.Find('-') then
                             repeat
-                                InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until SalesHeaderTemp_LTT.Next() = 0;
+                            until TempSalesHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -1468,7 +1468,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchPostedSInvoices(var DocumentSearch_PT: Record "Document Search"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"): Boolean
     var
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
         PostedInvoiceLbl: Label 'Posted invoice %1', Comment = '%1';
@@ -1512,27 +1512,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then begin
-                if SalesHeaderTemp_LTT.Find('-') then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then begin
+                if TempSalesHeader_LTT.Find('-') then
                     repeat
-                        InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                        InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
+                        GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until SalesHeaderTemp_LTT.Next() = 0;
+                    until TempSalesHeader_LTT.Next() = 0;
             end else
-                if GetSalesHeaderArchive(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                    if SalesHeaderTemp_LTT.Find('-') then
+                if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                    if TempSalesHeader_LTT.Find('-') then
                         repeat
-                            InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, true);
-                            GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                            InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                            GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                       DocumentSearch_PT."Entry No.",
                                                       DocumentSearch_PT,
                                                       RootDocNo_L,
                                                       DocumentSearch_PT.Indentation);
-                        until SalesHeaderTemp_LTT.Next() = 0;
+                        until TempSalesHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -1541,7 +1541,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchSalesShpts(var DocumentSearch_PT: Record "Document Search"; SalesShipmentHeader_PT: Record "Sales Shipment Header"): Boolean
     var
         SalesShipmentLine_LT: Record "Sales Shipment Line";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
         ShipmentLbl: Label 'Shipment %1', Comment = '%1';
@@ -1586,27 +1586,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                if SalesHeaderTemp_LTT.Find('-') then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                if TempSalesHeader_LTT.Find('-') then
                     repeat
-                        InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                        InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
+                        GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until SalesHeaderTemp_LTT.Next() = 0
+                    until TempSalesHeader_LTT.Next() = 0
                 else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                        if SalesHeaderTemp_LTT.Find('-') then
+                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                        if TempSalesHeader_LTT.Find('-') then
                             repeat
-                                InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until SalesHeaderTemp_LTT.Next() = 0;
+                            until TempSalesHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -1615,7 +1615,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchWShpts(var DocumentSearch_PT: Record "Document Search"; WhseShptHeader_PT: Record "Warehouse Shipment Header"): Boolean
     var
         WhseShptLine_LT: Record "Warehouse Shipment Line";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         Customer_LT: Record Customer;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
@@ -1665,27 +1665,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                if SalesHeaderTemp_LTT.Find('-') then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                if TempSalesHeader_LTT.Find('-') then
                     repeat
-                        InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                        InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
+                        GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until SalesHeaderTemp_LTT.Next() = 0
+                    until TempSalesHeader_LTT.Next() = 0
                 else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                        if SalesHeaderTemp_LTT.Find('-') then
+                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                        if TempSalesHeader_LTT.Find('-') then
                             repeat
-                                InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until SalesHeaderTemp_LTT.Next() = 0;
+                            until TempSalesHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -1694,7 +1694,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchPostedWShpts(var DocumentSearch_PT: Record "Document Search"; PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"): Boolean
     var
         WhseShptLine_LT: Record "Posted Whse. Shipment Line";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         Customer_LT: Record Customer;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
@@ -1744,27 +1744,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                if SalesHeaderTemp_LTT.Find('-') then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                if TempSalesHeader_LTT.Find('-') then
                     repeat
-                        InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                        InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
+                        GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until SalesHeaderTemp_LTT.Next() = 0
+                    until TempSalesHeader_LTT.Next() = 0
                 else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                        if SalesHeaderTemp_LTT.Find('-') then
+                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                        if TempSalesHeader_LTT.Find('-') then
                             repeat
-                                InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until SalesHeaderTemp_LTT.Next() = 0;
+                            until TempSalesHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -1773,7 +1773,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchSalesCrMemos(var DocumentSearch_PT: Record "Document Search"; SalesHeader_PT: Record "Sales Header"): Boolean
     var
         SalesLine_LT: Record "Sales Line";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         Copy_L: Boolean;
         RootDocNo_L: Code[20];
         CreditMemoLbl: Label 'Gutschrift %1', Comment = '%1';
@@ -1818,27 +1818,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                if SalesHeaderTemp_LTT.Find('-') then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                if TempSalesHeader_LTT.Find('-') then
                     repeat
-                        InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                        InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
+                        GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until SalesHeaderTemp_LTT.Next() = 0
+                    until TempSalesHeader_LTT.Next() = 0
                 else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                        if SalesHeaderTemp_LTT.Find('-') then
+                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                        if TempSalesHeader_LTT.Find('-') then
                             repeat
-                                InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until SalesHeaderTemp_LTT.Next() = 0;
+                            until TempSalesHeader_LTT.Next() = 0;
         end;
 
 
@@ -1848,7 +1848,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchPostedSalesCrMemos(var DocumentSearch_PT: Record "Document Search"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"): Boolean
     var
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         Copy_L: Boolean;
         RootDocNo_L: Code[20];
         PostedSalesCreditMemoLbl: Label 'Geb. Gutschrift %1', Comment = '%1';
@@ -1893,27 +1893,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                if SalesHeaderTemp_LTT.Find('-') then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                if TempSalesHeader_LTT.Find('-') then
                     repeat
-                        InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                        InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
+                        GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until SalesHeaderTemp_LTT.Next() = 0
+                    until TempSalesHeader_LTT.Next() = 0
                 else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                        if SalesHeaderTemp_LTT.Find('-') then
+                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                        if TempSalesHeader_LTT.Find('-') then
                             repeat
-                                InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until SalesHeaderTemp_LTT.Next() = 0;
+                            until TempSalesHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -1922,7 +1922,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchSalesReturnOrder(var DocumentSearch_PT: Record "Document Search"; SalesHeader_PT: Record "Sales Header"): Boolean
     var
         SalesLine_LT: Record "Sales Line";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         Copy_L: Boolean;
         RootDocNo_L: Code[20];
         SalesReturnOrderLbl: Label 'Reklamation %1', Comment = '%1';
@@ -1967,27 +1967,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                if SalesHeaderTemp_LTT.Find('-') then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                if TempSalesHeader_LTT.Find('-') then
                     repeat
-                        InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                        InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
+                        GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until SalesHeaderTemp_LTT.Next() = 0
+                    until TempSalesHeader_LTT.Next() = 0
                 else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                        if SalesHeaderTemp_LTT.Find('-') then
+                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                        if TempSalesHeader_LTT.Find('-') then
                             repeat
-                                InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until SalesHeaderTemp_LTT.Next() = 0;
+                            until TempSalesHeader_LTT.Next() = 0;
         end;
 
 
@@ -1997,7 +1997,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchPostedSalesReturnOrder(var DocumentSearch_PT: Record "Document Search"; ReturnReceiptHeader_PT: Record "Return Receipt Header"): Boolean
     var
         ReturnReceiptLine_LT: Record "Return Receipt Line";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         Copy_L: Boolean;
         RootDocNo_L: Code[20];
         PostedReturnOrderLbl: Label 'Geb. Reklamation %1', Comment = '%1';
@@ -2042,27 +2042,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                if SalesHeaderTemp_LTT.Find('-') then
+            if GetSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                if TempSalesHeader_LTT.Find('-') then
                     repeat
-                        InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                        InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, false);
+                        GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until SalesHeaderTemp_LTT.Next() = 0
+                    until TempSalesHeader_LTT.Next() = 0
                 else
-                    if GetSalesHeaderArchive(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L) then
-                        if SalesHeaderTemp_LTT.Find('-') then
+                    if GetSalesHeaderArchive(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L) then
+                        if TempSalesHeader_LTT.Find('-') then
                             repeat
-                                InsertSalesHeader(DocumentSearch_PT, SalesHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedSalesDocuments(SalesHeaderTemp_LTT,
+                                InsertSalesHeader(DocumentSearch_PT, TempSalesHeader_LTT, RootDocNo_L, true);
+                                GetAssignedSalesDocuments(TempSalesHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until SalesHeaderTemp_LTT.Next() = 0;
+                            until TempSalesHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -2080,20 +2080,20 @@ codeunit 5407520 "Search Mgt."
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
         SalesShptHeaderTemp_LTT: Record "Sales Shipment Header" temporary;
         SalesShptHeader_LT: Record "Sales Shipment Header";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesLine_LT: Record "Sales Line";
         PackageHeaderArchive_LT: Record "Package Header Archive";
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-        SalesCrMemoHeader_LTT: Record "Sales Cr.Memo Header" temporary;
-        ReturnReceiptHeader_LTT: Record "Return Receipt Header" temporary;
+        TempSalesCrMemoHeader_LTT: Record "Sales Cr.Memo Header" temporary;
+        TempReturnReceiptHeader_LTT: Record "Return Receipt Header" temporary;
         ReturnReceiptLine_LT: Record "Return Receipt Line";
         PurchaseLine_LT: Record "Purchase Line";
-        PurchaseHeader_LTT: Record "Purchase Header" temporary;
+        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        WarehouseReceiptHeaderTemp_LTT: Record "Warehouse Receipt Header" temporary;
+        TempWarehouseReceiptHeader_LTT: Record "Warehouse Receipt Header" temporary;
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        PostedWhseReceiptHeader_LTT: Record "Posted Whse. Receipt Header" temporary;
+        TempPostedWhseReceiptHeader_LTT: Record "Posted Whse. Receipt Header" temporary;
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         NextEntryNo_L: Integer;
         LastAttachedToEntryNo_L: Integer;
@@ -2117,8 +2117,8 @@ codeunit 5407520 "Search Mgt."
         NextEntryNo_L := LastEntry_P;
 
         //zugehörige Bestellungen (Special)
-        PurchaseHeader_LTT.Reset();
-        PurchaseHeader_LTT.DeleteAll();
+        TempPurchaseHeader_LTT.Reset();
+        TempPurchaseHeader_LTT.DeleteAll();
 
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetCurrentKey("Document Type", "Document No.", "Line No.");
@@ -2127,11 +2127,11 @@ codeunit 5407520 "Search Mgt."
         PurchaseLine_LT.SetRange("Special Order Sales No.", SalesHeader_PT."No.");
         if PurchaseLine_LT.FindSet() then
             repeat
-                if not PurchaseHeader_LTT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.") then begin
-                    PurchaseHeader_LTT.Init();
-                    PurchaseHeader_LTT."Document Type" := PurchaseLine_LT."Document Type";
-                    PurchaseHeader_LTT."No." := PurchaseLine_LT."Document No.";
-                    PurchaseHeader_LTT.Insert();
+                if not TempPurchaseHeader_LTT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.") then begin
+                    TempPurchaseHeader_LTT.Init();
+                    TempPurchaseHeader_LTT."Document Type" := PurchaseLine_LT."Document Type";
+                    TempPurchaseHeader_LTT."No." := PurchaseLine_LT."Document No.";
+                    TempPurchaseHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
                     OriginalSearched_L := (RootDocNo_P = DocumentSearch_PT."Source No.") or
@@ -2161,8 +2161,8 @@ codeunit 5407520 "Search Mgt."
             until PurchaseLine_LT.Next() = 0;
 
         //zugehörige Bestellungen (Direkt)
-        //PurchaseHeader_LTT.Reset();
-        //PurchaseHeader_LTT.DeleteAll();
+        //TempPurchaseHeader_LTT.Reset();
+        //TempPurchaseHeader_LTT.DeleteAll();
 
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetCurrentKey("Document Type", "Document No.", "Line No.");
@@ -2171,11 +2171,11 @@ codeunit 5407520 "Search Mgt."
         PurchaseLine_LT.SetRange("Sales Order No.", SalesHeader_PT."No.");
         if PurchaseLine_LT.FindSet() then
             repeat
-                if not PurchaseHeader_LTT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.") then begin
-                    PurchaseHeader_LTT.Init();
-                    PurchaseHeader_LTT."Document Type" := PurchaseLine_LT."Document Type";
-                    PurchaseHeader_LTT."No." := PurchaseLine_LT."Document No.";
-                    PurchaseHeader_LTT.Insert();
+                if not TempPurchaseHeader_LTT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.") then begin
+                    TempPurchaseHeader_LTT.Init();
+                    TempPurchaseHeader_LTT."Document Type" := PurchaseLine_LT."Document Type";
+                    TempPurchaseHeader_LTT."No." := PurchaseLine_LT."Document No.";
+                    TempPurchaseHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
                     OriginalSearched_L := (RootDocNo_P = DocumentSearch_PT."Source No.") or
@@ -2262,12 +2262,12 @@ codeunit 5407520 "Search Mgt."
                 SalesInvoiceHeaderTemp_LTT.DeleteAll();
                 SalesShptHeaderTemp_LTT.Reset();
                 SalesShptHeaderTemp_LTT.DeleteAll();
-                SalesHeaderTemp_LTT.Reset();
-                SalesHeaderTemp_LTT.DeleteAll();
-                SalesCrMemoHeader_LTT.Reset();
-                SalesCrMemoHeader_LTT.DeleteAll();
-                ReturnReceiptHeader_LTT.Reset();
-                ReturnReceiptHeader_LTT.DeleteAll();
+                TempSalesHeader_LTT.Reset();
+                TempSalesHeader_LTT.DeleteAll();
+                TempSalesCrMemoHeader_LTT.Reset();
+                TempSalesCrMemoHeader_LTT.DeleteAll();
+                TempReturnReceiptHeader_LTT.Reset();
+                TempReturnReceiptHeader_LTT.DeleteAll();
 
                 if not WhseShptHeaderTemp_LTT.Get(PostedWhseShptLine_LT."No.") then begin
                     WhseShptHeaderTemp_LTT.Init();
@@ -2448,11 +2448,11 @@ codeunit 5407520 "Search Mgt."
         SalesLine_LT.SetRange("Returned Sales Order No.", SalesHeader_PT."No.");
         if SalesLine_LT.FindSet() then
             repeat
-                if not SalesHeaderTemp_LTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
-                    SalesHeaderTemp_LTT.Init();
-                    SalesHeaderTemp_LTT."Document Type" := SalesLine_LT."Document Type";
-                    SalesHeaderTemp_LTT."No." := SalesLine_LT."Document No.";
-                    SalesHeaderTemp_LTT.Insert();
+                if not TempSalesHeader_LTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
+                    TempSalesHeader_LTT.Init();
+                    TempSalesHeader_LTT."Document Type" := SalesLine_LT."Document Type";
+                    TempSalesHeader_LTT."No." := SalesLine_LT."Document No.";
+                    TempSalesHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
                     OriginalSearched_L := BelongsToRoot_L or
@@ -2486,10 +2486,10 @@ codeunit 5407520 "Search Mgt."
                     if WarehouseReceiptLine_LT.FindSet() then
                         repeat
                             // Wareneingänge
-                            if not WarehouseReceiptHeaderTemp_LTT.Get(WarehouseReceiptLine_LT."No.") and WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_LT."No.") then begin
-                                WarehouseReceiptHeaderTemp_LTT.Init();
-                                WarehouseReceiptHeaderTemp_LTT."No." := WarehouseReceiptLine_LT."No.";
-                                WarehouseReceiptHeaderTemp_LTT.Insert();
+                            if not TempWarehouseReceiptHeader_LTT.Get(WarehouseReceiptLine_LT."No.") and WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_LT."No.") then begin
+                                TempWarehouseReceiptHeader_LTT.Init();
+                                TempWarehouseReceiptHeader_LTT."No." := WarehouseReceiptLine_LT."No.";
+                                TempWarehouseReceiptHeader_LTT.Insert();
 
                                 NextEntryNo_L += 1;
                                 OriginalSearched_L := BelongsToRoot_L or
@@ -2525,10 +2525,10 @@ codeunit 5407520 "Search Mgt."
                     PostedWhseReceiptLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
                     if PostedWhseReceiptLine_LT.FindSet() then
                         repeat
-                            if not PostedWhseReceiptHeader_LTT.Get(PostedWhseReceiptLine_LT."No.") and PostedWhseReceiptHeader_LT.Get(PostedWhseReceiptLine_LT."No.") then begin
-                                PostedWhseReceiptHeader_LTT.Init();
-                                PostedWhseReceiptHeader_LTT."No." := PostedWhseReceiptLine_LT."No.";
-                                PostedWhseReceiptHeader_LTT.Insert();
+                            if not TempPostedWhseReceiptHeader_LTT.Get(PostedWhseReceiptLine_LT."No.") and PostedWhseReceiptHeader_LT.Get(PostedWhseReceiptLine_LT."No.") then begin
+                                TempPostedWhseReceiptHeader_LTT.Init();
+                                TempPostedWhseReceiptHeader_LTT."No." := PostedWhseReceiptLine_LT."No.";
+                                TempPostedWhseReceiptHeader_LTT.Insert();
 
                                 NextEntryNo_L += 1;
                                 OriginalSearched_L := BelongsToRoot_L or
@@ -2564,10 +2564,10 @@ codeunit 5407520 "Search Mgt."
         ReturnReceiptLine_LT.SetRange("Returned Sales Order No.", SalesHeader_PT."No.");
         if ReturnReceiptLine_LT.FindSet() then
             repeat
-                if not ReturnReceiptHeader_LTT.Get(ReturnReceiptLine_LT."Document No.") then begin
-                    ReturnReceiptHeader_LTT.Init();
-                    ReturnReceiptHeader_LTT."No." := ReturnReceiptLine_LT."Document No.";
-                    ReturnReceiptHeader_LTT.Insert();
+                if not TempReturnReceiptHeader_LTT.Get(ReturnReceiptLine_LT."Document No.") then begin
+                    TempReturnReceiptHeader_LTT.Init();
+                    TempReturnReceiptHeader_LTT."No." := ReturnReceiptLine_LT."Document No.";
+                    TempReturnReceiptHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
                     OriginalSearched_L := BelongsToRoot_L or
@@ -2604,11 +2604,11 @@ codeunit 5407520 "Search Mgt."
         SalesLine_LT.SetRange("Returned Sales Order No.", SalesHeader_PT."No.");
         if SalesLine_LT.FindSet() then
             repeat
-                if not SalesHeaderTemp_LTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
-                    SalesHeaderTemp_LTT.Init();
-                    SalesHeaderTemp_LTT."Document Type" := SalesLine_LT."Document Type";
-                    SalesHeaderTemp_LTT."No." := SalesLine_LT."Document No.";
-                    SalesHeaderTemp_LTT.Insert();
+                if not TempSalesHeader_LTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
+                    TempSalesHeader_LTT.Init();
+                    TempSalesHeader_LTT."Document Type" := SalesLine_LT."Document Type";
+                    TempSalesHeader_LTT."No." := SalesLine_LT."Document No.";
+                    TempSalesHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
                     OriginalSearched_L := BelongsToRoot_L or
@@ -2642,10 +2642,10 @@ codeunit 5407520 "Search Mgt."
         SalesCrMemoLine_LT.SetRange("Returned Sales Order No.", SalesHeader_PT."No.");
         if SalesCrMemoLine_LT.FindSet() then
             repeat
-                if not SalesCrMemoHeader_LTT.Get(SalesCrMemoLine_LT."Document No.") then begin
-                    SalesCrMemoHeader_LTT.Init();
-                    SalesCrMemoHeader_LTT."No." := SalesCrMemoLine_LT."Document No.";
-                    SalesCrMemoHeader_LTT.Insert();
+                if not TempSalesCrMemoHeader_LTT.Get(SalesCrMemoLine_LT."Document No.") then begin
+                    TempSalesCrMemoHeader_LTT.Init();
+                    TempSalesCrMemoHeader_LTT."No." := SalesCrMemoLine_LT."Document No.";
+                    TempSalesCrMemoHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
                     OriginalSearched_L := BelongsToRoot_L or
@@ -3833,7 +3833,7 @@ codeunit 5407520 "Search Mgt."
 
     local procedure DetailSearchArchPurchOrders(var DocumentSearch_PT: Record "Document Search"; PurchaseHeaderArchive_PT: Record "Purchase Header Archive"): Boolean
     var
-        PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
+        TempPurchHeader_LTT: Record "Purchase Header" temporary;
         PurchLine_LT: Record "Purchase Line Archive";
         Copy_L: Boolean;
         ArchivedPurchaseOrderLbl: Label 'Arch. purchase Order %1', Comment = '%1';
@@ -3880,9 +3880,9 @@ codeunit 5407520 "Search Mgt."
                                  );
 
 
-            PurchHeaderTemp_LTT.Init();
-            PurchHeaderTemp_LTT.TransferFields(PurchaseHeaderArchive_PT);
-            GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+            TempPurchHeader_LTT.Init();
+            TempPurchHeader_LTT.TransferFields(PurchaseHeaderArchive_PT);
+            GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                       DocumentSearch_PT."Entry No.",
                                       DocumentSearch_PT,
                                       DocumentSearch_PT."Document No.",
@@ -3895,7 +3895,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchPurchInvoices(var DocumentSearch_PT: Record "Document Search"; PurchHeader_PT: Record "Purchase Header"): Boolean
     var
         PurchLine_LT: Record "Purchase Line";
-        PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
+        TempPurchHeader_LTT: Record "Purchase Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
         PurchaseInvoiceLbl: Label 'Purchase Invoice %1', Comment = '%1';
@@ -3940,27 +3940,27 @@ codeunit 5407520 "Search Mgt."
                                  );
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                if PurchHeaderTemp_LTT.Find('-') then
+            if GetPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                if TempPurchHeader_LTT.Find('-') then
                     repeat
-                        InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                        InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, false);
+                        GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until PurchHeaderTemp_LTT.Next() = 0
+                    until TempPurchHeader_LTT.Next() = 0
                 else
-                    if GetPurchHeaderArchive(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                        if PurchHeaderTemp_LTT.Find('-') then
+                    if GetPurchHeaderArchive(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                        if TempPurchHeader_LTT.Find('-') then
                             repeat
-                                InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                                InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, true);
+                                GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until PurchHeaderTemp_LTT.Next() = 0
+                            until TempPurchHeader_LTT.Next() = 0
         end;
 
         exit(Copy_L);
@@ -3969,7 +3969,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchPostedPInvoices(var DocumentSearch_PT: Record "Document Search"; PurchInvHeader_PT: Record "Purch. Inv. Header"): Boolean
     var
         PurchLine_LT: Record "Purch. Inv. Line";
-        PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
+        TempPurchHeader_LTT: Record "Purchase Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
         PostedPurchaseInvoiceLbl: Label 'Posted Purchase Invoice %1', Comment = '%1';
@@ -4013,27 +4013,27 @@ codeunit 5407520 "Search Mgt."
                                  );
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                if PurchHeaderTemp_LTT.Find('-') then
+            if GetPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                if TempPurchHeader_LTT.Find('-') then
                     repeat
-                        InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                        InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, false);
+                        GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until PurchHeaderTemp_LTT.Next() = 0
+                    until TempPurchHeader_LTT.Next() = 0
                 else
-                    if GetPurchHeaderArchive(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                        if PurchHeaderTemp_LTT.Find('-') then
+                    if GetPurchHeaderArchive(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                        if TempPurchHeader_LTT.Find('-') then
                             repeat
-                                InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                                InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, true);
+                                GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until PurchHeaderTemp_LTT.Next() = 0
+                            until TempPurchHeader_LTT.Next() = 0
         end;
 
         exit(Copy_L);
@@ -4042,7 +4042,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchPurchRcpts(var DocumentSearch_PT: Record "Document Search"; PurchRcptHeader_PT: Record "Purch. Rcpt. Header"): Boolean
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
+        TempPurchHeader_LTT: Record "Purchase Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
         PurchaseReceiptLbl: Label 'Purchase Receipt %1', Comment = '%1';
@@ -4087,27 +4087,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                if PurchHeaderTemp_LTT.Find('-') then
+            if GetPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                if TempPurchHeader_LTT.Find('-') then
                     repeat
-                        InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                        InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, false);
+                        GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until PurchHeaderTemp_LTT.Next() = 0
+                    until TempPurchHeader_LTT.Next() = 0
                 else
-                    if GetPurchHeaderArchive(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                        if PurchHeaderTemp_LTT.Find('-') then
+                    if GetPurchHeaderArchive(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                        if TempPurchHeader_LTT.Find('-') then
                             repeat
-                                InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                                InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, true);
+                                GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until PurchHeaderTemp_LTT.Next() = 0;
+                            until TempPurchHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -4116,7 +4116,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchWhseRcpts(var DocumentSearch_PT: Record "Document Search"; WhseRcptHeader_PT: Record "Warehouse Receipt Header"): Boolean
     var
         WhseRcptLine_LT: Record "Warehouse Receipt Line";
-        PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
+        TempPurchHeader_LTT: Record "Purchase Header" temporary;
         Vendor_LT: Record Vendor;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
@@ -4162,27 +4162,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                if PurchHeaderTemp_LTT.Find('-') then
+            if GetPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                if TempPurchHeader_LTT.Find('-') then
                     repeat
-                        InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                        InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, false);
+                        GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until PurchHeaderTemp_LTT.Next() = 0
+                    until TempPurchHeader_LTT.Next() = 0
                 else
-                    if GetPurchHeaderArchive(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                        if PurchHeaderTemp_LTT.Find('-') then
+                    if GetPurchHeaderArchive(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                        if TempPurchHeader_LTT.Find('-') then
                             repeat
-                                InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                                InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, true);
+                                GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until PurchHeaderTemp_LTT.Next() = 0
+                            until TempPurchHeader_LTT.Next() = 0
         end;
 
         exit(Copy_L);
@@ -4191,7 +4191,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchPostedWhseRcpts(var DocumentSearch_PT: Record "Document Search"; PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"): Boolean
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
+        TempPurchHeader_LTT: Record "Purchase Header" temporary;
         Vendor_LT: Record Vendor;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
@@ -4236,27 +4236,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                if PurchHeaderTemp_LTT.Find('-') then
+            if GetPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                if TempPurchHeader_LTT.Find('-') then
                     repeat
-                        InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                        InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, false);
+                        GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until PurchHeaderTemp_LTT.Next() = 0
+                    until TempPurchHeader_LTT.Next() = 0
                 else
-                    if GetPurchHeaderArchive(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                        if PurchHeaderTemp_LTT.Find('-') then
+                    if GetPurchHeaderArchive(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                        if TempPurchHeader_LTT.Find('-') then
                             repeat
-                                InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                                InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, true);
+                                GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until PurchHeaderTemp_LTT.Next() = 0;
+                            until TempPurchHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -4265,7 +4265,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchAdvice(var DocumentSearch_PT: Record "Document Search"; AdviceHeader_PT: Record "Advice Header"): Boolean
     var
         AdviceLine_LT: Record "Advice Line";
-        PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
+        TempPurchHeader_LTT: Record "Purchase Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
         AdviceLbl: Label 'Advice %1', Comment = '%1';
@@ -4310,27 +4310,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                if PurchHeaderTemp_LTT.Find('-') then
+            if GetPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                if TempPurchHeader_LTT.Find('-') then
                     repeat
-                        InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                        InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, false);
+                        GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until PurchHeaderTemp_LTT.Next() = 0
+                    until TempPurchHeader_LTT.Next() = 0
                 else
-                    if GetPurchHeaderArchive(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                        if PurchHeaderTemp_LTT.Find('-') then
+                    if GetPurchHeaderArchive(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                        if TempPurchHeader_LTT.Find('-') then
                             repeat
-                                InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                                InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, true);
+                                GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until PurchHeaderTemp_LTT.Next() = 0;
+                            until TempPurchHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -4339,7 +4339,7 @@ codeunit 5407520 "Search Mgt."
     local procedure DetailSearchPostedAdvice(var DocumentSearch_PT: Record "Document Search"; PostedAdviceHeader_PT: Record "Posted Advice Header"): Boolean
     var
         PostedAdviceLine_LT: Record "Posted Advice Line";
-        PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
+        TempPurchHeader_LTT: Record "Purchase Header" temporary;
         RootDocNo_L: Code[20];
         Copy_L: Boolean;
         PostedAdviceLbl: Label 'Posted Advice %1', Comment = '%1';
@@ -4382,27 +4382,27 @@ codeunit 5407520 "Search Mgt."
 
             RootDocNo_L := DocumentSearch_PT."Document No.";
 
-            if GetPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                if PurchHeaderTemp_LTT.Find('-') then
+            if GetPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                if TempPurchHeader_LTT.Find('-') then
                     repeat
-                        InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, false);
-                        GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                        InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, false);
+                        GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                   DocumentSearch_PT."Entry No.",
                                                   DocumentSearch_PT,
                                                   RootDocNo_L,
                                                   DocumentSearch_PT.Indentation)
-                    until PurchHeaderTemp_LTT.Next() = 0
+                    until TempPurchHeader_LTT.Next() = 0
                 else
-                    if GetPurchHeaderArchive(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L) then
-                        if PurchHeaderTemp_LTT.Find('-') then
+                    if GetPurchHeaderArchive(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L) then
+                        if TempPurchHeader_LTT.Find('-') then
                             repeat
-                                InsertPurchHeader(DocumentSearch_PT, PurchHeaderTemp_LTT, RootDocNo_L, true);
-                                GetAssignedPurchDocuments(PurchHeaderTemp_LTT,
+                                InsertPurchHeader(DocumentSearch_PT, TempPurchHeader_LTT, RootDocNo_L, true);
+                                GetAssignedPurchDocuments(TempPurchHeader_LTT,
                                                           DocumentSearch_PT."Entry No.",
                                                           DocumentSearch_PT,
                                                           RootDocNo_L,
                                                           DocumentSearch_PT.Indentation);
-                            until PurchHeaderTemp_LTT.Next() = 0;
+                            until TempPurchHeader_LTT.Next() = 0;
         end;
 
         exit(Copy_L);
@@ -4932,14 +4932,14 @@ codeunit 5407520 "Search Mgt."
     [Scope('OnPrem')]
     procedure GetAssignedPurchDocuments(var PurchHeader_PT: Record "Purchase Header" temporary; LastEntry_P: Integer; var DocumentSearch_PT: Record "Document Search"; RootDocNo_P: Code[20]; Indentation_P: Integer)
     var
-        WhseRcptHeaderTemp_LTT: Record "Warehouse Receipt Header" temporary;
+        TempWhseRcptHeader_LTT: Record "Warehouse Receipt Header" temporary;
         WhseRcptHeader_LT: Record "Warehouse Receipt Header";
         WhseRcptLine_LT: Record "Warehouse Receipt Line";
         PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
         PostedWhseRcptLine2_LT: Record "Posted Whse. Receipt Line";
-        PurchInvoiceHeaderTemp_LTT: Record "Purch. Inv. Header" temporary;
-        PurchRcptHeaderTemp_LTT: Record "Purch. Rcpt. Header" temporary;
-        AdviceHeaderTemp_LTT: Record "Advice Header" temporary;
+        TempPurchInvoiceHeader_LTT: Record "Purch. Inv. Header" temporary;
+        TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
+        TempAdviceHeader_LTT: Record "Advice Header" temporary;
         AdviceLine_LT: Record "Advice Line";
         PostedAdviceLine_LT: Record "Posted Advice Line";
         PostedAdviceHeader_LT: Record "Posted Advice Header";
@@ -5050,8 +5050,8 @@ codeunit 5407520 "Search Mgt."
             until PurchaseLine_LT.Next() = 0;
 
         //WE pro Bestellung
-        WhseRcptHeaderTemp_LTT.Reset();
-        WhseRcptHeaderTemp_LTT.DeleteAll();
+        TempWhseRcptHeader_LTT.Reset();
+        TempWhseRcptHeader_LTT.DeleteAll();
 
         WhseRcptLine_LT.Reset();
         WhseRcptLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
@@ -5060,11 +5060,11 @@ codeunit 5407520 "Search Mgt."
         WhseRcptLine_LT.SetRange("Source No.", PurchHeader_PT."No.");
         if WhseRcptLine_LT.Find('-') then
             repeat
-                if not WhseRcptHeaderTemp_LTT.Get(WhseRcptLine_LT."No.") then begin
+                if not TempWhseRcptHeader_LTT.Get(WhseRcptLine_LT."No.") then begin
                     WhseRcptHeader_LT.Get(WhseRcptLine_LT."No.");
-                    WhseRcptHeaderTemp_LTT.Init();
-                    WhseRcptHeaderTemp_LTT."No." := WhseRcptLine_LT."No.";
-                    WhseRcptHeaderTemp_LTT.Insert();
+                    TempWhseRcptHeader_LTT.Init();
+                    TempWhseRcptHeader_LTT."No." := WhseRcptLine_LT."No.";
+                    TempWhseRcptHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
                     OriginalSearched_L := (RootDocNo_P = DocumentSearch_PT."Source No.") or
@@ -5100,17 +5100,17 @@ codeunit 5407520 "Search Mgt."
             repeat
                 BelongsToRoot_L := false;
 
-                PurchInvoiceHeaderTemp_LTT.Reset();
-                PurchInvoiceHeaderTemp_LTT.DeleteAll();
-                PurchRcptHeaderTemp_LTT.Reset();
-                PurchRcptHeaderTemp_LTT.DeleteAll();
-                AdviceHeaderTemp_LTT.Reset();
-                AdviceHeaderTemp_LTT.DeleteAll();
+                TempPurchInvoiceHeader_LTT.Reset();
+                TempPurchInvoiceHeader_LTT.DeleteAll();
+                TempPurchRcptHeader_LTT.Reset();
+                TempPurchRcptHeader_LTT.DeleteAll();
+                TempAdviceHeader_LTT.Reset();
+                TempAdviceHeader_LTT.DeleteAll();
 
-                if not WhseRcptHeaderTemp_LTT.Get(PostedWhseRcptLine_LT."No.") then begin
-                    WhseRcptHeaderTemp_LTT.Init();
-                    WhseRcptHeaderTemp_LTT."No." := PostedWhseRcptLine_LT."No.";
-                    WhseRcptHeaderTemp_LTT.Insert();
+                if not TempWhseRcptHeader_LTT.Get(PostedWhseRcptLine_LT."No.") then begin
+                    TempWhseRcptHeader_LTT.Init();
+                    TempWhseRcptHeader_LTT."No." := PostedWhseRcptLine_LT."No.";
+                    TempWhseRcptHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
 
@@ -5145,10 +5145,10 @@ codeunit 5407520 "Search Mgt."
                     AdviceLine_LT.SetRange("Source No.", PurchHeader_PT."No.");
                     if AdviceLine_LT.FindSet() then
                         repeat
-                            if not AdviceHeaderTemp_LTT.Get(AdviceLine_LT."Document No.") then begin
-                                AdviceHeaderTemp_LTT.Init();
-                                AdviceHeaderTemp_LTT."No." := AdviceLine_LT."Document No.";
-                                AdviceHeaderTemp_LTT.Insert();
+                            if not TempAdviceHeader_LTT.Get(AdviceLine_LT."Document No.") then begin
+                                TempAdviceHeader_LTT.Init();
+                                TempAdviceHeader_LTT."No." := AdviceLine_LT."Document No.";
+                                TempAdviceHeader_LTT.Insert();
 
                                 NextEntryNo_L += 1;
 
@@ -5177,15 +5177,15 @@ codeunit 5407520 "Search Mgt."
                                 WhseRcptLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
                                 WhseRcptLine_LT.SetRange("Source Type", Database::"Advice Line");
                                 WhseRcptLine_LT.SetRange("Source Subtype", 0);
-                                WhseRcptLine_LT.SetRange("Source No.", AdviceHeaderTemp_LTT."No.");
+                                WhseRcptLine_LT.SetRange("Source No.", TempAdviceHeader_LTT."No.");
 
                                 if WhseRcptLine_LT.Find('-') then
                                     repeat
-                                        if not WhseRcptHeaderTemp_LTT.Get(WhseRcptLine_LT."No.") then begin
+                                        if not TempWhseRcptHeader_LTT.Get(WhseRcptLine_LT."No.") then begin
                                             WhseRcptHeader_LT.Get(WhseRcptLine_LT."No.");
-                                            WhseRcptHeaderTemp_LTT.Init();
-                                            WhseRcptHeaderTemp_LTT."No." := WhseRcptLine_LT."No.";
-                                            WhseRcptHeaderTemp_LTT.Insert();
+                                            TempWhseRcptHeader_LTT.Init();
+                                            TempWhseRcptHeader_LTT."No." := WhseRcptLine_LT."No.";
+                                            TempWhseRcptHeader_LTT.Insert();
 
                                             NextEntryNo_L += 1;
 
@@ -5218,14 +5218,14 @@ codeunit 5407520 "Search Mgt."
                                 PostedWhseRcptLine2_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
                                 PostedWhseRcptLine2_LT.SetRange("Source Type", Database::"Advice Line");
                                 PostedWhseRcptLine2_LT.SetRange("Source Subtype", 0);
-                                PostedWhseRcptLine2_LT.SetRange("Source No.", AdviceHeaderTemp_LTT."No.");
+                                PostedWhseRcptLine2_LT.SetRange("Source No.", TempAdviceHeader_LTT."No.");
 
                                 if PostedWhseRcptLine2_LT.Find('-') then
                                     repeat
-                                        if not WhseRcptHeaderTemp_LTT.Get(PostedWhseRcptLine2_LT."No.") then begin
-                                            WhseRcptHeaderTemp_LTT.Init();
-                                            WhseRcptHeaderTemp_LTT."No." := PostedWhseRcptLine2_LT."No.";
-                                            WhseRcptHeaderTemp_LTT.Insert();
+                                        if not TempWhseRcptHeader_LTT.Get(PostedWhseRcptLine2_LT."No.") then begin
+                                            TempWhseRcptHeader_LTT.Init();
+                                            TempWhseRcptHeader_LTT."No." := PostedWhseRcptLine2_LT."No.";
+                                            TempWhseRcptHeader_LTT.Insert();
 
                                             NextEntryNo_L += 1;
 
@@ -5264,10 +5264,10 @@ codeunit 5407520 "Search Mgt."
                         PostedAdviceLine_LT.SetRange(Finished, false);
                         if PostedAdviceLine_LT.FindSet() then
                             repeat
-                                if not AdviceHeaderTemp_LTT.Get(PostedAdviceLine_LT."Document No.") then begin
-                                    AdviceHeaderTemp_LTT.Init();
-                                    AdviceHeaderTemp_LTT."No." := PostedAdviceLine_LT."Document No.";
-                                    AdviceHeaderTemp_LTT.Insert();
+                                if not TempAdviceHeader_LTT.Get(PostedAdviceLine_LT."Document No.") then begin
+                                    TempAdviceHeader_LTT.Init();
+                                    TempAdviceHeader_LTT."No." := PostedAdviceLine_LT."Document No.";
+                                    TempAdviceHeader_LTT.Insert();
 
                                     NextEntryNo_L += 1;
 
@@ -5299,10 +5299,10 @@ codeunit 5407520 "Search Mgt."
                                     PostedWhseRcptLine2_LT.SetRange("Posted Source No.", PostedAdviceHeader_LT."No.");
                                     if PostedWhseRcptLine2_LT.Find('-') then
                                         repeat
-                                            if not WhseRcptHeaderTemp_LTT.Get(PostedWhseRcptLine2_LT."No.") then begin
-                                                WhseRcptHeaderTemp_LTT.Init();
-                                                WhseRcptHeaderTemp_LTT."No." := PostedWhseRcptLine2_LT."No.";
-                                                WhseRcptHeaderTemp_LTT.Insert();
+                                            if not TempWhseRcptHeader_LTT.Get(PostedWhseRcptLine2_LT."No.") then begin
+                                                TempWhseRcptHeader_LTT.Init();
+                                                TempWhseRcptHeader_LTT."No." := PostedWhseRcptLine2_LT."No.";
+                                                TempWhseRcptHeader_LTT.Insert();
 
                                                 NextEntryNo_L += 1;
 
@@ -5334,10 +5334,10 @@ codeunit 5407520 "Search Mgt."
 
                     //Lieferung
                     if PurchRcptHeader_LT.Get(PostedWhseRcptLine_LT."Posted Source No.") then
-                        if not PurchRcptHeaderTemp_LTT.Get(PurchRcptHeader_LT."No.") then begin
-                            PurchRcptHeaderTemp_LTT.Init();
-                            PurchRcptHeaderTemp_LTT."No." := PurchRcptHeader_LT."No.";
-                            PurchRcptHeaderTemp_LTT.Insert();
+                        if not TempPurchRcptHeader_LTT.Get(PurchRcptHeader_LT."No.") then begin
+                            TempPurchRcptHeader_LTT.Init();
+                            TempPurchRcptHeader_LTT."No." := PurchRcptHeader_LT."No.";
+                            TempPurchRcptHeader_LTT.Insert();
 
                             NextEntryNo_L += 1;
 
@@ -5369,10 +5369,10 @@ codeunit 5407520 "Search Mgt."
 
                     if PurchaseLine_LT.FindSet() then
                         repeat
-                            if not PurchInvoiceHeaderTemp_LTT.Get(PurchaseLine_LT."Document No.") then begin
-                                PurchInvoiceHeaderTemp_LTT.Init();
-                                PurchInvoiceHeaderTemp_LTT."No." := PurchaseLine_LT."Document No.";
-                                PurchInvoiceHeaderTemp_LTT.Insert();
+                            if not TempPurchInvoiceHeader_LTT.Get(PurchaseLine_LT."Document No.") then begin
+                                TempPurchInvoiceHeader_LTT.Init();
+                                TempPurchInvoiceHeader_LTT."No." := PurchaseLine_LT."Document No.";
+                                TempPurchInvoiceHeader_LTT.Insert();
 
                                 NextEntryNo_L += 1;
 
@@ -5406,10 +5406,10 @@ codeunit 5407520 "Search Mgt."
                     PurchInvoiceLine_LT.SetRange("Receipt No. (FN)", PostedWhseRcptLine_LT."Posted Source No.");
                     if PurchInvoiceLine_LT.FindSet() then
                         repeat
-                            if not PurchInvoiceHeaderTemp_LTT.Get(PurchInvoiceLine_LT."Document No.") then begin
-                                PurchInvoiceHeaderTemp_LTT.Init();
-                                PurchInvoiceHeaderTemp_LTT."No." := PurchInvoiceLine_LT."Document No.";
-                                PurchInvoiceHeaderTemp_LTT.Insert();
+                            if not TempPurchInvoiceHeader_LTT.Get(PurchInvoiceLine_LT."Document No.") then begin
+                                TempPurchInvoiceHeader_LTT.Init();
+                                TempPurchInvoiceHeader_LTT."No." := PurchInvoiceLine_LT."Document No.";
+                                TempPurchInvoiceHeader_LTT.Insert();
 
                                 NextEntryNo_L += 1;
 
@@ -5455,7 +5455,7 @@ codeunit 5407520 "Search Mgt."
               DocumentSearch_PT."Source Type" := Database::"Purch. Rcpt. Header";
               DocumentSearch_PT."Source Subtype" := 0;
               DocumentSearch_PT."Source No." := PurchRcptHeader_LT."No.";
-              DocumentSearch_PT.Description := COPYSTR(STRSUBSTNO(Text005_L,PurchRcptHeader_LT."No."),1,80);
+              DocumentSearch_PT.Description := COPYSTR(StrSubstNo(Text005_L,PurchRcptHeader_LT."No."),1,80);
               DocumentSearch_PT."Order No." := PurchRcptHeader_LT."Order No.";
               DocumentSearch_PT."Destination Type" := DocumentSearch_PT."Destination Type"::Vendor;
               DocumentSearch_PT."Destination No." := PurchHeader_PT."Buy-from Vendor No.";
@@ -5482,7 +5482,7 @@ codeunit 5407520 "Search Mgt."
               DocumentSearch_PT."Source Type" := Database::"Purch. Inv. Header";
               DocumentSearch_PT."Source Subtype" := 0;
               DocumentSearch_PT."Source No." := PurchInvoiceHeader_LT."No.";
-              DocumentSearch_PT.Description := COPYSTR(STRSUBSTNO(Text004_L,PurchInvoiceLine_LT."Document No."),1,80);
+              DocumentSearch_PT.Description := COPYSTR(StrSubstNo(Text004_L,PurchInvoiceLine_LT."Document No."),1,80);
               DocumentSearch_PT."Order No." := PurchInvoiceHeader_LT."Order No.";
               DocumentSearch_PT."Destination Type" := DocumentSearch_PT."Destination Type"::Vendor;
               DocumentSearch_PT."Destination No." := PurchHeader_PT."Buy-from Vendor No.";

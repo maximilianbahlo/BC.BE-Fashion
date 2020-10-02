@@ -59,7 +59,7 @@ codeunit 5079447 "Item Jnl. Line Functions"
     procedure CheckSalesLineAvailability_FN(SalesLine_PT: Record "Sales Line"; OldSalesLine_PT: Record "Sales Line"; SetSalesHeader_P: Boolean)
     var
         SalesHeader_LT: Record "Sales Header";
-        MatrixBufferTemp_LTT: Record "Matrix Buffer" temporary;
+        TempMatrixBuffer_LTT: Record "Matrix Buffer" temporary;
         OrderType_LT: Record "Order Type";
         MatrixMgt_LC: Codeunit "Matrix Mgt.";
         SlsLineMatrix_LP: Page "Sls. Line Matrix";
@@ -91,37 +91,37 @@ codeunit 5079447 "Item Jnl. Line Functions"
             MatrixMgt_LC.SetSalesHeader(SalesHeader_LT);
         end;
 
-        MatrixMgt_LC.CreateMatrixFromSalesLine(SalesLine_PT, MatrixBufferTemp_LTT, false, true);
+        MatrixMgt_LC.CreateMatrixFromSalesLine(SalesLine_PT, TempMatrixBuffer_LTT, false, true);
 
-        SlsLineMatrix_LP.SetMatrixBuffer(MatrixBufferTemp_LTT);
+        SlsLineMatrix_LP.SetMatrixBuffer(TempMatrixBuffer_LTT);
 
-        MatrixBufferTemp_LTT.Reset();
-        MatrixBufferTemp_LTT.SetRange("Line Type", MatrixBufferTemp_LTT."Line Type"::Size);
-        if MatrixBufferTemp_LTT.FindFirst() then begin
-            RecRef_LTR.GetTable(MatrixBufferTemp_LTT);
-            for Index_L := MatrixBufferTemp_LTT.FieldNo("Field 1") to MatrixBufferTemp_LTT.FieldNo("Field 20") do
+        TempMatrixBuffer_LTT.Reset();
+        TempMatrixBuffer_LTT.SetRange("Line Type", TempMatrixBuffer_LTT."Line Type"::Size);
+        if TempMatrixBuffer_LTT.FindFirst() then begin
+            RecRef_LTR.GetTable(TempMatrixBuffer_LTT);
+            for Index_L := TempMatrixBuffer_LTT.FieldNo("Field 1") to TempMatrixBuffer_LTT.FieldNo("Field 20") do
                 if Format(RecRef_LTR.Field(Index_L)) = SalesLine_PT.Size then begin
                     FieldNo_L := Index_L;
-                    Index_L := MatrixBufferTemp_LTT.FieldNo("Field 20");
+                    Index_L := TempMatrixBuffer_LTT.FieldNo("Field 20");
                 end;
 
-            MatrixBufferTemp_LTT.Reset();
-            MatrixBufferTemp_LTT.SetRange("Line Type", MatrixBufferTemp_LTT."Line Type"::Quantity);
-            MatrixBufferTemp_LTT.SetRange("Delivery Date", OldSalesLine_PT."Shipment Date");
-            if MatrixBufferTemp_LTT.FindFirst() then begin
-                RecRef_LTR.GetTable(MatrixBufferTemp_LTT);
+            TempMatrixBuffer_LTT.Reset();
+            TempMatrixBuffer_LTT.SetRange("Line Type", TempMatrixBuffer_LTT."Line Type"::Quantity);
+            TempMatrixBuffer_LTT.SetRange("Delivery Date", OldSalesLine_PT."Shipment Date");
+            if TempMatrixBuffer_LTT.FindFirst() then begin
+                RecRef_LTR.GetTable(TempMatrixBuffer_LTT);
                 FieldRef_LFR := RecRef_LTR.Field(FieldNo_L);
                 FieldRef_LFR.Value(Format(SalesLine_PT.Quantity));
 
                 if OldSalesLine_PT."Shipment Date" <> SalesLine_PT."Shipment Date" then begin
-                    FieldRef_LFR := RecRef_LTR.Field(MatrixBufferTemp_LTT.FieldNo("Delivery Date"));
+                    FieldRef_LFR := RecRef_LTR.Field(TempMatrixBuffer_LTT.FieldNo("Delivery Date"));
                     FieldRef_LFR.Value(SalesLine_PT."Shipment Date");
                 end;
 
                 RecRef_LTR.Modify();
 
-                MatrixBufferTemp_LTT.Get(MatrixBufferTemp_LTT."Entry No.");
-                SlsLineMatrix_LP.CheckAvailability(FieldNo_L, MatrixBufferTemp_LTT, SalesLine_PT, true, MatrixBufferTemp_LTT);
+                TempMatrixBuffer_LTT.Get(TempMatrixBuffer_LTT."Entry No.");
+                SlsLineMatrix_LP.CheckAvailability(FieldNo_L, TempMatrixBuffer_LTT, SalesLine_PT, true, TempMatrixBuffer_LTT);
             end;
         end;
     end;

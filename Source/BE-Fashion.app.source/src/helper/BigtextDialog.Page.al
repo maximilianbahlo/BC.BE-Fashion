@@ -58,7 +58,7 @@ page 5232592 "Bigtext Dialog"
         CR_L := 13;
         LF_L := 10;
         // IF MaxLineLength_G = 0 THEN
-        //  MaxLineLength_G := MAXSTRLEN(CommentLine_PTT.Comment);
+        //  MaxLineLength_G := MaxStrLen(CommentLine_PTT.Comment);
 
         BigText_L := BigTextField_G;
         while BigText_L.Length() > 0 do begin

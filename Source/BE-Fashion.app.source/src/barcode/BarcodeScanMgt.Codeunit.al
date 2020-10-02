@@ -1,7 +1,7 @@
 codeunit 5079472 "Barcode Scan Mgt."
 {
     // BEDAV USC 11.06.13 Funktion InsertPriceMgtDetailLineFromScanfield übernommen
-    // BEDAV USC 17.07.14 alle FIND-Aufrufe korrigiert
+    // BEDAV USC 17.07.14 alle Find()-Aufrufe korrigiert
     // BEDAV USC 16.03.15 Fkt. InsertEANFromBarcodeToItemJournalLine
     // BEDAV SF 29.03.15  FKT. InsertEANFromBarcodeToINVRecording
     // BEDAV SF 20.05.16 new fkt. GenerateEANBarcodeFromString,GenerateDocumentBarcodeFromString Allgmeine Fkt.
@@ -754,7 +754,7 @@ codeunit 5079472 "Barcode Scan Mgt."
     var
         barcodevorb_L: Text[30];
     begin
-        //Barcode := STRSUBSTNO('%1%2%3%4',StartChar,SourceText,ChecksumChar,StopChar);
+        //Barcode := StrSubstNo('%1%2%3%4',StartChar,SourceText,ChecksumChar,StopChar);
         barcodevorb_L := SourceText_P;
 
         while StrLen(barcodevorb_L) < 13 do

@@ -62,7 +62,7 @@ codeunit 5407514 "Adviced Cubage Chart Mgt."
     var
         AdviceHeader_LT: Record "Advice Header";
         TransportMethod_LT: Record "Transport Method";
-        TransportMethod_LTT: Record "Transport Method" temporary;
+        TempTransportMethod_LTT: Record "Transport Method" temporary;
         TotalVolume_L: array[100] of Decimal;
         Volume_L: array[100] of Decimal;
     begin
@@ -78,11 +78,11 @@ codeunit 5407514 "Adviced Cubage Chart Mgt."
 
         AdviceHeader_LT.FindSet();
         repeat
-            if not TransportMethod_LTT.Get(AdviceHeader_LT."Transport Method") then begin
+            if not TempTransportMethod_LTT.Get(AdviceHeader_LT."Transport Method") then begin
                 if TransportMethod_LT.Get(AdviceHeader_LT."Transport Method") then;
-                TransportMethod_LTT.Init();
-                TransportMethod_LTT := TransportMethod_LT;
-                TransportMethod_LTT.Insert();
+                TempTransportMethod_LTT.Init();
+                TempTransportMethod_LTT := TransportMethod_LT;
+                TempTransportMethod_LTT.Insert();
 
                 AddAdviceMeasure(
                   BusChartBuf_PT,

@@ -244,7 +244,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
             Caption = 'Last Tracking ID';
             Description = 'FN SAL';
         }
-        field(5407508; "Ship-to Name"; Text[50])
+        field(5407508; "Ship-to Name"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Name';
@@ -256,7 +256,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
             Caption = 'Ship-to Name 2';
             Description = 'FN';
         }
-        field(5407510; "Ship-to Address"; Text[50])
+        field(5407510; "Ship-to Address"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Address';
@@ -274,7 +274,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
             Caption = 'Ship-to City';
             Description = 'FN';
         }
-        field(5407513; "Ship-to Contact"; Text[50])
+        field(5407513; "Ship-to Contact"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Contact';

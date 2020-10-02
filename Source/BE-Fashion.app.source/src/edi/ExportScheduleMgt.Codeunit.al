@@ -28,7 +28,7 @@ codeunit 5407706 "Export Schedule Mgt."
     local procedure ProcessOutSlsrpt(var ExportSchedule_PT: Record "Export Schedule")
     var
         EDIExportHeader_LT: Record "EDI Export Header";
-        EDIExportHeader_LTT: Record "EDI Export Header" temporary;
+        TempEDIExportHeader_LTT: Record "EDI Export Header" temporary;
         EDIExportEntry_LT: Record "EDI Export Entry";
         EDIPartner_LT: Record "EDI Partner";
         OUTSLSRPTMgt_LC: Codeunit "OUT SLSRPT Mgt.";
@@ -36,7 +36,7 @@ codeunit 5407706 "Export Schedule Mgt."
     begin
         Clear(OUTSLSRPTMgt_LC);
 
-        EDIExportHeader_LTT.DeleteAll();
+        TempEDIExportHeader_LTT.DeleteAll();
 
         // 1. Prüfen, ob für den Zeitraum auch OUT SLSRPT Posten existieren und Belege anlegen
         Clear(CalcSLSRPTExportEntryList_LQ);
@@ -55,13 +55,13 @@ codeunit 5407706 "Export Schedule Mgt."
             if not EDIPartner_LT.Get(CalcSLSRPTExportEntryList_LQ.EdiPartnerCode) then
                 Clear(EDIPartner_LT);
 
-            EDIExportHeader_LTT.Reset();
-            EDIExportHeader_LTT.SetRange("EDI Partner Code", CalcSLSRPTExportEntryList_LQ.EdiPartnerCode);
-            EDIExportHeader_LTT.SetRange("Vendor No.", CalcSLSRPTExportEntryList_LQ.VendorNo);
-            EDIExportHeader_LTT.SetRange("Location Code", CalcSLSRPTExportEntryList_LQ.LocationCode);
-            EDIExportHeader_LTT.SetRange("Posting Date From", CalcSLSRPTExportEntryList_LQ.PostingDate);
-            EDIExportHeader_LTT.SetRange("Posting Date To", CalcSLSRPTExportEntryList_LQ.PostingDate);
-            if not EDIExportHeader_LTT.FindFirst() then begin
+            TempEDIExportHeader_LTT.Reset();
+            TempEDIExportHeader_LTT.SetRange("EDI Partner Code", CalcSLSRPTExportEntryList_LQ.EdiPartnerCode);
+            TempEDIExportHeader_LTT.SetRange("Vendor No.", CalcSLSRPTExportEntryList_LQ.VendorNo);
+            TempEDIExportHeader_LTT.SetRange("Location Code", CalcSLSRPTExportEntryList_LQ.LocationCode);
+            TempEDIExportHeader_LTT.SetRange("Posting Date From", CalcSLSRPTExportEntryList_LQ.PostingDate);
+            TempEDIExportHeader_LTT.SetRange("Posting Date To", CalcSLSRPTExportEntryList_LQ.PostingDate);
+            if not TempEDIExportHeader_LTT.FindFirst() then begin
                 EDIExportHeader_LT.Init();
                 EDIExportHeader_LT."No." := '';
                 EDIExportHeader_LT.Insert(true);
@@ -75,25 +75,25 @@ codeunit 5407706 "Export Schedule Mgt."
 
                 EDIExportHeader_LT.Modify();
 
-                EDIExportHeader_LTT.Init();
-                EDIExportHeader_LTT.TransferFields(EDIExportHeader_LT);
-                EDIExportHeader_LTT.Insert();
+                TempEDIExportHeader_LTT.Init();
+                TempEDIExportHeader_LTT.TransferFields(EDIExportHeader_LT);
+                TempEDIExportHeader_LTT.Insert();
 
             end;
 
         end;
 
-        EDIExportHeader_LTT.Reset();
-        if EDIExportHeader_LTT.FindSet() then
+        TempEDIExportHeader_LTT.Reset();
+        if TempEDIExportHeader_LTT.FindSet() then
             repeat
-                EDIExportHeader_LT.Get(EDIExportHeader_LTT."No.");
+                EDIExportHeader_LT.Get(TempEDIExportHeader_LTT."No.");
 
                 // 2. Posten holen
                 CalcAndCreateSlsrptEntriesForExport(EDIExportHeader_LT);
 
                 // 3. Export Entry schreiben
                 CreateExportHandlerEntry(EDIExportHeader_LT);
-            until EDIExportHeader_LTT.Next() = 0;
+            until TempEDIExportHeader_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -153,7 +153,7 @@ codeunit 5407706 "Export Schedule Mgt."
     local procedure ProcessOutInvrpt(ExportScheduleCode_P: Code[10]; EarliestExportDate_P: Date)
     var
         EDIExportHeader_LT: Record "EDI Export Header";
-        EDIExportHeader_LTT: Record "EDI Export Header" temporary;
+        TempEDIExportHeader_LTT: Record "EDI Export Header" temporary;
         EDIExportEntry_LT: Record "EDI Export Entry";
         EDIPartner_LT: Record "EDI Partner";
         OUTSLSRPTMgt_LC: Codeunit "OUT SLSRPT Mgt.";
@@ -161,7 +161,7 @@ codeunit 5407706 "Export Schedule Mgt."
     begin
         Clear(OUTSLSRPTMgt_LC);
 
-        EDIExportHeader_LTT.DeleteAll();
+        TempEDIExportHeader_LTT.DeleteAll();
 
         // 1. Prüfen, ob für den Zeitraum auch OUT INVRPT Posten existieren und Belege anlegen
         Clear(CalcEDIExportEntryList_LQ);
@@ -184,40 +184,40 @@ codeunit 5407706 "Export Schedule Mgt."
             if not EDIPartner_LT.Get(CalcEDIExportEntryList_LQ.EdiPartnerCode) then
                 Clear(EDIPartner_LT);
 
-            EDIExportHeader_LTT.Reset();
-            EDIExportHeader_LTT.SetRange("EDI Partner Code", CalcEDIExportEntryList_LQ.EdiPartnerCode);
-            EDIExportHeader_LTT.SetRange("Vendor No.", CalcEDIExportEntryList_LQ.VendorNo);
+            TempEDIExportHeader_LTT.Reset();
+            TempEDIExportHeader_LTT.SetRange("EDI Partner Code", CalcEDIExportEntryList_LQ.EdiPartnerCode);
+            TempEDIExportHeader_LTT.SetRange("Vendor No.", CalcEDIExportEntryList_LQ.VendorNo);
 
-            EDIExportHeader_LTT.SetRange("OUT INVRPT Document Type", CalcEDIExportEntryList_LQ.OUTINVRPTDocumentType);
-            EDIExportHeader_LTT.SetRange("OUT INVRPT Document No.", CalcEDIExportEntryList_LQ.DocumentNo);
-            EDIExportHeader_LTT.SetRange("OUT INVRPT Type", CalcEDIExportEntryList_LQ.OUTINVRPTType);
+            TempEDIExportHeader_LTT.SetRange("OUT INVRPT Document Type", CalcEDIExportEntryList_LQ.OUTINVRPTDocumentType);
+            TempEDIExportHeader_LTT.SetRange("OUT INVRPT Document No.", CalcEDIExportEntryList_LQ.DocumentNo);
+            TempEDIExportHeader_LTT.SetRange("OUT INVRPT Type", CalcEDIExportEntryList_LQ.OUTINVRPTType);
 
             //beterna TSC 22.08.2017...
             case CalcEDIExportEntryList_LQ.OUTINVRPTType of
                 EDIExportEntry_LT."OUT INVRPT Type"::Inventory:
-                    EDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
+                    TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
                 EDIExportEntry_LT."OUT INVRPT Type"::Transfer:
                     begin
-                        EDIExportHeader_LTT.SetRange("Transfer from Location Code", CalcEDIExportEntryList_LQ.TransferfromCode);
-                        EDIExportHeader_LTT.SetRange("Transfer To Location Code", CalcEDIExportEntryList_LQ.TransfertoCode);
+                        TempEDIExportHeader_LTT.SetRange("Transfer from Location Code", CalcEDIExportEntryList_LQ.TransferfromCode);
+                        TempEDIExportHeader_LTT.SetRange("Transfer To Location Code", CalcEDIExportEntryList_LQ.TransfertoCode);
                     end;
                 EDIExportEntry_LT."OUT INVRPT Type"::Adjustment:
-                    EDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
+                    TempEDIExportHeader_LTT.SetRange("Location Code", CalcEDIExportEntryList_LQ.LocationCode);
             end;
 
             /*statt:
             IF CalcEDIExportEntryList_LQ.OUTINVRPTType = EDIExportEntry_LT."OUT INVRPT Type"::Inventory then begin
-              EDIExportHeader_LTT.SetRange("Location Code",CalcEDIExportEntryList_LQ.LocationCode);
+              TempEDIExportHeader_LTT.SetRange("Location Code",CalcEDIExportEntryList_LQ.LocationCode);
             end else begin
-              EDIExportHeader_LTT.SetRange("Transfer from Location Code",CalcEDIExportEntryList_LQ.TransferfromCode);
-              EDIExportHeader_LTT.SetRange("Transfer To Location Code",CalcEDIExportEntryList_LQ.TransfertoCode);
+              TempEDIExportHeader_LTT.SetRange("Transfer from Location Code",CalcEDIExportEntryList_LQ.TransferfromCode);
+              TempEDIExportHeader_LTT.SetRange("Transfer To Location Code",CalcEDIExportEntryList_LQ.TransfertoCode);
             end;
             */
             //...beterna TSC 22.08.2017
 
-            EDIExportHeader_LTT.SetRange("Posting Date From", CalcEDIExportEntryList_LQ.PostingDate);
-            EDIExportHeader_LTT.SetRange("Posting Date To", CalcEDIExportEntryList_LQ.PostingDate);
-            if not EDIExportHeader_LTT.FindFirst() then begin
+            TempEDIExportHeader_LTT.SetRange("Posting Date From", CalcEDIExportEntryList_LQ.PostingDate);
+            TempEDIExportHeader_LTT.SetRange("Posting Date To", CalcEDIExportEntryList_LQ.PostingDate);
+            if not TempEDIExportHeader_LTT.FindFirst() then begin
 
                 EDIExportHeader_LT.Init();
                 EDIExportHeader_LT."No." := '';
@@ -259,25 +259,25 @@ codeunit 5407706 "Export Schedule Mgt."
 
                 EDIExportHeader_LT.Modify();
 
-                EDIExportHeader_LTT.Init();
-                EDIExportHeader_LTT.TransferFields(EDIExportHeader_LT);
-                EDIExportHeader_LTT.Insert();
+                TempEDIExportHeader_LTT.Init();
+                TempEDIExportHeader_LTT.TransferFields(EDIExportHeader_LT);
+                TempEDIExportHeader_LTT.Insert();
 
             end;
 
         end;
 
-        EDIExportHeader_LTT.Reset();
-        if EDIExportHeader_LTT.FindSet() then
+        TempEDIExportHeader_LTT.Reset();
+        if TempEDIExportHeader_LTT.FindSet() then
             repeat
-                EDIExportHeader_LT.Get(EDIExportHeader_LTT."No.");
+                EDIExportHeader_LT.Get(TempEDIExportHeader_LTT."No.");
 
                 // 2. Posten holen
                 CalcAndCreateInvrptEntriesForExport(EDIExportHeader_LT);
 
                 // 3. Export Entry schreiben
                 CreateExportHandlerEntry(EDIExportHeader_LT);
-            until EDIExportHeader_LTT.Next() = 0;
+            until TempEDIExportHeader_LTT.Next() = 0;
 
     end;
 

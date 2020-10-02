@@ -380,7 +380,7 @@ report 5079406 "Purchase - Credit Memo FN"
                         AutoFormatExpression = "Purch. Cr. Memo Line".GetCurrencyCode();
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    column(VATAmtLineVATAmtText; TempVATAmountLine_GTT.VATAmountText())
                     {
                     }
                     column(LineNo_PurchCrMemoLine; "Line No.")
@@ -556,19 +556,19 @@ report 5079406 "Purchase - Credit Memo FN"
                         if (Type = Type::"G/L Account") and (not ShowInternalInfo) then
                             "No." := '';
 
-                        VATAmountLine.Init();
-                        VATAmountLine."VAT Identifier" := "Purch. Cr. Memo Line"."VAT Identifier";
-                        VATAmountLine."VAT Calculation Type" := "VAT Calculation Type";
-                        VATAmountLine."Tax Group Code" := "Tax Group Code";
-                        VATAmountLine."Use Tax" := "Use Tax";
-                        VATAmountLine."VAT %" := "VAT %";
-                        VATAmountLine."VAT Base" := Amount;
-                        VATAmountLine."Amount Including VAT" := "Amount Including VAT";
-                        VATAmountLine."Line Amount" := "Line Amount";
+                        TempVATAmountLine_GTT.Init();
+                        TempVATAmountLine_GTT."VAT Identifier" := "Purch. Cr. Memo Line"."VAT Identifier";
+                        TempVATAmountLine_GTT."VAT Calculation Type" := "VAT Calculation Type";
+                        TempVATAmountLine_GTT."Tax Group Code" := "Tax Group Code";
+                        TempVATAmountLine_GTT."Use Tax" := "Use Tax";
+                        TempVATAmountLine_GTT."VAT %" := "VAT %";
+                        TempVATAmountLine_GTT."VAT Base" := Amount;
+                        TempVATAmountLine_GTT."Amount Including VAT" := "Amount Including VAT";
+                        TempVATAmountLine_GTT."Line Amount" := "Line Amount";
                         if "Allow Invoice Disc." then
-                            VATAmountLine."Inv. Disc. Base Amount" := "Line Amount";
-                        VATAmountLine."Invoice Discount Amount" := "Inv. Discount Amount";
-                        VATAmountLine.InsertLine();
+                            TempVATAmountLine_GTT."Inv. Disc. Base Amount" := "Line Amount";
+                        TempVATAmountLine_GTT."Invoice Discount Amount" := "Inv. Discount Amount";
+                        TempVATAmountLine_GTT.InsertLine();
 
                         AllowInvDiscount := Format("Purch. Cr. Memo Line"."Allow Invoice Disc.");
 
@@ -627,7 +627,7 @@ report 5079406 "Purchase - Credit Memo FN"
                         TotalPaymentDiscountOnVAT := 0;
                         // ... FN TB 11.07.14
 
-                        VATAmountLine.DeleteAll();
+                        TempVATAmountLine_GTT.DeleteAll();
                         MoreLines := Find('+');
                         while MoreLines and (Description = '') and ("No." = '') and (Quantity = 0) and (Amount = 0) do
                             MoreLines := Next(-1) <> 0;
@@ -1128,7 +1128,7 @@ report 5079406 "Purchase - Credit Memo FN"
                         AutoFormatExpression = "Purch. Cr. Memo Hdr."."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(MatrixLine_VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    column(MatrixLine_VATAmtLineVATAmtText; TempVATAmountLine_GTT.VATAmountText())
                     {
                     }
                     column(MatrixLine_TotalAmountVAT; TotalAmountVAT)
@@ -1320,7 +1320,7 @@ report 5079406 "Purchase - Credit Memo FN"
                         PrintThirdMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 25" <> '');   // FN ROP 18.06.18
                         PrintFourthMatrixLine_G := (TempPrintMatrixContainer_GTT."Size 37" <> '');  // FN ROP 18.06.18
 
-                        // Summen werden in Funktion CalcVATAmountLines gebildet. Aufruf im Header
+                        // Summen werden in Funktion CalcTempVATAmountLine_GTTs gebildet. Aufruf im Header
                         // ... FN TB 11.07.14
 
                         ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 17.04.15
@@ -1340,36 +1340,36 @@ report 5079406 "Purchase - Credit Memo FN"
                 dataitem(VATCounter; "Integer")
                 {
                     DataItemTableView = SORTING(Number);
-                    column(VATAmountLineVATBase; VATAmountLine."VAT Base")
+                    column(TempVATAmountLine_GTTVATBase; TempVATAmountLine_GTT."VAT Base")
                     {
                         AutoFormatExpression = "Purch. Cr. Memo Hdr."."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmountLineVATAmount; VATAmountLine."VAT Amount")
+                    column(TempVATAmountLine_GTTVATAmount; TempVATAmountLine_GTT."VAT Amount")
                     {
                         AutoFormatExpression = "Purch. Cr. Memo Hdr."."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmountLineLineAmount; VATAmountLine."Line Amount")
+                    column(TempVATAmountLine_GTTLineAmount; TempVATAmountLine_GTT."Line Amount")
                     {
                         AutoFormatExpression = "Purch. Cr. Memo Hdr."."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineInvDiscBaseAmt; VATAmountLine."Inv. Disc. Base Amount")
+                    column(VATAmtLineInvDiscBaseAmt; TempVATAmountLine_GTT."Inv. Disc. Base Amount")
                     {
                         AutoFormatExpression = "Purch. Cr. Memo Hdr."."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineInvDiscAmt; VATAmountLine."Invoice Discount Amount")
+                    column(VATAmtLineInvDiscAmt; TempVATAmountLine_GTT."Invoice Discount Amount")
                     {
                         AutoFormatExpression = "Purch. Cr. Memo Hdr."."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmountLineVAT; VATAmountLine."VAT %")
+                    column(TempVATAmountLine_GTTVAT; TempVATAmountLine_GTT."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
-                    column(VATAmtLineVATIdentifier; VATAmountLine."VAT Identifier")
+                    column(VATAmtLineVATIdentifier; TempVATAmountLine_GTT."VAT Identifier")
                     {
                     }
                     column(VATAmountSpecificationCaption; VATAmountSpecificationCaptionLbl)
@@ -1402,12 +1402,12 @@ report 5079406 "Purchase - Credit Memo FN"
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
+                        TempVATAmountLine_GTT.GetLine(Number);
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine_GTT.Count());
                     end;
                 }
                 dataitem(VATCounterLCY; "Integer")
@@ -1427,7 +1427,7 @@ report 5079406 "Purchase - Credit Memo FN"
                     {
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATIdentifier_VATCounterLCY; VATAmountLine."VAT Identifier")
+                    column(VATAmtLineVATIdentifier_VATCounterLCY; TempVATAmountLine_GTT."VAT Identifier")
                     {
                     }
                     column(VALVATCaption; VATCaptionLbl)
@@ -1448,13 +1448,13 @@ report 5079406 "Purchase - Credit Memo FN"
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
+                        TempVATAmountLine_GTT.GetLine(Number);
                         VALVATBaseLCY :=
-                          VATAmountLine.GetBaseLCY(
+                          TempVATAmountLine_GTT.GetBaseLCY(
                             "Purch. Cr. Memo Hdr."."Posting Date", "Purch. Cr. Memo Hdr."."Currency Code",
                             "Purch. Cr. Memo Hdr."."Currency Factor");
                         VALVATAmountLCY :=
-                          VATAmountLine.GetAmountLCY(
+                          TempVATAmountLine_GTT.GetAmountLCY(
                             "Purch. Cr. Memo Hdr."."Posting Date", "Purch. Cr. Memo Hdr."."Currency Code",
                             "Purch. Cr. Memo Hdr."."Currency Factor");
                     end;
@@ -1470,7 +1470,7 @@ report 5079406 "Purchase - Credit Memo FN"
                         then
                             CurrReport.Break();
 
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine_GTT.Count());
 
                         if GLSetup."LCY Code" = '' then
                             VALSpecLCYHeader := VatAmountSpecTxt + LocalCurrencyTxt
@@ -1609,21 +1609,21 @@ report 5079406 "Purchase - Credit Memo FN"
                 //  RegNoText := FIELDCAPTION("Registration No.");
                 // IF "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
-                //  TotalText := STRSUBSTNO(Text001,GLSetup."LCY Code");
-                //  TotalInclVATText := STRSUBSTNO(Text002,GLSetup."LCY Code");
-                //  TotalExclVATText := STRSUBSTNO(Text007,GLSetup."LCY Code");
+                //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
+                //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
+                //  TotalExclVATText := StrSubstNo(Text007,GLSetup."LCY Code");
                 //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 18.07.14
                 // end else begin
-                //  TotalText := STRSUBSTNO(Text001,"Currency Code");
-                //  TotalInclVATText := STRSUBSTNO(Text002,"Currency Code");
-                //  TotalExclVATText := STRSUBSTNO(Text007,"Currency Code");
+                //  TotalText := StrSubstNo(Text001,"Currency Code");
+                //  TotalInclVATText := StrSubstNo(Text002,"Currency Code");
+                //  TotalExclVATText := StrSubstNo(Text007,"Currency Code");
                 //  CurrencyCode_G := "Currency Code"; // FN TB 18.07.14
                 // end;
                 // FormatAddr.PurchCrMemoPayTo(VendAddr,"Purch. Cr. Memo Hdr.");
                 // IF "Applies-to Doc. No." = '' THEN
                 //  AppliedToText := ''
                 // ELSE
-                //  AppliedToText := Format(STRSUBSTNO(AppliesToLbl,FORMAT("Applies-to Doc. Type"),"Applies-to Doc. No."));
+                //  AppliedToText := Format(StrSubstNo(AppliesToLbl,FORMAT("Applies-to Doc. Type"),"Applies-to Doc. No."));
                 //
                 // FormatAddr.PurchCrMemoShipTo(ShipToAddr,"Purch. Cr. Memo Hdr.");
 
@@ -1647,7 +1647,7 @@ report 5079406 "Purchase - Credit Memo FN"
                                                                             , CompressSizes_G //FN ROP 18.06.18 ...
                                                                             , PrintReferenceSize_G
                                                                             );
-                    CalcVATAmountLines("Purch. Cr. Memo Hdr.", VATAmountLine);
+                    CalcTempVATAmountLine_GTTs("Purch. Cr. Memo Hdr.", TempVATAmountLine_GTT);
                 end;
                 // ... FN TB 11.07.14
             end;
@@ -1801,7 +1801,7 @@ report 5079406 "Purchase - Credit Memo FN"
         GLSetup: Record "General Ledger Setup";
         CompanyInfo: Record "Company Information";
         SalesPurchPerson: Record "Salesperson/Purchaser";
-        VATAmountLine: Record "VAT Amount Line" temporary;
+        TempVATAmountLine_GTT: Record "VAT Amount Line" temporary;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
         RespCenter: Record "Responsibility Center";
@@ -1946,13 +1946,13 @@ report 5079406 "Purchase - Credit Memo FN"
         LogInteraction := NewLogInteraction;
     end;
 
-    local procedure CalcVATAmountLines(PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr."; var VATAmountLine_PT: Record "VAT Amount Line")
+    local procedure CalcTempVATAmountLine_GTTs(PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr."; var TempVATAmountLine_GTT_PT: Record "VAT Amount Line")
     var
         PurchCrMemoLine_LT: Record "Purch. Cr. Memo Line";
     begin
         // FN TB 11.07.14 ...
-        VATAmountLine_PT.Reset();
-        VATAmountLine_PT.DeleteAll();
+        TempVATAmountLine_GTT_PT.Reset();
+        TempVATAmountLine_GTT_PT.DeleteAll();
 
         TotalSubTotal := 0;
         TotalInvoiceDiscountAmount := 0;
@@ -1964,19 +1964,19 @@ report 5079406 "Purchase - Credit Memo FN"
         PurchCrMemoLine_LT.SetRange(PurchCrMemoLine_LT."Document No.", PurchCrMemoHdr_PT."No.");
         if PurchCrMemoLine_LT.FindSet() then
             repeat
-                VATAmountLine.Init();
-                VATAmountLine."VAT Identifier" := PurchCrMemoLine_LT."VAT Identifier";
-                VATAmountLine."VAT Calculation Type" := PurchCrMemoLine_LT."VAT Calculation Type";
-                VATAmountLine."Tax Group Code" := PurchCrMemoLine_LT."Tax Group Code";
-                VATAmountLine."Use Tax" := PurchCrMemoLine_LT."Use Tax";
-                VATAmountLine."VAT %" := PurchCrMemoLine_LT."VAT %";
-                VATAmountLine."VAT Base" := PurchCrMemoLine_LT.Amount;
-                VATAmountLine."Amount Including VAT" := PurchCrMemoLine_LT."Amount Including VAT";
-                VATAmountLine."Line Amount" := PurchCrMemoLine_LT."Line Amount";
+                TempVATAmountLine_GTT.Init();
+                TempVATAmountLine_GTT."VAT Identifier" := PurchCrMemoLine_LT."VAT Identifier";
+                TempVATAmountLine_GTT."VAT Calculation Type" := PurchCrMemoLine_LT."VAT Calculation Type";
+                TempVATAmountLine_GTT."Tax Group Code" := PurchCrMemoLine_LT."Tax Group Code";
+                TempVATAmountLine_GTT."Use Tax" := PurchCrMemoLine_LT."Use Tax";
+                TempVATAmountLine_GTT."VAT %" := PurchCrMemoLine_LT."VAT %";
+                TempVATAmountLine_GTT."VAT Base" := PurchCrMemoLine_LT.Amount;
+                TempVATAmountLine_GTT."Amount Including VAT" := PurchCrMemoLine_LT."Amount Including VAT";
+                TempVATAmountLine_GTT."Line Amount" := PurchCrMemoLine_LT."Line Amount";
                 if PurchCrMemoLine_LT."Allow Invoice Disc." then
-                    VATAmountLine."Inv. Disc. Base Amount" := PurchCrMemoLine_LT."Line Amount";
-                VATAmountLine."Invoice Discount Amount" := PurchCrMemoLine_LT."Inv. Discount Amount";
-                VATAmountLine.InsertLine();
+                    TempVATAmountLine_GTT."Inv. Disc. Base Amount" := PurchCrMemoLine_LT."Line Amount";
+                TempVATAmountLine_GTT."Invoice Discount Amount" := PurchCrMemoLine_LT."Inv. Discount Amount";
+                TempVATAmountLine_GTT.InsertLine();
 
                 TotalSubTotal += PurchCrMemoLine_LT."Line Amount";
                 TotalInvoiceDiscountAmount -= PurchCrMemoLine_LT."Inv. Discount Amount";

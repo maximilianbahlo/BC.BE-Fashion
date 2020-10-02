@@ -2240,14 +2240,14 @@ report 5079401 "Sales - Invoice FN"
                 //
                 // IF "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
-                //  TotalText := STRSUBSTNO(Text001,GLSetup."LCY Code");
-                //  TotalInclVATText := STRSUBSTNO(Text002,GLSetup."LCY Code");
-                //  TotalExclVATText := STRSUBSTNO(Text006,GLSetup."LCY Code");
+                //  TotalText := StrSubstNo(Text001,GLSetup."LCY Code");
+                //  TotalInclVATText := StrSubstNo(Text002,GLSetup."LCY Code");
+                //  TotalExclVATText := StrSubstNo(Text006,GLSetup."LCY Code");
                 //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 02.06.14
                 // end else begin
-                //  TotalText := STRSUBSTNO(Text001,"Currency Code");
-                //  TotalInclVATText := STRSUBSTNO(Text002,"Currency Code");
-                //  TotalExclVATText := STRSUBSTNO(Text006,"Currency Code");
+                //  TotalText := StrSubstNo(Text001,"Currency Code");
+                //  TotalInclVATText := StrSubstNo(Text002,"Currency Code");
+                //  TotalExclVATText := StrSubstNo(Text006,"Currency Code");
                 //  CurrencyCode_G := "Currency Code"; // FN TB 02.06.14
                 // end;
                 //

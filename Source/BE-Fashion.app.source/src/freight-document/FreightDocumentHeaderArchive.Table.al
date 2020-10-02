@@ -98,7 +98,7 @@ table 5079493 "Freight DocumentHeader Archive"
             Caption = 'Logistic Document are to post';
             DataClassification = CustomerContent;
         }
-        field(100; "Ship-to Name"; Text[50])
+        field(100; "Ship-to Name"; Text[100])
         {
 
             Caption = 'Ship-to Name';
@@ -116,7 +116,7 @@ table 5079493 "Freight DocumentHeader Archive"
             Caption = 'Ship-to Name 3';
             DataClassification = CustomerContent;
         }
-        field(103; "Ship-to Address"; Text[50])
+        field(103; "Ship-to Address"; Text[100])
         {
 
             Caption = 'Ship-to Address';
@@ -134,7 +134,7 @@ table 5079493 "Freight DocumentHeader Archive"
             Caption = 'Ship-to City';
             DataClassification = CustomerContent;
         }
-        field(106; "Ship-to Contact"; Text[50])
+        field(106; "Ship-to Contact"; Text[100])
         {
 
             Caption = 'Ship-to Contact';

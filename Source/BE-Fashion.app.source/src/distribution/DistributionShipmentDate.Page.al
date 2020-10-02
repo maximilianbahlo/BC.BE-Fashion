@@ -177,7 +177,7 @@ page 5079295 "Distribution Shipment Date"
                     //         IF DistributionLine_LT.IsEmpty() THEN
                     //           CreateDistributionTypeSize(Rec);
 
-                    //         DistributionBranch_LP.RUN;
+                    //         DistributionBranch_LP.Run();
                     //         */
                     //     end;
                     end;

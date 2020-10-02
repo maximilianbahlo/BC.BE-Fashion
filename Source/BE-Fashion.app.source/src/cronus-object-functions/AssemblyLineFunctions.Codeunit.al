@@ -234,14 +234,14 @@ codeunit 5079418 "Assembly Line Functions"
     var
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        PurchaseLine_LTT: Record "Purchase Line" temporary;
+        TempPurchaseLine_LTT: Record "Purchase Line" temporary;
         PurchPriceCalcFunctions_LC: Codeunit "Purch. Price Calc. Functions";
     begin
         // beterna CLI 05.08.19 aus TAB901 Assembly Line
         Clear(PurchPriceCalcFunctions_LC);
         Item_LT.Get(AssemblyLine_PT."No.");
         ItemVariant_LT.Get(AssemblyLine_PT."No.", AssemblyLine_PT."Variant Code");
-        PurchPriceCalcFunctions_LC.GetPurchPrice_FN(PurchaseLine_LTT,
+        PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchaseLine_LTT,
                                               Item_LT."Vendor No.",
                                               Item_LT."No.",
                                               ItemVariant_LT,
@@ -250,7 +250,7 @@ codeunit 5079418 "Assembly Line Functions"
                                               Item_LT."Base Unit of Measure",
                                               '');
 
-        exit(PurchaseLine_LTT."Direct Unit Cost");
+        exit(TempPurchaseLine_LTT."Direct Unit Cost");
     end;
 
     [Scope('OnPrem')]

@@ -365,7 +365,7 @@ table 5407540 "Transfer Order Statistic"
     procedure OpenTransferOrderStatistic(DocumentNoFilter_P: Text; TransferfromCodeFilter_P: Text; TransfertoCodeFilter_P: Text; OrderSeasonFilter_P: Text; StatusFilter_P: Text; ShipmentDateFilter_P: Text; ReceiptDateFilter_P: Text; ItemNoFilter_P: Text; ItemNo2Filter_P: Text; ColourFilter_P: Text; SizeRunFilter_P: Text)
     var
         TransferOrderStatistic_LT: Record "Transfer Order Statistic";
-        TransferOrderStatistic_LTT: Record "Transfer Order Statistic" temporary;
+        TempTransferOrderStatistic_LTT: Record "Transfer Order Statistic" temporary;
         TransferOrderStatistic_LP: Page "Transfer Order Statistic";
     begin
         TransferOrderStatistic_LT.Reset();
@@ -382,12 +382,12 @@ table 5407540 "Transfer Order Statistic"
         TransferOrderStatistic_LT.SetFilter("Size Run Filter", SizeRunFilter_P);
 
         // Temp. Rec erzeugen....
-        TransferOrderStatistic_LTT.DeleteAll();
-        TransferOrderStatistic_LTT.CreateLinesWithQuery(TransferOrderStatistic_LT, TransferOrderStatistic_LTT);
+        TempTransferOrderStatistic_LTT.DeleteAll();
+        TempTransferOrderStatistic_LTT.CreateLinesWithQuery(TransferOrderStatistic_LT, TempTransferOrderStatistic_LTT);
 
         // Temp. Rec anzeigen....
         Clear(TransferOrderStatistic_LP);
-        TransferOrderStatistic_LP.CopyTempRec(TransferOrderStatistic_LTT);
+        TransferOrderStatistic_LP.CopyTempRec(TempTransferOrderStatistic_LTT);
         TransferOrderStatistic_LP.RunModal();
     end;
 

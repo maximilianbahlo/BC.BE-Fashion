@@ -33,7 +33,7 @@ codeunit 5407726 "Create Inv Matrix Restacking"
     [Scope('OnPrem')]
     procedure StartTempCreation(var InventoryMatrixFilter_PT: Record "Inventory Matrix"; var InventoryMatrixRestacking_PT: Record "Inventory Matrix Restacking") NoOfSizes: Integer
     var
-        InventoryMatrix_LTT: Record "Inventory Matrix" temporary;
+        TempInventoryMatrix_LTT: Record "Inventory Matrix" temporary;
         ColoursAssigned_LT: Record "Colours Assigned";
         SizeRunsAssigned_LT: Record "Size Runs Assigned";
         Location_LT: Record Location;
@@ -45,7 +45,7 @@ codeunit 5407726 "Create Inv Matrix Restacking"
         //Berechnen der Mengen über Bestandsanzeige Matrix mit Filtern der übergebenen Inventory Matrix
         CreateInventoryMatrix_LC.SetItemsWithInventoryOnly(InventoryMatrixFilter_PT."Items with Inventory only");
         CreateInventoryMatrix_LC.StartCreateMatrix(InventoryMatrixFilter_PT,  //tmp. für die erstellten Zeilen
-                                                   InventoryMatrix_LTT,  //Übergabe der Flow-Filter
+                                                   TempInventoryMatrix_LTT,  //Übergabe der Flow-Filter
                                                    InventoryMatrixFilter_PT."Show Invenory", InventoryMatrixFilter_PT."Show Sale", InventoryMatrixFilter_PT."Show Purchase",
                                                    InventoryMatrixFilter_PT."Show Sales Order", InventoryMatrixFilter_PT."Show Purch. Order", InventoryMatrixFilter_PT."Show Keep in Stock",
                                                    InventoryMatrixFilter_PT."Show Whse. Shipment");
@@ -71,11 +71,11 @@ codeunit 5407726 "Create Inv Matrix Restacking"
 
                         //0. Größenzeile
                         InventoryMatrixFilter_PT."Line Type" := InventoryMatrixFilter_PT."Line Type"::Size;
-                        CreateRestackingLine(InventoryMatrixFilter_PT, InventoryMatrix_LTT, InventoryMatrixRestacking_PT);
+                        CreateRestackingLine(InventoryMatrixFilter_PT, TempInventoryMatrix_LTT, InventoryMatrixRestacking_PT);
                         InventoryMatrixFilter_PT."Size Line No." := InventoryMatrixFilter_PT."Line No.";
 
                         //1. Group as a Whole
-                        CreateRestackingLinesForLocations(InventoryMatrixFilter_PT, InventoryMatrix_LTT, InventoryMatrixRestacking_PT);
+                        CreateRestackingLinesForLocations(InventoryMatrixFilter_PT, TempInventoryMatrix_LTT, InventoryMatrixRestacking_PT);
 
                         //2. Main Warehouse
                         Location_LT.Reset();
@@ -85,7 +85,7 @@ codeunit 5407726 "Create Inv Matrix Restacking"
                         if Location_LT.FindSet(false, false) then
                             repeat
                                 InventoryMatrixFilter_PT."Location Code" := Location_LT.Code;
-                                CreateRestackingLinesForLocations(InventoryMatrixFilter_PT, InventoryMatrix_LTT, InventoryMatrixRestacking_PT);
+                                CreateRestackingLinesForLocations(InventoryMatrixFilter_PT, TempInventoryMatrix_LTT, InventoryMatrixRestacking_PT);
                             until Location_LT.Next() = 0;
                         //CreateEmptyLine(InventoryMatrixFilter_PT,InventoryMatrixRestacking_PT);
 
@@ -98,7 +98,7 @@ codeunit 5407726 "Create Inv Matrix Restacking"
                         if Location_LT.FindSet(false, false) then
                             repeat
                                 InventoryMatrixFilter_PT."Location Code" := Location_LT.Code;
-                                CreateRestackingLinesForLocations(InventoryMatrixFilter_PT, InventoryMatrix_LTT, InventoryMatrixRestacking_PT);
+                                CreateRestackingLinesForLocations(InventoryMatrixFilter_PT, TempInventoryMatrix_LTT, InventoryMatrixRestacking_PT);
                             //CreateEmptyLine(InventoryMatrixFilter_PT,InventoryMatrixRestacking_PT);
                             until Location_LT.Next() = 0;
                     //CreateEmptyLine(InventoryMatrixFilter_PT,InventoryMatrixRestacking_PT);

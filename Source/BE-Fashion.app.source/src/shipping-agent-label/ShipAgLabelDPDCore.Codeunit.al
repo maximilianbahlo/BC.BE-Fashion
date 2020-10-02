@@ -30,9 +30,9 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
     end;
 
     var
-        SalHeader_GTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalLine_GTT: Record "Ship. Ag. Label Buffer Line" temporary;
-        SalTracking_GTT: Record "Ship. Ag. Tacking Buffer" temporary;
+        TempSalHeader_GTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalLine_GTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalTracking_GTT: Record "Ship. Ag. Tacking Buffer" temporary;
         RunMode_G: Integer;
 
     [Scope('OnPrem')]
@@ -91,9 +91,9 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         NoResponseErr: Label 'Received no response for %1.', Comment = '%1';
         RequestNotPossibleErr: Label 'The request "%1" for DPD was not possible.\\Status %2', Comment = '%1 %2';
     begin
-        SalTracking_GTT.Reset();
-        if SalTracking_GTT.IsEmpty() then
-            SalTracking_GTT.DeleteAll();
+        TempSalTracking_GTT.Reset();
+        if TempSalTracking_GTT.IsEmpty() then
+            TempSalTracking_GTT.DeleteAll();
 
         GetSetup(SalSetup_LT, MsgType_P = 'getAuth', URL_L);
 
@@ -115,7 +115,7 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
                                                               'REQUEST_' + MsgType_P,
                                                               RequestText_L,
                                                               GetFileExt(SalSetup_LT),
-                                                              SalHeader_GTT."Interface Type"::"Core DPD");
+                                                              TempSalHeader_GTT."Interface Type"::"Core DPD");
             if SalMgt_LC.SendHttpRequestDotNet_DPD_Core(URL_L,
                                                         RequestText_L,
                                                         ResponseText_L,
@@ -133,18 +133,18 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
             exit;
         end;
 
-        SalHeader_GTT.Reset();
-        SalHeader_GTT.SetRange("Interface Type", SalHeader_GTT."Interface Type"::"Core DPD");
-        if SalHeader_GTT.FindSet() then begin
+        TempSalHeader_GTT.Reset();
+        TempSalHeader_GTT.SetRange("Interface Type", TempSalHeader_GTT."Interface Type"::"Core DPD");
+        if TempSalHeader_GTT.FindSet() then begin
             SalMgt_LC.EventJnlStart(EDIEventJournal_LT, SalSetup_LT);
             repeat
-                SalLine_GTT.Reset();
-                SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-                SalLine_GTT.FindSet();
+                TempSalLine_GTT.Reset();
+                TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+                TempSalLine_GTT.FindSet();
                 repeat
 
                     if SalSetup_LT."DPD Core Test Mode" and (SalSetup_LT."Mail for Test Mode" <> '') then
-                        SalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
+                        TempSalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
 
                     BuildRequestBuffer(SalSetup_LT, MsgType_P, XmlBuffer_LTT);
 
@@ -153,7 +153,7 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
                                                                      'REQUEST_' + MsgType_P,
                                                                      RequestText_L,
                                                                      GetFileExt(SalSetup_LT),
-                                                                     SalHeader_GTT."Interface Type");
+                                                                     TempSalHeader_GTT."Interface Type");
 
                     if SalMgt_LC.SendHttpRequestDotNet_DPD_Core(URL_L,
                                                                 RequestText_L,
@@ -168,8 +168,8 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
                         SaveResponseToFile(SalSetup_LT, 'RESPONSE_' + MsgType_P, ResponseText_L, MsgType_P);
                     end else
                         Error(RequestNotPossibleErr, MsgType_P, SalMgt_LC.GetLastHttpStatus());
-                until SalLine_GTT.Next() = 0;
-            until SalHeader_GTT.Next() = 0;
+                until TempSalLine_GTT.Next() = 0;
+            until TempSalHeader_GTT.Next() = 0;
             SalMgt_LC.EventJnlFinish(EDIEventJournal_LT, SalSetup_LT, RequestFileName_L);
         end;
     end;
@@ -183,19 +183,19 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         case MsgType_P of
             'storeOrders':
                 begin
-                    ShippingAgent_LT.Get(SalHeader_GTT."Shipping Agent Code");
+                    ShippingAgent_LT.Get(TempSalHeader_GTT."Shipping Agent Code");
                     ShippingAgent_LT.TestField("Interface Type", ShippingAgent_LT."Interface Type"::"Core DPD");
 
-                    SalHeader_GTT.TestField("Shipment Date");
+                    TempSalHeader_GTT.TestField("Shipment Date");
 
-                    SalHeader_GTT.TestField("To Name");                         // Adressprüfung
-                    SalHeader_GTT.TestField("To Address");
-                    SalHeader_GTT.TestField("To City");
-                    SalHeader_GTT.TestField("To Post Code");
-                    SalHeader_GTT.TestField("To Country/Region Code");
+                    TempSalHeader_GTT.TestField("To Name");                         // Adressprüfung
+                    TempSalHeader_GTT.TestField("To Address");
+                    TempSalHeader_GTT.TestField("To City");
+                    TempSalHeader_GTT.TestField("To Post Code");
+                    TempSalHeader_GTT.TestField("To Country/Region Code");
 
-                    if SalHeader_GTT."Is COD" then
-                        if SalLine_GTT.Count() > 1 then
+                    if TempSalHeader_GTT."Is COD" then
+                        if TempSalLine_GTT.Count() > 1 then
                             Error(OnlyOnePackageMayBeUsedErr);
 
                 end;
@@ -248,7 +248,7 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         StartNode(Buffer_PTT, 'soapenv:Body');
         StartNode(Buffer_PTT, 'ns1:getTrackingData');
 
-        ValueNode(Buffer_PTT, 'parcelLabelNumber', SalLine_GTT."Request - Tracking-ID");
+        ValueNode(Buffer_PTT, 'parcelLabelNumber', TempSalLine_GTT."Request - Tracking-ID");
 
         EndinNode(Buffer_PTT, 'ns1:getTrackingData');
         EndinNode(Buffer_PTT, 'soapenv:Body');
@@ -339,76 +339,76 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
 
         //ValueNode(Buffer_PTT,'mpsId','');                                                               // optional - genau 25 Zeichen - The shipment number for consignment data. The shipment number is only accepted if the parcel label number is allocate
         //ValueNode(Buffer_PTT,'cUser',COPYSTR(DELCHR(USERID,'=','\'),1,10));                               // optional - max. 10 Zeichen - User ID of the person who made the entry.
-        ValueNode(Buffer_PTT, 'mpsCustomerReferenceNumber1', SalHeader_GTT."Ship. Reference No.");
+        ValueNode(Buffer_PTT, 'mpsCustomerReferenceNumber1', TempSalHeader_GTT."Ship. Reference No.");
         // optional - max. 35 oder 50 Zeichen - Consignment customer reference number 1 (maximal length 35), also customer reference number for collection req
-        if SalHeader_GTT."Ext. Doc. No." <> '' then
-            ValueNode(Buffer_PTT, 'mpsCustomerReferenceNumber2', SalHeader_GTT."Ext. Doc. No.");              // optional - max. 35 Zeichen - Consignment customer reference number 2.
+        if TempSalHeader_GTT."Ext. Doc. No." <> '' then
+            ValueNode(Buffer_PTT, 'mpsCustomerReferenceNumber2', TempSalHeader_GTT."Ext. Doc. No.");              // optional - max. 35 Zeichen - Consignment customer reference number 2.
         //ValueNode(Buffer_PTT,'mpsCustomerReferenceNumber3','');                                         // optional - max. 35 Zeichen - Consignment customer reference number 3.
         //ValueNode(Buffer_PTT,'mpsCustomerReferenceNumber4','');                                         // optional - max. 35 Zeichen - Consignment customer reference number 4.
-        ValueNode(Buffer_PTT, 'identificationNumber', SalHeader_GTT."Ship. Reference No.");             // optional - max 999 Zeichen - Serves as unique alphanumeric key of the shipment used by customer. Can obtain up to 999 ciphers.
+        ValueNode(Buffer_PTT, 'identificationNumber', TempSalHeader_GTT."Ship. Reference No.");             // optional - max 999 Zeichen - Serves as unique alphanumeric key of the shipment used by customer. Can obtain up to 999 ciphers.
         ValueNode(Buffer_PTT, 'sendingDepot', SalSetup_PT."DPD Core Sending Depot");
         // genau 4 Stellen - Sending depot for consignment, ordering depot for collection request, customer's depot for pickup information or creating/sending
-        ValueNode(Buffer_PTT, 'product', SalHeader_GTT."DPD Ship. Service");               // CL, E830, E10, E12, E18, IE2, PL, PL+, MAIL - Selection of product, exactly one per shipment, mandatory for consignment data.
-        if SalHeader_GTT."DPD Complete Delivery" then
-            ValueNode(Buffer_PTT, 'mpsCompleteDelivery', GetBool(SalHeader_GTT."DPD Complete Delivery"));     // Komplettlieferung - Defines if the shipment should be sent as complete delivery. Mandatory for COD. Default value is false.
+        ValueNode(Buffer_PTT, 'product', TempSalHeader_GTT."DPD Ship. Service");               // CL, E830, E10, E12, E18, IE2, PL, PL+, MAIL - Selection of product, exactly one per shipment, mandatory for consignment data.
+        if TempSalHeader_GTT."DPD Complete Delivery" then
+            ValueNode(Buffer_PTT, 'mpsCompleteDelivery', GetBool(TempSalHeader_GTT."DPD Complete Delivery"));     // Komplettlieferung - Defines if the shipment should be sent as complete delivery. Mandatory for COD. Default value is false.
         //ValueNode(Buffer_PTT,'mpsCompleteDeliveryLabel','false');                                       // Defines if the label for complete delivery is printed for pickup. Default value is false.
         //ValueNode(Buffer_PTT,'mpsVolume','');                                                           // optional - max. 999999999 - Gesamtvolumen in cm3 (Integer)
         //ValueNode(Buffer_PTT,'mpsWeight','');                                                           // optional - max. 999999999 - Gesamtgewicht in 10 gram Units 300 equals 3kg (Integer)
-        ValueNode(Buffer_PTT, 'mpsExpectedSendingDate', GetDate(SalHeader_GTT."Shipment Date"));            // optional - Date when the shipment is expected to be transferred to the system. Format is YYYYMMDD.
+        ValueNode(Buffer_PTT, 'mpsExpectedSendingDate', GetDate(TempSalHeader_GTT."Shipment Date"));            // optional - Date when the shipment is expected to be transferred to the system. Format is YYYYMMDD.
         //ValueNode(Buffer_PTT,'mpsExpectedSendingTime',GetTime(173000T));                                // optional - Time when the shipment is expected to be transferred to the system. Format is HHMMSS.
 
         StartNode(Buffer_PTT, 'sender');                                                                   // Consignment sender's address, collection request customer's address or pickup information customer's address.
-        NameBuffer_L[1] := SalHeader_GTT."From Name";
-        NameBuffer_L[2] := SalHeader_GTT."From Name 2";
+        NameBuffer_L[1] := TempSalHeader_GTT."From Name";
+        NameBuffer_L[2] := TempSalHeader_GTT."From Name 2";
         SplitText(NameBuffer_L[1], NameBuffer_L[2], 35);
         ValueNode(Buffer_PTT, 'name1', NameBuffer_L[1]);                         // Name of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
         if NameBuffer_L[2] <> '' then
             ValueNode(Buffer_PTT, 'name2', NameBuffer_L[2]);                       // optional - max. 35 Zeichen
-        ValueNode(Buffer_PTT, 'street', SalHeader_GTT."From Address");            // Street of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
-        ValueNode(Buffer_PTT, 'houseNo', SalHeader_GTT."From Street No.");         // House number of address owner. Maximum length is 8.
-        if SalHeader_GTT."From County" <> '' then
-            ValueNode(Buffer_PTT, 'state', SalHeader_GTT."From County");           // State of address owner in ISO 3166-2 code (e.g. BY = Bayern).
-        ValueNode(Buffer_PTT, 'country', SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."From Country/Region Code")); // Country of address owner in ISO 3166-1 alpha-2 format (e.g. 'DE').
-        ValueNode(Buffer_PTT, 'zipCode', SalHeader_GTT."From Post Code");          // Zip code of address owner.
-        ValueNode(Buffer_PTT, 'city', SalHeader_GTT."From City");               // City/town of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
+        ValueNode(Buffer_PTT, 'street', TempSalHeader_GTT."From Address");            // Street of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
+        ValueNode(Buffer_PTT, 'houseNo', TempSalHeader_GTT."From Street No.");         // House number of address owner. Maximum length is 8.
+        if TempSalHeader_GTT."From County" <> '' then
+            ValueNode(Buffer_PTT, 'state', TempSalHeader_GTT."From County");           // State of address owner in ISO 3166-2 code (e.g. BY = Bayern).
+        ValueNode(Buffer_PTT, 'country', SalMgt_LC.GetCountryIsoCode(TempSalHeader_GTT."From Country/Region Code")); // Country of address owner in ISO 3166-1 alpha-2 format (e.g. 'DE').
+        ValueNode(Buffer_PTT, 'zipCode', TempSalHeader_GTT."From Post Code");          // Zip code of address owner.
+        ValueNode(Buffer_PTT, 'city', TempSalHeader_GTT."From City");               // City/town of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
         //ValueNode(Buffer_PTT,'gln'     ,'');                                    // maxInclusive: 9999999999999 - International location number of address owner
         //ValueNode(Buffer_PTT,'customerNumber',SalSetup_PT."DPD Core Cust. No.");// maxLength: 17 - Customer number of address owner. Maximum length is 17 for consignment and pickup information, 11 for collection request. Mandatory for sender's address.
-        if SalHeader_GTT."From Contact" <> '' then
-            ValueNode(Buffer_PTT, 'contact', SalHeader_GTT."From Contact");          // maxLength: 35 - Contact person of address owner
-        if SalHeader_GTT."From Phone" <> '' then
-            ValueNode(Buffer_PTT, 'phone', SalHeader_GTT."From Phone");            // maxLength: 30 - Phone number of address owner. Mandatory if phone is the chosen notification channel. No required data format.
-        if SalHeader_GTT."From Fax. No." <> '' then
-            ValueNode(Buffer_PTT, 'fax', SalHeader_GTT."From Fax. No.");         // maxLength: 30 - Fax number of address owner. No required data format.
-        if SalHeader_GTT."From Email" <> '' then
-            ValueNode(Buffer_PTT, 'email', SalHeader_GTT."From Email");            // maxLength: 50 - Email address of address owner. For collection requests the maximum length is 40, otherwise always 50.
+        if TempSalHeader_GTT."From Contact" <> '' then
+            ValueNode(Buffer_PTT, 'contact', TempSalHeader_GTT."From Contact");          // maxLength: 35 - Contact person of address owner
+        if TempSalHeader_GTT."From Phone" <> '' then
+            ValueNode(Buffer_PTT, 'phone', TempSalHeader_GTT."From Phone");            // maxLength: 30 - Phone number of address owner. Mandatory if phone is the chosen notification channel. No required data format.
+        if TempSalHeader_GTT."From Fax. No." <> '' then
+            ValueNode(Buffer_PTT, 'fax', TempSalHeader_GTT."From Fax. No.");         // maxLength: 30 - Fax number of address owner. No required data format.
+        if TempSalHeader_GTT."From Email" <> '' then
+            ValueNode(Buffer_PTT, 'email', TempSalHeader_GTT."From Email");            // maxLength: 50 - Email address of address owner. For collection requests the maximum length is 40, otherwise always 50.
         //ValueNode(Buffer_PTT,'comment' ,'');                                    // maxLength: 70 - Comment on address owner.
         //ValueNode(Buffer_PTT,'iaccount','');                                    // maxLength: 50 - Account allocation or cost center (for VTG) of invoice data for consignments.
         EndinNode(Buffer_PTT, 'sender');
 
         StartNode(Buffer_PTT, 'recipient');                                        // Address of the recipient. For parcel shop delivery address of the real recipient.
-        NameBuffer_L[1] := SalHeader_GTT."To Name";
-        NameBuffer_L[2] := SalHeader_GTT."To Name 2";
+        NameBuffer_L[1] := TempSalHeader_GTT."To Name";
+        NameBuffer_L[2] := TempSalHeader_GTT."To Name 2";
         SplitText(NameBuffer_L[1], NameBuffer_L[2], 35);
         ValueNode(Buffer_PTT, 'name1', NameBuffer_L[1]);                         // Name of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
         if NameBuffer_L[2] <> '' then
             ValueNode(Buffer_PTT, 'name2', NameBuffer_L[2]);                       // optional - max. 35 Zeichen
-        ValueNode(Buffer_PTT, 'street', SalHeader_GTT."To Address");              // Street of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
-        ValueNode(Buffer_PTT, 'houseNo', SalHeader_GTT."To Street No.");           // House number of address owner. Maximum length is 8.
-        if SalHeader_GTT."To County" <> '' then
-            ValueNode(Buffer_PTT, 'state', SalHeader_GTT."To County");             // State of address owner in ISO 3166-2 code (e.g. BY = Bayern).
-        ValueNode(Buffer_PTT, 'country', SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."To Country/Region Code")); // Country of address owner in ISO 3166-1 alpha-2 format (e.g. 'DE').
-        ValueNode(Buffer_PTT, 'zipCode', SalHeader_GTT."To Post Code");            // Zip code of address owner.
-        ValueNode(Buffer_PTT, 'city', SalHeader_GTT."To City");                 // City/town of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
+        ValueNode(Buffer_PTT, 'street', TempSalHeader_GTT."To Address");              // Street of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
+        ValueNode(Buffer_PTT, 'houseNo', TempSalHeader_GTT."To Street No.");           // House number of address owner. Maximum length is 8.
+        if TempSalHeader_GTT."To County" <> '' then
+            ValueNode(Buffer_PTT, 'state', TempSalHeader_GTT."To County");             // State of address owner in ISO 3166-2 code (e.g. BY = Bayern).
+        ValueNode(Buffer_PTT, 'country', SalMgt_LC.GetCountryIsoCode(TempSalHeader_GTT."To Country/Region Code")); // Country of address owner in ISO 3166-1 alpha-2 format (e.g. 'DE').
+        ValueNode(Buffer_PTT, 'zipCode', TempSalHeader_GTT."To Post Code");            // Zip code of address owner.
+        ValueNode(Buffer_PTT, 'city', TempSalHeader_GTT."To City");                 // City/town of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
         //ValueNode(Buffer_PTT,'gln'     ,'');                                    // maxInclusive: 9999999999999 - International location number of address owner
         //ValueNode(Buffer_PTT,'customerNumber','');                              // maxLength: 17 - Customer number of address owner. Maximum length is 17 for consignment and pickup information, 11 for collection request. Mandatory for sender's address.
-        if SalHeader_GTT."To Contact" <> '' then
-            ValueNode(Buffer_PTT, 'contact', SalHeader_GTT."To Contact");            // maxLength: 35 - Contact person of address owner
-        if SalHeader_GTT."To Phone" <> '' then
-            ValueNode(Buffer_PTT, 'phone', SalHeader_GTT."To Phone");              // maxLength: 30 - Phone number of address owner. Mandatory if phone is the chosen notification channel. No required data format.
-        if SalHeader_GTT."To Fax. No." <> '' then
-            ValueNode(Buffer_PTT, 'fax', SalHeader_GTT."To Fax. No.");           // maxLength: 30 - Fax number of address owner. No required data format.
-        if SalHeader_GTT."To Email" <> '' then
-            ValueNode(Buffer_PTT, 'email', SalHeader_GTT."To Email");              // maxLength: 50 - Email address of address owner. For collection requests the maximum length is 40, otherwise always 50.
+        if TempSalHeader_GTT."To Contact" <> '' then
+            ValueNode(Buffer_PTT, 'contact', TempSalHeader_GTT."To Contact");            // maxLength: 35 - Contact person of address owner
+        if TempSalHeader_GTT."To Phone" <> '' then
+            ValueNode(Buffer_PTT, 'phone', TempSalHeader_GTT."To Phone");              // maxLength: 30 - Phone number of address owner. Mandatory if phone is the chosen notification channel. No required data format.
+        if TempSalHeader_GTT."To Fax. No." <> '' then
+            ValueNode(Buffer_PTT, 'fax', TempSalHeader_GTT."To Fax. No.");           // maxLength: 30 - Fax number of address owner. No required data format.
+        if TempSalHeader_GTT."To Email" <> '' then
+            ValueNode(Buffer_PTT, 'email', TempSalHeader_GTT."To Email");              // maxLength: 50 - Email address of address owner. For collection requests the maximum length is 40, otherwise always 50.
         //ValueNode(Buffer_PTT,'comment' ,'');                                    // maxLength: 70 - Comment on address owner.
         //ValueNode(Buffer_PTT,'iaccount','');                                    // maxLength: 50 - Account allocation or cost center (for VTG) of invoice data for consignments.
         EndinNode(Buffer_PTT, 'recipient');
@@ -423,16 +423,16 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         NoSeries_L: Code[20];
         DpdWeight_L: Integer;
     begin
-        DpdWeight_L := Round(SalLine_GTT."Pack. Weight" * 100, 1, '<');
+        DpdWeight_L := Round(TempSalLine_GTT."Pack. Weight" * 100, 1, '<');
 
         StartNode(Buffer_PTT, 'parcels');
         if SalSetup_PT."DPD Core own Lbl. Nos." then begin
             NoSeriesMgt_LC.InitSeries(SalSetup_PT."DPD Core Parcel Label Nos.", SalSetup_PT."DPD Core Parcel Label Nos.", Today(), ParcelLabelNumber_L, NoSeries_L);
             ValueNode(Buffer_PTT, 'parcelLabelNumber', ParcelLabelNumber_L);                    // Parcel label number. Number range and validity are checked. Length can be 11 or 14
         end;
-        ValueNode(Buffer_PTT, 'customerReferenceNumber1', SalLine_GTT."Reference No.");     // maxLength: 35 - Parcel customer reference number 1.
-        ValueNode(Buffer_PTT, 'customerReferenceNumber2', SalLine_GTT."Reference No. 2");   // maxLength: 35 - Parcel customer reference number 2.
-        ValueNode(Buffer_PTT, 'customerReferenceNumber3', SalLine_GTT."Package No.");       // maxLength: 35 - Parcel customer reference number 3.
+        ValueNode(Buffer_PTT, 'customerReferenceNumber1', TempSalLine_GTT."Reference No.");     // maxLength: 35 - Parcel customer reference number 1.
+        ValueNode(Buffer_PTT, 'customerReferenceNumber2', TempSalLine_GTT."Reference No. 2");   // maxLength: 35 - Parcel customer reference number 2.
+        ValueNode(Buffer_PTT, 'customerReferenceNumber3', TempSalLine_GTT."Package No.");       // maxLength: 35 - Parcel customer reference number 3.
         //ValueNode(Buffer_PTT,'customerReferenceNumber4','');                              // maxLength: 35 - Parcel customer reference number 4.
         //ValueNode(Buffer_PTT,'swap','false');                                             // Defines if the parcel is a consignment swap parcel. Default value is false.
         //ValueNode(Buffer_PTT,'volume','0');                                               // Volume of the single parcel (length/width/height in format LLLWWWHHH) in cm without separators.
@@ -447,36 +447,36 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         EndinNode(Buffer_PTT,'higherInsurance');
         */
 
-        ValueNode(Buffer_PTT, 'content', SalLine_GTT."Parcel Content");                     // Content of the parcel. Mandatory for increased insurance. For collection requests maximum length is 50, for consignment it is 35.
+        ValueNode(Buffer_PTT, 'content', TempSalLine_GTT."Parcel Content");                     // Content of the parcel. Mandatory for increased insurance. For collection requests maximum length is 50, for consignment it is 35.
         //ValueNode(Buffer_PTT,'addService','1');                                           // Additional service. Possible values are: 1 = delivery information; 2 = documents return; 3 = written permission to deposit goods by sender
         //ValueNode(Buffer_PTT,'messageNumber','1');                                        // Message number for consignment shipper information. Default value is 1.
-        if SalHeader_GTT."DPD Shop Del./Ret." then
+        if TempSalHeader_GTT."DPD Shop Del./Ret." then
             ValueNode(Buffer_PTT, 'function', 'LOCKSHOP');
         // Blockable functions, possible values are: LOCKDZB = delivery to a third party with notification of delivery. LOCKASG = written permission to deposit goods; LOCKEVM
         //ValueNode(Buffer_PTT,'parameter','');                                             // maxLength: 300 - Free text for blockable functions.
 
-        if SalHeader_GTT."Is COD" then begin
+        if TempSalHeader_GTT."Is COD" then begin
             StartNode(Buffer_PTT, 'cod');
-            ValueNode(Buffer_PTT, 'amount', GetDeci(SalHeader_GTT."COD Amount"));
+            ValueNode(Buffer_PTT, 'amount', GetDeci(TempSalHeader_GTT."COD Amount"));
             // COD amount in the currency of the destination country. The amount is specified as integer value e.g. 300.00 becomes 30000. Please note the national ceilings for co
-            ValueNode(Buffer_PTT, 'currency', SalHeader_GTT."COD Currency Code");    // ISO 4217 alpha-3 currency code (destination country).
-            ValueNode(Buffer_PTT, 'inkasso', SalHeader_GTT."COD Payment Type");     // Defines collection type. Possible values are: 0 = cash; 1 = crossed cheque
-            ValueNode(Buffer_PTT, 'purpose', SalHeader_GTT."Bank Note");            // maxLength: 14 - Purpose of use.
-            ValueNode(Buffer_PTT, 'bankCode', SalHeader_GTT."Bank Code");            // maxLength: 25 - Bank code. If this value is filled, parameters for bankName, bankAccountNumber and bankAccountHolder must also be filled.
-            ValueNode(Buffer_PTT, 'bankName', SalHeader_GTT."Bank Name");            // maxLength: 27 - Bank name. If this value is filled, parameters for bankCode, bankAccountNumber and bankAccountHolder must also be filled.
-            ValueNode(Buffer_PTT, 'bankAccountNumber', SalHeader_GTT."Bank Account Number");  // maxLength: 25 - Bank account number.
-            ValueNode(Buffer_PTT, 'bankAccountHolder', SalHeader_GTT."Bank Account Owner");   // maxLength: 30 - Account holder. If this value is filled, parameters for bankCode, bankName and bankAccountNumber must also be filled.
-            ValueNode(Buffer_PTT, 'iban', SalHeader_GTT."Bank Iban");
+            ValueNode(Buffer_PTT, 'currency', TempSalHeader_GTT."COD Currency Code");    // ISO 4217 alpha-3 currency code (destination country).
+            ValueNode(Buffer_PTT, 'inkasso', TempSalHeader_GTT."COD Payment Type");     // Defines collection type. Possible values are: 0 = cash; 1 = crossed cheque
+            ValueNode(Buffer_PTT, 'purpose', TempSalHeader_GTT."Bank Note");            // maxLength: 14 - Purpose of use.
+            ValueNode(Buffer_PTT, 'bankCode', TempSalHeader_GTT."Bank Code");            // maxLength: 25 - Bank code. If this value is filled, parameters for bankName, bankAccountNumber and bankAccountHolder must also be filled.
+            ValueNode(Buffer_PTT, 'bankName', TempSalHeader_GTT."Bank Name");            // maxLength: 27 - Bank name. If this value is filled, parameters for bankCode, bankAccountNumber and bankAccountHolder must also be filled.
+            ValueNode(Buffer_PTT, 'bankAccountNumber', TempSalHeader_GTT."Bank Account Number");  // maxLength: 25 - Bank account number.
+            ValueNode(Buffer_PTT, 'bankAccountHolder', TempSalHeader_GTT."Bank Account Owner");   // maxLength: 30 - Account holder. If this value is filled, parameters for bankCode, bankName and bankAccountNumber must also be filled.
+            ValueNode(Buffer_PTT, 'iban', TempSalHeader_GTT."Bank Iban");
             // maxLength: 50 - International bank account number . If this value is filled, parameters for bankCode, bankName, bankAccountNumber and bankAccountHolder must also b
-            ValueNode(Buffer_PTT, 'bic', SalHeader_GTT."Bank Bic");             // maxLength: 50 - Bank identifier code. If this value is filled, parameters for bankCode, bankName, bankAccountNumber and bankAccountHolder must also be filled.
+            ValueNode(Buffer_PTT, 'bic', TempSalHeader_GTT."Bank Bic");             // maxLength: 50 - Bank identifier code. If this value is filled, parameters for bankCode, bankName, bankAccountNumber and bankAccountHolder must also be filled.
             EndinNode(Buffer_PTT, 'cod');
         end;
 
         //ValueNode(Buffer_PTT,'printInfo1OnParcelLabel','false');              // Determines if content of parameter info1 will be added on the label of a collection request parcel. Default value is false.
         //ValueNode(Buffer_PTT,'info1','');                                     // maxLength: 29 - Information text 1. Will be printed on the parcel label if the flag printInfo1OnParcellabel is set to true.
         //ValueNode(Buffer_PTT,'info2','');                                     // maxLength: 30 - Information text 2. Will not be printed on the parcel label.
-        if SalHeader_GTT."DPD Return" then
-            ValueNode(Buffer_PTT, 'returns', GetBool(SalHeader_GTT."DPD Return"));  // Defines if parcel is a return parcel. The return parcel must always be next in order to the corresponding outbound parcel. Default value is false.
+        if TempSalHeader_GTT."DPD Return" then
+            ValueNode(Buffer_PTT, 'returns', GetBool(TempSalHeader_GTT."DPD Return"));  // Defines if parcel is a return parcel. The return parcel must always be next in order to the corresponding outbound parcel. Default value is false.
 
         EndinNode(Buffer_PTT, 'parcels');
 
@@ -489,17 +489,17 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
     begin
         StartNode(Buffer_PTT, 'productAndServiceData');
 
-        if SalHeader_GTT.Pickup then                                            // Defines the shipment type. Possible values are: consignment, collection request order, pickup information
+        if TempSalHeader_GTT.Pickup then                                            // Defines the shipment type. Possible values are: consignment, collection request order, pickup information
             ValueNode(Buffer_PTT, 'orderType', 'collection request order')
         else
             ValueNode(Buffer_PTT, 'orderType', 'consignment');
         //ValueNode(Buffer_PTT,'saturdayDelivery' ,'false');                    // Defines if saturday delivery is demanded. Only selectable for product "E12". Default value is false.
-        if SalHeader_GTT."DPD ex Works Delivery" then
-            ValueNode(Buffer_PTT, 'exWorksDelivery', GetBool(SalHeader_GTT."DPD ex Works Delivery")); // Defines if the recipient has to pay the consignment. Default value is false.
-                                                                                                      //ValueNode(Buffer_PTT,'guarantee'        ,'false');                    // Set to true if an international shipment shall use Guarantee, only for products NP and E18 in international parcels
-                                                                                                      //ValueNode(Buffer_PTT,'tyres'            ,'false');                    // Set to true if this consignment contains bulk tyres, only for product NP.
+        if TempSalHeader_GTT."DPD ex Works Delivery" then
+            ValueNode(Buffer_PTT, 'exWorksDelivery', GetBool(TempSalHeader_GTT."DPD ex Works Delivery")); // Defines if the recipient has to pay the consignment. Default value is false.
+                                                                                                              //ValueNode(Buffer_PTT,'guarantee'        ,'false');                    // Set to true if an international shipment shall use Guarantee, only for products NP and E18 in international parcels
+                                                                                                              //ValueNode(Buffer_PTT,'tyres'            ,'false');                    // Set to true if this consignment contains bulk tyres, only for product NP.
 
-        if SalHeader_GTT."DPD Shop Del./Ret." then begin
+        if TempSalHeader_GTT."DPD Shop Del./Ret." then begin
             StartNode(Buffer_PTT, 'personalDelivery');
             ValueNode(Buffer_PTT, 'type', '3');
             /*
@@ -524,82 +524,82 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
             EndinNode(Buffer_PTT, 'personalDelivery');
         end;
 
-        if SalHeader_GTT.Pickup then begin
+        if TempSalHeader_GTT.Pickup then begin
             StartNode(Buffer_PTT, 'pickup');
             ValueNode(Buffer_PTT, 'tour', '001');                                 // Tour number (between 000 and 999).
             ValueNode(Buffer_PTT, 'quantity', '1');                               // Quantity of pickup parcels. Mandatory for consignment.
-            ValueNode(Buffer_PTT, 'date', GetDate(SalHeader_GTT."Pickup Date"));
+            ValueNode(Buffer_PTT, 'date', GetDate(TempSalHeader_GTT."Pickup Date"));
             // Pickup date in consignments and collection requests. The collection day for advice customers.
             // The from date for pickup information. Format is YYYYMMDD.
             // It can also be used as pickup date for collection requests, then format is YYMMDD. Mandatory for consignment.
-            ValueNode(Buffer_PTT, 'day', GetWeekDay(SalHeader_GTT."Pickup Date"));
+            ValueNode(Buffer_PTT, 'day', GetWeekDay(TempSalHeader_GTT."Pickup Date"));
             ValueNode(Buffer_PTT, 'fromTime1', '0600');                                 // From time 1 for consignments and pickup information. Format is hhmm.
             ValueNode(Buffer_PTT, 'toTime1', '2000');                                   // Until time 1 for consignments and pickup information. Format is hhmm.
             StartNode(Buffer_PTT, 'collectionRequestAddress');                         //Contains pickup address information for collection requests.
-            NameBuffer_L[1] := SalHeader_GTT."From Name";
-            NameBuffer_L[2] := SalHeader_GTT."From Name 2";
+            NameBuffer_L[1] := TempSalHeader_GTT."From Name";
+            NameBuffer_L[2] := TempSalHeader_GTT."From Name 2";
             SplitText(NameBuffer_L[1], NameBuffer_L[2], 35);
             ValueNode(Buffer_PTT, 'name1', NameBuffer_L[1]);                         // Name of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
             if NameBuffer_L[2] <> '' then
                 ValueNode(Buffer_PTT, 'name2', NameBuffer_L[2]);                       // optional - max. 35 Zeichen
-            ValueNode(Buffer_PTT, 'street', SalHeader_GTT."From Address");            // Street of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
-            ValueNode(Buffer_PTT, 'houseNo', SalHeader_GTT."From Street No.");         // House number of address owner. Maximum length is 8.
-            if SalHeader_GTT."From County" <> '' then
-                ValueNode(Buffer_PTT, 'state', SalHeader_GTT."From County");           // State of address owner in ISO 3166-2 code (e.g. BY = Bayern).
-            ValueNode(Buffer_PTT, 'country', SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."From Country/Region Code")); // Country of address owner in ISO 3166-1 alpha-2 format (e.g. 'DE').
-            ValueNode(Buffer_PTT, 'zipCode', SalHeader_GTT."From Post Code");          // Zip code of address owner.
-            ValueNode(Buffer_PTT, 'city', SalHeader_GTT."From City");               // City/town of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
-                                                                                    //ValueNode(Buffer_PTT,'gln'     ,'');                                    // maxInclusive: 9999999999999 - International location number of address owner
-                                                                                    //ValueNode(Buffer_PTT,'customerNumber',SalSetup_PT."DPD Core Cust. No.");// maxLength: 17 - Customer number of address owner. Maximum length is 17 for consignment and pickup information, 11 for collection request. Mandatory for sender's address.
-            if SalHeader_GTT."From Contact" <> '' then
-                ValueNode(Buffer_PTT, 'contact', SalHeader_GTT."From Contact");          // maxLength: 35 - Contact person of address owner
-            if SalHeader_GTT."From Phone" <> '' then
-                ValueNode(Buffer_PTT, 'phone', SalHeader_GTT."From Phone");            // maxLength: 30 - Phone number of address owner. Mandatory if phone is the chosen notification channel. No required data format.
-            if SalHeader_GTT."From Fax. No." <> '' then
-                ValueNode(Buffer_PTT, 'fax', SalHeader_GTT."From Fax. No.");         // maxLength: 30 - Fax number of address owner. No required data format.
-            if SalHeader_GTT."From Email" <> '' then
-                ValueNode(Buffer_PTT, 'email', SalHeader_GTT."From Email");            // maxLength: 50 - Email address of address owner. For collection requests the maximum length is 40, otherwise always 50.
-                                                                                       //ValueNode(Buffer_PTT,'comment' ,'');                                    // maxLength: 70 - Comment on address owner.
-                                                                                       //ValueNode(Buffer_PTT,'iaccount','');                                    // maxLength: 50 - Account allocation or cost center (for VTG) of invoice data for consignments.
+            ValueNode(Buffer_PTT, 'street', TempSalHeader_GTT."From Address");            // Street of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
+            ValueNode(Buffer_PTT, 'houseNo', TempSalHeader_GTT."From Street No.");         // House number of address owner. Maximum length is 8.
+            if TempSalHeader_GTT."From County" <> '' then
+                ValueNode(Buffer_PTT, 'state', TempSalHeader_GTT."From County");           // State of address owner in ISO 3166-2 code (e.g. BY = Bayern).
+            ValueNode(Buffer_PTT, 'country', SalMgt_LC.GetCountryIsoCode(TempSalHeader_GTT."From Country/Region Code")); // Country of address owner in ISO 3166-1 alpha-2 format (e.g. 'DE').
+            ValueNode(Buffer_PTT, 'zipCode', TempSalHeader_GTT."From Post Code");          // Zip code of address owner.
+            ValueNode(Buffer_PTT, 'city', TempSalHeader_GTT."From City");               // City/town of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
+                                                                                            //ValueNode(Buffer_PTT,'gln'     ,'');                                    // maxInclusive: 9999999999999 - International location number of address owner
+                                                                                            //ValueNode(Buffer_PTT,'customerNumber',SalSetup_PT."DPD Core Cust. No.");// maxLength: 17 - Customer number of address owner. Maximum length is 17 for consignment and pickup information, 11 for collection request. Mandatory for sender's address.
+            if TempSalHeader_GTT."From Contact" <> '' then
+                ValueNode(Buffer_PTT, 'contact', TempSalHeader_GTT."From Contact");          // maxLength: 35 - Contact person of address owner
+            if TempSalHeader_GTT."From Phone" <> '' then
+                ValueNode(Buffer_PTT, 'phone', TempSalHeader_GTT."From Phone");            // maxLength: 30 - Phone number of address owner. Mandatory if phone is the chosen notification channel. No required data format.
+            if TempSalHeader_GTT."From Fax. No." <> '' then
+                ValueNode(Buffer_PTT, 'fax', TempSalHeader_GTT."From Fax. No.");         // maxLength: 30 - Fax number of address owner. No required data format.
+            if TempSalHeader_GTT."From Email" <> '' then
+                ValueNode(Buffer_PTT, 'email', TempSalHeader_GTT."From Email");            // maxLength: 50 - Email address of address owner. For collection requests the maximum length is 40, otherwise always 50.
+                                                                                           //ValueNode(Buffer_PTT,'comment' ,'');                                    // maxLength: 70 - Comment on address owner.
+                                                                                           //ValueNode(Buffer_PTT,'iaccount','');                                    // maxLength: 50 - Account allocation or cost center (for VTG) of invoice data for consignments.
             EndinNode(Buffer_PTT, 'collectionRequestAddress');
             EndinNode(Buffer_PTT, 'pickup');
         end;
 
-        if SalHeader_GTT."DPD Shop Del./Ret." then begin
+        if TempSalHeader_GTT."DPD Shop Del./Ret." then begin
             StartNode(Buffer_PTT, 'parcelShopDelivery');
-            ValueNode(Buffer_PTT, 'parcelShopId', SalHeader_GTT."DPD Shop ID");
-            if SalHeader_GTT."To Email" <> '' then begin
+            ValueNode(Buffer_PTT, 'parcelShopId', TempSalHeader_GTT."DPD Shop ID");
+            if TempSalHeader_GTT."To Email" <> '' then begin
                 StartNode(Buffer_PTT, 'parcelShopNotification');
                 ValueNode(Buffer_PTT, 'channel', '1');                             // Defines channel of notification. Possible values are: 1 = email, 2 = telephone, 3 = SMS
-                ValueNode(Buffer_PTT, 'value', SalHeader_GTT."To Email");        // maxLength: 50 - Value for the chosen channel, i.e. the phone number or the e-mail address. No required data format for SMS and phone.
+                ValueNode(Buffer_PTT, 'value', TempSalHeader_GTT."To Email");        // maxLength: 50 - Value for the chosen channel, i.e. the phone number or the e-mail address. No required data format for SMS and phone.
                 ValueNode(Buffer_PTT, 'language', 'DE');                            // Language of the notification in ISO 3166-1 alpha-2 format (e.g. 'DE').
                 EndinNode(Buffer_PTT, 'parcelShopNotification');
             end;
             EndinNode(Buffer_PTT, 'parcelShopDelivery');
         end;
 
-        if (SalHeader_GTT."DPD Predict") and (SalHeader_GTT."To Email" <> '') then begin
+        if (TempSalHeader_GTT."DPD Predict") and (TempSalHeader_GTT."To Email" <> '') then begin
             StartNode(Buffer_PTT, 'predict');
             ValueNode(Buffer_PTT, 'channel', '1');
-            ValueNode(Buffer_PTT, 'value', SalHeader_GTT."To Email");
+            ValueNode(Buffer_PTT, 'value', TempSalHeader_GTT."To Email");
             ValueNode(Buffer_PTT, 'language', 'DE');
             EndinNode(Buffer_PTT, 'predict');
         end;
 
         /*
-        IF SalHeader_GTT."To Email" <> '' then begin
+        IF TempSalHeader_GTT."To Email" <> '' then begin
           StartNode(Buffer_PTT,'personalDeliveryNotification');
           ValueNode(Buffer_PTT,'channel' ,'1');
-          ValueNode(Buffer_PTT,'value'   ,SalHeader_GTT."To Email");
+          ValueNode(Buffer_PTT,'value'   ,TempSalHeader_GTT."To Email");
           ValueNode(Buffer_PTT,'language','DE');
           EndinNode(Buffer_PTT,'personalDeliveryNotification');
         end;
         */
 
-        if SalHeader_GTT."To Email" <> '' then begin    // 2 = non-delivery + 4 = delivery + 16 = out for delivery
+        if TempSalHeader_GTT."To Email" <> '' then begin    // 2 = non-delivery + 4 = delivery + 16 = out for delivery
             StartNode(Buffer_PTT, 'proactiveNotification');
             ValueNode(Buffer_PTT, 'channel', '1');         // Defines type of proactive notification. Possible values are: 1 = email, 2 = telephone, 3 = SMS, 6 = FAX, 7 = postcard
-            ValueNode(Buffer_PTT, 'value', SalHeader_GTT."To Email");
+            ValueNode(Buffer_PTT, 'value', TempSalHeader_GTT."To Email");
             ValueNode(Buffer_PTT, 'rule', '22');
             ValueNode(Buffer_PTT, 'language', 'DE');        // Language of the proactive notification in ISO-3166-1 alpha-2 format (e.g. 'DE').
             EndinNode(Buffer_PTT, 'proactiveNotification');
@@ -616,23 +616,23 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         */
         /*
         StartNode(Buffer_PTT,'invoiceAddress');         // Contains data about invoice recipient if it differs for consignment.
-        NameBuffer_L[1] := SalHeader_GTT."To Name";
-        NameBuffer_L[2] := SalHeader_GTT."To Name 2";
+        NameBuffer_L[1] := TempSalHeader_GTT."To Name";
+        NameBuffer_L[2] := TempSalHeader_GTT."To Name 2";
         SplitText(NameBuffer_L[1],NameBuffer_L[2],35);
         ValueNode(Buffer_PTT,'name1'   ,NameBuffer_L[1]);                         // Name of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
         ValueNode(Buffer_PTT,'name2'   ,NameBuffer_L[2]);                         // optional - max. 35 Zeichen
-        ValueNode(Buffer_PTT,'street'  ,SalHeader_GTT."To Address");              // Street of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
-        ValueNode(Buffer_PTT,'houseNo' ,SalHeader_GTT."To Street No.");           // House number of address owner. Maximum length is 8.
-        ValueNode(Buffer_PTT,'state'   ,SalHeader_GTT."To County");               // State of address owner in ISO 3166-2 code (e.g. BY = Bayern).
-        ValueNode(Buffer_PTT,'country' ,SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."To Country/Region Code")); // Country of address owner in ISO 3166-1 alpha-2 format (e.g. 'DE').
-        ValueNode(Buffer_PTT,'zipCode' ,SalHeader_GTT."To Post Code");            // Zip code of address owner.
-        ValueNode(Buffer_PTT,'city'    ,SalHeader_GTT."To City");                 // City/town of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
+        ValueNode(Buffer_PTT,'street'  ,TempSalHeader_GTT."To Address");              // Street of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
+        ValueNode(Buffer_PTT,'houseNo' ,TempSalHeader_GTT."To Street No.");           // House number of address owner. Maximum length is 8.
+        ValueNode(Buffer_PTT,'state'   ,TempSalHeader_GTT."To County");               // State of address owner in ISO 3166-2 code (e.g. BY = Bayern).
+        ValueNode(Buffer_PTT,'country' ,SalMgt_LC.GetCountryIsoCode(TempSalHeader_GTT."To Country/Region Code")); // Country of address owner in ISO 3166-1 alpha-2 format (e.g. 'DE').
+        ValueNode(Buffer_PTT,'zipCode' ,TempSalHeader_GTT."To Post Code");            // Zip code of address owner.
+        ValueNode(Buffer_PTT,'city'    ,TempSalHeader_GTT."To City");                 // City/town of address owner. For dangerous goods the maximum length is 50, otherwise always 35.
         ValueNode(Buffer_PTT,'gln'     ,'');                                      // maxInclusive: 9999999999999 - International location number of address owner
         ValueNode(Buffer_PTT,'customerNumber','');                                // maxLength: 17 - Customer number of address owner. Maximum length is 17 for consignment and pickup information, 11 for collection request. Mandatory for sender's address.
-        ValueNode(Buffer_PTT,'contact' ,SalHeader_GTT."To Contact");              // maxLength: 35 - Contact person of address owner
-        ValueNode(Buffer_PTT,'phone'   ,SalHeader_GTT."To Phone");                // maxLength: 30 - Phone number of address owner. Mandatory if phone is the chosen notification channel. No required data format.
-        ValueNode(Buffer_PTT,'fax'     ,SalHeader_GTT."To Fax. No.");             // maxLength: 30 - Fax number of address owner. No required data format.
-        ValueNode(Buffer_PTT,'email'   ,SalHeader_GTT."To Email");                // maxLength: 50 - Email address of address owner. For collection requests the maximum length is 40, otherwise always 50.
+        ValueNode(Buffer_PTT,'contact' ,TempSalHeader_GTT."To Contact");              // maxLength: 35 - Contact person of address owner
+        ValueNode(Buffer_PTT,'phone'   ,TempSalHeader_GTT."To Phone");                // maxLength: 30 - Phone number of address owner. Mandatory if phone is the chosen notification channel. No required data format.
+        ValueNode(Buffer_PTT,'fax'     ,TempSalHeader_GTT."To Fax. No.");             // maxLength: 30 - Fax number of address owner. No required data format.
+        ValueNode(Buffer_PTT,'email'   ,TempSalHeader_GTT."To Email");                // maxLength: 50 - Email address of address owner. For collection requests the maximum length is 40, otherwise always 50.
         ValueNode(Buffer_PTT,'comment' ,'');                                      // maxLength: 70 - Comment on address owner.
         ValueNode(Buffer_PTT,'iaccount','');                                      // maxLength: 50 - Account allocation or cost center (for VTG) of invoice data for consignments.
         EndinNode(Buffer_PTT,'invoiceAddress');
@@ -662,7 +662,7 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         FileName_R := '';
         SalSetup_PT.TestField("DPD Core Archive Response");
         if GuiAllowed() then
-            Window_L.Open(StrSubstNo(PrintLabelLbl, Format(SalHeader_GTT."Interface Type")) + '#1###############################');
+            Window_L.Open(StrSubstNo(PrintLabelLbl, Format(TempSalHeader_GTT."Interface Type")) + '#1###############################');
         FileName_R := SalMgt_LC.GetFileName(SalMgt_LC.GetSalUrl(SalSetup_PT."DPD Core Archive Response"), FileNamePart_P, '', true);
 
         case MsgType_P of
@@ -739,10 +739,10 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
     begin
         ErrorMsg_P := '';
 
-        if SalHeader_GTT.Pickup then begin
+        if TempSalHeader_GTT.Pickup then begin
             xPath_L := '//dpdReference';
             if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-                SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
+                TempSalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
             else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'dpdReference');
                 xPath_L := '//message';
@@ -759,19 +759,19 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
                     for Loop_L := 1 to DotNet_XmlNodeList_LC.Count() do begin
                         DotNet_XmlNodeList_LC.Item(Loop_L - 1, DotNet_XmlNode_LC);
                         if Loop_L > 1 then begin
-                            SalLine_LTT.Copy(SalLine_GTT, true);
+                            SalLine_LTT.Copy(TempSalLine_GTT, true);
                             SalLine_LTT.Next(Loop_L - 1);
                             SalLine_LTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
-                            SalLine_LTT."Response - Shipment Number" := SalLine_GTT."Request - Shipment Number";
+                            SalLine_LTT."Response - Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
                             SalLine_LTT.Modify();
                         end else
-                            SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
+                            TempSalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
                     end
                 else
                     Message(NodeNotFoundErr, 'parcelLabelNumber');
             end else
                 if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-                    SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
+                    TempSalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
                 else begin
                     ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'parcelLabelNumber');
                     xPath_L := '//message';
@@ -782,15 +782,15 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
 
             xPath_L := '//parcellabelsPDF';
             if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
-                SalLine_GTT."Label Path" := LabelFileName_P + '.' + Format(SalSetup_PT."DPD Core Label File Type");
+                TempSalLine_GTT."Label Path" := LabelFileName_P + '.' + Format(SalSetup_PT."DPD Core Label File Type");
 
                 Clear(Base64_L);
                 Base64_L.AddText(DotNet_XmlNode_LC.InnerText());
-                SalMgt_LC.Base64ToFile(Base64_L, SalLine_GTT."Label Path", false);
+                SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
 
-                if SalHeader_GTT."Print Label" then
-                    SalMgt_LC.PrintFile(SalSetup_PT, SalLine_GTT."Label Path",
-                                        SalMgt_LC.GetPrinter(SalSetup_PT, SalHeader_GTT."Interface Type"),
+                if TempSalHeader_GTT."Print Label" then
+                    SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
+                                        SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
                                         SalSetup_PT."DPD Core Label File Type", SalSetup_PT."Interface Type"::"Core DPD", false);
             end else begin
                 ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'parcellabelsPDF');
@@ -801,7 +801,7 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
             end;
         end;
 
-        SalLine_GTT.Modify();
+        TempSalLine_GTT.Modify();
         exit(true);
     end;
 
@@ -855,181 +855,181 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
     begin
         ErrorMsg_P := '';
 
-        SalLine_GTT."Response - Shipment Number" := SalLine_GTT."Request - Shipment Number";
-        SalLine_GTT."Response - Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
+        TempSalLine_GTT."Response - Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
+        TempSalLine_GTT."Response - Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
 
         xPath_L := '//statusInfo/status[text()=''ACCEPTED'']/following-sibling::statusHasBeenReached';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
             if LowerCase(DotNet_XmlNode_LC.InnerText()) = 'true' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
-                SalTracking_GTT."Event Code" := 'ACCEPTED';
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT."Event Code" := 'ACCEPTED';
 
                 xPath_L := 'preceding-sibling::description/content/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'following-sibling::date/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(ConvertStr(DotNet_XmlNode2_LC.InnerText(), '/', '.'), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13, 5)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(DotNet_XmlNode2_LC.InnerText(), '/', '.'), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13, 5)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'following-sibling::location/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
-                //SalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                //TempSalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
 
-                SalTracking_GTT.Insert();
+                TempSalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'statusInfo/status');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'statusInfo/status');
             exit(ErrorMsg_P = '');
 
         xPath_L := '//statusInfo/status[text()=''AT_SENDING_DEPOT'']/following-sibling::statusHasBeenReached';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
             if LowerCase(DotNet_XmlNode_LC.InnerText()) = 'true' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
-                SalTracking_GTT."Event Code" := 'AT_SENDING_DEPOT';
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT."Event Code" := 'AT_SENDING_DEPOT';
 
                 xPath_L := 'preceding-sibling::description/content/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'following-sibling::date/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(ConvertStr(DotNet_XmlNode2_LC.InnerText(), '/', '.'), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13, 5)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(DotNet_XmlNode2_LC.InnerText(), '/', '.'), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13, 5)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'following-sibling::location/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
-                //SalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
-                SalTracking_GTT.Insert();
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                //TempSalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
+                TempSalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'statusInfo/status');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'statusInfo/status');
             exit(ErrorMsg_P = '');
 
         xPath_L := '//statusInfo/status[text()=''ON_THE_ROAD'']/following-sibling::statusHasBeenReached';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
             if LowerCase(DotNet_XmlNode_LC.InnerText()) = 'true' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
-                SalTracking_GTT."Event Code" := 'ON_THE_ROAD';
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT."Event Code" := 'ON_THE_ROAD';
 
                 xPath_L := 'preceding-sibling::description/content/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'following-sibling::date/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(ConvertStr(DotNet_XmlNode2_LC.InnerText(), '/', '.'), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13, 5)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(DotNet_XmlNode2_LC.InnerText(), '/', '.'), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13, 5)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'following-sibling::location/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
-                //SalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
-                SalTracking_GTT.Insert();
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                //TempSalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
+                TempSalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'statusInfo/status');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'statusInfo/status');
             exit(ErrorMsg_P = '');
 
         xPath_L := '//statusInfo/status[text()=''AT_DELIVERY_DEPOT'']/following-sibling::statusHasBeenReached';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
             if LowerCase(DotNet_XmlNode_LC.InnerText()) = 'true' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
-                SalTracking_GTT."Event Code" := 'AT_DELIVERY_DEPOT';
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT."Event Code" := 'AT_DELIVERY_DEPOT';
 
                 xPath_L := 'preceding-sibling::description/content/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'following-sibling::date/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(ConvertStr(DotNet_XmlNode2_LC.InnerText(), '/', '.'), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13, 5)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(DotNet_XmlNode2_LC.InnerText(), '/', '.'), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13, 5)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'following-sibling::location/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
-                //SalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
-                SalTracking_GTT.Insert();
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                //TempSalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
+                TempSalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'statusInfo/status');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'statusInfo/status');
             exit(ErrorMsg_P = '');
 
         xPath_L := '//statusInfo/status[text()=''DELIVERED'']/following-sibling::statusHasBeenReached';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
             if LowerCase(DotNet_XmlNode_LC.InnerText()) = 'true' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
-                SalTracking_GTT."Event Code" := 'DELIVERED';
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT."Event Code" := 'DELIVERED';
 
                 xPath_L := 'preceding-sibling::description/content/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'following-sibling::date/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(ConvertStr(DotNet_XmlNode2_LC.InnerText(), '/', '.'), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13, 5)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(ConvertStr(DotNet_XmlNode2_LC.InnerText(), '/', '.'), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13, 5)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'following-sibling::location/content';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
-                //SalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
-                SalTracking_GTT.Insert();
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                //TempSalTracking_GTT."Tracking Country" := DetailNode_L.InnerText;
+                TempSalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'statusInfo/status');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'statusInfo/status');
             exit(ErrorMsg_P = '');
 
-        SalLine_GTT.Modify();
+        TempSalLine_GTT.Modify();
     end;
 
     local procedure GetSetup(var SalSetup_PT: Record "Ship. Ag. Label Setup"; LogIn_P: Boolean; var URL_P: Text)
@@ -1145,7 +1145,7 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
     var
         WeekDay_L: Integer;
     begin
-        WeekDay_L := Date2DWY(SalHeader_GTT."Pickup Date", 1);
+        WeekDay_L := Date2DWY(TempSalHeader_GTT."Pickup Date", 1);
         if WeekDay_L = 7 then
             WeekDay_L := 0;
         exit(Format(WeekDay_L));
@@ -1153,25 +1153,25 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
 
     local procedure CopyLabelBufferToGlobal(var SalHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary)
     begin
-        SalHeader_GTT.Reset();
-        SalHeader_GTT.DeleteAll();
-        SalLine_GTT.Reset();
-        SalLine_GTT.DeleteAll();
+        TempSalHeader_GTT.Reset();
+        TempSalHeader_GTT.DeleteAll();
+        TempSalLine_GTT.Reset();
+        TempSalLine_GTT.DeleteAll();
 
         SalHeader_PTT.Reset();
         if SalHeader_PTT.FindSet() then
             repeat
-                SalHeader_GTT.Init();
-                SalHeader_GTT := SalHeader_PTT;
-                SalHeader_GTT.Insert();
+                TempSalHeader_GTT.Init();
+                TempSalHeader_GTT := SalHeader_PTT;
+                TempSalHeader_GTT.Insert();
             until SalHeader_PTT.Next() = 0;
 
         SalLine_PTT.Reset();
         if SalLine_PTT.FindSet() then
             repeat
-                SalLine_GTT.Init();
-                SalLine_GTT := SalLine_PTT;
-                SalLine_GTT.Insert();
+                TempSalLine_GTT.Init();
+                TempSalLine_GTT := SalLine_PTT;
+                TempSalLine_GTT.Insert();
             until SalLine_PTT.Next() = 0;
     end;
 
@@ -1183,21 +1183,21 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         SalLine_PTT.Reset();
         SalLine_PTT.DeleteAll();
 
-        SalHeader_GTT.Reset();
-        if SalHeader_GTT.FindSet() then
+        TempSalHeader_GTT.Reset();
+        if TempSalHeader_GTT.FindSet() then
             repeat
                 SalHeader_PTT.Init();
-                SalHeader_PTT := SalHeader_GTT;
+                SalHeader_PTT := TempSalHeader_GTT;
                 SalHeader_PTT.Insert();
-            until SalHeader_GTT.Next() = 0;
+            until TempSalHeader_GTT.Next() = 0;
 
-        SalLine_GTT.Reset();
-        if SalLine_GTT.FindSet() then
+        TempSalLine_GTT.Reset();
+        if TempSalLine_GTT.FindSet() then
             repeat
                 SalLine_PTT.Init();
-                SalLine_PTT := SalLine_GTT;
+                SalLine_PTT := TempSalLine_GTT;
                 SalLine_PTT.Insert();
-            until SalLine_GTT.Next() = 0;
+            until TempSalLine_GTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -1206,13 +1206,13 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         SalTracking_PTT.Reset();
         SalTracking_PTT.DeleteAll();
 
-        SalTracking_GTT.Reset();
-        if SalTracking_GTT.FindSet() then
+        TempSalTracking_GTT.Reset();
+        if TempSalTracking_GTT.FindSet() then
             repeat
                 SalTracking_PTT.Init();
-                SalTracking_PTT := SalTracking_GTT;
+                SalTracking_PTT := TempSalTracking_GTT;
                 SalTracking_PTT.Insert();
-            until SalTracking_GTT.Next() = 0;
+            until TempSalTracking_GTT.Next() = 0;
     end;
 
     local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])

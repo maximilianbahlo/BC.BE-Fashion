@@ -83,22 +83,22 @@ report 5079409 "Picking Document FN"
                 column(LineNo_WarehouseCommentLine; Number)
                 {
                 }
-                column(Comment_WarehouseCommentLine; WhseCommentLine_GTT.Code + WhseCommentLine_GTT.Comment)
+                column(Comment_WarehouseCommentLine; TempWhseCommentLine_GTT.Code + TempWhseCommentLine_GTT.Comment)
                 {
                 }
 
                 trigger OnAfterGetRecord()
                 begin
                     if Number = 1 then
-                        WhseCommentLine_GTT.FindSet()
+                        TempWhseCommentLine_GTT.FindSet()
                     else
-                        WhseCommentLine_GTT.Next();
+                        TempWhseCommentLine_GTT.Next();
                 end;
 
                 trigger OnPreDataItem()
                 begin
                     GetWarehouseCommentLines_Header("Warehouse Shipment Header"); // ... BEDAV BSF 18.12.2014 ...
-                    SetRange(Number, 1, WhseCommentLine_GTT.Count());
+                    SetRange(Number, 1, TempWhseCommentLine_GTT.Count());
                 end;
             }
             dataitem("Warehouse Shipment Line"; "Warehouse Shipment Line")
@@ -153,22 +153,22 @@ report 5079409 "Picking Document FN"
                     column(LineNo_WarehouseCommentLine2; Number)
                     {
                     }
-                    column(Comment_WarehouseCommentLine2; WhseCommentLine_GTT.Code + WhseCommentLine_GTT.Comment)
+                    column(Comment_WarehouseCommentLine2; TempWhseCommentLine_GTT.Code + TempWhseCommentLine_GTT.Comment)
                     {
                     }
 
                     trigger OnAfterGetRecord()
                     begin
                         if Number = 1 then
-                            WhseCommentLine_GTT.FindSet()
+                            TempWhseCommentLine_GTT.FindSet()
                         else
-                            WhseCommentLine_GTT.Next();
+                            TempWhseCommentLine_GTT.Next();
                     end;
 
                     trigger OnPreDataItem()
                     begin
                         GetWarehouseCommentLines_Line("Warehouse Shipment Line"); // ... BEDAV BSF 18.12.2014 ...
-                        SetRange(Number, 1, WhseCommentLine_GTT.Count());
+                        SetRange(Number, 1, TempWhseCommentLine_GTT.Count());
                     end;
                 }
 
@@ -525,17 +525,17 @@ report 5079409 "Picking Document FN"
                         column(SizeFromComment; SizeFromComment_G)
                         {
                         }
-                        column(Comment_WarehouseCommentLine3; WhseCommentLine_GTT.Code + WhseCommentLine_GTT.Comment)
+                        column(Comment_WarehouseCommentLine3; TempWhseCommentLine_GTT.Code + TempWhseCommentLine_GTT.Comment)
                         {
                         }
 
                         trigger OnAfterGetRecord()
                         begin
                             if Number > 1 then begin
-                                WhseCommentLine_GTT.Next();
+                                TempWhseCommentLine_GTT.Next();
                                 SizeFromComment_G := '';
                             end else
-                                WhseCommentLine_GTT.FindSet();
+                                TempWhseCommentLine_GTT.FindSet();
                         end;
 
                         trigger OnPreDataItem()
@@ -543,7 +543,7 @@ report 5079409 "Picking Document FN"
                             SizeLbl: Label 'Size';
                         begin
                             GetWarehouseCommentLines_Line(WarehouseShipmentLine_GT);  // ... BEDAV BSF 18.12.2014 ...
-                            SetRange(Number, 1, WhseCommentLine_GTT.Count());
+                            SetRange(Number, 1, TempWhseCommentLine_GTT.Count());
                             SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, WarehouseShipmentLine_GT.Size);
                         end;
                     }
@@ -776,7 +776,7 @@ report 5079409 "Picking Document FN"
     var
         TempPrintMatrixContainer_GTT: Record "Print Matrix Container" temporary;
         TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry" temporary;
-        WhseCommentLine_GTT: Record "Warehouse Comment Line" temporary;
+        TempWhseCommentLine_GTT: Record "Warehouse Comment Line" temporary;
         ShipmentMethod_GT: Record "Shipment Method";
         ShippingAgent_GT: Record "Shipping Agent";
         UnitofMeasure_GT: Record "Unit of Measure";
@@ -821,24 +821,24 @@ report 5079409 "Picking Document FN"
         WhseShipmentLine_LT: Record "Warehouse Shipment Line";
         WarehouseCommentLine_LT: Record "Warehouse Comment Line";
         SalesCommentLine_LT: Record "Sales Comment Line";
-        SalesCommentLine_LTT: Record "Sales Comment Line" temporary;
+        TempSalesCommentLine_LTT: Record "Sales Comment Line" temporary;
         LineNo_L: Integer;
         SalesDocTypeFilter_L: Integer;
     begin
         // BEDAV BSF 18.12.2014 ...
-        WhseCommentLine_GTT.Reset();
-        WhseCommentLine_GTT.DeleteAll();
+        TempWhseCommentLine_GTT.Reset();
+        TempWhseCommentLine_GTT.DeleteAll();
         WarehouseCommentLine_LT.SetCurrentKey("Table Name", Type, "No.", "Line No.");
         WarehouseCommentLine_LT.SetRange("Table Name", WarehouseCommentLine_LT."Table Name"::"Whse. Shipment");
         WarehouseCommentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
         WarehouseCommentLine_LT.SetRange(Type, WarehouseCommentLine_LT.Type::" ");
         if WarehouseCommentLine_LT.FindSet() then
             repeat
-                WhseCommentLine_GTT.Init();
-                WhseCommentLine_GTT := WarehouseCommentLine_LT;
-                WhseCommentLine_GTT.Insert();
+                TempWhseCommentLine_GTT.Init();
+                TempWhseCommentLine_GTT := WarehouseCommentLine_LT;
+                TempWhseCommentLine_GTT.Insert();
             until WarehouseCommentLine_LT.Next() = 0;
-        LineNo_L := WhseCommentLine_GTT."Line No.";
+        LineNo_L := TempWhseCommentLine_GTT."Line No.";
         WhseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
         if WhseShipmentLine_LT.FindSet() then
             repeat
@@ -847,16 +847,16 @@ report 5079409 "Picking Document FN"
                         begin
                             case WhseShipmentLine_LT."Source Document" of
                                 WhseShipmentLine_LT."Source Document"::"Sales Order":
-                                    SalesDocTypeFilter_L := SalesCommentLine_LTT."Document Type"::Order.AsInteger();
+                                    SalesDocTypeFilter_L := TempSalesCommentLine_LTT."Document Type"::Order.AsInteger();
                                 WhseShipmentLine_LT."Source Document"::"Sales Return Order":
-                                    SalesDocTypeFilter_L := SalesCommentLine_LTT."Document Type"::"Return Order".AsInteger();
+                                    SalesDocTypeFilter_L := TempSalesCommentLine_LTT."Document Type"::"Return Order".AsInteger();
                                 else
                                     SalesDocTypeFilter_L := -1;
                             end;
-                            SalesCommentLine_LTT.Reset();
-                            SalesCommentLine_LTT.SetRange("Document Type", SalesDocTypeFilter_L);
-                            SalesCommentLine_LTT.SetRange("No.", WhseShipmentLine_LT."Source No.");
-                            if SalesCommentLine_LTT.IsEmpty() then begin
+                            TempSalesCommentLine_LTT.Reset();
+                            TempSalesCommentLine_LTT.SetRange("Document Type", SalesDocTypeFilter_L);
+                            TempSalesCommentLine_LTT.SetRange("No.", WhseShipmentLine_LT."Source No.");
+                            if TempSalesCommentLine_LTT.IsEmpty() then begin
                                 SalesCommentLine_LT.Reset();
                                 SalesCommentLine_LT.SetRange("Document Type", SalesDocTypeFilter_L);
                                 SalesCommentLine_LT.SetRange("No.", WhseShipmentLine_LT."Source No.");
@@ -864,33 +864,33 @@ report 5079409 "Picking Document FN"
                                 SalesCommentLine_LT.SetRange("Picking Document", true);
                                 if SalesCommentLine_LT.FindSet() then begin
                                     LineNo_L += 10000;
-                                    WhseCommentLine_GTT.Init();
-                                    WhseCommentLine_GTT."Table Name" := WhseCommentLine_GTT."Table Name"::"Whse. Shipment";
-                                    WhseCommentLine_GTT.Type := WhseCommentLine_GTT.Type::" ";
-                                    WhseCommentLine_GTT."No." := WarehouseShipmentHeader_PT."No.";
-                                    WhseCommentLine_GTT."Line No." := LineNo_L;
-                                    WhseCommentLine_GTT.Comment := Format(WhseShipmentLine_LT."Source Document") + ' ' +
+                                    TempWhseCommentLine_GTT.Init();
+                                    TempWhseCommentLine_GTT."Table Name" := TempWhseCommentLine_GTT."Table Name"::"Whse. Shipment";
+                                    TempWhseCommentLine_GTT.Type := TempWhseCommentLine_GTT.Type::" ";
+                                    TempWhseCommentLine_GTT."No." := WarehouseShipmentHeader_PT."No.";
+                                    TempWhseCommentLine_GTT."Line No." := LineNo_L;
+                                    TempWhseCommentLine_GTT.Comment := Format(WhseShipmentLine_LT."Source Document") + ' ' +
                                                                         WhseShipmentLine_LT."Source No." + ' ' + PickingAdviceLbl;
-                                    WhseCommentLine_GTT.Insert();
+                                    TempWhseCommentLine_GTT.Insert();
                                     repeat
                                         LineNo_L += 10000;
-                                        WhseCommentLine_GTT.Init();
-                                        WhseCommentLine_GTT."Table Name" := WhseCommentLine_GTT."Table Name"::"Whse. Shipment";
-                                        WhseCommentLine_GTT.Type := WhseCommentLine_GTT.Type::" ";
-                                        WhseCommentLine_GTT."No." := WarehouseShipmentHeader_PT."No.";
-                                        WhseCommentLine_GTT."Line No." := LineNo_L;
-                                        WhseCommentLine_GTT.Comment := SalesCommentLine_LT.Comment;
-                                        WhseCommentLine_GTT.Insert();
+                                        TempWhseCommentLine_GTT.Init();
+                                        TempWhseCommentLine_GTT."Table Name" := TempWhseCommentLine_GTT."Table Name"::"Whse. Shipment";
+                                        TempWhseCommentLine_GTT.Type := TempWhseCommentLine_GTT.Type::" ";
+                                        TempWhseCommentLine_GTT."No." := WarehouseShipmentHeader_PT."No.";
+                                        TempWhseCommentLine_GTT."Line No." := LineNo_L;
+                                        TempWhseCommentLine_GTT.Comment := SalesCommentLine_LT.Comment;
+                                        TempWhseCommentLine_GTT.Insert();
                                     until SalesCommentLine_LT.Next() = 0;
-                                    SalesCommentLine_LTT := SalesCommentLine_LT;
-                                    SalesCommentLine_LTT.Insert();
+                                    TempSalesCommentLine_LTT := SalesCommentLine_LT;
+                                    TempSalesCommentLine_LTT.Insert();
                                 end;
                             end;
                         end;
                 // hier ggf. weitere Herkunftsbelegarten einbauen
                 end;
             until WhseShipmentLine_LT.Next() = 0;
-        WhseCommentLine_GTT.Reset();
+        TempWhseCommentLine_GTT.Reset();
         // ... BEDAV BSF 18.12.2014
     end;
 
@@ -901,8 +901,8 @@ report 5079409 "Picking Document FN"
         SalesDocTypeFilter_L: Integer;
     begin
         // BEDAV BSF 18.12.2014 ...
-        WhseCommentLine_GTT.Reset();
-        WhseCommentLine_GTT.DeleteAll();
+        TempWhseCommentLine_GTT.Reset();
+        TempWhseCommentLine_GTT.DeleteAll();
         case WhseShipmentLine_PT."Source Type" of
             37:
                 begin
@@ -921,29 +921,29 @@ report 5079409 "Picking Document FN"
                     SalesCommentLine_LT.SetRange("Picking Document", true);
                     if SalesCommentLine_LT.FindSet() then begin
                         LineNo_L += 10000;
-                        WhseCommentLine_GTT.Init();
-                        WhseCommentLine_GTT."Table Name" := WhseCommentLine_GTT."Table Name"::"Whse. Shipment";
-                        WhseCommentLine_GTT.Type := WhseCommentLine_GTT.Type::" ";
-                        WhseCommentLine_GTT."No." := WhseShipmentLine_PT."No.";
-                        WhseCommentLine_GTT."Line No." := LineNo_L;
-                        WhseCommentLine_GTT.Comment := Format(WhseShipmentLine_PT."Source Document") + ' ' +
+                        TempWhseCommentLine_GTT.Init();
+                        TempWhseCommentLine_GTT."Table Name" := TempWhseCommentLine_GTT."Table Name"::"Whse. Shipment";
+                        TempWhseCommentLine_GTT.Type := TempWhseCommentLine_GTT.Type::" ";
+                        TempWhseCommentLine_GTT."No." := WhseShipmentLine_PT."No.";
+                        TempWhseCommentLine_GTT."Line No." := LineNo_L;
+                        TempWhseCommentLine_GTT.Comment := Format(WhseShipmentLine_PT."Source Document") + ' ' +
                                                             WhseShipmentLine_PT."Source No." + ' ' + PickingAdviceLbl;
-                        WhseCommentLine_GTT.Insert();
+                        TempWhseCommentLine_GTT.Insert();
                         repeat
                             LineNo_L += 10000;
-                            WhseCommentLine_GTT.Init();
-                            WhseCommentLine_GTT."Table Name" := WhseCommentLine_GTT."Table Name"::"Whse. Shipment";
-                            WhseCommentLine_GTT.Type := WhseCommentLine_GTT.Type::" ";
-                            WhseCommentLine_GTT."No." := WhseShipmentLine_PT."No.";
-                            WhseCommentLine_GTT."Line No." := LineNo_L;
-                            WhseCommentLine_GTT.Comment := SalesCommentLine_LT.Comment;
-                            WhseCommentLine_GTT.Insert();
+                            TempWhseCommentLine_GTT.Init();
+                            TempWhseCommentLine_GTT."Table Name" := TempWhseCommentLine_GTT."Table Name"::"Whse. Shipment";
+                            TempWhseCommentLine_GTT.Type := TempWhseCommentLine_GTT.Type::" ";
+                            TempWhseCommentLine_GTT."No." := WhseShipmentLine_PT."No.";
+                            TempWhseCommentLine_GTT."Line No." := LineNo_L;
+                            TempWhseCommentLine_GTT.Comment := SalesCommentLine_LT.Comment;
+                            TempWhseCommentLine_GTT.Insert();
                         until SalesCommentLine_LT.Next() = 0;
                     end;
                 end;
         // hier ggf. weitere Herkunftsbelegarten einbauen
         end;
-        WhseCommentLine_GTT.Reset();
+        TempWhseCommentLine_GTT.Reset();
         // ... BEDAV BSF 18.12.2014
     end;
 }

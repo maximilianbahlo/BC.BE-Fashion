@@ -472,7 +472,7 @@ codeunit 5079437 "Sales-Post Functions"
         // statt:
         // // beterna USC 01.02.2018
         // // FN Felder füllen in Sales Inv Line
-        // WITH SalesInvLine_PT DO BEGIN
+        // WITH SalesInvLine_PT do begin
         //  "Currency Code" := SalesInvHeader_PT."Currency Code";
         //
         //  // BEDAV USC 29.12.16 (#801)...

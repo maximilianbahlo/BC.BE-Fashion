@@ -144,7 +144,7 @@ codeunit 5407707 "EDI Export Mgt."
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         SalesHeader_LT: Record "Sales Header";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesHeaderArchive_LT: Record "Sales Header Archive";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
@@ -438,23 +438,23 @@ codeunit 5407707 "EDI Export Mgt."
                         end;
                     Database::"Warehouse Shipment Header":
                         begin
-                            SalesHeader_LTT.Reset();
-                            SalesHeader_LTT.DeleteAll();
+                            TempSalesHeader_LTT.Reset();
+                            TempSalesHeader_LTT.DeleteAll();
 
                             WarehouseShipmentLine_LT.Reset();
                             WarehouseShipmentLine_LT.SetRange("No.", SourceNo_P);
                             WarehouseShipmentLine_LT.SetRange("Source Type", Database::"Sales Line");
-                            WarehouseShipmentLine_LT.SetRange("Source Subtype", SalesHeader_LTT."Document Type"::Order);
+                            WarehouseShipmentLine_LT.SetRange("Source Subtype", TempSalesHeader_LTT."Document Type"::Order);
                             WarehouseShipmentLine_LT.SetFilter("Source No.", '<>%1', '');
                             if WarehouseShipmentLine_LT.FindSet() then
                                 repeat
                                     // Achtung: Rekursiver Aufruf, jedoch mit verschiedenen Ausgangsparametern !!
-                                    if not SalesHeader_LTT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then begin
+                                    if not TempSalesHeader_LTT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then begin
                                         if SalesHeader_LT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then
                                             EDIExportMgt.CreateEdiExportHandlerEntry(Database::"Sales Header", SalesHeader_LT."Document Type".AsInteger(), SalesHeader_LT."No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP", EDIExportHandler_LT, 1, IsManualCall_P, CalledBy_P);
-                                        SalesHeader_LTT.Init();
-                                        SalesHeader_LTT := SalesHeader_LT;
-                                        SalesHeader_LTT.Insert();
+                                        TempSalesHeader_LTT.Init();
+                                        TempSalesHeader_LTT := SalesHeader_LT;
+                                        TempSalesHeader_LTT.Insert();
                                     end;
                                 until WarehouseShipmentLine_LT.Next() = 0;
 

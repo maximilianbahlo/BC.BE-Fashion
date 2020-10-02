@@ -17,8 +17,8 @@ table 5138694 "Admeas. Prod. Development Text"
 
             trigger OnValidate()
             begin
-                if GT_Item.Get("Item No.") then
-                    Description := GT_Item.Description;
+                if Item_GT.Get("Item No.") then
+                    Description := Item_GT.Description;
             end;
         }
         field(2; "Size Run"; Code[10])
@@ -63,12 +63,12 @@ table 5138694 "Admeas. Prod. Development Text"
     }
 
     var
-        GT_Item: Record Item;
+        Item_GT: Record Item;
 
     [Scope('OnPrem')]
     procedure EditTextLines()
     var
-        CommentLine_LTT: Record "Comment Line" temporary;
+        TempCommentLine_LTT: Record "Comment Line" temporary;
         AdmeasurementScaleText_LT: Record "Admeas. Prod. Development Text";
         BigTextDialog_LP: Page "Bigtext Dialog";
         LineDistance_L: Integer;
@@ -76,32 +76,32 @@ table 5138694 "Admeas. Prod. Development Text"
         // beterna FD 21.06.17
         LineDistance_L := 10000;
 
-        CommentLine_LTT.Reset();
-        CommentLine_LTT.DeleteAll();
+        TempCommentLine_LTT.Reset();
+        TempCommentLine_LTT.DeleteAll();
 
         AdmeasurementScaleText_LT.Reset();
         AdmeasurementScaleText_LT.SetRange("Document No.", GetFilter("Document No."));
         if AdmeasurementScaleText_LT.FindSet(false, false) then
             repeat
-                CommentLine_LTT."Line No." := CommentLine_LTT."Line No." + 1;
-                CommentLine_LTT.Comment := CopyStr(AdmeasurementScaleText_LT.Description, 1, 80);
-                CommentLine_LTT.Insert();
+                TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
+                TempCommentLine_LTT.Comment := CopyStr(AdmeasurementScaleText_LT.Description, 1, 80);
+                TempCommentLine_LTT.Insert();
             until AdmeasurementScaleText_LT.Next() = 0;
 
         // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
-        BigTextDialog_LP.AddBigTextLines(CommentLine_LTT);
+        BigTextDialog_LP.AddBigTextLines(TempCommentLine_LTT);
         if BigTextDialog_LP.RunModal() = Action::OK then begin
-            BigTextDialog_LP.GetBigTextLines(CommentLine_LTT);
+            BigTextDialog_LP.GetBigTextLines(TempCommentLine_LTT);
             if not AdmeasurementScaleText_LT.IsEmpty() then
                 AdmeasurementScaleText_LT.DeleteAll();
-            if CommentLine_LTT.Find('-') then
+            if TempCommentLine_LTT.Find('-') then
                 repeat
                     AdmeasurementScaleText_LT.Init();
                     AdmeasurementScaleText_LT."Document No." := GetFilter("Document No.");
                     AdmeasurementScaleText_LT."Line No." := AdmeasurementScaleText_LT."Line No." + LineDistance_L;
-                    AdmeasurementScaleText_LT.Description := CommentLine_LTT.Comment;
+                    AdmeasurementScaleText_LT.Description := TempCommentLine_LTT.Comment;
                     AdmeasurementScaleText_LT.Insert(true);
-                until CommentLine_LTT.Next() = 0;
+                until TempCommentLine_LTT.Next() = 0;
         end;
     end;
 }

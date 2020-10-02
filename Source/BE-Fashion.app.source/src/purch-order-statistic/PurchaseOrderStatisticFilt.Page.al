@@ -302,7 +302,7 @@ page 5232538 "Purchase Order Statistic Filt."
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var
-        PurchaseOrderStatistic_LTT: Record "Purchase Order Statistic" temporary;
+        TempPurchaseOrderStatistic_LTT: Record "Purchase Order Statistic" temporary;
         PurchaseOrderStatistic_LP: Page "Purchase Order Statistic";
         CalculateStatisticsQst: Label 'Do you want to calculate the statistics?\Continue.';
     begin
@@ -310,11 +310,11 @@ page 5232538 "Purchase Order Statistic Filt."
             exit;
 
         if CloseAction in [Action::OK, Action::LookupOK] then begin
-            PurchaseOrderStatistic_LTT.DeleteAll();
-            PurchaseOrderStatistic_LTT.CreateLinesWithQuery(Rec, PurchaseOrderStatistic_LTT);
+            TempPurchaseOrderStatistic_LTT.DeleteAll();
+            TempPurchaseOrderStatistic_LTT.CreateLinesWithQuery(Rec, TempPurchaseOrderStatistic_LTT);
 
             Clear(PurchaseOrderStatistic_LP);
-            PurchaseOrderStatistic_LP.CopyTempRec_FN(PurchaseOrderStatistic_LTT);
+            PurchaseOrderStatistic_LP.CopyTempRec_FN(TempPurchaseOrderStatistic_LTT);
             PurchaseOrderStatistic_LP.RunModal();
         end;
     end;

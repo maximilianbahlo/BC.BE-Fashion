@@ -787,33 +787,33 @@ codeunit 5079311 "Correction Mgt. Item"
         PhysInvOrderLine_LT.Reset();
         PhysInvOrderLine_LT.SetCurrentKey("Document No.","Item No.");
         PhysInvOrderLine_LT.SetRange("Item No.",Item_LT."No.");
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("vendor item no.") THEN
-          PhysInvOrderLine_LT.MODIFYALL("vendor item no.",Item_LT."vendor item no.");
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
-          PhysInvOrderLine_LT.MODIFYALL(Brand,Item_LT.Brand);
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
-          PhysInvOrderLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
-          PhysInvOrderLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
-          PhysInvOrderLine_LT.MODIFYALL(Division,Item_LT.Division);
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Season) THEN
-          PhysInvOrderLine_LT.MODIFYALL(Season,Item_LT.Season);
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("vendor item no.") THEN
+          PhysInvOrderLine_LT.ModifyAll("vendor item no.",Item_LT."vendor item no.");
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Brand) THEN
+          PhysInvOrderLine_LT.ModifyAll(Brand,Item_LT.Brand);
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") THEN
+          PhysInvOrderLine_LT.ModifyAll("Item Category Code",Item_LT."Item Category Code");
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Main Waregroup") THEN
+          PhysInvOrderLine_LT.ModifyAll("Main Waregroup",Item_LT."Main Waregroup");
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Division) THEN
+          PhysInvOrderLine_LT.ModifyAll(Division,Item_LT.Division);
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Season) THEN
+          PhysInvOrderLine_LT.ModifyAll(Season,Item_LT.Season);
         
         Window_G.Update(2,PhysInvRecLine_LT.TABLECAPTION);
         PhysInvRecLine_LT.Reset();
         PhysInvRecLine_LT.SetCurrentKey("Order No.","Item No.");
         PhysInvRecLine_LT.SetRange("Item No.",Item_LT."No.");
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("vendor item no.") THEN
-          PhysInvRecLine_LT.MODIFYALL("vendor item no.",Item_LT."vendor item no.");
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
-          PhysInvRecLine_LT.MODIFYALL(Brand,Item_LT.Brand);
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Item Category Code") THEN
-          PhysInvRecLine_LT.MODIFYALL("Item Category Code",Item_LT."Item Category Code");
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
-          PhysInvRecLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
-        IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
-          PhysInvRecLine_LT.MODIFYALL(Division,Item_LT.Division);
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("vendor item no.") THEN
+          PhysInvRecLine_LT.ModifyAll("vendor item no.",Item_LT."vendor item no.");
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Brand) THEN
+          PhysInvRecLine_LT.ModifyAll(Brand,Item_LT.Brand);
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") THEN
+          PhysInvRecLine_LT.ModifyAll("Item Category Code",Item_LT."Item Category Code");
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Main Waregroup") THEN
+          PhysInvRecLine_LT.ModifyAll("Main Waregroup",Item_LT."Main Waregroup");
+        IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Division) THEN
+          PhysInvRecLine_LT.ModifyAll(Division,Item_LT.Division);
         */
 
         EAN_LT.Reset();
@@ -910,44 +910,44 @@ codeunit 5079311 "Correction Mgt. Item"
         TransferLine_LT.Reset();
         TransferLine_LT.SetCurrentKey("Item No.");
         TransferLine_LT.SetRange("Item No.", Item_LT."No.");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
-        // TransferLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
-        // TransferLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") THEN
+        // TransferLine_LT.ModifyAll("Vendor Item No.",Item_LT."Vendor Item No.");
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Brand) THEN
+        // TransferLine_LT.ModifyAll(Brand,Item_LT.Brand);
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
             TransferLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
-        // TransferLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
-        // TransferLine_LT.MODIFYALL(Division,Item_LT.Division);
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Main Waregroup") THEN
+        // TransferLine_LT.ModifyAll("Main Waregroup",Item_LT."Main Waregroup");
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Division) THEN
+        // TransferLine_LT.ModifyAll(Division,Item_LT.Division);
 
         TransferShipmentLine_LT.Reset();
         TransferShipmentLine_LT.SetCurrentKey("Transfer Order No.", "Item No.");
         TransferShipmentLine_LT.SetRange("Item No.", Item_LT."No.");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
-        // TransferShipmentLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
-        // TransferShipmentLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") THEN
+        // TransferShipmentLine_LT.ModifyAll("Vendor Item No.",Item_LT."Vendor Item No.");
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Brand) THEN
+        // TransferShipmentLine_LT.ModifyAll(Brand,Item_LT.Brand);
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
             TransferShipmentLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
-        // TransferShipmentLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
-        // TransferShipmentLine_LT.MODIFYALL(Division,Item_LT.Division);
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Main Waregroup") THEN
+        // TransferShipmentLine_LT.ModifyAll("Main Waregroup",Item_LT."Main Waregroup");
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Division) THEN
+        // TransferShipmentLine_LT.ModifyAll(Division,Item_LT.Division);
 
         TransferRecLine_LT.Reset();
         TransferRecLine_LT.SetCurrentKey("Transfer Order No.", "Item No.");
         TransferRecLine_LT.SetRange("Item No.", Item_LT."No.");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Vendor Item No.") THEN
-        // TransferRecLine_LT.MODIFYALL("Vendor Item No.",Item_LT."Vendor Item No.");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Brand) THEN
-        // TransferRecLine_LT.MODIFYALL(Brand,Item_LT.Brand);
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") THEN
+        // TransferRecLine_LT.ModifyAll("Vendor Item No.",Item_LT."Vendor Item No.");
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Brand) THEN
+        // TransferRecLine_LT.ModifyAll(Brand,Item_LT.Brand);
         if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
             TransferRecLine_LT.ModifyAll("Item Category Code", Item_LT."Item Category Code");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO("Main Waregroup") THEN
-        // TransferRecLine_LT.MODIFYALL("Main Waregroup",Item_LT."Main Waregroup");
-        // IF CorrectionEntry_PT."Change Field" = Item_LT.FIELDNO(Division) THEN
-        // TransferRecLine_LT.MODIFYALL(Division,Item_LT.Division);
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Main Waregroup") THEN
+        // TransferRecLine_LT.ModifyAll("Main Waregroup",Item_LT."Main Waregroup");
+        // IF CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Division) THEN
+        // TransferRecLine_LT.ModifyAll(Division,Item_LT.Division);
 
         WhsRecLine_LT.Reset();
         WhsRecLine_LT.SetCurrentKey("Item No.");

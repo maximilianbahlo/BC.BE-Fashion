@@ -90,7 +90,7 @@ page 5079447 Calender
                 //         GraphicCalendar: Page "Monthly Calendar";
                 //     begin
                 //         //BEDAV HW 08.09.16 GraphicCalendar.SetCalendarCode(1,0,'','',"Primary Key",CurrPage.KalenderSubform.Page.GetCurrentDate);
-                //         //BEDAV HW 08.09.16 GraphicCalendar.RUN;
+                //         //BEDAV HW 08.09.16 GraphicCalendar.Run();
                 //     end;
                 // }
                 action("&Where-Used List")

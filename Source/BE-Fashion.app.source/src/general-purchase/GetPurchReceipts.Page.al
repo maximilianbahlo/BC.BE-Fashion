@@ -218,9 +218,9 @@ page 5232564 "Get Purch. Receipts"
                 var
                     TransferPurchReceiptsQst: Label 'Do you really want to transfer marked Purchase Receipt to Invoice? (Purchase Receipt with different currency will be ignored.)', Comment = '%1';
                 begin
-                    PurchRcptHeader_GTT.Reset();
-                    PurchRcptHeader_GTT.SetRange("Pick To Invoice", true);
-                    if not PurchRcptHeader_GTT.IsEmpty() then
+                    TempPurchRcptHeader_GTT.Reset();
+                    TempPurchRcptHeader_GTT.SetRange("Pick To Invoice", true);
+                    if not TempPurchRcptHeader_GTT.IsEmpty() then
                         if Confirm(TransferPurchReceiptsQst, false) then
                             CreateInvLines();
                     CurrPage.Close();
@@ -253,9 +253,9 @@ page 5232564 "Get Purch. Receipts"
     var
         Found_L: Boolean;
     begin
-        PurchRcptHeader_GTT.Copy(Rec);
-        Found_L := PurchRcptHeader_GTT.Find(Which);
-        Rec := PurchRcptHeader_GTT;
+        TempPurchRcptHeader_GTT.Copy(Rec);
+        Found_L := TempPurchRcptHeader_GTT.Find(Which);
+        Rec := TempPurchRcptHeader_GTT;
         exit(Found_L);
     end;
 
@@ -269,14 +269,14 @@ page 5232564 "Get Purch. Receipts"
     var
         ResultSteps_L: Integer;
     begin
-        PurchRcptHeader_GTT.Copy(Rec);
-        ResultSteps_L := PurchRcptHeader_GTT.Next(Steps);
-        Rec := PurchRcptHeader_GTT;
+        TempPurchRcptHeader_GTT.Copy(Rec);
+        ResultSteps_L := TempPurchRcptHeader_GTT.Next(Steps);
+        Rec := TempPurchRcptHeader_GTT;
         exit(ResultSteps_L);
     end;
 
     var
-        PurchRcptHeader_GTT: Record "Purch. Rcpt. Header" temporary;
+        TempPurchRcptHeader_GTT: Record "Purch. Rcpt. Header" temporary;
         PurchInvHeader_GT: Record "Purchase Header";
         InitialCalled_G: Boolean;
         [InDataSet]
@@ -294,8 +294,8 @@ page 5232564 "Get Purch. Receipts"
         PurchInvHeader_PT.TestField("Buy-from Vendor No.");
         PurchInvHeader_GT := PurchInvHeader_PT;
 
-        PurchRcptHeader_GTT.Reset();
-        PurchRcptHeader_GTT.DeleteAll();
+        TempPurchRcptHeader_GTT.Reset();
+        TempPurchRcptHeader_GTT.DeleteAll();
 
         PurchRcptHeader_LT.Reset();
         if PurchInvHeader_PT."Buy-from Vendor No." = PurchInvHeader_PT."Pay-to Vendor No." then begin
@@ -312,9 +312,9 @@ page 5232564 "Get Purch. Receipts"
                 PurchRcptLine_LT.SetFilter("Qty. Rcd. Not Invoiced", '<>%1', 0);
                 PurchRcptLine_LT.SetRange("Complete in Invoice", false);
                 if not PurchRcptLine_LT.IsEmpty() then
-                    if not PurchRcptHeader_GTT.Get(PurchRcptHeader_LT."No.") then begin
-                        PurchRcptHeader_GTT.TransferFields(PurchRcptHeader_LT);
-                        PurchRcptHeader_GTT.Insert();
+                    if not TempPurchRcptHeader_GTT.Get(PurchRcptHeader_LT."No.") then begin
+                        TempPurchRcptHeader_GTT.TransferFields(PurchRcptHeader_LT);
+                        TempPurchRcptHeader_GTT.Insert();
                     end;
             until PurchRcptHeader_LT.Next() = 0;
             Commit();
@@ -338,36 +338,36 @@ page 5232564 "Get Purch. Receipts"
         if not InitialCalled_G then
             Error(InitErr);
 
-        PurchRcptHeader_GTT.Reset();
-        PurchRcptHeader_GTT.SetRange("Pick To Invoice", true);
-        if PurchRcptHeader_GTT.Find('-') then begin
+        TempPurchRcptHeader_GTT.Reset();
+        TempPurchRcptHeader_GTT.SetRange("Pick To Invoice", true);
+        if TempPurchRcptHeader_GTT.Find('-') then begin
             Window_L.Open(GetPurchReceiptsLbl + ' ' + '@1@@@@@@@@@@@@@@@');
-            Total_L := PurchRcptHeader_GTT.Count();
+            Total_L := TempPurchRcptHeader_GTT.Count();
             FirstRcpt_L := true;
             repeat
                 PurchRcptLines_LT.Reset();
-                PurchRcptLines_LT.SetRange("Document No.", PurchRcptHeader_GTT."No.");
+                PurchRcptLines_LT.SetRange("Document No.", TempPurchRcptHeader_GTT."No.");
                 PurchRcptLines_LT.SetRange("Pay-to Vendor No.", PurchInvHeader_GT."Pay-to Vendor No.");
                 PurchRcptLines_LT.SetFilter("Qty. Rcd. Not Invoiced", '<>0');
                 PurchRcptLines_LT.SetRange("Complete in Invoice", false);
                 PurchRcptLines_LT.SetRange("Currency Code", PurchInvHeader_GT."Currency Code");
                 if PurchRcptLines_LT.FindSet() then begin
                     if FirstRcpt_L then begin
-                        if PurchInvHeader_GT."Currency Factor" <> PurchRcptHeader_GTT."Currency Factor" then begin
+                        if PurchInvHeader_GT."Currency Factor" <> TempPurchRcptHeader_GTT."Currency Factor" then begin
                             PurchInvLines_LT.Reset();
                             PurchInvLines_LT.SetRange("Document Type", PurchInvHeader_GT."Document Type");
                             PurchInvLines_LT.SetRange("Document No.", PurchInvHeader_GT."No.");
                             PurchInvLines_LT.SetFilter("Receipt No.", '<>%1', '');
                             if PurchInvLines_LT.IsEmpty() then begin
-                                PurchInvHeader_GT."Currency Factor" := PurchRcptHeader_GTT."Currency Factor";
+                                PurchInvHeader_GT."Currency Factor" := TempPurchRcptHeader_GTT."Currency Factor";
                                 PurchInvHeader_GT.Modify();
                             end;
                         end;
                         FirstRcpt_L := false;
                     end;
 
-                    if PurchInvHeader_GT."Currency Factor" <> PurchRcptHeader_GTT."Currency Factor" then
-                        if not Confirm(StrSubstNo(ContinueQst, PurchRcptHeader_GTT.FieldCaption("Currency Factor")), false) then
+                    if PurchInvHeader_GT."Currency Factor" <> TempPurchRcptHeader_GTT."Currency Factor" then
+                        if not Confirm(StrSubstNo(ContinueQst, TempPurchRcptHeader_GTT.FieldCaption("Currency Factor")), false) then
                             exit;
 
                     PurchGetReceipts_LC.SetPurchHeader(PurchInvHeader_GT);
@@ -375,24 +375,24 @@ page 5232564 "Get Purch. Receipts"
                 end;
                 Counter_L += 1;
                 Window_L.Update(1, Round(Counter_L / Total_L * 10000, 1));
-            until PurchRcptHeader_GTT.Next() = 0;
+            until TempPurchRcptHeader_GTT.Next() = 0;
             Window_L.Close();
         end;
 
-        PurchRcptHeader_GTT.Reset();
-        PurchRcptHeader_GTT.DeleteAll();
+        TempPurchRcptHeader_GTT.Reset();
+        TempPurchRcptHeader_GTT.DeleteAll();
     end;
 
     [Scope('OnPrem')]
     procedure ModifyTempRecord()
     begin
-        PurchRcptHeader_GTT := Rec;
-        PurchRcptHeader_GTT.Modify();
+        TempPurchRcptHeader_GTT := Rec;
+        TempPurchRcptHeader_GTT.Modify();
     end;
 
     local procedure CurrencyCodeOnFormat()
     begin
-        if PurchRcptHeader_GTT."Currency Code" <> PurchInvHeader_GT."Currency Code" then
+        if TempPurchRcptHeader_GTT."Currency Code" <> PurchInvHeader_GT."Currency Code" then
             "Currency CodeAttention" := true;
     end;
 

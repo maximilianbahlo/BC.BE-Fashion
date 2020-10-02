@@ -259,7 +259,7 @@ codeunit 5079410 "Item Functions"
     var
         SizesAssi_LT: Record "Sizes Assigned";
         ItemVariant_LT: Record "Item Variant";
-        SizeTemp_LT: Record "Sizes Total" temporary;
+        TempSizeTemp_LT: Record "Sizes Total" temporary;
         SizesText_L: Text[1024];
     begin
         // beterna KWE 26.07.2019
@@ -271,28 +271,28 @@ codeunit 5079410 "Item Functions"
         if ItemVariant_LT.FindSet() then
             repeat
                 if SizesAssi_LT.Get(ItemVariant_LT."Size Run", ItemVariant_LT.Size) then
-                    if not SizeTemp_LT.Get(ItemVariant_LT.Size) then begin
-                        SizeTemp_LT.Init();
-                        SizeTemp_LT.Code := ItemVariant_LT.Size;
-                        SizeTemp_LT.Sequence := SizesAssi_LT.Sequence;
-                        SizeTemp_LT.Insert();
+                    if not TempSizeTemp_LT.Get(ItemVariant_LT.Size) then begin
+                        TempSizeTemp_LT.Init();
+                        TempSizeTemp_LT.Code := ItemVariant_LT.Size;
+                        TempSizeTemp_LT.Sequence := SizesAssi_LT.Sequence;
+                        TempSizeTemp_LT.Insert();
                     end;
             until ItemVariant_LT.Next() = 0;
 
         Clear(SizesText_L);
-        SizeTemp_LT.Reset();
-        SizeTemp_LT.SetCurrentKey(Sequence);
-        if SizeTemp_LT.FindSet() then
+        TempSizeTemp_LT.Reset();
+        TempSizeTemp_LT.SetCurrentKey(Sequence);
+        if TempSizeTemp_LT.FindSet() then
             repeat
                 if SizesText_L = '' then
-                    SizesText_L := SizeTemp_LT.Code
+                    SizesText_L := TempSizeTemp_LT.Code
                 else
                     //beterna ROP 25.10.18...
-                    if (MaxStrLen(SizesText_L) >= StrLen(SizesText_L) + StrLen('  ') + StrLen(SizeTemp_LT.Code)) then
-                        //statt:IF (MAXSTRLEN(SizesText_L) <= STRLEN(SizesText_L) + STRLEN('  ')  + STRLEN(SizeTemp_LT.Code)) then begin //FN ROP 14.06.18
+                    if (MaxStrLen(SizesText_L) >= StrLen(SizesText_L) + StrLen('  ') + StrLen(TempSizeTemp_LT.Code)) then
+                        //statt:IF (MaxStrLen(SizesText_L) <= StrLen(SizesText_L) + StrLen('  ')  + StrLen(TempSizeTemp_LT.Code)) then begin //FN ROP 14.06.18
                         //...beterna ROP 25.10.18
-                        SizesText_L := SizesText_L + '  ' + SizeTemp_LT.Code;
-            until SizeTemp_LT.Next() = 0;
+                        SizesText_L := SizesText_L + '  ' + TempSizeTemp_LT.Code;
+            until TempSizeTemp_LT.Next() = 0;
 
         exit(SizesText_L);
     end;

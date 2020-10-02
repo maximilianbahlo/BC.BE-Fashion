@@ -405,9 +405,9 @@ page 5232541 "Sales Order Statistic"
     var
         Found_L: Boolean;
     begin
-        SOStatTmp_GT.Copy(Rec);
-        Found_L := SOStatTmp_GT.Find(Which);
-        Rec := SOStatTmp_GT;
+        TempSOStat_GTT.Copy(Rec);
+        Found_L := TempSOStat_GTT.Find(Which);
+        Rec := TempSOStat_GTT;
         exit(Found_L);
     end;
 
@@ -415,9 +415,9 @@ page 5232541 "Sales Order Statistic"
     var
         ResultSteps_L: Integer;
     begin
-        SOStatTmp_GT.Copy(Rec);
-        ResultSteps_L := SOStatTmp_GT.Next(Steps);
-        Rec := SOStatTmp_GT;
+        TempSOStat_GTT.Copy(Rec);
+        ResultSteps_L := TempSOStat_GTT.Next(Steps);
+        Rec := TempSOStat_GTT;
 
         if ResultSteps_L = 0 then
             CalcValues();
@@ -426,7 +426,7 @@ page 5232541 "Sales Order Statistic"
     end;
 
     var
-        SOStatTmp_GT: Record "Sales Order Statistic" temporary;
+        TempSOStat_GTT: Record "Sales Order Statistic" temporary;
         QuantityTotal_G: Decimal;
         QuantityCanceled_G: Decimal;
         QuantityShipped_G: Decimal;
@@ -517,92 +517,92 @@ page 5232541 "Sales Order Statistic"
         //         if (Index_L / 100) = Round(Index_L / 100) then
         //             Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
 
-        //         SOStatTmp_GT.Reset();
-        //         SOStatTmp_GT.SetRange("Document Type", SalesLine_LT."Document Type");
-        //         SOStatTmp_GT.SetRange("Document No.", SalesLine_LT."Document No.");
-        //         SOStatTmp_GT.SetRange("No.", SalesLine_LT."No.");
-        //         SOStatTmp_GT.SetRange(Colour, SalesLine_LT.Colour);
-        //         SOStatTmp_GT.SetRange("Size Run", SalesLine_LT."Size Run");
-        //         SOStatTmp_GT.SetRange("Shipment Date", SalesLine_LT."Shipment Date");
-        //         SOStatTmp_GT.SetRange("Latest Shipment Date", SalesLine_LT."Latest Shipment Date");
-        //         SOStatTmp_GT.SetRange("Cancel Reason Code", SalesLine_LT."Cancel Reason Code");
-        //         SOStatTmp_GT.SetRange("Order Season", SalesLine_LT."Order Season");
-        //         SOStatTmp_GT.SetRange("Bill-to Customer No.", SalesLine_LT."Bill-to Customer No.");
+        //         TempSOStat_GTT.Reset();
+        //         TempSOStat_GTT.SetRange("Document Type", SalesLine_LT."Document Type");
+        //         TempSOStat_GTT.SetRange("Document No.", SalesLine_LT."Document No.");
+        //         TempSOStat_GTT.SetRange("No.", SalesLine_LT."No.");
+        //         TempSOStat_GTT.SetRange(Colour, SalesLine_LT.Colour);
+        //         TempSOStat_GTT.SetRange("Size Run", SalesLine_LT."Size Run");
+        //         TempSOStat_GTT.SetRange("Shipment Date", SalesLine_LT."Shipment Date");
+        //         TempSOStat_GTT.SetRange("Latest Shipment Date", SalesLine_LT."Latest Shipment Date");
+        //         TempSOStat_GTT.SetRange("Cancel Reason Code", SalesLine_LT."Cancel Reason Code");
+        //         TempSOStat_GTT.SetRange("Order Season", SalesLine_LT."Order Season");
+        //         TempSOStat_GTT.SetRange("Bill-to Customer No.", SalesLine_LT."Bill-to Customer No.");
 
-        //         if not SOStatTmp_GT.FindFirst() then begin
+        //         if not TempSOStat_GTT.FindFirst() then begin
         //             EntryNo_L := EntryNo_L + 1;
-        //             SOStatTmp_GT.Init();
-        //             SOStatTmp_GT."Entry No." := EntryNo_L;
-        //             SOStatTmp_GT."Document Type" := SalesLine_LT."Document Type";
-        //             SOStatTmp_GT."Document No." := SalesLine_LT."Document No.";
-        //             SOStatTmp_GT."No." := SalesLine_LT."No.";
-        //             SOStatTmp_GT.Colour := SalesLine_LT.Colour;
-        //             SOStatTmp_GT."Size Run" := SalesLine_LT."Size Run";
-        //             SOStatTmp_GT."Shipment Date" := SalesLine_LT."Shipment Date";
-        //             SOStatTmp_GT."Latest Shipment Date" := SalesLine_LT."Latest Shipment Date";
-        //             SOStatTmp_GT."Cancel Reason Code" := SalesLine_LT."Cancel Reason Code";
-        //             SOStatTmp_GT."Order Season" := SalesLine_LT."Order Season";
-        //             SOStatTmp_GT."Bill-to Customer No." := SalesLine_LT."Bill-to Customer No.";
+        //             TempSOStat_GTT.Init();
+        //             TempSOStat_GTT."Entry No." := EntryNo_L;
+        //             TempSOStat_GTT."Document Type" := SalesLine_LT."Document Type";
+        //             TempSOStat_GTT."Document No." := SalesLine_LT."Document No.";
+        //             TempSOStat_GTT."No." := SalesLine_LT."No.";
+        //             TempSOStat_GTT.Colour := SalesLine_LT.Colour;
+        //             TempSOStat_GTT."Size Run" := SalesLine_LT."Size Run";
+        //             TempSOStat_GTT."Shipment Date" := SalesLine_LT."Shipment Date";
+        //             TempSOStat_GTT."Latest Shipment Date" := SalesLine_LT."Latest Shipment Date";
+        //             TempSOStat_GTT."Cancel Reason Code" := SalesLine_LT."Cancel Reason Code";
+        //             TempSOStat_GTT."Order Season" := SalesLine_LT."Order Season";
+        //             TempSOStat_GTT."Bill-to Customer No." := SalesLine_LT."Bill-to Customer No.";
 
         //             Customer_LT.Reset();
         //             Customer_LT.Get(SalesLine_LT."Sell-to Customer No.");
-        //             SOStatTmp_GT."Sell-to Customer Name" := Customer_LT.Name;
-        //             SOStatTmp_GT."Sell-to Customer No." := SalesLine_LT."Sell-to Customer No.";
-        //             SOStatTmp_GT."Location Code" := SalesLine_LT."Location Code";
-        //             SOStatTmp_GT.Brand := SalesLine_LT.Brand;
-        //             SOStatTmp_GT."Item Description" := SalesLine_LT.Description;
-        //             SOStatTmp_GT."Colour Description" := SalesLine_LT."Colour Description";
+        //             TempSOStat_GTT."Sell-to Customer Name" := Customer_LT.Name;
+        //             TempSOStat_GTT."Sell-to Customer No." := SalesLine_LT."Sell-to Customer No.";
+        //             TempSOStat_GTT."Location Code" := SalesLine_LT."Location Code";
+        //             TempSOStat_GTT.Brand := SalesLine_LT.Brand;
+        //             TempSOStat_GTT."Item Description" := SalesLine_LT.Description;
+        //             TempSOStat_GTT."Colour Description" := SalesLine_LT."Colour Description";
 
         //             Item_LT.Reset();
         //             Item_LT.Get(SalesLine_LT."No.");
-        //             SOStatTmp_GT."No. 2" := Item_LT."No. 2";
+        //             TempSOStat_GTT."No. 2" := Item_LT."No. 2";
 
         //             OrderType_LT.Reset();
         //             if SalesLine_LT."Order Type (variable)" <> '' then
         //                 OrderType_LT.Get(OrderType_LT.Type::Sale, SalesLine_LT."Order Type (variable)");
 
-        //             SOStatTmp_GT."Order Type Description" := OrderType_LT.Description;
-        //             SOStatTmp_GT."Order Type (variable)" := SalesLine_LT."Order Type (variable)";
-        //             SOStatTmp_GT."Agent No." := SalesLine_LT."Agent No.";
-        //             SOStatTmp_GT."Item Category Code" := SalesLine_LT."Item Category Code";
-        //             SOStatTmp_GT."Ship-to Country/Region Code" := SalesLine_LT."Ship-to Country/Region Code";
-        //             SOStatTmp_GT."Ship-to Code" := SalesLine_LT."Ship-to Code";
+        //             TempSOStat_GTT."Order Type Description" := OrderType_LT.Description;
+        //             TempSOStat_GTT."Order Type (variable)" := SalesLine_LT."Order Type (variable)";
+        //             TempSOStat_GTT."Agent No." := SalesLine_LT."Agent No.";
+        //             TempSOStat_GTT."Item Category Code" := SalesLine_LT."Item Category Code";
+        //             TempSOStat_GTT."Ship-to Country/Region Code" := SalesLine_LT."Ship-to Country/Region Code";
+        //             TempSOStat_GTT."Ship-to Code" := SalesLine_LT."Ship-to Code";
 
-        //             SOStatTmp_GT.Insert();
+        //             TempSOStat_GTT.Insert();
         //         end;
 
         //         DecimalBuffer_L := 0;
         //         if SalesLine_LT.Quantity <> 0 then
         //             DecimalBuffer_L := SalesLine_LT."Amount (LCY)" / SalesLine_LT.Quantity;
 
-        //         SOStatTmp_GT.Quantity := SOStatTmp_GT.Quantity + SalesLine_LT.Quantity;
-        //         SOStatTmp_GT."Amount (LCY)" := SOStatTmp_GT."Amount (LCY)" + SalesLine_LT."Amount (LCY)";
+        //         TempSOStat_GTT.Quantity := TempSOStat_GTT.Quantity + SalesLine_LT.Quantity;
+        //         TempSOStat_GTT."Amount (LCY)" := TempSOStat_GTT."Amount (LCY)" + SalesLine_LT."Amount (LCY)";
 
-        //         SOStatTmp_GT."Quantity Canceled" := SOStatTmp_GT."Quantity Canceled" + SalesLine_LT."Canceled Quantity";
-        //         SOStatTmp_GT."Amount (LCY) Canceled" := SOStatTmp_GT."Amount (LCY) Canceled" + SalesLine_LT."Canceled Amount (LCY)";
+        //         TempSOStat_GTT."Quantity Canceled" := TempSOStat_GTT."Quantity Canceled" + SalesLine_LT."Canceled Quantity";
+        //         TempSOStat_GTT."Amount (LCY) Canceled" := TempSOStat_GTT."Amount (LCY) Canceled" + SalesLine_LT."Canceled Amount (LCY)";
 
-        //         SOStatTmp_GT."Quantity Shipped" := SOStatTmp_GT."Quantity Shipped" + SalesLine_LT."Quantity Shipped";
-        //         SOStatTmp_GT."Amount (LCY) Shipped" := SOStatTmp_GT."Amount (LCY) Shipped" + DecimalBuffer_L * SalesLine_LT."Quantity Shipped"
+        //         TempSOStat_GTT."Quantity Shipped" := TempSOStat_GTT."Quantity Shipped" + SalesLine_LT."Quantity Shipped";
+        //         TempSOStat_GTT."Amount (LCY) Shipped" := TempSOStat_GTT."Amount (LCY) Shipped" + DecimalBuffer_L * SalesLine_LT."Quantity Shipped"
         //     ;
 
-        //         SOStatTmp_GT."Quantity Invoiced" := SOStatTmp_GT."Quantity Invoiced" + SalesLine_LT."Quantity Invoiced";
-        //         SOStatTmp_GT."Amount (LCY) Invoiced" := SOStatTmp_GT."Amount (LCY) Invoiced" +
+        //         TempSOStat_GTT."Quantity Invoiced" := TempSOStat_GTT."Quantity Invoiced" + SalesLine_LT."Quantity Invoiced";
+        //         TempSOStat_GTT."Amount (LCY) Invoiced" := TempSOStat_GTT."Amount (LCY) Invoiced" +
         //                                                 DecimalBuffer_L * SalesLine_LT."Quantity Invoiced";
 
         //         SalesLine_LT.CalcFields("Outst. Qty. in Warehouse");
-        //         SOStatTmp_GT."Quantity in Whs. Shipment" := SOStatTmp_GT."Quantity in Whs. Shipment" + SalesLine_LT."Outst. Qty. in Warehouse"
+        //         TempSOStat_GTT."Quantity in Whs. Shipment" := TempSOStat_GTT."Quantity in Whs. Shipment" + SalesLine_LT."Outst. Qty. in Warehouse"
         //     ;
-        //         SOStatTmp_GT."Amount (LCY)  in Whs. Shipm." := SOStatTmp_GT."Amount (LCY)  in Whs. Shipm." +
+        //         TempSOStat_GTT."Amount (LCY)  in Whs. Shipm." := TempSOStat_GTT."Amount (LCY)  in Whs. Shipm." +
         //                                                        DecimalBuffer_L * SalesLine_LT."Outst. Qty. in Warehouse";
 
-        //         SOStatTmp_GT."Quantity Outst. Order" := SOStatTmp_GT."Quantity Outst. Order" + SalesLine_LT."Outstanding Quantity";
-        //         SOStatTmp_GT."Amount (LCY) Outst. Order" := SOStatTmp_GT."Amount (LCY) Outst. Order" +
+        //         TempSOStat_GTT."Quantity Outst. Order" := TempSOStat_GTT."Quantity Outst. Order" + SalesLine_LT."Outstanding Quantity";
+        //         TempSOStat_GTT."Amount (LCY) Outst. Order" := TempSOStat_GTT."Amount (LCY) Outst. Order" +
         //                                                     DecimalBuffer_L * SalesLine_LT."Outstanding Quantity";
-        //         SOStatTmp_GT.Modify();
+        //         TempSOStat_GTT.Modify();
         //     until SalesLine_LT.Next() = 0;
         //     Window_L.Close();
         // end;
-        // SOStatTmp_GT.Reset();
+        // TempSOStat_GTT.Reset();
     end;
 
     [Scope('OnPrem')]
@@ -665,18 +665,18 @@ page 5232541 "Sales Order Statistic"
         //             Window_L.Open(CalcOrderStatLbl);
         //             Count_L := SalesOrderStatistic_LT.Count();
         //             repeat
-        //                 SOStatTmp_GT.Init();
-        //                 SOStatTmp_GT.TransferFields(SalesOrderStatistic_LT);
+        //                 TempSOStat_GTT.Init();
+        //                 TempSOStat_GTT.TransferFields(SalesOrderStatistic_LT);
 
         //                 DecimalBuffer_L := 0;
         //                 if SalesOrderStatistic_LT.Quantity <> 0 then
         //                     DecimalBuffer_L := SalesOrderStatistic_LT."Amount (LCY)" / SalesOrderStatistic_LT.Quantity;
 
-        //                 SOStatTmp_GT."Amount (LCY) Shipped" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Shipped";
-        //                 SOStatTmp_GT."Amount (LCY) Invoiced" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Invoiced";
-        //                 SOStatTmp_GT."Amount (LCY)  in Whs. Shipm." := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity in Whs. Shipment";
-        //                 SOStatTmp_GT."Amount (LCY) Outst. Order" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Outst. Order";
-        //                 SOStatTmp_GT.Insert();
+        //                 TempSOStat_GTT."Amount (LCY) Shipped" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Shipped";
+        //                 TempSOStat_GTT."Amount (LCY) Invoiced" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Invoiced";
+        //                 TempSOStat_GTT."Amount (LCY)  in Whs. Shipm." := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity in Whs. Shipment";
+        //                 TempSOStat_GTT."Amount (LCY) Outst. Order" := DecimalBuffer_L * SalesOrderStatistic_LT."Quantity Outst. Order";
+        //                 TempSOStat_GTT.Insert();
 
         //                 Index_L := Index_L + 1;
         //                 if (Index_L / 100) = Round(Index_L / 100) then
@@ -689,28 +689,28 @@ page 5232541 "Sales Order Statistic"
     [Scope('OnPrem')]
     procedure CalcValues()
     begin
-        SOStatTmp_GT.CalcSums(Quantity, "Quantity Canceled", "Quantity Shipped", "Quantity Invoiced", "Quantity in Whs. Shipment",
+        TempSOStat_GTT.CalcSums(Quantity, "Quantity Canceled", "Quantity Shipped", "Quantity Invoiced", "Quantity in Whs. Shipment",
                              "Quantity Outst. Order", "Amount (LCY)", "Amount (LCY) Canceled", "Amount (LCY) Shipped",
                              "Amount (LCY) Invoiced", "Amount (LCY)  in Whs. Shipm.", "Amount (LCY) Outst. Order");
-        QuantityTotal_G := SOStatTmp_GT.Quantity;
-        QuantityCanceled_G := SOStatTmp_GT."Quantity Canceled";
-        QuantityShipped_G := SOStatTmp_GT."Quantity Shipped";
-        QuantityInvoiced_G := SOStatTmp_GT."Quantity Invoiced";
-        QuantityInWhsShipm_G := SOStatTmp_GT."Quantity in Whs. Shipment";
-        OutstQuantityOrder_G := SOStatTmp_GT."Quantity Outst. Order";
+        QuantityTotal_G := TempSOStat_GTT.Quantity;
+        QuantityCanceled_G := TempSOStat_GTT."Quantity Canceled";
+        QuantityShipped_G := TempSOStat_GTT."Quantity Shipped";
+        QuantityInvoiced_G := TempSOStat_GTT."Quantity Invoiced";
+        QuantityInWhsShipm_G := TempSOStat_GTT."Quantity in Whs. Shipment";
+        OutstQuantityOrder_G := TempSOStat_GTT."Quantity Outst. Order";
 
-        AmountLCYTotal_G := SOStatTmp_GT."Amount (LCY)";
-        AmountLCYCanceled_G := SOStatTmp_GT."Amount (LCY) Canceled";
-        AmountLCYShipped_G := SOStatTmp_GT."Amount (LCY) Shipped";
-        AmountLCYInvoiced_G := SOStatTmp_GT."Amount (LCY) Invoiced";
-        AmountLCYInWhsShipm_G := SOStatTmp_GT."Amount (LCY)  in Whs. Shipm.";
-        AmountLCYOutstOrder_G := SOStatTmp_GT."Amount (LCY) Outst. Order";
+        AmountLCYTotal_G := TempSOStat_GTT."Amount (LCY)";
+        AmountLCYCanceled_G := TempSOStat_GTT."Amount (LCY) Canceled";
+        AmountLCYShipped_G := TempSOStat_GTT."Amount (LCY) Shipped";
+        AmountLCYInvoiced_G := TempSOStat_GTT."Amount (LCY) Invoiced";
+        AmountLCYInWhsShipm_G := TempSOStat_GTT."Amount (LCY)  in Whs. Shipm.";
+        AmountLCYOutstOrder_G := TempSOStat_GTT."Amount (LCY) Outst. Order";
     end;
 
     [Scope('OnPrem')]
     procedure CopyTempRec(var SalesOrderStatistic_PT: Record "Sales Order Statistic")
     begin
-        SOStatTmp_GT.Copy(SalesOrderStatistic_PT, true);
+        TempSOStat_GTT.Copy(SalesOrderStatistic_PT, true);
     end;
 }
 

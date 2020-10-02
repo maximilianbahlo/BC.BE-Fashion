@@ -882,7 +882,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         ControllingMatrix_PT.SetRange("Item No.",Item_LT."No.");
         IF PerColour_P THEN
           ControllingMatrix_PT.SetRange("Colour Code",ControllingMatrix_PT."Colour Code");
-        ControllingMatrix_PT.MODIFYALL("In Inventory Restacking",TRUE);
+        ControllingMatrix_PT.ModifyAll("In Inventory Restacking",TRUE);
         */
 
     end;
@@ -1044,7 +1044,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
                         else
                             Confirmed_L := true;
                         if Confirmed_L then begin
-                            //statt: IF Confirm(STRSUBSTNO(Text001_L,GrossSalesPriceRedLine_PT.Value,ControllingMatrix_PTT."New Gr. Sales Price"),TRUE) then begin
+                            //statt: IF Confirm(StrSubstNo(Text001_L,GrossSalesPriceRedLine_PT.Value,ControllingMatrix_PTT."New Gr. Sales Price"),TRUE) then begin
                             //...ML AxS 25.01.13
                             GrossSalesPriceRedLine_PT.Validate(Value, ControllingMatrix_PTT."New Gr. Sales Price");
                             GrossSalesPriceRedLine_PT.Modify();
@@ -1068,7 +1068,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     [Scope('OnPrem')]
     procedure UpdateGrSalesPriceReductions(var ControllingMatrix_PTT: Record "In-Season Controlling Matrix" temporary)
     var
-        ControllingMatrix_LTT: Record "In-Season Controlling Matrix" temporary;
+        TempControllingMatrix_LTT: Record "In-Season Controlling Matrix" temporary;
         GrossSalesPriceRedLine_LT: Record "Price Management Line";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         MatrixEntryNo_L: Integer;
@@ -1092,10 +1092,10 @@ codeunit 5079237 "In-Season Controlling Mgt."
         DialogMgt_LC.OpenDialog(ControllingMatrix_PTT.Count(), UpdateLbl);
         if ControllingMatrix_PTT.Find('-') then
             repeat
-                Clear(ControllingMatrix_LTT);
-                ControllingMatrix_LTT.Init();
-                ControllingMatrix_LTT.TransferFields(ControllingMatrix_PTT);
-                UpdateGrSalesPriceRedLine(ControllingMatrix_LTT, GrossSalesPriceRedLine_LT, true);
+                Clear(TempControllingMatrix_LTT);
+                TempControllingMatrix_LTT.Init();
+                TempControllingMatrix_LTT.TransferFields(ControllingMatrix_PTT);
+                UpdateGrSalesPriceRedLine(TempControllingMatrix_LTT, GrossSalesPriceRedLine_LT, true);
                 DialogMgt_LC.UpdateDialog(0);
             until ControllingMatrix_PTT.Next() = 0;
         DialogMgt_LC.CloseDialog();
@@ -1106,10 +1106,10 @@ codeunit 5079237 "In-Season Controlling Mgt."
     [Scope('OnPrem')]
     procedure CheckIfNewPriceIsZero(var ControllingMatrix_PTT: Record "In-Season Controlling Matrix" temporary): Boolean
     var
-        ControllingMatrix_LTT: Record "In-Season Controlling Matrix" temporary;
+        TempControllingMatrix_LTT: Record "In-Season Controlling Matrix" temporary;
     begin
         ControllingMatrix_PTT.SetFilter("New Gr. Sales Price", '%1', 0);
-        exit(not ControllingMatrix_LTT.IsEmpty());
+        exit(not TempControllingMatrix_LTT.IsEmpty());
     end;
 
     [Scope('OnPrem')]
@@ -2167,7 +2167,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         IF RegInvRestackingLine_LT.IsEmpty() THEN
           exit(false)
         ELSE BEGIN
-          RegInvRestackingLine_LT.FINDSET;
+          RegInvRestackingLine_LT.FindSet();
           REPEAT
             IF InvMatrixRestackHeader_LT.Get(RegInvRestackingLine_LT."Inv. Restack. No.") AND
                InvMatrixRestackHeader_LT."Store Last Restacking Date" THEN
@@ -2224,7 +2224,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     procedure GetAverageGrSalesPriceAllColours(ItemNo_P: Code[20]): Decimal
     var
         FashionSetup_LT: Record "Fashion Setup";
-        SalesLine_LTT: Record "Sales Line";
+        TempSalesLine_LTT: Record "Sales Line";
         ColoursAssigned_LT: Record "Colours Assigned";
         ItemVariant_LT: Record "Item Variant";
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
@@ -2241,15 +2241,15 @@ codeunit 5079237 "In-Season Controlling Mgt."
         ColoursAssigned_LT.SetRange("Item No.", ItemNo_P);
         if ColoursAssigned_LT.FindSet() then
             repeat
-                Clear(SalesLine_LTT);
+                Clear(TempSalesLine_LTT);
                 Clear(SalesPriceCalcFunctions_LC);
                 ItemVariant_LT.Reset();
                 ItemVariant_LT.SetCurrentKey("Item No.", Colour, "Size Run", "Sequence Size");
                 ItemVariant_LT.SetRange("Item No.", ItemNo_P);
                 ItemVariant_LT.SetRange(Colour, ColoursAssigned_LT."Colour Code");
                 if ItemVariant_LT.FindFirst() then begin
-                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT, '', ItemNo_P, ItemVariant_LT, '', '', PriceGroup_G, WorkDate());
-                    AverageGrSalesPrice_L := AverageGrSalesPrice_L + SalesLine_LTT."Unit Price";
+                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemNo_P, ItemVariant_LT, '', '', PriceGroup_G, WorkDate());
+                    AverageGrSalesPrice_L := AverageGrSalesPrice_L + TempSalesLine_LTT."Unit Price";
                 end;
             until ColoursAssigned_LT.Next() = 0;
 
@@ -2285,7 +2285,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     var
         FashionSetup_LT: Record "Fashion Setup";
         ItemVariant_LT: Record "Item Variant";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
         if Item_PT."No." = '' then
@@ -2300,7 +2300,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
         ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
         ItemVariant_LT.SetFilter(Colour, '%1', ColourCode_P);
         if ItemVariant_LT.FindFirst() then begin
-            SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT,
+            SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
                                                   '',
                                                   Item_PT."No.",
                                                   ItemVariant_LT,
@@ -2308,7 +2308,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
                                                   '',
                                                   PriceGroup_G,
                                                   StartingDate_P);
-            exit(SalesLine_LTT."Unit Price");
+            exit(TempSalesLine_LTT."Unit Price");
         end;
     end;
 
@@ -2511,19 +2511,19 @@ codeunit 5079237 "In-Season Controlling Mgt."
 
     local procedure MarkCurrentLine(var ControllingMatrix_PT: Record "In-Season Controlling Matrix")
     var
-        ControllingMatrix_LTT: Record "In-Season Controlling Matrix" temporary;
+        TempControllingMatrix_LTT: Record "In-Season Controlling Matrix" temporary;
     begin
         ControllingMatrix_PT."Is Current Line" := true;
 
-        ControllingMatrix_LTT.Copy(ControllingMatrix_PT, true);
-        ControllingMatrix_LTT.Reset();
-        ControllingMatrix_LTT.SetRange("Item Category Code", ControllingMatrix_PT."Item Category Code");
-        ControllingMatrix_LTT.SetRange("Item No.", ControllingMatrix_PT."Item No.");
-        ControllingMatrix_LTT.SetRange("Colour Code", ControllingMatrix_PT."Colour Code");
-        ControllingMatrix_LTT.SetFilter("Entry No.", '<%1', ControllingMatrix_PT."Entry No.");
-        ControllingMatrix_LTT.ModifyAll("Is Current Line", false);
-        ControllingMatrix_LTT.ModifyAll("New Gr. Sales Price", 0);
-        ControllingMatrix_LTT.ModifyAll("Total Reduction Amount", 0);
+        TempControllingMatrix_LTT.Copy(ControllingMatrix_PT, true);
+        TempControllingMatrix_LTT.Reset();
+        TempControllingMatrix_LTT.SetRange("Item Category Code", ControllingMatrix_PT."Item Category Code");
+        TempControllingMatrix_LTT.SetRange("Item No.", ControllingMatrix_PT."Item No.");
+        TempControllingMatrix_LTT.SetRange("Colour Code", ControllingMatrix_PT."Colour Code");
+        TempControllingMatrix_LTT.SetFilter("Entry No.", '<%1', ControllingMatrix_PT."Entry No.");
+        TempControllingMatrix_LTT.ModifyAll("Is Current Line", false);
+        TempControllingMatrix_LTT.ModifyAll("New Gr. Sales Price", 0);
+        TempControllingMatrix_LTT.ModifyAll("Total Reduction Amount", 0);
     end;
 
     local procedure CheckPriceGroupFilter(var ControllingMatrix_PT: Record "In-Season Controlling Matrix")

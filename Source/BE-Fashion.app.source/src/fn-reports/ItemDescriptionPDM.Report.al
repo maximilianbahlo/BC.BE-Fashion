@@ -51,7 +51,7 @@ report 5407806 "Item Description PDM"
             column(ShowItemPage_G; ShowItemPage_G)
             {
             }
-            column(ItemPicture_GTT; ItemPicture_GTT.Blob)
+            column(TempItemPicture_GTT; TempItemPicture_GTT.Blob)
             {
             }
             dataitem("Washing Labels assigned"; "Washing Labels assigned")
@@ -111,7 +111,7 @@ report 5407806 "Item Description PDM"
                 column(Number_ItemPictureLoop; Number)
                 {
                 }
-                column(Blob_ItemPicture_GTT_ItemPictureLoop; ItemPicture_GTT.Blob)
+                column(Blob_TempItemPicture_GTT_ItemPictureLoop; TempItemPicture_GTT.Blob)
                 {
                 }
                 column(ColNo_ItemPictureLoop; ColNo_G)
@@ -132,12 +132,12 @@ report 5407806 "Item Description PDM"
                     ColoursAssigned_LT: Record "Colours Assigned";
                 begin
                     if ItemPictureLoop.Number = 1 then
-                        ItemPicture_GTT.FindSet()
+                        TempItemPicture_GTT.FindSet()
                     else
-                        ItemPicture_GTT.Next();
+                        TempItemPicture_GTT.Next();
 
-                    ItemPicture_GTT.CalcFields(Blob);
-                    if ItemPicture_GTT.Blob.HasValue() then begin
+                    TempItemPicture_GTT.CalcFields(Blob);
+                    if TempItemPicture_GTT.Blob.HasValue() then begin
                         ColNo_G += 1;
                         if ColourCodeArray_G[Number] <> '' then begin
                             ColoursAssigned_LT.Get(Item."No.", ColourCodeArray_G[Number]);
@@ -158,7 +158,7 @@ report 5407806 "Item Description PDM"
                 trigger OnPreDataItem()
                 begin
                     ItemPictureLoop.Reset();
-                    ItemPictureLoop.SetRange(Number, 1, ItemPicture_GTT.Count());
+                    ItemPictureLoop.SetRange(Number, 1, TempItemPicture_GTT.Count());
                 end;
             }
             dataitem("Colours Assigned"; "Colours Assigned")
@@ -252,7 +252,7 @@ report 5407806 "Item Description PDM"
     }
 
     var
-        ItemPicture_GTT: Record TempBlob temporary;
+        TempItemPicture_GTT: Record TempBlob temporary;
         MaterialDescription_G: Text;
         ShowItemPage_G: Boolean;
         ShowLabelPage_G: Boolean;
@@ -299,7 +299,7 @@ report 5407806 "Item Description PDM"
         PictureAvailable_L: Boolean;
     begin
         PictureCounter_L := 0;
-        Clear(ItemPicture_GTT);
+        Clear(TempItemPicture_GTT);
         Clear(ColourCodeArray_G);
         if FashionDocumentSourceTables_LT.Get(Database::"Colours Assigned") then begin
             ColoursAssigned_LT.Reset();
@@ -381,9 +381,9 @@ report 5407806 "Item Description PDM"
     var
         NextEntryNo_L: Integer;
     begin
-        ItemPicture_GTT.Reset();
-        if ItemPicture_GTT.FindLast() then
-            NextEntryNo_L := ItemPicture_GTT."Primary Key"
+        TempItemPicture_GTT.Reset();
+        if TempItemPicture_GTT.FindLast() then
+            NextEntryNo_L := TempItemPicture_GTT."Primary Key"
         else
             NextEntryNo_L := 0;
 
@@ -392,10 +392,10 @@ report 5407806 "Item Description PDM"
             if not FashionDocument_PT.Attachment.HasValue() then
                 exit;
 
-            ItemPicture_GTT.Init();
-            ItemPicture_GTT."Primary Key" := NextEntryNo_L + 1;
-            ItemPicture_GTT.Blob := FashionDocument_PT.Attachment;
-            ItemPicture_GTT.Insert();
+            TempItemPicture_GTT.Init();
+            TempItemPicture_GTT."Primary Key" := NextEntryNo_L + 1;
+            TempItemPicture_GTT.Blob := FashionDocument_PT.Attachment;
+            TempItemPicture_GTT.Insert();
         end;
     end;
 }

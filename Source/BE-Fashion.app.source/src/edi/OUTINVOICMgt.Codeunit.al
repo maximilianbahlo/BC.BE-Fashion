@@ -19,7 +19,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
     end;
 
     var
-        OUTINVOICHeaderTemp_GT: Record "OUT INVOIC Header" temporary;
+        TempOUTINVOICHeader_GTT: Record "OUT INVOIC Header" temporary;
         HideDialog_G: Boolean;
 
     [Scope('OnPrem')]
@@ -48,48 +48,48 @@ codeunit 5079461 "OUT INVOIC Mgt."
         FileCreated_L: Boolean;
         ExportingToFileTxt: Label 'Exporting to file';
     begin
-        if OUTINVOICHeaderTemp_GT.IsEmpty() then
+        if TempOUTINVOICHeader_GTT.IsEmpty() then
             exit;
 
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
 
-        OUTINVOICHeaderTemp_GT.Reset();
-        OUTINVOICHeaderTemp_GT.SetCurrentKey("ID Receiver");
-        if OUTINVOICHeaderTemp_GT.FindSet(true, false) then
+        TempOUTINVOICHeader_GTT.Reset();
+        TempOUTINVOICHeader_GTT.SetCurrentKey("ID Receiver");
+        if TempOUTINVOICHeader_GTT.FindSet(true, false) then
             repeat
-                if (not GLN_LTT.Get(OUTINVOICHeaderTemp_GT."ID Receiver")) or
+                if (not GLN_LTT.Get(TempOUTINVOICHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
                     EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVOIC", FileCreated_L);
 
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, OUTINVOICHeaderTemp_GT."Message Name", OUTINVOICHeaderTemp_GT."ID Receiver", OUTINVOICHeaderTemp_GT."No.",
+                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTINVOICHeader_GTT."Message Name", TempOUTINVOICHeader_GTT."ID Receiver", TempOUTINVOICHeader_GTT."No.",
                                                      EDIEventJournal_LT."Document Type"::"OUT INVOIC", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
                     then
                         exit;
 
                     // Datei Kopfsatz
-                    RecRef_LTR.GetTable(OUTINVOICHeaderTemp_GT);
-                    LastFieldNo_L := OUTINVOICHeaderTemp_GT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICHeaderTemp_GT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
+                    RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
+                    LastFieldNo_L := TempOUTINVOICHeader_GTT.FieldNo("ID Sender");
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
                         File_L.Write(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
                         GLN_LTT.Init();
-                        GLN_LTT.GLN := OUTINVOICHeaderTemp_GT."ID Receiver";
+                        GLN_LTT.GLN := TempOUTINVOICHeader_GTT."ID Receiver";
                         GLN_LTT.Insert();
                     end;                                  //beterna DAN 18.09.17
                 end;
 
                 // INVKOP
-                RecRef_LTR.GetTable(OUTINVOICHeaderTemp_GT);
-                LastFieldNo_L := OUTINVOICHeaderTemp_GT.FieldNo("Valuta Days");
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICHeaderTemp_GT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
+                LastFieldNo_L := TempOUTINVOICHeader_GTT.FieldNo("Valuta Days");
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
                     File_L.Write(Line_L);
 
                 // INVKO2
-                if OUTINVOICHeaderExtension_LT.Get(OUTINVOICHeaderTemp_GT."No.") then begin
+                if OUTINVOICHeaderExtension_LT.Get(TempOUTINVOICHeader_GTT."No.") then begin
                     RecRef_LTR.GetTable(OUTINVOICHeaderExtension_LT);
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVOICHeaderExtension_LT);
                     if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICHeaderExtension_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, false) then
@@ -98,7 +98,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
 
                 // Positionsdaten
                 OUTINVOICLine_LT.Reset();
-                OUTINVOICLine_LT.SetRange("Document No.", OUTINVOICHeaderTemp_GT."No.");
+                OUTINVOICLine_LT.SetRange("Document No.", TempOUTINVOICHeader_GTT."No.");
                 if OUTINVOICLine_LT.Find('-') then begin
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVOICLine_LT);
                     if not HideDialog_G then
@@ -115,12 +115,12 @@ codeunit 5079461 "OUT INVOIC Mgt."
                 end;
 
                 // Summensatz
-                RecRef_LTR.GetTable(OUTINVOICHeaderTemp_GT);
-                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVOICHeaderTemp_GT);
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICHeaderTemp_GT.FieldNo("Record Key 3"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
+                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTINVOICHeader_GTT);
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 3"), LastFieldNo_L, ConstSeparator_L, false, false) then
                     File_L.Write(Line_L);
 
-                OUTINVOICHeader_LT.Get(OUTINVOICHeaderTemp_GT."No.");
+                OUTINVOICHeader_LT.Get(TempOUTINVOICHeader_GTT."No.");
                 OUTINVOICHeader_LT."File created" := true;
                 OUTINVOICHeader_LT."File Creation Date" := FileDate_L;
                 OUTINVOICHeader_LT."File Creation Time" := FileTime_L;
@@ -135,7 +135,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
                 if OUTINVOICHeader2_LT.IsEmpty() then
                     EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
-            until OUTINVOICHeaderTemp_GT.Next() = 0;
+            until TempOUTINVOICHeader_GTT.Next() = 0;
 
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVOIC", FileCreated_L);
     end;
@@ -154,9 +154,9 @@ codeunit 5079461 "OUT INVOIC Mgt."
         EDIExportHandler_LT.Get(OUTINVOICHeader_LT."Export Entry No.");
         EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Export);
 
-        OUTINVOICHeaderTemp_GT.Init();
-        OUTINVOICHeaderTemp_GT.TransferFields(OUTINVOICHeader_LT);
-        OUTINVOICHeaderTemp_GT.Insert();
+        TempOUTINVOICHeader_GTT.Init();
+        TempOUTINVOICHeader_GTT.TransferFields(OUTINVOICHeader_LT);
+        TempOUTINVOICHeader_GTT.Insert();
     end;
 
     [Scope('OnPrem')]

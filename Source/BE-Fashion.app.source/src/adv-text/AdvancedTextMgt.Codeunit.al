@@ -527,7 +527,7 @@ codeunit 5232600 "Advanced Text Mgt."
     begin
         // beterna SKe 17.09.2019
         // Sales Line Adv Text Mgt "Type"/"No." OnValidate()
-        //SalesLine_PT.FIELDNO(Type)
+        //SalesLine_PT.FieldNo(Type)
         if SalesLine_PT."Line No." <> 0 then begin
             RecRef_LRR.GetTable(SalesLine_PT);
             xRecRef_LRR.GetTable(xSalesLine_PT);

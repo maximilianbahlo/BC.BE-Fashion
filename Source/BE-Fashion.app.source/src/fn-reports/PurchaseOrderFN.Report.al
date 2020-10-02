@@ -1938,14 +1938,14 @@ report 5079320 "Purchase - Order FN"
                 //
                 // IF "Currency Code" = '' then begin
                 //  GLSetup.TestField("LCY Code");
-                //  TotalText := STRSUBSTNO(Total2Lbl,GLSetup."LCY Code");
-                //  TotalInclVATText := STRSUBSTNO(TotalInclVatLbl,GLSetup."LCY Code");
-                //  TotalExclVATText := STRSUBSTNO(TotalExclVatLbl,GLSetup."LCY Code");
+                //  TotalText := StrSubstNo(Total2Lbl,GLSetup."LCY Code");
+                //  TotalInclVATText := StrSubstNo(TotalInclVatLbl,GLSetup."LCY Code");
+                //  TotalExclVATText := StrSubstNo(TotalExclVatLbl,GLSetup."LCY Code");
                 //  CurrencyCode_G := GLSetup."LCY Code"; // FN TB 22.05.14
                 // end else begin
-                //  TotalText := STRSUBSTNO(Total2Lbl,"Currency Code");
-                //  TotalInclVATText := STRSUBSTNO(TotalInclVatLbl,"Currency Code");
-                //  TotalExclVATText := STRSUBSTNO(TotalExclVatLbl,"Currency Code");
+                //  TotalText := StrSubstNo(Total2Lbl,"Currency Code");
+                //  TotalInclVATText := StrSubstNo(TotalInclVatLbl,"Currency Code");
+                //  TotalExclVATText := StrSubstNo(TotalExclVatLbl,"Currency Code");
                 //  CurrencyCode_G := "Currency Code"; // FN TB 22.05.14
                 // end;
                 //

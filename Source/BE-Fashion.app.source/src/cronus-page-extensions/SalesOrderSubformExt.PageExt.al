@@ -346,7 +346,7 @@ pageextension 5079401 "Sales Order Subform Ext" extends "Sales Order Subform"
         //BEDAV SF 04.05.15...
         CurrPage.SetSelectionFilter(SalesLine_LT);
 
-        //IF ManualCommissionChange_LP.RUNMODAL <> Action::OK THEN
+        //IF ManualCommissionChange_LP.RunModal() <> Action::OK THEN
         //  exit;
 
         if (not Evaluate(CommissionValue_L, InputDialog(StrSubstNo(EnterNewCommissionValueTxt, SalesLine_LT.Count())))) and

@@ -25,7 +25,7 @@ codeunit 5079456 "OUT PRICAT Mgt."
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
         EDISetup_LT: Record "EDI Setup";
-        GLN_LTT: Record GLN temporary;
+        TempGLN_LTT: Record GLN temporary;
         EDIEventJournal_LT: Record "EDI Event Journal";
         OUTPRICATLine_LT: Record "OUT PRICAT Line";
         EDIExportHandler_LT: Record "EDI Export Handler";
@@ -57,7 +57,7 @@ codeunit 5079456 "OUT PRICAT Mgt."
         OUTPRICATHeaderTemp_GT.SetCurrentKey("ID Receiver");
         if OUTPRICATHeaderTemp_GT.FindSet(true, false) then
             repeat
-                if (not GLN_LTT.Get(OUTPRICATHeaderTemp_GT."ID Receiver")) or
+                if (not TempGLN_LTT.Get(OUTPRICATHeaderTemp_GT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
                     EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT PRICAT", FileCreated_L);
@@ -69,14 +69,14 @@ codeunit 5079456 "OUT PRICAT Mgt."
 
                     // Datei Kopfsatz
                     RecRef_LTR.GetTable(OUTPRICATHeaderTemp_GT);
-                    LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTPRICATHeaderTemp_GT); //statt: OUTPRICATHeaderTemp_GT.FIELDNO("ID Sender");
+                    LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTPRICATHeaderTemp_GT); //statt: OUTPRICATHeaderTemp_GT.FieldNo("ID Sender");
                     if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTPRICATHeaderTemp_GT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
                         File_L.Write(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
-                        GLN_LTT.Init();
-                        GLN_LTT.GLN := OUTPRICATHeaderTemp_GT."ID Receiver";
-                        GLN_LTT.Insert();
+                        TempGLN_LTT.Init();
+                        TempGLN_LTT.GLN := OUTPRICATHeaderTemp_GT."ID Receiver";
+                        TempGLN_LTT.Insert();
                     end;                                  //beterna DAN 18.09.17
                 end;
 
@@ -181,15 +181,15 @@ codeunit 5079456 "OUT PRICAT Mgt."
     procedure CheckEDIInformationOnPstdWhseShipment(var EDIExportHandler_PT: Record "EDI Export Handler"; PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
-        SalesLineTemp_LTT: Record "Sales Line" temporary;
+        TempTempSalesHeader_LTT: Record "Sales Header" temporary;
+        TempTempSalesLine_LTT: Record "Sales Line" temporary;
         EDIMgt_LC: Codeunit "EDI Mgt.";
         ErrorText_L: Text;
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
     begin
         //BEDAV BL 15.04.2016
 
-        GetSalesDocFromPstdWhseShipment(PostedWhseShipmentHeader_PT, SalesHeaderTemp_LTT, SalesLineTemp_LTT);
+        GetSalesDocFromPstdWhseShipment(PostedWhseShipmentHeader_PT, TempTempSalesHeader_LTT, TempTempSalesLine_LTT);
 
         //Überprüfung des Export Eintrags, ob alle Daten vorhanden sind, die zum Erstellen eines OUT PRICATS benötigt werden
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -199,17 +199,17 @@ codeunit 5079456 "OUT PRICAT Mgt."
         EDIMgt_LC.SetSkipError(true);
         EDIExportHandler_PT."Has Error" := false;
 
-        CheckEDIInfoInSalesHeader(EDIExportHandler_PT, SalesHeaderTemp_LTT, EDIMgt_LC);
+        CheckEDIInfoInSalesHeader(EDIExportHandler_PT, TempTempSalesHeader_LTT, EDIMgt_LC);
 
         //Zeilen überprüfen
-        if SalesLineTemp_LTT.FindSet() then
+        if TempTempSalesLine_LTT.FindSet() then
             repeat
-                CheckEDIInfoInSalesLine(EDIExportHandler_PT, SalesLineTemp_LTT, SalesHeaderTemp_LTT, EDIMgt_LC);
-            until SalesLineTemp_LTT.Next() = 0
+                CheckEDIInfoInSalesLine(EDIExportHandler_PT, TempTempSalesLine_LTT, TempTempSalesHeader_LTT, EDIMgt_LC);
+            until TempTempSalesLine_LTT.Next() = 0
         else begin
             //Keine Zeilen für Erstellung des OUT PRICATs vorhanden
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(NoLinesInErr, SalesHeaderTemp_LTT."Document Type", SalesHeaderTemp_LTT.TableCaption(), SalesHeaderTemp_LTT."No.");
+            ErrorText_L := StrSubstNo(NoLinesInErr, TempTempSalesHeader_LTT."Document Type", TempTempSalesHeader_LTT.TableCaption(), TempTempSalesHeader_LTT."No.");
             EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
         end;
 
@@ -221,15 +221,15 @@ codeunit 5079456 "OUT PRICAT Mgt."
     procedure CheckEDIInformationOnSalesShipment(var EDIExportHandler_PT: Record "EDI Export Handler"; SalesShipmentHeader_PT: Record "Sales Shipment Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
-        SalesLineTemp_LTT: Record "Sales Line" temporary;
+        TempTempSalesHeader_LTT: Record "Sales Header" temporary;
+        TempTempSalesLine_LTT: Record "Sales Line" temporary;
         EDIMgt_LC: Codeunit "EDI Mgt.";
         ErrorText_L: Text;
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
     begin
         //BEDAV BL 15.04.2016
 
-        GetSalesDocFromSalesShipment(SalesShipmentHeader_PT, SalesHeaderTemp_LTT, SalesLineTemp_LTT);
+        GetSalesDocFromSalesShipment(SalesShipmentHeader_PT, TempTempSalesHeader_LTT, TempTempSalesLine_LTT);
 
         //Überprüfung des Export Eintrags, ob alle Daten vorhanden sind, die zum Erstellen eines OUT PRICATS benötigt werden
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -239,17 +239,17 @@ codeunit 5079456 "OUT PRICAT Mgt."
         EDIMgt_LC.SetSkipError(true);
         EDIExportHandler_PT."Has Error" := false;
 
-        CheckEDIInfoInSalesHeader(EDIExportHandler_PT, SalesHeaderTemp_LTT, EDIMgt_LC);
+        CheckEDIInfoInSalesHeader(EDIExportHandler_PT, TempTempSalesHeader_LTT, EDIMgt_LC);
 
         //Zeilen überprüfen
-        if SalesLineTemp_LTT.FindSet() then
+        if TempTempSalesLine_LTT.FindSet() then
             repeat
-                CheckEDIInfoInSalesLine(EDIExportHandler_PT, SalesLineTemp_LTT, SalesHeaderTemp_LTT, EDIMgt_LC);
-            until SalesLineTemp_LTT.Next() = 0
+                CheckEDIInfoInSalesLine(EDIExportHandler_PT, TempTempSalesLine_LTT, TempTempSalesHeader_LTT, EDIMgt_LC);
+            until TempTempSalesLine_LTT.Next() = 0
         else begin
             //Keine Zeilen für Erstellung des OUT PRICATs vorhanden
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(NoLinesInErr, SalesHeaderTemp_LTT."Document Type", SalesHeaderTemp_LTT.TableCaption(), SalesHeaderTemp_LTT."No.");
+            ErrorText_L := StrSubstNo(NoLinesInErr, TempTempSalesHeader_LTT."Document Type", TempTempSalesHeader_LTT.TableCaption(), TempTempSalesHeader_LTT."No.");
             EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
         end;
 
@@ -261,15 +261,15 @@ codeunit 5079456 "OUT PRICAT Mgt."
     procedure CheckEDIInformationOnSalesArchive(var EDIExportHandler_PT: Record "EDI Export Handler"; SalesHeaderArchive_PT: Record "Sales Header Archive"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
-        SalesLineTemp_LTT: Record "Sales Line" temporary;
+        TempTempSalesHeader_LTT: Record "Sales Header" temporary;
+        TempTempSalesLine_LTT: Record "Sales Line" temporary;
         EDIMgt_LC: Codeunit "EDI Mgt.";
         ErrorText_L: Text;
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
     begin
         //BEDAV BL 15.04.2016
 
-        GetSalesDocFromArchSalesOrder(SalesHeaderArchive_PT, SalesHeaderTemp_LTT, SalesLineTemp_LTT);
+        GetSalesDocFromArchSalesOrder(SalesHeaderArchive_PT, TempTempSalesHeader_LTT, TempTempSalesLine_LTT);
 
         //Überprüfung des Export Eintrags, ob alle Daten vorhanden sind, die zum Erstellen eines OUT PRICATS benötigt werden
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -279,17 +279,17 @@ codeunit 5079456 "OUT PRICAT Mgt."
         EDIMgt_LC.SetSkipError(true);
         EDIExportHandler_PT."Has Error" := false;
 
-        CheckEDIInfoInSalesHeader(EDIExportHandler_PT, SalesHeaderTemp_LTT, EDIMgt_LC);
+        CheckEDIInfoInSalesHeader(EDIExportHandler_PT, TempTempSalesHeader_LTT, EDIMgt_LC);
 
         //Zeilen überprüfen
-        if SalesLineTemp_LTT.FindSet() then
+        if TempTempSalesLine_LTT.FindSet() then
             repeat
-                CheckEDIInfoInSalesLine(EDIExportHandler_PT, SalesLineTemp_LTT, SalesHeaderTemp_LTT, EDIMgt_LC);
-            until SalesLineTemp_LTT.Next() = 0
+                CheckEDIInfoInSalesLine(EDIExportHandler_PT, TempTempSalesLine_LTT, TempTempSalesHeader_LTT, EDIMgt_LC);
+            until TempTempSalesLine_LTT.Next() = 0
         else begin
             //Keine Zeilen für Erstellung des OUT PRICATs vorhanden
             EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(NoLinesInErr, SalesHeaderTemp_LTT."Document Type", SalesHeaderTemp_LTT.TableCaption(), SalesHeaderTemp_LTT."No.");
+            ErrorText_L := StrSubstNo(NoLinesInErr, TempTempSalesHeader_LTT."Document Type", TempTempSalesHeader_LTT.TableCaption(), TempTempSalesHeader_LTT."No.");
             EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
         end;
 
@@ -546,65 +546,65 @@ codeunit 5079456 "OUT PRICAT Mgt."
     [Scope('OnPrem')]
     procedure CreatePRICATFromArchSalesOrder(SalesHeaderArchive_PT: Record "Sales Header Archive"; var EDIExportHandler_PT: Record "EDI Export Handler")
     var
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         OUTPRICATHeader_LT: Record "OUT PRICAT Header";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         LineNo_L: Integer;
     begin
-        GetSalesDocFromArchSalesOrder(SalesHeaderArchive_PT, SalesHeader_LTT, SalesLine_LTT);
+        GetSalesDocFromArchSalesOrder(SalesHeaderArchive_PT, TempSalesHeader_LTT, TempSalesLine_LTT);
 
-        CreatePRICATHeaderFromSalesHeader(OUTPRICATHeader_LT, SalesHeader_LTT, EDIExportHandler_PT);
+        CreatePRICATHeaderFromSalesHeader(OUTPRICATHeader_LT, TempSalesHeader_LTT, EDIExportHandler_PT);
 
         LineNo_L := 1;
-        if SalesLine_LTT.FindSet() then // beterna BL 31.07.2018 statt: SalesLineArchive_LT
+        if TempSalesLine_LTT.FindSet() then // beterna BL 31.07.2018 statt: SalesLineArchive_LT
             repeat
-                CreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, LineNo_L, SalesLine_LTT);
+                CreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, LineNo_L, TempSalesLine_LTT);
                 LineNo_L += 1;
-            until SalesLine_LTT.Next() = 0; // beterna BL 31.07.2018 statt: SalesLineArchive_LT
+            until TempSalesLine_LTT.Next() = 0; // beterna BL 31.07.2018 statt: SalesLineArchive_LT
     end;
 
     [Scope('OnPrem')]
     procedure CreatePRICATFromPostedWhseShip(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var EDIExportHandler_PT: Record "EDI Export Handler")
     var
-        SalesLineTemp_LTT: Record "Sales Line" temporary;
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempTempSalesLine_LTT: Record "Sales Line" temporary;
+        TempTempSalesHeader_LTT: Record "Sales Header" temporary;
         OUTPRICATHeader_LT: Record "OUT PRICAT Header";
         NextLineNo_L: Integer;
     begin
         //Suchen der (archivierten) Auftragszeilen anhand der gebuchten WA Zeilen
-        GetSalesDocFromPstdWhseShipment(PostedWhseShipmentHeader_PT, SalesHeaderTemp_LTT, SalesLineTemp_LTT);
+        GetSalesDocFromPstdWhseShipment(PostedWhseShipmentHeader_PT, TempTempSalesHeader_LTT, TempTempSalesLine_LTT);
 
         //Erstellen des PRICAT anhand der ermittelten Daten
-        CreatePRICATHeaderFromSalesHeader(OUTPRICATHeader_LT, SalesHeaderTemp_LTT, EDIExportHandler_PT);
+        CreatePRICATHeaderFromSalesHeader(OUTPRICATHeader_LT, TempTempSalesHeader_LTT, EDIExportHandler_PT);
         NextLineNo_L := 1;
 
-        if SalesLineTemp_LTT.FindSet() then
+        if TempTempSalesLine_LTT.FindSet() then
             repeat
-                CreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, NextLineNo_L, SalesLineTemp_LTT);
+                CreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, NextLineNo_L, TempTempSalesLine_LTT);
                 NextLineNo_L += 1;
-            until SalesLineTemp_LTT.Next() = 0;
+            until TempTempSalesLine_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
     procedure CreatePRICATFromSalesShipment(SalesShipmentHeader_PT: Record "Sales Shipment Header"; var EDIExportHandler_PT: Record "EDI Export Handler")
     var
-        SalesLineTemp_LTT: Record "Sales Line" temporary;
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempTempSalesLine_LTT: Record "Sales Line" temporary;
+        TempTempSalesHeader_LTT: Record "Sales Header" temporary;
         OUTPRICATHeader_LT: Record "OUT PRICAT Header";
         NextLineNo_L: Integer;
     begin
         //Suchen der (archivierten) Auftragszeilen anhand der Sales Shipment lines
-        GetSalesDocFromSalesShipment(SalesShipmentHeader_PT, SalesHeaderTemp_LTT, SalesLineTemp_LTT);
+        GetSalesDocFromSalesShipment(SalesShipmentHeader_PT, TempTempSalesHeader_LTT, TempTempSalesLine_LTT);
 
         //Erstellen des PRICAT anhand der ermittelten Daten
-        CreatePRICATHeaderFromSalesHeader(OUTPRICATHeader_LT, SalesHeaderTemp_LTT, EDIExportHandler_PT);
+        CreatePRICATHeaderFromSalesHeader(OUTPRICATHeader_LT, TempTempSalesHeader_LTT, EDIExportHandler_PT);
         NextLineNo_L := 1;
 
-        if SalesLineTemp_LTT.FindSet() then
+        if TempTempSalesLine_LTT.FindSet() then
             repeat
-                CreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, NextLineNo_L, SalesLineTemp_LTT);
+                CreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, NextLineNo_L, TempTempSalesLine_LTT);
                 NextLineNo_L += 1;
-            until SalesLineTemp_LTT.Next() = 0;
+            until TempTempSalesLine_LTT.Next() = 0;
     end;
 
     local procedure CreatePRICATHeaderFromSalesHeader(var OUTPRICATHeader_PT: Record "OUT PRICAT Header"; SalesHeader_PT: Record "Sales Header"; var EDIExportHandler_PT: Record "EDI Export Handler")
@@ -835,7 +835,7 @@ codeunit 5079456 "OUT PRICAT Mgt."
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         EDIPartnerOrderTypes_LT: Record "EDI Partner Order Type";
         SalesHeader_LT: Record "Sales Header";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesHeaderArchive_LT: Record "Sales Header Archive";
         EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
         FieldRefNo_L: FieldRef;
@@ -845,16 +845,16 @@ codeunit 5079456 "OUT PRICAT Mgt."
         case RecRef_P.Name() of
             PostedWhseShipmentHeader_LT.TableName():
                 begin
-                    Clear(SalesHeader_LTT);
+                    Clear(TempSalesHeader_LTT);
                     FieldRefNo_L := RecRef_P.Field(PostedWhseShipmentHeader_LT.FieldNo("No."));
                     if PostedWhseShipmentHeader_LT.Get(FieldRefNo_L.Value()) then
                         if PostedWhseShipmentHeader_LT."Source Type" = Database::"Sales Line" then begin
                             //BEDAV BL 02.01.2017...
                             if SalesHeader_LT.Get(PostedWhseShipmentHeader_LT."Source Subtype", PostedWhseShipmentHeader_LT."Source No.") then begin
-                                SalesHeader_LTT.TransferFields(SalesHeader_LT);
-                                SalesHeader_LTT.Insert();
+                                TempSalesHeader_LTT.TransferFields(SalesHeader_LT);
+                                TempSalesHeader_LTT.Insert();
                             end else begin
-                                //statt: if not SalesHeader_LTT.Get(PostedWhseShipmentHeader_LT."Source Subtype",PostedWhseShipmentHeader_LT."Source No.") then begin
+                                //statt: if not TempSalesHeader_LTT.Get(PostedWhseShipmentHeader_LT."Source Subtype",PostedWhseShipmentHeader_LT."Source No.") then begin
                                 //...BEDAV BL 02.01.2017
                                 SalesHeaderArchive_LT.Reset();
                                 SalesHeaderArchive_LT.SetCurrentKey("Document Type", "No.", "Version No.");
@@ -862,14 +862,14 @@ codeunit 5079456 "OUT PRICAT Mgt."
                                 SalesHeaderArchive_LT.SetRange("Document Type", PostedWhseShipmentHeader_LT."Source Subtype");
                                 SalesHeaderArchive_LT.SetRange("Last archieved version", true); //BEDAV BL 02.01.2017
                                 if SalesHeaderArchive_LT.FindLast() then begin
-                                    SalesHeader_LTT.TransferFields(SalesHeaderArchive_LT);
-                                    SalesHeader_LTT.Insert();
+                                    TempSalesHeader_LTT.TransferFields(SalesHeaderArchive_LT);
+                                    TempSalesHeader_LTT.Insert();
                                 end;
                             end;
 
-                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_LTT."Sell-to Customer No.", 0);
+                            EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(TempSalesHeader_LTT."Sell-to Customer No.", 0);
                             //BEDAV BL 02.01.2017 statt: "Order Type"::Purchase
-                            if (EDIPartnerOrderTypes_LT.Get(EDIPartnerCode_L, EDIPartnerOrderTypes_LT."Order Type"::Sale, SalesHeader_LTT."Order Type (variable)")) and
+                            if (EDIPartnerOrderTypes_LT.Get(EDIPartnerCode_L, EDIPartnerOrderTypes_LT."Order Type"::Sale, TempSalesHeader_LTT."Order Type (variable)")) and
                                (EDIPartnerOrderTypes_LT."Create OUT PRICAT" = EDIPartnerOrderTypes_LT."Create OUT PRICAT"::"Whse. Shipment Post")
                             then
                                 exit(true);

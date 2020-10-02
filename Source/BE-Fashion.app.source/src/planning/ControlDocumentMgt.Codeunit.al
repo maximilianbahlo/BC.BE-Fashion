@@ -810,7 +810,7 @@ codeunit 5138635 "Control Document Mgt."
         PlanLevel_LT: Record "Planning Level";
         PlanSetup_LT: Record "Planning Setup";
         DateRef_LT: Record "Planning Doc. Date Reference";
-        DateRef_LTT: Record "Planning Doc. Date Reference" temporary;
+        TempDateRef_LTT: Record "Planning Doc. Date Reference" temporary;
         RefCube_LT: Record "Reference Value Cube";
         Date_LT: Record Date;
         RecRef_L: RecordRef;
@@ -839,15 +839,15 @@ codeunit 5138635 "Control Document Mgt."
             exit;
 
         //### DateRef-Tabelle temporär (Performance)
-        DateRef_LTT.Reset();
-        DateRef_LTT.DeleteAll();
+        TempDateRef_LTT.Reset();
+        TempDateRef_LTT.DeleteAll();
         DateRef_LT.Reset();
         DateRef_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
         if DateRef_LT.FindSet() then
             repeat
-                DateRef_LTT.Init();
-                DateRef_LTT.TransferFields(DateRef_LT);
-                DateRef_LTT.Insert();
+                TempDateRef_LTT.Init();
+                TempDateRef_LTT.TransferFields(DateRef_LT);
+                TempDateRef_LTT.Insert();
             until DateRef_LT.Next() = 0;
 
         datetime1_L := CurrentDateTime();
@@ -857,14 +857,14 @@ codeunit 5138635 "Control Document Mgt."
             SeasonFilter_L := '..' + PlanDoc_PT."Planning Season";
 
 
-        DateRef_LTT.Reset();
-        DateRef_LTT.SetRange("Planning Document No.", PlanDoc_PT."No.");
-        DateRef_LTT.FindFirst();
-        StartDateRef_L := DateRef_LTT."Reference Date";
-        StartDate_L := DateRef_LTT.Date;
-        DateRef_LTT.FindLast();
-        EndDateRef_L := DateRef_LTT."Reference Date";
-        EndDate_L := DateRef_LTT.Date;
+        TempDateRef_LTT.Reset();
+        TempDateRef_LTT.SetRange("Planning Document No.", PlanDoc_PT."No.");
+        TempDateRef_LTT.FindFirst();
+        StartDateRef_L := TempDateRef_LTT."Reference Date";
+        StartDate_L := TempDateRef_LTT.Date;
+        TempDateRef_LTT.FindLast();
+        EndDateRef_L := TempDateRef_LTT."Reference Date";
+        EndDate_L := TempDateRef_LTT.Date;
 
 
         RefCube_LT.Reset();
@@ -882,8 +882,8 @@ codeunit 5138635 "Control Document Mgt."
             RecRef_L.Open(Database::"Planning Statistic");
 
             //### erst RefCube durchlaufen und Summen (VK, EK, Menge) berechnen:
-            DateRef_LTT.Reset();
-            DateRef_LTT.SetRange("Planning Document No.", PlanDoc_PT."No.");
+            TempDateRef_LTT.Reset();
+            TempDateRef_LTT.SetRange("Planning Document No.", PlanDoc_PT."No.");
 
             //### Saison filtern:
             //FashStatEntry_LT.SetFilter(Season, SeasonFilter_L);
@@ -970,14 +970,14 @@ codeunit 5138635 "Control Document Mgt."
                 FilterWithoutDate_L := Filtertext_L;
 
                 //### Datum filtern:
-                DateRef_LTT.Reset();
-                DateRef_LTT.SetRange("Reference Date", RefCube_LT.Date);
-                if DateRef_LTT.FindFirst() then begin
+                TempDateRef_LTT.Reset();
+                TempDateRef_LTT.SetRange("Reference Date", RefCube_LT.Date);
+                if TempDateRef_LTT.FindFirst() then begin
                     FieldRef_L := RecRef_L.Field(2);
 
                     Date_LT.Reset();
                     Date_LT.SetRange("Period Type", PlanDoc_PT."Date Unit");
-                    Date_LT.SetRange("Period Start", DateRef_LTT.Date);
+                    Date_LT.SetRange("Period Start", TempDateRef_LTT.Date);
                     if Date_LT.FindFirst() then
                         Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(Date_LT."Period Start") + '..'
                                            + Format(NormalDate(Date_LT."Period End")) + ')';
@@ -1050,11 +1050,11 @@ codeunit 5138635 "Control Document Mgt."
                     if RefCube_LT."First Month" then
                         //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-6M>', PlanDoc_PT."Start Date"), CALCDATE('<+CM>', PlanDoc_PT."Start Date"));
                         Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER('
-                                        + Format(CalcDate('<' + Format(PlanSetup_LT."Dateformula Outst. Orders") + '>', DateRef_LTT.Date)) + '..'
-                                        + Format(CalcDate('<+CM>', DateRef_LTT.Date)) + ')'
+                                        + Format(CalcDate('<' + Format(PlanSetup_LT."Dateformula Outst. Orders") + '>', TempDateRef_LTT.Date)) + '..'
+                                        + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')'
                     else
-                        //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-CM>', DateRef_LTT.Date), CALCDATE('<+CM>', DateRef_LTT.Date));
-                        Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(DateRef_LTT.Date) + '..' + Format(CalcDate('<+CM>', DateRef_LTT.Date)) + ')';
+                        //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-CM>', TempDateRef_LTT.Date), CALCDATE('<+CM>', TempDateRef_LTT.Date));
+                        Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(TempDateRef_LTT.Date) + '..' + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')';
 
                     //PurchStat_LT.CALCSUMS("Net Outstanding Amount (LCY)", "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)");
                     //RefCube_LT."Purch. Order Outst. Amt. Net." := PurchStat_LT."Net Outstanding Amount (LCY)";
@@ -1077,21 +1077,21 @@ codeunit 5138635 "Control Document Mgt."
                 end else
                     //### Fall 3: Planungsperiode ist bereits weiter fortgeschritten
                     //### alle vergangenen Monate sind 0:
-                    if CalcDate('<-CM>', WorkDate()) > DateRef_LTT.Date then begin
+                    if CalcDate('<-CM>', WorkDate()) > TempDateRef_LTT.Date then begin
                         RefCube_LT."Purch. Order Outst. Amt. Net." := 0;
                         RefCube_LT."Purch. Order Outst. Amt." := 0;
                         RefCube_LT."Purch. Order Outst. Qty." := 0;
                     end else begin
                         //### aktueller Monat:
-                        if CalcDate('<-CM>', WorkDate()) = DateRef_LTT.Date then
-                            //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-6M>', DateRef_LTT.Date), CALCDATE('<+CM>', DateRef_LTT.Date));
+                        if CalcDate('<-CM>', WorkDate()) = TempDateRef_LTT.Date then
+                            //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-6M>', TempDateRef_LTT.Date), CALCDATE('<+CM>', TempDateRef_LTT.Date));
                             Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER('
-                                            + Format(CalcDate('<' + Format(PlanSetup_LT."Dateformula Outst. Orders") + '>', DateRef_LTT.Date)) + '..'
-                                            + Format(CalcDate('<+CM>', DateRef_LTT.Date)) + ')'
+                                            + Format(CalcDate('<' + Format(PlanSetup_LT."Dateformula Outst. Orders") + '>', TempDateRef_LTT.Date)) + '..'
+                                            + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')'
                         else
                             //### zukünftige Monate:
-                            //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-CM>', DateRef_LTT.Date), CALCDATE('<+CM>', DateRef_LTT.Date));
-                            Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(DateRef_LTT.Date) + '..' + Format(CalcDate('<+CM>', DateRef_LTT.Date)) + ')';
+                            //PurchStat_LT.SetRange("Expected Receipt Date", CALCDATE('<-CM>', TempDateRef_LTT.Date), CALCDATE('<+CM>', TempDateRef_LTT.Date));
+                            Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + Format(TempDateRef_LTT.Date) + '..' + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')';
 
                         Filtertext_L := DelChr(Filtertext_L, '>', ',');
                         RecRef_L.SetView('WHERE(' + Filtertext_L + ')');
@@ -1116,15 +1116,15 @@ codeunit 5138635 "Control Document Mgt."
                 //################
 
                 //### Datum filtern:
-                DateRef_LTT.SetRange("Reference Date", RefCube_LT.Date);
-                DateRef_LTT.FindFirst();
+                TempDateRef_LTT.SetRange("Reference Date", RefCube_LT.Date);
+                TempDateRef_LTT.FindFirst();
 
                 FieldRef_L := RecRef_L.Field(2);      //### Datum
 
                 //IF RefCube_LT."First Month" then begin
                 //### AB berechnen:
                 Filtertext_L := FilterWithoutDate_L;    //### Filter zurücksetzen
-                Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + '..' + Format(CalcDate('<-CM -1D>', DateRef_LTT.Date)) + ')';
+                Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + '..' + Format(CalcDate('<-CM -1D>', TempDateRef_LTT.Date)) + ')';
                 Filtertext_L := DelChr(Filtertext_L, '>', ',');
                 RecRef_L.SetView('WHERE(' + Filtertext_L + ')');
 
@@ -1150,7 +1150,7 @@ codeunit 5138635 "Control Document Mgt."
                 //### EB berechnen:
                 FieldRef_L := RecRef_L.Field(2);    //### Datum
                 Filtertext_L := FilterWithoutDate_L;
-                Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + '..' + Format(CalcDate('<+CM>', DateRef_LTT.Date)) + ')';
+                Filtertext_L := Filtertext_L + FieldRef_L.Caption() + '=FILTER(' + '..' + Format(CalcDate('<+CM>', TempDateRef_LTT.Date)) + ')';
                 Filtertext_L := DelChr(Filtertext_L, '>', ',');
                 RecRef_L.SetView('WHERE(' + Filtertext_L + ')');
 
@@ -1170,7 +1170,7 @@ codeunit 5138635 "Control Document Mgt."
                 StartInvCost_L := RefCube_LT."Actual Cost Closing Inv.";
 
                 //### AB+EB ab Folgemonat des akt. Monats auf 0 setzen:
-                if DateRef_LTT.Date > CalcDate('<-CM>', WorkDate()) then begin
+                if TempDateRef_LTT.Date > CalcDate('<-CM>', WorkDate()) then begin
                     RefCube_LT."Actual Qty. Init. Inv." := 0;
                     RefCube_LT."Actual Sales Init. Inv." := 0;
                     RefCube_LT."Actual Cost Init. Inv." := 0;

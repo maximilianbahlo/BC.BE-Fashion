@@ -2764,7 +2764,7 @@ codeunit 5079320 "Item Distribution Mgt."
               IF (DistributionHeader_PT."Qty. of Proposal Lines" > 0) AND
                 (DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::Proposal)
               THEN
-                FOR k_L := 1 TO DistributionHeader_PT."Qty. of Proposal Lines" DO BEGIN
+                FOR k_L := 1 TO DistributionHeader_PT."Qty. of Proposal Lines" do begin
                   LineNo_L+=100;
                   DistribLinePurch_LT.Init();
                   DistribLinePurch_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -3181,7 +3181,7 @@ codeunit 5079320 "Item Distribution Mgt."
               IF (DistributionHeader_PT."Distribution Option" = DistributionHeader_PT."Distribution Option"::Proposal) AND
                  (DistributionHeader_PT."Qty. of Proposal Lines" > 0)
               then begin
-                FOR i_L := 1 TO DistributionHeader_PT."Qty. of Proposal Lines" DO BEGIN
+                FOR i_L := 1 TO DistributionHeader_PT."Qty. of Proposal Lines" do begin
                   LineNo_L += 100;
                   DistributionLine_LT.Init();
                   DistributionLine_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -5957,7 +5957,7 @@ codeunit 5079320 "Item Distribution Mgt."
           SourceOrderLine_LT.SetRange("Document Type",SourcePurchHead_LT."Document Type");
           SourceOrderLine_LT.SetRange("Document No.",SourcePurchHead_LT."No.");
           IF SourceOrderLine_LT.Find('-') THEN
-            SourceOrderLine_LT.MODIFYALL("Attached to Order No.",SourcePurchHead_LT."No.");
+            SourceOrderLine_LT.ModifyAll("Attached to Order No.",SourcePurchHead_LT."No.");
           IF OrderCreated_G then begin
             DistribLinePurch_LT."Order Created" := TRUE;
             DistribLinePurch_LT."Source Document No." := NewPurchHead_GT."No.";
@@ -6000,7 +6000,7 @@ codeunit 5079320 "Item Distribution Mgt."
         DistribLinePurch_LT.Reset();
         DistribLinePurch_LT.SetRange("Allocation Type",DistribHeadPurch_PT."Allocation Type");
         DistribLinePurch_LT.SetRange("Distribution No.",DistribHeadPurch_PT."No.");
-        DistribLinePurch_LT.MODIFYALL(Stored,TRUE);
+        DistribLinePurch_LT.ModifyAll(Stored,TRUE);
         
         DistribHeadPurch2_LT.Stored := TRUE;
         DistribHeadPurch2_LT.Modify();

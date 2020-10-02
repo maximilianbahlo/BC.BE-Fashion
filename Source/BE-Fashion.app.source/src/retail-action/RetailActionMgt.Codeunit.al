@@ -103,7 +103,7 @@ codeunit 5407719 "Retail Action Mgt."
     var
         FashionSetup_LT: Record "Fashion Setup";
         ItemVariant_LT: Record "Item Variant";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         Date_L: Date;
     begin
@@ -119,7 +119,7 @@ codeunit 5407719 "Retail Action Mgt."
                 Date_L := RetailActionAssigned_PT."Campaign Starting Date";
 
             Clear(SalesPriceCalcFunctions_LC);
-            SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT,
+            SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
                                                   '',
                                                   ItemVariant_LT."Item No.",
                                                   ItemVariant_LT,
@@ -127,7 +127,7 @@ codeunit 5407719 "Retail Action Mgt."
                                                   '',
                                                   FashionSetup_LT."Retail Price Group",
                                                   Date_L);
-            exit(SalesLine_LTT."Unit Price");
+            exit(TempSalesLine_LTT."Unit Price");
         end;
     end;
 
@@ -216,7 +216,7 @@ codeunit 5407719 "Retail Action Mgt."
     var
         FashionSetup_LT: Record "Fashion Setup";
         ItemVariant_LT: Record "Item Variant";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
     begin
         FashionSetup_LT.Get();
@@ -225,7 +225,7 @@ codeunit 5407719 "Retail Action Mgt."
         if RetailActionAssigned_PT."Colour Code" <> '' then
             ItemVariant_LT.SetRange(Colour, RetailActionAssigned_PT."Colour Code");
         if ItemVariant_LT.FindFirst() then begin
-            SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT,
+            SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
                                                   '',
                                                   RetailActionAssigned_PT."Item No.",
                                                   ItemVariant_LT,
@@ -233,7 +233,7 @@ codeunit 5407719 "Retail Action Mgt."
                                                   '',
                                                   FashionSetup_LT."Retail Price Group",
                                                   WorkDate());
-            RetailActionAssigned_PT."Unit Price" := SalesLine_LTT."Unit Price";
+            RetailActionAssigned_PT."Unit Price" := TempSalesLine_LTT."Unit Price";
             if RetailActionAssigned_PT."Campaign Unit Price" = 0 then
                 RetailActionAssigned_PT."Campaign Unit Price" := RetailActionAssigned_PT."Unit Price";
         end;

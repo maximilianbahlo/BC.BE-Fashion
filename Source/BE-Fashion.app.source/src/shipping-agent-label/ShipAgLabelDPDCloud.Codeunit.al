@@ -500,7 +500,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 SalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'StatusInfoContainer/Start');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/Start');
             exit(ErrorMsg_P = '');
 
         xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/OnTheRoad';
@@ -547,7 +547,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 SalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'StatusInfoContainer/OnTheRoad');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/OnTheRoad');
             exit(ErrorMsg_P = '');
 
         xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/DeliveryDepot';
@@ -594,7 +594,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 SalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'StatusInfoContainer/DeliveryDepot');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/DeliveryDepot');
             exit(ErrorMsg_P = '');
 
         xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/CarLoad';
@@ -641,7 +641,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 SalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'StatusInfoContainer/CarLoad');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/CarLoad');
             exit(ErrorMsg_P = '');
 
         xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/Delivered';
@@ -688,7 +688,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 SalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'StatusInfoContainer/Delivered');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/Delivered');
             exit(ErrorMsg_P = '');
 
         xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/Delivered';
@@ -735,7 +735,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 SalTracking_GTT.Insert();
             end;
         end else
-            //ErrorMsg_P := STRSUBSTNO(Text003_L,'StatusInfoContainer/Delivered');
+            //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/Delivered');
             exit(ErrorMsg_P = '');
 
         SalLine_GTT.Modify();

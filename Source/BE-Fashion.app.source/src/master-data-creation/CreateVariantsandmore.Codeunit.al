@@ -302,10 +302,10 @@ codeunit 5079305 "Create Variants and more"
         StringLength_L := StrLen(OldString_P);
 
         /* nur notwendig wenn Kleinbuchstaben vorkommen...
-        FOR i_L := 1 TO StringLength_L DO BEGIN
+        FOR i_L := 1 TO StringLength_L do begin
           String_L := COPYSTR(OldString_P,i_L,1);
           // neuen String bilden
-          StringLengthNew_L := STRLEN(NewString);
+          StringLengthNew_L := StrLen(NewString);
           IF EVALUATE(CheckSum_L,String_L) THEN
             // zu lesende Zeichen ist eine Number_L
             NewString := INSSTR(NewString,String_L,StringLengthNew_L+1)
@@ -321,7 +321,7 @@ codeunit 5079305 "Create Variants and more"
           end;
         end;
         // Start- und Endzeichen * einfügen
-        LengthEndString_L := STRLEN(NewString);
+        LengthEndString_L := StrLen(NewString);
         NewString := INSSTR(NewString,'*',LengthEndString_L+1);
         NewString := INSSTR(NewString,'*',1);
         */

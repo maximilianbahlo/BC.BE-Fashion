@@ -332,7 +332,7 @@ codeunit 5232651 "WHS Post Mgt."
         WarehouseEntry_LT: Record "Warehouse Entry";
         Item_LT: Record Item;
         ItemJournalBatch_LT: Record "Item Journal Batch";
-        Item_LTT: Record Item temporary;
+        TempItem_LTT: Record Item temporary;
         Location_LT: Record Location;
         CalcQtyOnHand: Report "Calculate Inventory";
         Window_L: Dialog;
@@ -372,23 +372,23 @@ codeunit 5232651 "WHS Post Mgt."
                     Window_L.Update(2, Round(a / Count1 * 9999, 1));
                 end;
 
-                if not Item_LTT.Get(WarehouseEntry_LT."Item No.") then begin
-                    Item_LTT."No." := WarehouseEntry_LT."Item No.";
-                    Item_LTT.Insert();
+                if not TempItem_LTT.Get(WarehouseEntry_LT."Item No.") then begin
+                    TempItem_LTT."No." := WarehouseEntry_LT."Item No.";
+                    TempItem_LTT.Insert();
                 end;
             until WarehouseEntry_LT.Next() = 0;
 
-        Item_LTT.Reset();
-        Count1 := Item_LTT.Count();
+        TempItem_LTT.Reset();
+        Count1 := TempItem_LTT.Count();
         Count2 := Count1 div 100;
         if Count2 = 0 then
             Count2 := 1;
         a := 0;
-        if Item_LTT.Find('-') then
+        if TempItem_LTT.Find('-') then
             repeat
                 a += 1;
                 if a mod Count2 = 0 then begin
-                    Window_L.Update(3, Item_LTT."No.");
+                    Window_L.Update(3, TempItem_LTT."No.");
                     Window_L.Update(4, Round(a / Count1 * 9999, 1));
                 end;
 
@@ -398,7 +398,7 @@ codeunit 5232651 "WHS Post Mgt."
                 Clear(Item_LT);
                 Item_LT.SetFilter("Location Filter", ItemJournalBatch_LT."Location Code");
                 Item_LT.SetFilter("Date Filter", '..%1', ItemJournalBatch_LT."Inventory To Date");
-                Item_LT.SetFilter("No.", Item_LTT."No.");
+                Item_LT.SetFilter("No.", TempItem_LTT."No.");
                 // beterna SKe 11.02.2020 .. not supported in AL #todo
                 // CalcQtyOnHand.SetPostingDateDocumentNo_FN(ItemJournalBatch_LT."Posting Date", ItemJournalBatch_LT."Document No.");
                 // CalcQtyOnHand.SetZeroQty_FN(false);
@@ -409,7 +409,7 @@ codeunit 5232651 "WHS Post Mgt."
             // CalcQtyOnHand.UseRequestPage(true);
             // CalcQtyOnHand.RunModal();
             // Clear(CalcQtyOnHand);
-            until Item_LTT.Next() = 0;
+            until TempItem_LTT.Next() = 0;
         Window_L.Close();
     end;
 }

@@ -72,8 +72,8 @@ report 5079246 "Create Gratification Entry"
                 CreateDocLinesLbl: Label 'Create Document Lines:';
             begin
                 DialogMgt_GC.OpenDialog(Count(), CreateDocLinesLbl);
-                GratificationLine_GTT.Reset();
-                GratificationLine_GTT.DeleteAll();
+                TempGratificationLine_GTT.Reset();
+                TempGratificationLine_GTT.DeleteAll();
             end;
         }
     }
@@ -96,7 +96,7 @@ report 5079246 "Create Gratification Entry"
 
     var
         GratificationHeader_GT: Record "Gratification Header";
-        GratificationLine_GTT: Record "Gratification Line" temporary;
+        TempGratificationLine_GTT: Record "Gratification Line" temporary;
         DialogMgt_GC: Codeunit "Dialog Mgt.";
 
     [Scope('OnPrem')]
@@ -153,10 +153,10 @@ report 5079246 "Create Gratification Entry"
             GratificationLine_LT."Creation Date" := WorkDate();
             GratificationLine_LT.Insert();
 
-            if not GratificationLine_GTT.Get(GratificationHeader_GT."No.", Contact."No.") then begin
-                GratificationLine_GTT.Init();
-                GratificationLine_GTT.TransferFields(GratificationLine_LT);
-                GratificationLine_GTT.Insert();
+            if not TempGratificationLine_GTT.Get(GratificationHeader_GT."No.", Contact."No.") then begin
+                TempGratificationLine_GTT.Init();
+                TempGratificationLine_GTT.TransferFields(GratificationLine_LT);
+                TempGratificationLine_GTT.Insert();
             end;
         end;
     end;

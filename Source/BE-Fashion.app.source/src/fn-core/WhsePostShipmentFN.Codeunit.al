@@ -51,7 +51,6 @@ codeunit 5138662 "Whse.-Post Shipment FN"
         WhseRqst: Record "Warehouse Request";
         WhseShptHeader: Record "Warehouse Shipment Header";
         WhseShptLine: Record "Warehouse Shipment Line";
-        WhseShptLineBuf: Record "Warehouse Shipment Line" temporary;
         SalesHeader: Record "Sales Header";
         PurchHeader: Record "Purchase Header";
         TransHeader: Record "Transfer Header";
@@ -64,9 +63,9 @@ codeunit 5138662 "Whse.-Post Shipment FN"
         ServiceHeader: Record "Service Header";
         ServiceShptHeader: Record "Service Shipment Header";
         ServiceInvHeader: Record "Service Invoice Header";
-        PostWhsShipHeader_GTT: Record "Posted Whse. Shipment Header" temporary;
-        SalesInvoiceHeader_GTT: Record "Sales Invoice Header" temporary;
-        SalesInvoicesToPost_GTT: Record "Sales Header" temporary;
+        TempPostWhsShipHeader_GTT: Record "Posted Whse. Shipment Header" temporary;
+        TempSalesInvoiceHeader_GTT: Record "Sales Invoice Header" temporary;
+        TempSalesInvoicesToPost_GTT: Record "Sales Header" temporary;
         NoSeriesMgt: Codeunit NoSeriesManagement;
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
@@ -132,7 +131,7 @@ codeunit 5138662 "Whse.-Post Shipment FN"
               NoSeriesMgt.GetNextNo(
                 WhseShptHeader."Shipping No. Series", WhseShptHeader."Posting Date", true);
         end;
-        // COMMIT;
+        // Commit();
         WhseShptHeader."Create Posted Header" := true;
         WhseShptHeader.Modify();
 
@@ -150,7 +149,7 @@ codeunit 5138662 "Whse.-Post Shipment FN"
             // InitSourceDocumentHeader;
             InitSourceDocumentHeader();
             InitSourceDocumentLines(WhseShptLine);
-            // COMMIT;
+            // Commit();
             CounterSourceDocTotal := CounterSourceDocTotal + 1;
 
             OnBeforePostSourceDocument(WhseShptLine, PurchHeader, SalesHeader, TransHeader);
@@ -172,7 +171,7 @@ codeunit 5138662 "Whse.-Post Shipment FN"
         // Fashion ..
         RegisterWhseJnlLines_FN; // Nachgelagerte Lagerplatzpostenbuchung
         PrintDocuments_FN(WhseShptHeader."Shipping No."); // Geb. WA drucken
-        PostSalesInvoice_FN(SalesInvoicesToPost_GTT); // VK-Rechnung buchen
+        PostSalesInvoice_FN(TempSalesInvoicesToPost_GTT); // VK-Rechnung buchen
         // .. Fashion
 
         Clear(WMSMgt);
@@ -459,14 +458,14 @@ codeunit 5138662 "Whse.-Post Shipment FN"
                             //  SalesInvHeader.SETRECFILTER;
                             //  SalesInvHeader.PrintRecords(false);
                             //end;
-                            if not PostWhsShipHeader_GTT.Get(WhseShptHeader."Shipping No.") then begin
-                                PostWhsShipHeader_GTT."No." := WhseShptHeader."Shipping No.";
-                                PostWhsShipHeader_GTT.Insert();
+                            if not TempPostWhsShipHeader_GTT.Get(WhseShptHeader."Shipping No.") then begin
+                                TempPostWhsShipHeader_GTT."No." := WhseShptHeader."Shipping No.";
+                                TempPostWhsShipHeader_GTT.Insert();
                             end;
                             if Invoice then
-                                if not SalesInvoiceHeader_GTT.Get(SalesHeader."Last Posting No.") then begin
-                                    SalesInvoiceHeader_GTT."No." := SalesHeader."Last Posting No.";
-                                    SalesInvoiceHeader_GTT.Insert();
+                                if not TempSalesInvoiceHeader_GTT.Get(SalesHeader."Last Posting No.") then begin
+                                    TempSalesInvoiceHeader_GTT."No." := SalesHeader."Last Posting No.";
+                                    TempSalesInvoiceHeader_GTT.Insert();
                                 end;
                         end;
                     Clear(SalesPost);
@@ -1091,7 +1090,7 @@ codeunit 5138662 "Whse.-Post Shipment FN"
             end;
 
         if HeaderInserted_L then
-            SetPostSalesInvoice_FN(SalesHeaderCreated_LTT, SalesInvoicesToPost_GTT);
+            SetPostSalesInvoice_FN(SalesHeaderCreated_LTT, TempSalesInvoicesToPost_GTT);
     end;
 
     local procedure SetPostSalesInvoice_FN(var SalesHeaderCreated_PTT: Record "Sales Header" temporary; var SalesInvoicesToPost_PTT: Record "Sales Header" temporary)
@@ -1171,8 +1170,8 @@ codeunit 5138662 "Whse.-Post Shipment FN"
     begin
         // beterna SKe 14.06.2019
         // Globale Buffer löschen
-        PostWhsShipHeader_GTT.DeleteAll();
-        SalesInvoiceHeader_GTT.DeleteAll();
+        TempPostWhsShipHeader_GTT.DeleteAll();
+        TempSalesInvoiceHeader_GTT.DeleteAll();
     end;
 
     local procedure CreateAndPostSalesInvoice_FN(ShippingNo_P: Code[10])
@@ -1201,12 +1200,12 @@ codeunit 5138662 "Whse.-Post Shipment FN"
                 Report.Run(Report::"Whse. - Posted Shipment FN", false, false, PostedWhseShpmtHeader_LT);
             end;
 
-            if SalesInvoiceHeader_GTT.Find('-') then
+            if TempSalesInvoiceHeader_GTT.Find('-') then
                 repeat
-                    SalesInvHeader."No." := SalesInvoiceHeader_GTT."No.";
+                    SalesInvHeader."No." := TempSalesInvoiceHeader_GTT."No.";
                     SalesInvHeader.SetRecFilter();
                     SalesInvHeader.PrintRecords(false);
-                until SalesInvoiceHeader_GTT.Next() = 0;
+                until TempSalesInvoiceHeader_GTT.Next() = 0;
         end;
     end;
 

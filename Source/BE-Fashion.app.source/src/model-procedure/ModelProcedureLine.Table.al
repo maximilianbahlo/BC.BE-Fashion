@@ -327,7 +327,7 @@ table 5138678 "Model Procedure Line"
                     ModProcLine_LT.SetFilter("Line No.",'<%1',"Line No.");
                     ModProcLine_LT.SetRange(Status,ModProcLine_LT.Status::Open);
                     if not ModProcLine_LT.IsEmpty() THEN
-                      ModProcLine_LT.MODIFYALL(Status,ModProcLine_LT.Status::Finished);
+                      ModProcLine_LT.ModifyAll(Status,ModProcLine_LT.Status::Finished);
                     */
                     //...ML FD 23.11.12
 
@@ -377,7 +377,7 @@ table 5138678 "Model Procedure Line"
         field(65207; "Table Name"; Text[50])
         {
 
-            CalcFormula = Lookup(AllObj."Object Name" WHERE("Object Type" = CONST(Table),
+            CalcFormula = Lookup (AllObj."Object Name" WHERE("Object Type" = CONST(Table),
                                                              "Object ID" = FIELD("Table ID")));
             Caption = 'Table Name';
             Description = 'Fashion PK';
@@ -387,7 +387,7 @@ table 5138678 "Model Procedure Line"
         field(65208; "Field Name"; Text[50])
         {
 
-            CalcFormula = Lookup(Field.FieldName WHERE(TableNo = FIELD("Table ID"),
+            CalcFormula = Lookup (Field.FieldName WHERE(TableNo = FIELD("Table ID"),
                                                         "No." = FIELD("Field ID")));
             Caption = 'Field Name';
             Description = 'Fashion PK';
@@ -1362,7 +1362,7 @@ table 5138678 "Model Procedure Line"
                                                               IF ProcLine_PT."Linked To var. Order Status" <> '' then begin
                                                                 IF ProcLine_PT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)" then begin
                                                                   PurchHeader_LT.LOCKTABLE;
-                                                                  PurchHeader_LT.FIND;
+                                                                  PurchHeader_LT.Find();
                                                                   PurchHeader_LT.Validate("Order Status (Variable)",ProcLine_PT."Linked To var. Order Status");
                                                                   PurchHeader_LT.Modify();
                                                                 end;
@@ -1384,7 +1384,7 @@ table 5138678 "Model Procedure Line"
                                                                   /*
                                                                   IF ModProcLine_LT."Linked To var. Order Status" <> PurchHeader_LT."Order Status (Variable)" then begin
                                                                     PurchHeader_LT.LOCKTABLE;
-                                                                    PurchHeader_LT.FIND;
+                                                                    PurchHeader_LT.Find();
                                                                     PurchHeader_LT.Validate("Order Status (Variable)",ModProcLine_LT."Linked To var. Order Status");
                                                                     PurchHeader_LT.Modify();
                                                                   end;
@@ -1395,7 +1395,7 @@ table 5138678 "Model Procedure Line"
                     UpdatePurchOrderDates(PurchHeader_LT."No.");  //Datum auf Order übertragen
                                                                   /*
                                                                   PurchHeader_LT.LOCKTABLE;
-                                                                  PurchHeader_LT.FIND;
+                                                                  PurchHeader_LT.Find();
                                                                   PurchHeader_LT.Validate("Order Status (Variable)",'');
                                                                   PurchHeader_LT.Modify();
                                                                   */
@@ -1603,11 +1603,11 @@ table 5138678 "Model Procedure Line"
                 ProcLine_LT.SetRange("Linked To var. Order Status",OrderStatus_LT.Code);
                 IF OrderStatus_LT."Placed Status" then begin
                   ProcLine_LT.SetRange("Table ID",Database::"Purchase Header");
-                  ProcLine_LT.SetRange("Field ID",PurchHeader_LT.FIELDNO("Order Date"));
+                  ProcLine_LT.SetRange("Field ID",PurchHeader_LT.FieldNo("Order Date"));
                 end;
                 IF OrderStatus_LT."Shipped Status" then begin
                   ProcLine_LT.SetRange("Table ID",Database::"Purchase Header");
-                  ProcLine_LT.SetRange("Field ID",PurchHeader_LT.FIELDNO("Shipping Date (ETD)"));
+                  ProcLine_LT.SetRange("Field ID",PurchHeader_LT.FieldNo("Shipping Date (ETD)"));
                 end;
               end;
             OrderStatus_LT."Adviced Status":

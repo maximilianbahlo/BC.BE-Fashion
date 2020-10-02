@@ -1771,21 +1771,21 @@ codeunit 5079326 "Commission Mgt."
     [Scope('OnPrem')]
     procedure RewriteSalesLineCommissionLinesFromBuffer(OldSalesLine_PT: Record "Sales Line"; NewSalesLine_PT: Record "Sales Line")
     var
-        DocumentCommissionLine_LTT: Record "Document Commission Line" temporary;
+        TempDocumentCommissionLine_LTT: Record "Document Commission Line" temporary;
         DocumentCommissionLine_LT: Record "Document Commission Line";
         DocCommissionLineBuffer_LC: Codeunit "Doc. Commission Line Buffer";
     begin
         // beterna SKe 05.09.2019
         // rewrite commission lines for sales line from single instance codeunit with global buffer
-        DocCommissionLineBuffer_LC.GetDocComLinesFromBuffer(DocumentCommissionLine_LTT, OldSalesLine_PT);
-        DocumentCommissionLine_LTT.Reset();
-        if DocumentCommissionLine_LTT.FindSet() then
+        DocCommissionLineBuffer_LC.GetDocComLinesFromBuffer(TempDocumentCommissionLine_LTT, OldSalesLine_PT);
+        TempDocumentCommissionLine_LTT.Reset();
+        if TempDocumentCommissionLine_LTT.FindSet() then
             repeat
                 // create new line from buffer
-                DocumentCommissionLine_LT := DocumentCommissionLine_LTT;
+                DocumentCommissionLine_LT := TempDocumentCommissionLine_LTT;
                 DocumentCommissionLine_LT."Document Line No." := NewSalesLine_PT."Line No.";
                 DocumentCommissionLine_LT.Insert();
-            until DocumentCommissionLine_LTT.Next() = 0;
+            until TempDocumentCommissionLine_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -1809,21 +1809,21 @@ codeunit 5079326 "Commission Mgt."
     [Scope('OnPrem')]
     procedure RewritePurchLineCommissionLinesFromBuffer(OldPurchaseLine_PT: Record "Purchase Line"; NewPurchaseLine_PT: Record "Purchase Line")
     var
-        DocumentCommissionLine_LTT: Record "Document Commission Line" temporary;
+        TempDocumentCommissionLine_LTT: Record "Document Commission Line" temporary;
         DocumentCommissionLine_LT: Record "Document Commission Line";
         DocCommissionLineBuffer_LC: Codeunit "Doc. Commission Line Buffer";
     begin
         // beterna SKe 06.02.2020
         // rewrite commission lines for purchase line from single instance codeunit with global buffer
-        DocCommissionLineBuffer_LC.GetDocComLinesFromBuffer(DocumentCommissionLine_LTT, OldPurchaseLine_PT);
-        DocumentCommissionLine_LTT.Reset();
-        if DocumentCommissionLine_LTT.FindSet() then
+        DocCommissionLineBuffer_LC.GetDocComLinesFromBuffer(TempDocumentCommissionLine_LTT, OldPurchaseLine_PT);
+        TempDocumentCommissionLine_LTT.Reset();
+        if TempDocumentCommissionLine_LTT.FindSet() then
             repeat
                 // create new line from buffer
-                DocumentCommissionLine_LT := DocumentCommissionLine_LTT;
+                DocumentCommissionLine_LT := TempDocumentCommissionLine_LTT;
                 DocumentCommissionLine_LT."Document Line No." := NewPurchaseLine_PT."Line No.";
                 DocumentCommissionLine_LT.Insert();
-            until DocumentCommissionLine_LTT.Next() = 0;
+            until TempDocumentCommissionLine_LTT.Next() = 0;
     end;
 
     procedure CreatePurchaseCommissionLinesForNo(PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")

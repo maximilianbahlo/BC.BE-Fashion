@@ -22,10 +22,10 @@ report 5079468 "Item Proposal PRICAT"
                 Actual_G := Actual_G + 1;
                 if (Actual_G mod 50) = 0 then
                     Dialog_G.Update(2, Round(Actual_G / Total_G * 9999, 1));
-                if not ItemVariant_GTT.Get("Item No.", "Variant Code") then begin
-                    ItemVariant_GTT."Item No." := "Item No.";
-                    ItemVariant_GTT.Code := "Variant Code";
-                    ItemVariant_GTT.Insert();
+                if not TempItemVariant_GTT.Get("Item No.", "Variant Code") then begin
+                    TempItemVariant_GTT."Item No." := "Item No.";
+                    TempItemVariant_GTT.Code := "Variant Code";
+                    TempItemVariant_GTT.Insert();
                 end;
             end;
 
@@ -38,10 +38,10 @@ report 5079468 "Item Proposal PRICAT"
                 Dialog_G.Close();
 
                 // Create Lines
-                ItemVariant_GTT.Reset();
-                if ItemVariant_GTT.Find('-') then begin
+                TempItemVariant_GTT.Reset();
+                if TempItemVariant_GTT.Find('-') then begin
                     Actual_G := 0;
-                    Total_G := ItemVariant_GTT.Count();
+                    Total_G := TempItemVariant_GTT.Count();
                     Dialog_G.Open(StrSubstNo(CreatingLinesLbl, TableCaption()));
                     SalesLine_LT.SetRange("Document Type", SalesHeader_GT."Document Type");
                     SalesLine_LT.SetRange("Document No.", SalesHeader_GT."No.");
@@ -53,17 +53,17 @@ report 5079468 "Item Proposal PRICAT"
                         Actual_G := Actual_G + 1;
                         Dialog_G.Update(2, Round(Actual_G / Total_G * 9999, 1));
                         if not Customer_GT."Transfer Customer" then
-                            CreateSalesLine(ItemVariant_GTT)
+                            CreateSalesLine(TempItemVariant_GTT)
                         else begin
                             Clear(Item_LT);
-                            Item_LT.Get(ItemVariant_GTT."Item No.");
+                            Item_LT.Get(TempItemVariant_GTT."Item No.");
                             Item_LT.SetRange("Location Filter", Customer_GT."Transfer Cust. Location Code");
-                            Item_LT.SetRange("Variant Filter", ItemVariant_GTT.Code);
+                            Item_LT.SetRange("Variant Filter", TempItemVariant_GTT.Code);
                             Item_LT.CalcFields(Inventory);
                             if Item_LT.Inventory > 0 then
-                                CreateSalesLine(ItemVariant_GTT);
+                                CreateSalesLine(TempItemVariant_GTT);
                         end;
-                    until ItemVariant_GTT.Next() = 0;
+                    until TempItemVariant_GTT.Next() = 0;
                     Dialog_G.Close();
                 end;
             end;
@@ -86,8 +86,8 @@ report 5079468 "Item Proposal PRICAT"
                     SetRange("Source Type", "Source Type"::Customer);
                     SetRange("Entry Type", "Entry Type"::Sale);
                 end;
-                ItemVariant_GTT.Reset();
-                ItemVariant_GTT.DeleteAll();
+                TempItemVariant_GTT.Reset();
+                TempItemVariant_GTT.DeleteAll();
                 Total_G := Count();
             end;
         }
@@ -113,7 +113,7 @@ report 5079468 "Item Proposal PRICAT"
         SalesHeader_GT: Record "Sales Header";
         SalesLine_GT: Record "Sales Line";
         Customer_GT: Record Customer;
-        ItemVariant_GTT: Record "Item Variant" temporary;
+        TempItemVariant_GTT: Record "Item Variant" temporary;
         Dialog_G: Dialog;
         Total_G: Integer;
         Actual_G: Integer;

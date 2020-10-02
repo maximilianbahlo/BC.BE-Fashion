@@ -1170,7 +1170,7 @@ page 5138653 "Planning View"
                 //     trigger OnAction()
                 //     begin
                 //         //Umsatzplanung_LR.SetDocNo("Planning Document No.");
-                //         //Umsatzplanung_LR.RUNMODAL();
+                //         //Umsatzplanung_LR.RunModal();
                 //         //Clear(Umsatzplanung_LR);
                 //     end;
                 // }

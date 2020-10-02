@@ -21,7 +21,7 @@ codeunit 5232575 "Purch. Price Calc. Functions"
     [Scope('OnPrem')]
     procedure GetPurchPrice_FN(var PurchaseLine_PT: Record "Purchase Line"; VendorCode_P: Code[20]; ItemNo_P: Code[20]; ItemVariant_PT: Record "Item Variant"; CurrencyCode_P: Code[10]; Date_P: Date; UOMCode_P: Code[10]; SeasonCode_P: Code[10])
     var
-        PurchaseHeader_LTT: Record "Purchase Header" temporary;
+        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         PurchPriceCalcMgt_LC: Codeunit "Purch. Price Calc. Mgt.";
     begin
         // beterna SKe 07.08.2019
@@ -43,22 +43,22 @@ codeunit 5232575 "Purch. Price Calc. Functions"
         PurchaseLine_PT."Unit of Measure Code" := UOMCode_P;
         PurchaseLine_PT."Order Season" := SeasonCode_P;
 
-        PurchaseHeader_LTT.Reset();
-        PurchaseHeader_LTT.Init();
-        PurchaseHeader_LTT."No." := '0'; // skip no. series finding in "Buy-from Vendor No."-OnValidate() FN ticket #447.
-        PurchaseHeader_LTT."Document Type" := PurchaseHeader_LTT."Document Type"::Order;
-        PurchaseHeader_LTT."Posting Date" := Date_P;
-        PurchaseHeader_LTT."Order Date" := Date_P;
+        TempPurchaseHeader_LTT.Reset();
+        TempPurchaseHeader_LTT.Init();
+        TempPurchaseHeader_LTT."No." := '0'; // skip no. series finding in "Buy-from Vendor No."-OnValidate() FN ticket #447.
+        TempPurchaseHeader_LTT."Document Type" := TempPurchaseHeader_LTT."Document Type"::Order;
+        TempPurchaseHeader_LTT."Posting Date" := Date_P;
+        TempPurchaseHeader_LTT."Order Date" := Date_P;
 
         if VendorCode_P <> '' then
-            PurchaseHeader_LTT.Validate("Buy-from Vendor No.", VendorCode_P);
+            TempPurchaseHeader_LTT.Validate("Buy-from Vendor No.", VendorCode_P);
 
-        PurchaseHeader_LTT.Validate("Currency Code", CurrencyCode_P);
-        PurchaseHeader_LTT."Expected Receipt Date" := Date_P;
+        TempPurchaseHeader_LTT.Validate("Currency Code", CurrencyCode_P);
+        TempPurchaseHeader_LTT."Expected Receipt Date" := Date_P;
 
-        PurchaseHeader_LTT."Order Type (variable)" := PurchHeader_GT."Order Type (variable)";
+        TempPurchaseHeader_LTT."Order Type (variable)" := PurchHeader_GT."Order Type (variable)";
 
-        PurchPriceCalcMgt_LC.FindPurchLinePrice(PurchaseHeader_LTT, PurchaseLine_PT, 0);
+        PurchPriceCalcMgt_LC.FindPurchLinePrice(TempPurchaseHeader_LTT, PurchaseLine_PT, 0);
     end;
 
     [Scope('OnPrem')]

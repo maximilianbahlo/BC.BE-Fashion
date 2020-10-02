@@ -103,10 +103,10 @@ codeunit 5407530 "Phys. Inventory Mgt."
                 ItemJournalBatch_LT.Insert(true);
         
                 IF PartialPhysInventory_L then begin
-                  ItemJournalBatch_LT.Description := STRSUBSTNO(Text003_L,PhysInventoryMgtLine_LT."Location Code",
+                  ItemJournalBatch_LT.Description := StrSubstNo(Text003_L,PhysInventoryMgtLine_LT."Location Code",
                                                                 PhysInventoryMgtLine_LT."Phys. Inventory Date");
                 END ELSE
-                  ItemJournalBatch_LT.Description := STRSUBSTNO(Text002_L,PhysInventoryMgtLine_LT."Location Code",
+                  ItemJournalBatch_LT.Description := StrSubstNo(Text002_L,PhysInventoryMgtLine_LT."Location Code",
                                                                 PhysInventoryMgtLine_LT."Phys. Inventory Date");
                 ItemJournalBatch_LT."No. Series" := '';
                 ItemJournalBatch_LT."Template Type" := ItemJournalBatch_LT."Template Type"::"Phys. Inventory";
@@ -123,7 +123,7 @@ codeunit 5407530 "Phys. Inventory Mgt."
                 ItemJnlLine_LTT.Insert();
               end;
         
-              COMMIT;
+              Commit();
               Clear(CalcInventory_LR);
               Clear(PhysInventoryDate_L);
               Item_LT.Reset();
@@ -164,7 +164,7 @@ codeunit 5407530 "Phys. Inventory Mgt."
                                                  FALSE);
               CalcInventory_LR.SETTABLEVIEW(Item_LT);
               CalcInventory_LR.USEREQUESTPAGE(false);
-              CalcInventory_LR.RUNMODAL;
+              CalcInventory_LR.RunModal();
         
               ItemJnlLine_LT.Reset();
               ItemJnlLine_LT.SetRange("Journal Template Name",ItemJournalBatch_LT."Journal Template Name");
@@ -181,7 +181,7 @@ codeunit 5407530 "Phys. Inventory Mgt."
               end;
             end else begin
               IF CreateSinglePhysInventory_P THEN
-                Message(STRSUBSTNO(Text004_L,PhysInventoryMgtLine_LT."Location Code",
+                Message(StrSubstNo(Text004_L,PhysInventoryMgtLine_LT."Location Code",
                                              PhysInventoryMgtLine_LT.FIELDCAPTION("Journal Template Name"),
                                              PhysInventoryMgtLine_LT."Journal Template Name",
                                              PhysInventoryMgtLine_LT.FIELDCAPTION("Journal Batch Name"),
