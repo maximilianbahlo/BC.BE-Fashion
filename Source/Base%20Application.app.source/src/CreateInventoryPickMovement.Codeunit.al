@@ -50,6 +50,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
         ExpiredItemMessageText: Text[100];
         ATOInvtMovementsCreated: Integer;
         TotalATOInvtMovementsToBeCreated: Integer;
+        SuppressCommit: Boolean;
 
     local procedure "Code"()
     var
@@ -112,7 +113,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
             SetRange(Type, Type::Outbound);
             SetRange("Location Code", WhseActivHeader."Location Code");
             SetRange("Document Status", "Document Status"::Released);
-            if WhseActivHeader."Source Document" <> 0 then
+            if WhseActivHeader."Source Document" <> WhseActivHeader."Source Document"::" " then
                 SetRange("Source Document", WhseActivHeader."Source Document")
             else
                 if WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Movement" then
@@ -124,6 +125,8 @@ codeunit 7322 "Create Inventory Pick/Movement"
                 SetRange("Source No.", WhseActivHeader."Source No.");
             SetRange("Completely Handled", false);
             FilterGroup := 0;
+
+            OnGetWhseRequestOnBeforeSourceDocumentsRun(WhseRequest, WhseActivHeader);
             if PAGE.RunModal(PAGE::"Source Documents", WhseRequest, "Source No.") = ACTION::LookupOK then
                 exit(true);
         end;
@@ -184,7 +187,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
     local procedure UpdateWhseActivHeader(WhseRequest: Record "Warehouse Request")
     begin
         with WhseRequest do begin
-            if WhseActivHeader."Source Document" = 0 then begin
+            if WhseActivHeader."Source Document" = WhseActivHeader."Source Document"::" " then begin
                 WhseActivHeader."Source Document" := "Source Document";
                 WhseActivHeader."Source Type" := "Source Type";
                 WhseActivHeader."Source Subtype" := "Source Subtype";
@@ -227,13 +230,13 @@ codeunit 7322 "Create Inventory Pick/Movement"
                 IsHandled := false;
                 OnBeforeCreatePickOrMoveLineFromPurchaseLoop(WhseActivHeader, PurchHeader, IsHandled, PurchLine);
                 if not IsHandled then
-                    if not NewWhseActivLine.ActivityExists(DATABASE::"Purchase Line", "Document Type", "Document No.", "Line No.", 0, 0) then begin
+                    if not NewWhseActivLine.ActivityExists(DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, 0) then begin
                         NewWhseActivLine.Init();
                         NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
                         NewWhseActivLine."No." := WhseActivHeader."No.";
                         if Location."Bin Mandatory" then
                             NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-                        NewWhseActivLine.SetSource(DATABASE::"Purchase Line", "Document Type", "Document No.", "Line No.", 0);
+                        NewWhseActivLine.SetSource(DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0);
                         NewWhseActivLine."Location Code" := "Location Code";
                         NewWhseActivLine."Bin Code" := "Bin Code";
                         NewWhseActivLine."Item No." := "No.";
@@ -302,13 +305,13 @@ codeunit 7322 "Create Inventory Pick/Movement"
                 IsHandled := false;
                 OnBeforeCreatePickOrMoveLineFromSalesLoop(WhseActivHeader, SalesHeader, IsHandled, SalesLine);
                 if not IsHandled then
-                    if not NewWhseActivLine.ActivityExists(DATABASE::"Sales Line", "Document Type", "Document No.", "Line No.", 0, 0) then begin
+                    if not NewWhseActivLine.ActivityExists(DATABASE::"Sales Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, 0) then begin
                         NewWhseActivLine.Init();
                         NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
                         NewWhseActivLine."No." := WhseActivHeader."No.";
                         if Location."Bin Mandatory" then
                             NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-                        NewWhseActivLine.SetSource(DATABASE::"Sales Line", "Document Type", "Document No.", "Line No.", 0);
+                        NewWhseActivLine.SetSource(DATABASE::"Sales Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0);
                         NewWhseActivLine."Location Code" := "Location Code";
                         NewWhseActivLine."Bin Code" := "Bin Code";
                         NewWhseActivLine."Item No." := "No.";
@@ -373,7 +376,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
                 SetFilter("Qty. to Ship", '>%1', 0)
             else
                 SetFilter("Return Qty. to Receive", '<%1', 0);
-            OnBeforeFindSalesLine(SalesLine, SalesHeader, WhseActivHeader);
+            OnBeforeFindSalesLine(SalesLine, SalesHeader, WhseActivHeader, WhseRequest);
             exit(Find('-'));
         end;
     end;
@@ -426,8 +429,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
                         OnBeforeNewWhseActivLineInsertFromTransfer(NewWhseActivLine, TransferLine, WhseActivHeader, RemQtyToPickBase);
                         CalcFields("Reserved Quantity Outbnd.");
                         CreatePickOrMoveLine(
-                          NewWhseActivLine, RemQtyToPickBase,
-                          "Outstanding Qty. (Base)", "Reserved Quantity Outbnd." <> 0);
+                          NewWhseActivLine, RemQtyToPickBase, "Outstanding Qty. (Base)", "Reserved Quantity Outbnd." <> 0);
 
                         if TransferHeader."Shipping Advice" = TransferHeader."Shipping Advice"::Complete then begin
                             if RemQtyToPickBase > 0 then begin
@@ -486,14 +488,14 @@ codeunit 7322 "Create Inventory Pick/Movement"
                 if not IsHandled then
                     if not
                        NewWhseActivLine.ActivityExists(
-                         DATABASE::"Prod. Order Component", Status, "Prod. Order No.", "Prod. Order Line No.", "Line No.", 0)
+                            DATABASE::"Prod. Order Component", Status.AsInteger(), "Prod. Order No.", "Prod. Order Line No.", "Line No.", 0)
                     then begin
                         NewWhseActivLine.Init();
                         NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
                         NewWhseActivLine."No." := WhseActivHeader."No.";
                         if Location."Bin Mandatory" then
                             NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-                        NewWhseActivLine.SetSource(DATABASE::"Prod. Order Component", Status, "Prod. Order No.", "Prod. Order Line No.", "Line No.");
+                        NewWhseActivLine.SetSource(DATABASE::"Prod. Order Component", Status.AsInteger(), "Prod. Order No.", "Prod. Order Line No.", "Line No.");
                         NewWhseActivLine."Location Code" := "Location Code";
                         NewWhseActivLine."Bin Code" := "Bin Code";
                         NewWhseActivLine."Item No." := "Item No.";
@@ -510,7 +512,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
                         OnBeforeNewWhseActivLineInsertFromComp(NewWhseActivLine, ProdOrderComp, WhseActivHeader, RemQtyToPickBase);
                         CalcFields("Reserved Quantity");
                         CreatePickOrMoveLine(
-                          NewWhseActivLine, RemQtyToPickBase, RemQtyToPickBase, "Reserved Quantity" <> 0);
+                            NewWhseActivLine, RemQtyToPickBase, RemQtyToPickBase, "Reserved Quantity" <> 0);
                     end;
             until Next = 0;
         end;
@@ -540,14 +542,14 @@ codeunit 7322 "Create Inventory Pick/Movement"
                 OnBeforeCreatePickOrMoveLineFromAssemblyLoop(WhseActivHeader, AsmHeader, IsHandled, AssemblyLine);
                 if not IsHandled then
                     if not
-                       NewWhseActivLine.ActivityExists(DATABASE::"Assembly Line", "Document Type", "Document No.", "Line No.", 0, 0)
+                       NewWhseActivLine.ActivityExists(DATABASE::"Assembly Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, 0)
                     then begin
                         NewWhseActivLine.Init();
                         NewWhseActivLine."Activity Type" := WhseActivHeader.Type;
                         NewWhseActivLine."No." := WhseActivHeader."No.";
                         if Location."Bin Mandatory" then
                             NewWhseActivLine."Action Type" := NewWhseActivLine."Action Type"::Take;
-                        NewWhseActivLine.SetSource(DATABASE::"Assembly Line", "Document Type", "Document No.", "Line No.", 0);
+                        NewWhseActivLine.SetSource(DATABASE::"Assembly Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0);
                         NewWhseActivLine."Location Code" := "Location Code";
                         NewWhseActivLine."Bin Code" := "Bin Code";
                         NewWhseActivLine."Item No." := "No.";
@@ -563,8 +565,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
                           "Quantity to Consume (Base)" - "Qty. Picked (Base)";
                         OnBeforeNewWhseActivLineInsertFromAssembly(NewWhseActivLine, AssemblyLine, WhseActivHeader, RemQtyToPickBase);
                         CalcFields("Reserved Quantity");
-                        CreatePickOrMoveLine(
-                          NewWhseActivLine, RemQtyToPickBase, RemQtyToPickBase, "Reserved Quantity" <> 0);
+                        CreatePickOrMoveLine(NewWhseActivLine, RemQtyToPickBase, RemQtyToPickBase, "Reserved Quantity" <> 0);
                     end;
             until Next = 0;
         end;
@@ -625,6 +626,11 @@ codeunit 7322 "Create Inventory Pick/Movement"
         end;
     end;
 
+    procedure RunCreatePickOrMoveLine(NewWhseActivLine: Record "Warehouse Activity Line"; var RemQtyToPickBase: Decimal; OutstandingQtyBase: Decimal; ReservationExists: Boolean)
+    begin
+        CreatePickOrMoveLine(NewWhseActivLine, RemQtyToPickBase, OutstandingQtyBase, ReservationExists);
+    end;
+
     local procedure CreatePickOrMoveLine(NewWhseActivLine: Record "Warehouse Activity Line"; var RemQtyToPickBase: Decimal; OutstandingQtyBase: Decimal; ReservationExists: Boolean)
     var
         ReservationEntry: Record "Reservation Entry";
@@ -645,13 +651,16 @@ codeunit 7322 "Create Inventory Pick/Movement"
 
         OriginalRemQtyToPickBase := RemQtyToPickBase;
 
-        QtyAvailToPickBase := CalcInvtAvailability(NewWhseActivLine, '', '');
+        QtyAvailToPickBase := CalcInvtAvailability(NewWhseActivLine, WhseItemTrackingSetup);
         if WMSMgt.GetATOSalesLine(
              NewWhseActivLine."Source Type", NewWhseActivLine."Source Subtype", NewWhseActivLine."Source No.",
              NewWhseActivLine."Source Line No.", ATOSalesLine)
         then
             QtyAvailToPickBase += ATOSalesLine.QtyToAsmBaseOnATO;
 
+        OnCreatePickOrMoveLineOnAfterCalcQtyAvailToPickBase(
+            NewWhseActivLine, WhseItemTrackingSetup."Serial No. Required", WhseItemTrackingSetup."Lot No. Required",
+            ReservationExists, RemQtyToPickBase, QtyAvailToPickBase);
         if RemQtyToPickBase > QtyAvailToPickBase then begin
             RemQtyToPickBase := QtyAvailToPickBase;
             CompleteShipment := false;
@@ -666,7 +675,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
                     SetFilterReservEntry(ReservationEntry, NewWhseActivLine);
                     ItemTrackingMgt.SumUpItemTrackingOnlyInventoryOrATO(ReservationEntry, TempHandlingSpecification, true, true);
                 end;
-                if (PickOrMoveAccordingToFEFO(NewWhseActivLine."Location Code", WhseItemTrackingSetup)) or
+                if PickOrMoveAccordingToFEFO(NewWhseActivLine."Location Code", WhseItemTrackingSetup) or
                    PickStrictExpirationPosting(NewWhseActivLine."Item No.", WhseItemTrackingSetup)
                 then begin
                     QtyToTrackBase := RemQtyToPickBase;
@@ -864,10 +873,12 @@ codeunit 7322 "Create Inventory Pick/Movement"
         until RemQtyToPickBase = 0;
     end;
 
-    local procedure CalcInvtAvailability(WhseActivLine: Record "Warehouse Activity Line"; LotNo: Code[50]; SerialNo: Code[50]): Decimal
+    local procedure CalcInvtAvailability(WhseActivLine: Record "Warehouse Activity Line"; WhseItemTrackingSetup: Record "Item Tracking Setup"): Decimal
     var
         Item2: Record Item;
         TempWhseActivLine2: Record "Warehouse Activity Line" temporary;
+        BlockedItemTrackingSetup: Record "Item Tracking Setup";
+        WhseActivLineItemTrackingSetup: Record "Item Tracking Setup";
         WhseAvailMgt: Codeunit "Warehouse Availability Mgt.";
         QtyAssgndtoPick: Decimal;
         LineReservedQty: Decimal;
@@ -875,30 +886,38 @@ codeunit 7322 "Create Inventory Pick/Movement"
         QtyOnDedicatedBins: Decimal;
         QtyBlocked: Decimal;
     begin
-        with WhseActivLine do begin
-            GetItem("Item No.");
-            Item2 := Item;
-            Item2.SetRange("Location Filter", "Location Code");
-            Item2.SetRange("Variant Filter", "Variant Code");
-            if SerialNo <> '' then
-                Item2.SetRange("Serial No. Filter", SerialNo);
-            if LotNo <> '' then
-                Item2.SetRange("Lot No. Filter", LotNo);
-            Item2.CalcFields(Inventory);
-            if not IsBlankInvtMovement then
-                Item2.CalcFields("Reserved Qty. on Inventory");
+        GetItem(WhseActivLine."Item No.");
+        Item2 := Item;
+        Item2.SetRange("Location Filter", WhseActivLine."Location Code");
+        Item2.SetRange("Variant Filter", WhseActivLine."Variant Code");
+        WhseItemTrackingSetup.SetTrackingFilterForItem(Item2);
+        Item2.CalcFields(Inventory);
+        if not IsBlankInvtMovement then
+            Item2.CalcFields("Reserved Qty. on Inventory");
 
-            QtyAssgndtoPick := WhseAvailMgt.CalcQtyAssgndtoPick(Location, "Item No.", "Variant Code", '');
-            if "Activity Type" <> "Activity Type"::"Invt. Movement" then // Invt. Movement from Dedicated Bin is allowed
-                QtyOnDedicatedBins := WhseAvailMgt.CalcQtyOnDedicatedBins("Location Code", "Item No.", "Variant Code", LotNo, SerialNo);
-            QtyBlocked :=
-              WhseAvailMgt.CalcQtyOnBlockedITOrOnBlockedOutbndBins("Location Code", "Item No.", "Variant Code", LotNo, SerialNo, false, false);
-            LineReservedQty :=
-              WhseAvailMgt.CalcLineReservedQtyOnInvt(
-                "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Subline No.", true, LotNo, SerialNo, TempWhseActivLine2);
-            QtyReservedOnPickShip :=
-              WhseAvailMgt.CalcReservQtyOnPicksShips("Location Code", "Item No.", "Variant Code", TempWhseActivLine2);
+        QtyAssgndtoPick := WhseAvailMgt.CalcQtyAssgndtoPick(Location, WhseActivLine."Item No.", WhseActivLine."Variant Code", '');
+
+        if WhseActivLine."Activity Type" <> WhseActivLine."Activity Type"::"Invt. Movement" then begin // Invt. Movement from Dedicated Bin is allowed
+            WhseActivLineItemTrackingSetup.CopyTrackingFromWhseActivityLine(WhseActivLine);
+            QtyOnDedicatedBins :=
+                WhseAvailMgt.CalcQtyOnDedicatedBins(
+                    WhseActivLine."Location Code", WhseActivLine."Item No.", WhseActivLine."Variant Code", WhseActivLineItemTrackingSetup);
         end;
+
+        LineReservedQty :=
+            WhseAvailMgt.CalcLineReservedQtyOnInvt(
+                WhseActivLine."Source Type", WhseActivLine."Source Subtype", WhseActivLine."Source No.",
+                WhseActivLine."Source Line No.", WhseActivLine."Source Subline No.", true, WhseItemTrackingSetup, TempWhseActivLine2);
+
+        QtyReservedOnPickShip :=
+            WhseAvailMgt.CalcReservQtyOnPicksShips(
+                WhseActivLine."Location Code", WhseActivLine."Item No.", WhseActivLine."Variant Code", TempWhseActivLine2);
+
+        BlockedItemTrackingSetup.CopyTrackingFromItemTrackingSetup(WhseItemTrackingSetup);
+        QtyBlocked :=
+            WhseAvailMgt.CalcQtyOnBlockedITOrOnBlockedOutbndBins(
+                WhseActivLine."Location Code", WhseActivLine."Item No.", WhseActivLine."Variant Code", WhseItemTrackingSetup);
+
         exit(
           Item2.Inventory - Abs(Item2."Reserved Qty. on Inventory") - QtyAssgndtoPick - QtyOnDedicatedBins - QtyBlocked +
           LineReservedQty + QtyReservedOnPickShip);
@@ -1057,32 +1076,34 @@ codeunit 7322 "Create Inventory Pick/Movement"
     end;
 
     local procedure UndefinedItemTrkg(var QtyToTrackBase: Decimal): Boolean
+    var
+        DummyItemTrackingSetup: Record "Item Tracking Setup";
     begin
-        QtyToTrackBase := QtyToTrackBase + ItemTrackedQuantity('', '');
+        QtyToTrackBase := QtyToTrackBase + ItemTrackedQuantity(DummyItemTrackingSetup);
 
         exit(QtyToTrackBase > 0);
     end;
 
-    local procedure ItemTrackedQuantity(LotNo: Code[50]; SerialNo: Code[50]): Decimal
+    local procedure ItemTrackedQuantity(WhseItemTrackingSetup: Record "Item Tracking Setup"): Decimal
     begin
         with TempHandlingSpecification do begin
-            Reset;
-            if (LotNo = '') and (SerialNo = '') then
-                if IsEmpty then
+            Reset();
+            if not WhseItemTrackingSetup.TrackingExists() then
+                if IsEmpty() then
                     exit(0);
 
-            if SerialNo <> '' then begin
+            if WhseItemTrackingSetup."Serial No." <> '' then begin
                 SetCurrentKey("Lot No.", "Serial No.");
-                SetRange("Serial No.", SerialNo);
-                if IsEmpty then
+                SetRange("Serial No.", WhseItemTrackingSetup."Serial No.");
+                if IsEmpty() then
                     exit(0);
 
                 exit(1);
             end;
 
-            if LotNo <> '' then begin
+            if WhseItemTrackingSetup."Lot No." <> '' then begin
                 SetCurrentKey("Lot No.", "Serial No.");
-                SetRange("Lot No.", LotNo);
+                SetRange("Lot No.", WhseItemTrackingSetup."Lot No.");
                 if IsEmpty then
                     exit(0);
             end;
@@ -1090,8 +1111,8 @@ codeunit 7322 "Create Inventory Pick/Movement"
             SetCurrentKey(
               "Source ID", "Source Type", "Source Subtype", "Source Batch Name",
               "Source Prod. Order Line", "Source Ref. No.");
-            if LotNo <> '' then
-                SetRange("Lot No.", LotNo);
+            if WhseItemTrackingSetup."Lot No." <> '' then
+                SetRange("Lot No.", WhseItemTrackingSetup."Lot No.");
             CalcSums("Qty. to Handle (Base)");
             exit("Qty. to Handle (Base)");
         end;
@@ -1100,6 +1121,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
     local procedure CreateTempHandlingSpec(WhseActivLine: Record "Warehouse Activity Line"; TotalQtyToPickBase: Decimal)
     var
         EntrySummary: Record "Entry Summary";
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
         WhseItemTrackingFEFO: Codeunit "Whse. Item Tracking FEFO";
         TotalAvailQtyToPickBase: Decimal;
         RemQtyToPickBase: Decimal;
@@ -1123,16 +1145,16 @@ codeunit 7322 "Create Inventory Pick/Movement"
         if WhseItemTrackingFEFO.FindFirstEntrySummaryFEFO(EntrySummary) then begin
             InitTempHandlingSpec;
             RemQtyToPickBase := TotalQtyToPickBase;
-
+            WhseItemTrackingSetup.CopyTrackingFromEntrySummary(EntrySummary);
             repeat
                 if EntrySummary."Expiration Date" <> 0D then begin
-                    QtyTracked := ItemTrackedQuantity(EntrySummary."Lot No.", EntrySummary."Serial No.");
+                    QtyTracked := ItemTrackedQuantity(WhseItemTrackingSetup);
                     if not ((EntrySummary."Serial No." <> '') and (QtyTracked > 0)) then begin
                         if Location."Bin Mandatory" then
                             TotalAvailQtyToPickBase :=
-                              CalcQtyAvailToPickOnBins(WhseActivLine, EntrySummary."Lot No.", EntrySummary."Serial No.", RemQtyToPickBase)
+                              CalcQtyAvailToPickOnBins(WhseActivLine, WhseItemTrackingSetup, RemQtyToPickBase)
                         else
-                            TotalAvailQtyToPickBase := CalcInvtAvailability(WhseActivLine, EntrySummary."Lot No.", EntrySummary."Serial No.");
+                            TotalAvailQtyToPickBase := CalcInvtAvailability(WhseActivLine, WhseItemTrackingSetup);
 
                         TotalAvailQtyToPickBase := TotalAvailQtyToPickBase - QtyTracked;
                         QtyToPickBase := 0;
@@ -1205,8 +1227,9 @@ codeunit 7322 "Create Inventory Pick/Movement"
         NewWhseActivLine: Record "Warehouse Activity Line";
         RemQtyToPickBase: Decimal;
     begin
-        if not Confirm(Text004, false) then
-            exit;
+        if not HideDialog then
+            if not Confirm(Text004, false) then
+                exit;
 
         IsInvtMovement := true;
         IsBlankInvtMovement := true;
@@ -1267,9 +1290,13 @@ codeunit 7322 "Create Inventory Pick/Movement"
 
         if DeleteHandledInternalMovementLines(InternalMovementHeader."No.") then begin
             InternalMovementHeader.Delete(true);
-            Message(ActivityCreatedMsg, WhseActivHeader.Type, WhseActivHeader."No.");
+            if not HideDialog then
+                Message(ActivityCreatedMsg, WhseActivHeader.Type, WhseActivHeader."No.");
         end else
-            Message(TrackingNotFullyAppliedMsg, WhseActivHeader.Type, WhseActivHeader."No.");
+            if not HideDialog then
+                Message(TrackingNotFullyAppliedMsg, WhseActivHeader.Type, WhseActivHeader."No.");
+
+        OnAfterCreateInvtMvntWithoutSource(WhseActivHeader, InternalMovementHeader);
     end;
 
     local procedure DeleteHandledInternalMovementLines(InternalMovementHeaderNo: Code[20]): Boolean
@@ -1417,7 +1444,8 @@ codeunit 7322 "Create Inventory Pick/Movement"
             WhseActivHeader.Insert(true);
             UpdateWhseActivHeader(WhseRequest);
             NextLineNo := 10000;
-            Commit();
+            if not SuppressCommit then
+                Commit();
         end;
     end;
 
@@ -1441,7 +1469,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
         NewWhseActivLine."Qty. to Handle" := 0;
         NewWhseActivLine."Qty. to Handle (Base)" := 0;
         RemQtyToPickBase := RemQtyToPickBase - QtyToPickBase;
-        OnBeforeNewWhseActivLineInsert(NewWhseActivLine);
+        OnBeforeNewWhseActivLineInsert(NewWhseActivLine, WhseActivHeader);
         NewWhseActivLine.Insert();
 
         if Location."Bin Mandatory" and IsInvtMovement then begin
@@ -1553,7 +1581,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
         exit(b);
     end;
 
-    local procedure CalcQtyAvailToPickOnBins(WhseActivLine: Record "Warehouse Activity Line"; LotNo: Code[50]; SerialNo: Code[50]; RemQtyToPickBase: Decimal): Decimal
+    local procedure CalcQtyAvailToPickOnBins(WhseActivLine: Record "Warehouse Activity Line"; WhseItemTrackingSetup: Record "Item Tracking Setup"; RemQtyToPickBase: Decimal): Decimal
     var
         BinContent: Record "Bin Content";
         TotalAvailQtyToPickBase: Decimal;
@@ -1564,8 +1592,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
             SetRange("Location Code", WhseActivLine."Location Code");
             SetRange("Item No.", WhseActivLine."Item No.");
             SetRange("Variant Code", WhseActivLine."Variant Code");
-            SetRange("Serial No. Filter", SerialNo);
-            SetRange("Lot No. Filter", LotNo);
+            SetTrackingFilterFromWhseItemTrackingSetup(WhseItemTrackingSetup);
             if Find('-') then
                 repeat
                     TotalAvailQtyToPickBase += CalcQtyAvailToPick(0);
@@ -1587,6 +1614,11 @@ codeunit 7322 "Create Inventory Pick/Movement"
         end;
     end;
 
+    procedure SetSuppressCommit(NewSuppressCommit: Boolean)
+    begin
+        SuppressCommit := NewSuppressCommit;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterAutoCreatePickOrMove(var WarehouseRequest: Record "Warehouse Request"; LineCreated: Boolean; var WarehouseActivityHeader: Record "Warehouse Activity Header")
     begin
@@ -1594,6 +1626,11 @@ codeunit 7322 "Create Inventory Pick/Movement"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateInventoryPickMovement(var WarehouseRequest: Record "Warehouse Request"; LineCreated: Boolean; var WarehouseActivityHeader: Record "Warehouse Activity Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateInvtMvntWithoutSource(WhseActivHeader: Record "Warehouse Activity Header"; var InternalMovementHeader: Record "Internal Movement Header")
     begin
     end;
 
@@ -1663,7 +1700,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeNewWhseActivLineInsert(var WarehouseActivityLine: Record "Warehouse Activity Line")
+    local procedure OnBeforeNewWhseActivLineInsert(var WarehouseActivityLine: Record "Warehouse Activity Line"; WarehouseActivityHeader: Record "Warehouse Activity Header")
     begin
     end;
 
@@ -1698,7 +1735,7 @@ codeunit 7322 "Create Inventory Pick/Movement"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFindSalesLine(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; WarehouseActivityHeader: Record "Warehouse Activity Header")
+    local procedure OnBeforeFindSalesLine(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; WarehouseActivityHeader: Record "Warehouse Activity Header"; WarehouseRequest: Record "Warehouse Request")
     begin
     end;
 
@@ -1752,6 +1789,11 @@ codeunit 7322 "Create Inventory Pick/Movement"
     begin
     end;
 
+    [IntegrationEvent(true, false)]
+    local procedure OnCreatePickOrMoveLineOnAfterCalcQtyAvailToPickBase(var WarehouseActivityLine: Record "Warehouse Activity Line"; SNRequired: Boolean; LNRequired: Boolean; ReservationExists: Boolean; var RemQtyToPickBase: Decimal; var QtyAvailToPickBase: Decimal)
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnCheckSourceDocForWhseRequest(var WarehouseRequest: Record "Warehouse Request"; SourceDocRecRef: RecordRef; WhseActivHeader: Record "Warehouse Activity Header"; CheckLineExist: Boolean; var Result: Boolean; var IsHandled: Boolean)
     begin
@@ -1789,6 +1831,11 @@ codeunit 7322 "Create Inventory Pick/Movement"
 
     [IntegrationEvent(false, false)]
     local procedure OnGetSourceDocHeaderFromWhseRequest(var WarehouseRequest: Record "Warehouse Request"; var SourceDocRecRef: RecordRef; var PostingDate: Date; VendorDocNo: Code[35])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetWhseRequestOnBeforeSourceDocumentsRun(var WarehouseRequest: Record "Warehouse Request"; var WarehouseActivityHeader: Record "Warehouse Activity Header");
     begin
     end;
 

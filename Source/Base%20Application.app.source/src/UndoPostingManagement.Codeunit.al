@@ -28,12 +28,9 @@ codeunit 5817 "Undo Posting Management"
         SalesLine: Record "Sales Line";
     begin
         with SalesShptLine do
-            TestAllTransactions(DATABASE::"Sales Shipment Line",
-              "Document No.", "Line No.",
-              DATABASE::"Sales Line",
-              SalesLine."Document Type"::Order,
-              "Order No.",
-              "Order Line No.");
+            TestAllTransactions(
+                DATABASE::"Sales Shipment Line", "Document No.", "Line No.",
+                DATABASE::"Sales Line", SalesLine."Document Type"::Order.AsInteger(), "Order No.", "Order Line No.");
     end;
 
     procedure TestServShptLine(ServShptLine: Record "Service Shipment Line")
@@ -41,12 +38,9 @@ codeunit 5817 "Undo Posting Management"
         ServLine: Record "Service Line";
     begin
         with ServShptLine do
-            TestAllTransactions(DATABASE::"Service Shipment Line",
-              "Document No.", "Line No.",
-              DATABASE::"Service Line",
-              ServLine."Document Type"::Order,
-              "Order No.",
-              "Order Line No.");
+            TestAllTransactions(
+                DATABASE::"Service Shipment Line", "Document No.", "Line No.",
+                DATABASE::"Service Line", ServLine."Document Type"::Order.AsInteger(), "Order No.", "Order Line No.");
     end;
 
     procedure TestPurchRcptLine(PurchRcptLine: Record "Purch. Rcpt. Line")
@@ -54,12 +48,9 @@ codeunit 5817 "Undo Posting Management"
         PurchLine: Record "Purchase Line";
     begin
         with PurchRcptLine do
-            TestAllTransactions(DATABASE::"Purch. Rcpt. Line",
-              "Document No.", "Line No.",
-              DATABASE::"Purchase Line",
-              PurchLine."Document Type"::Order,
-              "Order No.",
-              "Order Line No.");
+            TestAllTransactions(
+                DATABASE::"Purch. Rcpt. Line", "Document No.", "Line No.",
+                DATABASE::"Purchase Line", PurchLine."Document Type"::Order.AsInteger(), "Order No.", "Order Line No.");
     end;
 
     procedure TestReturnShptLine(ReturnShptLine: Record "Return Shipment Line")
@@ -67,12 +58,9 @@ codeunit 5817 "Undo Posting Management"
         PurchLine: Record "Purchase Line";
     begin
         with ReturnShptLine do
-            TestAllTransactions(DATABASE::"Return Shipment Line",
-              "Document No.", "Line No.",
-              DATABASE::"Purchase Line",
-              PurchLine."Document Type"::"Return Order",
-              "Return Order No.",
-              "Return Order Line No.");
+            TestAllTransactions(
+                DATABASE::"Return Shipment Line", "Document No.", "Line No.",
+                DATABASE::"Purchase Line", PurchLine."Document Type"::"Return Order".AsInteger(), "Return Order No.", "Return Order Line No.");
     end;
 
     procedure TestReturnRcptLine(ReturnRcptLine: Record "Return Receipt Line")
@@ -80,12 +68,9 @@ codeunit 5817 "Undo Posting Management"
         SalesLine: Record "Sales Line";
     begin
         with ReturnRcptLine do
-            TestAllTransactions(DATABASE::"Return Receipt Line",
-              "Document No.", "Line No.",
-              DATABASE::"Sales Line",
-              SalesLine."Document Type"::"Return Order",
-              "Return Order No.",
-              "Return Order Line No.");
+            TestAllTransactions(
+                DATABASE::"Return Receipt Line", "Document No.", "Line No.",
+                DATABASE::"Sales Line", SalesLine."Document Type"::"Return Order".AsInteger(), "Return Order No.", "Return Order Line No.");
     end;
 
     procedure TestAsmHeader(PostedAsmHeader: Record "Posted Assembly Header")
@@ -93,12 +78,9 @@ codeunit 5817 "Undo Posting Management"
         AsmHeader: Record "Assembly Header";
     begin
         with PostedAsmHeader do
-            TestAllTransactions(DATABASE::"Posted Assembly Header",
-              "No.", 0,
-              DATABASE::"Assembly Header",
-              AsmHeader."Document Type"::Order,
-              "Order No.",
-              0);
+            TestAllTransactions(
+                DATABASE::"Posted Assembly Header", "No.", 0,
+                DATABASE::"Assembly Header", AsmHeader."Document Type"::Order.AsInteger(), "Order No.", 0);
     end;
 
     procedure TestAsmLine(PostedAsmLine: Record "Posted Assembly Line")
@@ -106,12 +88,14 @@ codeunit 5817 "Undo Posting Management"
         AsmLine: Record "Assembly Line";
     begin
         with PostedAsmLine do
-            TestAllTransactions(DATABASE::"Posted Assembly Line",
-              "Document No.", "Line No.",
-              DATABASE::"Assembly Line",
-              AsmLine."Document Type"::Order,
-              "Order No.",
-              "Order Line No.");
+            TestAllTransactions(
+                DATABASE::"Posted Assembly Line", "Document No.", "Line No.",
+                DATABASE::"Assembly Line", AsmLine."Document Type"::Order.AsInteger(), "Order No.", "Order Line No.");
+    end;
+
+    procedure RunTestAllTransactions(UndoType: Integer; UndoID: Code[20]; UndoLineNo: Integer; SourceType: Integer; SourceSubtype: Integer; SourceID: Code[20]; SourceRefNo: Integer)
+    begin
+        TestAllTransactions(UndoType, UndoID, UndoLineNo, SourceType, SourceSubtype, SourceID, SourceRefNo);
     end;
 
     local procedure TestAllTransactions(UndoType: Integer; UndoID: Code[20]; UndoLineNo: Integer; SourceType: Integer; SourceSubtype: Integer; SourceID: Code[20]; SourceRefNo: Integer)
@@ -343,6 +327,7 @@ codeunit 5817 "Undo Posting Management"
     local procedure TestPostedWhseShipmentLine(UndoLineNo: Integer; SourceType: Integer; SourceSubtype: Integer; SourceID: Code[20]; SourceRefNo: Integer)
     var
         PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+        WhseManagement: Codeunit "Whse. Management";
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -351,7 +336,7 @@ codeunit 5817 "Undo Posting Management"
             exit;
 
         with PostedWhseShipmentLine do begin
-            SetSourceFilter(SourceType, SourceSubtype, SourceID, SourceRefNo, true);
+            WhseManagement.SetSourceFilterForPostedWhseShptLine(PostedWhseShipmentLine, SourceType, SourceSubtype, SourceID, SourceRefNo, true);
             if not IsEmpty then
                 if not Confirm(Text007, true, UndoLineNo) then
                     Error('');
@@ -824,26 +809,35 @@ codeunit 5817 "Undo Posting Management"
                 until Next = 0;
                 ReservEngineMgt.UpdateOrderTracking(TempReservEntry);
             end;
+        OnAfterRevertPostedItemTracking(TempReservEntry);
     end;
 
     procedure PostItemJnlLine(var ItemJnlLine: Record "Item Journal Line")
     var
         ItemJnlLine2: Record "Item Journal Line";
         PostJobConsumptionBeforePurch: Boolean;
+        IsHandled: Boolean;
     begin
         Clear(ItemJnlLine2);
         ItemJnlLine2 := ItemJnlLine;
 
-        if ItemJnlLine2."Job No." <> '' then
-            PostJobConsumptionBeforePurch := PostItemJnlLineForJob(ItemJnlLine, ItemJnlLine2);
+        if ItemJnlLine2."Job No." <> '' then begin
+            IsHandled := false;
+            OnPostItemJnlLineOnBeforePostItemJnlLineForJob(ItemJnlLine2, IsHandled);
+            if not IsHandled then
+                PostJobConsumptionBeforePurch := PostItemJnlLineForJob(ItemJnlLine, ItemJnlLine2);
+        end;
 
         ItemJnlPostLine.Run(ItemJnlLine);
 
-        if ItemJnlLine2."Job No." <> '' then
-            if not PostJobConsumptionBeforePurch then begin
-                SetItemJnlLineAppliesToEntry(ItemJnlLine2, ItemJnlLine."Item Shpt. Entry No.");
-                ItemJnlPostLine.Run(ItemJnlLine2);
-            end;
+        IsHandled := false;
+        OnPostItemJnlLineOnBeforePostJobConsumption(ItemJnlLine2, IsHandled);
+        if not IsHandled then
+            if ItemJnlLine2."Job No." <> '' then
+                if not PostJobConsumptionBeforePurch then begin
+                    SetItemJnlLineAppliesToEntry(ItemJnlLine2, ItemJnlLine."Item Shpt. Entry No.");
+                    ItemJnlPostLine.Run(ItemJnlLine2);
+                end;
     end;
 
     local procedure PostItemJnlLineForJob(var ItemJnlLine: Record "Item Journal Line"; var ItemJnlLine2: Record "Item Journal Line"): Boolean
@@ -959,6 +953,11 @@ codeunit 5817 "Undo Posting Management"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterRevertPostedItemTracking(var TempReservEntry: Record "Reservation Entry" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateSalesLine(var SalesLine: Record "Sales Line")
     begin
     end;
@@ -1055,6 +1054,16 @@ codeunit 5817 "Undo Posting Management"
 
     [IntegrationEvent(false, false)]
     local procedure OnUpdateSalesLineOnBeforeInitOustanding(var SalesLine: Record "Sales Line"; var UndoQty: Decimal; var UndoQtyBase: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostItemJnlLineOnBeforePostJobConsumption(var ItemJnlLine2: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostItemJnlLineOnBeforePostItemJnlLineForJob(var ItemJnlLine2: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
     end;
 }

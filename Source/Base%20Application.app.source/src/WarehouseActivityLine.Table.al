@@ -53,13 +53,11 @@ table 5767 "Warehouse Activity Line"
             Caption = 'Source Subline No.';
             Editable = false;
         }
-        field(9; "Source Document"; Option)
+        field(9; "Source Document"; Enum "Warehouse Activity Source Document")
         {
             BlankZero = true;
             Caption = 'Source Document';
             Editable = false;
-            OptionCaption = ' ,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,,,,,,Service Order,,Assembly Consumption,Assembly Order';
-            OptionMembers = " ","Sales Order",,,"Sales Return Order","Purchase Order",,,"Purchase Return Order","Inbound Transfer","Outbound Transfer","Prod. Consumption","Prod. Output",,,,,,"Service Order",,"Assembly Consumption","Assembly Order";
         }
         field(11; "Location Code"; Code[10])
         {
@@ -258,7 +256,7 @@ table 5767 "Warehouse Activity Line"
                 if ("Activity Type" in ["Activity Type"::Pick, "Activity Type"::"Invt. Pick"]) and
                    ("Action Type" <> "Action Type"::Place) and ("Lot No." <> '') and (CurrFieldNo <> 0)
                 then
-                    CheckReservedItemTrkg(1, "Lot No.");
+                    CheckReservedItemTrkg(ItemTrackingType::"Lot No.", "Lot No.");
 
                 if ("Qty. to Handle" = 0) and RegisteredWhseActLineIsEmpty then
                     UpdateReservation(Rec, false)
@@ -363,7 +361,7 @@ table 5767 "Warehouse Activity Line"
                 LookUpBinContent: Boolean;
             begin
                 LookUpBinContent := ("Activity Type" <= "Activity Type"::Movement) or ("Action Type" <> "Action Type"::Place);
-                LookUpTrackingSummary(Rec, LookUpBinContent, -1, 0);
+                LookUpTrackingSummary(Rec, LookUpBinContent, -1, ItemTrackingType::"Serial No.");
             end;
 
             trigger OnValidate()
@@ -375,7 +373,7 @@ table 5767 "Warehouse Activity Line"
                     TestField("Qty. per Unit of Measure", 1);
 
                     if "Activity Type" in ["Activity Type"::Pick, "Activity Type"::"Invt. Pick"] then
-                        CheckReservedItemTrkg(0, "Serial No.");
+                        CheckReservedItemTrkg(ItemTrackingType::"Serial No.", "Serial No.");
 
                     CheckSNSpecificationExists;
 
@@ -397,7 +395,7 @@ table 5767 "Warehouse Activity Line"
                 LookUpBinContent: Boolean;
             begin
                 LookUpBinContent := ("Activity Type" <= "Activity Type"::Movement) or ("Action Type" <> "Action Type"::Place);
-                LookUpTrackingSummary(Rec, LookUpBinContent, -1, 1);
+                LookUpTrackingSummary(Rec, LookUpBinContent, -1, ItemTrackingType::"Lot No.");
             end;
 
             trigger OnValidate()
@@ -406,7 +404,7 @@ table 5767 "Warehouse Activity Line"
                     ItemTrackingMgt.CheckWhseItemTrkgSetup("Item No.");
 
                     if "Activity Type" in ["Activity Type"::Pick, "Activity Type"::"Invt. Pick"] then
-                        CheckReservedItemTrkg(1, "Lot No.");
+                        CheckReservedItemTrkg(ItemTrackingType::"Lot No.", "Lot No.");
                 end;
 
                 if "Lot No." <> xRec."Lot No." then
@@ -445,7 +443,7 @@ table 5767 "Warehouse Activity Line"
         }
         field(6504; "Serial No. Blocked"; Boolean)
         {
-            CalcFormula = Lookup ("Serial No. Information".Blocked WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup("Serial No. Information".Blocked WHERE("Item No." = FIELD("Item No."),
                                                                          "Variant Code" = FIELD("Variant Code"),
                                                                          "Serial No." = FIELD("Serial No.")));
             Caption = 'Serial No. Blocked';
@@ -454,7 +452,7 @@ table 5767 "Warehouse Activity Line"
         }
         field(6505; "Lot No. Blocked"; Boolean)
         {
-            CalcFormula = Lookup ("Lot No. Information".Blocked WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup("Lot No. Information".Blocked WHERE("Item No." = FIELD("Item No."),
                                                                       "Variant Code" = FIELD("Variant Code"),
                                                                       "Lot No." = FIELD("Lot No.")));
             Caption = 'Lot No. Blocked';
@@ -472,12 +470,15 @@ table 5767 "Warehouse Activity Line"
 
             trigger OnLookup()
             var
+                WhseItemTrackingSetup: Record "Item Tracking Setup";
                 BinCode: Code[20];
             begin
-                if "Action Type" = "Action Type"::Take then
+                if "Action Type" = "Action Type"::Take then begin
+                    WhseItemTrackingSetup.CopyTrackingFromWhseActivityLine(Rec);
                     BinCode :=
-                        WMSMgt.BinContentLookUp("Location Code", "Item No.", "Variant Code", "Zone Code", "Lot No.", "Serial No.", "Bin Code")
-                else
+                        WMSMgt.BinContentLookUp(
+                            "Location Code", "Item No.", "Variant Code", "Zone Code", WhseItemTrackingSetup, "Bin Code")
+                end else
                     BinCode := WMSMgt.BinLookUp("Location Code", "Item No.", "Variant Code", "Zone Code");
 
                 if BinCode <> '' then begin
@@ -490,6 +491,7 @@ table 5767 "Warehouse Activity Line"
             var
                 BinContent: Record "Bin Content";
                 BinType: Record "Bin Type";
+                WhseItemTrackingLine: Record "Whse. Item Tracking Line";
                 QtyAvailBase: Decimal;
                 AvailableQtyBase: Decimal;
                 UOMCode: Code[10];
@@ -531,9 +533,10 @@ table 5767 "Warehouse Activity Line"
                                         QtyAvailBase := BinContent.CalcQtyAvailToTake(0);
                                     if Location."Directed Put-away and Pick" then begin
                                         CreatePick.SetCrossDock(Bin."Cross-Dock Bin");
+                                        WhseItemTrackingLine.CopyTrackingFromWhseActivityLine(Rec);
                                         AvailableQtyBase :=
                                           CreatePick.CalcTotalAvailQtyToPick(
-                                            "Location Code", "Item No.", "Variant Code", "Lot No.", "Serial No.",
+                                            "Location Code", "Item No.", "Variant Code", WhseItemTrackingLine,
                                             "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Subline No.", 0, false);
                                         AvailableQtyBase += "Qty. Outstanding (Base)";
                                         if AvailableQtyBase < 0 then
@@ -822,6 +825,7 @@ table 5767 "Warehouse Activity Line"
         WMSMgt: Codeunit "WMS Management";
         CreatePick: Codeunit "Create Pick";
         UOMMgt: Codeunit "Unit of Measure Management";
+        ItemTrackingType: Enum "Item Tracking Type";
         Text007: Label 'You must not split breakbulk lines.';
         Text008: Label 'Quantity available to pick is not enough to fill in all the lines.';
         Text009: Label 'If you delete the %1\you must recreate related Warehouse Worksheet Lines manually.\\Do you want to delete the %1?';
@@ -1097,7 +1101,14 @@ table 5767 "Warehouse Activity Line"
     end;
 
     local procedure CheckBin()
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckBin(Bin, IsHandled);
+        if IsHandled then
+            exit;
+
         GetLocation("Location Code");
         Location.TestField("Directed Put-away and Pick");
         if Location."Adjustment Bin Code" <> '' then
@@ -1137,15 +1148,8 @@ table 5767 "Warehouse Activity Line"
     begin
         OnBeforeSplitLines(WhseActivLine);
 
-        WhseActivLine.TestField("Qty. to Handle");
-        if WhseActivLine."Activity Type" = WhseActivLine."Activity Type"::"Put-away" then begin
-            if WhseActivLine."Breakbulk No." <> 0 then
-                Error(Text007);
-            WhseActivLine.TestField("Action Type", WhseActivLine."Action Type"::Place);
-        end;
-        if WhseActivLine."Qty. to Handle" = WhseActivLine."Qty. Outstanding" then
-            WhseActivLine.FieldError(
-              "Qty. to Handle", StrSubstNo(Text003, WhseActivLine.FieldCaption("Qty. Outstanding")));
+        CheckSplitLine(WhseActivLine);
+
         NewWhseActivLine := WhseActivLine;
         NewWhseActivLine.SetRange("No.", WhseActivLine."No.");
         if NewWhseActivLine.Find('>') then
@@ -1206,6 +1210,25 @@ table 5767 "Warehouse Activity Line"
         WhseActivLine.Modify();
 
         OnAfterSplitLines(WhseActivLine, NewWhseActivLine);
+    end;
+
+    local procedure CheckSplitLine(WhseActivLine: Record "Warehouse Activity Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckLine(WhseActivLine, IsHandled);
+        if not IsHandled then begin
+            WhseActivLine.TestField("Qty. to Handle");
+            if WhseActivLine."Activity Type" = WhseActivLine."Activity Type"::"Put-away" then begin
+                if WhseActivLine."Breakbulk No." <> 0 then
+                    Error(Text007);
+                WhseActivLine.TestField("Action Type", WhseActivLine."Action Type"::Place);
+            end;
+            if WhseActivLine."Qty. to Handle" = WhseActivLine."Qty. Outstanding" then
+                WhseActivLine.FieldError(
+                "Qty. to Handle", StrSubstNo(Text003, WhseActivLine.FieldCaption("Qty. Outstanding")));
+        end;
     end;
 
     procedure UpdateBreakbulkQtytoHandle()
@@ -1359,7 +1382,14 @@ table 5767 "Warehouse Activity Line"
     end;
 
     procedure ChangeUOMCode(var WhseActivLine: Record "Warehouse Activity Line"; var WhseActivLine2: Record "Warehouse Activity Line")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeChangeUOMCode(WhseActivLine, WhseActivLine2, IsHandled);
+        if IsHandled then
+            exit;
+
         if "Breakbulk No." = 0 then
             if (Quantity <> "Qty. to Handle") or ("Qty. Handled" <> 0) then
                 CreateNewUOMLine("Action Type", WhseActivLine, WhseActivLine2)
@@ -1487,15 +1517,14 @@ table 5767 "Warehouse Activity Line"
                 repeat
                     ItemTrackingMgt.CalcWhseItemTrkgLine(WhseItemTrkgLine);
                     UpdateReservation(WhseActivLine, true);
-                    if WhseActivLine."Whse. Document Type" in
-                       [WhseActivLine."Whse. Document Type"::Production, WhseActivLine."Whse. Document Type"::Assembly]
+                    if (WhseActivLine."Whse. Document Type" in
+                        [WhseActivLine."Whse. Document Type"::Production, WhseActivLine."Whse. Document Type"::Assembly]) and
+                       not WhseActivLine."Assemble to Order"
                     then
                         if WhseItemTrkgLine."Quantity Handled (Base)" = 0 then
                             WhseItemTrkgLine.Delete
                         else begin
-                            WhseItemTrkgLine."Quantity (Base)" := WhseItemTrkgLine."Quantity Handled (Base)";
-                            WhseItemTrkgLine."Qty. to Handle (Base)" := 0;
-                            WhseItemTrkgLine."Qty. to Handle" := 0;
+                            WhseItemTrkgLine.Validate("Quantity (Base)", WhseItemTrkgLine."Quantity Handled (Base)");
                             WhseItemTrkgLine.Modify();
                         end
                     else
@@ -1513,41 +1542,41 @@ table 5767 "Warehouse Activity Line"
     var
         TempTrackingSpecification: Record "Tracking Specification" temporary;
     begin
-        with WhseActivLine do begin
-            InitTrackingSpecFromWhseActivLine(TempTrackingSpecification, WhseActivLine);
-            TempTrackingSpecification."Quantity (Base)" := "Qty. Outstanding (Base)";
-            TempTrackingSpecification."Qty. to Handle" := "Qty. Outstanding";
-            TempTrackingSpecification."Qty. to Handle (Base)" := "Qty. Outstanding (Base)";
-            TempTrackingSpecification."Qty. to Invoice" := 0;
-            TempTrackingSpecification."Qty. to Invoice (Base)" := 0;
-            TempTrackingSpecification."Quantity Handled (Base)" := 0;
-            TempTrackingSpecification."Quantity Invoiced (Base)" := 0;
+        InitTrackingSpecFromWhseActivLine(TempTrackingSpecification, WhseActivLine);
+        TempTrackingSpecification."Quantity (Base)" := WhseActivLine."Qty. Outstanding (Base)";
+        TempTrackingSpecification."Qty. to Handle" := WhseActivLine."Qty. Outstanding";
+        TempTrackingSpecification."Qty. to Handle (Base)" := WhseActivLine."Qty. Outstanding (Base)";
+        TempTrackingSpecification."Qty. to Invoice" := 0;
+        TempTrackingSpecification."Qty. to Invoice (Base)" := 0;
+        TempTrackingSpecification."Quantity Handled (Base)" := 0;
+        TempTrackingSpecification."Quantity Invoiced (Base)" := 0;
 
-            GetItem;
-            if not ItemTrackingDataCollection.CurrentDataSetMatches("Item No.", "Variant Code", "Location Code") then
-                Clear(ItemTrackingDataCollection);
-            OnLookUpTrackingSummaryOnAfterCheckDataSet(WhseActivLine, Item, TempTrackingSpecification);
-            ItemTrackingDataCollection.SetCurrentBinAndItemTrkgCode("Bin Code", ItemTrackingCode);
-            ItemTrackingDataCollection.AssistEditTrackingNo(
-              TempTrackingSpecification, SearchForSupply, SignFactor, TrackingType, "Qty. Outstanding");
+        GetItem();
+        if not ItemTrackingDataCollection.CurrentDataSetMatches(
+            WhseActivLine."Item No.", WhseActivLine."Variant Code", WhseActivLine."Location Code")
+        then
+            Clear(ItemTrackingDataCollection);
+        OnLookUpTrackingSummaryOnAfterCheckDataSet(WhseActivLine, Item, TempTrackingSpecification);
+        ItemTrackingDataCollection.SetCurrentBinAndItemTrkgCode(WhseActivLine."Bin Code", ItemTrackingCode);
+        ItemTrackingDataCollection.AssistEditTrackingNo(
+            TempTrackingSpecification, SearchForSupply, SignFactor, TrackingType, WhseActivLine."Qty. Outstanding");
 
-            OnLookUpTrackingSummaryOnAfterAssistEditTrackingNo(WhseActivLine, TempTrackingSpecification, TrackingType);
+        OnLookUpTrackingSummaryOnAfterAssistEditTrackingNo(WhseActivLine, TempTrackingSpecification, TrackingType);
 
-            case TrackingType of
-                TrackingType::"Serial No.":
-                    if TempTrackingSpecification."Serial No." <> '' then begin
-                        Validate("Serial No.", TempTrackingSpecification."Serial No.");
-                        Validate("Lot No.", TempTrackingSpecification."Lot No.");
-                        Validate("Expiration Date", TempTrackingSpecification."Expiration Date");
-                        Modify;
-                    end;
-                TrackingType::"Lot No.":
-                    if TempTrackingSpecification."Lot No." <> '' then begin
-                        Validate("Lot No.", TempTrackingSpecification."Lot No.");
-                        Validate("Expiration Date", TempTrackingSpecification."Expiration Date");
-                        Modify;
-                    end;
-            end;
+        case TrackingType of
+            TrackingType::"Serial No.":
+                if TempTrackingSpecification."Serial No." <> '' then begin
+                    WhseActivLine.Validate("Serial No.", TempTrackingSpecification."Serial No.");
+                    WhseActivLine.Validate("Lot No.", TempTrackingSpecification."Lot No.");
+                    WhseActivLine.Validate("Expiration Date", TempTrackingSpecification."Expiration Date");
+                    WhseActivLine.Modify();
+                end;
+            TrackingType::"Lot No.":
+                if TempTrackingSpecification."Lot No." <> '' then begin
+                    WhseActivLine.Validate("Lot No.", TempTrackingSpecification."Lot No.");
+                    WhseActivLine.Validate("Expiration Date", TempTrackingSpecification."Expiration Date");
+                    WhseActivLine.Modify();
+                end;
         end;
 
         OnAfterLookupTrackingSummary(WhseActivLine, TempTrackingSpecification, TrackingType);
@@ -1559,6 +1588,7 @@ table 5767 "Warehouse Activity Line"
         ReservEntry: Record "Reservation Entry";
         ReservEntry2: Record "Reservation Entry";
         TempWhseActivLine: Record "Warehouse Activity Line" temporary;
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
         WhseAvailMgt: Codeunit "Warehouse Availability Mgt.";
         LineReservedQty: Decimal;
         AvailQtyFromOtherResvLines: Decimal;
@@ -1597,10 +1627,10 @@ table 5767 "Warehouse Activity Line"
                     Item.SetRange("Variant Filter", "Variant Code");
                     Item.SetRange("Lot No. Filter", ItemTrkgCode);
                     Item.CalcFields(Inventory, "Reserved Qty. on Inventory");
+                    WhseItemTrackingSetup."Lot No." := ItemTrkgCode;
                     LineReservedQty :=
                       WhseAvailMgt.CalcLineReservedQtyOnInvt(
-                        "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Subline No.", true, '',
-                        ItemTrkgCode, TempWhseActivLine);
+                        "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Subline No.", true, WhseItemTrackingSetup, TempWhseActivLine);
                     ReservEntry.SetCurrentKey("Item No.", "Variant Code", "Location Code", "Reservation Status");
                     ReservEntry.SetRange("Item No.", "Item No.");
                     ReservEntry.SetRange("Variant Code", "Variant Code");
@@ -1631,6 +1661,8 @@ table 5767 "Warehouse Activity Line"
                     then
                         Error(Text017, FieldCaption("Lot No."), ItemTrkgCode);
                 end;
+            else
+                OnCheckReservedItemTrkgOnCkeckTypeElseCase(Rec, CheckType, ItemTrkgCode);
         end;
     end;
 
@@ -1776,7 +1808,7 @@ table 5767 "Warehouse Activity Line"
     begin
         "Activity Type" := "Activity Type"::Pick;
         "Source Type" := DATABASE::"Prod. Order Component";
-        "Source Subtype" := ProdOrderCompLine.Status;
+        "Source Subtype" := ProdOrderCompLine.Status.AsInteger();
         "Source No." := ProdOrderCompLine."Prod. Order No.";
         "Source Line No." := ProdOrderCompLine."Prod. Order Line No.";
         "Source Subline No." := ProdOrderCompLine."Line No.";
@@ -1827,7 +1859,7 @@ table 5767 "Warehouse Activity Line"
     begin
         "Activity Type" := "Activity Type"::Pick;
         "Source Type" := DATABASE::"Assembly Line";
-        "Source Subtype" := AssemblyLine."Document Type";
+        "Source Subtype" := AssemblyLine."Document Type".AsInteger();
         "Source No." := AssemblyLine."Document No.";
         "Source Line No." := AssemblyLine."Line No.";
         "Source Subline No." := 0;
@@ -2064,9 +2096,11 @@ table 5767 "Warehouse Activity Line"
         exit(not IsEmpty);
     end;
 
-    procedure TrackingExists(): Boolean
+    procedure TrackingExists() IsTrackingExist: Boolean
     begin
-        exit(("Lot No." <> '') or ("Serial No." <> ''));
+        IsTrackingExist := ("Lot No." <> '') or ("Serial No." <> '');
+
+        OnAfterTrackingExists(Rec, IsTrackingExist);
     end;
 
     procedure SetSource(SourceType: Integer; SourceSubtype: Option; SourceNo: Code[20]; SourceLineNo: Integer; SourceSublineNo: Integer)
@@ -2091,8 +2125,7 @@ table 5767 "Warehouse Activity Line"
             SetRange("Source Subline No.", SourceSubLineNo);
     end;
 
-    [Scope('OnPrem')]
-    procedure SetSumLinesFilter(WhseActivityLine: Record "Warehouse Activity Line")
+    procedure SetSumLinesFilters(WhseActivityLine: Record "Warehouse Activity Line")
     begin
         SetCurrentKey("Activity Type", "No.", "Bin Code", "Breakbulk No.", "Action Type");
         SetRange("Activity Type", WhseActivityLine."Activity Type");
@@ -2103,6 +2136,13 @@ table 5767 "Warehouse Activity Line"
         SetRange("Variant Code", WhseActivityLine."Variant Code");
         SetRange("Unit of Measure Code", WhseActivityLine."Unit of Measure Code");
         SetRange("Due Date", WhseActivityLine."Due Date");
+    end;
+
+    [Obsolete('Replaced by SetSumLinesFilters().', '17.0')]
+    [Scope('OnPrem')]
+    procedure SetSumLinesFilter(WhseActivityLine: Record "Warehouse Activity Line")
+    begin
+        SetSumLinesFilters(WhseActivityLine);
     end;
 
     procedure ClearSourceFilter()
@@ -2139,6 +2179,14 @@ table 5767 "Warehouse Activity Line"
         OnAfterCopyTrackingFromSpec(Rec, TrackingSpecification);
     end;
 
+    procedure CopyTrackingFromItemTrackingSetup(WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+        "Serial No." := WhseItemTrackingSetup."Serial No.";
+        "Lot No." := WhseItemTrackingSetup."Lot No.";
+
+        OnAfterCopyTrackingFromItemTrackingSetup(Rec, WhseItemTrackingSetup);
+    end;
+
     procedure CopyTrackingFromPostedWhseRcptLine(PostedWhseRcptLine: Record "Posted Whse. Receipt Line")
     begin
         "Serial No." := PostedWhseRcptLine."Serial No.";
@@ -2155,6 +2203,17 @@ table 5767 "Warehouse Activity Line"
         OnAfterCopyTrackingFromWhseItemTrackingLine(Rec, WhseItemTrackingLine);
     end;
 
+    procedure SetTrackingFilterIfNotEmpty()
+    begin
+        if "Serial No." <> '' then
+            SetRange("Serial No.", "Serial No.");
+        if "Lot No." <> '' then
+            SetRange("Lot No.", "Lot No.");
+
+        OnAfterSetTrackingFilterIfNotEmpty(Rec);
+    end;
+
+    [Obsolete('Replaced by SetTrackingFilterFrom procedures.', '17.0')]
     procedure SetTrackingFilter(SerialNo: Code[50]; LotNo: Code[50])
     begin
         SetRange("Serial No.", SerialNo);
@@ -2175,6 +2234,16 @@ table 5767 "Warehouse Activity Line"
     begin
         SetRange("Serial No.", BinContentBuffer."Serial No.");
         SetRange("Lot No.", BinContentBuffer."Lot No.");
+
+        OnAfterSetTrackingFilterFromBinContentBuffer(Rec, BinContentBuffer);
+    end;
+
+    procedure SetTrackingFilterFromItemTrackingSetup(ItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+        SetRange("Serial No.", ItemTrackingSetup."Serial No.");
+        SetRange("Lot No.", ItemTrackingSetup."Lot No.");
+
+        OnAfterSetTrackingFilterFromItemTrackingSetup(Rec, ItemTrackingSetup);
     end;
 
     procedure SetTrackingFilterFromReservEntry(ReservEntry: Record "Reservation Entry")
@@ -2195,6 +2264,16 @@ table 5767 "Warehouse Activity Line"
         OnAfterSetTrackingFilterFromReservEntryIfRequired(Rec, ReservEntry);
     end;
 
+    procedure SetTrackingFilterFromWhseItemTrackingLineIfNotBlank(WhseItemTrackingLine: Record "Whse. Item Tracking Line")
+    begin
+        if WhseItemTrackingLine."Serial No." <> '' then
+            SetRange("Serial No.", WhseItemTrackingLine."Serial No.");
+        if WhseItemTrackingLine."Lot No." <> '' then
+            SetRange("Lot No.", WhseItemTrackingLine."Lot No.");
+
+        OnAfterSetTrackingFilterFromWhseItemTrackingLineIfNotBlank(Rec, WhseItemTrackingLine);
+    end;
+
     procedure SetTrackingFilterFromWhseActivityLine(WhseActivityLine: Record "Warehouse Activity Line")
     begin
         SetRange("Serial No.", WhseActivityLine."Serial No.");
@@ -2213,6 +2292,24 @@ table 5767 "Warehouse Activity Line"
             SetRange("Lot No.", WhseItemTrackingSetup."Lot No.")
         else
             SetFilter("Lot No.", '%1|%2', WhseItemTrackingSetup."Lot No.", '');
+
+        OnAfterSetTrackingFilterFromWhseItemTrackingSetup(Rec, WhseItemTrackingSetup);
+    end;
+
+    procedure SetTrackingFilterFromWhseItemTrackingSetupifNotBlank(WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+        if WhseItemTrackingSetup."Serial No." <> '' then
+            if WhseItemTrackingSetup."Serial No. Required" then
+                SetRange("Serial No.", WhseItemTrackingSetup."Serial No.")
+            else
+                SetFilter("Serial No.", '%1|%2', WhseItemTrackingSetup."Serial No.", '');
+        if WhseItemTrackingSetup."Lot No." <> '' then
+            if WhseItemTrackingSetup."Lot No. Required" then
+                SetRange("Lot No.", WhseItemTrackingSetup."Lot No.")
+            else
+                SetFilter("Lot No.", '%1|%2', WhseItemTrackingSetup."Lot No.", '');
+
+        OnAfterSetTrackingFilterFromWhseItemTrackingSetupifNotBlank(Rec, WhseItemTrackingSetup);
     end;
 
     procedure SetTrackingFilterToItemIfRequired(var Item: Record Item; WhseItemTrackingSetup: Record "Item Tracking Setup")
@@ -2231,6 +2328,8 @@ table 5767 "Warehouse Activity Line"
                 Item.SetFilter("Serial No. Filter", '%1|%2', "Serial No.", '');
         end else
             Item.SetRange("Serial No. Filter");
+
+        OnAfterSetTrackingFilterToItemIfRequired(Rec, Item, WhseItemTrackingSetup);
     end;
 
     procedure SetTrackingFilterToItemLedgEntryIfRequired(var ItemLedgEntry: Record "Item Ledger Entry"; WhseItemTrackingSetup: Record "Item Tracking Setup")
@@ -2245,6 +2344,8 @@ table 5767 "Warehouse Activity Line"
                 ItemLedgEntry.SetRange("Lot No.", "Lot No.")
             else
                 ItemLedgEntry.SetFilter("Lot No.", '%1|%2', "Lot No.", '');
+
+        OnAfterSetTrackingFilterToItemLedgEntryIfRequired(Rec, ItemLedgEntry, WhseItemTrackingSetup);
     end;
 
     procedure SetTrackingFilterToWhseEntryIfRequired(var WhseEntry: Record "Warehouse Entry"; WhseItemTrackingSetup: Record "Item Tracking Setup")
@@ -2259,6 +2360,8 @@ table 5767 "Warehouse Activity Line"
                 WhseEntry.SetRange("Lot No.", "Lot No.")
             else
                 WhseEntry.SetFilter("Lot No.", '%1|%2', "Lot No.", '');
+
+        OnAfterSetTrackingFilterToWhseEntryIfRequired(Rec, WhseEntry, WhseItemTrackingSetup);
     end;
 
     procedure TestTrackingIfRequired(WhseItemTrackingSetup: Record "Item Tracking Setup")
@@ -2269,6 +2372,8 @@ table 5767 "Warehouse Activity Line"
         end;
         if WhseItemTrackingSetup."Lot No. Required" then
             TestField("Lot No.");
+
+        OnAfterTestTrackingIfRequired(Rec, WhseItemTrackingSetup);
     end;
 
     local procedure ReNumberAllLines(var NewWhseActivityLine: Record "Warehouse Activity Line"; OldLineNo: Integer; var NewLineNo: Integer)
@@ -2294,6 +2399,12 @@ table 5767 "Warehouse Activity Line"
         until TempWarehouseActivityLine.Next = 0;
     end;
 
+    procedure TrackingFilterExists() IsTrackingFilterExist: Boolean
+    begin
+        IsTrackingFilterExist := (GetFilter("Serial No.") <> '') or (GetFilter("Lot No.") <> '');
+        OnAfterTrackingFilterExists(Rec, IsTrackingFilterExist);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterAutofillQtyToHandle(var WarehouseActivityLine: Record "Warehouse Activity Line")
     begin
@@ -2316,6 +2427,11 @@ table 5767 "Warehouse Activity Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyTrackingFromSpec(var WarehouseActivityLine: Record "Warehouse Activity Line"; TrackingSpecification: Record "Tracking Specification")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyTrackingFromItemTrackingSetup(var WarehouseActivityLine: Record "Warehouse Activity Line"; WhseItemTrackingSetup: Record "Item Tracking Setup")
     begin
     end;
 
@@ -2350,7 +2466,22 @@ table 5767 "Warehouse Activity Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterIfNotEmpty(var WarehouseActivityLine: Record "Warehouse Activity Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterFromItemTrackingSetup(var WarehouseActivityLine: Record "Warehouse Activity Line"; ItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterSetTrackingFilterFromBinContent(var WarehouseActivityLine: Record "Warehouse Activity Line"; var BinContent: Record "Bin Content")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterFromBinContentBuffer(var WarehouseActivityLine: Record "Warehouse Activity Line"; var BinContentBuffer: Record "Bin Content Buffer")
     begin
     end;
 
@@ -2370,7 +2501,42 @@ table 5767 "Warehouse Activity Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterFromWhseItemTrackingLineIfNotBlank(var WarehouseActivityLine: Record "Warehouse Activity Line"; WhseItemTrackingLine: Record "Whse. Item Tracking Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterFromWhseItemTrackingSetupifNotBlank(var WarehouseActivityLine: Record "Warehouse Activity Line"; WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterFromWhseItemTrackingSetup(var WarehouseActivityLine: Record "Warehouse Activity Line"; WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterToItemIfRequired(var WarehouseActivityLine: Record "Warehouse Activity Line"; var Item: Record Item; WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterToItemLedgEntryIfRequired(var WarehouseActivityLine: Record "Warehouse Activity Line"; var ItemLedgerEntry: Record "Item Ledger Entry"; WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterToWhseEntryIfRequired(var WarehouseActivityLine: Record "Warehouse Activity Line"; var WhseEntry: Record "Warehouse Entry"; WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterSplitLines(var WarehouseActivityLine: Record "Warehouse Activity Line"; NewWarehouseActivityLine: Record "Warehouse Activity Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterTrackingFilterExists(var WarehouseActivityLine: Record "Warehouse Activity Line"; var IsTrackingFilterExist: Boolean)
     begin
     end;
 
@@ -2405,6 +2571,16 @@ table 5767 "Warehouse Activity Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterTestTrackingIfRequired(var WarehouseActivityLine: Record "Warehouse Activity Line"; WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterTrackingExists(WarehouseActivityLine: Record "Warehouse Activity Line"; var IsTrackingExist: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateQtyToHandleWhseActivLine(var WarehouseActivityLine: Record "Warehouse Activity Line")
     begin
     end;
@@ -2421,6 +2597,11 @@ table 5767 "Warehouse Activity Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckReservedItemTrkg(var WarehouseActivityLine: Record "Warehouse Activity Line"; CheckType: Enum "Item Tracking Type"; ItemTrkgCode: Code[50]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckLine(WhseActivLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -2511,6 +2692,21 @@ table 5767 "Warehouse Activity Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateVariantCodeOnAfterGetItemVariant(var WarehouseActivityLine: Record "Warehouse Activity Line"; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeCheckBin(var Bin: Record Bin; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeChangeUOMCode(var WhseActivLine: Record "Warehouse Activity Line"; var WhseActivLine2: Record "Warehouse Activity Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckReservedItemTrkgOnCkeckTypeElseCase(var WarehouseActivityLine: Record "Warehouse Activity Line"; CheckType: Enum "Item Tracking Type"; ItemTrkgCode: Code[50])
     begin
     end;
 }

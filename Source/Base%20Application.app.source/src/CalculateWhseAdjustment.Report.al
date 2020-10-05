@@ -266,6 +266,8 @@ report 7315 "Calculate Whse. Adjustment"
         PostingDate: Date;
         NextDocNo: Code[20];
         NextLineNo: Integer;
+
+    protected var
         HideValidationDialog: Boolean;
 
     procedure SetItemJnlLine(var NewItemJnlLine: Record "Item Journal Line")
@@ -425,13 +427,15 @@ report 7315 "Calculate Whse. Adjustment"
                 OnBeforeCreateReservEntryFor(ItemJournalLine);
 
                 CreateReservEntry.CreateReservEntryFor(
-                  DATABASE::"Item Journal Line", ItemJournalLine."Entry Type", ItemJournalLine."Journal Template Name",
+                  DATABASE::"Item Journal Line", ItemJournalLine."Entry Type".AsInteger(), ItemJournalLine."Journal Template Name",
                   ItemJournalLine."Journal Batch Name", OrderLineNo, ItemJournalLine."Line No.", ItemJournalLine."Qty. per Unit of Measure",
                   Abs(WarehouseEntry.Quantity), Abs(WarehouseEntry."Qty. (Base)"),
                   WarehouseEntry."Serial No.", WarehouseEntry."Lot No.");
 
                 if WarehouseEntry."Qty. (Base)" < 0 then
                     CreateReservEntry.SetDates(WarehouseEntry."Warranty Date", WarehouseEntry."Expiration Date");
+
+                OnCreateReservationEntryOnBeforeCreateReservEntryCreateEntry(ItemJournalLine);
 
                 CreateReservEntry.CreateEntry(
                   ItemJournalLine."Item No.", ItemJournalLine."Variant Code", ItemJournalLine."Location Code", ItemJournalLine.Description,
@@ -491,6 +495,11 @@ report 7315 "Calculate Whse. Adjustment"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateReservEntryFor(var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateReservationEntryOnBeforeCreateReservEntryCreateEntry(var ItemJournalLine: Record "Item Journal Line")
     begin
     end;
 

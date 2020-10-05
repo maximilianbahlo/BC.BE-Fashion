@@ -120,6 +120,7 @@ codeunit 22 "Item Jnl.-Post Line"
         Text033: Label 'Quantity must be -1, 0 or 1 when Serial No. is stated.';
         SkipApplicationCheck: Boolean;
         CalledFromApplicationWorksheet: Boolean;
+        SkipSerialNoQtyValidation: Boolean;
 
     procedure RunWithCheck(var ItemJnlLine2: Record "Item Journal Line"): Boolean
     var
@@ -287,7 +288,7 @@ codeunit 22 "Item Jnl.-Post Line"
                 "Item Shpt. Entry No." := GlobalItemLedgEntry."Entry No.";
         end;
 
-        OnAfterPostItemJnlLine(ItemJnlLine, GlobalItemLedgEntry, ValueEntryNo, InventoryPostingToGL);
+        OnAfterPostItemJnlLine(ItemJnlLine, GlobalItemLedgEntry, ValueEntryNo, InventoryPostingToGL, CalledFromAdjustment, CalledFromInvtPutawayPick);
     end;
 
     local procedure PostSplitJnlLine(var ItemJnlLineToPost: Record "Item Journal Line"; TrackingSpecExists: Boolean): Boolean
@@ -303,6 +304,7 @@ codeunit 22 "Item Jnl.-Post Line"
         while SplitItemJnlLine(ItemJnlLine, PostItemJnlLine) do
             if PostItemJnlLine then
                 Code;
+        OnPostSplitJnlLineOnAfterCode(ItemJnlLine, ItemJnlLineToPost, PostItemJnlLine, TempTrackingSpecification);
         Clear(PrevAppliedItemLedgEntry);
         ItemJnlLineToPost := ItemJnlLine;
         CorrectOutputValuationDate(GlobalItemLedgEntry);
@@ -601,8 +603,10 @@ codeunit 22 "Item Jnl.-Post Line"
     end;
 
     procedure PostItem()
+    var
+        IsHandled: Boolean;
     begin
-        OnBeforePostItem(ItemJnlLine);
+        OnBeforePostItem(ItemJnlLine, IsHandled);
 
         with ItemJnlLine do begin
             SKUExists := SKU.Get("Location Code", "Item No.", "Variant Code");
@@ -745,7 +749,10 @@ codeunit 22 "Item Jnl.-Post Line"
     local procedure ApplyCapNeed(PostedSetupTime: Decimal; PostedRunTime: Decimal)
     var
         ProdOrderCapNeed: Record "Prod. Order Capacity Need";
-        Qty: Decimal;
+        TypeHelper: Codeunit "Type Helper";
+        TimeToAllocate: Decimal;
+        PrevSetupTime: Decimal;
+        PrevRunTime: Decimal;
     begin
         with ItemJnlLine do begin
             ProdOrderCapNeed.LockTable();
@@ -763,37 +770,51 @@ codeunit 22 "Item Jnl.-Post Line"
                 ProdOrderCapNeed.ModifyAll("Allocated Time", 0)
             else begin
                 OnApplyCapNeedOnAfterSetFilters(ProdOrderCapNeed, ItemJnlLine);
+                CalcCapLedgerEntriesSetupRunTime(ItemJnlLine, PrevSetupTime, PrevRunTime);
+
                 if PostedSetupTime <> 0 then begin
-                    ProdOrderCapNeed.SetRange("Time Type", ProdOrderCapNeed."Time Type"::Setup);
-                    if ProdOrderCapNeed.FindSet then
+                    ProdOrderCapNeed.SetRange("Time Type", ProdOrderCapNeed."Time Type"::"Setup Time");
+                    PostedSetupTime += PrevSetupTime;
+                    if ProdOrderCapNeed.FindSet() then
                         repeat
-                            if ProdOrderCapNeed."Allocated Time" > PostedSetupTime then
-                                Qty := PostedSetupTime
-                            else
-                                Qty := ProdOrderCapNeed."Allocated Time";
-                            ProdOrderCapNeed."Allocated Time" :=
-                              ProdOrderCapNeed."Allocated Time" - Qty;
+                            TimeToAllocate := TypeHelper.Minimum(ProdOrderCapNeed."Needed Time", PostedSetupTime);
+                            ProdOrderCapNeed."Allocated Time" := ProdOrderCapNeed."Needed Time" - TimeToAllocate;
                             ProdOrderCapNeed.Modify();
-                            PostedSetupTime := PostedSetupTime - Qty;
-                        until (ProdOrderCapNeed.Next = 0) or (PostedSetupTime = 0);
+                            PostedSetupTime -= TimeToAllocate;
+                        until ProdOrderCapNeed.Next() = 0;
                 end;
 
                 if PostedRunTime <> 0 then begin
-                    ProdOrderCapNeed.SetRange("Time Type", ProdOrderCapNeed."Time Type"::Run);
-                    if ProdOrderCapNeed.FindSet then
+                    ProdOrderCapNeed.SetRange("Time Type", ProdOrderCapNeed."Time Type"::"Run Time");
+                    PostedRunTime += PrevRunTime;
+                    if ProdOrderCapNeed.FindSet() then
                         repeat
-                            if ProdOrderCapNeed."Allocated Time" > PostedRunTime then
-                                Qty := PostedRunTime
-                            else
-                                Qty := ProdOrderCapNeed."Allocated Time";
-                            ProdOrderCapNeed."Allocated Time" :=
-                              ProdOrderCapNeed."Allocated Time" - Qty;
+                            TimeToAllocate := TypeHelper.Minimum(ProdOrderCapNeed."Needed Time", PostedRunTime);
+                            ProdOrderCapNeed."Allocated Time" := ProdOrderCapNeed."Needed Time" - TimeToAllocate;
                             ProdOrderCapNeed.Modify();
-                            PostedRunTime := PostedRunTime - Qty;
-                        until (ProdOrderCapNeed.Next = 0) or (PostedRunTime = 0);
+                            PostedRunTime -= TimeToAllocate;
+                        until ProdOrderCapNeed.Next() = 0;
                 end;
             end;
         end;
+    end;
+
+    local procedure CalcCapLedgerEntriesSetupRunTime(ItemJnlLine: Record "Item Journal Line"; var TotalSetupTime: Decimal; var TotalRunTime: Decimal)
+    var
+        CapLedgerEntry: Record "Capacity Ledger Entry";
+    begin
+        CapLedgerEntry.SetCurrentKey(
+          "Order Type", "Order No.", "Order Line No.", "Routing No.", "Routing Reference No.", "Operation No.", "Last Output Line");
+        CapLedgerEntry.SetRange("Order Type", CapLedgerEntry."Order Type"::Production);
+        CapLedgerEntry.SetRange("Order No.", ItemJnlLine."Order No.");
+        CapLedgerEntry.SetRange("Order Line No.", ItemJnlLine."Order Line No.");
+        CapLedgerEntry.SetRange("Routing No.", ItemJnlLine."Routing No.");
+        CapLedgerEntry.SetRange("Routing Reference No.", ItemJnlLine."Routing Reference No.");
+        CapLedgerEntry.SetRange("Operation No.", ItemJnlLine."Operation No.");
+
+        CapLedgerEntry.CalcSums("Setup Time", "Run Time");
+        TotalSetupTime := CapLedgerEntry."Setup Time";
+        TotalRunTime := CapLedgerEntry."Run Time";
     end;
 
     local procedure UpdateProdOrderLine(var ProdOrderLine: Record "Prod. Order Line"; ReTrack: Boolean)
@@ -902,7 +923,7 @@ codeunit 22 "Item Jnl.-Post Line"
         end;
     end;
 
-    local procedure InsertCapValueEntry(var CapLedgEntry: Record "Capacity Ledger Entry"; ValueEntryType: Option; ValuedQty: Decimal; InvdQty: Decimal; AdjdCost: Decimal)
+    local procedure InsertCapValueEntry(var CapLedgEntry: Record "Capacity Ledger Entry"; ValueEntryType: Enum "Cost Entry Type"; ValuedQty: Decimal; InvdQty: Decimal; AdjdCost: Decimal)
     var
         ValueEntry: Record "Value Entry";
     begin
@@ -960,7 +981,7 @@ codeunit 22 "Item Jnl.-Post Line"
                     "Document Type"::"Sales Shipment", "Document Type"::"Sales Return Receipt",
                     "Document Type"::"Service Shipment"]
                 then
-                    ValueEntry."Document Type" := "Document Type" + 1;
+                    ValueEntry."Document Type" := "Item Ledger Document Type".FromInteger("Document Type".AsInteger() + 1);
             end;
             ValueEntry."Document Line No." := "Document Line No.";
             ValueEntry."Document Date" := "Document Date";
@@ -1454,7 +1475,7 @@ codeunit 22 "Item Jnl.-Post Line"
 
         ItemTrackingCode.Code := Item."Item Tracking Code";
         ItemTrackingMgt.GetItemTrackingSetup(
-            ItemTrackingCode, ItemJnlLine."Entry Type", ItemJnlLine.Signed(ItemJnlLine."Quantity (Base)") > 0, ItemTrackingSetup);
+            ItemTrackingCode, ItemJnlLine."Entry Type".AsInteger(), ItemJnlLine.Signed(ItemJnlLine."Quantity (Base)") > 0, ItemTrackingSetup);
 
         TotalAppliedQty := 0;
         CostApplication := false;
@@ -2013,6 +2034,7 @@ codeunit 22 "Item Jnl.-Post Line"
             ItemLedgEntry."Derived from Blanket Order" := "Derived from Blanket Order";
 
             ItemLedgEntry."Cross-Reference No." := "Cross-Reference No.";
+            ItemLedgEntry."Item Reference No." := "Item Reference No.";
             ItemLedgEntry."Originally Ordered No." := "Originally Ordered No.";
             ItemLedgEntry."Originally Ordered Var. Code" := "Originally Ordered Var. Code";
             ItemLedgEntry."Out-of-Stock Substitution" := "Out-of-Stock Substitution";
@@ -2510,7 +2532,7 @@ codeunit 22 "Item Jnl.-Post Line"
                                        "Document Type"::"Sales Shipment", "Document Type"::"Sales Return Receipt",
                                        "Document Type"::"Service Shipment"]
                 then
-                    ValueEntry."Document Type" := "Document Type" + 1;
+                    ValueEntry."Document Type" := "Item Ledger Document Type".FromInteger("Document Type".AsInteger() + 1);
             end;
             ValueEntry."Document Line No." := "Document Line No.";
 
@@ -3625,7 +3647,7 @@ codeunit 22 "Item Jnl.-Post Line"
 
         ItemTrackingCode.Code := Item."Item Tracking Code";
         ItemTrackingMgt.GetItemTrackingSetup(
-            ItemTrackingCode, ItemJnlLine."Entry Type", ItemJnlLine.Signed(ItemJnlLine."Quantity (Base)") > 0, ItemTrackingSetup);
+            ItemTrackingCode, ItemJnlLine."Entry Type".AsInteger(), ItemJnlLine.Signed(ItemJnlLine."Quantity (Base)") > 0, ItemTrackingSetup);
 
         if Item."Costing Method" = Item."Costing Method"::Specific then begin
             Item.TestField("Item Tracking Code");
@@ -3704,12 +3726,23 @@ codeunit 22 "Item Jnl.-Post Line"
                         NonDistrAmountACY, NonDistrDiscountAmount, Invoice);
                 until TempTrackingSpecification.Next = 0;
             end;
-        end else begin
-            TempSplitItemJnlLine := ItemJnlLine2;
-            TempSplitItemJnlLine.Insert();
-        end;
+        end else
+            InsertTempSplitItemJnlLine(ItemJnlLine2);
 
         exit(PostItemJnlLine);
+    end;
+
+    local procedure InsertTempSplitItemJnlLine(ItemJnlLine2: Record "Item Journal Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeInsertTempSplitItemJnlLine(ItemJnlLine2, IsServUndoConsumption, PostponeReservationHandling, TempSplitItemJnlLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        TempSplitItemJnlLine := ItemJnlLine2;
+        TempSplitItemJnlLine.Insert();
     end;
 
     local procedure SplitItemJnlLine(var ItemJnlLine2: Record "Item Journal Line"; PostItemJnlLine: Boolean): Boolean
@@ -3975,7 +4008,13 @@ codeunit 22 "Item Jnl.-Post Line"
         NewValueEntry: Record "Value Entry";
         AvgCostAdjmtEntryPoint: Record "Avg. Cost Adjmt. Entry Point";
         IsReserved: Boolean;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUndoQuantityPosting(ItemJnlLine, IsHandled);
+        if IsHandled then
+            exit;
+
         if ItemJnlLine."Entry Type" in [ItemJnlLine."Entry Type"::"Assembly Consumption",
                                         ItemJnlLine."Entry Type"::"Assembly Output"]
         then
@@ -4255,7 +4294,14 @@ codeunit 22 "Item Jnl.-Post Line"
     end;
 
     procedure CheckItemTracking()
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckItemTracking(ItemJnlLine, ItemTrackingSetup, IsHandled, TempTrackingSpecification);
+        if IsHandled then
+            exit;
+
         if ItemTrackingSetup."Serial No. Required" and (ItemJnlLine."Serial No." = '') then
             Error(GetTextStringWithLineNo(SerialNoRequiredErr, ItemJnlLine."Item No.", ItemJnlLine."Line No."));
         if ItemTrackingSetup."Lot No. Required" and (ItemJnlLine."Lot No." = '') then
@@ -4345,6 +4391,9 @@ codeunit 22 "Item Jnl.-Post Line"
         if IsHandled then
             exit;
 
+        if SkipSerialNoQtyValidation then
+            exit;
+
         with ItemJnlLine do
             if "Entry Type" = "Entry Type"::Transfer then begin
                 if ItemTrackingMgt.FindInInventory("Item No.", "Variant Code", "New Serial No.") then
@@ -4420,13 +4469,13 @@ codeunit 22 "Item Jnl.-Post Line"
         OnAfterUpdateAdjmtProp(ValueEntry, OriginalPostingDate);
     end;
 
-    local procedure SetAdjmtProperties(ItemNo: Code[20]; ItemLedgEntryType: Option; Adjustment: Boolean; OrderType: Option; OrderNo: Code[20]; OrderLineNo: Integer; OriginalPostingDate: Date; ValuationDate: Date)
+    local procedure SetAdjmtProperties(ItemNo: Code[20]; ItemLedgEntryType: Enum "Item Ledger Entry Type"; Adjustment: Boolean; OrderType: Enum "Inventory Order Type"; OrderNo: Code[20]; OrderLineNo: Integer; OriginalPostingDate: Date; ValuationDate: Date)
     begin
         SetItemAdjmtProperties(ItemNo, ItemLedgEntryType, Adjustment, OriginalPostingDate, ValuationDate);
         SetOrderAdjmtProperties(ItemLedgEntryType, OrderType, OrderNo, OrderLineNo, OriginalPostingDate, ValuationDate);
     end;
 
-    local procedure SetItemAdjmtProperties(ItemNo: Code[20]; ItemLedgEntryType: Option; Adjustment: Boolean; OriginalPostingDate: Date; ValuationDate: Date)
+    local procedure SetItemAdjmtProperties(ItemNo: Code[20]; ItemLedgEntryType: Enum "Item Ledger Entry Type"; Adjustment: Boolean; OriginalPostingDate: Date; ValuationDate: Date)
     var
         Item: Record Item;
         ValueEntry: Record "Value Entry";
@@ -4459,7 +4508,7 @@ codeunit 22 "Item Jnl.-Post Line"
             end;
     end;
 
-    local procedure SetOrderAdjmtProperties(ItemLedgEntryType: Option; OrderType: Option; OrderNo: Code[20]; OrderLineNo: Integer; OriginalPostingDate: Date; ValuationDate: Date)
+    local procedure SetOrderAdjmtProperties(ItemLedgEntryType: Enum "Item Ledger Entry Type"; OrderType: Enum "Inventory Order Type"; OrderNo: Code[20]; OrderLineNo: Integer; OriginalPostingDate: Date; ValuationDate: Date)
     var
         ValueEntry: Record "Value Entry";
         InvtAdjmtEntryOrder: Record "Inventory Adjmt. Entry (Order)";
@@ -4469,7 +4518,8 @@ codeunit 22 "Item Jnl.-Post Line"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeSetOrderAdjmtProperties(ItemLedgEntryType, OrderType, OrderNo, OrderLineNo, OriginalPostingDate, ValuationDate, IsHandled);
+        OnBeforeSetOrderAdjmtProperties(
+            ItemLedgEntryType.AsInteger(), OrderType.AsInteger(), OrderNo, OrderLineNo, OriginalPostingDate, ValuationDate, IsHandled);
         if IsHandled then
             exit;
 
@@ -5297,7 +5347,7 @@ codeunit 22 "Item Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckExpirationDate(var ItemJournalLine: Record "Item Journal Line"; TrackingSpecification: Record "Tracking Specification"; SignFactor: Integer; CalcExpirationDate: Date; var ExpirationDateChecked: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeCheckExpirationDate(var ItemJournalLine: Record "Item Journal Line"; var TrackingSpecification: Record "Tracking Specification"; SignFactor: Integer; CalcExpirationDate: Date; var ExpirationDateChecked: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -5306,7 +5356,12 @@ codeunit 22 "Item Jnl.-Post Line"
     begin
     end;
 
-    [Obsolete('Replaced by event OnBeforeCheckItemTrackingInformation','16.0')]
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckItemTracking(ItemJournalLine: Record "Item Journal Line"; ItemTrackingSetup: Record "Item Tracking Setup"; var IsHandled: Boolean; var TempTrackingSpecification: Record "Tracking Specification" temporary)
+    begin
+    end;
+
+    [Obsolete('Replaced by event OnBeforeCheckItemTrackingInformation', '16.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckItemTrackingInfo(var ItemJnlLine2: Record "Item Journal Line"; var TrackingSpecification: Record "Tracking Specification"; var SNInfoRequired: Boolean; var LotInfoRequired: Boolean; var SignFactor: Decimal; var ItemTrackingCode: Record "Item Tracking Code")
     begin
@@ -5327,7 +5382,7 @@ codeunit 22 "Item Jnl.-Post Line"
     begin
     end;
 
-    [Obsolete('Replaced by event OnAfterCheckItemTrackingInformation','16.0')]
+    [Obsolete('Replaced by event OnAfterCheckItemTrackingInformation', '16.0')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckItemTrackingInfo(var ItemJnlLine2: Record "Item Journal Line"; var TrackingSpecification: Record "Tracking Specification"; SNInfoRequired: Boolean; LotInfoRequired: Boolean)
     begin
@@ -5469,7 +5524,7 @@ codeunit 22 "Item Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostItem(var ItemJournalLine: Record "Item Journal Line")
+    local procedure OnBeforePostItem(var ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -5479,7 +5534,7 @@ codeunit 22 "Item Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterPostItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; ItemLedgerEntry: Record "Item Ledger Entry"; var ValueEntryNo: Integer; var InventoryPostingToGL: Codeunit "Inventory Posting To G/L")
+    local procedure OnAfterPostItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; ItemLedgerEntry: Record "Item Ledger Entry"; var ValueEntryNo: Integer; var InventoryPostingToGL: Codeunit "Inventory Posting To G/L"; CalledFromAdjustment: Boolean; CalledFromInvtPutawayPick: Boolean)
     begin
     end;
 
@@ -5599,6 +5654,11 @@ codeunit 22 "Item Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTempSplitItemJnlLine(ItemJournalLine: Record "Item Journal Line"; IsServUndoConsumption: Boolean; PostponeReservationHandling: Boolean; var TempSplitItemJnlLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeMoveApplication(var ItemLedgEntry: Record "Item Ledger Entry"; var OldItemLedgEntry: Record "Item Ledger Entry")
     begin
     end;
@@ -5665,6 +5725,11 @@ codeunit 22 "Item Jnl.-Post Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeVerifyInvoicedQty(ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean; ValueEntry: Record "Value Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUndoQuantityPosting(var ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -5956,6 +6021,11 @@ codeunit 22 "Item Jnl.-Post Line"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnPostSplitJnlLineOnAfterCode(var ItemJournalLine: Record "Item Journal Line"; var ItemJournalLineToPost: Record "Item Journal Line"; var PostItemJournalLine: Boolean; var TempTrackingSpecification: Record "Tracking Specification" temporary)
+    begin
+    end;
+
     local procedure PrepareItem(var ItemJnlLineToPost: Record "Item Journal Line")
     begin
         ItemJnlLine.Copy(ItemJnlLineToPost);
@@ -6206,6 +6276,11 @@ codeunit 22 "Item Jnl.-Post Line"
             PostedExpCostValueEntry.SetRange("Expected Cost", true);
             exit(not PostedExpCostValueEntry.IsEmpty);
         end;
+    end;
+
+    procedure SetSkipSerialNoQtyValidation(NewSkipSerialNoQtyValidation: Boolean)
+    begin
+        SkipSerialNoQtyValidation := NewSkipSerialNoQtyValidation;
     end;
 }
 

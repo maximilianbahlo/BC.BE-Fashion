@@ -123,7 +123,7 @@ table 303 "Finance Charge Memo Line"
                 "Entry No." := 0;
                 if "Document No." <> '' then begin
                     SetCustLedgEntryView;
-                    if "Document Type" <> 0 then
+                    if "Document Type" <> "Document Type"::" " then
                         CustLedgEntry.SetRange("Document Type", "Document Type");
                     CustLedgEntry.SetRange("Document No.", "Document No.");
                     if CustLedgEntry.FindFirst then
@@ -139,7 +139,7 @@ table 303 "Finance Charge Memo Line"
         }
         field(13; "Original Amount"; Decimal)
         {
-            AutoFormatExpression = GetCurrencyCode;
+            AutoFormatExpression = GetCurrencyCode();
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Original Amount';
@@ -147,7 +147,7 @@ table 303 "Finance Charge Memo Line"
         }
         field(14; "Remaining Amount"; Decimal)
         {
-            AutoFormatExpression = GetCurrencyCode;
+            AutoFormatExpression = GetCurrencyCode();
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Remaining Amount';
@@ -195,7 +195,7 @@ table 303 "Finance Charge Memo Line"
         }
         field(16; Amount; Decimal)
         {
-            AutoFormatExpression = GetCurrencyCode;
+            AutoFormatExpression = GetCurrencyCode();
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Amount';
@@ -230,11 +230,6 @@ table 303 "Finance Charge Memo Line"
                             else
                                 "VAT %" := 0;
                             "VAT Amount" := Round("VAT Amount", Currency."Amount Rounding Precision");
-                        end;
-                    4:
-                        begin
-                            "VAT Amount" := 0;
-                            "VAT %" := 0;
                         end;
                 end;
             end;
@@ -278,7 +273,7 @@ table 303 "Finance Charge Memo Line"
         }
         field(21; "VAT Amount"; Decimal)
         {
-            AutoFormatExpression = GetCurrencyCode;
+            AutoFormatExpression = GetCurrencyCode();
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'VAT Amount';
@@ -303,7 +298,7 @@ table 303 "Finance Charge Memo Line"
             begin
                 GetFinChrgMemoHeader;
                 VATPostingSetup.Get(FinChrgMemoHeader."VAT Bus. Posting Group", "VAT Prod. Posting Group");
-                OnValidateVATProdPostingGroupOnAfterVATPostingSetupGet(VATPostingSetup);
+                OnValidateVATProdPostingGroupOnAfterVATPostingSetupGet(VATPostingSetup, Rec);
                 "VAT %" := VATPostingSetup."VAT %";
                 "VAT Calculation Type" := VATPostingSetup."VAT Calculation Type";
                 "VAT Identifier" := VATPostingSetup."VAT Identifier";
@@ -561,6 +556,8 @@ table 303 "Finance Charge Memo Line"
                     CustLedgEntry.SetRange("Customer No.", FinChrgMemoHeader."Customer No.");
                 end;
         end;
+
+        OnAfterSetCustLedgEntryView(CustLedgEntry, FinChrgTerms, FinChrgMemoHeader);
     end;
 
     local procedure LookupCustLedgEntry()
@@ -753,7 +750,7 @@ table 303 "Finance Charge Memo Line"
         if Type <> Type::"Customer Ledger Entry" then
             exit;
         SetCustLedgEntryView;
-        if "Document Type" <> 0 then
+        if "Document Type" <> "Document Type"::" " then
             CustLedgEntry.SetRange("Document Type", "Document Type");
         if "Document No." <> '' then
             CustLedgEntry.SetRange("Document No.", "Document No.");
@@ -886,7 +883,12 @@ table 303 "Finance Charge Memo Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnValidateVATProdPostingGroupOnAfterVATPostingSetupGet(var VATPostingSetup: Record "VAT Posting Setup")
+    local procedure OnValidateVATProdPostingGroupOnAfterVATPostingSetupGet(var VATPostingSetup: Record "VAT Posting Setup"; FinanceChargeMemoLine: Record "Finance Charge Memo Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetCustLedgEntryView(var CustLedgEntry: Record "Cust. Ledger Entry"; FinChrgTerms: Record "Finance Charge Terms"; FinChrgMemoHeader: Record "Finance Charge Memo Header")
     begin
     end;
 }

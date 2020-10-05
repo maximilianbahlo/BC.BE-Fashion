@@ -68,8 +68,8 @@ table 39 "Purchase Line"
                     end;
                     if xRec."Deferral Code" <> '' then
                         DeferralUtilities.RemoveOrSetDeferralSchedule('',
-                          DeferralUtilities.GetPurchDeferralDocType, '', '',
-                          xRec."Document Type", xRec."Document No.", xRec."Line No.",
+                          "Deferral Document Type"::Purchase.AsInteger(), '', '',
+                          xRec."Document Type".AsInteger(), xRec."Document No.", xRec."Line No.",
                           xRec.GetDeferralAmount(), PurchHeader."Posting Date", '', xRec."Currency Code", true);
                 end;
                 TempPurchLine := Rec;
@@ -138,9 +138,6 @@ table 39 "Purchase Line"
                 CheckAssosiatedSalesOrder();
                 CheckAssosiatedProdOrder();
 
-                if "Prod. Order No." <> '' then
-                    Error(Text044, FieldCaption(Type), FieldCaption("Prod. Order No."), "Prod. Order No.");
-
                 OnValidateNoOnAfterChecks(Rec, xRec, CurrFieldNo);
 
                 if "No." <> xRec."No." then begin
@@ -153,7 +150,7 @@ table 39 "Purchase Line"
                         OnValidateNoOnAfterVerifyChange(Rec, xRec);
                     end;
                     if Type = Type::Item then
-                        DeleteItemChargeAssgnt("Document Type", "Document No.", "Line No.");
+                        DeleteItemChargeAssignment("Document Type", "Document No.", "Line No.");
                     if Type = Type::"Charge (Item)" then
                         DeleteChargeChargeAssgnt("Document Type", "Document No.", "Line No.");
                 end;
@@ -225,18 +222,11 @@ table 39 "Purchase Line"
                             InitQtyToReceive;
                     end;
                     UpdateWithWarehouseReceive;
-                    if xRec."Job No." <> '' then
-                        Validate("Job No.", xRec."Job No.");
-                    "Job Line Type" := xRec."Job Line Type";
-                    if xRec."Job Task No." <> '' then begin
-                        Validate("Job Task No.", xRec."Job Task No.");
-                        if "No." = xRec."No." then
-                            Validate("Job Planning Line No.", xRec."Job Planning Line No.");
-                    end;
+                    UpdateJobFields();
                 end;
 
                 CreateDim(
-                  DimMgt.TypeToTableID3(Type), "No.",
+                  DimMgt.TypeToTableID3(Type.AsInteger()), "No.",
                   DATABASE::Job, "Job No.",
                   DATABASE::"Responsibility Center", "Responsibility Center",
                   DATABASE::"Work Center", "Work Center No.");
@@ -459,7 +449,7 @@ table 39 "Purchase Line"
                                 end;
                         end;
                     else begin
-                            ReturnValue := FindRecordMgt.FindNoByDescription(Type, Description, true);
+                            ReturnValue := FindRecordMgt.FindNoByDescription(Type.AsInteger(), Description, true);
                             if ReturnValue <> '' then begin
                                 CurrFieldNo := FieldNo("No.");
                                 Validate("No.", CopyStr(ReturnValue, 1, MaxStrLen("No.")));
@@ -489,7 +479,6 @@ table 39 "Purchase Line"
             trigger OnValidate()
             var
                 IsHandled: Boolean;
-                WarehouseReceiptLine: Record "Warehouse Receipt Line";
             begin
                 TestStatusOpen;
                 IsHandled := false;
@@ -564,7 +553,10 @@ table 39 "Purchase Line"
                 if (xRec.Quantity <> Quantity) or (xRec."Quantity (Base)" <> "Quantity (Base)") then begin
                     OnBeforeVerifyReservedQty(Rec, xRec, FieldNo(Quantity));
                     ReservePurchLine.VerifyQuantity(Rec, xRec);
-                    WhseValidateSourceLine.PurchaseLineVerifyChange(Rec, xRec);
+                    IsHandled := false;
+                    OnValidateQuantityOnBeforePurchaseLineVerifyChange(Rec, StatusCheckSuspended, IsHandled);
+                    if not IsHandled then
+                        WhseValidateSourceLine.PurchaseLineVerifyChange(Rec, xRec);
                     CheckApplToItemLedgEntry;
                 end;
 
@@ -635,12 +627,8 @@ table 39 "Purchase Line"
             var
                 IsHandled: Boolean;
             begin
-                GetLocation("Location Code");
-                if (CurrFieldNo <> 0) and (Type = Type::Item) and (not "Drop Shipment") then begin
-                    if Location."Require Receive" and ("Qty. to Receive" <> 0) then
-                        CheckWarehouse;
-                    WhseValidateSourceLine.PurchaseLineVerifyChange(Rec, xRec);
-                end;
+                if ("Qty. to Receive" <> 0) then
+                    CheckLocationRequireReceive();
                 OnValidateQtyToReceiveOnAfterCheck(Rec, CurrFieldNo);
 
                 if "Qty. to Receive" = Quantity - "Quantity Received" then begin
@@ -997,6 +985,7 @@ table 39 "Purchase Line"
             trigger OnValidate()
             var
                 Job: Record Job;
+                IsHandled: Boolean;
             begin
                 TestField("Drop Shipment", false);
                 TestField("Special Order", false);
@@ -1007,28 +996,31 @@ table 39 "Purchase Line"
                 if CheckReservationForJobNo then
                     TestField("Job No.", '');
 
-                if "Job No." <> xRec."Job No." then begin
-                    Validate("Job Task No.", '');
-                    Validate("Job Planning Line No.", 0);
-                end;
+                InitJobFields();
 
                 if "Job No." = '' then begin
                     CreateDim(
                       DATABASE::Job, "Job No.",
-                      DimMgt.TypeToTableID3(Type), "No.",
+                      DimMgt.TypeToTableID3(Type.AsInteger()), "No.",
                       DATABASE::"Responsibility Center", "Responsibility Center",
                       DATABASE::"Work Center", "Work Center No.");
                     exit;
                 end;
 
                 VerifyLineTypeForJob();
+
+                IsHandled := false;
+                OnValidateJobNoOnBeforeGetJob(Rec, xRec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 Job.Get("Job No.");
                 Job.TestBlocked;
                 "Job Currency Code" := Job."Currency Code";
 
                 CreateDim(
                   DATABASE::Job, "Job No.",
-                  DimMgt.TypeToTableID3(Type), "No.",
+                  DimMgt.TypeToTableID3(Type.AsInteger()), "No.",
                   DATABASE::"Responsibility Center", "Responsibility Center",
                   DATABASE::"Work Center", "Work Center No.");
             end;
@@ -1368,6 +1360,8 @@ table 39 "Purchase Line"
                 IsHandled: Boolean;
             begin
                 TestStatusOpen;
+                if "Prepmt. Amt. Inv." <> 0 then
+                    Error(CannotChangeVATGroupWithPrepmInvErr);
                 VATPostingSetup.Get("VAT Bus. Posting Group", "VAT Prod. Posting Group");
                 OnValidateVATProdPostingGroupOnAfterVATPostingSetupGet(VATPostingSetup);
                 "VAT Difference" := 0;
@@ -1383,7 +1377,7 @@ table 39 "Purchase Line"
                 if not IsHandled then
                     case "VAT Calculation Type" of
                         "VAT Calculation Type"::"Reverse Charge VAT",
-                      "VAT Calculation Type"::"Sales Tax":
+                        "VAT Calculation Type"::"Sales Tax":
                             "VAT %" := 0;
                         "VAT Calculation Type"::"Full VAT":
                             begin
@@ -1393,10 +1387,10 @@ table 39 "Purchase Line"
                     end;
 
                 if PurchHeader."Prices Including VAT" and (Type in [Type::Item, Type::Resource]) then
-                    "Direct Unit Cost" :=
+                    Validate("Direct Unit Cost",
                       Round(
                         "Direct Unit Cost" * (100 + "VAT %") / (100 + xRec."VAT %"),
-                        Currency."Unit-Amount Rounding Precision");
+                        Currency."Unit-Amount Rounding Precision"));
                 UpdateAmounts;
             end;
         }
@@ -1422,7 +1416,7 @@ table 39 "Purchase Line"
         field(95; "Reserved Quantity"; Decimal)
         {
             AccessByPermission = TableData "Purch. Rcpt. Header" = R;
-            CalcFormula = Sum ("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Document No."),
+            CalcFormula = Sum("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Document No."),
                                                                   "Source Ref. No." = FIELD("Line No."),
                                                                   "Source Type" = CONST(39),
                                                                   "Source Subtype" = FIELD("Document Type"),
@@ -1478,7 +1472,14 @@ table 39 "Purchase Line"
             end;
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateBlanketOrderLineNo(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 TestField("Quantity Received", 0);
                 if "Blanket Order Line No." <> 0 then begin
                     PurchLine2.Get("Document Type"::"Blanket Order", "Blanket Order No.", "Blanket Order Line No.");
@@ -1837,6 +1838,41 @@ table 39 "Purchase Line"
             Caption = 'Prepmt VAT Diff. Deducted';
             Editable = false;
         }
+        field(138; "IC Item Reference No."; Code[50])
+        {
+            AccessByPermission = TableData "Item Reference" = R;
+            Caption = 'IC Item Reference No.';
+
+            trigger OnLookup()
+            var
+                ItemReference: Record "Item Reference";
+                ItemVendorCatalog: Record "Item Vendor";
+            begin
+                if "No." <> '' then
+                    case "IC Partner Ref. Type" of
+                        "IC Partner Ref. Type"::"Cross Reference":
+                            begin
+                                GetPurchHeader();
+                                ItemReference.Reset();
+                                ItemReference.SetCurrentKey("Reference Type", "Reference Type No.");
+                                ItemReference.SetFilter(
+                                    "Reference Type", '%1|%2',
+                                    ItemReference."Reference Type"::Vendor, ItemReference."Reference Type"::" ");
+                                ItemReference.SetFilter("Reference Type No.", '%1|%2', PurchHeader."Buy-from Vendor No.", '');
+                                if PAGE.RunModal(PAGE::"Item Reference List", ItemReference) = ACTION::LookupOK then
+                                    Validate("IC Item Reference No.", ItemReference."Reference No.");
+                            end;
+                        "IC Partner Ref. Type"::"Vendor Item No.":
+                            begin
+                                GetPurchHeader();
+                                ItemVendorCatalog.SetCurrentKey("Vendor No.");
+                                ItemVendorCatalog.SetRange("Vendor No.", PurchHeader."Buy-from Vendor No.");
+                                if PAGE.RunModal(PAGE::"Vendor Item Catalog", ItemVendorCatalog) = ACTION::LookupOK then
+                                    Validate("IC Item Reference No.", ItemVendorCatalog."Vendor Item No.");
+                            end;
+                    end;
+            end;
+        }
         field(140; "Outstanding Amt. Ex. VAT (LCY)"; Decimal)
         {
             Caption = 'Outstanding Amt. Ex. VAT (LCY)';
@@ -1865,7 +1901,7 @@ table 39 "Purchase Line"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
 
             trigger OnValidate()
@@ -1879,7 +1915,14 @@ table 39 "Purchase Line"
             TableRelation = "Job Task"."Job Task No." WHERE("Job No." = FIELD("Job No."));
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateJobTaskNo(xRec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 TestField("Receipt No.", '');
 
                 if "Job Task No." <> xRec."Job Task No." then begin
@@ -1893,7 +1936,7 @@ table 39 "Purchase Line"
                     "Job Line Type" := "Job Line Type"::" ";
                     UpdateJobPrices;
                     CreateDim(
-                      DimMgt.TypeToTableID3(Type), "No.",
+                      DimMgt.TypeToTableID3(Type.AsInteger()), "No.",
                       DATABASE::Job, "Job No.",
                       DATABASE::"Responsibility Center", "Responsibility Center",
                       DATABASE::"Work Center", "Work Center No.");
@@ -2186,15 +2229,16 @@ table 39 "Purchase Line"
                 DeferralPostDate := PurchHeader."Posting Date";
 
                 DeferralUtilities.DeferralCodeOnValidate(
-                  "Deferral Code", DeferralUtilities.GetPurchDeferralDocType, '', '',
-                  "Document Type", "Document No.", "Line No.",
+                  "Deferral Code", "Deferral Document Type"::Purchase.AsInteger(), '', '',
+                  "Document Type".AsInteger(), "Document No.", "Line No.",
                   GetDeferralAmount(), DeferralPostDate,
                   Description, PurchHeader."Currency Code");
 
                 if "Document Type" = "Document Type"::"Return Order" then
                     "Returns Deferral Start Date" :=
-                      DeferralUtilities.GetDeferralStartDate(DeferralUtilities.GetPurchDeferralDocType,
-                        "Document Type", "Document No.", "Line No.", "Deferral Code", PurchHeader."Posting Date");
+                      DeferralUtilities.GetDeferralStartDate(
+                          "Deferral Document Type"::Purchase.AsInteger(),
+                          "Document Type".AsInteger(), "Document No.", "Line No.", "Deferral Code", PurchHeader."Posting Date");
             end;
         }
         field(1702; "Returns Deferral Start Date"; Date)
@@ -2207,13 +2251,16 @@ table 39 "Purchase Line"
                 DeferralUtilities: Codeunit "Deferral Utilities";
             begin
                 GetPurchHeader;
-                if DeferralHeader.Get(DeferralUtilities.GetPurchDeferralDocType, '', '', "Document Type", "Document No.", "Line No.") then
-                    DeferralUtilities.CreateDeferralSchedule("Deferral Code", DeferralUtilities.GetPurchDeferralDocType, '', '',
-                      "Document Type", "Document No.", "Line No.", GetDeferralAmount(),
-                      DeferralHeader."Calc. Method", "Returns Deferral Start Date",
-                      DeferralHeader."No. of Periods", true,
-                      DeferralHeader."Schedule Description", false,
-                      PurchHeader."Currency Code");
+                if DeferralHeader.Get(
+                    "Deferral Document Type"::Purchase.AsInteger(), '', '', "Document Type", "Document No.", "Line No.")
+                then
+                    DeferralUtilities.CreateDeferralSchedule(
+                        "Deferral Code", "Deferral Document Type"::Purchase.AsInteger(), '', '',
+                        "Document Type".AsInteger(), "Document No.", "Line No.", GetDeferralAmount(),
+                        DeferralHeader."Calc. Method", "Returns Deferral Start Date",
+                        DeferralHeader."No. of Periods", true,
+                        DeferralHeader."Schedule Description", false,
+                        PurchHeader."Currency Code");
             end;
         }
         field(5401; "Prod. Order No."; Code[20])
@@ -2228,10 +2275,7 @@ table 39 "Purchase Line"
 
             trigger OnValidate()
             begin
-                if "Drop Shipment" then
-                    Error(
-                      Text001,
-                      FieldCaption("Prod. Order No."), "Sales Order No.");
+                CheckDropShipment();
 
                 AddOnIntegrMgt.ValidateProdOrderOnPurchLine(Rec);
             end;
@@ -2500,7 +2544,7 @@ table 39 "Purchase Line"
         }
         field(5495; "Reserved Qty. (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Reservation Entry"."Quantity (Base)" WHERE("Source Type" = CONST(39),
+            CalcFormula = Sum("Reservation Entry"."Quantity (Base)" WHERE("Source Type" = CONST(39),
                                                                            "Source Subtype" = FIELD("Document Type"),
                                                                            "Source ID" = FIELD("Document No."),
                                                                            "Source Ref. No." = FIELD("Line No."),
@@ -2527,7 +2571,7 @@ table 39 "Purchase Line"
                     TestField("Job No.", '');
                     if "FA Posting Type" = "FA Posting Type"::" " then
                         "FA Posting Type" := "FA Posting Type"::"Acquisition Cost";
-                    GetFAPostingGroup;
+                    GetFAPostingGroup();
                 end else begin
                     "Depreciation Book Code" := '';
                     "FA Posting Date" := 0D;
@@ -2549,7 +2593,7 @@ table 39 "Purchase Line"
 
             trigger OnValidate()
             begin
-                GetFAPostingGroup;
+                GetFAPostingGroup();
             end;
         }
         field(5603; "Salvage Value"; Decimal)
@@ -2622,7 +2666,7 @@ table 39 "Purchase Line"
             begin
                 CreateDim(
                   DATABASE::"Responsibility Center", "Responsibility Center",
-                  DimMgt.TypeToTableID3(Type), "No.",
+                  DimMgt.TypeToTableID3(Type.AsInteger()), "No.",
                   DATABASE::Job, "Job No.",
                   DATABASE::"Work Center", "Work Center No.");
             end;
@@ -2631,6 +2675,9 @@ table 39 "Purchase Line"
         {
             AccessByPermission = TableData "Item Cross Reference" = R;
             Caption = 'Cross-Reference No.';
+            ObsoleteReason = 'Cross-Reference replaced by Item Reference feature.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '17.0';
 
             trigger OnLookup()
             begin
@@ -2650,16 +2697,25 @@ table 39 "Purchase Line"
         {
             Caption = 'Unit of Measure (Cross Ref.)';
             TableRelation = IF (Type = CONST(Item)) "Item Unit of Measure".Code WHERE("Item No." = FIELD("No."));
+            ObsoleteReason = 'Cross-Reference replaced by Item Reference feature.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '17.0';
         }
         field(5707; "Cross-Reference Type"; Option)
         {
             Caption = 'Cross-Reference Type';
             OptionCaption = ' ,Customer,Vendor,Bar Code';
             OptionMembers = " ",Customer,Vendor,"Bar Code";
+            ObsoleteReason = 'Cross-Reference replaced by Item Reference feature.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '17.0';
         }
         field(5708; "Cross-Reference Type No."; Code[30])
         {
             Caption = 'Cross-Reference Type No.';
+            ObsoleteReason = 'Cross-Reference replaced by Item Reference feature.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '17.0';
         }
         field(5709; "Item Category Code"; Code[20])
         {
@@ -2696,8 +2752,6 @@ table 39 "Purchase Line"
             Caption = 'Product Group Code';
             ObsoleteReason = 'Product Groups became first level children of Item Categories.';
             ObsoleteState = Removed;
-            TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
-            ValidateTableRelation = false;
             ObsoleteTag = '15.0';
         }
         field(5713; "Special Order"; Boolean)
@@ -2735,11 +2789,45 @@ table 39 "Purchase Line"
                     WhseValidateSourceLine.PurchaseLineVerifyChange(Rec, xRec);
             end;
         }
+        field(5725; "Item Reference No."; Code[50])
+        {
+            AccessByPermission = TableData "Item Reference" = R;
+            Caption = 'Item Reference No.';
+
+            trigger OnLookup()
+            begin
+                GetPurchHeader();
+                ItemReferenceMgt.PurchaseReferenceNoLookUp(Rec, PurchHeader);
+            end;
+
+            trigger OnValidate()
+            var
+                ItemReference: Record "Item Reference";
+            begin
+                GetPurchHeader();
+                "Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
+                ItemReferenceMgt.ValidatePurchaseReferenceNo(Rec, PurchHeader, ItemReference, true, CurrFieldNo);
+            end;
+        }
+        field(5726; "Item Reference Unit of Measure"; Code[10])
+        {
+            AccessByPermission = TableData "Item Reference" = R;
+            Caption = 'Item Reference Unit of Measure';
+            TableRelation = IF (Type = CONST(Item)) "Item Unit of Measure".Code WHERE("Item No." = FIELD("No."));
+        }
+        field(5727; "Item Reference Type"; Enum "Item Reference Type")
+        {
+            Caption = 'Item Reference Type';
+        }
+        field(5728; "Item Reference Type No."; Code[30])
+        {
+            Caption = 'Item Reference Type No.';
+        }
         field(5750; "Whse. Outstanding Qty. (Base)"; Decimal)
         {
             AccessByPermission = TableData Location = R;
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Receipt Line"."Qty. Outstanding (Base)" WHERE("Source Type" = CONST(39),
+            CalcFormula = Sum("Warehouse Receipt Line"."Qty. Outstanding (Base)" WHERE("Source Type" = CONST(39),
                                                                                         "Source Subtype" = FIELD("Document Type"),
                                                                                         "Source No." = FIELD("Document No."),
                                                                                         "Source Line No." = FIELD("Line No.")));
@@ -2913,12 +3001,12 @@ table 39 "Purchase Line"
 
             trigger OnValidate()
             begin
-                CheckItemChargeAssgnt;
+                CheckItemChargeAssgnt();
             end;
         }
         field(5801; "Qty. to Assign"; Decimal)
         {
-            CalcFormula = Sum ("Item Charge Assignment (Purch)"."Qty. to Assign" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Item Charge Assignment (Purch)"."Qty. to Assign" WHERE("Document Type" = FIELD("Document Type"),
                                                                                        "Document No." = FIELD("Document No."),
                                                                                        "Document Line No." = FIELD("Line No.")));
             Caption = 'Qty. to Assign';
@@ -2928,7 +3016,7 @@ table 39 "Purchase Line"
         }
         field(5802; "Qty. Assigned"; Decimal)
         {
-            CalcFormula = Sum ("Item Charge Assignment (Purch)"."Qty. Assigned" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Item Charge Assignment (Purch)"."Qty. Assigned" WHERE("Document Type" = FIELD("Document Type"),
                                                                                       "Document No." = FIELD("Document No."),
                                                                                       "Document Line No." = FIELD("Line No.")));
             Caption = 'Qty. Assigned';
@@ -3086,7 +3174,7 @@ table 39 "Purchase Line"
         field(7010; "Attached Doc Count"; Integer)
         {
             BlankNumbers = DontBlank;
-            CalcFormula = Count ("Document Attachment" WHERE("Table ID" = CONST(39),
+            CalcFormula = Count("Document Attachment" WHERE("Table ID" = CONST(39),
                                                              "No." = FIELD("Document No."),
                                                              "Document Type" = FIELD("Document Type"),
                                                              "Line No." = FIELD("Line No.")));
@@ -3128,6 +3216,9 @@ table 39 "Purchase Line"
                         "Over-Receipt Code" := OverReceiptMgt.GetDefaultOverReceiptCode(Rec);
                     TestField("Over-Receipt Code");
                 end;
+
+                if ((CurrFieldNo <> FieldNo("Qty. to Receive")) and ("Over-Receipt Quantity" <> 0)) then
+                    CheckLocationRequireReceive();
                 if (CurrFieldNo <> FieldNo("Over-Receipt Quantity")) and (CurrFieldNo <> 0) and (CurrFieldNo <> FieldNo("Over-Receipt Code")) then
                     "Over-Receipt Quantity" += xRec."Over-Receipt Quantity";
                 if ("Over-Receipt Code" <> '') then begin
@@ -3243,7 +3334,7 @@ table 39 "Purchase Line"
 
                 CreateDim(
                   DATABASE::"Work Center", "Work Center No.",
-                  DimMgt.TypeToTableID3(Type), "No.",
+                  DimMgt.TypeToTableID3(Type.AsInteger()), "No.",
                   DATABASE::Job, "Job No.",
                   DATABASE::"Responsibility Center", "Responsibility Center");
             end;
@@ -3387,8 +3478,13 @@ table 39 "Purchase Line"
     var
         PurchCommentLine: Record "Purch. Comment Line";
         SalesOrderLine: Record "Sales Line";
+        IsHandled: Boolean;
     begin
-        TestStatusOpen;
+        IsHandled := false;
+        OnDeleteOnBeforeTestStatusOpen(Rec, IsHandled);
+        if not IsHandled then
+            TestStatusOpen();
+
         if (Quantity <> 0) and ItemExists("No.") then begin
             ReservePurchLine.DeleteLine(Rec);
             if "Receipt No." = '' then
@@ -3438,7 +3534,7 @@ table 39 "Purchase Line"
         end;
 
         if Type = Type::Item then
-            DeleteItemChargeAssgnt("Document Type", "Document No.", "Line No.");
+            DeleteItemChargeAssignment("Document Type", "Document No.", "Line No.");
 
         if Type = Type::"Charge (Item)" then
             DeleteChargeChargeAssgnt("Document Type", "Document No.", "Line No.");
@@ -3449,6 +3545,7 @@ table 39 "Purchase Line"
             PurchLine2.SetRange("Document No.", "Document No.");
             PurchLine2.SetRange("Attached to Line No.", "Line No.");
             PurchLine2.SetFilter("Line No.", '<>%1', "Line No.");
+            OnDeleteOnBeforePurchLineDeleteAll(PurchLine2);
             PurchLine2.DeleteAll(true);
         end;
 
@@ -3474,8 +3571,8 @@ table 39 "Purchase Line"
 
         if "Deferral Code" <> '' then
             DeferralUtilities.DeferralCodeOnDelete(
-              DeferralUtilities.GetPurchDeferralDocType, '', '',
-              "Document Type", "Document No.", "Line No.");
+                "Deferral Document Type"::Purchase.AsInteger(), '', '',
+                "Document Type".AsInteger(), "Document No.", "Line No.");
     end;
 
     trigger OnInsert()
@@ -3487,7 +3584,7 @@ table 39 "Purchase Line"
         end;
         LockTable();
         PurchHeader."No." := '';
-        if ("Deferral Code" <> '') and (GetDeferralAmount <> 0) then
+        if ("Deferral Code" <> '') and (GetDeferralAmount() <> 0) then
             UpdateDeferralAmounts;
     end;
 
@@ -3572,6 +3669,7 @@ table 39 "Purchase Line"
         AddOnIntegrMgt: Codeunit AddOnIntegrManagement;
         DimMgt: Codeunit DimensionManagement;
         DistIntegration: Codeunit "Dist. Integration";
+        ItemReferenceMgt: Codeunit "Item Reference Management";
         CatalogItemMgt: Codeunit "Catalog Item Management";
         WhseValidateSourceLine: Codeunit "Whse. Validate Source Line";
         LeadTimeMgt: Codeunit "Lead-Time Management";
@@ -3607,7 +3705,10 @@ table 39 "Purchase Line"
         CannotChangePrepaidServiceChargeErr: Label 'You cannot change the line because it will affect service charges that are already invoiced as part of a prepayment.';
         LineInvoiceDiscountAmountResetTok: Label 'The value in the Inv. Discount Amount field in %1 has been cleared.', Comment = '%1 - Record ID';
         BlockedItemNotificationMsg: Label 'Item %1 is blocked, but it is allowed on this type of document.', Comment = '%1 is Item No.';
+        InvDiscForPrepmtExceededErr: Label 'You cannot enter an invoice discount for purchase document %1.\\You must cancel the prepayment invoice first and then you will be able to update the invoice discount.', Comment = '%1 - document number';
         CannotAllowInvDiscountErr: Label 'The value of the %1 field is not valid when the VAT Calculation Type field is set to "Full VAT".', Comment = '%1 is the name of not valid field';
+        CannotChangeVATGroupWithPrepmInvErr: Label 'You cannot change the VAT product posting group because prepayment invoices have been posted.\\You need to post the prepayment credit memo to be able to change the VAT product posting group.';
+        CannotChangePrepmtAmtDiffVAtPctErr: Label 'You cannot change the prepayment amount because the prepayment invoice has been posted with a different VAT percentage. Please check the settings on the prepayment G/L account.';
 
     procedure InitOutstanding()
     begin
@@ -3778,6 +3879,21 @@ table 39 "Purchase Line"
         OnAfterInitHeaderDefaults(Rec, PurchHeader);
     end;
 
+    local procedure InitJobFields()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeInitJobFields(Rec, xRec, IsHandled);
+        if IsHandled then
+            exit;
+
+        if "Job No." <> xRec."Job No." then begin
+            Validate("Job Task No.", '');
+            Validate("Job Planning Line No.", 0);
+        end;
+    end;
+
     procedure MaxQtyToInvoice(): Decimal
     var
         MaxQty: Decimal;
@@ -3833,6 +3949,8 @@ table 39 "Purchase Line"
             "VAT Difference" := 0;
         end;
         NotifyOnMissingSetup(FieldNo("Inv. Discount Amount"));
+
+        OnAfterCalcInvDiscToInvoice(Rec);
     end;
 
     procedure CalcLineAmount() LineAmount: Decimal
@@ -3929,7 +4047,10 @@ table 39 "Purchase Line"
         if PurchHeader."Language Code" <> '' then
             GetItemTranslation;
 
-        "Unit of Measure Code" := Item."Purch. Unit of Measure";
+        if Item."Purch. Unit of Measure" <> '' then
+            "Unit of Measure Code" := Item."Purch. Unit of Measure"
+        else
+            "Unit of Measure Code" := Item."Base Unit of Measure";
         InitDeferralCode;
         OnAfterAssignItemValues(Rec, Item, CurrFieldNo);
     end;
@@ -3941,7 +4062,7 @@ table 39 "Purchase Line"
         FixedAsset.Get("No.");
         FixedAsset.TestField(Inactive, false);
         FixedAsset.TestField(Blocked, false);
-        GetFAPostingGroup;
+        GetFAPostingGroup();
         Description := FixedAsset.Description;
         "Description 2" := FixedAsset."Description 2";
         "Allow Invoice Disc." := false;
@@ -4060,7 +4181,7 @@ table 39 "Purchase Line"
 
     procedure SetReservationEntry(var ReservEntry: Record "Reservation Entry")
     begin
-        ReservEntry.SetSource(DATABASE::"Purchase Line", "Document Type", "Document No.", "Line No.", '', 0);
+        ReservEntry.SetSource(DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", '', 0);
         ReservEntry.SetItemData("No.", Description, "Location Code", "Variant Code", "Qty. per Unit of Measure");
         if Type <> Type::Item then
             ReservEntry."Item No." := '';
@@ -4071,7 +4192,7 @@ table 39 "Purchase Line"
 
     procedure SetReservationFilters(var ReservEntry: Record "Reservation Entry")
     begin
-        ReservEntry.SetSourceFilter(DATABASE::"Purchase Line", "Document Type", "Document No.", "Line No.", false);
+        ReservEntry.SetSourceFilter(DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", false);
         ReservEntry.SetSourceFilter('', 0);
 
         OnAfterSetReservationFilters(ReservEntry, Rec);
@@ -4086,18 +4207,18 @@ table 39 "Purchase Line"
         exit(not ReservEntry.IsEmpty);
     end;
 
-    local procedure IsPriceCalcCalledByField(CurrPriceFieldNo: Integer): Boolean;
+    procedure IsPriceCalcCalledByField(CurrPriceFieldNo: Integer): Boolean;
     begin
         exit(FieldCausedPriceCalculation = CurrPriceFieldNo);
     end;
 
-    local procedure PlanPriceCalcByField(CurrPriceFieldNo: Integer)
+    procedure PlanPriceCalcByField(CurrPriceFieldNo: Integer)
     begin
         if FieldCausedPriceCalculation = 0 then
             FieldCausedPriceCalculation := CurrPriceFieldNo;
     end;
 
-    local procedure ClearFieldCausedPriceCalculation()
+    procedure ClearFieldCausedPriceCalculation()
     begin
         FieldCausedPriceCalculation := 0;
     end;
@@ -4136,10 +4257,11 @@ table 39 "Purchase Line"
             OnUpdateDirectUnitCostOnBeforeFindPrice(PurchHeader, Rec, CalledByFieldNo, CurrFieldNo, IsHandled);
             if not IsHandled then begin
                 GetPriceCalculationHandler(PurchHeader, PriceCalculation);
-                PriceCalculation.ApplyPrice(CalledByFieldNo);
-                if not ("Copied From Posted Doc." and IsCreditDocType) then
+                if not ("Copied From Posted Doc." and IsCreditDocType()) then begin
+                    PriceCalculation.ApplyPrice(CalledByFieldNo);
                     PriceCalculation.ApplyDiscount();
-                GetLineWithPrice(PriceCalculation);
+                end;
+                GetLineWithCalculatedPrice(PriceCalculation);
             end;
             Validate("Direct Unit Cost");
         end;
@@ -4152,7 +4274,7 @@ table 39 "Purchase Line"
         OnAfterUpdateDirectUnitCost(Rec, xRec, CalledByFieldNo, CurrFieldNo);
     end;
 
-    local procedure GetLineWithPrice(var PriceCalculation: Interface "Price Calculation")
+    local procedure GetLineWithCalculatedPrice(var PriceCalculation: Interface "Price Calculation")
     var
         Line: Variant;
     begin
@@ -4163,13 +4285,22 @@ table 39 "Purchase Line"
     local procedure GetPriceCalculationHandler(PurchaseHeader: Record "Purchase Header"; var PriceCalculation: Interface "Price Calculation")
     var
         PriceCalculationMgt: codeunit "Price Calculation Mgt.";
-        PurchaseLinePrice: Codeunit "Purchase Line - Price";
+        LineWithPrice: Interface "Line With Price";
         PriceType: Enum "Price Type";
     begin
         if (PurchaseHeader."No." = '') and ("Document No." <> '') then
             PurchaseHeader.Get("Document Type", "Document No.");
-        PurchaseLinePrice.SetLine(PriceType::Purchase, PurchaseHeader, Rec);
-        PriceCalculationMgt.GetHandler(PurchaseLinePrice, PriceCalculation);
+        GetLineWithPrice(LineWithPrice);
+        LineWithPrice.SetLine(PriceType::Purchase, PurchaseHeader, Rec);
+        PriceCalculationMgt.GetHandler(LineWithPrice, PriceCalculation);
+    end;
+
+    procedure GetLineWithPrice(var LineWithPrice: Interface "Line With Price")
+    var
+        PurchaseLinePrice: Codeunit "Purchase Line - Price";
+    begin
+        LineWithPrice := PurchaseLinePrice;
+        OnAfterGetLineWithPrice(LineWithPrice);
     end;
 
     procedure CountDiscount(ShowAll: Boolean): Integer;
@@ -4210,7 +4341,7 @@ table 39 "Purchase Line"
     begin
         GetPriceCalculationHandler(PurchHeader, PriceCalculation);
         PriceCalculation.PickDiscount();
-        GetLineWithPrice(PriceCalculation);
+        GetLineWithCalculatedPrice(PriceCalculation);
     end;
 
     procedure PickPrice()
@@ -4219,7 +4350,17 @@ table 39 "Purchase Line"
     begin
         GetPriceCalculationHandler(PurchHeader, PriceCalculation);
         PriceCalculation.PickPrice();
-        GetLineWithPrice(PriceCalculation);
+        GetLineWithCalculatedPrice(PriceCalculation);
+    end;
+
+    procedure UpdateReferencePriceAndDiscount();
+    var
+        PriceCalculation: Interface "Price Calculation";
+    begin
+        GetPriceCalculationHandler(PurchHeader, PriceCalculation);
+        PriceCalculation.ApplyPrice(FieldNo("Cross-Reference No."));
+        PriceCalculation.ApplyDiscount();
+        GetLineWithCalculatedPrice(PriceCalculation);
     end;
 
     procedure UpdateUnitCost()
@@ -4248,11 +4389,11 @@ table 39 "Purchase Line"
             if PurchHeader."Prices Including VAT" then
                 "Unit Cost" :=
                   ("Direct Unit Cost" - DiscountAmountPerQty) * (1 + "Indirect Cost %" / 100) / (1 + "VAT %" / 100) +
-                  GetOverheadRateFCY - "VAT Difference"
+                  GetOverheadRateFCY() - "VAT Difference"
             else
                 "Unit Cost" :=
                   ("Direct Unit Cost" - DiscountAmountPerQty) * (1 + "Indirect Cost %" / 100) +
-                  GetOverheadRateFCY;
+                  GetOverheadRateFCY();
 
         OnUpdateUnitCostOnBeforeUpdateUnitCostLCY(Rec, xRec, PurchHeader, CurrFieldNo, Item, SKU, Currency, GLSetup);
 
@@ -4329,11 +4470,30 @@ table 39 "Purchase Line"
         InitOutstandingAmount;
 
         if Type = Type::"Charge (Item)" then
-            UpdateItemChargeAssgnt;
+            UpdateItemChargeAssgnt();
 
         CalcPrepaymentToDeduct;
 
         OnAfterUpdateAmountsDone(Rec, xRec, CurrFieldNo);
+    end;
+
+    local procedure UpdateJobFields()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeUpdateJobFields(Rec, xRec, IsHandled);
+        if IsHandled then
+            exit;
+
+        if xRec."Job No." <> '' then
+            Validate("Job No.", xRec."Job No.");
+        "Job Line Type" := xRec."Job Line Type";
+        if xRec."Job Task No." <> '' then begin
+            Validate("Job Task No.", xRec."Job Task No.");
+            if "No." = xRec."No." then
+                Validate("Job Planning Line No.", xRec."Job Planning Line No.");
+        end;
     end;
 
     procedure UpdateVATAmounts()
@@ -4344,8 +4504,12 @@ table 39 "Purchase Line"
         TotalAmount: Decimal;
         TotalAmountInclVAT: Decimal;
         TotalQuantityBase: Decimal;
+        IsHandled: Boolean;
     begin
-        OnBeforeUpdateVATAmounts(Rec);
+        IsHandled := false;
+        OnBeforeUpdateVATAmounts(Rec, IsHandled);
+        if IsHandled then
+            exit;
 
         GetPurchHeader;
         PurchLine2.SetRange("Document Type", "Document Type");
@@ -4513,6 +4677,8 @@ table 39 "Purchase Line"
                 VATPostingSetup.TestField("VAT Calculation Type", "VAT Calculation Type");
             end else
                 Clear(VATPostingSetup);
+            if ("Prepayment VAT %" <> 0) and ("Prepayment VAT %" <> VATPostingSetup."VAT %") and ("Prepmt. Amt. Inv." <> 0) then
+                Error(CannotChangePrepmtAmtDiffVAtPctErr);
             "Prepayment VAT %" := VATPostingSetup."VAT %";
             "Prepmt. VAT Calc. Type" := VATPostingSetup."VAT Calculation Type";
             "Prepayment VAT Identifier" := VATPostingSetup."VAT Identifier";
@@ -4585,7 +4751,7 @@ table 39 "Purchase Line"
             "FA Posting Type" := "FA Posting Type"::"Acquisition Cost";
         FADeprBook.Get("No.", "Depreciation Book Code");
         FADeprBook.TestField("FA Posting Group");
-        FAPostingGr.Get(FADeprBook."FA Posting Group");
+        FAPostingGr.GetPostingGroup(FADeprBook."FA Posting Group", FADeprBook."Depreciation Book Code");
         case "FA Posting Type" of
             "FA Posting Type"::"Acquisition Cost":
                 LocalGLAcc.Get(FAPostingGr.GetAcquisitionCostAccount);
@@ -4837,8 +5003,13 @@ table 39 "Purchase Line"
     end;
 
     procedure ValidateShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    var
+        IsHandled: Boolean;
     begin
-        OnBeforeValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
+        IsHandled := false;
+        OnBeforeValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode, IsHandled);
+        if IsHandled then
+            exit;
 
         DimMgt.ValidateShortcutDimValues(FieldNumber, ShortcutDimCode, "Dimension Set ID");
         VerifyItemLineDim;
@@ -4847,7 +5018,14 @@ table 39 "Purchase Line"
     end;
 
     procedure LookupShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeLookupShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode, IsHandled);
+        if IsHandled then
+            exit;
+
         DimMgt.LookupDimValueCode(FieldNumber, ShortcutDimCode);
         ValidateShortcutDimCode(FieldNumber, ShortcutDimCode);
     end;
@@ -4883,8 +5061,10 @@ table 39 "Purchase Line"
         TestField("No.");
         TestField(Quantity);
 
-        if Type <> Type::"Charge (Item)" then
-            Error(ItemChargeAssignmentErr);
+        if Type <> Type::"Charge (Item)" then begin
+            Message(ItemChargeAssignmentErr);
+            exit;
+        end;
 
         GetPurchHeader;
         if PurchHeader."Currency Code" = '' then
@@ -4917,7 +5097,6 @@ table 39 "Purchase Line"
               Round(ItemChargeAssgntLineAmt / Quantity,
                 Currency."Unit-Amount Rounding Precision");
         end;
-
 
         IsHandled := false;
         OnShowItemChargeAssgntOnBeforeCalcItemCharge(Rec, ItemChargeAssgntLineAmt, Currency, IsHandled, ItemChargeAssgntPurch);
@@ -4998,7 +5177,7 @@ table 39 "Purchase Line"
         end;
     end;
 
-    local procedure DeleteItemChargeAssgnt(DocType: Option; DocNo: Code[20]; DocLineNo: Integer)
+    procedure DeleteItemChargeAssignment(DocType: Enum "Purchase Document Type"; DocNo: Code[20]; DocLineNo: Integer)
     var
         ItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)";
     begin
@@ -5011,7 +5190,7 @@ table 39 "Purchase Line"
         OnAfterDeleteChargeChargeAssgnt(Rec, xRec, CurrFieldNo);
     end;
 
-    local procedure DeleteChargeChargeAssgnt(DocType: Option; DocNo: Code[20]; DocLineNo: Integer)
+    local procedure DeleteChargeChargeAssgnt(DocType: Enum "Purchase Document Type"; DocNo: Code[20]; DocLineNo: Integer)
     var
         ItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)";
     begin
@@ -5090,10 +5269,15 @@ table 39 "Purchase Line"
             exit;
 
         if not "System-Created Entry" then
-            if HasTypeToFillMandatoryFields then
+            if (xRec.Type <> Type) or HasTypeToFillMandatoryFields then
                 PurchHeader.TestField(Status, PurchHeader.Status::Open);
 
         OnAfterTestStatusOpen(Rec, PurchHeader);
+    end;
+
+    procedure GetSuspendedStatusCheck(): Boolean
+    begin
+        exit(StatusCheckSuspended);
     end;
 
     procedure SuspendStatusCheck(Suspend: Boolean)
@@ -5349,7 +5533,7 @@ table 39 "Purchase Line"
         AmtToHandle: Decimal;
         RoundingLineInserted: Boolean;
     begin
-        if IsCalcVATAmountLinesHandled(PurchHeader, PurchLine, VATAmountLine) then
+        if IsCalcVATAmountLinesHandled(PurchHeader, PurchLine, VATAmountLine, QtyType) then
             exit;
 
         Currency.Initialize(PurchHeader."Currency Code");
@@ -5570,12 +5754,7 @@ table 39 "Purchase Line"
                 (Location2."Require Receive" or Location2."Require Put-away"))
             then begin
                 if WhseValidateSourceLine.WhseLinesExist(
-                     DATABASE::"Purchase Line",
-                     "Document Type",
-                     "Document No.",
-                     "Line No.",
-                     0,
-                     Quantity)
+                     DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, Quantity)
                 then
                     ShowDialog := ShowDialog::Error
                 else
@@ -5597,12 +5776,7 @@ table 39 "Purchase Line"
                 (Location2."Require Shipment" or Location2."Require Pick"))
             then begin
                 if WhseValidateSourceLine.WhseLinesExist(
-                     DATABASE::"Purchase Line",
-                     "Document Type",
-                     "Document No.",
-                     "Line No.",
-                     0,
-                     Quantity)
+                     DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, Quantity)
                 then
                     ShowDialog := ShowDialog::Error
                 else
@@ -5640,6 +5814,7 @@ table 39 "Purchase Line"
             GetItem(Item);
             QtyPerUOM := UOMMgt.GetQtyPerUnitOfMeasure(Item, "Unit of Measure Code");
         end;
+        OnAfterGetQtyPerUOM(QtyPerUOM);
 
         exit(
           CurrExchRate.ExchangeAmtLCYToFCY(
@@ -5701,8 +5876,9 @@ table 39 "Purchase Line"
     var
         ItemTrackingMgt: Codeunit "Item Tracking Management";
     begin
-        exit(ItemTrackingMgt.ComposeRowID(DATABASE::"Purchase Line", "Document Type",
-            "Document No.", '', 0, "Line No."));
+        exit(
+            ItemTrackingMgt.ComposeRowID(
+                DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", '', 0, "Line No."));
     end;
 
     local procedure GetDefaultBin()
@@ -5754,7 +5930,6 @@ table 39 "Purchase Line"
     procedure CrossReferenceNoLookUp()
     var
         ItemCrossReference: Record "Item Cross Reference";
-        PriceCalculation: Interface "Price Calculation";
     begin
         if Type = Type::Item then begin
             GetPurchHeader;
@@ -5770,12 +5945,7 @@ table 39 "Purchase Line"
                 "Cross-Reference No." := ItemCrossReference."Cross-Reference No.";
                 ValidateCrossReferenceNo(ItemCrossReference, false);
                 Validate("Cross-Reference No.", ItemCrossReference."Cross-Reference No.");
-
-                GetPriceCalculationHandler(PurchHeader, PriceCalculation);
-                PriceCalculation.ApplyPrice(FieldNo("Cross-Reference No."));
-                PriceCalculation.ApplyDiscount();
-                GetLineWithPrice(PriceCalculation);
-
+                UpdateReferencePriceAndDiscount();
                 OnCrossReferenceNoLookupOnBeforeValidateDirectUnitCost(PurchHeader, Rec);
                 Validate("Direct Unit Cost");
             end;
@@ -5849,7 +6019,13 @@ table 39 "Purchase Line"
         Item: Record Item;
         FindRecordManagement: Codeunit "Find Record Management";
         FoundNo: Text;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeFindOrCreateRecordByNo(Rec, xRec, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit("No.");
+
         GetPurchSetup;
 
         if Type = Type::Item then begin
@@ -5858,7 +6034,7 @@ table 39 "Purchase Line"
             then
                 exit(CopyStr(FoundNo, 1, MaxStrLen("No.")))
         end else
-            exit(FindRecordManagement.FindNoFromTypedValue(Type, "No.", not "System-Created Entry"));
+            exit(FindRecordManagement.FindNoFromTypedValue(Type.AsInteger(), "No.", not "System-Created Entry"));
 
         exit(SourceNo);
     end;
@@ -5944,7 +6120,7 @@ table 39 "Purchase Line"
         if ("Qty. to Invoice" <> 0) and ("Prepmt. Amt. Inv." <> 0) then begin
             GetPurchHeader;
             if ("Prepayment %" = 100) and not IsFinalInvoice then
-                "Prepmt Amt to Deduct" := GetLineAmountToHandle("Qty. to Invoice")
+                "Prepmt Amt to Deduct" := GetLineAmountToHandle("Qty. to Invoice") - "Inv. Disc. Amount to Invoice"
             else
                 "Prepmt Amt to Deduct" :=
                   Round(
@@ -6000,9 +6176,9 @@ table 39 "Purchase Line"
         else
             DocType := DocType::Invoice;
 
-        if ("Prepayment %" = 100) and not "Prepayment Line" and ("Prepmt Amt to Deduct" <> 0) and ("Inv. Discount Amount" = 0) then
+        if ("Prepayment %" = 100) and not "Prepayment Line" and ("Prepmt Amt to Deduct" <> 0) then
             if PurchasePostPrepayments.PrepmtAmount(Rec, DocType) <= 0 then
-                exit("Prepmt Amt to Deduct");
+                exit("Prepmt Amt to Deduct" + "Inv. Disc. Amount to Invoice");
         exit(GetLineAmountToHandle(QtyToHandle));
     end;
 
@@ -6162,14 +6338,14 @@ table 39 "Purchase Line"
     begin
         TestField("Document No.");
         TestField("Line No.");
-        PurchCommentLine.ShowComments("Document Type", "Document No.", "Line No.");
+        PurchCommentLine.ShowComments("Document Type".AsInteger(), "Document No.", "Line No.");
     end;
 
     procedure SetDefaultQuantity()
     begin
         GetPurchSetup;
         if PurchSetup."Default Qty. to Receive" = PurchSetup."Default Qty. to Receive"::Blank then begin
-            if ("Document Type" = "Document Type"::Order) or ("Document Type" = "Document Type"::Quote) then begin
+            if (("Document Type" = "Document Type"::Order) and ("Over-Receipt Quantity" = 0)) or ("Document Type" = "Document Type"::Quote) then begin
                 "Qty. to Receive" := 0;
                 "Qty. to Receive (Base)" := 0;
                 "Qty. to Invoice" := 0;
@@ -6268,7 +6444,7 @@ table 39 "Purchase Line"
         exit(false);
     end;
 
-    procedure FilterLinesWithItemToPlan(var Item: Record Item; DocumentType: Option)
+    procedure FilterLinesWithItemToPlan(var Item: Record Item; DocumentType: Enum "Purchase Document Type")
     begin
         Reset;
         SetCurrentKey("Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date");
@@ -6284,22 +6460,22 @@ table 39 "Purchase Line"
         SetFilter("Outstanding Qty. (Base)", '<>0');
         SetFilter("Unit of Measure Code", Item.GetFilter("Unit of Measure Filter"));
 
-        OnAfterFilterLinesWithItemToPlan(Rec, Item, DocumentType);
+        OnAfterFilterLinesWithItemToPlan(Rec, Item, DocumentType.AsInteger());
     end;
 
-    procedure FindLinesWithItemToPlan(var Item: Record Item; DocumentType: Option): Boolean
+    procedure FindLinesWithItemToPlan(var Item: Record Item; DocumentType: Enum "Purchase Document Type"): Boolean
     begin
         FilterLinesWithItemToPlan(Item, DocumentType);
         exit(Find('-'));
     end;
 
-    procedure LinesWithItemToPlanExist(var Item: Record Item; DocumentType: Option): Boolean
+    procedure LinesWithItemToPlanExist(var Item: Record Item; DocumentType: Enum "Purchase Document Type"): Boolean
     begin
         FilterLinesWithItemToPlan(Item, DocumentType);
         exit(not IsEmpty);
     end;
 
-    procedure FilterLinesForReservation(ReservationEntry: Record "Reservation Entry"; DocumentType: Option; AvailabilityFilter: Text; Positive: Boolean)
+    procedure FilterLinesForReservation(ReservationEntry: Record "Reservation Entry"; DocumentType: Enum "Purchase Document Type"; AvailabilityFilter: Text; Positive: Boolean)
     var
         IsHandled: Boolean;
     begin
@@ -6323,11 +6499,17 @@ table 39 "Purchase Line"
         SetRange("Job No.", ' ');
     end;
 
-    procedure GetVPGInvRoundAcc(var PurchHeader: Record "Purchase Header"): Code[20]
+    procedure GetVPGInvRoundAcc(var PurchHeader: Record "Purchase Header") AccountNo: Code[20]
     var
         Vendor: Record Vendor;
         VendorPostingGroup: Record "Vendor Posting Group";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetVPGInvRoundAcc(PurchHeader, Vendor, AccountNo, IsHandled);
+        if IsHandled then
+            exit(AccountNo);
+
         GetPurchSetup;
         if PurchSetup."Invoice Rounding" then
             if Vendor.Get(PurchHeader."Pay-to Vendor No.") then
@@ -6558,28 +6740,43 @@ table 39 "Purchase Line"
         "Shortcut Dimension 2 Code" := DimValue2;
     end;
 
-    local procedure UpdateItemCrossRef()
-    begin
-        DistIntegration.EnterPurchaseItemCrossRef(Rec);
-        UpdateICPartner;
-    end;
-
     local procedure UpdateItemReference()
     begin
-        UpdateItemCrossRef;
+        if ItemReferenceMgt.IsEnabled() then
+            ItemReferenceMgt.EnterPurchaseItemReference(Rec)
+        else
+            DistIntegration.EnterPurchaseItemCrossRef(Rec);
+
+        UpdateICPartner();
+
         if Type <> Type::Item then
             exit;
 
+        if ItemReferenceMgt.IsEnabled() then
+            UpdateVendorItemNoFromItemReference()
+        else
+            UpdateVendorItemNoFromItemCrossRef();
+    end;
+
+    local procedure UpdateVendorItemNoFromItemCrossRef()
+    begin
         if "Cross-Reference No." = '' then
-            SetVendorItemNo
+            SetVendorItemNo()
         else
             Validate("Vendor Item No.", "Cross-Reference No.");
     end;
 
-    local procedure UpdateICPartner()
+    local procedure UpdateVendorItemNoFromItemReference()
+    begin
+        if "Item Reference No." = '' then
+            SetVendorItemNo()
+        else
+            Validate("Vendor Item No.", "Item Reference No.");
+    end;
+
+    procedure UpdateICPartner()
     var
         ICPartner: Record "IC Partner";
-        ItemCrossReference: Record "Item Cross Reference";
     begin
         if PurchHeader."Send IC Document" and
            (PurchHeader."IC Direction" = PurchHeader."IC Direction"::Outgoing)
@@ -6587,12 +6784,12 @@ table 39 "Purchase Line"
             case Type of
                 Type::" ", Type::"Charge (Item)":
                     begin
-                        "IC Partner Ref. Type" := Type.AsInteger();
+                        "IC Partner Ref. Type" := Type;
                         "IC Partner Reference" := "No.";
                     end;
                 Type::"G/L Account":
                     begin
-                        "IC Partner Ref. Type" := Type.AsInteger();
+                        "IC Partner Ref. Type" := Type;
                         "IC Partner Reference" := GLAcc."Default IC Partner G/L Acc. No";
                     end;
                 Type::Item:
@@ -6608,15 +6805,11 @@ table 39 "Purchase Line"
                                         Validate("IC Partner Ref. Type", "IC Partner Ref. Type"::Item)
                                     else
                                         Validate("IC Partner Ref. Type", "IC Partner Ref. Type"::"Cross Reference");
-                                    ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Vendor);
-                                    ItemCrossReference.SetRange("Cross-Reference Type No.", "Buy-from Vendor No.");
-                                    ItemCrossReference.SetRange("Item No.", "No.");
-                                    ItemCrossReference.SetRange("Variant Code", "Variant Code");
-                                    ItemCrossReference.SetRange("Unit of Measure", "Unit of Measure Code");
-                                    if ItemCrossReference.FindFirst then
-                                        "IC Partner Reference" := ItemCrossReference."Cross-Reference No."
+
+                                    if ItemReferenceMgt.IsEnabled() then
+                                        UpdateICPartnerItemReference()
                                     else
-                                        "IC Partner Reference" := "No.";
+                                        UpdateICPartnerItemCrossReference();
                                 end;
                             ICPartner."Outbound Purch. Item No. Type"::"Vendor Item No.":
                                 begin
@@ -6633,6 +6826,37 @@ table 39 "Purchase Line"
             end;
         OnAfterUpdateICPartner(Rec, PurchHeader);
     end;
+
+    local procedure UpdateICPartnerItemReference()
+    var
+        ItemReference: Record "Item Reference";
+    begin
+        ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::Vendor);
+        ItemReference.SetRange("Reference Type No.", "Buy-from Vendor No.");
+        ItemReference.SetRange("Item No.", "No.");
+        ItemReference.SetRange("Variant Code", "Variant Code");
+        ItemReference.SetRange("Unit of Measure", "Unit of Measure Code");
+        if ItemReference.FindFirst() then
+            "IC Item Reference No." := ItemReference."Reference No."
+        else
+            "IC Item Reference No." := "No.";
+    end;
+
+    local procedure UpdateICPartnerItemCrossReference()
+    var
+        ItemCrossReference: Record "Item Cross Reference";
+    begin
+        ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Vendor);
+        ItemCrossReference.SetRange("Cross-Reference Type No.", "Buy-from Vendor No.");
+        ItemCrossReference.SetRange("Item No.", "No.");
+        ItemCrossReference.SetRange("Variant Code", "Variant Code");
+        ItemCrossReference.SetRange("Unit of Measure", "Unit of Measure Code");
+        if ItemCrossReference.FindFirst() then
+            "IC Partner Reference" := ItemCrossReference."Cross-Reference No."
+        else
+            "IC Partner Reference" := "No.";
+    end;
+
 
     local procedure CalcTotalAmtToAssign(TotalQtyToAssign: Decimal) TotalAmtToAssign: Decimal
     begin
@@ -6684,9 +6908,9 @@ table 39 "Purchase Line"
         end;
 
         DeferralUtilities.RemoveOrSetDeferralSchedule(
-          "Deferral Code", DeferralUtilities.GetPurchDeferralDocType, '', '',
-          "Document Type", "Document No.", "Line No.",
-          GetDeferralAmount(), DeferralPostDate, Description, PurchHeader."Currency Code", AdjustStartDate);
+            "Deferral Code", "Deferral Document Type"::Purchase.AsInteger(), '', '',
+            "Document Type".AsInteger(), "Document No.", "Line No.",
+            GetDeferralAmount(), DeferralPostDate, Description, PurchHeader."Currency Code", AdjustStartDate);
     end;
 
     procedure ShowDeferrals(PostingDate: Date; CurrencyCode: Code[10]): Boolean
@@ -6701,8 +6925,8 @@ table 39 "Purchase Line"
 
         exit(
             DeferralUtilities.OpenLineScheduleEdit(
-                "Deferral Code", DeferralUtilities.GetPurchDeferralDocType, '', '',
-                "Document Type", "Document No.", "Line No.",
+                "Deferral Code", "Deferral Document Type"::Purchase.AsInteger(), '', '',
+                "Document Type".AsInteger(), "Document No.", "Line No.",
                 GetDeferralAmount(), PostingDate, Description, CurrencyCode));
     end;
 
@@ -6836,7 +7060,7 @@ table 39 "Purchase Line"
         exit(Format(Type));
     end;
 
-    procedure RenameNo(LineType: Option; OldNo: Code[20]; NewNo: Code[20])
+    procedure RenameNo(LineType: Enum "Purchase Document Type"; OldNo: Code[20]; NewNo: Code[20])
     begin
         Reset;
         SetRange(Type, LineType);
@@ -6874,8 +7098,10 @@ table 39 "Purchase Line"
             "Prepmt. Line Amount" := Amount;
         if PurchHeader."Prices Including VAT" and ("Amount Including VAT" > 0) and ("Amount Including VAT" < "Prepmt. Line Amount") then
             "Prepmt. Line Amount" := "Amount Including VAT";
+        if ("Prepmt. Line Amount" < "Prepmt. Amt. Inv.") and ("Inv. Discount Amount" <> 0) then
+            Error(InvDiscForPrepmtExceededErr, "Document No.");
 
-        OnAfterUpdateBaseAmounts(Rec, xRec, CurrFieldNo);
+        OnAfterUpdateBaseAmounts(Rec, xRec, CurrFieldNo, NewAmount, NewAmountIncludingVAT, NewVATBaseAmount);
     end;
 
     local procedure UpdatePrepmtAmounts()
@@ -6923,10 +7149,10 @@ table 39 "Purchase Line"
             end;
     end;
 
-    local procedure IsCalcVATAmountLinesHandled(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var VATAmountLine: Record "VAT Amount Line") IsHandled: Boolean
+    local procedure IsCalcVATAmountLinesHandled(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var VATAmountLine: Record "VAT Amount Line"; QtyType: Option General,Invoicing,Shipping) IsHandled: Boolean
     begin
         IsHandled := false;
-        OnBeforeCalcVATAmountLines(PurchHeader, PurchLine, VATAmountLine, IsHandled);
+        OnBeforeCalcVATAmountLines(PurchHeader, PurchLine, VATAmountLine, IsHandled, QtyType);
         exit(IsHandled);
     end;
 
@@ -6937,7 +7163,11 @@ table 39 "Purchase Line"
         if not OverReceiptMgt.IsOverReceiptAllowed() or (CurrFieldNo <> FieldNo("Qty. to Receive")) or (Abs("Qty. to Receive") <= Abs("Outstanding Quantity")) then
             exit(false);
 
-        Validate("Over-Receipt Quantity", "Qty. to Receive" - xRec."Qty. to Receive");
+        GetPurchSetup();
+        if (PurchSetup."Default Qty. to Receive" = PurchSetup."Default Qty. to Receive"::Blank) then
+            Validate("Over-Receipt Quantity", "Qty. to Receive" - Quantity + "Quantity Received")
+        else
+            Validate("Over-Receipt Quantity", "Qty. to Receive" - xRec."Qty. to Receive");
         exit(true);
     end;
 
@@ -6999,6 +7229,29 @@ table 39 "Purchase Line"
             "VAT Difference" := 0;
             LineAmountChanged := true;
         end;
+    end;
+
+    local procedure CheckLocationRequireReceive();
+    begin
+        GetLocation("Location Code");
+        if (CurrFieldNo <> 0) and (Type = Type::Item) and (not "Drop Shipment") then begin
+            if Location."Require Receive" then
+                CheckWarehouse();
+            WhseValidateSourceLine.PurchaseLineVerifyChange(Rec, xRec);
+        end;
+    end;
+
+    local procedure CheckDropShipment()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckDropShipment(IsHandled);
+        if IsHandled then
+            exit;
+
+        if "Drop Shipment" then
+            Error(Text001, FieldCaption("Prod. Order No."), "Sales Order No.");
     end;
 
     [IntegrationEvent(false, false)]
@@ -7086,6 +7339,11 @@ table 39 "Purchase Line"
     begin
     end;
 
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterGetLineWithPrice(var LineWithPrice: Interface "Line With Price")
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterLinesWithItemToPlan(var PurchaseLine: Record "Purchase Line"; var Item: Record Item; DocumentType: Option)
     begin
@@ -7162,6 +7420,11 @@ table 39 "Purchase Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcInvDiscToInvoice(var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCalcLineAmount(var PurchaseLine: Record "Purchase Line"; var LineAmount: Decimal)
     begin
     end;
@@ -7193,6 +7456,11 @@ table 39 "Purchase Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetLineAmountToHandle(PurchLine: Record "Purchase Line"; QtyToHandle: Decimal; var LineAmount: Decimal; var LineDiscAmount: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterGetQtyPerUOM(var QtyPerUOM: Decimal)
     begin
     end;
 
@@ -7237,7 +7505,7 @@ table 39 "Purchase Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterUpdateBaseAmounts(var PurchLine: Record "Purchase Line"; var xPurchLine: Record "Purchase Line"; CurrFieldNo: Integer)
+    local procedure OnAfterUpdateBaseAmounts(var PurchLine: Record "Purchase Line"; var xPurchLine: Record "Purchase Line"; CurrFieldNo: Integer; NewAmount: Decimal; NewAmountIncludingVAT: Decimal; NewVATBaseAmount: Decimal)
     begin
     end;
 
@@ -7337,7 +7605,7 @@ table 39 "Purchase Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCalcVATAmountLines(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var VATAmountLine: Record "VAT Amount Line"; var IsHandled: Boolean)
+    local procedure OnBeforeCalcVATAmountLines(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var VATAmountLine: Record "VAT Amount Line"; var IsHandled: Boolean; QtyType: Option General,Invoicing,Shipping)
     begin
     end;
 
@@ -7367,7 +7635,22 @@ table 39 "Purchase Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindOrCreateRecordByNo(var PurchLine: Record "Purchase Line"; xPurchLine: Record "Purchase Line"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeFormatType(PurchaseLine: Record "Purchase Line"; var FormattedType: Text[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetVPGInvRoundAcc(PurchHeader: Record "Purchase Header"; Vendor: Record Vendor; var AccountNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitJobFields(var PurchLine: Record "Purchase Line"; var xPurchLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7393,6 +7676,11 @@ table 39 "Purchase Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeJobTaskIsSet(PurchLine: Record "Purchase Line"; var IsJobLine: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupShortcutDimCode(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20]; var IsHandled: Boolean)
     begin
     end;
 
@@ -7442,6 +7730,11 @@ table 39 "Purchase Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateJobFields(var PurchLine: Record "Purchase Line"; var xPurchLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateLeadTimeFields(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
@@ -7467,7 +7760,7 @@ table 39 "Purchase Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeUpdateVATAmounts(var PurchaseLine: Record "Purchase Line")
+    local procedure OnBeforeUpdateVATAmounts(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7483,6 +7776,11 @@ table 39 "Purchase Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateWithWarehouseReceive(var PurchaseLine: Record "Purchase Line"; var InHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateBlanketOrderLineNo(var PurchaseLine: Record "Purchase Line"; var InHandled: Boolean);
     begin
     end;
 
@@ -7517,7 +7815,7 @@ table 39 "Purchase Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeValidateShortcutDimCode(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    local procedure OnBeforeValidateShortcutDimCode(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20]; var IsHandled: Boolean)
     begin
     end;
 
@@ -7553,6 +7851,16 @@ table 39 "Purchase Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnDeleteOnAfterSetPurchLineFilters(var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDeleteOnBeforePurchLineDeleteAll(var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDeleteOnBeforeTestStatusOpen(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7608,6 +7916,11 @@ table 39 "Purchase Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateCrossReferenceNoOnBeforeAssignNo(var PurchaseLine: Record "Purchase Line"; var ItemCrossReference: Record "Item Cross Reference")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateJobNoOnBeforeGetJob(var PurchLine: Record "Purchase Line"; var xPurchLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7688,6 +8001,11 @@ table 39 "Purchase Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateQuantityOnBeforeInitQtyToReceive(var PurchaseLine: Record "Purchase Line"; CurrentFieldNo: Integer; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateQuantityOnBeforePurchaseLineVerifyChange(var PurchaseLine: Record "Purchase Line"; StatusCheckSuspended: Boolean; var IsHandled: Boolean);
     begin
     end;
 
@@ -7782,6 +8100,16 @@ table 39 "Purchase Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateLineAmount(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; Currency: Record Currency; var LineAmountChanged: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeValidateJobTaskNo(xPurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeCheckDropShipment(var IsHandled: Boolean)
     begin
     end;
 }

@@ -428,7 +428,7 @@ codeunit 1535 "Approvals Mgmt."
     var
         ApprovalEntry: Record "Approval Entry";
         ApprovalEntryToUpdate: Record "Approval Entry";
-        OldStatus: Option;
+        OldStatus: Enum "Approval Status";
     begin
         ApprovalEntry.SetCurrentKey("Table ID", "Document Type", "Document No.", "Sequence No.");
         ApprovalEntry.SetRange("Table ID", RecRef.Number);
@@ -450,7 +450,7 @@ codeunit 1535 "Approvals Mgmt."
     var
         ApprovalEntry: Record "Approval Entry";
         ApprovalEntryToUpdate: Record "Approval Entry";
-        OldStatus: Option;
+        OldStatus: Enum "Approval Status";
     begin
         ApprovalEntry.SetCurrentKey("Table ID", "Document Type", "Document No.", "Sequence No.");
         ApprovalEntry.SetRange("Table ID", RecRef.Number);
@@ -924,7 +924,7 @@ codeunit 1535 "Approvals Mgmt."
                         GenJournalLine."Document Type"::"Credit Memo":
                             ApprovalEntryArgument."Document Type" := ApprovalEntryArgument."Document Type"::"Credit Memo";
                         else
-                            ApprovalEntryArgument."Document Type" := GenJournalLine."Document Type".AsInteger();
+                            ApprovalEntryArgument."Document Type" := GenJournalLine."Document Type";
                     end;
                     ApprovalEntryArgument."Document No." := GenJournalLine."Document No.";
                     ApprovalEntryArgument."Salespers./Purch. Code" := GenJournalLine."Salespers./Purch. Code";
@@ -952,13 +952,13 @@ codeunit 1535 "Approvals Mgmt."
 
         ApprovalEntry.Reset();
         if (ApprovalEntry."Approver ID" <> UserId) and (ApprovalEntry.Status <> ApprovalEntry.Status::Rejected) then
-            NotificationEntry.CreateNewEntry(
+            NotificationEntry.CreateNotificationEntry(
                 NotificationEntry.Type::Approval, ApprovalEntry."Approver ID",
                 ApprovalEntry, WorkflowStepArgument."Link Target Page", WorkflowStepArgument."Custom Link", UserId);
         if WorkflowStepArgument."Notify Sender" and not (ApprovalEntry."Sender ID" in [UserId, ApprovalEntry."Approver ID"]) then
-            NotificationEntry.CreateNew(
+            NotificationEntry.CreateNotificationEntry(
                 NotificationEntry.Type::Approval, ApprovalEntry."Sender ID",
-                ApprovalEntry, WorkflowStepArgument."Link Target Page", WorkflowStepArgument."Custom Link");
+                ApprovalEntry, WorkflowStepArgument."Link Target Page", WorkflowStepArgument."Custom Link", '');
     end;
 
     local procedure SetApproverType(WorkflowStepArgument: Record "Workflow Step Argument"; var ApprovalEntry: Record "Approval Entry")
@@ -989,7 +989,7 @@ codeunit 1535 "Approvals Mgmt."
             ApprovalEntry."Limit Type" := ApprovalEntry."Limit Type"::"No Limits";
     end;
 
-    local procedure IsSufficientPurchApprover(UserSetup: Record "User Setup"; DocumentType: Option; ApprovalAmountLCY: Decimal): Boolean
+    local procedure IsSufficientPurchApprover(UserSetup: Record "User Setup"; DocumentType: Enum "Purchase Document Type"; ApprovalAmountLCY: Decimal): Boolean
     var
         PurchaseHeader: Record "Purchase Header";
         IsHandled: Boolean;
@@ -1040,13 +1040,19 @@ codeunit 1535 "Approvals Mgmt."
         exit(false);
     end;
 
-    local procedure IsSufficientGenJournalLineApprover(UserSetup: Record "User Setup"; ApprovalEntryArgument: Record "Approval Entry"): Boolean
+    local procedure IsSufficientGenJournalLineApprover(UserSetup: Record "User Setup"; ApprovalEntryArgument: Record "Approval Entry") Result: Boolean
     var
         GenJournalLine: Record "Gen. Journal Line";
         RecRef: RecordRef;
+        IsHandled: Boolean;
     begin
         RecRef.Get(ApprovalEntryArgument."Record ID to Approve");
         RecRef.SetTable(GenJournalLine);
+
+        IsHandled := false;
+        OnIsSufficientGenJournalLineApproverOnAfterRecRefSetTable(UserSetup, ApprovalEntryArgument, GenJournalLine, Result, IsHandled);
+        if IsHandled then
+            exit;
 
         if GenJournalLine.IsForPurchase then
             exit(IsSufficientPurchApprover(UserSetup, ApprovalEntryArgument."Document Type", ApprovalEntryArgument."Amount (LCY)"));
@@ -1060,20 +1066,24 @@ codeunit 1535 "Approvals Mgmt."
     procedure IsSufficientApprover(UserSetup: Record "User Setup"; ApprovalEntryArgument: Record "Approval Entry"): Boolean
     var
         IsSufficient: Boolean;
+        IsHandled: Boolean;
     begin
+        IsSufficient := true;
         case ApprovalEntryArgument."Table ID" of
             DATABASE::"Purchase Header":
-                exit(IsSufficientPurchApprover(UserSetup, ApprovalEntryArgument."Document Type", ApprovalEntryArgument."Amount (LCY)"));
+                IsSufficient := IsSufficientPurchApprover(UserSetup, ApprovalEntryArgument."Document Type", ApprovalEntryArgument."Amount (LCY)");
             DATABASE::"Sales Header":
-                exit(IsSufficientSalesApprover(UserSetup, ApprovalEntryArgument."Document Type", ApprovalEntryArgument."Amount (LCY)"));
-            DATABASE::"Gen. Journal Batch":
-                Message(ApporvalChainIsUnsupportedMsg, Format(ApprovalEntryArgument."Record ID to Approve"));
+                IsSufficient := IsSufficientSalesApprover(UserSetup, ApprovalEntryArgument."Document Type", ApprovalEntryArgument."Amount (LCY)");
             DATABASE::"Gen. Journal Line":
-                exit(IsSufficientGenJournalLineApprover(UserSetup, ApprovalEntryArgument));
+                IsSufficient := IsSufficientGenJournalLineApprover(UserSetup, ApprovalEntryArgument);
         end;
 
-        IsSufficient := true;
-        OnAfterIsSufficientApprover(UserSetup, ApprovalEntryArgument, IsSufficient);
+        IsHandled := false;
+        OnAfterIsSufficientApprover(UserSetup, ApprovalEntryArgument, IsSufficient, IsHandled);
+        if not IsHandled then
+            if ApprovalEntryArgument."Table ID" = Database::"Gen. Journal Batch" then
+                Message(ApporvalChainIsUnsupportedMsg, Format(ApprovalEntryArgument."Record ID to Approve"));
+
         exit(IsSufficient);
     end;
 
@@ -1084,6 +1094,7 @@ codeunit 1535 "Approvals Mgmt."
 
     procedure PrePostApprovalCheckSales(var SalesHeader: Record "Sales Header"): Boolean
     begin
+        OnBeforePrePostApprovalCheckSales(SalesHeader);
         if IsSalesHeaderPendingApproval(SalesHeader) then
             Error(SalesPrePostCheckErr, SalesHeader."Document Type", SalesHeader."No.");
 
@@ -1092,6 +1103,7 @@ codeunit 1535 "Approvals Mgmt."
 
     procedure PrePostApprovalCheckPurch(var PurchaseHeader: Record "Purchase Header"): Boolean
     begin
+        OnBeforePrePostApprovalCheckPurch(PurchaseHeader);
         if IsPurchaseHeaderPendingApproval(PurchaseHeader) then
             Error(PurchPrePostCheckErr, PurchaseHeader."Document Type", PurchaseHeader."No.");
 
@@ -1427,8 +1439,20 @@ codeunit 1535 "Approvals Mgmt."
             DATABASE::"Sales Header":
                 ShowSalesApprovalStatus(Variant);
             else
-                ShowApprovalStatus(RecRef.RecordId, WorkflowInstanceId);
+                ShowCommonApprovalStatus(RecRef, WorkflowInstanceId);
         end;
+    end;
+
+    local procedure ShowCommonApprovalStatus(var RecRef: RecordRef; WorkflowInstanceId: Guid)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeShowCommonApprovalStatus(RecRef, IsHandled);
+        if IsHandled then
+            exit;
+
+        ShowApprovalStatus(RecRef.RecordId, WorkflowInstanceId);
     end;
 
     procedure GetApprovalComment(Variant: Variant)
@@ -1471,17 +1495,28 @@ codeunit 1535 "Approvals Mgmt."
                     ApprovalCommentLine.SetRange("Record ID to Approve", RecRef.RecordId);
                     FindOpenApprovalEntryForCurrUser(ApprovalEntry, RecRef.RecordId);
                 end;
-            else begin
-                    ApprovalCommentLine.SetRange("Table ID", RecRef.Number);
-                    ApprovalCommentLine.SetRange("Record ID to Approve", RecRef.RecordId);
-                    FindOpenApprovalEntryForCurrUser(ApprovalEntry, RecRef.RecordId);
-                end;
+            else
+                SetCommonApprovalCommentLineFilters(RecRef, ApprovalEntry, ApprovalCommentLine);
         end;
 
         if IsNullGuid(WorkflowStepInstanceID) and (not IsNullGuid(ApprovalEntry."Workflow Step Instance ID")) then
             WorkflowStepInstanceID := ApprovalEntry."Workflow Step Instance ID";
 
         RunApprovalCommentsPage(ApprovalCommentLine, WorkflowStepInstanceID);
+    end;
+
+    local procedure SetCommonApprovalCommentLineFilters(var RecRef: RecordRef; var ApprovalEntry: Record "Approval Entry"; var ApprovalCommentLine: Record "Approval Comment Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeSetCommonApprovalCommentLineFilters(RecRef, ApprovalCommentLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        ApprovalCommentLine.SetRange("Table ID", RecRef.Number);
+        ApprovalCommentLine.SetRange("Record ID to Approve", RecRef.RecordId);
+        FindOpenApprovalEntryForCurrUser(ApprovalEntry, RecRef.RecordId);
     end;
 
     local procedure RunApprovalCommentsPage(var ApprovalCommentLine: Record "Approval Comment Line"; WorkflowStepInstanceID: Guid)
@@ -1878,7 +1913,7 @@ codeunit 1535 "Approvals Mgmt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterIsSufficientApprover(UserSetup: Record "User Setup"; ApprovalEntryArgument: Record "Approval Entry"; var IsSufficient: Boolean)
+    local procedure OnAfterIsSufficientApprover(UserSetup: Record "User Setup"; ApprovalEntryArgument: Record "Approval Entry"; var IsSufficient: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -1903,12 +1938,32 @@ codeunit 1535 "Approvals Mgmt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePrePostApprovalCheckPurch(var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePrePostApprovalCheckSales(var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeIsSufficientSalesApprover(UserSetup: Record "User Setup"; DocumentType: Enum "Sales Document Type"; ApprovalAmountLCY: Decimal; var IsSufficient: Boolean; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeIsSufficientPurchApprover(UserSetup: Record "User Setup"; DocumentType: Enum "Purchase Document Type"; ApprovalAmountLCY: Decimal; var IsSufficient: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetCommonApprovalCommentLineFilters(var RecRef: RecordRef; var ApprovalCommentLine: Record "Approval Comment Line"; var IsHandle: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowCommonApprovalStatus(var RecRef: RecordRef; var IsHandle: Boolean)
     begin
     end;
 
@@ -1924,6 +1979,11 @@ codeunit 1535 "Approvals Mgmt."
 
     [IntegrationEvent(false, false)]
     local procedure OnDelegateSelectedApprovalRequestOnBeforeSubstituteUserIdForApprovalEntry(var ApprovalEntry: Record "Approval Entry"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnIsSufficientGenJournalLineApproverOnAfterRecRefSetTable(UserSetup: Record "User Setup"; ApprovalEntryArgument: Record "Approval Entry"; GenJournalLine: Record "Gen. Journal Line"; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 

@@ -107,7 +107,7 @@ codeunit 1313 "Correct Posted Purch. Invoice"
         exit(true);
     end;
 
-    local procedure CreateCopyDocument(var PurchInvHeader: Record "Purch. Inv. Header"; var PurchaseHeader: Record "Purchase Header"; DocumentType: Option; SkipCopyFromDescription: Boolean)
+    local procedure CreateCopyDocument(var PurchInvHeader: Record "Purch. Inv. Header"; var PurchaseHeader: Record "Purchase Header"; DocumentType: Enum "Purchase Document Type"; SkipCopyFromDescription: Boolean)
     var
         CopyDocMgt: Codeunit "Copy Document Mgt.";
     begin
@@ -515,7 +515,13 @@ codeunit 1313 "Correct Posted Purch. Invoice"
     var
         TempItemLedgEntry: Record "Item Ledger Entry" temporary;
         TempItemApplicationEntry: Record "Item Application Entry" temporary;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUnAppyCostApplication(InvNo, IsHandled);
+        if IsHandled then
+            exit(false);
+
         FindItemLedgEntries(TempItemLedgEntry, InvNo);
         if FindAppliedInbndEntries(TempItemApplicationEntry, TempItemLedgEntry) then begin
             repeat
@@ -732,7 +738,7 @@ codeunit 1313 "Correct Posted Purch. Invoice"
 
     local procedure IsCheckDirectCostAppliedAccount(PurchInvLine: Record "Purch. Inv. Line") Result: Boolean
     begin
-        Result := PurchInvLine.Type in [PurchInvLine.Type::"Charge (Item)", PurchInvLine.Type::"Fixed Asset", PurchInvLine.Type::"G/L Account", PurchInvLine.Type::Item];
+        Result := PurchInvLine.Type in [PurchInvLine.Type::"Charge (Item)", PurchInvLine.Type::"Fixed Asset", PurchInvLine.Type::Item];
         OnAfterIsCheckDirectCostAppliedAccount(PurchInvLine, Result);
     end;
 
@@ -748,6 +754,11 @@ codeunit 1313 "Correct Posted Purch. Invoice"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePurchaseHeaderInsert(var PurchaseHeader: Record "Purchase Header"; PurchInvHeader: Record "Purch. Inv. Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUnAppyCostApplication(InvNo: Code[20]; var IsHandled: Boolean)
     begin
     end;
 

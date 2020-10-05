@@ -1270,7 +1270,7 @@ page 5914 "Service Order Statistics"
         else
             AdjProfitPct[IndexNo] := Round(100 * AdjProfitLCY[IndexNo] / TotalServLineLCY[IndexNo].Amount, 0.1);
 
-        OnAfterUpdateHeaderInfo();
+        OnAfterUpdateHeaderInfo(TotalServLineLCY, IndexNo);
     end;
 
     local procedure GetVATSpecification(QtyType: Option General,Details,Shipping)
@@ -1469,8 +1469,8 @@ page 5914 "Service Order Statistics"
         UpdateInvDiscAmount(1);
     end;
 
-    [IntegrationEvent(false, false)]
-    local procedure OnAfterUpdateHeaderInfo()
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterUpdateHeaderInfo(var TotalServLineLCY: array[7] of Record "Service Line"; var IndexNo: Integer)
     begin
     end;
 }

@@ -40,7 +40,6 @@ codeunit 5988 "Serv-Documents Mgt."
         SalesSetup: Record "Sales & Receivables Setup";
         ServMgtSetup: Record "Service Mgt. Setup";
         ServDocReg: Record "Service Document Register";
-        DummyServCommentLine: Record "Service Comment Line";
         ServiceCommentLine: Record "Service Comment Line";
         TempWarrantyLedgerEntry: Record "Warranty Ledger Entry" temporary;
         ServPostingJnlsMgt: Codeunit "Serv-Posting Journals Mgt.";
@@ -160,7 +159,7 @@ codeunit 5988 "Serv-Documents Mgt."
                 ServPostingJnlsMgt.SetItemJnlRollRndg(false);
                 if ServLine.Type = ServLine.Type::Item then
                     DummyTrackingSpecification.CheckItemTrackingQuantity(
-                      DATABASE::"Service Line", ServLine."Document Type", ServLine."Document No.", ServLine."Line No.",
+                      DATABASE::"Service Line", ServLine."Document Type".AsInteger(), ServLine."Document No.", ServLine."Line No.",
                       ServLine."Qty. to Ship (Base)", ServLine."Qty. to Invoice (Base)", Ship, Invoice);
                 LineCount += 1;
                 Window.Update(2, LineCount);
@@ -554,6 +553,7 @@ codeunit 5988 "Serv-Documents Mgt."
                     repeat
                         ServLine.Copy(PServLine);
                         ServLine."Posting Date" := "Posting Date";
+                        OnPrepareDocumentOnPServLineLoopOnBeforeServLineInsert(ServLine);
                         ServLine.Insert(); // temptable
                     until PServLine.Next() = 0;
                 ServLinesPassed := false;
@@ -565,6 +565,7 @@ codeunit 5988 "Serv-Documents Mgt."
             PServItemLine.Reset();
             PServItemLine.SetRange("Document Type", "Document Type");
             PServItemLine.SetRange("Document No.", "No.");
+            OnPrepareDocumentOnAfterSetPServItemLineFilters(PServItemLine);
             if PServItemLine.Find('-') then
                 repeat
                     ServItemLine.Copy(PServItemLine);
@@ -610,8 +611,8 @@ codeunit 5988 "Serv-Documents Mgt."
 
                 if ("Document Type" = "Document Type"::Order) and ServMgtSetup."Copy Comments Order to Shpt." then
                     ServOrderMgt.CopyCommentLines(
-                      DummyServCommentLine."Table Name"::"Service Header",
-                      DummyServCommentLine."Table Name"::"Service Shipment Header",
+                      "Service Comment Table Name"::"Service Header".AsInteger(),
+                      "Service Comment Table Name"::"Service Shipment Header".AsInteger(),
                       "No.", ServShptHeader."No.");
 
                 // create Service Shipment Item Lines
@@ -761,9 +762,9 @@ codeunit 5988 "Serv-Documents Mgt."
                ("Document Type" = "Document Type"::Order) and ServMgtSetup."Copy Comments Order to Invoice"
             then
                 ServOrderMgt.CopyCommentLinesWithSubType(
-                  DummyServCommentLine."Table Name"::"Service Header",
-                  DummyServCommentLine."Table Name"::"Service Invoice Header",
-                  "No.", ServInvHeader."No.", "Document Type");
+                  "Service Comment Table Name"::"Service Header".AsInteger(),
+                  "Service Comment Table Name"::"Service Invoice Header".AsInteger(),
+                  "No.", ServInvHeader."No.", "Document Type".AsInteger());
 
             OnAfterPrepareInvoiceHeader(ServInvHeader, ServHeader);
             exit(ServInvHeader."No.");
@@ -814,8 +815,8 @@ codeunit 5988 "Serv-Documents Mgt."
               ServCrMemoHeader."No.", "No.");
 
             ServOrderMgt.CopyCommentLines(
-              DummyServCommentLine."Table Name"::"Service Header",
-              DummyServCommentLine."Table Name"::"Service Cr.Memo Header",
+              "Service Comment Table Name"::"Service Header".AsInteger(),
+              "Service Comment Table Name"::"Service Cr.Memo Header".AsInteger(),
               "No.", ServCrMemoHeader."No.");
 
             OnAfterPrepareCrMemoHeader(ServCrMemoHeader, ServHeader);
@@ -863,11 +864,13 @@ codeunit 5988 "Serv-Documents Mgt."
             FinalizeDeleteServOrdAllocat();
             FinalizeDeleteItemLines();
             FinalizeDeleteComments(PassedServHeader."Document Type");
+            OnFinalizeOnBeforeFinalizeDeleteHeader(PassedServHeader);
             FinalizeDeleteHeader(PassedServHeader);
         end else begin
             // Service Lines, Service Item Lines, Service Header
             FinalizeLines();
             FinalizeItemLines();
+            OnFinalizeOnBeforeFinalizeHeader(PassedServHeader);
             FinalizeHeader(PassedServHeader);
         end;
 
@@ -939,6 +942,7 @@ codeunit 5988 "Serv-Documents Mgt."
         PServLine.Reset();
         PServLine.SetRange("Document Type", ServHeader."Document Type");
         PServLine.SetRange("Document No.", ServHeader."No.");
+        OnFinalizeDeleteLinesOnAfterSetPServLineFilters(PServLine);
         PServLine.DeleteAll();
 
         ServLine.Reset();
@@ -992,7 +996,7 @@ codeunit 5988 "Serv-Documents Mgt."
             until ServShptLine.Next = 0;
         ServShptLine.DeleteAll();
 
-        OnAfterFinalizeShipmentDocument(ServShptHeader);
+        OnAfterFinalizeShipmentDocument(ServShptHeader, ServHeader);
     end;
 
     local procedure FinalizeInvoiceDocument()
@@ -1019,7 +1023,7 @@ codeunit 5988 "Serv-Documents Mgt."
             until ServInvLine.Next = 0;
         ServInvLine.DeleteAll();
 
-        OnAfterFinalizeInvoiceDocument(ServInvHeader);
+        OnAfterFinalizeInvoiceDocument(ServInvHeader, ServHeader);
     end;
 
     local procedure FinalizeCrMemoDocument()
@@ -1046,7 +1050,7 @@ codeunit 5988 "Serv-Documents Mgt."
             until ServCrMemoLine.Next = 0;
         ServCrMemoLine.DeleteAll();
 
-        OnAfterFinalizeCrMemoDocument(ServCrMemoHeader);
+        OnAfterFinalizeCrMemoDocument(ServCrMemoHeader, ServHeader);
     end;
 
     local procedure GetAndCheckCustomer()
@@ -1166,12 +1170,7 @@ codeunit 5988 "Serv-Documents Mgt."
            (CurrentServLine."Shipment No." = '') and
            (CurrentServLine."Document Type" <> CurrentServLine."Document Type"::Order)
         then begin
-            ServLedgEntry.Reset();
-            ServLedgEntry.SetCurrentKey("Service Contract No.");
-            ServLedgEntry.SetRange("Service Contract No.", CurrentServLine."Contract No.");
-            ServLedgEntry.SetRange("Service Order No.", '');
-            ServLedgEntry.SetRange(Open, true);
-            ServLedgEntry.SetFilter("Entry No.", '<%1', ServLedgEntryNo);
+            SetServiceLedgerEntryFilters(ServLedgEntry, CurrentServLine."Contract No.");
             if not ServLedgEntry.IsEmpty and (ServHeader."Contract No." <> '') then
                 Error(Text041, ServLedgEntry.FieldCaption(Open), CurrentServLine."Contract No.");
         end;
@@ -1216,6 +1215,8 @@ codeunit 5988 "Serv-Documents Mgt."
         TableIDArr: array[10] of Integer;
         NumberArr: array[10] of Code[20];
     begin
+        OnBeforeCheckDimValuePosting(ServiceLine2);
+
         if ServiceLine2."Line No." = 0 then begin
             TableIDArr[1] := DATABASE::Customer;
             NumberArr[1] := ServHeader."Bill-to Customer No.";
@@ -1231,7 +1232,7 @@ codeunit 5988 "Serv-Documents Mgt."
                   Text030,
                   ServHeader."Document Type", ServHeader."No.", DimMgt.GetDimValuePostingErr);
         end else begin
-            TableIDArr[1] := DimMgt.TypeToTableID5(ServiceLine2.Type);
+            TableIDArr[1] := DimMgt.TypeToTableID5(ServiceLine2.Type.AsInteger());
             NumberArr[1] := ServiceLine2."No.";
             TableIDArr[2] := DATABASE::Job;
             NumberArr[2] := ServiceLine2."Job No.";
@@ -1316,6 +1317,8 @@ codeunit 5988 "Serv-Documents Mgt."
         if ServLine.Find('-') then
             repeat
                 with ServLine do begin
+                    OnCheckAndBlankQtysOnBeforeCheckServLine(ServLine);
+
                     // Service Charge line should not be tested.
                     if (Type <> Type::" ") and not "System-Created Entry" then begin
                         if ServDocType = DATABASE::"Service Contract Header" then
@@ -1323,6 +1326,9 @@ codeunit 5988 "Serv-Documents Mgt."
                         if ServDocType = DATABASE::"Service Header" then
                             TestField("Shipment No.");
                     end;
+
+                    if (Type = Type::Item) and ("No." <> '') and ("Qty. Shipped (Base)" = 0) and ("Qty. Consumed (Base)" = 0) then
+                        TestField("Unit of Measure Code");
 
                     if "Qty. per Unit of Measure" = 0 then
                         "Qty. per Unit of Measure" := 1;
@@ -1869,7 +1875,7 @@ codeunit 5988 "Serv-Documents Mgt."
                 until Next = 0;
     end;
 
-    local procedure FinalizeDeleteComments(TableSubType: Option)
+    local procedure FinalizeDeleteComments(TableSubType: Enum "Service Document Type")
     begin
         ServiceCommentLine.SetRange("No.", ServHeader."No.");
         ServiceCommentLine.SetRange(Type, ServiceCommentLine.Type::General);
@@ -2041,6 +2047,18 @@ codeunit 5988 "Serv-Documents Mgt."
         ServPostingJnlsMgt.PostResJnlLineShip(TempServLine, DocNo, '');
     end;
 
+    local procedure SetServiceLedgerEntryFilters(var ServLedgEntry: Record "Service Ledger Entry"; ServiceContractNo: Code[20])
+    begin
+        ServLedgEntry.Reset();
+        ServLedgEntry.SetCurrentKey("Service Contract No.");
+        ServLedgEntry.SetRange("Service Contract No.", ServiceContractNo);
+        ServLedgEntry.SetRange("Service Order No.", '');
+        ServLedgEntry.SetRange(Open, true);
+        ServLedgEntry.SetFilter("Entry No.", '<%1', ServLedgEntryNo);
+
+        OnAfterSetServiceLedgerEntryFilters(ServLedgEntry);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckCertificateOfSupplyStatus(ServShptHeader: Record "Service Shipment Header"; ServShptLine: Record "Service Shipment Line")
     begin
@@ -2062,17 +2080,17 @@ codeunit 5988 "Serv-Documents Mgt."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFinalizeCrMemoDocument(var ServiceCrMemoHeader: Record "Service Cr.Memo Header")
+    local procedure OnAfterFinalizeCrMemoDocument(var ServiceCrMemoHeader: Record "Service Cr.Memo Header"; ServiceHeader: record "Service Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFinalizeInvoiceDocument(var ServiceInvoiceHeader: Record "Service Invoice Header")
+    local procedure OnAfterFinalizeInvoiceDocument(var ServiceInvoiceHeader: Record "Service Invoice Header"; ServiceHeader: record "Service Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFinalizeShipmentDocument(var ServiceShipmentHeader: Record "Service Shipment Header")
+    local procedure OnAfterFinalizeShipmentDocument(var ServiceShipmentHeader: Record "Service Shipment Header"; ServiceHeader: record "Service Header")
     begin
     end;
 
@@ -2238,7 +2256,27 @@ codeunit 5988 "Serv-Documents Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCheckAndBlankQtysOnBeforeCheckServLine(var ServiceLine: Record "Service Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFinalizeOnBeforeFinalizeDeleteHeader(var PassedServHeader: Record "Service Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFinalizeOnBeforeFinalizeHeader(var PassedServHeader: Record "Service Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnFinalizeDeleteLinesOnAfterSetPServItemLineFilters(var ServiceItemLine: Record "Service Item Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFinalizeDeleteLinesOnAfterSetPServLineFilters(var ServiceLine: Record "Service Line")
     begin
     end;
 
@@ -2283,6 +2321,11 @@ codeunit 5988 "Serv-Documents Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnPrepareDocumentOnAfterSetPServItemLineFilters(var PServItemLine: Record "Service Item Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnPrepareDocumentOnAfterSetPServLineFilters(var PServLine: Record "Service Line")
     begin
     end;
@@ -2294,6 +2337,21 @@ codeunit 5988 "Serv-Documents Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnUpdateShptLinesOnInvOnAfterServiceShptLineModify(ServiceLine: Record "Service Line"; ServiceInvoiceHeader: Record "Service Invoice Header"; ServiceShipmentHeader: Record "Service Shipment Header"; ServiceShipmentLine: Record "Service Shipment Line"; TempTrackingSpecification: Record "Tracking Specification" temporary; TrackingSpecificationExists: Boolean; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal; QtyToBeConsumed: Decimal; QtyToBeConsumedBase: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPrepareDocumentOnPServLineLoopOnBeforeServLineInsert(var ServLine: Record "Service Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetServiceLedgerEntryFilters(var ServLedgEntry: Record "Service Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckDimValuePosting(var ServiceLine2: Record "Service Line")
     begin
     end;
 }

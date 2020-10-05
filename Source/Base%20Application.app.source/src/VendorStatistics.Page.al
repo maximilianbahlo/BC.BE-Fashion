@@ -473,7 +473,7 @@ page 152 "Vendor Statistics"
             DateFilterCalc.CreateFiscalYearFilter(VendDateFilter[3], VendDateName[3], CurrentDate, -1);
         end;
 
-        SetRange("Date Filter", 0D, CurrentDate);
+        SetDateFilter();
 
         for i := 1 to 4 do begin
             SetFilter("Date Filter", VendDateFilter[i]);
@@ -500,7 +500,10 @@ page 152 "Vendor Statistics"
 
     var
         Text000: Label 'Overdue Amounts (LCY) as of %1';
+        Text001: Label 'Placeholder';
         DateFilterCalc: Codeunit "DateFilter-Calc";
+
+    protected var
         VendDateFilter: array[4] of Text[30];
         VendDateName: array[4] of Text[30];
         CurrentDate: Date;
@@ -515,8 +518,19 @@ page 152 "Vendor Statistics"
         VendPaymentsLCY: array[4] of Decimal;
         VendRefundsLCY: array[4] of Decimal;
         VendOtherAmountsLCY: array[4] of Decimal;
-        i: Integer;
         InvAmountsLCY: array[4] of Decimal;
-        Text001: Label 'Placeholder';
+        i: Integer;
+
+    local procedure SetDateFilter()
+    begin
+        SetRange("Date Filter", 0D, CurrentDate);
+
+        OnAfterSetDateFilter(Rec);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetDateFilter(var Vendor: Record Vendor)
+    begin
+    end;
 }
 

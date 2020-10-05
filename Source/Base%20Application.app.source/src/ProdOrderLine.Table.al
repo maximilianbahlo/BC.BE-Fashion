@@ -8,11 +8,9 @@ table 5406 "Prod. Order Line"
 
     fields
     {
-        field(1; Status; Option)
+        field(1; Status; Enum "Production Order Status")
         {
             Caption = 'Status';
-            OptionCaption = 'Simulated,Planned,Firm Planned,Released,Finished';
-            OptionMembers = Simulated,Planned,"Firm Planned",Released,Finished;
         }
         field(2; "Prod. Order No."; Code[20])
         {
@@ -445,7 +443,7 @@ table 5406 "Prod. Order Line"
         }
         field(68; "Reserved Quantity"; Decimal)
         {
-            CalcFormula = Sum ("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Prod. Order No."),
+            CalcFormula = Sum("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Prod. Order No."),
                                                                   "Source Ref. No." = CONST(0),
                                                                   "Source Type" = CONST(5406),
                                                                   "Source Subtype" = FIELD(Status),
@@ -526,7 +524,7 @@ table 5406 "Prod. Order Line"
         }
         field(84; "Reserved Qty. (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Prod. Order No."),
+            CalcFormula = Sum("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Prod. Order No."),
                                                                            "Source Ref. No." = CONST(0),
                                                                            "Source Type" = CONST(5406),
                                                                            "Source Subtype" = FIELD(Status),
@@ -541,7 +539,7 @@ table 5406 "Prod. Order Line"
         field(90; "Expected Operation Cost Amt."; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Prod. Order Routing Line"."Expected Operation Cost Amt." WHERE(Status = FIELD(Status),
+            CalcFormula = Sum("Prod. Order Routing Line"."Expected Operation Cost Amt." WHERE(Status = FIELD(Status),
                                                                                                "Prod. Order No." = FIELD("Prod. Order No."),
                                                                                                "Routing No." = FIELD("Routing No."),
                                                                                                "Routing Reference No." = FIELD("Routing Reference No.")));
@@ -551,7 +549,7 @@ table 5406 "Prod. Order Line"
         }
         field(91; "Total Exp. Oper. Output (Qty.)"; Decimal)
         {
-            CalcFormula = Sum ("Prod. Order Line".Quantity WHERE(Status = FIELD(Status),
+            CalcFormula = Sum("Prod. Order Line".Quantity WHERE(Status = FIELD(Status),
                                                                  "Prod. Order No." = FIELD("Prod. Order No."),
                                                                  "Routing No." = FIELD("Routing No."),
                                                                  "Routing Reference No." = FIELD("Routing Reference No."),
@@ -564,7 +562,7 @@ table 5406 "Prod. Order Line"
         field(94; "Expected Component Cost Amt."; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Prod. Order Component"."Cost Amount" WHERE(Status = FIELD(Status),
+            CalcFormula = Sum("Prod. Order Component"."Cost Amount" WHERE(Status = FIELD(Status),
                                                                            "Prod. Order No." = FIELD("Prod. Order No."),
                                                                            "Prod. Order Line No." = FIELD("Line No."),
                                                                            "Due Date" = FIELD("Date Filter")));
@@ -602,7 +600,7 @@ table 5406 "Prod. Order Line"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
 
             trigger OnValidate()
@@ -612,14 +610,14 @@ table 5406 "Prod. Order Line"
         }
         field(5831; "Cost Amount (ACY)"; Decimal)
         {
-            AutoFormatExpression = GetCurrencyCode;
+            AutoFormatExpression = GetCurrencyCode();
             AutoFormatType = 1;
             Caption = 'Cost Amount (ACY)';
             Editable = false;
         }
         field(5832; "Unit Cost (ACY)"; Decimal)
         {
-            AutoFormatExpression = GetCurrencyCode;
+            AutoFormatExpression = GetCurrencyCode();
             AutoFormatType = 1;
             Caption = 'Unit Cost (ACY)';
             Editable = false;
@@ -921,6 +919,7 @@ table 5406 "Prod. Order Line"
     var
         CheckDateConflict: Codeunit "Reservation-Check Date Confl.";
     begin
+        OnBeforeCheckEndingDate(Rec, ShowWarning);
         if not Blocked then begin
             CheckDateConflict.ProdOrderLineCheck(Rec, ShowWarning);
             ReserveProdOrderLine.AssignForPlanning(Rec);
@@ -934,6 +933,11 @@ table 5406 "Prod. Order Line"
         Blocked := SetBlock;
         ReserveProdOrderLine.Block(Blocked);
         CalcProdOrder.BlockDynamicTracking(Blocked);
+    end;
+
+    procedure IsDynamicTrackingBlocked(): Boolean
+    begin
+        exit(Blocked);
     end;
 
     procedure CreateDim(Type1: Integer; No1: Code[20])
@@ -1068,8 +1072,7 @@ table 5406 "Prod. Order Line"
         ItemTrackingMgt: Codeunit "Item Tracking Management";
     begin
         exit(
-          ItemTrackingMgt.ComposeRowID(DATABASE::"Prod. Order Line", Status,
-            "Prod. Order No.", '', "Line No.", 0));
+          ItemTrackingMgt.ComposeRowID(DATABASE::"Prod. Order Line", Status.AsInteger(), "Prod. Order No.", '', "Line No.", 0));
     end;
 
     local procedure GetLocation(LocationCode: Code[10])
@@ -1128,7 +1131,7 @@ table 5406 "Prod. Order Line"
 
     procedure SetReservationEntry(var ReservEntry: Record "Reservation Entry")
     begin
-        ReservEntry.SetSource(DATABASE::"Prod. Order Line", Status, "Prod. Order No.", 0, '', "Line No.");
+        ReservEntry.SetSource(DATABASE::"Prod. Order Line", Status.AsInteger(), "Prod. Order No.", 0, '', "Line No.");
         ReservEntry.SetItemData("Item No.", Description, "Location Code", "Variant Code", "Qty. per Unit of Measure");
         ReservEntry."Expected Receipt Date" := "Due Date";
         ReservEntry."Shipment Date" := "Due Date";
@@ -1137,7 +1140,7 @@ table 5406 "Prod. Order Line"
 
     procedure SetReservationFilters(var ReservEntry: Record "Reservation Entry")
     begin
-        ReservEntry.SetSourceFilter(DATABASE::"Prod. Order Line", Status, "Prod. Order No.", 0, false);
+        ReservEntry.SetSourceFilter(DATABASE::"Prod. Order Line", Status.AsInteger(), "Prod. Order No.", 0, false);
         ReservEntry.SetSourceFilter('', "Line No.");
 
         OnAfterSetReservationFilters(ReservEntry, Rec);
@@ -1335,7 +1338,7 @@ table 5406 "Prod. Order Line"
         ProdOrderRoutingLine.SetRange("Routing No.", "Routing No.");
 
         PAGE.RunModal(PAGE::"Prod. Order Routing", ProdOrderRoutingLine);
-        CalcProdOrder.FindAndSetProdOrderLineBinCodeFromProdRtngLines(Status, "Prod. Order No.", "Line No.");
+        CalcProdOrder.FindAndSetProdOrderLineBinCodeFromProdRoutingLines(Status, "Prod. Order No.", "Line No.");
     end;
 
     procedure SetFilterByReleasedOrderNo(OrderNo: Code[20])
@@ -1360,6 +1363,11 @@ table 5406 "Prod. Order Line"
         StartingDate := DT2Date("Starting Date-Time");
         EndingTime := DT2Time("Ending Date-Time");
         EndingDate := DT2Date("Ending Date-Time");
+    end;
+
+    procedure IsStatusLessThanReleased(): Boolean
+    begin
+        exit((Status = Status::Simulated) or (Status = Status::Planned) or (Status = Status::"Firm Planned"));
     end;
 
     [IntegrationEvent(false, false)]
@@ -1404,6 +1412,11 @@ table 5406 "Prod. Order Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterValidateShortcutDimCode(var ProdOrderLine: Record "Prod. Order Line"; var xProdOrderLine: Record "Prod. Order Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEndingDate(var ProdOrderLine: Record "Prod. Order Line"; var ShowWarning: Boolean);
     begin
     end;
 

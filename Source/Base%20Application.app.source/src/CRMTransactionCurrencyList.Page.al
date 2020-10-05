@@ -2,6 +2,7 @@ page 5345 "CRM TransactionCurrency List"
 {
     ApplicationArea = Suite;
     Caption = 'Transaction Currencies - Common Data Service';
+    AdditionalSearchTerms = 'Transaction Currencies CDS';
     Editable = false;
     PageType = List;
     SourceTable = "CRM Transactioncurrency";
@@ -61,12 +62,15 @@ page 5345 "CRM TransactionCurrency List"
         end;
     end;
 
+    trigger OnInit()
+    begin
+        Codeunit.Run(Codeunit::"CRM Integration Management");
+    end;
+
     trigger OnOpenPage()
     var
         LookupCRMTables: Codeunit "Lookup CRM Tables";
     begin
-        CODEUNIT.Run(CODEUNIT::"CRM Integration Management");
-
         FilterGroup(4);
         SetView(LookupCRMTables.GetIntegrationTableMappingView(DATABASE::"CRM Transactioncurrency"));
         FilterGroup(0);

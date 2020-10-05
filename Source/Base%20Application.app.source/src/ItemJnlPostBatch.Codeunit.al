@@ -66,7 +66,7 @@ codeunit 23 "Item Jnl.-Post Batch"
         UpdateAnalysisView: Codeunit "Update Analysis View";
         UpdateItemAnalysisView: Codeunit "Update Item Analysis View";
         PhysInvtCountMgt: Codeunit "Phys. Invt. Count.-Management";
-        OldEntryType: Option Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ","Assembly Consumption","Assembly Output";
+        OldEntryType: Enum "Item Ledger Entry Type";
         RaiseError: Boolean;
     begin
         OnBeforeCode(ItemJnlLine);
@@ -327,7 +327,7 @@ codeunit 23 "Item Jnl.-Post Batch"
         until ItemJnlLine2.Next = 0;
     end;
 
-    local procedure HandleNonRecurringLine(var ItemJnlLine: Record "Item Journal Line"; OldEntryType: Option Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ","Assembly Consumption","Assembly Output")
+    local procedure HandleNonRecurringLine(var ItemJnlLine: Record "Item Journal Line"; OldEntryType: Enum "Item Ledger Entry Type")
     var
         ItemJnlLine2: Record "Item Journal Line";
         ItemJnlLine3: Record "Item Journal Line";
@@ -640,33 +640,42 @@ codeunit 23 "Item Jnl.-Post Batch"
     procedure PostWhseJnlLine(ItemJnlLine: Record "Item Journal Line"; OriginalQuantity: Decimal; OriginalQuantityBase: Decimal; var TempTrackingSpecification: Record "Tracking Specification" temporary)
     var
         ItemJnlTemplateType: Option;
+        IsHandled: Boolean;
     begin
         with ItemJnlLine do begin
             Quantity := OriginalQuantity;
             "Quantity (Base)" := OriginalQuantityBase;
             GetLocation("Location Code");
-            ItemJnlTemplateType := ItemJnlTemplate.Type;
-            OnPostWhseJnlLineOnBeforeCreateWhseJnlLines(ItemJnlLine, ItemJnlTemplateType);
+            ItemJnlTemplateType := ItemJnlTemplate.Type.AsInteger();
+            IsHandled := false;
+            OnPostWhseJnlLineOnBeforeCreateWhseJnlLines(ItemJnlLine, ItemJnlTemplateType, IsHandled);
+            if IsHandled then
+                exit;
             if not ("Entry Type" in ["Entry Type"::Consumption, "Entry Type"::Output]) then
-                PostWhseJnlLines(ItemJnlLine, TempTrackingSpecification, ItemJnlTemplateType, false);
+                PostWhseJnlLines(ItemJnlLine, TempTrackingSpecification, "Item Journal Template Type".FromInteger(ItemJnlTemplateType), false);
 
             if "Entry Type" = "Entry Type"::Transfer then begin
                 GetLocation("New Location Code");
-                PostWhseJnlLines(ItemJnlLine, TempTrackingSpecification, ItemJnlTemplateType, true);
+                PostWhseJnlLines(ItemJnlLine, TempTrackingSpecification, "Item Journal Template Type".FromInteger(ItemJnlTemplateType), true);
             end;
         end;
     end;
 
-    local procedure PostWhseJnlLines(ItemJnlLine: Record "Item Journal Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; ItemJnlTemplateType: Option; ToTransfer: Boolean)
+    local procedure PostWhseJnlLines(ItemJnlLine: Record "Item Journal Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; ItemJnlTemplateType: Enum "Item Journal Template Type"; ToTransfer: Boolean)
     var
         WhseJnlLine: Record "Warehouse Journal Line";
         TempWhseJnlLine: Record "Warehouse Journal Line" temporary;
         ItemTrackingMgt: Codeunit "Item Tracking Management";
         IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePostWhseJnlLines(ItemJnlLine, TempTrackingSpecification, ItemJnlTemplateType, ToTransfer, IsHandled);
+        if IsHandled then
+            exit;
+
         with ItemJnlLine do
             if Location."Bin Mandatory" then
-                if WMSMgmt.CreateWhseJnlLine(ItemJnlLine, ItemJnlTemplateType, WhseJnlLine, ToTransfer) then begin
+                if WMSMgmt.CreateWhseJnlLine(ItemJnlLine, ItemJnlTemplateType.AsInteger(), WhseJnlLine, ToTransfer) then begin
                     ItemTrackingMgt.SplitWhseJnlLine(WhseJnlLine, TempWhseJnlLine, TempTrackingSpecification, ToTransfer);
                     if TempWhseJnlLine.FindSet then
                         repeat
@@ -800,10 +809,11 @@ codeunit 23 "Item Jnl.-Post Batch"
         QtyinItemJnlLine: Decimal;
     begin
         QtyinItemJnlLine := 0;
+        ItemJnlLine.SetCurrentKey("Journal Template Name", "Journal Batch Name", "Item No.", "Location Code", "Variant Code");
         ItemJnlLine.SetRange("Item No.", TempSKU."Item No.");
         ItemJnlLine.SetRange("Location Code", TempSKU."Location Code");
         ItemJnlLine.SetRange("Variant Code", TempSKU."Variant Code");
-        ItemJnlLine.FindSet;
+        ItemJnlLine.FindSet();
         repeat
             if (ItemJnlLine."Entry Type" in
                 [ItemJnlLine."Entry Type"::Sale,
@@ -815,7 +825,7 @@ codeunit 23 "Item Jnl.-Post Batch"
             else
                 SignFactor := 1;
             QtyinItemJnlLine += ItemJnlLine."Quantity (Base)" * SignFactor;
-        until ItemJnlLine.Next = 0;
+        until ItemJnlLine.Next() = 0;
         exit(QtyinItemJnlLine);
     end;
 
@@ -906,7 +916,7 @@ codeunit 23 "Item Jnl.-Post Batch"
     begin
     end;
 
-    [IntegrationEvent(false, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterUpdateAnalysisViews(var ItemRegister: Record "Item Register")
     begin
     end;
@@ -928,6 +938,11 @@ codeunit 23 "Item Jnl.-Post Batch"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckLines(var ItemJnlLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostWhseJnlLines(ItemJnlLine: Record "Item Journal Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; ItemJnlTemplateType: Enum "Item Journal Template Type"; ToTransfer: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -1013,7 +1028,7 @@ codeunit 23 "Item Jnl.-Post Batch"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostWhseJnlLineOnBeforeCreateWhseJnlLines(ItemJournalLine: Record "Item Journal Line"; var ItemJnlTemplateType: Option)
+    local procedure OnPostWhseJnlLineOnBeforeCreateWhseJnlLines(ItemJournalLine: Record "Item Journal Line"; var ItemJnlTemplateType: Option; var IsHandled: Boolean)
     begin
     end;
 

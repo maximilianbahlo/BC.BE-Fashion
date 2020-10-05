@@ -134,8 +134,9 @@ codeunit 5063 ArchiveManagement
         SalesHeaderArchive."Archived By" := UserId;
         SalesHeaderArchive."Date Archived" := WorkDate;
         SalesHeaderArchive."Time Archived" := Time;
-        SalesHeaderArchive."Version No." := GetNextVersionNo(
-            DATABASE::"Sales Header", SalesHeader."Document Type", SalesHeader."No.", SalesHeader."Doc. No. Occurrence");
+        SalesHeaderArchive."Version No." :=
+            GetNextVersionNo(
+                DATABASE::"Sales Header", SalesHeader."Document Type".AsInteger(), SalesHeader."No.", SalesHeader."Doc. No. Occurrence");
         SalesHeaderArchive."Interaction Exist" := InteractionExist;
         RecordLinkManagement.CopyLinks(SalesHeader, SalesHeaderArchive);
         OnBeforeSalesHeaderArchiveInsert(SalesHeaderArchive, SalesHeader);
@@ -143,8 +144,7 @@ codeunit 5063 ArchiveManagement
         OnAfterSalesHeaderArchiveInsert(SalesHeaderArchive, SalesHeader);
 
         StoreSalesDocumentComments(
-          SalesHeader."Document Type", SalesHeader."No.",
-          SalesHeader."Doc. No. Occurrence", SalesHeaderArchive."Version No.");
+            SalesHeader."Document Type".AsInteger(), SalesHeader."No.", SalesHeader."Doc. No. Occurrence", SalesHeaderArchive."Version No.");
 
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
@@ -160,8 +160,9 @@ codeunit 5063 ArchiveManagement
                     Insert;
                 end;
                 if SalesLine."Deferral Code" <> '' then
-                    StoreDeferrals(DeferralUtilities.GetSalesDeferralDocType, SalesLine."Document Type",
-                      SalesLine."Document No.", SalesLine."Line No.", SalesHeader."Doc. No. Occurrence", SalesHeaderArchive."Version No.");
+                    StoreDeferrals(
+                        "Deferral Document Type"::Sales.AsInteger(), SalesLine."Document Type".AsInteger(),
+                        SalesLine."Document No.", SalesLine."Line No.", SalesHeader."Doc. No. Occurrence", SalesHeaderArchive."Version No.");
 
                 OnAfterStoreSalesLineArchive(SalesHeader, SalesLine, SalesHeaderArchive, SalesLineArchive);
             until SalesLine.Next = 0;
@@ -182,8 +183,9 @@ codeunit 5063 ArchiveManagement
         PurchHeaderArchive."Archived By" := UserId;
         PurchHeaderArchive."Date Archived" := WorkDate;
         PurchHeaderArchive."Time Archived" := Time;
-        PurchHeaderArchive."Version No." := GetNextVersionNo(
-            DATABASE::"Purchase Header", PurchHeader."Document Type", PurchHeader."No.", PurchHeader."Doc. No. Occurrence");
+        PurchHeaderArchive."Version No." :=
+            GetNextVersionNo(
+                DATABASE::"Purchase Header", PurchHeader."Document Type".AsInteger(), PurchHeader."No.", PurchHeader."Doc. No. Occurrence");
         PurchHeaderArchive."Interaction Exist" := InteractionExist;
         RecordLinkManagement.CopyLinks(PurchHeader, PurchHeaderArchive);
         OnBeforePurchHeaderArchiveInsert(PurchHeaderArchive, PurchHeader);
@@ -191,8 +193,7 @@ codeunit 5063 ArchiveManagement
         OnAfterPurchHeaderArchiveInsert(PurchHeaderArchive, PurchHeader);
 
         StorePurchDocumentComments(
-          PurchHeader."Document Type", PurchHeader."No.",
-          PurchHeader."Doc. No. Occurrence", PurchHeaderArchive."Version No.");
+            PurchHeader."Document Type".AsInteger(), PurchHeader."No.", PurchHeader."Doc. No. Occurrence", PurchHeaderArchive."Version No.");
 
         PurchLine.SetRange("Document Type", PurchHeader."Document Type");
         PurchLine.SetRange("Document No.", PurchHeader."No.");
@@ -208,8 +209,9 @@ codeunit 5063 ArchiveManagement
                     Insert;
                 end;
                 if PurchLine."Deferral Code" <> '' then
-                    StoreDeferrals(DeferralUtilities.GetPurchDeferralDocType, PurchLine."Document Type",
-                      PurchLine."Document No.", PurchLine."Line No.", PurchHeader."Doc. No. Occurrence", PurchHeaderArchive."Version No.");
+                    StoreDeferrals(
+                        "Deferral Document Type"::Purchase.AsInteger(), PurchLine."Document Type".AsInteger(),
+                        PurchLine."Document No.", PurchLine."Line No.", PurchHeader."Doc. No. Occurrence", PurchHeaderArchive."Version No.");
 
                 OnAfterStorePurchLineArchive(PurchHeader, PurchLine, PurchHeaderArchive, PurchLineArchive);
             until PurchLine.Next = 0;
@@ -303,6 +305,7 @@ codeunit 5063 ArchiveManagement
             SalesHeader."No." := SalesHeaderArchive."No.";
             OnBeforeSalesHeaderInsert(SalesHeader, SalesHeaderArchive);
             SalesHeader.Insert(true);
+            OnRestoreSalesDocumentOnAfterSalesHeaderInsert(SalesHeader, SalesHeaderArchive);
             SalesHeader.TransferFields(SalesHeaderArchive);
             SalesHeader.Status := SalesHeader.Status::Open;
             if SalesHeaderArchive."Sell-to Contact No." <> '' then
@@ -348,6 +351,7 @@ codeunit 5063 ArchiveManagement
                 with SalesLine do begin
                     Init;
                     TransferFields(SalesLineArchive);
+                    OnRestoreSalesLinesOnBeforeSalesLineInsert(SalesLine, SalesLineArchive);
                     Insert(true);
                     OnRestoreSalesLinesOnAfterSalesLineInsert(SalesLine, SalesLineArchive);
                     if Type <> Type::" " then begin
@@ -373,12 +377,10 @@ codeunit 5063 ArchiveManagement
                     "Shortcut Dimension 2 Code" := SalesLineArchive."Shortcut Dimension 2 Code";
                     "Dimension Set ID" := SalesLineArchive."Dimension Set ID";
                     "Deferral Code" := SalesLineArchive."Deferral Code";
-                    RestoreDeferrals(DeferralUtilities.GetSalesDeferralDocType,
-                      SalesLineArchive."Document Type",
-                      SalesLineArchive."Document No.",
-                      SalesLineArchive."Line No.",
-                      SalesHeaderArchive."Doc. No. Occurrence",
-                      SalesHeaderArchive."Version No.");
+                    RestoreDeferrals(
+                        "Deferral Document Type"::Sales.AsInteger(),
+                        SalesLineArchive."Document Type".AsInteger(), SalesLineArchive."Document No.", SalesLineArchive."Line No.",
+                        SalesHeaderArchive."Doc. No. Occurrence", SalesHeaderArchive."Version No.");
                     RecordLinkManagement.CopyLinks(SalesLineArchive, SalesLine);
                     OnAfterTransferFromArchToSalesLine(SalesLine, SalesLineArchive);
                     Modify(true);
@@ -389,7 +391,7 @@ codeunit 5063 ArchiveManagement
         OnAfterRestoreSalesLines(SalesHeader, SalesLine, SalesHeaderArchive, SalesLineArchive);
     end;
 
-    procedure GetNextOccurrenceNo(TableId: Integer; DocType: Option Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order"; DocNo: Code[20]): Integer
+    procedure GetNextOccurrenceNo(TableId: Integer; DocType: Option Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order"; DocNo: Code[20]) OccurenceNo: Integer
     var
         SalesHeaderArchive: Record "Sales Header Archive";
         PurchHeaderArchive: Record "Purchase Header Archive";
@@ -415,10 +417,14 @@ codeunit 5063 ArchiveManagement
 
                     exit(1);
                 end;
+            else begin
+                    OnGetNextOccurrenceNo(TableId, DocType, DocNo, OccurenceNo);
+                    exit(OccurenceNo)
+                end;
         end;
     end;
 
-    procedure GetNextVersionNo(TableId: Integer; DocType: Option Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order"; DocNo: Code[20]; DocNoOccurrence: Integer): Integer
+    procedure GetNextVersionNo(TableId: Integer; DocType: Option Quote,"Order",Invoice,"Credit Memo","Blanket Order","Return Order"; DocNo: Code[20]; DocNoOccurrence: Integer) VersionNo: Integer
     var
         SalesHeaderArchive: Record "Sales Header Archive";
         PurchHeaderArchive: Record "Purchase Header Archive";
@@ -445,6 +451,10 @@ codeunit 5063 ArchiveManagement
                         exit(PurchHeaderArchive."Version No." + 1);
 
                     exit(1);
+                end;
+            else begin
+                    OnGetNextVersionNo(TableId, DocType, DocNo, DocNoOccurrence, VersionNo);
+                    exit(VersionNo)
                 end;
         end;
     end;
@@ -620,7 +630,7 @@ codeunit 5063 ArchiveManagement
         SalesLine.SetFilter("Deferral Code", '<>%1', '');
         if SalesLine.FindSet then
             repeat
-                if DeferralHeader.Get(DeferralUtilities.GetSalesDeferralDocType, '', '',
+                if DeferralHeader.Get("Deferral Document Type"::Sales, '', '',
                      SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.")
                 then
                     DeferralUtilities.RoundDeferralAmount(
@@ -640,7 +650,7 @@ codeunit 5063 ArchiveManagement
         PurchaseLine.SetFilter("Deferral Code", '<>%1', '');
         if PurchaseLine.FindSet then
             repeat
-                if DeferralHeader.Get(DeferralUtilities.GetPurchDeferralDocType, '', '',
+                if DeferralHeader.Get("Deferral Document Type"::Purchase, '', '',
                      PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No.")
                 then
                     DeferralUtilities.RoundDeferralAmount(
@@ -797,6 +807,16 @@ codeunit 5063 ArchiveManagement
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnGetNextOccurrenceNo(TableId: Integer; DocType: Option; DocNo: Code[20]; var OccurenceNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetNextVersionNo(TableId: Integer; DocType: Option; DocNo: Code[20]; DocNoOccurrence: Integer; var VersionNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnRestoreDocumentOnAfterDeleteSalesHeader(var SalesHeader: Record "Sales Header")
     begin
     end;
@@ -807,7 +827,17 @@ codeunit 5063 ArchiveManagement
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnRestoreSalesDocumentOnAfterSalesHeaderInsert(var SalesHeader: Record "Sales Header"; SalesHeaderArchive: Record "Sales Header Archive");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnRestoreSalesLinesOnAfterSalesLineInsert(var SalesLine: Record "Sales Line"; var SalesLineArchive: Record "Sales Line Archive")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRestoreSalesLinesOnBeforeSalesLineInsert(var SalesLine: Record "Sales Line"; var SalesLineArchive: Record "Sales Line Archive")
     begin
     end;
 

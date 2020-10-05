@@ -49,7 +49,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
         with SalesLine do begin
             SetCurrency(
               SalesHeader."Currency Code", SalesHeader."Currency Factor", SalesHeaderExchDate(SalesHeader));
-            SetVAT(SalesHeader."Prices Including VAT", "VAT %", "VAT Calculation Type", "VAT Bus. Posting Group");
+            SetVAT(SalesHeader."Prices Including VAT", "VAT %", "VAT Calculation Type".AsInteger(), "VAT Bus. Posting Group");
             SetUoM(Abs(Quantity), "Qty. per Unit of Measure");
             SetLineDisc("Line Discount %", "Allow Line Disc.", "Allow Invoice Disc.");
 
@@ -134,7 +134,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
             if Type <> Type::" " then begin
                 SetCurrency(
                   ServHeader."Currency Code", ServHeader."Currency Factor", ServHeaderExchDate(ServHeader));
-                SetVAT(ServHeader."Prices Including VAT", "VAT %", "VAT Calculation Type", "VAT Bus. Posting Group");
+                SetVAT(ServHeader."Prices Including VAT", "VAT %", "VAT Calculation Type".AsInteger(), "VAT Bus. Posting Group");
                 SetUoM(Abs(Quantity), "Qty. per Unit of Measure");
                 SetLineDisc("Line Discount %", "Allow Line Disc.", false);
 
@@ -539,7 +539,14 @@ codeunit 7000 "Sales Price Calc. Mgt."
     end;
 
     local procedure CopySalesPriceToSalesPrice(var FromSalesPrice: Record "Sales Price"; var ToSalesPrice: Record "Sales Price")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCopySalesPriceToSalesPrice(FromSalesPrice, ToSalesPrice, IsHandled);
+        if IsHandled then
+            exit;
+
         with ToSalesPrice do
             if FromSalesPrice.FindSet then
                 repeat
@@ -693,7 +700,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
         with SalesLine do
             if PAGE.RunModal(PAGE::"Get Sales Price", TempSalesPrice) = ACTION::LookupOK then begin
                 SetVAT(
-                  SalesHeader."Prices Including VAT", "VAT %", "VAT Calculation Type", "VAT Bus. Posting Group");
+                  SalesHeader."Prices Including VAT", "VAT %", "VAT Calculation Type".AsInteger(), "VAT Bus. Posting Group");
                 SetUoM(Abs(Quantity), "Qty. per Unit of Measure");
                 SetCurrency(
                   SalesHeader."Currency Code", SalesHeader."Currency Factor", SalesHeaderExchDate(SalesHeader));
@@ -846,7 +853,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
         with ServLine do
             if PAGE.RunModal(PAGE::"Get Sales Price", TempSalesPrice) = ACTION::LookupOK then begin
                 SetVAT(
-                  ServHeader."Prices Including VAT", "VAT %", "VAT Calculation Type", "VAT Bus. Posting Group");
+                  ServHeader."Prices Including VAT", "VAT %", "VAT Calculation Type".AsInteger(), "VAT Bus. Posting Group");
                 SetUoM(Abs(Quantity), "Qty. per Unit of Measure");
                 SetCurrency(
                   ServHeader."Currency Code", ServHeader."Currency Factor", ServHeaderExchDate(ServHeader));
@@ -1176,6 +1183,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
                     end;
             end;
         end;
+        OnFindJobPlanningLinePriceOnBeforeJobPlanningLineFindJTPrice(JobPlanningLine, ResPrice);
         JobPlanningLineFindJTPrice(JobPlanningLine);
     end;
 
@@ -1361,6 +1369,7 @@ codeunit 7000 "Sales Price Calc. Mgt."
                     begin
                         Job.Get("Job No.");
                         SetResPrice("No.", "Work Type Code", "Currency Code");
+                        OnBeforeFindJobJnlLineResPrice(JobJnlLine, ResPrice);
                         CODEUNIT.Run(CODEUNIT::"Resource-Find Price", ResPrice);
                         OnAfterFindJobJnlLineResPrice(JobJnlLine, ResPrice);
                         ConvertPriceLCYToFCY(ResPrice."Currency Code", ResPrice."Unit Price");
@@ -1603,6 +1612,20 @@ codeunit 7000 "Sales Price Calc. Mgt."
         exit(JobResPrice.FindFirst);
     end;
 
+    procedure FindResPrice(var ResJournalLine: Record "Res. Journal Line")
+    begin
+        GLSetup.Get();
+        ResPrice.Init();
+        ResPrice.Code := ResJournalLine."Resource No.";
+        ResPrice."Work Type Code" := ResJournalLine."Work Type Code";
+        ResJournalLine.BeforeFindResPrice(ResPrice);
+        CODEUNIT.Run(CODEUNIT::"Resource-Find Price", ResPrice);
+        ResJournalLine.AfterFindResPrice(ResPrice);
+        ResJournalLine."Unit Price" :=
+            Round(ResPrice."Unit Price" * ResJournalLine."Qty. per Unit of Measure", GLSetup."Unit-Amount Rounding Precision");
+        ResJournalLine.Validate("Unit Price");
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalcBestUnitPrice(var SalesPrice: Record "Sales Price")
     begin
@@ -1779,6 +1802,12 @@ codeunit 7000 "Sales Price Calc. Mgt."
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopySalesPriceToSalesPrice(var FromSalesPrice: Record "Sales Price"; var ToSalesPrice: Record "Sales Price"; var IsHandled: Boolean)
+    begin
+    end;
+
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeFindAnalysisReportPrice(ItemNo: Code[20]; Date: Date; var UnitPrice: Decimal; var IsHandled: Boolean)
     begin
     end;
@@ -1795,6 +1824,11 @@ codeunit 7000 "Sales Price Calc. Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindJobPlanningLinePrice(var JobPlanningLine: Record "Job Planning Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindJobJnlLineResPrice(var JobJournalLine: Record "Job Journal Line"; var ResourcePrice: Record "Resource Price")
     begin
     end;
 
@@ -1945,6 +1979,11 @@ codeunit 7000 "Sales Price Calc. Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnJobPlanningLineFindJTPriceOnAfterSetJobResPriceFilters(var JobResPrice: Record "Job Resource Price"; JobPlanningLine: Record "Job Planning Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindJobPlanningLinePriceOnBeforeJobPlanningLineFindJTPrice(var JobPlanningLine: Record "Job Planning Line"; var ResPrice: Record "Resource Price")
     begin
     end;
 }

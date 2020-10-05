@@ -46,7 +46,7 @@ table 38 "Purchase Header"
                 end;
 
                 GetVend("Buy-from Vendor No.");
-                Vend.CheckBlockedVendOnDocs(Vend, false);
+                CheckBlockedVendOnDocs(Vend);
                 if not ApplicationAreaMgmt.IsSalesTaxEnabled then
                     Vend.TestField("Gen. Bus. Posting Group");
                 OnAfterCheckBuyFromVendor(Rec, xRec, Vend);
@@ -64,6 +64,7 @@ table 38 "Purchase Header"
                 "VAT Registration No." := Vend."VAT Registration No.";
                 "Registration No." := Vend."Registration No.";
                 Validate("Lead Time Calculation", Vend."Lead Time Calculation");
+                "Shipment Method Code" := Vend."Shipment Method Code";
                 "Responsibility Center" := UserSetupMgt.GetRespCenter(1, Vend."Responsibility Center");
                 ValidateEmptySellToCustomerAndLocation();
                 OnAfterCopyBuyFromVendorFieldsFromVendor(Rec, Vend, xRec);
@@ -159,7 +160,7 @@ table 38 "Purchase Header"
                 end;
 
                 GetVend("Pay-to Vendor No.");
-                Vend.CheckBlockedVendOnDocs(Vend, false);
+                CheckBlockedVendOnDocs(Vend);
                 Vend.TestField("Vendor Posting Group");
                 PostingSetupMgt.CheckVendPostingGroupPayablesAccount("Vendor Posting Group");
                 OnAfterCheckPayToVendor(Rec, xRec, Vend);
@@ -251,7 +252,7 @@ table 38 "Purchase Header"
             var
                 Vendor: Record Vendor;
             begin
-                if ShouldLookForVendorByName("Pay-to Vendor No.") then
+                if ShouldSearchForVendorByName("Pay-to Vendor No.") then
                     Validate("Pay-to Vendor No.", Vendor.GetVendorNo("Pay-to Name"));
             end;
         }
@@ -431,7 +432,7 @@ table 38 "Purchase Header"
                   FieldCaption("Prepmt. Cr. Memo No."), FieldCaption("Prepmt. Cr. Memo No. Series"));
 
                 if "Incoming Document Entry No." = 0 then
-                    Validate("Document Date", "Posting Date");
+                    ValidateDocumentDateWithPostingDate();
 
                 if ("Document Type" in ["Document Type"::Invoice, "Document Type"::"Credit Memo"]) and
                    not ("Posting Date" = xRec."Posting Date")
@@ -441,7 +442,7 @@ table 38 "Purchase Header"
                 if "Currency Code" <> '' then begin
                     UpdateCurrencyFactor();
                     if "Currency Factor" <> xRec."Currency Factor" then
-                        SkipJobCurrFactorUpdate := not ConfirmUpdateCurrencyFactor();
+                        SkipJobCurrFactorUpdate := not ConfirmCurrencyFactorUpdate();
                 end;
 
                 if "Posting Date" <> xRec."Posting Date" then
@@ -614,7 +615,7 @@ table 38 "Purchase Header"
                         if "Currency Code" <> '' then begin
                             UpdateCurrencyFactor();
                             if "Currency Factor" <> xRec."Currency Factor" then
-                                ConfirmUpdateCurrencyFactor();
+                                ConfirmCurrencyFactorUpdate();
                         end;
 
                 if ("No." <> '') and ("Currency Code" <> xRec."Currency Code") then
@@ -763,7 +764,7 @@ table 38 "Purchase Header"
         }
         field(46; Comment; Boolean)
         {
-            CalcFormula = Exist ("Purch. Comment Line" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Exist("Purch. Comment Line" WHERE("Document Type" = FIELD("Document Type"),
                                                              "No." = FIELD("No."),
                                                              "Document Line No." = CONST(0)));
             Caption = 'Comment';
@@ -810,7 +811,7 @@ table 38 "Purchase Header"
                     VendLedgEntry.SetRange("Document Type");
                     VendLedgEntry.SetRange("Document No.");
                 end else
-                    if "Applies-to Doc. Type" <> 0 then begin
+                    if "Applies-to Doc. Type" <> "Applies-to Doc. Type"::" " then begin
                         VendLedgEntry.SetRange("Document Type", "Applies-to Doc. Type");
                         if VendLedgEntry.FindFirst then;
                         VendLedgEntry.SetRange("Document Type");
@@ -881,7 +882,7 @@ table 38 "Purchase Header"
         }
         field(56; "Recalculate Invoice Disc."; Boolean)
         {
-            CalcFormula = Exist ("Purchase Line" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Exist("Purchase Line" WHERE("Document Type" = FIELD("Document Type"),
                                                        "Document No." = FIELD("No."),
                                                        "Recalculate Invoice Disc." = CONST(true)));
             Caption = 'Recalculate Invoice Disc.';
@@ -904,7 +905,7 @@ table 38 "Purchase Header"
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
-            CalcFormula = Sum ("Purchase Line".Amount WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Purchase Line".Amount WHERE("Document Type" = FIELD("Document Type"),
                                                             "Document No." = FIELD("No.")));
             Caption = 'Amount';
             Editable = false;
@@ -914,7 +915,7 @@ table 38 "Purchase Header"
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
-            CalcFormula = Sum ("Purchase Line"."Amount Including VAT" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Purchase Line"."Amount Including VAT" WHERE("Document Type" = FIELD("Document Type"),
                                                                             "Document No." = FIELD("No.")));
             Caption = 'Amount Including VAT';
             Editable = false;
@@ -1073,27 +1074,15 @@ table 38 "Purchase Header"
             ValidateTableRelation = false;
 
             trigger OnLookup()
-            var
-                Vendor: Record Vendor;
-                StandardCodesMgt: Codeunit "Standard Codes Mgt.";
             begin
-                if "Buy-from Vendor No." <> '' then
-                    Vendor.Get("Buy-from Vendor No.");
-
-                if Vendor.LookupVendor(Vendor) then begin
-                    xRec := Rec;
-                    "Buy-from Vendor Name" := Vendor.Name;
-                    Validate("Buy-from Vendor No.", Vendor."No.");
-                    if "No." <> '' then
-                        StandardCodesMgt.CheckCreatePurchRecurringLines(Rec);
-                end;
+                LookupBuyfromVendorName();
             end;
 
             trigger OnValidate()
             var
                 Vendor: Record Vendor;
             begin
-                if ShouldLookForVendorByName("Buy-from Vendor No.") then
+                if ShouldSearchForVendorByName("Buy-from Vendor No.") then
                     Validate("Buy-from Vendor No.", Vendor.GetVendorNo("Buy-from Vendor Name"));
             end;
         }
@@ -1444,7 +1433,14 @@ table 38 "Purchase Header"
             end;
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateReceivingNoSeries(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if "Receiving No. Series" <> '' then begin
                     GetPurchSetup();
                     PurchSetup.TestField("Posted Receipt Nos.");
@@ -1818,14 +1814,14 @@ table 38 "Purchase Header"
         }
         field(300; "A. Rcd. Not Inv. Ex. VAT (LCY)"; Decimal)
         {
-            CalcFormula = Sum ("Purchase Line"."A. Rcd. Not Inv. Ex. VAT (LCY)" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Purchase Line"."A. Rcd. Not Inv. Ex. VAT (LCY)" WHERE("Document Type" = FIELD("Document Type"),
                                                                                       "Document No." = FIELD("No.")));
             Caption = 'Amount Received Not Invoiced (LCY)';
             FieldClass = FlowField;
         }
         field(301; "Amt. Rcd. Not Invoiced (LCY)"; Decimal)
         {
-            CalcFormula = Sum ("Purchase Line"."Amt. Rcd. Not Invoiced (LCY)" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Purchase Line"."Amt. Rcd. Not Invoiced (LCY)" WHERE("Document Type" = FIELD("Document Type"),
                                                                                     "Document No." = FIELD("No.")));
             Caption = 'Amount Received Not Invoiced (LCY) Incl. VAT';
             FieldClass = FlowField;
@@ -1849,7 +1845,7 @@ table 38 "Purchase Header"
         field(1305; "Invoice Discount Amount"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Purchase Line"."Inv. Discount Amount" WHERE("Document No." = FIELD("No."),
+            CalcFormula = Sum("Purchase Line"."Inv. Discount Amount" WHERE("Document No." = FIELD("No."),
                                                                             "Document Type" = FIELD("Document Type")));
             Caption = 'Invoice Discount Amount';
             Editable = false;
@@ -1857,7 +1853,7 @@ table 38 "Purchase Header"
         }
         field(5043; "No. of Archived Versions"; Integer)
         {
-            CalcFormula = Max ("Purchase Header Archive"."Version No." WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Max("Purchase Header Archive"."Version No." WHERE("Document Type" = FIELD("Document Type"),
                                                                              "No." = FIELD("No."),
                                                                              "Doc. No. Occurrence" = FIELD("Doc. No. Occurrence")));
             Caption = 'No. of Archived Versions';
@@ -2042,7 +2038,7 @@ table 38 "Purchase Header"
         }
         field(5751; "Partially Invoiced"; Boolean)
         {
-            CalcFormula = Exist ("Purchase Line" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Exist("Purchase Line" WHERE("Document Type" = FIELD("Document Type"),
                                                        "Document No." = FIELD("No."),
                                                        Type = FILTER(<> " "),
                                                        "Location Code" = FIELD("Location Filter"),
@@ -2053,7 +2049,7 @@ table 38 "Purchase Header"
         }
         field(5752; "Completely Received"; Boolean)
         {
-            CalcFormula = Min ("Purchase Line"."Completely Received" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Min("Purchase Line"."Completely Received" WHERE("Document Type" = FIELD("Document Type"),
                                                                            "Document No." = FIELD("No."),
                                                                            Type = FILTER(<> " "),
                                                                            "Location Code" = FIELD("Location Filter")));
@@ -2164,7 +2160,14 @@ table 38 "Purchase Header"
             end;
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateReturnShipmentNoSeries(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if "Return Shipment No. Series" <> '' then begin
                     GetPurchSetup();
                     PurchSetup.TestField("Posted Return Shpt. Nos.");
@@ -2210,7 +2213,7 @@ table 38 "Purchase Header"
         }
         field(9001; "Pending Approvals"; Integer)
         {
-            CalcFormula = Count ("Approval Entry" WHERE("Table ID" = CONST(38),
+            CalcFormula = Count("Approval Entry" WHERE("Table ID" = CONST(38),
                                                         "Document Type" = FIELD("Document Type"),
                                                         "Document No." = FIELD("No."),
                                                         Status = FILTER(Open | Created)));
@@ -2394,7 +2397,6 @@ table 38 "Purchase Header"
         PostingSetupMgt: Codeunit PostingSetupManagement;
         ApplicationAreaMgmt: Codeunit "Application Area Mgmt.";
         CurrencyDate: Date;
-        HideValidationDialog: Boolean;
         Confirmed: Boolean;
         Text034: Label 'You cannot change the %1 when the %2 has been filled in.';
         Text037: Label 'Contact %1 %2 is not related to vendor %3.';
@@ -2418,9 +2420,7 @@ table 38 "Purchase Header"
         BuyFromVendorTxt: Label 'Buy-from Vendor';
         PayToVendorTxt: Label 'Pay-to Vendor';
         DocumentNotPostedClosePageQst: Label 'The document has been saved but is not yet posted.\\Are you sure you want to exit?';
-        PurchOrderDocTxt: Label 'Purchase Order';
         SelectNoSeriesAllowed: Boolean;
-        PurchQuoteDocTxt: Label 'Purchase Quote';
         MixedDropshipmentErr: Label 'You cannot print the purchase order because it contains one or more lines for drop shipment in addition to regular purchase lines.';
         ModifyVendorAddressNotificationLbl: Label 'Update the address';
         DontShowAgainActionLbl: Label 'Don''t show again';
@@ -2439,6 +2439,9 @@ table 38 "Purchase Header"
         StatusCheckSuspended: Boolean;
         FullPurchaseTypesTxt: Label 'Purchase Quote,Purchase Order,Purchase Invoice,Purchase Credit Memo,Purchase Blanket Order,Purchase Return Order';
         RecreatePurchaseLinesCancelErr: Label 'You must delete the existing purchase lines before you can change %1.', Comment = '%1 - Field Name, Sample:You must delete the existing purchase lines before you can change Currency Code.';
+
+    protected var
+        HideValidationDialog: Boolean;
 
     procedure InitInsert()
     var
@@ -2530,7 +2533,8 @@ table 38 "Purchase Header"
         UpdateInboundWhseHandlingTime();
 
         "Responsibility Center" := UserSetupMgt.GetRespCenter(1, "Responsibility Center");
-        "Doc. No. Occurrence" := ArchiveManagement.GetNextOccurrenceNo(DATABASE::"Purchase Header", "Document Type", "No.");
+        "Doc. No. Occurrence" :=
+            ArchiveManagement.GetNextOccurrenceNo(DATABASE::"Purchase Header", "Document Type".AsInteger(), "No.");
 
         OnAfterInitRecord(Rec);
     end;
@@ -2710,7 +2714,7 @@ table 38 "Purchase Header"
         OnAfterGetPurchSetup(Rec, PurchSetup, CurrFieldNo);
     end;
 
-    local procedure GetVend(VendNo: Code[20])
+    procedure GetVend(VendNo: Code[20])
     begin
         if VendNo <> Vend."No." then
             Vend.Get(VendNo);
@@ -2741,6 +2745,7 @@ table 38 "Purchase Header"
         TempItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)" temporary;
         TempInteger: Record "Integer" temporary;
         SalesHeader: Record "Sales Header";
+        PurchCommentLine: Record "Purch. Comment Line";
         TempPurchCommentLine: Record "Purch. Comment Line" temporary;
         TransferExtendedText: Codeunit "Transfer Extended Text";
         ConfirmManagement: Codeunit "Confirm Management";
@@ -2773,6 +2778,7 @@ table 38 "Purchase Header"
             PurchLine.Reset();
             PurchLine.SetRange("Document Type", "Document Type");
             PurchLine.SetRange("Document No.", "No.");
+            OnRecreatePurchLinesOnAfterPurchLineSetFilters(PurchLine);
             if PurchLine.FindSet then begin
                 repeat
                     PurchLine.TestField("Quantity Received", 0);
@@ -2808,6 +2814,7 @@ table 38 "Purchase Header"
                 until PurchLine.Next() = 0;
 
                 StorePurchCommentLineToTemp(TempPurchCommentLine);
+                PurchCommentLine.DeleteComments("Document Type".AsInteger(), "No.");
 
                 TransferItemChargeAssgntPurchToTemp(ItemChargeAssgntPurch, TempItemChargeAssgntPurch);
 
@@ -2960,11 +2967,7 @@ table 38 "Purchase Header"
             DestinationPurchaseLine.Validate("Requested Receipt Date", SourcePurchaseLine."Requested Receipt Date");
             DestinationPurchaseLine.Validate("Qty. per Unit of Measure", SourcePurchaseLine."Qty. per Unit of Measure");
         end;
-        if (SourcePurchaseLine."Job No." <> '') and (SourcePurchaseLine."Job Task No." <> '') then begin
-            DestinationPurchaseLine.Validate("Job No.", SourcePurchaseLine."Job No.");
-            DestinationPurchaseLine.Validate("Job Task No.", SourcePurchaseLine."Job Task No.");
-            DestinationPurchaseLine."Job Line Type" := SourcePurchaseLine."Job Line Type";
-        end;
+        TransferSavedJobFields(DestinationPurchaseLine, SourcePurchaseLine);
         if SourcePurchaseLine.Quantity <> 0 then
             DestinationPurchaseLine.Validate(Quantity, SourcePurchaseLine.Quantity);
         if ("Currency Code" = xRec."Currency Code") and (PurchLine."Direct Unit Cost" = 0) then
@@ -2977,6 +2980,22 @@ table 38 "Purchase Header"
         DestinationPurchaseLine."Overhead Rate" := SourcePurchaseLine."Overhead Rate";
 
         OnAfterTransferSavedFields(DestinationPurchaseLine, SourcePurchaseLine);
+    end;
+
+    local procedure TransferSavedJobFields(var DestinationPurchaseLine: Record "Purchase Line"; SourcePurchaseLine: Record "Purchase Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeTransferSavedJobFields(DestinationPurchaseLine, SourcePurchaseLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        if (SourcePurchaseLine."Job No." <> '') and (SourcePurchaseLine."Job Task No." <> '') then begin
+            DestinationPurchaseLine.Validate("Job No.", SourcePurchaseLine."Job No.");
+            DestinationPurchaseLine.Validate("Job Task No.", SourcePurchaseLine."Job Task No.");
+            DestinationPurchaseLine."Job Line Type" := SourcePurchaseLine."Job Line Type";
+        end;
     end;
 
     local procedure TransferSavedFieldsDropShipment(var DestinationPurchaseLine: Record "Purchase Line"; var SourcePurchaseLine: Record "Purchase Line")
@@ -3098,7 +3117,7 @@ table 38 "Purchase Header"
         OnAfterUpdateCurrencyFactor(Rec, GetHideValidationDialog);
     end;
 
-    local procedure ConfirmUpdateCurrencyFactor(): Boolean
+    procedure ConfirmCurrencyFactorUpdate(): Boolean
     begin
         OnBeforeConfirmUpdateCurrencyFactor(Rec, HideValidationDialog);
         if GetHideValidationDialog or not GuiAllowed then
@@ -3328,6 +3347,18 @@ table 38 "Purchase Header"
         OnAfterValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
     end;
 
+    local procedure ValidateDocumentDateWithPostingDate()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeValidateDocumentDateWithPostingDate(Rec, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
+        Validate("Document Date", "Posting Date");
+    end;
+
     procedure ReceivedPurchLinesExist(): Boolean
     begin
         PurchLine.Reset();
@@ -3391,7 +3422,8 @@ table 38 "Purchase Header"
             exit;
 
         if PurchLine.FindSet() then begin
-            ReservMgt.DeleteDocumentReservation(DATABASE::"Purchase Line", "Document Type", "No.", GetHideValidationDialog);
+            ReservMgt.DeleteDocumentReservation(
+                DATABASE::"Purchase Line", "Document Type".AsInteger(), "No.", GetHideValidationDialog);
             repeat
                 PurchLine.SuspendStatusCheck(true);
                 PurchLine.Delete(true);
@@ -3585,7 +3617,7 @@ table 38 "Purchase Header"
                 SkipBuyFromContact := false;
             end;
         end else
-            Error(Text039, Cont."No.", Cont.Name);
+            ContactIsNotRelatedToVendorError(Cont, ContactNo);
 
         if ("Buy-from Vendor No." = "Pay-to Vendor No.") or
            ("Pay-to Vendor No." = '')
@@ -3624,8 +3656,20 @@ table 38 "Purchase Header"
                 if "Pay-to Vendor No." <> ContBusinessRelation."No." then
                     Error(Text037, Cont."No.", Cont.Name, "Pay-to Vendor No.");
         end else
-            Error(Text039, Cont."No.", Cont.Name);
+            ContactIsNotRelatedToVendorError(Cont, ContactNo);
         OnAfterUpdatePayToVend(Rec, Cont);
+    end;
+
+    local procedure ContactIsNotRelatedToVendorError(Cont: Record Contact; ContactNo: Code[20])
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeContactIsNotRelatedToVendorError(Cont, ContactNo, IsHandled);
+        if IsHandled then
+            exit;
+
+        Error(Text039, Cont."No.", Cont.Name);
     end;
 
     procedure CreateInvtPutAwayPick()
@@ -3693,6 +3737,7 @@ table 38 "Purchase Header"
         PurchLine.LockTable();
         if PurchLine.Find('-') then
             repeat
+                OnUpdateAllLineDimOnBeforeGetPurchLineNewDimsetID(PurchLine, NewParentDimSetID, OldParentDimSetID);
                 NewDimSetID := DimMgt.GetDeltaDimSetID(PurchLine."Dimension Set ID", NewParentDimSetID, OldParentDimSetID);
                 if PurchLine."Dimension Set ID" <> NewDimSetID then begin
                     PurchLine."Dimension Set ID" := NewDimSetID;
@@ -3778,8 +3823,13 @@ table 38 "Purchase Header"
         end
     end;
 
-    [Obsolete('Function scope will be changed to OnPrem','15.1')]
+    [Obsolete('Typo in the function name, use GetPstdDocLinesToReverse instead', '15.1')]
     procedure GetPstdDocLinesToRevere()
+    begin
+        GetPstdDocLinesToReverse();
+    end;
+
+    procedure GetPstdDocLinesToReverse()
     var
         PurchPostedDocLines: Page "Posted Purchase Document Lines";
     begin
@@ -3854,7 +3904,7 @@ table 38 "Purchase Header"
             end;
         end;
 
-        OnAfterAddShipToAddress(Rec, SalesHeader);
+        OnAfterAddShipToAddress(Rec, SalesHeader, ShowError);
     end;
 
     local procedure CopyAddressInfoFromOrderAddress()
@@ -4183,7 +4233,7 @@ table 38 "Purchase Header"
 
     procedure SetStatus(NewStatus: Option)
     begin
-        Status := NewStatus;
+        Status := "Purchase Document Status".FromInteger(NewStatus);
         Modify;
     end;
 
@@ -4197,9 +4247,8 @@ table 38 "Purchase Header"
     procedure DeferralHeadersExist(): Boolean
     var
         DeferralHeader: Record "Deferral Header";
-        DeferralUtilities: Codeunit "Deferral Utilities";
     begin
-        DeferralHeader.SetRange("Deferral Doc. Type", DeferralUtilities.GetPurchDeferralDocType);
+        DeferralHeader.SetRange("Deferral Doc. Type", "Deferral Document Type"::Purchase);
         DeferralHeader.SetRange("Gen. Jnl. Template Name", '');
         DeferralHeader.SetRange("Gen. Jnl. Batch Name", '');
         DeferralHeader.SetRange("Document Type", "Document Type");
@@ -4259,8 +4308,15 @@ table 38 "Purchase Header"
                 exit(GetRangeMax("Buy-from Vendor No."));
     end;
 
-    procedure HasBuyFromAddress(): Boolean
+    procedure HasBuyFromAddress() Result: Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeHasBuyFromAddress(Rec, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         case true of
             "Buy-from Address" <> '':
                 exit(true);
@@ -4281,8 +4337,15 @@ table 38 "Purchase Header"
         exit(false);
     end;
 
-    procedure HasShipToAddress(): Boolean
+    procedure HasShipToAddress() Result: Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeHasShipToAddress(Rec, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         case true of
             "Ship-to Address" <> '':
                 exit(true);
@@ -4303,8 +4366,15 @@ table 38 "Purchase Header"
         exit(false);
     end;
 
-    procedure HasPayToAddress(): Boolean
+    procedure HasPayToAddress() Result: Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeHasPayToAddress(Rec, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         case true of
             "Pay-to Address" <> '':
                 exit(true);
@@ -4396,7 +4466,7 @@ table 38 "Purchase Header"
         exit((not HasPayToAddress) and PayToVendor.HasAddress);
     end;
 
-    local procedure ShouldLookForVendorByName(VendorNo: Code[20]): Boolean
+    procedure ShouldSearchForVendorByName(VendorNo: Code[20]): Boolean
     var
         Vendor: Record Vendor;
     begin
@@ -4545,7 +4615,7 @@ table 38 "Purchase Header"
         GetReportSelectionsUsageFromDocumentType(ReportSelections.Usage, DocTxt);
 
         DocumentSendingProfile.SendVendorRecords(
-          ReportSelections.Usage, Rec, DocTxt, "Buy-from Vendor No.", "No.",
+          ReportSelections.Usage.AsInteger(), Rec, DocTxt, "Buy-from Vendor No.", "No.",
           FieldNo("Buy-from Vendor No."), FieldNo("No."));
     end;
 
@@ -4557,18 +4627,19 @@ table 38 "Purchase Header"
         CheckMixedDropShipment;
 
         DocumentSendingProfile.TrySendToPrinterVendor(
-          DummyReportSelections.Usage::"P.Order", Rec, FieldNo("Buy-from Vendor No."), ShowRequestForm);
+          DummyReportSelections.Usage::"P.Order".AsInteger(), Rec, FieldNo("Buy-from Vendor No."), ShowRequestForm);
     end;
 
     procedure SendProfile(var DocumentSendingProfile: Record "Document Sending Profile")
     var
         DummyReportSelections: Record "Report Selections";
+        ReportDistributionMgt: Codeunit "Report Distribution Management";
     begin
         CheckMixedDropShipment;
 
         DocumentSendingProfile.SendVendor(
-          DummyReportSelections.Usage::"P.Order", Rec, "No.", "Buy-from Vendor No.",
-          PurchOrderDocTxt, FieldNo("Buy-from Vendor No."), FieldNo("No."));
+          DummyReportSelections.Usage::"P.Order".AsInteger(), Rec, "No.", "Buy-from Vendor No.",
+          ReportDistributionMgt.GetFullDocumentTypeText(Rec), FieldNo("Buy-from Vendor No."), FieldNo("No."));
     end;
 
     local procedure CheckMixedDropShipment()
@@ -4914,15 +4985,15 @@ table 38 "Purchase Header"
           DocAlreadyExistNotification, RecordId, GetShowExternalDocAlreadyExistNotificationId);
     end;
 
-    local procedure GetGenJnlDocumentType(): Integer
+    local procedure GetGenJnlDocumentType(): Enum "Gen. Journal Document Type"
     var
         RefGenJournalLine: Record "Gen. Journal Line";
     begin
         case "Document Type" of
             "Document Type"::"Blanket Order",
-          "Document Type"::Quote,
-          "Document Type"::Invoice,
-          "Document Type"::Order:
+            "Document Type"::Quote,
+            "Document Type"::Invoice,
+            "Document Type"::Order:
                 exit(RefGenJournalLine."Document Type"::Invoice);
             else
                 exit(RefGenJournalLine."Document Type"::"Credit Memo");
@@ -5021,24 +5092,24 @@ table 38 "Purchase Header"
                 end;
     end;
 
-    local procedure GetReportSelectionsUsageFromDocumentType(var ReportSelectionsUsage: Option; var DocTxt: Text[150])
+    local procedure GetReportSelectionsUsageFromDocumentType(var ReportSelectionsUsage: Enum "Report Selection Usage"; var DocTxt: Text[150])
     var
         ReportSelections: Record "Report Selections";
+        ReportDistributionMgt: Codeunit "Report Distribution Management";
+        ReportUsage: Option;
     begin
+        DocTxt := ReportDistributionMgt.GetFullDocumentTypeText(Rec);
+
         case "Document Type" of
             "Document Type"::Order:
-                begin
-                    ReportSelectionsUsage := ReportSelections.Usage::"P.Order";
-                    DocTxt := PurchOrderDocTxt;
-                end;
+                ReportSelectionsUsage := ReportSelections.Usage::"P.Order";
             "Document Type"::Quote:
-                begin
-                    ReportSelectionsUsage := ReportSelections.Usage::"P.Quote";
-                    DocTxt := PurchQuoteDocTxt;
-                end;
+                ReportSelectionsUsage := ReportSelections.Usage::"P.Quote";
         end;
 
-        OnAfterGetReportSelectionsUsageFromDocumentType(Rec, ReportSelectionsUsage, DocTxt);
+        ReportUsage := ReportSelectionsUsage.AsInteger();
+        OnAfterGetReportSelectionsUsageFromDocumentType(Rec, ReportUsage, DocTxt);
+        ReportSelectionsUsage := "Report Selection Usage".FromInteger(ReportUsage);
     end;
 
     local procedure RevertCurrencyCodeAndPostingDate()
@@ -5153,7 +5224,7 @@ table 38 "Purchase Header"
         if IsHandled then
             exit;
 
-        FullDocTypeTxt := SelectStr("Document Type" + 1, FullPurchaseTypesTxt);
+        FullDocTypeTxt := SelectStr("Document Type".AsInteger() + 1, FullPurchaseTypesTxt);
     end;
 
     local procedure LookupPostCode(var City: Text[30]; var PCode: Code[20]; var County: Text[30]; var CountryRegionCode: Code[10]; CalledFromFieldNo: Integer)
@@ -5179,18 +5250,47 @@ table 38 "Purchase Header"
         CopyPurchaseDocument.RunModal;
     end;
 
+    local procedure CheckBlockedVendOnDocs(Vend: Record Vendor)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckBlockedVendOnDocs(Rec, xRec, Vend, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
+        Vend.CheckBlockedVendOnDocs(Vend, false);
+    end;
+
+    procedure LookupBuyfromVendorName(): Boolean
+    var
+        Vendor: Record Vendor;
+        StandardCodesMgt: Codeunit "Standard Codes Mgt.";
+    begin
+        if "Buy-from Vendor No." <> '' then
+            Vendor.Get("Buy-from Vendor No.");
+
+        if Vendor.LookupVendor(Vendor) then begin
+            "Buy-from Vendor Name" := Vendor.Name;
+            Validate("Buy-from Vendor No.", Vendor."No.");
+            if "No." <> '' then
+                StandardCodesMgt.CheckCreatePurchRecurringLines(Rec);
+            exit(true);
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetFullDocTypeTxt(var PurchaseHeader: Record "Purchase Header"; var FullDocTypeTxt: Text; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterAddShipToAddress(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header")
+    local procedure OnAfterAddShipToAddress(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; ShowError: Boolean)
     begin
     end;
 
     [IntegrationEvent(true, false)]
-    local procedure OnAfterCopyAddressInfoFromOrderAddress(OrderAddress: Record "Order Address")
+    local procedure OnAfterCopyAddressInfoFromOrderAddress(var OrderAddress: Record "Order Address")
     begin
     end;
 
@@ -5399,6 +5499,11 @@ table 38 "Purchase Header"
     begin
     end;
 
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeContactIsNotRelatedToVendorError(Contact: Record Contact; ContactNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateDim(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     begin
@@ -5430,6 +5535,21 @@ table 38 "Purchase Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeHasBuyFromAddress(var PurchaseHeader: Record "Purchase Header"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeHasShipToAddress(var PurchaseHeader: Record "Purchase Header"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeHasPayToAddress(var PurchaseHeader: Record "Purchase Header"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeLookupAppliesToDocNo(var PurchaseHeader: Record "Purchase Header"; VendorLedgEntry: Record "Vendor Ledger Entry"; var IsHandled: Boolean)
     begin
     end;
@@ -5446,6 +5566,11 @@ table 38 "Purchase Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetShipToCodeEmpty(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTransferSavedJobFields(var DestinationPurchaseLine: Record "Purchase Line"; SourcePurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -5521,6 +5646,11 @@ table 38 "Purchase Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShortcutDimCode(var PurchaseHeader: Record "Purchase Header"; var xPurchaseHeader: Record "Purchase Header"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateDocumentDateWithPostingDate(var PurchaseHeader: Record "Purchase Header"; CallingFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
@@ -5686,6 +5816,11 @@ table 38 "Purchase Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnRecreatePurchLinesOnAfterPurchLineSetFilters(var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnRecreatePurchLinesOnDropShipmentSpecialOrder(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
@@ -5697,6 +5832,26 @@ table 38 "Purchase Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnRecreatePurchLinesOnBeforeTempPurchLineFindSet(var TempPurchLine: Record "Purchase Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateAllLineDimOnBeforeGetPurchLineNewDimsetID(var PurchLine: Record "Purchase Line"; NewParentDimSetID: Integer; OldParentDimSetID: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateReceivingNoSeries(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateReturnShipmentNoSeries(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckBlockedVendOnDocs(var PurchaseHeader: Record "Purchase Header"; xPurchaseHeader: Record "Purchase Header"; Vend: Record Vendor; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }

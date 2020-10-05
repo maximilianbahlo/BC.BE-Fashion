@@ -60,8 +60,7 @@ page 460 "Purchases & Payables Setup"
                 }
                 field("Price Calculation Method"; "Price Calculation Method")
                 {
-                    // Visibility should be turned on by an extension for Price Calculation
-                    Visible = false;
+                    Visible = ExtendedPriceEnabled;
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the price calculation method that will be default for purchase transactions.';
                 }
@@ -159,6 +158,12 @@ page 460 "Purchases & Payables Setup"
                     Importance = Additional;
                     ToolTip = 'Specifies that the description on document lines of type G/L Account will be carried to the resulting general ledger entries.';
                 }
+                field("Copy Inv. No. To Pmt. Ref."; "Copy Inv. No. To Pmt. Ref.")
+                {
+                    ApplicationArea = Basic, Suite;
+                    ToolTip = 'Specifies if the value of the Vendor Invoice No. field must be copied to the Payment Reference field during posting unless the Payment Reference field is not blank.';
+                    Importance = Additional;
+                }
             }
             group("Number Series")
             {
@@ -238,6 +243,7 @@ page 460 "Purchases & Payables Setup"
                 }
                 field("Price List Nos."; "Price List Nos.")
                 {
+                    Visible = ExtendedPriceEnabled;
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the code for the number series that will be used to assign numbers to purchase price lists.';
                 }
@@ -369,12 +375,18 @@ page 460 "Purchases & Payables Setup"
     }
 
     trigger OnOpenPage()
+    var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
-        Reset;
-        if not Get then begin
-            Init;
-            Insert;
+        Rec.Reset;
+        if not Rec.Get then begin
+            Rec.Init;
+            Rec.Insert;
         end;
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
     end;
+
+    var
+        ExtendedPriceEnabled: Boolean;
 }
 

@@ -53,13 +53,13 @@ codeunit 9651 "Document Report Mgt."
         CustomLayoutCode: Code[20];
         CurrentFileType: Text;
         PrinterName: Text;
-        Handled: Boolean;
+        IsHandled: Boolean;
     begin
         if ReportAction = ReportAction::Print then
             PrinterName := FileName;
         TempBlobOut.CreateOutStream(OutStrWordDoc);
-        OnBeforeMergeDocument(ReportID, ReportAction, InStrXmlData, PrinterName, OutStrWordDoc, Handled, FileName = '');
-        if Handled then begin
+        OnBeforeMergeDocument(ReportID, ReportAction, InStrXmlData, PrinterName, OutStrWordDoc, IsHandled, FileName = '');
+        if IsHandled then begin
             if (FileName <> '') and TempBlobOut.HasValue then begin
                 File.WriteMode(true);
                 if not File.Open(FileName) then begin
@@ -108,7 +108,11 @@ codeunit 9651 "Document Report Mgt."
             Error(GetLastErrorText);
         end;
 
-        Commit();
+
+        IsHandled := false;
+        OnMergeReportLayoutOnSuppressCommit(ReportID, IsHandled);
+        if not IsHandled then
+            Commit();
         OnAfterMergeWordDocument(ReportID, InStrXmlData, TempBlobOut);
 
         CurrentFileType := '';
@@ -207,7 +211,7 @@ codeunit 9651 "Document Report Mgt."
         CustomReportLayout.TestField(Type, CustomReportLayout.Type::Word);
         CustomReportLayout.GetLayoutBlob(TempBlob);
         if not TempBlob.HasValue() then
-            Error(LayoutEmptyErr, CustomReportLayout.Code);            
+            Error(LayoutEmptyErr, CustomReportLayout.Code);
         TempBlob.CreateInStream(DocumentStream);
         NAVWordXMLMerger := NAVWordXMLMerger.WordReportManager;
 
@@ -298,18 +302,30 @@ codeunit 9651 "Document Report Mgt."
 
     local procedure PrintWordDoc(ReportID: Integer; var TempBlob: Codeunit "Temp Blob"; PrinterName: Text; Collate: Boolean; var pdfStream: OutStream)
     var
+        PrinterTable: Record "Printer";
         FileMgt: Codeunit "File Management";
+        LocalPrinter: Boolean;
     begin
         if ClientTypeMgt.GetCurrentClientType = CLIENTTYPE::Windows then
             PrintWordDocInWord(ReportID, TempBlob, PrinterName, Collate, 1)
         else begin
-            if EnableLegacyPrint then begin
+            // We cannot check the state of the pdfStream (not possible to detect that it's uninitialized from AL)
+            // Get the printer table record and check if the Payload column is empty or not. Empty means a local Windows printer, not empty is an
+            // extension based printer
+            if (PrinterTable.Get(PrinterName)) then begin
+                if (strlen(PrinterTable.Payload) = 0) then
+                    LocalPrinter := True;
+            end;
+
+            if EnableLegacyPrint or LocalPrinter then begin
                 if ClientTypeMgt.GetCurrentClientType in [CLIENTTYPE::Web, CLIENTTYPE::Phone, CLIENTTYPE::Tablet, CLIENTTYPE::Desktop] then begin
                     ConvertWordToPdf(TempBlob, ReportID);
                     FileMgt.BLOBExport(TempBlob, UserFileName(ReportID, FileTypePdfTxt), true);
                 end else
                     PrintWordDocOnServer(TempBlob, PrinterName, Collate);
-                clear(pdfStream); // Nothing is written to the stream when called using the legacy signature
+                // Don't clear the pdfStream as it might have an empty implementation (uninitialized) which can cause an runtime exception to be throw.
+                // Reinsert the clear call when compiler is fixed and emit code like this.pdfStream.Value?.Clear();
+                // clear(pdfStream); // Nothing is written to the stream when called using the legacy signature
             end else begin
                 if not TryConvertWordBlobToPdfOnStream(TempBlob, pdfStream) then
                     Error(UnableToRenderPdfDocument);
@@ -539,6 +555,11 @@ codeunit 9651 "Document Report Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCalculateUpgradeChangeSetSetCustomReportLayoutFilters(var CustomReportLayout: Record "Custom Report Layout")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnMergeReportLayoutOnSuppressCommit(ReportID: Integer; var IsHandled: Boolean)
     begin
     end;
 }

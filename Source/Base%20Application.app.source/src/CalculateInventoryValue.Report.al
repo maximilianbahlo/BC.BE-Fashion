@@ -251,7 +251,7 @@ report 5899 "Calculate Inventory Value"
                         ApplicationArea = Basic, Suite;
                         Caption = 'Update Standard Cost';
                         Enabled = UpdStdCostEnable;
-                        ToolTip = 'Specifies if you want the items'' standard cost to be updated according to the calculated inventory value.';
+                        ToolTip = 'Specifies if you want the items'' standard cost to be updated according to the calculated inventory value. This option is available only if Item is chosen in the Calculate Per field.';
                     }
                     field(CalcBase; CalcBase)
                     {
@@ -478,7 +478,7 @@ report 5899 "Calculate Inventory Value"
             end;
     end;
 
-    local procedure InsertItemJnlLine(EntryType2: Option; ItemNo2: Code[20]; VariantCode2: Code[10]; LocationCode2: Code[10]; Quantity2: Decimal; Amount2: Decimal; ApplyToEntry2: Integer; AppliedAmount: Decimal)
+    local procedure InsertItemJnlLine(EntryType2: Enum "Item Ledger Entry Type"; ItemNo2: Code[20]; VariantCode2: Code[10]; LocationCode2: Code[10]; Quantity2: Decimal; Amount2: Decimal; ApplyToEntry2: Integer; AppliedAmount: Decimal)
     var
         Item: Record Item;
         SKU: Record "Stockkeeping Unit";
@@ -557,7 +557,7 @@ report 5899 "Calculate Inventory Value"
         end;
     end;
 
-    local procedure InitItemJnlLine(var ItemJnlLine: Record "Item Journal Line"; EntryType2: Option; ItemNo2: Code[20]; VariantCode2: Code[10]; LocationCode2: Code[10])
+    local procedure InitItemJnlLine(var ItemJnlLine: Record "Item Journal Line"; EntryType2: Enum "Item Ledger Entry Type"; ItemNo2: Code[20]; VariantCode2: Code[10]; LocationCode2: Code[10])
     begin
         with ItemJnlLine do begin
             if NextLineNo = 0 then begin
@@ -603,11 +603,13 @@ report 5899 "Calculate Inventory Value"
 
     local procedure PageValidateCalcLevel()
     begin
+        UpdStdCostEnable := true;
         if CalculatePer = CalculatePer::"Item Ledger Entry" then begin
             ByLocation := false;
             ByVariant := false;
             CalcBase := CalcBase::" ";
             UpdStdCost := false;
+            UpdStdCostEnable := false;
         end;
     end;
 
@@ -659,9 +661,10 @@ report 5899 "Calculate Inventory Value"
             if Item."Costing Method" = Item."Costing Method"::Average then
                 CalcAverageUnitCost(
                   ValJnlBuffer.Quantity, ValJnlBuffer."Inventory Value (Calculated)", AppliedAmount);
-            InsertItemJnlLine(ItemJnlLine."Entry Type"::"Positive Adjmt.",
-              Item."No.", VariantCode, LocationCode, ValJnlBuffer.Quantity, ValJnlBuffer."Inventory Value (Calculated)",
-              0, AppliedAmount);
+            InsertItemJnlLine(
+                ItemJnlLine."Entry Type"::"Positive Adjmt.",
+                Item."No.", VariantCode, LocationCode, ValJnlBuffer.Quantity, ValJnlBuffer."Inventory Value (Calculated)",
+                0, AppliedAmount);
         end;
     end;
 

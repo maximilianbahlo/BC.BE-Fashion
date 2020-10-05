@@ -188,7 +188,7 @@ table 270 "Bank Account"
         }
         field(38; Comment; Boolean)
         {
-            CalcFormula = Exist ("Comment Line" WHERE("Table Name" = CONST("Bank Account"),
+            CalcFormula = Exist("Comment Line" WHERE("Table Name" = CONST("Bank Account"),
                                                       "No." = FIELD("No.")));
             Caption = 'Comment';
             Editable = false;
@@ -240,7 +240,7 @@ table 270 "Bank Account"
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
-            CalcFormula = Sum ("Bank Account Ledger Entry".Amount WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Bank Account Ledger Entry".Amount WHERE("Bank Account No." = FIELD("No."),
                                                                         "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                                                         "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter")));
             Caption = 'Balance';
@@ -250,7 +250,7 @@ table 270 "Bank Account"
         field(59; "Balance (LCY)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Bank Account Ledger Entry"."Amount (LCY)" WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Bank Account Ledger Entry"."Amount (LCY)" WHERE("Bank Account No." = FIELD("No."),
                                                                                 "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                                                                 "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter")));
             Caption = 'Balance (LCY)';
@@ -261,7 +261,7 @@ table 270 "Bank Account"
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
-            CalcFormula = Sum ("Bank Account Ledger Entry".Amount WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Bank Account Ledger Entry".Amount WHERE("Bank Account No." = FIELD("No."),
                                                                         "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                                                         "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
                                                                         "Posting Date" = FIELD("Date Filter")));
@@ -272,7 +272,7 @@ table 270 "Bank Account"
         field(61; "Net Change (LCY)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Bank Account Ledger Entry"."Amount (LCY)" WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Bank Account Ledger Entry"."Amount (LCY)" WHERE("Bank Account No." = FIELD("No."),
                                                                                 "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                                                                 "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
                                                                                 "Posting Date" = FIELD("Date Filter")));
@@ -284,7 +284,7 @@ table 270 "Bank Account"
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
-            CalcFormula = Sum ("Check Ledger Entry".Amount WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Check Ledger Entry".Amount WHERE("Bank Account No." = FIELD("No."),
                                                                  "Entry Status" = FILTER(Posted),
                                                                  "Statement Status" = FILTER(<> Closed)));
             Caption = 'Total on Checks';
@@ -347,7 +347,7 @@ table 270 "Bank Account"
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
-            CalcFormula = Sum ("Bank Account Ledger Entry".Amount WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Bank Account Ledger Entry".Amount WHERE("Bank Account No." = FIELD("No."),
                                                                         "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                                                         "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
                                                                         "Posting Date" = FIELD(UPPERLIMIT("Date Filter"))));
@@ -358,7 +358,7 @@ table 270 "Bank Account"
         field(96; "Balance at Date (LCY)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Bank Account Ledger Entry"."Amount (LCY)" WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Bank Account Ledger Entry"."Amount (LCY)" WHERE("Bank Account No." = FIELD("No."),
                                                                                 "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                                                                 "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
                                                                                 "Posting Date" = FIELD(UPPERLIMIT("Date Filter"))));
@@ -371,7 +371,7 @@ table 270 "Bank Account"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum ("Bank Account Ledger Entry"."Debit Amount" WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Bank Account Ledger Entry"."Debit Amount" WHERE("Bank Account No." = FIELD("No."),
                                                                                 "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                                                                 "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
                                                                                 "Posting Date" = FIELD("Date Filter")));
@@ -384,7 +384,7 @@ table 270 "Bank Account"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum ("Bank Account Ledger Entry"."Credit Amount" WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Bank Account Ledger Entry"."Credit Amount" WHERE("Bank Account No." = FIELD("No."),
                                                                                  "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                                                                  "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
                                                                                  "Posting Date" = FIELD("Date Filter")));
@@ -396,7 +396,7 @@ table 270 "Bank Account"
         {
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum ("Bank Account Ledger Entry"."Debit Amount (LCY)" WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Bank Account Ledger Entry"."Debit Amount (LCY)" WHERE("Bank Account No." = FIELD("No."),
                                                                                       "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                                                                       "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
                                                                                       "Posting Date" = FIELD("Date Filter")));
@@ -408,7 +408,7 @@ table 270 "Bank Account"
         {
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = Sum ("Bank Account Ledger Entry"."Credit Amount (LCY)" WHERE("Bank Account No." = FIELD("No."),
+            CalcFormula = Sum("Bank Account Ledger Entry"."Credit Amount (LCY)" WHERE("Bank Account No." = FIELD("No."),
                                                                                        "Global Dimension 1 Code" = FIELD("Global Dimension 1 Filter"),
                                                                                        "Global Dimension 2 Code" = FIELD("Global Dimension 2 Filter"),
                                                                                        "Posting Date" = FIELD("Date Filter")));
@@ -450,7 +450,7 @@ table 270 "Bank Account"
         }
         field(109; "Check Report Name"; Text[250])
         {
-            CalcFormula = Lookup (AllObjWithCaption."Object Name" WHERE("Object Type" = CONST(Report),
+            CalcFormula = Lookup(AllObjWithCaption."Object Name" WHERE("Object Type" = CONST(Report),
                                                                         "Object ID" = FIELD("Check Report ID")));
             Caption = 'Check Report Name';
             Editable = false;
@@ -589,6 +589,22 @@ table 270 "Bank Account"
             Caption = 'Positive Pay Export Code';
             TableRelation = "Bank Export/Import Setup".Code WHERE(Direction = CONST("Export-Positive Pay"));
         }
+        field(5061; "Mobile Phone No."; Text[30])
+        {
+            Caption = 'Mobile Phone No.';
+            ExtendedDatatype = PhoneNo;
+
+            trigger OnValidate()
+            var
+                Char: DotNet Char;
+                i: Integer;
+            begin
+                for i := 1 to StrLen("Mobile Phone No.") do
+                    if Char.IsLetter("Mobile Phone No."[i]) then
+                        FieldError("Mobile Phone No.", PhoneNoCannotContainLettersErr);
+            end;
+        }
+
     }
 
     keys
@@ -697,6 +713,7 @@ table 270 "Bank Account"
         BankAccNotLinkedErr: Label 'This bank account is not linked to an online bank account.';
         AutoLogonNotPossibleErr: Label 'Automatic logon is not possible for this bank account.';
         CancelTxt: Label 'Cancel';
+        PhoneNoCannotContainLettersErr: Label 'must not contain letters';
         OnlineFeedStatementStatus: Option "Not Linked",Linked,"Linked and Auto. Bank Statement Enabled";
         UnincrementableStringErr: Label 'The value in the %1 field must have a number so that we can assign the next number in the series.', Comment = '%1 = caption of field (Last Payment Statement No.)';
         CannotDeleteBalancingBankAccountErr: Label 'You cannot delete bank account that is used as balancing account in the Payment Registration Setup.', Locked = true;
@@ -727,7 +744,7 @@ table 270 "Bank Account"
             DimMgt.SaveDefaultDim(DATABASE::"Bank Account", "No.", FieldNumber, ShortcutDimCode);
             Modify;
         end;
-	
+
         OnAfterValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
     end;
 
@@ -753,7 +770,7 @@ table 270 "Bank Account"
         Cont.FilterGroup(2);
         Cont.SetCurrentKey("Company Name", "Company No.", Type, Name);
         Cont.SetRange("Company No.", ContBusRel."Contact No.");
-        PAGE.Run(PAGE::"Contact List", Cont);
+        RunContactListPage(Cont);
     end;
 
     procedure SetInsertFromContact(FromContact: Boolean)
@@ -1162,6 +1179,7 @@ table 270 "Bank Account"
           ("Address 2" <> xRec."Address 2") or
           (City <> xRec.City) or
           ("Phone No." <> xRec."Phone No.") or
+          ("Mobile Phone No." <> xRec."Mobile Phone No.") or
           ("Telex No." <> xRec."Telex No.") or
           ("Territory Code" <> xRec."Territory Code") or
           ("Currency Code" <> xRec."Currency Code") or
@@ -1180,6 +1198,18 @@ table 270 "Bank Account"
 
         OnAfterIsUpdateNeeded(xRec, Rec, UpdateNeeded);
         exit(UpdateNeeded);
+    end;
+
+    local procedure RunContactListPage(var Contact: Record Contact)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeRunContactListPage(Contact, IsHandled);
+        if IsHandled then
+            exit;
+
+        Page.Run(Page::"Contact List", Contact);
     end;
 
     [IntegrationEvent(false, false)]
@@ -1269,6 +1299,9 @@ table 270 "Bank Account"
         // The subscriber of this event should provide the UI for renewing access consent to the linked open banking bank account
     end;
 
-
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRunContactListPage(var Contact: Record Contact; var IsHandled: Boolean)
+    begin
+    end;
 }
 

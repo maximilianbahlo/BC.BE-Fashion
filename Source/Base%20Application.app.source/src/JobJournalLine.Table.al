@@ -27,7 +27,7 @@ table 210 "Job Journal Line"
                     Validate("Job Task No.", '');
                     CreateDim(
                       DATABASE::Job, "Job No.",
-                      DimMgt.TypeToTableID2(Type), "No.",
+                      DimMgt.TypeToTableID2(Type.AsInteger()), "No.",
                       DATABASE::"Resource Group", "Resource Group No.");
                     exit;
                 end;
@@ -45,7 +45,7 @@ table 210 "Job Journal Line"
                 Validate("Currency Code", Job."Currency Code");
                 CreateDim(
                   DATABASE::Job, "Job No.",
-                  DimMgt.TypeToTableID2(Type), "No.",
+                  DimMgt.TypeToTableID2(Type.AsInteger()), "No.",
                   DATABASE::"Resource Group", "Resource Group No.");
                 Validate("Country/Region Code", Job."Bill-to Country/Region Code");
                 "Price Calculation Method" := Job.GetPriceCalculationMethod();
@@ -71,11 +71,9 @@ table 210 "Job Journal Line"
         {
             Caption = 'Document No.';
         }
-        field(6; Type; Option)
+        field(6; Type; Enum "Job Journal Line Type")
         {
             Caption = 'Type';
-            OptionCaption = 'Resource,Item,G/L Account';
-            OptionMembers = Resource,Item,"G/L Account";
 
             trigger OnValidate()
             begin
@@ -174,11 +172,7 @@ table 210 "Job Journal Line"
                     UpdateAllAmounts
                 else begin
                     InitRoundingPrecisions;
-                    "Unit Cost" := Round(
-                        CurrExchRate.ExchangeAmtLCYToFCY(
-                          "Posting Date", "Currency Code",
-                          "Unit Cost (LCY)", "Currency Factor"),
-                        UnitAmountRoundingPrecisionFCY);
+                    "Unit Cost" := ConvertAmountToFCY("Unit Cost (LCY)", UnitAmountRoundingPrecisionFCY);
                     UpdateAllAmounts;
                 end;
             end;
@@ -198,11 +192,7 @@ table 210 "Job Journal Line"
             trigger OnValidate()
             begin
                 InitRoundingPrecisions;
-                "Unit Price" := Round(
-                    CurrExchRate.ExchangeAmtLCYToFCY(
-                      "Posting Date", "Currency Code",
-                      "Unit Price (LCY)", "Currency Factor"),
-                    UnitAmountRoundingPrecisionFCY);
+                "Unit Price" := ConvertAmountToFCY("Unit Price (LCY)", UnitAmountRoundingPrecisionFCY);
                 UpdateAllAmounts;
             end;
         }
@@ -223,7 +213,7 @@ table 210 "Job Journal Line"
                 CreateDim(
                   DATABASE::"Resource Group", "Resource Group No.",
                   DATABASE::Job, "Job No.",
-                  DimMgt.TypeToTableID2(Type), "No.");
+                  DimMgt.TypeToTableID2(Type.AsInteger()), "No.");
             end;
         }
         field(18; "Unit of Measure Code"; Code[10])
@@ -253,7 +243,7 @@ table 210 "Job Journal Line"
                                 if "Work Type Code" <> '' then begin
                                     WorkType.Get("Work Type Code");
                                     if WorkType."Unit of Measure Code" <> '' then
-                                        TestField("Unit of Measure Code", WorkType."Unit of Measure Code");
+                                        TestUnitOfMeasureCode(WorkType);
                                 end else
                                     TestField("Work Type Code", '');
                             if "Unit of Measure Code" = '' then begin
@@ -285,6 +275,7 @@ table 210 "Job Journal Line"
                 if "Location Code" <> '' then
                     if IsNonInventoriableItem then
                         Item.TestField(Type, Item.Type::Inventory);
+                OnValidateLocationCodeOnBeforeGetLocation(Rec);
                 GetLocation("Location Code");
                 Location.TestField("Directed Put-away and Pick", false);
                 Validate(Quantity);
@@ -297,11 +288,7 @@ table 210 "Job Journal Line"
 
             trigger OnValidate()
             begin
-                if Chargeable <> xRec.Chargeable then
-                    if not Chargeable then
-                        Validate("Unit Price", 0)
-                    else
-                        Validate("No.");
+                ValidateChargeable();
             end;
         }
         field(30; "Posting Group"; Code[20])
@@ -407,11 +394,7 @@ table 210 "Job Journal Line"
                     "Variant Code" := ItemLedgEntry."Variant Code";
                     GetItem;
                     if Item."Costing Method" <> Item."Costing Method"::Standard then begin
-                        "Unit Cost" := Round(
-                            CurrExchRate.ExchangeAmtLCYToFCY(
-                              "Posting Date", "Currency Code",
-                              CalcUnitCost(ItemLedgEntry), "Currency Factor"),
-                            UnitAmountRoundingPrecisionFCY);
+                        "Unit Cost" := ConvertAmountToFCY(CalcUnitCost(ItemLedgEntry), UnitAmountRoundingPrecisionFCY);
                         UpdateAllAmounts;
                     end;
                 end;
@@ -422,12 +405,10 @@ table 210 "Job Journal Line"
             Caption = 'Shpt. Method Code';
             TableRelation = "Shipment Method";
         }
-        field(61; "Entry Type"; Option)
+        field(61; "Entry Type"; Enum "Job Journal Line Entry Type")
         {
             Caption = 'Entry Type';
             Editable = false;
-            OptionCaption = 'Usage,Sale';
-            OptionMembers = Usage,Sale;
         }
         field(62; "Source Code"; Code[10])
         {
@@ -555,7 +536,7 @@ table 210 "Job Journal Line"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
 
             trigger OnValidate()
@@ -587,7 +568,13 @@ table 210 "Job Journal Line"
             trigger OnValidate()
             var
                 JobTask: Record "Job Task";
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateJobTaskNo(Rec, xRec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if ("Job Task No." = '') or (("Job Task No." <> xRec."Job Task No.") and (xRec."Job Task No." <> '')) then begin
                     Validate("No.", '');
                     exit;
@@ -653,11 +640,7 @@ table 210 "Job Journal Line"
                     ItemLedgEntry.Get("Applies-from Entry");
                     ItemLedgEntry.TestField(Positive, false);
                     if Item."Costing Method" <> Item."Costing Method"::Standard then begin
-                        "Unit Cost" := Round(
-                            CurrExchRate.ExchangeAmtLCYToFCY(
-                              "Posting Date", "Currency Code",
-                              CalcUnitCostFrom(ItemLedgEntry), "Currency Factor"),
-                            UnitAmountRoundingPrecisionFCY);
+                        "Unit Cost" := ConvertAmountToFCY(CalcUnitCostFrom(ItemLedgEntry), UnitAmountRoundingPrecisionFCY);
                         UpdateAllAmounts;
                     end;
                 end;
@@ -746,11 +729,7 @@ table 210 "Job Journal Line"
             trigger OnValidate()
             begin
                 InitRoundingPrecisions;
-                "Line Amount" := Round(
-                    CurrExchRate.ExchangeAmtLCYToFCY(
-                      "Posting Date", "Currency Code",
-                      "Line Amount (LCY)", "Currency Factor"),
-                    AmountRoundingPrecisionFCY);
+                "Line Amount" := ConvertAmountToFCY("Line Amount (LCY)", AmountRoundingPrecisionFCY);
                 UpdateAllAmounts;
             end;
         }
@@ -763,11 +742,7 @@ table 210 "Job Journal Line"
             trigger OnValidate()
             begin
                 InitRoundingPrecisions;
-                "Line Discount Amount" := Round(
-                    CurrExchRate.ExchangeAmtLCYToFCY(
-                      "Posting Date", "Currency Code",
-                      "Line Discount Amount (LCY)", "Currency Factor"),
-                    AmountRoundingPrecisionFCY);
+                "Line Discount Amount" := ConvertAmountToFCY("Line Discount Amount (LCY)", AmountRoundingPrecisionFCY);
                 UpdateAllAmounts;
             end;
         }
@@ -787,11 +762,9 @@ table 210 "Job Journal Line"
         {
             Caption = 'Description 2';
         }
-        field(1017; "Ledger Entry Type"; Option)
+        field(1017; "Ledger Entry Type"; Enum "Job Ledger Entry Type")
         {
             Caption = 'Ledger Entry Type';
-            OptionCaption = ' ,Resource,Item,G/L Account';
-            OptionMembers = " ",Resource,Item,"G/L Account";
         }
         field(1018; "Ledger Entry No."; Integer)
         {
@@ -911,6 +884,7 @@ table 210 "Job Journal Line"
                 Description := ItemVariant.Description;
                 "Description 2" := ItemVariant."Description 2";
 
+                OnValidateVariantCodeOnBeforeValidateQuantity(Rec);
                 Validate(Quantity);
             end;
         }
@@ -962,9 +936,9 @@ table 210 "Job Journal Line"
         field(5468; "Reserved Qty. (Base)"; Decimal)
         {
             AccessByPermission = TableData Item = R;
-            CalcFormula = Sum ("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Journal Template Name"),
+            CalcFormula = Sum("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Journal Template Name"),
                                                                            "Source Ref. No." = FIELD("Line No."),
-                                                                           "Source Type" = CONST(1011),
+                                                                           "Source Type" = CONST(210),
                                                                            "Source Subtype" = FIELD("Entry Type"),
                                                                            "Source Batch Name" = FIELD("Journal Batch Name"),
                                                                            "Source Prod. Order Line" = CONST(0),
@@ -1106,7 +1080,7 @@ table 210 "Job Journal Line"
         Validate("Unit of Measure Code", Resource."Base Unit of Measure");
 
 
-        OnAfterAssignResourceValues(Rec, Resource);
+        OnAfterAssignResourceValues(Rec, Resource, CurrFieldNo);
     end;
 
     local procedure CheckResource(Resource: Record Resource)
@@ -1470,7 +1444,7 @@ table 210 "Job Journal Line"
 
     procedure SetReservationEntry(var ReservEntry: Record "Reservation Entry")
     begin
-        ReservEntry.SetSource(DATABASE::"Job Journal Line", "Entry Type", "Journal Template Name", "Line No.", "Journal Batch Name", 0);
+        ReservEntry.SetSource(DATABASE::"Job Journal Line", "Entry Type".AsInteger(), "Journal Template Name", "Line No.", "Journal Batch Name", 0);
         ReservEntry.SetItemData("No.", Description, "Location Code", "Variant Code", "Qty. per Unit of Measure");
         ReservEntry."Expected Receipt Date" := "Posting Date";
         ReservEntry."Shipment Date" := "Posting Date";
@@ -1478,7 +1452,7 @@ table 210 "Job Journal Line"
 
     procedure SetReservationFilters(var ReservEntry: Record "Reservation Entry")
     begin
-        ReservEntry.SetSourceFilter(DATABASE::"Job Journal Line", "Entry Type", "Journal Template Name", "Line No.", false);
+        ReservEntry.SetSourceFilter(DATABASE::"Job Journal Line", "Entry Type".AsInteger(), "Journal Template Name", "Line No.", false);
         ReservEntry.SetSourceFilter("Journal Batch Name", 0);
 
         OnAfterSetReservationFilters(ReservEntry, Rec);
@@ -1496,12 +1470,12 @@ table 210 "Job Journal Line"
 
     procedure UpdateAllAmounts()
     begin
-        OnBeforeUpdateAllAmounts(Rec, xRec);
+        OnBeforeUpdateAllAmounts(Rec, xRec, CurrFieldNo);
         InitRoundingPrecisions;
 
         UpdateUnitCost;
+        FindPriceAndDiscount(CurrFieldNo);
         UpdateTotalCost;
-        FindPriceAndDiscount(Rec, CurrFieldNo);
         HandleCostFactor;
         UpdateUnitPrice;
         UpdateTotalPrice;
@@ -1512,7 +1486,6 @@ table 210 "Job Journal Line"
 
     procedure UpdateUnitCost()
     var
-        ResCost: Record "Resource Cost";
         RetrievedCost: Decimal;
     begin
         if (Type = Type::Item) and Item.Get("No.") then begin
@@ -1532,24 +1505,12 @@ table 210 "Job Journal Line"
                         "Unit Cost (LCY)" := Round(SKU."Unit Cost" * "Qty. per Unit of Measure", UnitAmountRoundingPrecision)
                     else
                         "Unit Cost (LCY)" := Round(Item."Unit Cost" * "Qty. per Unit of Measure", UnitAmountRoundingPrecision);
-                    "Unit Cost" := Round(
-                        CurrExchRate.ExchangeAmtLCYToFCY(
-                          "Posting Date", "Currency Code",
-                          "Unit Cost (LCY)", "Currency Factor"),
-                        UnitAmountRoundingPrecisionFCY);
+                    "Unit Cost" := ConvertAmountToFCY("Unit Cost (LCY)", UnitAmountRoundingPrecisionFCY);
                 end else begin
                     if "Unit Cost" <> xRec."Unit Cost" then
-                        "Unit Cost (LCY)" := Round(
-                            CurrExchRate.ExchangeAmtFCYToLCY(
-                              "Posting Date", "Currency Code",
-                              "Unit Cost", "Currency Factor"),
-                            UnitAmountRoundingPrecision)
+                        "Unit Cost (LCY)" := ConvertAmountToLCY("Unit Cost", UnitAmountRoundingPrecision)
                     else
-                        "Unit Cost" := Round(
-                            CurrExchRate.ExchangeAmtLCYToFCY(
-                              "Posting Date", "Currency Code",
-                              "Unit Cost (LCY)", "Currency Factor"),
-                            UnitAmountRoundingPrecisionFCY);
+                        "Unit Cost" := ConvertAmountToFCY("Unit Cost (LCY)", UnitAmountRoundingPrecisionFCY);
                 end;
             end else begin
                 if RetrieveCostPrice then begin
@@ -1557,49 +1518,43 @@ table 210 "Job Journal Line"
                         RetrievedCost := SKU."Unit Cost" * "Qty. per Unit of Measure"
                     else
                         RetrievedCost := Item."Unit Cost" * "Qty. per Unit of Measure";
-                    "Unit Cost" := Round(
-                        CurrExchRate.ExchangeAmtLCYToFCY(
-                          "Posting Date", "Currency Code",
-                          RetrievedCost, "Currency Factor"),
-                        UnitAmountRoundingPrecisionFCY);
+                    "Unit Cost" := ConvertAmountToFCY(RetrievedCost, UnitAmountRoundingPrecisionFCY);
                     "Unit Cost (LCY)" := Round(RetrievedCost, UnitAmountRoundingPrecision);
                 end else
-                    "Unit Cost (LCY)" := Round(
-                        CurrExchRate.ExchangeAmtFCYToLCY(
-                          "Posting Date", "Currency Code",
-                          "Unit Cost", "Currency Factor"),
-                        UnitAmountRoundingPrecision);
+                    "Unit Cost (LCY)" := ConvertAmountToLCY("Unit Cost", UnitAmountRoundingPrecision);
             end;
         end else
-            if (Type = Type::Resource) and Res.Get("No.") then begin
-                if RetrieveCostPrice then begin
-                    ResCost.Init();
-                    ResCost.Code := "No.";
-                    ResCost."Work Type Code" := "Work Type Code";
-                    CODEUNIT.Run(CODEUNIT::"Resource-Find Cost", ResCost);
-                    OnAfterResourceFindCost(Rec, ResCost);
-                    "Direct Unit Cost (LCY)" := Round(ResCost."Direct Unit Cost" * "Qty. per Unit of Measure", UnitAmountRoundingPrecision);
-                    RetrievedCost := ResCost."Unit Cost" * "Qty. per Unit of Measure";
-                    "Unit Cost" := Round(
-                        CurrExchRate.ExchangeAmtLCYToFCY(
-                          "Posting Date", "Currency Code",
-                          RetrievedCost, "Currency Factor"),
-                        UnitAmountRoundingPrecisionFCY);
-                    "Unit Cost (LCY)" := Round(RetrievedCost, UnitAmountRoundingPrecision);
-                end else
-                    "Unit Cost (LCY)" := Round(
-                        CurrExchRate.ExchangeAmtFCYToLCY(
-                          "Posting Date", "Currency Code",
-                          "Unit Cost", "Currency Factor"),
-                        UnitAmountRoundingPrecision);
-            end else
-                "Unit Cost (LCY)" := Round(
-                    CurrExchRate.ExchangeAmtFCYToLCY(
-                      "Posting Date", "Currency Code",
-                      "Unit Cost", "Currency Factor"),
-                    UnitAmountRoundingPrecision);
+            "Unit Cost (LCY)" := ConvertAmountToLCY("Unit Cost", UnitAmountRoundingPrecision);
 
         OnAfterUpdateUnitCost(Rec, UnitAmountRoundingPrecision, CurrFieldNo);
+    end;
+
+    local procedure ValidateChargeable()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeValidateChargeable(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
+        if Chargeable <> xRec.Chargeable then
+            if not Chargeable then
+                Validate("Unit Price", 0)
+            else
+                Validate("No.");
+    end;
+
+    local procedure TestUnitOfMeasureCode(LocalWorkType: Record "Work Type")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeTestUnitOfMeasureCode(Rec, LocalWorkType, IsHandled);
+        if IsHandled then
+            exit;
+
+        TestField("Unit of Measure Code", WorkType."Unit of Measure Code");
     end;
 
     local procedure RetrieveCostPrice(): Boolean
@@ -1638,42 +1593,75 @@ table 210 "Job Journal Line"
     procedure UpdateTotalCost()
     begin
         "Total Cost" := Round("Unit Cost" * Quantity, AmountRoundingPrecisionFCY);
-        "Total Cost (LCY)" := Round(
-            CurrExchRate.ExchangeAmtFCYToLCY(
-              "Posting Date", "Currency Code", "Total Cost", "Currency Factor"), AmountRoundingPrecision);
-
+        "Total Cost (LCY)" := ConvertAmountToLCY("Total Cost", AmountRoundingPrecision);
         OnAfterUpdateTotalCost(Rec);
     end;
 
-    local procedure FindPriceAndDiscount(var JobJnlLine: Record "Job Journal Line"; CalledByFieldNo: Integer)
+    local procedure ConvertAmountToFCY(AmountLCY: Decimal; Precision: Decimal) AmountFCY: Decimal;
+    begin
+        AmountFCY :=
+            Round(
+                CurrExchRate.ExchangeAmtLCYToFCY(
+                    "Posting Date", "Currency Code", AmountLCY, "Currency Factor"),
+                Precision);
+    end;
+
+    local procedure ConvertAmountToLCY(AmountFCY: Decimal; Precision: Decimal) AmountLCY: Decimal;
+    begin
+        AmountLCY :=
+            Round(
+                CurrExchRate.ExchangeAmtFCYToLCY(
+                    "Posting Date", "Currency Code", AmountFCY, "Currency Factor"),
+                Precision);
+    end;
+
+    local procedure FindPriceAndDiscount(CalledByFieldNo: Integer)
     var
         PriceType: Enum "Price Type";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeFindPriceAndDiscount(JobJnlLine, CalledByFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
         if RetrieveCostPrice and ("No." <> '') then begin
             ApplyPrice(PriceType::Sale, CalledByFieldNo);
             ApplyPrice(PriceType::Purchase, CalledByFieldNo);
-            if Type = Type::"G/L Account" then begin
-                UpdateUnitCost;
-                UpdateTotalCost;
-            end;
+            if Type = Type::Resource then
+                "Unit Cost" := ConvertAmountToFCY("Unit Cost (LCY)", UnitAmountRoundingPrecisionFCY);
         end;
     end;
 
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '17.0')]
+    procedure AfterResourceFindCost(var ResourceCost: Record "Resource Cost")
+    begin
+        OnAfterResourceFindCost(Rec, ResourceCost);
+    end;
 
     procedure ApplyPrice(PriceType: enum "Price Type"; CalledByFieldNo: Integer)
     var
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        JobJournalLinePrice: Codeunit "Job Journal Line - Price";
+        LineWithPrice: Interface "Line With Price";
         PriceCalculation: Interface "Price Calculation";
         Line: Variant;
     begin
-        JobJournalLinePrice.SetLine(PriceType, Rec);
-        PriceCalculationMgt.GetHandler(JobJournalLinePrice, PriceCalculation);
+        GetLineWithPrice(LineWithPrice);
+        LineWithPrice.SetLine(PriceType, Rec);
+        PriceCalculationMgt.GetHandler(LineWithPrice, PriceCalculation);
         PriceCalculation.ApplyPrice(CalledByFieldNo);
         if PriceType = PriceType::Sale then
             PriceCalculation.ApplyDiscount();
         PriceCalculation.GetLine(Line);
         Rec := Line;
+    end;
+
+    procedure GetLineWithPrice(var LineWithPrice: Interface "Line With Price")
+    var
+        JobJournalLinePrice: Codeunit "Job Journal Line - Price";
+    begin
+        LineWithPrice := JobJournalLinePrice;
+        OnAfterGetLineWithPrice(LineWithPrice);
     end;
 
     local procedure HandleCostFactor()
@@ -1693,25 +1681,26 @@ table 210 "Job Journal Line"
 
     local procedure UpdateUnitPrice()
     begin
-        "Unit Price (LCY)" := Round(
-            CurrExchRate.ExchangeAmtFCYToLCY(
-              "Posting Date", "Currency Code",
-              "Unit Price", "Currency Factor"),
-            UnitAmountRoundingPrecision);
+        "Unit Price (LCY)" := ConvertAmountToLCY("Unit Price", UnitAmountRoundingPrecision);
+        OnAfterUpdateUnitPrice(Rec);
     end;
 
     local procedure UpdateTotalPrice()
     begin
         "Total Price" := Round(Quantity * "Unit Price", AmountRoundingPrecisionFCY);
-        "Total Price (LCY)" := Round(
-            CurrExchRate.ExchangeAmtFCYToLCY(
-              "Posting Date", "Currency Code", "Total Price", "Currency Factor"), AmountRoundingPrecision);
-
+        "Total Price (LCY)" := ConvertAmountToLCY("Total Price", AmountRoundingPrecision);
         OnAfterUpdateTotalPrice(Rec);
     end;
 
     local procedure UpdateAmountsAndDiscounts()
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateAmountsAndDiscounts(Rec, xRec, IsHandled);
+        if IsHandled then
+            exit;
+
         if "Total Price" <> 0 then begin
             if ("Line Amount" <> xRec."Line Amount") and ("Line Discount Amount" = xRec."Line Discount Amount") then begin
                 "Line Amount" := Round("Line Amount", AmountRoundingPrecisionFCY);
@@ -1783,7 +1772,7 @@ table 210 "Job Journal Line"
         DimensionSetIDArr: array[10] of Integer;
     begin
         CreateDim(
-          DimMgt.TypeToTableID2(Type), "No.",
+          DimMgt.TypeToTableID2(Type.AsInteger()), "No.",
           DATABASE::Job, "Job No.",
           DATABASE::"Resource Group", "Resource Group No.");
         if "Job Task No." <> '' then begin
@@ -1844,7 +1833,7 @@ table 210 "Job Journal Line"
         ItemTrackingMgt: Codeunit "Item Tracking Management";
     begin
         exit(
-          ItemTrackingMgt.ComposeRowID(DATABASE::"Job Journal Line", "Entry Type",
+          ItemTrackingMgt.ComposeRowID(DATABASE::"Job Journal Line", "Entry Type".AsInteger(),
             "Journal Template Name", "Journal Batch Name", 0, "Line No."));
     end;
 
@@ -1875,7 +1864,7 @@ table 210 "Job Journal Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterAssignResourceValues(var JobJournalLine: Record "Job Journal Line"; Resource: Record Resource)
+    local procedure OnAfterAssignResourceValues(var JobJournalLine: Record "Job Journal Line"; Resource: Record Resource; CurrFieldNo: Integer)
     begin
     end;
 
@@ -1909,7 +1898,12 @@ table 210 "Job Journal Line"
     begin
     end;
 
-    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '16.0')]
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterGetLineWithPrice(var LineWithPrice: Interface "Line With Price")
+    begin
+    end;
+
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '17.0')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterResourceFindCost(var JobJournalLine: Record "Job Journal Line"; var ResourceCost: Record "Resource Cost")
     begin
@@ -1941,6 +1935,11 @@ table 210 "Job Journal Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateUnitPrice(var JobJournalLine: Record "Job Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCreateDimTableIDs(var JobJournalLine: Record "Job Journal Line"; var FieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     begin
     end;
@@ -1952,6 +1951,11 @@ table 210 "Job Journal Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckItemAvailable(var JobJournalLine: Record "Job Journal Line"; var ItemJournalLine: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeFindPriceAndDiscount(var JobJournalLine: Record "Job Journal Line"; CalledByFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
@@ -1976,7 +1980,7 @@ table 210 "Job Journal Line"
     end;
 
     [IntegrationEvent(TRUE, false)]
-    local procedure OnBeforeUpdateAllAmounts(var JobJournalLine: Record "Job Journal Line"; xJobJournalLine: Record "Job Journal Line")
+    local procedure OnBeforeUpdateAllAmounts(var JobJournalLine: Record "Job Journal Line"; xJobJournalLine: Record "Job Journal Line"; CallingFieldNo: Integer)
     begin
     end;
 
@@ -2001,6 +2005,21 @@ table 210 "Job Journal Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestUnitOfMeasureCode(var JobJournalLine: Record "Job Journal Line"; WorkType: Record "Work Type"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateAmountsAndDiscounts(var JobJournalLine: Record "Job Journal Line"; xJobJournalLine: Record "Job Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateChargeable(var JobJournalLine: Record "Job Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShortcutDimCode(var JobJournalLine: Record "Job Journal Line"; var xJobJournalLine: Record "Job Journal Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
     begin
     end;
@@ -2017,6 +2036,21 @@ table 210 "Job Journal Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateJobNoOnBeforeCheckJob(var JobJournalLine: Record "Job Journal Line"; xJobJournalLine: Record "Job Journal Line"; var Customer: Record Customer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateJobTaskNo(var JobJournalLine: Record "Job Journal Line"; var xJobJournalLine: Record "Job Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateLocationCodeOnBeforeGetLocation(var JobJournalLine: Record "Job Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateVariantCodeOnBeforeValidateQuantity(var JobJournalLine: Record "Job Journal Line")
     begin
     end;
 }

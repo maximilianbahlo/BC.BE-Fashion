@@ -9,7 +9,7 @@ codeunit 5522 "Order Planning Mgt."
         ProdOrderComp: Record "Prod. Order Component";
         CompanyInfo: Record "Company Information";
         UOMMgt: Codeunit "Unit of Measure Management";
-        DemandType: Option " ",Production,Sales,Service,Jobs,Assembly;
+        DemandType: Enum "Unplanned Demand Type";
         HasGotCompanyInfo: Boolean;
         Text000: Label 'Generating Lines to Plan @1@@@@@@@';
         Text001: Label 'Item Substitution is not possible for the active line.';
@@ -47,10 +47,12 @@ codeunit 5522 "Order Planning Mgt."
         RequisitionLine.SetCurrentKey("User ID", "Worksheet Template Name");
         RequisitionLine.SetRange("User ID", UserId);
         RequisitionLine.SetRange("Worksheet Template Name", '');
+        OnPrepareRequisitionRecordOnBeforeDeleteAll(RequisitionLine);
         RequisitionLine.DeleteAll(true);
 
         RequisitionLine.Reset();
         RequisitionLine.SetRange("Worksheet Template Name", '');
+        RequisitionLine.SetRange("Journal Batch Name", RequisitionLine.GetJnlBatchNameForOrderPlanning());
         if RequisitionLine.FindLast then;
     end;
 
@@ -171,6 +173,7 @@ codeunit 5522 "Order Planning Mgt."
     begin
         with ReqLine do begin
             Init;
+            "Journal Batch Name" := GetJnlBatchNameForOrderPlanning();
             case UnplannedDemand."Demand Type" of
                 UnplannedDemand."Demand Type"::Sales:
                     "Demand Type" := DATABASE::"Sales Line";
@@ -286,7 +289,7 @@ codeunit 5522 "Order Planning Mgt."
 
     procedure SetJobOrder()
     begin
-        DemandType := DemandType::Jobs;
+        DemandType := DemandType::Job;
     end;
 
     procedure SetAsmOrder()
@@ -328,7 +331,7 @@ codeunit 5522 "Order Planning Mgt."
             ItemSubstMgt.UpdateComponent(
               ProdOrderComp, TempItemSub."Substitute No.", TempItemSub."Substitute Variant Code");
             ProdOrderComp.Modify(true);
-            ProdOrderComp.AutoReserve;
+            ProdOrderComp.AutoReserve();
 
             if TempItemSub."Quantity Avail. on Shpt. Date" >= ReqLine."Needed Quantity (Base)" then begin
                 ReqLine.Delete(true);
@@ -456,7 +459,6 @@ codeunit 5522 "Order Planning Mgt."
             ReqLine2.Reset();
             ReqLine2.SetCurrentKey("Worksheet Template Name", "Journal Batch Name", Type, "No.", "Due Date");
             ReqLine2.SetRange("Worksheet Template Name", '');
-            ReqLine2.SetRange("Journal Batch Name", '');
             ReqLine2.SetRange(Type, ReqLine2.Type::Item);
             ReqLine2.SetRange("No.", "No.");
             ReqLine2.SetRange("User ID", UserId);
@@ -534,6 +536,11 @@ codeunit 5522 "Order Planning Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertDemandLinesOnBeforeReqLineInsert(var RequisitionLine: Record "Requisition Line"; var UnplannedDemand: Record "Unplanned Demand")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPrepareRequisitionRecordOnBeforeDeleteAll(var RequisitionLine: Record "Requisition Line")
     begin
     end;
 }

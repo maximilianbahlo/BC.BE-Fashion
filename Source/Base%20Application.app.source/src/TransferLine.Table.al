@@ -24,13 +24,11 @@ table 5741 "Transfer Line"
             trigger OnValidate()
             var
                 TempTransferLine: Record "Transfer Line" temporary;
-                ReturnValue: Text[50];
             begin
                 TestField("Quantity Shipped", 0);
                 if CurrFieldNo <> 0 then
                     TestStatusOpen;
-                Item.TryGetItemNo(ReturnValue, "Item No.", true);
-                "Item No." := CopyStr(ReturnValue, 1, MaxStrLen("Item No."));
+                "Item No." := GetItemNo();
                 ReserveTransferLine.VerifyChange(Rec, xRec);
                 CalcFields("Reserved Qty. Inbnd. (Base)");
                 TestField("Reserved Qty. Inbnd. (Base)", 0);
@@ -45,7 +43,7 @@ table 5741 "Transfer Line"
 
                 OnValidateItemNoOnAfterInitLine(Rec, TempTransferLine);
 
-                GetTransHeader;
+                GetTransHeaderExternal();
                 GetItem;
                 GetDefaultBin("Transfer-from Code", "Transfer-to Code");
 
@@ -559,6 +557,7 @@ table 5741 "Transfer Line"
 
             trigger OnValidate()
             var
+                TransferLine: Record "Transfer Line";
                 IsHandled: Boolean;
             begin
                 if CurrFieldNo <> 0 then
@@ -571,6 +570,9 @@ table 5741 "Transfer Line"
 
                 CheckItemAvailable(FieldNo("Shipment Date"));
                 DateConflictCheck;
+                if "Derived From Line No." = 0 then
+                    if DerivedLinesExist(TransferLine, "Document No.", "Line No.") then
+                        TransferLine.ModifyAll("Receipt Date", "Receipt Date");
             end;
         }
         field(40; "Derived From Line No."; Integer)
@@ -642,7 +644,7 @@ table 5741 "Transfer Line"
         }
         field(50; "Reserved Quantity Inbnd."; Decimal)
         {
-            CalcFormula = Sum ("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Document No."),
+            CalcFormula = Sum("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Document No."),
                                                                   "Source Ref. No." = FIELD("Line No."),
                                                                   "Source Type" = CONST(5741),
                                                                   "Source Subtype" = CONST("1"),
@@ -655,7 +657,7 @@ table 5741 "Transfer Line"
         }
         field(51; "Reserved Quantity Outbnd."; Decimal)
         {
-            CalcFormula = - Sum ("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Document No."),
+            CalcFormula = - Sum("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Document No."),
                                                                    "Source Ref. No." = FIELD("Line No."),
                                                                    "Source Type" = CONST(5741),
                                                                    "Source Subtype" = CONST("0"),
@@ -668,7 +670,7 @@ table 5741 "Transfer Line"
         }
         field(52; "Reserved Qty. Inbnd. (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Document No."),
+            CalcFormula = Sum("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Document No."),
                                                                            "Source Ref. No." = FIELD("Line No."),
                                                                            "Source Type" = CONST(5741),
                                                                            "Source Subtype" = CONST("1"),
@@ -681,7 +683,7 @@ table 5741 "Transfer Line"
         }
         field(53; "Reserved Qty. Outbnd. (Base)"; Decimal)
         {
-            CalcFormula = - Sum ("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Document No."),
+            CalcFormula = - Sum("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Document No."),
                                                                             "Source Ref. No." = FIELD("Line No."),
                                                                             "Source Type" = CONST(5741),
                                                                             "Source Subtype" = CONST("0"),
@@ -707,7 +709,7 @@ table 5741 "Transfer Line"
         }
         field(55; "Reserved Quantity Shipped"; Decimal)
         {
-            CalcFormula = Sum ("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Document No."),
+            CalcFormula = Sum("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Document No."),
                                                                   "Source Ref. No." = FILTER(<> 0),
                                                                   "Source Type" = CONST(5741),
                                                                   "Source Subtype" = CONST("1"),
@@ -720,7 +722,7 @@ table 5741 "Transfer Line"
         }
         field(56; "Reserved Qty. Shipped (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Document No."),
+            CalcFormula = Sum("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Document No."),
                                                                            "Source Ref. No." = FILTER(<> 0),
                                                                            "Source Type" = CONST(5741),
                                                                            "Source Subtype" = CONST("1"),
@@ -743,7 +745,7 @@ table 5741 "Transfer Line"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
 
             trigger OnValidate()
@@ -761,14 +763,12 @@ table 5741 "Transfer Line"
             Caption = 'Product Group Code';
             ObsoleteReason = 'Product Groups became first level children of Item Categories.';
             ObsoleteState = Removed;
-            TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
-            ValidateTableRelation = false;
             ObsoleteTag = '15.0';
         }
         field(5750; "Whse. Inbnd. Otsdg. Qty (Base)"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Receipt Line"."Qty. Outstanding (Base)" WHERE("Source Type" = CONST(5741),
+            CalcFormula = Sum("Warehouse Receipt Line"."Qty. Outstanding (Base)" WHERE("Source Type" = CONST(5741),
                                                                                         "Source Subtype" = CONST("1"),
                                                                                         "Source No." = FIELD("Document No."),
                                                                                         "Source Line No." = FIELD("Line No.")));
@@ -780,7 +780,7 @@ table 5741 "Transfer Line"
         field(5751; "Whse Outbnd. Otsdg. Qty (Base)"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Shipment Line"."Qty. Outstanding (Base)" WHERE("Source Type" = CONST(5741),
+            CalcFormula = Sum("Warehouse Shipment Line"."Qty. Outstanding (Base)" WHERE("Source Type" = CONST(5741),
                                                                                          "Source Subtype" = CONST("0"),
                                                                                          "Source No." = FIELD("Document No."),
                                                                                          "Source Line No." = FIELD("Line No.")));
@@ -938,12 +938,16 @@ table 5741 "Transfer Line"
     trigger OnInsert()
     var
         TransLine2: Record "Transfer Line";
+        IsHandled: Boolean;
     begin
-        TestStatusOpen;
-        TransLine2.Reset();
-        TransLine2.SetFilter("Document No.", TransHeader."No.");
-        if TransLine2.FindLast then
-            "Line No." := TransLine2."Line No." + 10000;
+        TestStatusOpen();
+        OnInsertOnBeforeAssignLineNo(Rec, IsHandled);
+        if not IsHandled then begin
+            TransLine2.Reset();
+            TransLine2.SetFilter("Document No.", TransHeader."No.");
+            if TransLine2.FindLast then
+                "Line No." := TransLine2."Line No." + 10000;
+        end;
         ReserveTransferLine.VerifyQuantity(Rec, xRec);
     end;
 
@@ -1061,6 +1065,11 @@ table 5741 "Transfer Line"
         OnAfterResetPostedQty(Rec);
     end;
 
+    procedure GetTransHeaderExternal()
+    begin
+        GetTransHeader();
+    end;
+
     local procedure GetTransHeader()
     var
         IsHandled: Boolean;
@@ -1112,6 +1121,20 @@ table 5741 "Transfer Line"
         TestField("Item No.");
         if "Item No." <> Item."No." then
             Item.Get("Item No.");
+    end;
+
+    local procedure GetItemNo(): Code[20]
+    var
+        ReturnValue: Text[50];
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeGetItemNo(Rec, xRec, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit("Item No.");
+
+        Item.TryGetItemNo(ReturnValue, "Item No.", true);
+        exit(CopyStr(ReturnValue, 1, MaxStrLen("Item No.")));
     end;
 
     procedure BlockDynamicTracking(SetBlock: Boolean)
@@ -1226,7 +1249,7 @@ table 5741 "Transfer Line"
         Clear(Reservation);
         OptionNumber := StrMenu(Text011);
         if OptionNumber > 0 then begin
-            Reservation.SetReservSource(Rec, OptionNumber - 1);
+            Reservation.SetReservSource(Rec, "Transfer Direction".FromInteger(OptionNumber - 1));
             Reservation.RunModal();
         end;
     end;
@@ -1328,7 +1351,14 @@ table 5741 "Transfer Line"
     end;
 
     local procedure GetDefaultBin(FromLocationCode: Code[10]; ToLocationCode: Code[10])
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetDefaultBin(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         if (FromLocationCode <> '') and ("Item No." <> '') then begin
             GetLocation(FromLocationCode);
             if Location."Bin Mandatory" and not Location."Directed Put-away and Pick" then begin
@@ -1388,16 +1418,16 @@ table 5741 "Transfer Line"
     procedure SetReservationEntry(var ReservEntry: Record "Reservation Entry"; Direction: Enum "Transfer Direction")
     begin
         ReservEntry.SetSource(
-            DATABASE::"Transfer Line", Direction, "Document No.", "Line No.", '', "Derived From Line No.");
+            DATABASE::"Transfer Line", Direction.AsInteger(), "Document No.", "Line No.", '', "Derived From Line No.");
         case Direction of
-            0: // Outbound
+            Direction::Outbound:
                 begin
                     ReservEntry.SetItemData(
                         "Item No.", Description, "Transfer-from Code", "Variant Code", "Qty. per Unit of Measure");
                     ReservEntry."Shipment Date" := "Shipment Date";
                     ReservEntry."Expected Receipt Date" := "Shipment Date";
                 end;
-            1: // Inbound:
+            Direction::Inbound:
                 begin
                     ReservEntry.SetItemData(
                         "Item No.", Description, "Transfer-to Code", "Variant Code", "Qty. per Unit of Measure");
@@ -1409,7 +1439,7 @@ table 5741 "Transfer Line"
 
     procedure SetReservationFilters(var ReservEntry: Record "Reservation Entry"; Direction: Enum "Transfer Direction")
     begin
-        ReservEntry.SetSourceFilter(DATABASE::"Transfer Line", Direction, "Document No.", "Line No.", false);
+        ReservEntry.SetSourceFilter(DATABASE::"Transfer Line", Direction.AsInteger(), "Document No.", "Line No.", false);
         ReservEntry.SetSourceFilter('', "Derived From Line No.");
 
         OnAfterSetReservationFilters(ReservEntry, Rec);
@@ -1420,7 +1450,7 @@ table 5741 "Transfer Line"
         ReservEntry: Record "Reservation Entry";
     begin
         ReservEntry.InitSortingAndFilters(false);
-        SetReservationFilters(ReservEntry, 0);
+        SetReservationFilters(ReservEntry, "Transfer Direction"::Outbound);
         ReservEntry.SetRange("Source Subtype"); // Ignore direction
         exit(not ReservEntry.IsEmpty);
     end;
@@ -1457,6 +1487,7 @@ table 5741 "Transfer Line"
         SetFilter("Shortcut Dimension 1 Code", Item.GetFilter("Global Dimension 1 Filter"));
         SetFilter("Shortcut Dimension 2 Code", Item.GetFilter("Global Dimension 2 Filter"));
         SetFilter("Unit of Measure Code", Item.GetFilter("Unit of Measure Filter"));
+        OnAfterFilterLinesWithItemToPlan(Item, IsReceipt, IsSupplyForPlanning);
     end;
 
     procedure FindLinesWithItemToPlan(var Item: Record Item; IsReceipt: Boolean; IsSupplyForPlanning: Boolean): Boolean
@@ -1559,11 +1590,18 @@ table 5741 "Transfer Line"
         exit(IEItem.Get(ItemNo));
     end;
 
+    local procedure DerivedLinesExist(var TransferLine: Record "Transfer Line"; DocumentNo: Code[20]; DerivedFromLineNo: Integer): Boolean
+    begin
+        TransferLine.SetRange("Document No.", DocumentNo);
+        TransferLine.SetRange("Derived From Line No.", DerivedFromLineNo);
+        exit(not TransferLine.IsEmpty);
+    end;
+
     procedure RowID1(Direction: Enum "Transfer Direction"): Text[250]
     var
         ItemTrackingMgt: Codeunit "Item Tracking Management";
     begin
-        exit(ItemTrackingMgt.ComposeRowID(DATABASE::"Transfer Line", Direction, "Document No.", '', "Derived From Line No.", "Line No."));
+        exit(ItemTrackingMgt.ComposeRowID(DATABASE::"Transfer Line", Direction.AsInteger(), "Document No.", '', "Derived From Line No.", "Line No."));
     end;
 
     local procedure SetItemLedgerEntryFilters(var ItemLedgEntry: Record "Item Ledger Entry")
@@ -1580,6 +1618,11 @@ table 5741 "Transfer Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterAssignItemValues(var TransferLine: Record "Transfer Line"; Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterFilterLinesWithItemToPlan(var Item: Record Item; IsReceipt: Boolean; IsSupplyForPlanning: Boolean)
     begin
     end;
 
@@ -1654,6 +1697,11 @@ table 5741 "Transfer Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetItemNo(var TransLine: Record "Transfer Line"; xTransLine: Record "Transfer Line"; CurrentFieldNo: Integer; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeGetTransHeader(var TransferLine: Record "Transfer Line"; var TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
     begin
     end;
@@ -1688,12 +1736,12 @@ table 5741 "Transfer Line"
     begin
     end;
 
-    [IntegrationEvent(false, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnValidateReceiptDateOnBeforeCalcShipmentDate(var IsHandled: Boolean)
     begin
     end;
 
-    [IntegrationEvent(false, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnValidateShipmentDateOnBeforeCalcReceiptDate(var IsHandled: Boolean)
     begin
     end;
@@ -1705,6 +1753,16 @@ table 5741 "Transfer Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetItemLedgerEntryFilters(var ItemLedgEntry: Record "Item Ledger Entry"; TransferLine: Record "Transfer Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDefaultBin(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertOnBeforeAssignLineNo(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
     begin
     end;
 }

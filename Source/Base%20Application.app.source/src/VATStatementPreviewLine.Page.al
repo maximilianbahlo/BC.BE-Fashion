@@ -151,10 +151,12 @@ page 475 "VAT Statement Preview Line"
 
     var
         Text000: Label 'Drilldown is not possible when %1 is %2.';
+
+    protected var
         GLEntry: Record "G/L Entry";
         VATEntry: Record "VAT Entry";
-        Selection: Option Open,Closed,"Open and Closed";
-        PeriodSelection: Option "Before and Within Period","Within Period";
+        Selection: Enum "VAT Statement Report Selection";
+        PeriodSelection: Enum "VAT Statement Report Period Selection";
         UseAmtsInAddCurr: Boolean;
         VATStatementGermany: Report "VAT Statement Germany";
         TotalAmount: Decimal;
@@ -175,7 +177,7 @@ page 475 "VAT Statement Preview Line"
         VATStatementGermany.CalcLineTotal(VATStmtLine2, TotalAmount, TotalEmpty, TotalBase, TotalUnrealizedAmount, TotalUnrealizedBase, Level);
     end;
 
-    procedure UpdateForm(var VATStmtName: Record "VAT Statement Name"; NewSelection: Option Open,Closed,"Open and Closed"; NewPeriodSelection: Option "Before and Within Period","Within Period"; NewUseAmtsInAddCurr: Boolean)
+    procedure UpdateForm(var VATStmtName: Record "VAT Statement Name"; NewSelection: Enum "VAT Statement Report Selection"; NewPeriodSelection: Enum "VAT Statement Report Period Selection"; NewUseAmtsInAddCurr: Boolean)
     begin
         SetRange("Statement Template Name", VATStmtName."Statement Template Name");
         SetRange("Statement Name", VATStmtName.Name);
@@ -184,7 +186,10 @@ page 475 "VAT Statement Preview Line"
         PeriodSelection := NewPeriodSelection;
         UseAmtsInAddCurr := NewUseAmtsInAddCurr;
         VATStatementGermany.InitializeRequest(VATStmtName, Rec, Selection, PeriodSelection, false, UseAmtsInAddCurr);
+        OnUpdateFormOnBeforePageUpdate(VATStmtName, Rec, Selection, PeriodSelection, false, UseAmtsInAddCurr);
         CurrPage.Update;
+
+        OnAfterUpdateForm();
     end;
 
     [Scope('OnPrem')]
@@ -198,6 +203,7 @@ page 475 "VAT Statement Preview Line"
                         GLEntry.SetRange("Posting Date", 0D, GetRangeMax("Date Filter"))
                     else
                         CopyFilter("Date Filter", GLEntry."Posting Date");
+                    OnColumnValueDrillDownOnBeforeRunGeneralLedgerEntries(VATEntry, GLEntry, Rec);
                     PAGE.Run(PAGE::"General Ledger Entries", GLEntry);
                 end;
             Type::"VAT Entry Totaling":
@@ -227,7 +233,7 @@ page 475 "VAT Statement Preview Line"
                         Selection::"Open and Closed":
                             VATEntry.SetRange(Closed);
                     end;
-                    OnBeforeOpenPageVATEntryTotaling(VATEntry, Rec);
+                    OnBeforeOpenPageVATEntryTotaling(VATEntry, Rec, GLEntry);
                     PAGE.Run(PAGE::"VAT Entries", VATEntry);
                 end;
             Type::"Row Totaling",
@@ -242,7 +248,22 @@ page 475 "VAT Statement Preview Line"
     end;
 
     [IntegrationEvent(true, false)]
-    local procedure OnBeforeOpenPageVATEntryTotaling(var VATEntry: Record "VAT Entry"; var VATStatementLine: Record "VAT Statement Line")
+    local procedure OnBeforeOpenPageVATEntryTotaling(var VATEntry: Record "VAT Entry"; var VATStatementLine: Record "VAT Statement Line"; var GLEntry: Record "G/L Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnColumnValueDrillDownOnBeforeRunGeneralLedgerEntries(var VATEntry: Record "VAT Entry"; var GLEntry: Record "G/L Entry"; var VATStatementLine: Record "VAT Statement Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateFormOnBeforePageUpdate(var NewVATStmtName: Record "VAT Statement Name"; var NewVATStatementLine: Record "VAT Statement Line"; NewSelection: Enum "VAT Statement Report Selection"; NewPeriodSelection: Enum "VAT Statement Report Period Selection"; NewPrintInIntegers: Boolean; NewUseAmtsInAddCurr: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterUpdateForm()
     begin
     end;
 }

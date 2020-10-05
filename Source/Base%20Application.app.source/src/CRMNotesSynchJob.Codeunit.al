@@ -70,6 +70,9 @@ codeunit 5355 "CRM Notes Synch Job"
         CRMConnectionSetup: Record "CRM Connection Setup";
         CRMAnnotationBuffer: Record "CRM Annotation Buffer";
     begin
+        if Result then
+            exit;
+
         if Sender."Object Type to Run" <> Sender."Object Type to Run"::Codeunit then
             exit;
 
@@ -83,7 +86,8 @@ codeunit 5355 "CRM Notes Synch Job"
             exit;
 
         CRMAnnotationBuffer.SetRange("Related Table ID", DATABASE::"Sales Header");
-        Result := not CRMAnnotationBuffer.IsEmpty;
+        if not CRMAnnotationBuffer.IsEmpty() then
+            Result := true;
     end;
 
     local procedure CreateCRMAnnotation(CRMSalesorder: Record "CRM Salesorder"; RecordLinkRecId: RecordID)
@@ -91,19 +95,18 @@ codeunit 5355 "CRM Notes Synch Job"
         CRMAnnotation: Record "CRM Annotation";
         RecordLink: Record "Record Link";
         CRMAnnotationCoupling: Record "CRM Annotation Coupling";
+        RecordLinkManagement: Codeunit "Record Link Management";
         OutStream: OutStream;
-        InStream: InStream;
         AnnotationText: Text;
     begin
         RecordLink.Get(RecordLinkRecId);
         RecordLink.CalcFields(Note);
-        RecordLink.Note.CreateInStream(InStream, TEXTENCODING::UTF8);
-        InStream.Read(AnnotationText);
+        AnnotationText := RecordLinkManagement.ReadNote(RecordLink);
 
         CRMAnnotation.AnnotationId := CreateGuid;
         CRMAnnotation.ObjectTypeCode := CRMAnnotation.ObjectTypeCode::salesorder;
         CRMAnnotation.ObjectId := CRMSalesorder.SalesOrderId;
-        CRMAnnotation.IsDocument := true;
+        CRMAnnotation.IsDocument := false;
         CRMAnnotation.FileSize := 0;
         CRMAnnotation.Subject := RecordLink.Description;
         CRMAnnotation.NoteText.CreateOutStream(OutStream, TEXTENCODING::UTF16);
@@ -237,7 +240,7 @@ codeunit 5355 "CRM Notes Synch Job"
         end;
         InStream.Read(AnnotationText);
         if AnnotationText <> RecordLinkManagement.ReadNote(RecordLink) then begin
-            RecordLinkManagement.WriteNote(RecordLink, AnnotationText);
+            RecordLinkManagement.WriteNote(RecordLink, CRMAnnotationCoupling.ExtractNoteText(AnnotationText));
             RecordLink.Modify(true);
             CRMAnnotationCoupling."CRM Modified On" := CRMAnnotation.ModifiedOn;
             CRMAnnotationCoupling."Last Synch. DateTime" := CurrentDateTime;

@@ -57,7 +57,6 @@ page 99000882 "Change Status on Prod. Order"
     var
         ProdOrderStatus: Record "Production Order";
         PostingDate: Date;
-        ReqUpdUnitCost: Boolean;
         [InDataSet]
         FirmPlannedStatusEditable: Boolean;
         [InDataSet]
@@ -66,25 +65,28 @@ page 99000882 "Change Status on Prod. Order"
         FinishedStatusEditable: Boolean;
         Text666: Label '%1 is not a valid selection.';
 
+    protected var
+        ReqUpdUnitCost: Boolean;
+
     procedure Set(ProdOrder: Record "Production Order")
     begin
         if ProdOrder.Status = ProdOrder.Status::Finished then
             ProdOrder.FieldError(Status);
 
-        FirmPlannedStatusEditable := ProdOrder.Status < ProdOrder.Status::"Firm Planned";
+        FirmPlannedStatusEditable := ProdOrder.Status.AsInteger() < ProdOrder.Status::"Firm Planned".AsInteger();
         ReleasedStatusEditable := ProdOrder.Status <> ProdOrder.Status::Released;
         FinishedStatusEditable := ProdOrder.Status = ProdOrder.Status::Released;
-        if ProdOrder.Status > ProdOrder.Status::Simulated then
-            ProdOrderStatus.Status := ProdOrder.Status + 1
+        if ProdOrder.Status.AsInteger() > ProdOrder.Status::Simulated.AsInteger() then
+            ProdOrderStatus.Status := "Production Order Status".FromInteger(ProdOrder.Status.AsInteger() + 1)
         else
             ProdOrderStatus.Status := ProdOrderStatus.Status::"Firm Planned";
 
         PostingDate := WorkDate;
 
-        OnAfterSet;
+        OnAfterSet(ProdOrder);
     end;
 
-    procedure ReturnPostingInfo(var Status: Option Simulated,Planned,"Firm Planned",Released,Finished; var PostingDate2: Date; var UpdUnitCost: Boolean)
+    procedure ReturnPostingInfo(var Status: Enum "Production Order Status"; var PostingDate2: Date; var UpdUnitCost: Boolean)
     begin
         Status := ProdOrderStatus.Status;
         PostingDate2 := PostingDate;
@@ -98,7 +100,7 @@ page 99000882 "Change Status on Prod. Order"
     end;
 
     [IntegrationEvent(TRUE, false)]
-    local procedure OnAfterSet()
+    local procedure OnAfterSet(ProdOrder: Record "Production Order")
     begin
     end;
 }

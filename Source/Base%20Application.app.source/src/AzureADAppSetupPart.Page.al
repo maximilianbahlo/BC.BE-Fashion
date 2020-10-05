@@ -53,22 +53,24 @@ page 6301 "Azure AD App Setup Part"
         HomePageUrl := GetUrl(CLIENTTYPE::Web);
         RedirectUrl := AzureADMgt.GetRedirectUrl;
         AppId := "App ID";
-        SecretKey := GetSecretKey;
+        SecretKey := GetSecretKeyFromIsolatedStorage();
     end;
 
     var
         HomePageUrl: Text;
         RedirectUrl: Text[150];
+        [NonDebuggable]
         SecretKey: Text;
         AppId: Guid;
         InvalidAppIdErr: Label 'Enter valid GUID for Application ID.';
         InvalidClientSecretErr: Label 'Key is required.';
 
+    [NonDebuggable]
     procedure Save()
     begin
         "Redirect URL" := RedirectUrl;
         "App ID" := AppId;
-        SetSecretKey(SecretKey);
+        SetSecretKeyToIsolatedStorage(SecretKey);
 
         if not Modify(true) then
             Insert(true);
@@ -91,6 +93,7 @@ page 6301 "Azure AD App Setup Part"
         RedirectUrl := AzureADMgt.GetDefaultRedirectUrl;
     end;
 
+    [NonDebuggable]
     procedure SetAppDetails(ApplicationId: Guid; "Key": Text)
     begin
         AppId := ApplicationId;

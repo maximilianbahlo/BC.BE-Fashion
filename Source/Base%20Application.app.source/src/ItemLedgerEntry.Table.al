@@ -20,11 +20,9 @@ table 32 "Item Ledger Entry"
         {
             Caption = 'Posting Date';
         }
-        field(4; "Entry Type"; Option)
+        field(4; "Entry Type"; Enum "Item Ledger Entry Type")
         {
             Caption = 'Entry Type';
-            OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output';
-            OptionMembers = Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ","Assembly Consumption","Assembly Output";
         }
         field(5; "Source No."; Code[20])
         {
@@ -149,7 +147,7 @@ table 32 "Item Ledger Entry"
         field(70; "Reserved Quantity"; Decimal)
         {
             AccessByPermission = TableData "Purch. Rcpt. Header" = R;
-            CalcFormula = Sum ("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = CONST(''),
+            CalcFormula = Sum("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = CONST(''),
                                                                            "Source Ref. No." = FIELD("Entry No."),
                                                                            "Source Type" = CONST(32),
                                                                            "Source Subtype" = CONST("0"),
@@ -192,7 +190,7 @@ table 32 "Item Ledger Entry"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
         }
         field(904; "Assemble to Order"; Boolean)
@@ -236,6 +234,9 @@ table 32 "Item Ledger Entry"
         field(5700; "Cross-Reference No."; Code[20])
         {
             Caption = 'Cross-Reference No.';
+            ObsoleteReason = 'Cross-Reference replaced by Item Reference feature.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '17.0';
         }
         field(5701; "Originally Ordered No."; Code[20])
         {
@@ -272,9 +273,11 @@ table 32 "Item Ledger Entry"
             Caption = 'Product Group Code';
             ObsoleteReason = 'Product Groups became first level children of Item Categories.';
             ObsoleteState = Removed;
-            TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
-            ValidateTableRelation = false;
             ObsoleteTag = '15.0';
+        }
+        field(5725; "Item Reference No."; Code[50])
+        {
+            Caption = 'Item Reference No.';
         }
         field(5800; "Completely Invoiced"; Boolean)
         {
@@ -291,7 +294,7 @@ table 32 "Item Ledger Entry"
         field(5803; "Cost Amount (Expected)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Value Entry"."Cost Amount (Expected)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = Sum("Value Entry"."Cost Amount (Expected)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
             Caption = 'Cost Amount (Expected)';
             Editable = false;
             FieldClass = FlowField;
@@ -299,7 +302,7 @@ table 32 "Item Ledger Entry"
         field(5804; "Cost Amount (Actual)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Value Entry"."Cost Amount (Actual)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = Sum("Value Entry"."Cost Amount (Actual)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
             Caption = 'Cost Amount (Actual)';
             Editable = false;
             FieldClass = FlowField;
@@ -307,34 +310,34 @@ table 32 "Item Ledger Entry"
         field(5805; "Cost Amount (Non-Invtbl.)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Value Entry"."Cost Amount (Non-Invtbl.)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = Sum("Value Entry"."Cost Amount (Non-Invtbl.)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
             Caption = 'Cost Amount (Non-Invtbl.)';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5806; "Cost Amount (Expected) (ACY)"; Decimal)
         {
-            AutoFormatExpression = GetCurrencyCode;
+            AutoFormatExpression = GetCurrencyCode();
             AutoFormatType = 1;
-            CalcFormula = Sum ("Value Entry"."Cost Amount (Expected) (ACY)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = Sum("Value Entry"."Cost Amount (Expected) (ACY)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
             Caption = 'Cost Amount (Expected) (ACY)';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5807; "Cost Amount (Actual) (ACY)"; Decimal)
         {
-            AutoFormatExpression = GetCurrencyCode;
+            AutoFormatExpression = GetCurrencyCode();
             AutoFormatType = 1;
-            CalcFormula = Sum ("Value Entry"."Cost Amount (Actual) (ACY)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = Sum("Value Entry"."Cost Amount (Actual) (ACY)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
             Caption = 'Cost Amount (Actual) (ACY)';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5808; "Cost Amount (Non-Invtbl.)(ACY)"; Decimal)
         {
-            AutoFormatExpression = GetCurrencyCode;
+            AutoFormatExpression = GetCurrencyCode();
             AutoFormatType = 1;
-            CalcFormula = Sum ("Value Entry"."Cost Amount (Non-Invtbl.)(ACY)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = Sum("Value Entry"."Cost Amount (Non-Invtbl.)(ACY)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
             Caption = 'Cost Amount (Non-Invtbl.)(ACY)';
             Editable = false;
             FieldClass = FlowField;
@@ -342,7 +345,7 @@ table 32 "Item Ledger Entry"
         field(5813; "Purchase Amount (Expected)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Value Entry"."Purchase Amount (Expected)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = Sum("Value Entry"."Purchase Amount (Expected)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
             Caption = 'Purchase Amount (Expected)';
             Editable = false;
             FieldClass = FlowField;
@@ -350,7 +353,7 @@ table 32 "Item Ledger Entry"
         field(5814; "Purchase Amount (Actual)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Value Entry"."Purchase Amount (Actual)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = Sum("Value Entry"."Purchase Amount (Actual)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
             Caption = 'Purchase Amount (Actual)';
             Editable = false;
             FieldClass = FlowField;
@@ -358,7 +361,7 @@ table 32 "Item Ledger Entry"
         field(5815; "Sales Amount (Expected)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Value Entry"."Sales Amount (Expected)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = Sum("Value Entry"."Sales Amount (Expected)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
             Caption = 'Sales Amount (Expected)';
             Editable = false;
             FieldClass = FlowField;
@@ -366,7 +369,7 @@ table 32 "Item Ledger Entry"
         field(5816; "Sales Amount (Actual)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Value Entry"."Sales Amount (Actual)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
+            CalcFormula = Sum("Value Entry"."Sales Amount (Actual)" WHERE("Item Ledger Entry No." = FIELD("Entry No.")));
             Caption = 'Sales Amount (Actual)';
             Editable = false;
             FieldClass = FlowField;
@@ -392,7 +395,7 @@ table 32 "Item Ledger Entry"
 
             trigger OnLookup()
             begin
-                ItemTrackingMgt.LookupLotSerialNoInfo("Item No.", "Variant Code", 0, "Serial No.");
+                ItemTrackingMgt.LookupTrackingNoInfo("Item No.", "Variant Code", ItemTrackingType::"Serial No.", "Serial No.");
             end;
         }
         field(6501; "Lot No."; Code[50])
@@ -401,7 +404,7 @@ table 32 "Item Ledger Entry"
 
             trigger OnLookup()
             begin
-                ItemTrackingMgt.LookupLotSerialNoInfo("Item No.", "Variant Code", 1, "Lot No.");
+                ItemTrackingMgt.LookupTrackingNoInfo("Item No.", "Variant Code", ItemTrackingType::"Lot No.", "Lot No.");
             end;
         }
         field(6502; "Warranty Date"; Date)
@@ -518,6 +521,7 @@ table 32 "Item Ledger Entry"
     var
         GLSetup: Record "General Ledger Setup";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
+        ItemTrackingType: Enum "Item Tracking Type";
         GLSetupRead: Boolean;
         IsNotOnInventoryErr: Label 'You have insufficient quantity of Item %1 on inventory.';
 
@@ -690,6 +694,18 @@ table 32 "Item Ledger Entry"
         SetRange("Drop Shipment", false);
     end;
 
+    procedure FilterLinesForTracking(CalcReservEntry: Record "Reservation Entry"; Positive: Boolean)
+    var
+        FieldFilter: Text;
+    begin
+        if CalcReservEntry.FieldFilterNeeded(FieldFilter, Positive, "Item Tracking Type"::"Lot No.") then
+            SetFilter("Lot No.", FieldFilter);
+        if CalcReservEntry.FieldFilterNeeded(FieldFilter, Positive, "Item Tracking Type"::"Serial No.") then
+            SetFilter("Serial No.", FieldFilter);
+
+        OnAfterFilterLinesForTracking(Rec, CalcReservEntry, Positive);
+    end;
+
     procedure IsOutbndSale(): Boolean
     begin
         exit(("Entry Type" = "Entry Type"::Sale) and not Positive);
@@ -774,9 +790,11 @@ table 32 "Item Ledger Entry"
         exit(AdjustedCost);
     end;
 
-    procedure TrackingExists(): Boolean
+    procedure TrackingExists() IsTrackingExist: Boolean
     begin
-        exit(("Serial No." <> '') or ("Lot No." <> ''));
+        IsTrackingExist := ("Serial No." <> '') or ("Lot No." <> '');
+
+        OnAfterTrackingExists(Rec, IsTrackingExist);
     end;
 
     procedure CopyTrackingFromItemJnlLine(ItemJnlLine: Record "Item Journal Line")
@@ -834,6 +852,7 @@ table 32 "Item Ledger Entry"
         OnAfterSetReservationFilters(ReservEntry, Rec);
     end;
 
+    [Obsolete('Replaced by SetTrackingFrom procedures.', '17.0')]
     procedure SetTrackingFilter(SerialNo: Code[50]; LotNo: Code[50])
     begin
         SetRange("Serial No.", SerialNo);
@@ -856,6 +875,24 @@ table 32 "Item Ledger Entry"
         OnAfterSetTrackingFilterFromItemJournalLine(Rec, ItemJournalLine);
     end;
 
+    procedure SetTrackingFilterFromItemTrackingSetup(ItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+        SetRange("Serial No.", ItemTrackingSetup."Serial No.");
+        SetRange("Lot No.", ItemTrackingSetup."Lot No.");
+
+        OnAfterSetTrackingFilterFromItemTrackingSetup(Rec, ItemTrackingSetup);
+    end;
+
+    procedure SetTrackingFilterFromItemTrackingSetupIfNotBlank(ItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+        if ItemTrackingSetup."Serial No." <> '' then
+            SetRange("Serial No.", ItemTrackingSetup."Serial No.");
+        if ItemTrackingSetup."Lot No." <> '' then
+            SetRange("Lot No.", ItemTrackingSetup."Lot No.");
+
+        OnAfterSetTrackingFilterFromItemTrackingSetupIfNotBlank(Rec, ItemTrackingSetup);
+    end;
+
     procedure SetTrackingFilterFromSpec(TrackingSpecification: Record "Tracking Specification")
     begin
         SetRange("Serial No.", TrackingSpecification."Serial No.");
@@ -868,12 +905,21 @@ table 32 "Item Ledger Entry"
     begin
         SetRange("Serial No.");
         SetRange("Lot No.");
+
+        OnAfterClearTrackingFilter(Rec);
     end;
 
     procedure TestTrackingEqualToTrackingSpec(TrackingSpecification: Record "Tracking Specification")
     begin
         TestField("Serial No.", TrackingSpecification."Serial No.");
         TestField("Lot No.", TrackingSpecification."Lot No.");
+
+        OnAfterTestTrackingEqualToTrackingSpec(Rec, TrackingSpecification);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterClearTrackingFilter(var ItemLedgerEntry: Record "Item Ledger Entry");
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -888,6 +934,11 @@ table 32 "Item Ledger Entry"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterLinesWithItemToPlan(var ItemLedgerEntry: Record "Item Ledger Entry"; var Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterLinesForTracking(var ItemLedgerEntry: Record "Item Ledger Entry"; CalcReservEntry: Record "Reservation Entry"; Positive: Boolean)
     begin
     end;
 
@@ -907,7 +958,27 @@ table 32 "Item Ledger Entry"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterFromItemTrackingSetup(var ItemLedgerEntry: Record "Item Ledger Entry"; ItemTrackingSetup: Record "Item Tracking Setup");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterFromItemTrackingSetupIfNotBlank(var ItemLedgerEntry: Record "Item Ledger Entry"; ItemTrackingSetup: Record "Item Tracking Setup");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterSetTrackingFilterFromSpec(var ItemLedgerEntry: Record "Item Ledger Entry"; TrackingSpecification: Record "Tracking Specification")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterTrackingExists(ItemLedgerEntry: Record "Item Ledger Entry"; var IsTrackingExist: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterTestTrackingEqualToTrackingSpec(var ItemLedgerEntry: Record "Item Ledger Entry"; TrackingSpecification: Record "Tracking Specification")
     begin
     end;
 

@@ -124,7 +124,7 @@ table 7302 "Bin Content"
         }
         field(26; Quantity; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Entry".Quantity WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Entry".Quantity WHERE("Location Code" = FIELD("Location Code"),
                                                                 "Bin Code" = FIELD("Bin Code"),
                                                                 "Item No." = FIELD("Item No."),
                                                                 "Variant Code" = FIELD("Variant Code"),
@@ -138,7 +138,7 @@ table 7302 "Bin Content"
         }
         field(29; "Pick Qty."; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Location Code" = FIELD("Location Code"),
                                                                                   "Bin Code" = FIELD("Bin Code"),
                                                                                   "Item No." = FIELD("Item No."),
                                                                                   "Variant Code" = FIELD("Variant Code"),
@@ -154,7 +154,7 @@ table 7302 "Bin Content"
         }
         field(30; "Neg. Adjmt. Qty."; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Journal Line"."Qty. (Absolute)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Journal Line"."Qty. (Absolute)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                 "From Bin Code" = FIELD("Bin Code"),
                                                                                 "Item No." = FIELD("Item No."),
                                                                                 "Variant Code" = FIELD("Variant Code"),
@@ -168,7 +168,7 @@ table 7302 "Bin Content"
         }
         field(31; "Put-away Qty."; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Location Code" = FIELD("Location Code"),
                                                                                   "Bin Code" = FIELD("Bin Code"),
                                                                                   "Item No." = FIELD("Item No."),
                                                                                   "Variant Code" = FIELD("Variant Code"),
@@ -183,7 +183,7 @@ table 7302 "Bin Content"
         }
         field(32; "Pos. Adjmt. Qty."; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Journal Line"."Qty. (Absolute)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Journal Line"."Qty. (Absolute)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                 "To Bin Code" = FIELD("Bin Code"),
                                                                                 "Item No." = FIELD("Item No."),
                                                                                 "Variant Code" = FIELD("Variant Code"),
@@ -218,7 +218,7 @@ table 7302 "Bin Content"
         }
         field(50; "Quantity (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Entry"."Qty. (Base)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Entry"."Qty. (Base)" WHERE("Location Code" = FIELD("Location Code"),
                                                                      "Bin Code" = FIELD("Bin Code"),
                                                                      "Item No." = FIELD("Item No."),
                                                                      "Variant Code" = FIELD("Variant Code"),
@@ -232,7 +232,7 @@ table 7302 "Bin Content"
         }
         field(51; "Pick Quantity (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding (Base)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding (Base)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                          "Bin Code" = FIELD("Bin Code"),
                                                                                          "Item No." = FIELD("Item No."),
                                                                                          "Variant Code" = FIELD("Variant Code"),
@@ -248,7 +248,7 @@ table 7302 "Bin Content"
         }
         field(52; "Negative Adjmt. Qty. (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Journal Line"."Qty. (Absolute, Base)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Journal Line"."Qty. (Absolute, Base)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                       "From Bin Code" = FIELD("Bin Code"),
                                                                                       "Item No." = FIELD("Item No."),
                                                                                       "Variant Code" = FIELD("Variant Code"),
@@ -262,7 +262,7 @@ table 7302 "Bin Content"
         }
         field(53; "Put-away Quantity (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding (Base)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding (Base)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                          "Bin Code" = FIELD("Bin Code"),
                                                                                          "Item No." = FIELD("Item No."),
                                                                                          "Variant Code" = FIELD("Variant Code"),
@@ -277,7 +277,7 @@ table 7302 "Bin Content"
         }
         field(54; "Positive Adjmt. Qty. (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Journal Line"."Qty. (Absolute, Base)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Journal Line"."Qty. (Absolute, Base)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                       "To Bin Code" = FIELD("Bin Code"),
                                                                                       "Item No." = FIELD("Item No."),
                                                                                       "Variant Code" = FIELD("Variant Code"),
@@ -291,7 +291,7 @@ table 7302 "Bin Content"
         }
         field(55; "ATO Components Pick Qty."; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Location Code" = FIELD("Location Code"),
                                                                                   "Bin Code" = FIELD("Bin Code"),
                                                                                   "Item No." = FIELD("Item No."),
                                                                                   "Variant Code" = FIELD("Variant Code"),
@@ -308,7 +308,7 @@ table 7302 "Bin Content"
         }
         field(56; "ATO Components Pick Qty (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding (Base)" WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding (Base)" WHERE("Location Code" = FIELD("Location Code"),
                                                                                          "Bin Code" = FIELD("Bin Code"),
                                                                                          "Item No." = FIELD("Item No."),
                                                                                          "Variant Code" = FIELD("Variant Code"),
@@ -528,10 +528,12 @@ table 7302 "Bin Content"
         QtyAvailToTake: Decimal;
         IsHandled: Boolean;
     begin
-
+        IsHandled := false;
         OnBeforeCalcQtyAvailToTake(Rec, ExcludeQtyBase, QtyAvailToTake, IsHandled);
+        if IsHandled then
+            exit(QtyAvailToTake);
 
-        SetFilterOnUnitOfMeasure;
+        SetFilterOnUnitOfMeasure();
         CalcFields("Quantity (Base)", "Negative Adjmt. Qty. (Base)", "Pick Quantity (Base)", "ATO Components Pick Qty (Base)");
         exit(
           "Quantity (Base)" -
@@ -812,8 +814,15 @@ table 7302 "Bin Content"
         exit(true);
     end;
 
-    procedure CheckWhseClass(IgnoreError: Boolean): Boolean
+    procedure CheckWhseClass(IgnoreError: Boolean) Result: Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckWhseClass(Rec, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         GetItem("Item No.");
         if IgnoreError then
             exit("Warehouse Class Code" = Item."Warehouse Class Code");
@@ -1196,6 +1205,14 @@ table 7302 "Bin Content"
         OnAfterSetTrackingFilterFromWhseItemTrackingLine(Rec, WhseItemTrackingLine);
     end;
 
+    procedure SetTrackingFilterFromWhseItemTrackingSetup(WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+        SetRange("Serial No. Filter", WhseItemTrackingSetup."Serial No.");
+        SetRange("Lot No. Filter", WhseItemTrackingSetup."Lot No.");
+
+        OnAfterSetTrackingFilterFromWhseItemTrackingSetup(Rec, WhseItemTrackingSetup);
+    end;
+
     procedure SetTrackingFilterFromItemTrackingSetupIfRequired(WhseItemTrackingSetup: Record "Item Tracking Setup")
     begin
         if WhseItemTrackingSetup."Serial No. Required" then
@@ -1204,6 +1221,18 @@ table 7302 "Bin Content"
             SetRange("Lot No. Filter", WhseItemTrackingSetup."Lot No.");
 
         OnAfterSetTrackingFilterFromItemTrackingSetupIfRequired(Rec, WhseItemTrackingSetup);
+    end;
+
+    procedure SetTrackingFilterFromItemTrackingSetupIfNotBlankIfRequired(WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+        if WhseItemTrackingSetup."Serial No." <> '' then
+            if WhseItemTrackingSetup."Serial No. Required" then
+                SetRange("Serial No. Filter", WhseItemTrackingSetup."Serial No.");
+        if WhseItemTrackingSetup."Lot No." <> '' then
+            if WhseItemTrackingSetup."Lot No. Required" then
+                SetRange("Lot No. Filter", WhseItemTrackingSetup."Lot No.");
+
+        OnAfterSetTrackingFilterFromItemTrackingSetupIfNotBlankIfRequired(Rec, WhseItemTrackingSetup);
     end;
 
     procedure SetTrackingFilterFromItemTrackingSetupIfRequiredWithBlank(WhseItemTrackingSetup: Record "Item Tracking Setup")
@@ -1230,13 +1259,10 @@ table 7302 "Bin Content"
         OnAfterSetTrackingFilterFromBinContentBufferIfRequired(Rec, WhseItemTrackingSetup, BinContentBuffer);
     end;
 
-    procedure TrackingFiltersExist(): Boolean
-    var
-        IsTrackingFiltersExist: Boolean;
+    procedure TrackingFiltersExist() IsTrackingFiltersExist: Boolean
     begin
         IsTrackingFiltersExist := (GetFilter("Lot No. Filter") <> '') or (GetFilter("Serial No. Filter") <> '');
         OnAfterTrackingFiltersExist(Rec, IsTrackingFiltersExist);
-        exit(IsTrackingFiltersExist);
     end;
 
     [IntegrationEvent(false, false)]
@@ -1265,7 +1291,17 @@ table 7302 "Bin Content"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterFromWhseItemTrackingSetup(var BinContent: Record "Bin Content"; WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterSetTrackingFilterFromItemTrackingSetupIfRequired(var BinContent: Record "Bin Content"; WhseItemTrackingSetup: Record "Item Tracking Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTrackingFilterFromItemTrackingSetupIfNotBlankIfRequired(var BinContent: Record "Bin Content"; WhseItemTrackingSetup: Record "Item Tracking Setup")
     begin
     end;
 
@@ -1291,6 +1327,11 @@ table 7302 "Bin Content"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckManualChange(var BinContent: Record "Bin Content"; xBinContent: Record "Bin Content"; CaptionField: Text[80]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckWhseClass(var BinContent: Record "Bin Content"; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -1330,7 +1371,7 @@ table 7302 "Bin Content"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCheckDecreaseBinContentOnAfterCalcTotalQtyAvailToTake(WarehouseActivityLine: Record "Warehouse Activity Line"; var QtyAvailToPickBase: Decimal; var DecreaseQtyBase: Decimal)
+    local procedure OnCheckDecreaseBinContentOnAfterCalcTotalQtyAvailToTake(var WarehouseActivityLine: Record "Warehouse Activity Line"; var QtyAvailToPickBase: Decimal; var DecreaseQtyBase: Decimal)
     begin
     end;
 

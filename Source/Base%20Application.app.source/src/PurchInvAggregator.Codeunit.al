@@ -8,17 +8,17 @@ codeunit 5529 "Purch. Inv. Aggregator"
 
     var
         GraphMgtGeneralTools: Codeunit "Graph Mgt - General Tools";
-        DocumentIDNotSpecifiedErr: Label 'You must specify a document id to get the lines.', Locked = true;
-        DocumentDoesNotExistErr: Label 'No document with the specified ID exists.', Locked = true;
-        MultipleDocumentsFoundForIdErr: Label 'Multiple documents have been found for the specified criteria.', Locked = true;
-        CannotModifyPostedInvioceErr: Label 'The invoice has been posted and can no longer be modified.', Locked = true;
-        CannotInsertALineThatAlreadyExistsErr: Label 'You cannot insert a line with a duplicate sequence number.', Locked = true;
-        CannotModifyALineThatDoesntExistErr: Label 'You cannot modify a line that does not exist.', Locked = true;
-        CannotInsertPostedInvoiceErr: Label 'Invoices created through the API must be in Draft state.', Locked = true;
-        CanOnlySetUOMForTypeItemErr: Label 'Unit of Measure can be set only for lines with type Item.', Locked = true;
-        InvoiceIdIsNotSpecifiedErr: Label 'Invoice ID is not specified.', Locked = true;
-        EntityIsNotFoundErr: Label 'Purchase Invoice Entity is not found.', Locked = true;
-        AggregatorCategoryLbl: Label 'Purchase Invoice Aggregator', Locked = true;
+        DocumentIDNotSpecifiedErr: Label 'You must specify a document id to get the lines.';
+        DocumentDoesNotExistErr: Label 'No document with the specified ID exists.';
+        MultipleDocumentsFoundForIdErr: Label 'Multiple documents have been found for the specified criteria.';
+        CannotModifyPostedInvioceErr: Label 'The invoice has been posted and can no longer be modified.';
+        CannotInsertALineThatAlreadyExistsErr: Label 'You cannot insert a line with a duplicate sequence number.';
+        CannotModifyALineThatDoesntExistErr: Label 'You cannot modify a line that does not exist.';
+        CannotInsertPostedInvoiceErr: Label 'Invoices created through the API must be in Draft state.';
+        CanOnlySetUOMForTypeItemErr: Label 'Unit of Measure can be set only for lines with type Item.';
+        InvoiceIdIsNotSpecifiedErr: Label 'Invoice ID is not specified.';
+        EntityIsNotFoundErr: Label 'Purchase Invoice Entity is not found.';
+        AggregatorCategoryLbl: Label 'Purchase Invoice Aggregator';
 
     [EventSubscriber(ObjectType::Table, 38, 'OnAfterInsertEvent', '', false, false)]
     local procedure OnAfterInsertPurchaseHeader(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
@@ -243,8 +243,7 @@ codeunit 5529 "Purch. Inv. Aggregator"
             exit;
 
         if IsNullGuid(PurchHeader.SystemId) then begin
-            SendTraceTag('00006TQ', AggregatorCategoryLbl, VERBOSITY::Error, InvoiceIdIsNotSpecifiedErr,
-              DATACLASSIFICATION::SystemMetadata);
+            Session.LogMessage('00006TQ', InvoiceIdIsNotSpecifiedErr, Verbosity::Error, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', AggregatorCategoryLbl);
             exit;
         end;
 
@@ -252,8 +251,7 @@ codeunit 5529 "Purch. Inv. Aggregator"
             exit;
 
         if not PurchInvEntityAggregate.Get(PurchHeader."No.", false) then begin
-            SendTraceTag('00006TR', AggregatorCategoryLbl, VERBOSITY::Error, EntityIsNotFoundErr,
-              DATACLASSIFICATION::SystemMetadata);
+            Session.LogMessage('00006TR', EntityIsNotFoundErr, Verbosity::Error, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', AggregatorCategoryLbl);
             exit;
         end;
 
@@ -292,14 +290,16 @@ codeunit 5529 "Purch. Inv. Aggregator"
         TargetRecordRef.Insert(true);
 
         // Save ship-to address because OnInsert trigger inserted company address instead
+        // Safe Due Date as it is determined based on what payment terms is set on the vendor and invoiceDate
         TempFieldBuffer.SetRange("Table ID", DATABASE::"Purch. Inv. Entity Aggregate");
-        TempFieldBuffer.SetFilter("Field ID", '%1|%2|%3|%4|%5|%6',
+        TempFieldBuffer.SetFilter("Field ID", '%1|%2|%3|%4|%5|%6|%7',
           PurchInvEntityAggregate.FieldNo("Ship-to Address"),
           PurchInvEntityAggregate.FieldNo("Ship-to Address 2"),
           PurchInvEntityAggregate.FieldNo("Ship-to City"),
           PurchInvEntityAggregate.FieldNo("Ship-to Country/Region Code"),
           PurchInvEntityAggregate.FieldNo("Ship-to County"),
-          PurchInvEntityAggregate.FieldNo("Ship-to Post Code"));
+          PurchInvEntityAggregate.FieldNo("Ship-to Post Code"),
+          PurchInvEntityAggregate.FieldNo("Due Date"));
         if TempFieldBuffer.FindSet then begin
             TransferFieldsWithValidate(TempFieldBuffer, PurchInvEntityAggregate, TargetRecordRef);
             TargetRecordRef.Modify(true);
@@ -333,6 +333,14 @@ codeunit 5529 "Purch. Inv. Aggregator"
             TargetRecordRef.Modify(true)
         else
             TargetRecordRef.Insert(true);
+
+        TempFieldBuffer.SetRange("Table ID", DATABASE::"Purch. Inv. Entity Aggregate");
+        TempFieldBuffer.SetRange("Field ID", PurchInvEntityAggregate.FieldNo("Due Date"));
+        if TempFieldBuffer.FindSet() then begin
+            TransferFieldsWithValidate(TempFieldBuffer, PurchInvEntityAggregate, TargetRecordRef);
+            TargetRecordRef.Modify(true);
+        end;
+
     end;
 
     procedure PropagateOnDelete(var PurchInvEntityAggregate: Record "Purch. Inv. Entity Aggregate")
@@ -361,12 +369,12 @@ codeunit 5529 "Purch. Inv. Aggregator"
         PurchInvEntityAggregate: Record "Purch. Inv. Entity Aggregate";
     begin
         PurchaseHeader.SetRange("Document Type", PurchaseHeader."Document Type"::Invoice);
-        if PurchaseHeader.FindSet then
+        if PurchaseHeader.FindSet() then
             repeat
                 InsertOrModifyFromPurchaseHeader(PurchaseHeader);
             until PurchaseHeader.Next = 0;
 
-        if PurchInvHeader.FindSet then
+        if PurchInvHeader.FindSet() then
             repeat
                 InsertOrModifyFromPurchaseInvoiceHeader(PurchInvHeader);
             until PurchInvHeader.Next = 0;
@@ -422,12 +430,8 @@ codeunit 5529 "Purch. Inv. Aggregator"
             exit(true);
 
         PurchInvHeader.SetRange("Draft Invoice SystemId");
-        PurchInvHeader.SetFilter(Id, Id);
 
-        IF PurchInvHeader.FindFirst() then
-            exit(true);
-
-        exit(false);
+        exit(PurchInvHeader.GetBySystemId(Id));
     end;
 
     local procedure InsertOrModifyFromPurchaseInvoiceHeader(var PurchInvHeader: Record "Purch. Inv. Header")
@@ -770,6 +774,7 @@ codeunit 5529 "Purch. Inv. Aggregator"
                 PurchInvLineAggregate.TransferFields(PurchInvLine, true);
                 PurchInvLineAggregate.Id :=
                   SalesInvoiceAggregator.GetIdFromDocumentIdAndSequence(PurchInvEntityAggregate.Id, PurchInvLine."Line No.");
+                PurchInvLineAggregate.SystemId := PurchInvLine.SystemId;
                 PurchInvLineAggregate."Document Id" := PurchInvEntityAggregate.Id;
                 if PurchInvLine."VAT Calculation Type" = PurchInvLine."VAT Calculation Type"::"Sales Tax" then
                     PurchInvLineAggregate."Tax Code" := PurchInvLine."Tax Group Code"
@@ -778,7 +783,7 @@ codeunit 5529 "Purch. Inv. Aggregator"
 
                 PurchInvLineAggregate."VAT %" := PurchInvLine."VAT %";
                 PurchInvLineAggregate."Tax Amount" := PurchInvLine."Amount Including VAT" - PurchInvLine."VAT Base Amount";
-                PurchInvLineAggregate."Currency Code" := PurchInvLine.GetCurrencyCode;
+                PurchInvLineAggregate."Currency Code" := PurchInvLine.GetCurrencyCode();
                 PurchInvLineAggregate."Prices Including Tax" := PurchInvEntityAggregate."Prices Including VAT";
                 PurchInvLineAggregate.UpdateReferencedRecordIds;
                 UpdateLineAmountsFromPurchaseInvoiceLine(PurchInvLineAggregate);
@@ -810,6 +815,7 @@ codeunit 5529 "Purch. Inv. Aggregator"
         PurchInvLineAggregate."Document Id" := PurchInvEntityAggregate.Id;
         PurchInvLineAggregate.Id :=
           SalesInvoiceAggregator.GetIdFromDocumentIdAndSequence(PurchInvEntityAggregate.Id, PurchaseLine."Line No.");
+        PurchInvLineAggregate.SystemId := PurchaseLine.SystemId;
         if PurchaseLine."VAT Calculation Type" = PurchaseLine."VAT Calculation Type"::"Sales Tax" then
             PurchInvLineAggregate."Tax Code" := PurchaseLine."Tax Group Code"
         else
@@ -899,11 +905,13 @@ codeunit 5529 "Purch. Inv. Aggregator"
             if DocumentIDFilter = '' then
                 Error(DocumentIDNotSpecifiedErr);
             PurchInvEntityAggregate.SetFilter(Id, DocumentIDFilter);
-        end else
+            if not PurchInvEntityAggregate.FindFirst then
+                Error(DocumentDoesNotExistErr);
+        end else begin
             PurchInvEntityAggregate.SetRange(Id, PurchInvLineAggregate."Document Id");
-
-        if not PurchInvEntityAggregate.FindFirst then
-            Error(DocumentDoesNotExistErr);
+            if not PurchInvEntityAggregate.FindFirst() then
+                Error(DocumentDoesNotExistErr);
+        end;
 
         SearchPurchInvEntityAggregate.Copy(PurchInvEntityAggregate);
         if SearchPurchInvEntityAggregate.Next <> 0 then

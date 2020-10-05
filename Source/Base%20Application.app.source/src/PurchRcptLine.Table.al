@@ -275,7 +275,7 @@ table 121 "Purch. Rcpt. Line"
         }
         field(91; "Currency Code"; Code[10])
         {
-            CalcFormula = Lookup ("Purch. Rcpt. Header"."Currency Code" WHERE("No." = FIELD("Document No.")));
+            CalcFormula = Lookup("Purch. Rcpt. Header"."Currency Code" WHERE("No." = FIELD("Document No.")));
             Caption = 'Currency Code';
             Editable = false;
             FieldClass = FlowField;
@@ -323,6 +323,11 @@ table 121 "Purch. Rcpt. Line"
         {
             Caption = 'Posting Date';
         }
+        field(138; "IC Item Reference No."; Code[50])
+        {
+            AccessByPermission = TableData "Item Reference" = R;
+            Caption = 'IC Item Reference No.';
+        }
         field(480; "Dimension Set ID"; Integer)
         {
             Caption = 'Dimension Set ID';
@@ -331,7 +336,7 @@ table 121 "Purch. Rcpt. Line"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
         }
         field(1001; "Job Task No."; Code[20])
@@ -513,21 +518,51 @@ table 121 "Purch. Rcpt. Line"
         {
             AccessByPermission = TableData "Item Cross Reference" = R;
             Caption = 'Cross-Reference No.';
+            ObsoleteReason = 'Cross-Reference replaced by Item Reference feature.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '17.0';
         }
         field(5706; "Unit of Measure (Cross Ref.)"; Code[10])
         {
             Caption = 'Unit of Measure (Cross Ref.)';
             TableRelation = IF (Type = CONST(Item)) "Item Unit of Measure".Code WHERE("Item No." = FIELD("No."));
+            ObsoleteReason = 'Cross-Reference replaced by Item Reference feature.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '17.0';
         }
         field(5707; "Cross-Reference Type"; Option)
         {
             Caption = 'Cross-Reference Type';
             OptionCaption = ' ,Customer,Vendor,Bar Code';
             OptionMembers = " ",Customer,Vendor,"Bar Code";
+            ObsoleteReason = 'Cross-Reference replaced by Item Reference feature.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '17.0';
         }
         field(5708; "Cross-Reference Type No."; Code[30])
         {
             Caption = 'Cross-Reference Type No.';
+            ObsoleteReason = 'Cross-Reference replaced by Item Reference feature.';
+            ObsoleteState = Pending;
+            ObsoleteTag = '17.0';
+        }
+        field(5725; "Item Reference No."; Code[50])
+        {
+            AccessByPermission = TableData "Item Reference" = R;
+            Caption = 'Item Reference No.';
+        }
+        field(5726; "Item Reference Unit of Measure"; Code[10])
+        {
+            Caption = 'Unit of Measure (Item Ref.)';
+            TableRelation = IF (Type = CONST(Item)) "Item Unit of Measure".Code WHERE("Item No." = FIELD("No."));
+        }
+        field(5727; "Item Reference Type"; Enum "Item Reference Type")
+        {
+            Caption = 'Item Reference Type';
+        }
+        field(5728; "Item Reference Type No."; Code[30])
+        {
+            Caption = 'Item Reference Type No.';
         }
         field(5709; "Item Category Code"; Code[20])
         {
@@ -548,8 +583,6 @@ table 121 "Purch. Rcpt. Line"
             Caption = 'Product Group Code';
             ObsoleteReason = 'Product Groups became first level children of Item Categories.';
             ObsoleteState = Removed;
-            TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
-            ValidateTableRelation = false;
             ObsoleteTag = '15.0';
         }
         field(5714; "Special Order Sales No."; Code[20])
@@ -609,6 +642,15 @@ table 121 "Purch. Rcpt. Line"
             Editable = false;
         }
         field(8510; "Over-Receipt Code"; Code[10])
+        {
+            Caption = 'Over-Receipt Code';
+            TableRelation = "Over-Receipt Code";
+            Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced with field 8512 due to wrong field length';
+            ObsoleteTag = '17.0';
+        }
+        field(8512; "Over-Receipt Code 2"; Code[20])
         {
             Caption = 'Over-Receipt Code';
             TableRelation = "Over-Receipt Code";
@@ -857,12 +899,8 @@ table 121 "Purch. Rcpt. Line"
             else
                 PurchLine."Drop Shipment" := true;
 
-            // Fashion beterna SKe 03.01.2020 ..
-            IsHandled := false;
-            OnBeforeInsertInvLineFromRcptLine(Rec, PurchLine, PurchOrderLine, IsHandled);
-            if not IsHandled then
-                PurchLine.Insert();
-            // .. beterna SKe 03.01.2020
+            OnBeforeInsertInvLineFromRcptLine(Rec, PurchLine, PurchOrderLine);
+            PurchLine.Insert();
             OnAfterInsertInvLineFromRcptLine(PurchLine, PurchOrderLine, NextLineNo, Rec);
 
             ItemTrackingMgt.CopyHandledItemTrkgToInvLine(PurchOrderLine, PurchLine);
@@ -1012,7 +1050,7 @@ table 121 "Purch. Rcpt. Line"
     var
         PurchCommentLine: Record "Purch. Comment Line";
     begin
-        PurchCommentLine.ShowComments(PurchCommentLine."Document Type"::Receipt, "Document No.", "Line No.");
+        PurchCommentLine.ShowComments(PurchCommentLine."Document Type"::Receipt.AsInteger(), "Document No.", "Line No.");
     end;
 
     procedure ShowShortcutDimCode(var ShortcutDimCode: array[8] of Code[20])
@@ -1025,6 +1063,7 @@ table 121 "Purch. Rcpt. Line"
         Factor: Decimal;
     begin
         Init;
+        TransferOverReceiptCode(PurchLine);
         TransferFields(PurchLine);
         if ("No." = '') and HasTypeToFillMandatoryFields() then
             Type := Type::" ";
@@ -1100,6 +1139,18 @@ table 121 "Purch. Rcpt. Line"
         exit(Type <> Type::" ");
     end;
 
+    local procedure TransferOverReceiptCode(var PurchLine: Record "Purchase Line")
+    begin
+        "Over-Receipt Code 2" := PurchLine."Over-Receipt Code";
+        ClearPurchaseLineOverReceiptCode(PurchLine);
+    end;
+
+    [Obsolete('Required to avoid overflow error on transferfields, will be removed together with the "Over-Receipt Code" field.', '17.0')]
+    local procedure ClearPurchaseLineOverReceiptCode(var PurchLine: Record "Purchase Line")
+    begin
+        PurchLine."Over-Receipt Code" := '';
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyFromPurchRcptLine(var PurchaseLine: Record "Purchase Line"; PurchRcptLine: Record "Purch. Rcpt. Line")
     begin
@@ -1121,9 +1172,8 @@ table 121 "Purch. Rcpt. Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertInvLineFromRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line"; var IsHandled: Boolean)
+    local procedure OnBeforeInsertInvLineFromRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line")
     begin
-        // beterna SKe 03.01.2020 FN param IsHandled
     end;
 
     [IntegrationEvent(false, false)]

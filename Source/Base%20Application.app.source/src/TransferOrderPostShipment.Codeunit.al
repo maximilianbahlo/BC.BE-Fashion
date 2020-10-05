@@ -191,7 +191,6 @@ codeunit 5704 "TransferOrder-Post Shipment"
         InvtAdjmt: Codeunit "Inventory Adjustment";
         WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
         SourceCode: Code[10];
-        HideValidationDialog: Boolean;
         WhseShip: Boolean;
         WhsePosting: Boolean;
         InvtPickPutaway: Boolean;
@@ -201,6 +200,10 @@ codeunit 5704 "TransferOrder-Post Shipment"
         Text008: Label 'This order must be a complete shipment.';
         Text009: Label 'Item %1 is not in inventory.';
         SuppressCommit: Boolean;
+
+    protected var
+        TransferDirection: Enum "Transfer Direction";
+        HideValidationDialog: Boolean;
 
     local procedure PostItem(var TransferLine: Record "Transfer Line"; TransShptHeader2: Record "Transfer Shipment Header"; TransShptLine2: Record "Transfer Shipment Line"; WhseShip: Boolean; WhseShptHeader2: Record "Warehouse Shipment Header")
     var
@@ -272,7 +275,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
               TransferLine, ItemJnlLine, WhseShptHeader2, ItemJnlLine."Quantity (Base)")
         else
             ReserveTransLine.TransferTransferToItemJnlLine(
-              TransferLine, ItemJnlLine, ItemJnlLine."Quantity (Base)", 0);
+              TransferLine, ItemJnlLine, ItemJnlLine."Quantity (Base)", TransferDirection::Outbound);
     end;
 
     local procedure CopyCommentLines(FromDocumentType: Integer; ToDocumentType: Integer; FromNumber: Code[20]; ToNumber: Code[20])
@@ -316,6 +319,8 @@ codeunit 5704 "TransferOrder-Post Shipment"
                 Error(
                   Text006,
                   TransHeader."No.", TransferLine."Line No.", DimMgt.GetDimCombErr);
+
+        OnAfterCheckDimComb(TransferHeader, TransferLine);
     end;
 
     local procedure CheckDimValuePosting(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line")
@@ -351,7 +356,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
             TransHeader.DeleteOneTransferOrder(TransHeader, TransLine)
         else begin
             WhseTransferRelease.Release(TransHeader);
-            ReserveTransLine.UpdateItemTrackingAfterPosting(TransHeader, 0);
+            ReserveTransLine.UpdateItemTrackingAfterPosting(TransHeader, TransferDirection::Outbound);
         end;
     end;
 
@@ -430,7 +435,10 @@ codeunit 5704 "TransferOrder-Post Shipment"
     local procedure InsertTransShptLine(TransShptHeader: Record "Transfer Shipment Header")
     var
         TransShptLine: Record "Transfer Shipment Line";
+        IsHandled: Boolean;
     begin
+        OnBeforeInsertTransShipmentLine(TransLine);
+
         TransShptLine.Init();
         TransShptLine."Document No." := TransShptHeader."No.";
         TransShptLine.CopyFromTransferLine(TransLine);
@@ -456,7 +464,12 @@ codeunit 5704 "TransferOrder-Post Shipment"
             if WhsePosting then
                 PostWhseJnlLine(ItemJnlLine, OriginalQuantity, OriginalQuantityBase);
         end;
-        OnBeforeInsertTransShptLine(TransShptLine, TransLine, SuppressCommit);
+
+        IsHandled := false;
+        OnBeforeInsertTransShptLine(TransShptLine, TransLine, SuppressCommit, IsHandled);
+        if IsHandled then
+            exit;
+
         TransShptLine.Insert();
         OnAfterInsertTransShptLine(TransShptLine, TransLine, SuppressCommit);
     end;
@@ -470,7 +483,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
         if TempHandlingSpecification.Find('-') then begin
             repeat
                 ReserveTransLine.TransferTransferToTransfer(
-                  FromTransLine, ToTransLine, -TempHandlingSpecification."Quantity (Base)", 1, TempHandlingSpecification);
+                  FromTransLine, ToTransLine, -TempHandlingSpecification."Quantity (Base)", TransferDirection::Inbound, TempHandlingSpecification);
                 TransferQty += TempHandlingSpecification."Quantity (Base)";
             until TempHandlingSpecification.Next = 0;
             TempHandlingSpecification.DeleteAll();
@@ -478,7 +491,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
 
         if TransferQty > 0 then
             ReserveTransLine.TransferTransferToTransfer(
-              FromTransLine, ToTransLine, TransferQty, 1, DummySpecification);
+              FromTransLine, ToTransLine, TransferQty, TransferDirection::Inbound, DummySpecification);
     end;
 
     local procedure CheckWarehouse(TransLine: Record "Transfer Line")
@@ -533,6 +546,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
             if Location."Bin Mandatory" then
                 if WMSMgmt.CreateWhseJnlLine(ItemJnlLine, 1, WhseJnlLine, false) then begin
                     WMSMgmt.SetTransferLine(TransLine, WhseJnlLine, 0, TransShptHeader."No.");
+                    OnPostWhseJnlLineOnBeforeSplitWhseJnlLine();
                     ItemTrackingMgt.SplitWhseJnlLine(
                       WhseJnlLine, TempWhseJnlLine2, TempWhseSplitSpecification, true);
                     if TempWhseJnlLine2.Find('-') then
@@ -644,7 +658,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
         NewTransferLine.ResetPostedQty;
         NewTransferLine."Outstanding Quantity" := NewTransferLine.Quantity;
         NewTransferLine."Outstanding Qty. (Base)" := NewTransferLine."Quantity (Base)";
-        OnBeforeNewTransferLineInsert(NewTransferLine, TransferLine);
+        OnBeforeNewTransferLineInsert(NewTransferLine, TransferLine, NextLineNo);
         NewTransferLine.Insert();
         OnAfterCopyTransLine(NewTransferLine, TransferLine);
     end;
@@ -739,7 +753,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertTransShptLine(var TransShptLine: Record "Transfer Shipment Line"; TransLine: Record "Transfer Line"; CommitIsSuppressed: Boolean)
+    local procedure OnBeforeInsertTransShptLine(var TransShptLine: Record "Transfer Shipment Line"; TransLine: Record "Transfer Line"; CommitIsSuppressed: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -759,7 +773,7 @@ codeunit 5704 "TransferOrder-Post Shipment"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeNewTransferLineInsert(var NewTransferLine: Record "Transfer Line"; TransferLine: Record "Transfer Line")
+    local procedure OnBeforeNewTransferLineInsert(var NewTransferLine: Record "Transfer Line"; TransferLine: Record "Transfer Line"; var NextLineNo: Integer)
     begin
     end;
 
@@ -790,6 +804,21 @@ codeunit 5704 "TransferOrder-Post Shipment"
 
     [IntegrationEvent(false, false)]
     local procedure OnRunOnBeforeCommit(var TransferHeader: Record "Transfer Header"; TransferShipmentHeader: Record "Transfer Shipment Header"; PostedWhseShptHeader: Record "Posted Whse. Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckDimComb(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostWhseJnlLineOnBeforeSplitWhseJnlLine()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransShipmentLine(TransLine: Record "Transfer Line")
     begin
     end;
 }

@@ -110,8 +110,9 @@ table 79 "Company Information"
                 if "Country/Region Code" = '' then
                     exit;
                 if VATRegNoSrvConfig.VATRegNoSrvIsEnabled then begin
-                    VATRegistrationLogMgt.ValidateVATRegNoWithVIES(ResultRecordRef, Rec, "Primary Key",
-                      VATRegistrationLog."Account Type"::"Company Information", "Country/Region Code");
+                    VATRegistrationLogMgt.ValidateVATRegNoWithVIES(
+                        ResultRecordRef, Rec, "Primary Key",
+                        VATRegistrationLog."Account Type"::"Company Information".AsInteger(), "Country/Region Code");
                     ResultRecordRef.SetTable(Rec);
                 end;
             end;
@@ -465,6 +466,9 @@ table 79 "Company Information"
         field(7603; "Sync with O365 Bus. profile"; Boolean)
         {
             Caption = 'Sync with O365 Bus. profile';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'The field will be removed. The API that this field was used for was discontinued.';
+            ObsoleteTag = '17.0';
 
             trigger OnValidate()
             var
@@ -778,25 +782,36 @@ table 79 "Company Information"
           "Allow Blank Payment Info.");
     end;
 
-    procedure GetRegistrationNumber(): Text
+    procedure GetRegistrationNumber() Result: Text
     begin
-        exit("Registration No.");
+        Result := "Registration No.";
+        OnAfterGetRegistrationNumber(Result);
     end;
 
-    procedure GetRegistrationNumberLbl(): Text
+    procedure GetRegistrationNumberLbl() Result: Text
     begin
-        exit(FieldCaption("Registration No."));
+        Result := FieldCaption("Registration No.");
+        OnAfterGetRegistrationNumberLbl(Result);
     end;
 
-    procedure GetVATRegistrationNumber(): Text
+    procedure GetVATRegistrationNumber() Result: Text
     begin
-        exit("VAT Registration No.");
+        Result := "VAT Registration No.";
+        OnAfterGetVATRegistrationNumber(Result);
     end;
 
-    procedure GetVATRegistrationNumberLbl(): Text
+    procedure GetVATRegistrationNumberLbl() Result: Text
+    var
+        IsHandled: Boolean;
     begin
         if Name = '' then // Is the record loaded?
             Get;
+
+        IsHandled := false;
+        OnBeforeGetVATRegistrationNumberLbl(Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         if "VAT Registration No." = '' then
             exit('');
         exit(FieldCaption("VAT Registration No."));
@@ -888,12 +903,7 @@ table 79 "Company Information"
 
         CountryRegionCode := UpperCase(MediaResourcesMgt.ReadTextFromMediaResource('ApplicationCountry'));
 
-        SendTraceTag(
-          '00007HP',
-          AlTelemetryCategoryTxt,
-          VERBOSITY::Normal,
-          StrSubstNo(EmptyCountryRegionErr, CountryRegionCode),
-          DATACLASSIFICATION::SystemMetadata);
+        Session.LogMessage('00007HP', StrSubstNo(EmptyCountryRegionErr, CountryRegionCode), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', AlTelemetryCategoryTxt);
 
         exit(CountryRegionCode);
     end;
@@ -959,6 +969,26 @@ table 79 "Company Information"
 
     [IntegrationEvent(true, false)]
     local procedure OnBeforeIBANError(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterGetRegistrationNumber(var Result: Text)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterGetRegistrationNumberLbl(var Result: Text)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterGetVATRegistrationNumber(var Result: Text)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeGetVATRegistrationNumberLbl(var Result: Text; var IsHandled: Boolean)
     begin
     end;
 }

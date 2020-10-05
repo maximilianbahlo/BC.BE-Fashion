@@ -8,6 +8,15 @@ codeunit 452 "Report Distribution Management"
 
     var
         HideDialog: Boolean;
+        FullDocTypeTxt: Label '%1 %2', Comment = '%1 - Document Type prefix, Sales/Purchase etc. %2 - Document Type, Invoice/Order etc.';
+        SalesDocTypeTxt: Label 'Sales';
+        PurchaseDocTypeTxt: Label 'Purchase';
+        ServiceDocTypeTxt: Label 'Service';
+        ShipmentDocTypeTxt: Label 'Shipment';
+        JobQuoteDocTypeTxt: Label 'Job Quote';
+        ReturnReceiptDocTypeTxt: Label 'Receipt';
+        IssuedReminderDocTypeTxt: Label 'Issued Reminder';
+        IssuedFinChargeMemoDocTypeTxt: Label 'Issued Finance Charge Memo';
 
     [Scope('OnPrem')]
     procedure VANDocumentReport(HeaderDoc: Variant; TempDocumentSendingProfile: Record "Document Sending Profile" temporary)
@@ -55,39 +64,55 @@ codeunit 452 "Report Distribution Management"
         HideDialog := NewHideDialog;
     end;
 
-    local procedure GetDocumentType(DocumentVariant: Variant) DocumentTypeText: Text[50]
+    procedure GetFullDocumentTypeText(DocumentVariant: Variant) DocumentTypeText: Text[50]
     var
-        DummySalesHeader: Record "Sales Header";
-        DummyServiceHeader: Record "Service Header";
-        DummyPurchaseHeader: Record "Purchase Header";
+        SalesHeader: Record "Sales Header";
+        PurchaseHeader: Record "Purchase Header";
+        ServiceHeader: Record "Service Header";
         TranslationHelper: Codeunit "Translation Helper";
         DocumentRecordRef: RecordRef;
     begin
+        if DocumentVariant.IsRecord then
+            DocumentRecordRef.GetTable(DocumentVariant)
+        else
+            if DocumentVariant.IsRecordRef then
+                DocumentRecordRef := DocumentVariant;
+
         TranslationHelper.SetGlobalLanguageByCode(GetDocumentLanguageCode(DocumentVariant));
 
-        DocumentRecordRef.GetTable(DocumentVariant);
         case DocumentRecordRef.Number of
             DATABASE::"Sales Invoice Header":
-                DocumentTypeText := Format(DummySalesHeader."Document Type"::Invoice);
+                DocumentTypeText := StrSubstNo(FullDocTypeTxt, SalesDocTypeTxt, Format(SalesHeader."Document Type"::Invoice));
             DATABASE::"Sales Cr.Memo Header":
-                DocumentTypeText := Format(DummySalesHeader."Document Type"::"Credit Memo");
+                DocumentTypeText := StrSubstNo(FullDocTypeTxt, SalesDocTypeTxt, Format(SalesHeader."Document Type"::"Credit Memo"));
+            Database::"Sales Shipment Header":
+                DocumentTypeText := StrSubstNo(FullDocTypeTxt, SalesDocTypeTxt, ShipmentDocTypeTxt);
             DATABASE::"Service Invoice Header":
-                DocumentTypeText := Format(DummyServiceHeader."Document Type"::Invoice);
+                DocumentTypeText := StrSubstNo(FullDocTypeTxt, ServiceDocTypeTxt, Format(ServiceHeader."Document Type"::Invoice));
             DATABASE::"Service Cr.Memo Header":
-                DocumentTypeText := Format(DummyServiceHeader."Document Type"::"Credit Memo");
-            DATABASE::"Purchase Header":
-                DocumentTypeText := Format(DummyPurchaseHeader."Document Type"::Order);
-            DATABASE::"Service Header":
-                begin
-                    DummyServiceHeader := DocumentVariant;
-                    if DummyServiceHeader."Document Type" = DummyServiceHeader."Document Type"::Quote then
-                        DocumentTypeText := Format(DummyServiceHeader."Document Type"::Quote);
-                end;
+                DocumentTypeText := StrSubstNo(FullDocTypeTxt, ServiceDocTypeTxt, Format(ServiceHeader."Document Type"::"Credit Memo"));
+            DATABASE::Job:
+                DocumentTypeText := JobQuoteDocTypeTxt;
+            Database::"Return Receipt Header":
+                DocumentTypeText := StrSubstNo(FullDocTypeTxt, SalesDocTypeTxt, ReturnReceiptDocTypeTxt);
+            Database::"Issued Reminder Header":
+                DocumentTypeText := IssuedReminderDocTypeTxt;
+            Database::"Issued Fin. Charge Memo Header":
+                DocumentTypeText := IssuedFinChargeMemoDocTypeTxt;
             DATABASE::"Sales Header":
                 begin
-                    DummySalesHeader := DocumentVariant;
-                    if DummySalesHeader."Document Type" = DummySalesHeader."Document Type"::Quote then
-                        DocumentTypeText := Format(DummySalesHeader."Document Type"::Quote);
+                    DocumentRecordRef.SetTable(SalesHeader);
+                    DocumentTypeText := StrSubstNo(FullDocTypeTxt, SalesDocTypeTxt, Format(SalesHeader."Document Type"));
+                end;
+            DATABASE::"Purchase Header":
+                begin
+                    DocumentRecordRef.SetTable(PurchaseHeader);
+                    DocumentTypeText := StrSubstNo(FullDocTypeTxt, PurchaseDocTypeTxt, Format(PurchaseHeader."Document Type"));
+                end;
+            DATABASE::"Service Header":
+                begin
+                    DocumentRecordRef.SetTable(ServiceHeader);
+                    DocumentTypeText := StrSubstNo(FullDocTypeTxt, ServiceDocTypeTxt, Format(ServiceHeader."Document Type"));
                 end;
         end;
 
@@ -235,7 +260,7 @@ codeunit 452 "Report Distribution Management"
           ClientFileName);
     end;
 
-    local procedure SendAttachment(PostedDocumentNo: Code[20]; SendEmailAddress: Text[250]; AttachmentFilePath: Text[250]; AttachmentFileName: Text[250]; DocumentType: Text[50]; SendTo: Option; ServerEmailBodyFilePath: Text[250]; ReportUsage: Integer)
+    local procedure SendAttachment(PostedDocumentNo: Code[20]; SendEmailAddress: Text[250]; AttachmentFilePath: Text[250]; AttachmentFileName: Text[250]; DocumentType: Text[50]; SendTo: Option; ServerEmailBodyFilePath: Text[250]; ReportUsage: Enum "Report Selection Usage")
     var
         DocumentSendingProfile: Record "Document Sending Profile";
         DocumentMailing: Codeunit "Document-Mailing";
@@ -247,7 +272,7 @@ codeunit 452 "Report Distribution Management"
 
         DocumentMailing.EmailFile(
           AttachmentFilePath, AttachmentFileName, ServerEmailBodyFilePath, PostedDocumentNo,
-          SendEmailAddress, DocumentType, HideDialog, ReportUsage);
+          SendEmailAddress, DocumentType, HideDialog, ReportUsage.AsInteger());
     end;
 
     [Scope('OnPrem')]
@@ -260,7 +285,7 @@ codeunit 452 "Report Distribution Management"
         DocumentMailing: Codeunit "Document-Mailing";
         XMLPath: Text[250];
         ClientFileName: Text[250];
-        ReportUsage: Integer;
+        ReportUsage: Enum "Report Selection Usage";
     begin
         GetBillToCustomer(Customer, DocumentVariant);
 
@@ -278,7 +303,7 @@ codeunit 452 "Report Distribution Management"
           SendToEmailAddress,
           XMLPath,
           ClientFileName,
-          GetDocumentType(DocumentVariant),
+          GetFullDocumentTypeText(DocumentVariant),
           DocumentSendingProfile."Send To"::"Electronic Document",
           ServerEmailBodyFilePath, ReportUsage);
     end;
@@ -293,7 +318,7 @@ codeunit 452 "Report Distribution Management"
         DocumentMailing: Codeunit "Document-Mailing";
         XMLPath: Text[250];
         ClientFileName: Text[250];
-        ReportUsage: Integer;
+        ReportUsage: Enum "Report Selection Usage";
     begin
         GetBuyFromVendor(Vendor, DocumentVariant);
 
@@ -312,7 +337,7 @@ codeunit 452 "Report Distribution Management"
           SendToEmailAddress,
           XMLPath,
           ClientFileName,
-          GetDocumentType(DocumentVariant),
+          GetFullDocumentTypeText(DocumentVariant),
           DocumentSendingProfile."Send To"::"Electronic Document",
           ServerEmailBodyFilePath, ReportUsage);
     end;
@@ -358,7 +383,7 @@ codeunit 452 "Report Distribution Management"
                 exit;
     end;
 
-    [Scope('Internal')]
+    [Scope('OnPrem')]
     procedure CreateOrAppendZipFile(var DataCompression: Codeunit "Data Compression"; ServerFilePath: Text[250]; ClientFileName: Text[250]; var ClientZipFileName: Text[250])
     var
         FileManagement: Codeunit "File Management";

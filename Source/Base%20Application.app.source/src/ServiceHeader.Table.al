@@ -63,6 +63,7 @@ table 5900 "Service Header"
                             else
                                 ServLine.TestField("Shipment No.", '');
                         end;
+                        OnValidateCustomerNoOnBeforeModify(Rec, CurrFieldNo);
                         Modify(true);
 
                         IsHandled := false;
@@ -325,32 +326,11 @@ table 5900 "Service Header"
                             "Tax Area Code" := Cust."Tax Area Code";
                         end;
                         ShipToAddr.Get("Customer No.", "Ship-to Code");
-                        SetShipToAddress(
-                          ShipToAddr.Name, ShipToAddr."Name 2", ShipToAddr.Address, ShipToAddr."Address 2",
-                          ShipToAddr.City, ShipToAddr."Post Code", ShipToAddr.County, ShipToAddr."Country/Region Code");
-                        "Ship-to Contact" := ShipToAddr.Contact;
-                        "Ship-to Phone" := ShipToAddr."Phone No.";
-                        if ShipToAddr."Location Code" <> '' then
-                            "Location Code" := ShipToAddr."Location Code";
-                        "Ship-to Fax No." := ShipToAddr."Fax No.";
-                        "Ship-to E-Mail" := ShipToAddr."E-Mail";
-                        if ShipToAddr."Tax Area Code" <> '' then
-                            "Tax Area Code" := ShipToAddr."Tax Area Code";
-                        "Tax Liable" := ShipToAddr."Tax Liable";
+                        SetShipToCustomerAddressFieldsFromShipToAddr(ShipToAddr);
                     end else
                         if "Customer No." <> '' then begin
                             GetCust("Customer No.");
-                            SetShipToAddress(
-                              Cust.Name, Cust."Name 2", Cust.Address, Cust."Address 2",
-                              Cust.City, Cust."Post Code", Cust.County, Cust."Country/Region Code");
-                            "Ship-to Contact" := Cust.Contact;
-                            "Ship-to Phone" := Cust."Phone No.";
-                            "Tax Area Code" := Cust."Tax Area Code";
-                            "Tax Liable" := Cust."Tax Liable";
-                            if Cust."Location Code" <> '' then
-                                "Location Code" := Cust."Location Code";
-                            "Ship-to Fax No." := Cust."Fax No.";
-                            "Ship-to E-Mail" := Cust."E-Mail";
+                            CopyShipToCustomerAddressFieldsFromCust(Cust);
                         end;
 
                 if (xRec."Customer No." = "Customer No.") and
@@ -515,7 +495,7 @@ table 5900 "Service Header"
                 if "Currency Code" <> '' then begin
                     UpdateCurrencyFactor;
                     if "Currency Factor" <> xRec."Currency Factor" then
-                        ConfirmUpdateCurrencyFactor;
+                        ConfirmCurrencyFactorUpdate();
                 end;
             end;
         }
@@ -660,7 +640,7 @@ table 5900 "Service Header"
                         if "Currency Code" <> '' then begin
                             UpdateCurrencyFactor;
                             if "Currency Factor" <> xRec."Currency Factor" then
-                                ConfirmUpdateCurrencyFactor;
+                                ConfirmCurrencyFactorUpdate();
                         end;
             end;
         }
@@ -816,7 +796,7 @@ table 5900 "Service Header"
         }
         field(46; Comment; Boolean)
         {
-            CalcFormula = Exist ("Service Comment Line" WHERE("Table Name" = CONST("Service Header"),
+            CalcFormula = Exist("Service Comment Line" WHERE("Table Name" = CONST("Service Header"),
                                                               "Table Subtype" = FIELD("Document Type"),
                                                               "No." = FIELD("No."),
                                                               Type = CONST(General)));
@@ -845,7 +825,7 @@ table 5900 "Service Header"
                 ApplyCustEntries: Page "Apply Customer Entries";
             begin
                 TestField("Bal. Account No.", '');
-                CustLedgEntry.SetApplyToFilters("Bill-to Customer No.", "Applies-to Doc. Type", "Applies-to Doc. No.", 0);
+                CustLedgEntry.SetApplyToFilters("Bill-to Customer No.", "Applies-to Doc. Type".AsInteger(), "Applies-to Doc. No.", 0);
 
                 ApplyCustEntries.SetService(Rec, CustLedgEntry, ServHeader.FieldNo("Applies-to Doc. No."));
                 ApplyCustEntries.SetTableView(CustLedgEntry);
@@ -1702,16 +1682,16 @@ table 5900 "Service Header"
                 WhseValidateSourceHeader: Codeunit "Whse. Validate Source Header";
             begin
                 TestField("Release Status", "Release Status"::Open);
-                if InventoryPickConflict("Document Type", "No.", "Shipping Advice") then
+                if WhsePickConflict("Document Type", "No.", "Shipping Advice") then
                     Error(Text064, FieldCaption("Shipping Advice"), Format("Shipping Advice"), TableCaption);
-                if WhseShpmntConflict("Document Type", "No.", "Shipping Advice") then
+                if WhseShipmentConflict("Document Type", "No.", "Shipping Advice") then
                     Error(Text065, FieldCaption("Shipping Advice"), Format("Shipping Advice"), TableCaption);
                 WhseValidateSourceHeader.ServiceHeaderVerifyChange(Rec, xRec);
             end;
         }
         field(5752; "Completely Shipped"; Boolean)
         {
-            CalcFormula = Min ("Service Line"."Completely Shipped" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Min("Service Line"."Completely Shipped" WHERE("Document Type" = FIELD("Document Type"),
                                                                          "Document No." = FIELD("No."),
                                                                          Type = FILTER(<> " "),
                                                                          "Location Code" = FIELD("Location Filter")));
@@ -1801,7 +1781,7 @@ table 5900 "Service Header"
         }
         field(5911; "Allocated Hours"; Decimal)
         {
-            CalcFormula = Sum ("Service Order Allocation"."Allocated Hours" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Service Order Allocation"."Allocated Hours" WHERE("Document Type" = FIELD("Document Type"),
                                                                                   "Document No." = FIELD("No."),
                                                                                   "Allocation Date" = FIELD("Date Filter"),
                                                                                   "Resource No." = FIELD("Resource Filter"),
@@ -1840,7 +1820,7 @@ table 5900 "Service Header"
         }
         field(5921; "No. of Unallocated Items"; Integer)
         {
-            CalcFormula = Count ("Service Item Line" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Count("Service Item Line" WHERE("Document Type" = FIELD("Document Type"),
                                                            "Document No." = FIELD("No."),
                                                            "No. of Active/Finished Allocs" = CONST(0)));
             Caption = 'No. of Unallocated Items';
@@ -2075,14 +2055,14 @@ table 5900 "Service Header"
         }
         field(5933; "Contract Serv. Hours Exist"; Boolean)
         {
-            CalcFormula = Exist ("Service Hour" WHERE("Service Contract No." = FIELD("Contract No.")));
+            CalcFormula = Exist("Service Hour" WHERE("Service Contract No." = FIELD("Contract No.")));
             Caption = 'Contract Serv. Hours Exist';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5934; "Reallocation Needed"; Boolean)
         {
-            CalcFormula = Exist ("Service Order Allocation" WHERE(Status = CONST("Reallocation Needed"),
+            CalcFormula = Exist("Service Order Allocation" WHERE(Status = CONST("Reallocation Needed"),
                                                                   "Resource No." = FIELD("Resource Filter"),
                                                                   "Document Type" = FIELD("Document Type"),
                                                                   "Document No." = FIELD("No."),
@@ -2121,7 +2101,7 @@ table 5900 "Service Header"
         }
         field(5939; "No. of Allocations"; Integer)
         {
-            CalcFormula = Count ("Service Order Allocation" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Count("Service Order Allocation" WHERE("Document Type" = FIELD("Document Type"),
                                                                   "Document No." = FIELD("No."),
                                                                   "Resource No." = FIELD("Resource Filter"),
                                                                   "Resource Group No." = FIELD("Resource Group Filter"),
@@ -2291,7 +2271,13 @@ table 5900 "Service Header"
             trigger OnValidate()
             var
                 ShipToAddr: Record "Ship-to Address";
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateServiceZoneCode(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if ShipToAddr.Get("Customer No.", "Ship-to Code") then
                     "Service Zone Code" := ShipToAddr."Service Zone Code"
                 else
@@ -2400,9 +2386,9 @@ table 5900 "Service Header"
         ServLine.Reset();
         ServLine.LockTable();
 
-        ReservMgt.DeleteDocumentReservation(DATABASE::"Service Line", "Document Type", "No.", HideValidationDialog);
+        ReservMgt.DeleteDocumentReservation(DATABASE::"Service Line", "Document Type".AsInteger(), "No.", HideValidationDialog);
 
-        WhseRequest.DeleteRequest(DATABASE::"Service Line", "Document Type", "No.");
+        WhseRequest.DeleteRequest(DATABASE::"Service Line", "Document Type".AsInteger(), "No.");
 
         ServLine.SetRange("Document Type", "Document Type");
         ServLine.SetRange("Document No.", "No.");
@@ -2446,7 +2432,7 @@ table 5900 "Service Header"
             repeat
                 if ServItemLine."Loaner No." <> '' then begin
                     Loaner.Get(ServItemLine."Loaner No.");
-                    LoanerEntry.SetRange("Document Type", "Document Type" + 1);
+                    LoanerEntry.SetRange("Document Type", LoanerEntry.GetDocTypeFromServDocType("Document Type"));
                     LoanerEntry.SetRange("Document No.", "No.");
                     LoanerEntry.SetRange("Loaner No.", ServItemLine."Loaner No.");
                     LoanerEntry.SetRange(Lent, true);
@@ -2647,7 +2633,13 @@ table 5900 "Service Header"
         TableID: array[10] of Integer;
         ContractDimensionSetID: Integer;
         OldDimSetID: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateDim(Rec, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
         SourceCodeSetup.Get();
 
         TableID[1] := Type1;
@@ -2700,8 +2692,10 @@ table 5900 "Service Header"
 
         if NewParentDimSetID = OldParentDimSetID then
             exit;
-        if not (HideValidationDialog or ConfirmManagement.GetResponseOrDefault(Text061, true)) then
-            exit;
+
+        if not HideValidationDialog and GuiAllowed then
+            if not ConfirmManagement.GetResponseOrDefault(Text061, true) then
+                exit;
 
         ServLine.Reset();
         ServLine.SetRange("Document Type", "Document Type");
@@ -2709,6 +2703,7 @@ table 5900 "Service Header"
         ServLine.LockTable();
         if ServLine.Find('-') then
             repeat
+                OnUpdateAllLineDimOnBeforeGetServLineNewDimSetID(ServLine, NewParentDimSetID, OldParentDimSetID);
                 NewDimSetID := DimMgt.GetDeltaDimSetID(ServLine."Dimension Set ID", NewParentDimSetID, OldParentDimSetID);
                 if ServLine."Dimension Set ID" <> NewDimSetID then begin
                     ServLine."Dimension Set ID" := NewDimSetID;
@@ -2724,6 +2719,7 @@ table 5900 "Service Header"
         ServItemLine.LockTable();
         if ServItemLine.Find('-') then
             repeat
+                OnUpdateAllLineDimOnBeforeGetServItemLineNewDimSetID(ServItemLine, NewParentDimSetID, OldParentDimSetID);
                 NewDimSetID := DimMgt.GetDeltaDimSetID(ServItemLine."Dimension Set ID", NewParentDimSetID, OldParentDimSetID);
                 if ServItemLine."Dimension Set ID" <> NewDimSetID then begin
                     ServItemLine."Dimension Set ID" := NewDimSetID;
@@ -2781,78 +2777,86 @@ table 5900 "Service Header"
         TempServLine: Record "Service Line" temporary;
         ServDocReg: Record "Service Document Register";
         TempServDocReg: Record "Service Document Register" temporary;
+        ServiceCommentLine: Record "Service Comment Line";
         TempServiceCommentLine: Record "Service Comment Line" temporary;
-        ConfirmManagement: Codeunit "Confirm Management";
         ExtendedTextAdded: Boolean;
         IsHandled: Boolean;
     begin
-        if ServLineExists() then begin
-            if HideValidationDialog then
-                Confirmed := true
-            else
-                Confirmed :=
-                  ConfirmManagement.GetResponseOrDefault(StrSubstNo(Text012, ChangedFieldName), true);
+        if not ServLineExists() then
+            exit;
 
-            if Confirmed then begin
-                ServLine.LockTable();
-                ReservEntry.LockTable();
-                Modify();
+        IsHandled := false;
+        OnBeforeRecreateServLines(Rec, xRec, ChangedFieldName, IsHandled);
+        if IsHandled then
+            exit;
 
-                IsHandled := false;
-                OnRecreateServLinesOnBeforeUpdateLines(Rec, IsHandled);
-                if IsHandled then
-                    exit;
+        Confirmed := ConfirmRecreateServLines(ChangedFieldName);
 
-                ServLine.Reset();
-                ServLine.SetRange("Document Type", "Document Type");
-                ServLine.SetRange("Document No.", "No.");
-                if ServLine.Find('-') then begin
-                    repeat
-                        ServLine.TestField("Quantity Shipped", 0);
-                        ServLine.TestField("Quantity Invoiced", 0);
-                        ServLine.TestField("Shipment No.", '');
-                        TempServLine := ServLine;
-                        if ServLine.Nonstock then begin
-                            ServLine.Nonstock := false;
-                            ServLine.Modify();
-                        end;
-                        TempServLine.Insert();
-                        CopyReservEntryToTemp(ServLine);
-                    until ServLine.Next() = 0;
+        if Confirmed then begin
+            ServLine.LockTable();
+            ReservEntry.LockTable();
+            Modify();
 
-                    if "Location Code" <> xRec."Location Code" then
-                        if not TempReservEntry.IsEmpty then
-                            Error(Text047, FieldCaption("Location Code"));
+            IsHandled := false;
+            OnRecreateServLinesOnBeforeUpdateLines(Rec, IsHandled);
+            if IsHandled then
+                exit;
 
-                    if "Document Type" = "Document Type"::Invoice then begin
-                        ServDocReg.SetCurrentKey("Destination Document Type", "Destination Document No.");
-                        ServDocReg.SetRange("Destination Document Type", ServDocReg."Destination Document Type"::Invoice);
-                        ServDocReg.SetRange("Destination Document No.", TempServLine."Document No.");
-                        if ServDocReg.Find('-') then
-                            repeat
-                                TempServDocReg := ServDocReg;
-                                TempServDocReg.Insert();
-                            until ServDocReg.Next() = 0;
+            ServLine.Reset();
+            ServLine.SetRange("Document Type", "Document Type");
+            ServLine.SetRange("Document No.", "No.");
+            OnRecreateServLinesOnAfterServLineSetFilters(ServLine);
+            if ServLine.Find('-') then begin
+                repeat
+                    ServLine.TestField("Quantity Shipped", 0);
+                    ServLine.TestField("Quantity Invoiced", 0);
+                    ServLine.TestField("Shipment No.", '');
+                    TempServLine := ServLine;
+                    if ServLine.Nonstock then begin
+                        ServLine.Nonstock := false;
+                        ServLine.Modify();
                     end;
-                    StoreServiceCommentLineToTemp(TempServiceCommentLine);
+                    TempServLine.Insert();
+                    CopyReservEntryToTemp(ServLine);
+                until ServLine.Next() = 0;
+
+                if "Location Code" <> xRec."Location Code" then
+                    if not TempReservEntry.IsEmpty then
+                        Error(Text047, FieldCaption("Location Code"));
+
+                if "Document Type" = "Document Type"::Invoice then begin
+                    ServDocReg.SetCurrentKey("Destination Document Type", "Destination Document No.");
+                    ServDocReg.SetRange("Destination Document Type", ServDocReg."Destination Document Type"::Invoice);
+                    ServDocReg.SetRange("Destination Document No.", TempServLine."Document No.");
+                    if ServDocReg.Find('-') then
+                        repeat
+                            TempServDocReg := ServDocReg;
+                            TempServDocReg.Insert();
+                        until ServDocReg.Next() = 0;
+                end;
+                StoreServiceCommentLineToTemp(TempServiceCommentLine);
+                ServiceCommentLine.DeleteComments(ServiceCommentLine."Table Name"::"Service Header".AsInteger(), "Document Type".AsInteger(), "No.");
+                IsHandled := false;
+                OnRecreateServLinesOnBeforeServLineDeleteAll(Rec, ServLine, CurrFieldNo, IsHandled);
+                if not IsHandled then
                     ServLine.DeleteAll(true);
 
-                    if "Document Type" = "Document Type"::Invoice then begin
-                        if TempServDocReg.Find('-') then
-                            repeat
-                                ServDocReg := TempServDocReg;
-                                ServDocReg.Insert();
-                            until TempServDocReg.Next() = 0;
-                    end;
-
-                    CreateServiceLines(TempServLine, ExtendedTextAdded);
-                    RestoreServiceCommentLineFromTemp(TempServiceCommentLine);
-                    TempServLine.SetRange(Type);
-                    TempServLine.DeleteAll();
+                if "Document Type" = "Document Type"::Invoice then begin
+                    if TempServDocReg.Find('-') then
+                        repeat
+                            ServDocReg := TempServDocReg;
+                            ServDocReg.Insert();
+                        until TempServDocReg.Next() = 0;
                 end;
-            end else
-                Error('');
-        end;
+
+                CreateServiceLines(TempServLine, ExtendedTextAdded);
+                RestoreServiceCommentLineFromTemp(TempServiceCommentLine);
+                TempServLine.SetRange(Type);
+                TempServLine.DeleteAll();
+                OnRecreateServLinesOnAfterTempServLineDeleteAll(Rec);
+            end;
+        end else
+            Error('');
     end;
 
     local procedure StoreServiceCommentLineToTemp(var TempServiceCommentLine: Record "Service Comment Line" temporary)
@@ -2883,7 +2887,7 @@ table 5900 "Service Header"
             until TempServiceCommentLine.Next() = 0;
     end;
 
-    local procedure ConfirmUpdateCurrencyFactor()
+    local procedure ConfirmCurrencyFactorUpdate()
     var
         ConfirmManagement: Codeunit "Confirm Management";
     begin
@@ -2999,6 +3003,8 @@ table 5900 "Service Header"
     end;
 
     procedure TestMandatoryFields(var PassedServLine: Record "Service Line")
+    var
+        IsHandled: Boolean;
     begin
         OnBeforeTestMandatoryFields(Rec, PassedServLine);
 
@@ -3008,6 +3014,11 @@ table 5900 "Service Header"
         ServLine.Reset();
         ServLine.SetRange("Document Type", "Document Type");
         ServLine.SetRange("Document No.", "No.");
+
+        IsHandled := false;
+        OnTestMandatoryFieldsOnBeforePassedServLineFind(Rec, ServLine, PassedServLine, IsHandled);
+        if IsHandled then
+            exit;
 
         if PassedServLine.Find('-') then
             repeat
@@ -3309,7 +3320,13 @@ table 5900 "Service Header"
         ContBusinessRelation: Record "Contact Business Relation";
         Cust: Record Customer;
         Cont: Record Contact;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateCust(ContactNo, IsHandled);
+        if IsHandled then
+            exit;
+
         if Cont.Get(ContactNo) then begin
             "Contact No." := Cont."No.";
             "Phone No." := Cont."Phone No.";
@@ -3606,7 +3623,7 @@ table 5900 "Service Header"
     begin
         ReservEntry.Reset();
         ReservEntry.SetSourceFilter(
-          DATABASE::"Service Line", OldServLine."Document Type", OldServLine."Document No.", OldServLine."Line No.", false);
+          DATABASE::"Service Line", OldServLine."Document Type".AsInteger(), OldServLine."Document No.", OldServLine."Line No.", false);
         if ReservEntry.FindSet then
             repeat
                 TempReservEntry := ReservEntry;
@@ -3619,7 +3636,7 @@ table 5900 "Service Header"
     begin
         TempReservEntry.Reset();
         TempReservEntry.SetSourceFilter(
-          DATABASE::"Service Line", OldServLine."Document Type", OldServLine."Document No.", OldServLine."Line No.", false);
+          DATABASE::"Service Line", OldServLine."Document Type".AsInteger(), OldServLine."Document No.", OldServLine."Line No.", false);
         if TempReservEntry.FindSet then
             repeat
                 ReservEntry := TempReservEntry;
@@ -3753,7 +3770,62 @@ table 5900 "Service Header"
         end;
     end;
 
+    procedure SetShipToCustomerAddressFieldsFromShipToAddr(ShipToAddr: Record "Ship-to Address")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCopyShipToCustomerAddressFieldsFromShipToAddr(Rec, ShipToAddr, IsHandled);
+        if IsHandled then
+            exit;
+
+        SetShipToAddress(
+          ShipToAddr.Name, ShipToAddr."Name 2", ShipToAddr.Address, ShipToAddr."Address 2",
+          ShipToAddr.City, ShipToAddr."Post Code", ShipToAddr.County, ShipToAddr."Country/Region Code");
+        "Ship-to Contact" := ShipToAddr.Contact;
+        "Ship-to Phone" := ShipToAddr."Phone No.";
+        if ShipToAddr."Location Code" <> '' then
+            "Location Code" := ShipToAddr."Location Code";
+        "Ship-to Fax No." := ShipToAddr."Fax No.";
+        "Ship-to E-Mail" := ShipToAddr."E-Mail";
+        if ShipToAddr."Tax Area Code" <> '' then
+            "Tax Area Code" := ShipToAddr."Tax Area Code";
+        "Tax Liable" := ShipToAddr."Tax Liable";
+
+        OnAfterCopyShipToCustomerAddressFieldsFromShipToAddr(Rec, ShipToAddr);
+    end;
+
+
+    local procedure CopyShipToCustomerAddressFieldsFromCust(var SellToCustomer: Record Customer)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCopyShipToCustomerAddressFieldsFromCustomer(Rec, SellToCustomer, IsHandled);
+        if IsHandled then
+            exit;
+
+        SetShipToAddress(
+          Cust.Name, Cust."Name 2", Cust.Address, Cust."Address 2",
+          Cust.City, Cust."Post Code", Cust.County, Cust."Country/Region Code");
+        "Ship-to Contact" := Cust.Contact;
+        "Ship-to Phone" := Cust."Phone No.";
+        "Tax Area Code" := Cust."Tax Area Code";
+        "Tax Liable" := Cust."Tax Liable";
+        if Cust."Location Code" <> '' then
+            "Location Code" := Cust."Location Code";
+        "Ship-to Fax No." := Cust."Fax No.";
+        "Ship-to E-Mail" := Cust."E-Mail";
+
+        OnAfterCopyShipToCustomerAddressFieldsFromCustomer(Rec, SellToCustomer);
+    end;
+
     procedure InventoryPickConflict(DocType: Option Quote,"Order",Invoice,"Credit Memo"; DocNo: Code[20]; ShippingAdvice: Option Partial,Complete): Boolean
+    begin
+        exit(WhsePickConflict("Service Document Type".FromInteger(DocType), DocNo, "Sales Header Shipping Advice".FromInteger(ShippingAdvice)));
+    end;
+
+    procedure WhsePickConflict(DocType: Enum "Service Document Type"; DocNo: Code[20]; ShippingAdvice: Enum "Sales Header Shipping Advice"): Boolean
     var
         WarehouseActivityLine: Record "Warehouse Activity Line";
         ServiceLine: Record "Service Line";
@@ -3780,6 +3852,11 @@ table 5900 "Service Header"
     end;
 
     procedure WhseShpmntConflict(DocType: Option Quote,"Order",Invoice,"Credit Memo"; DocNo: Code[20]; ShippingAdvice: Option Partial,Complete): Boolean
+    begin
+        exit(WhseShipmentConflict("Service Document Type".FromInteger(DocType), DocNo, "Sales Header Shipping Advice".FromInteger(ShippingAdvice)));
+    end;
+
+    procedure WhseShipmentConflict(DocType: Enum "Service Document Type"; DocNo: Code[20]; ShippingAdvice: Enum "Sales Header Shipping Advice"): Boolean
     var
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
     begin
@@ -4107,6 +4184,8 @@ table 5900 "Service Header"
 
     local procedure SetSalespersonCode(SalesPersonCodeToCheck: Code[20]; var SalesPersonCodeToAssign: Code[20])
     begin
+        OnBeforeSetSalespersonCode();
+
         if SalesPersonCodeToCheck <> '' then
             if Salesperson.Get(SalesPersonCodeToCheck) then
                 if Salesperson.VerifySalesPersonPurchaserPrivacyBlocked(Salesperson) then
@@ -4122,6 +4201,11 @@ table 5900 "Service Header"
         Modify;
     end;
 
+    procedure GetHideValidationDialog(): Boolean
+    begin
+        exit(HideValidationDialog);
+    end;
+
     procedure GetFullDocTypeTxt() FullDocTypeTxt: Text
     var
         IsHandled: Boolean;
@@ -4131,7 +4215,7 @@ table 5900 "Service Header"
         if IsHandled then
             exit;
 
-        FullDocTypeTxt := SelectStr("Document Type" + 1, FullServiceTypesTxt);
+        FullDocTypeTxt := SelectStr("Document Type".AsInteger() + 1, FullServiceTypesTxt);
     end;
 
     local procedure ConfirmRecalculatePrice() Result: Boolean
@@ -4147,6 +4231,22 @@ table 5900 "Service Header"
         Result := ConfirmManagement.GetResponseOrDefault(StrSubstNo(Text055, FieldCaption("Prices Including VAT"), ServLine.FieldCaption("Unit Price")), true);
     end;
 
+    local procedure ConfirmRecreateServLines(ChangedFieldName: Text[100]) Result: Boolean
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeConfirmRecreateServLines(Rec, xRec, ChangedFieldName, HideValidationDialog, Result, IsHandled);
+        if IsHandled then
+            exit;
+
+        if HideValidationDialog then
+            Result := true
+        else
+            Result := ConfirmManagement.GetResponseOrDefault(StrSubstNo(Text012, ChangedFieldName), true);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetFullDocTypeTxt(var ServiceHeader: Record "Service Header"; var FullDocTypeTxt: Text; var IsHandled: Boolean)
     begin
@@ -4159,6 +4259,16 @@ table 5900 "Service Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyBillToCustomerFields(var ServiceHeader: Record "Service Header"; Customer: Record Customer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyShipToCustomerAddressFieldsFromCustomer(var ServiceHeader: Record "Service Header"; SellToCustomer: Record Customer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyShipToCustomerAddressFieldsFromShipToAddr(var ServiceHeader: Record "Service Header"; ShipToAddress: Record "Ship-to Address")
     begin
     end;
 
@@ -4213,6 +4323,21 @@ table 5900 "Service Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyShipToCustomerAddressFieldsFromCustomer(var ServiceHeader: Record "Service Header"; Customer: Record Customer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyShipToCustomerAddressFieldsFromShipToAddr(var ServiceHeader: Record "Service Header"; ShipToAddress: Record "Ship-to Address"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateDim(var ServiceHeader: Record "Service Header"; CallingFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeGetNoSeries(var ServiceHeader: Record "Service Header"; var NoSeriesCode: Code[20]; var IsHandled: Boolean)
     begin
     end;
@@ -4243,12 +4368,22 @@ table 5900 "Service Header"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateServiceZoneCode(var ServiceHeader: Record "Service Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateShortcutDimCode(var ServiceHeader: Record "Service Header"; var xServiceHeader: Record "Service Header"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateAllLineDim(var ServiceHeader: Record "Service Header"; NewParentDimSetID: Integer; OldParentDimSetID: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeUpdateCust(ContactNo: Code[20]; var IsHandled: Boolean)
     begin
     end;
 
@@ -4264,6 +4399,11 @@ table 5900 "Service Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateCustomerNoOnBeforeDeleteLines(var ServiceHeader: Record "Service Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateCustomerNoOnBeforeModify(var ServiceHeader: Record "Service Header"; CallingFieldNo: Integer)
     begin
     end;
 
@@ -4284,6 +4424,51 @@ table 5900 "Service Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeConfirmRecalculatePrice(ServiceHeader: Record "Service Header"; var HideValidationDialog: Boolean; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetSalespersonCode()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRecreateServLines(var ServiceHeader: Record "Service Header"; xServiceHeader: Record "Service Header"; ChangedFieldName: Text[100]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeConfirmRecreateServLines(var ServiceHeader: Record "Service Header"; xServiceHeader: Record "Service Header"; ChangedFieldName: Text[100]; var HideValidationDialog: Boolean; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateAllLineDimOnBeforeGetServLineNewDimSetID(var ServLine: Record "Service Line"; NewParentDimSetID: Integer; OldParentDimSetID: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnUpdateAllLineDimOnBeforeGetServItemLineNewDimSetID(var ServItemLine: Record "Service Item Line"; NewParentDimSetID: Integer; OldParentDimSetID: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRecreateServLinesOnAfterServLineSetFilters(var ServLine: Record "Service Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRecreateServLinesOnBeforeServLineDeleteAll(var ServiceHeader: Record "Service Header"; var ServLine: Record "Service Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRecreateServLinesOnAfterTempServLineDeleteAll(ServiceHeader: Record "Service Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnTestMandatoryFieldsOnBeforePassedServLineFind(ServiceHeader: Record "Service Header"; var ServiceLine: Record "Service Line"; var PassedServiceLine: Record "Service Line"; var IsHandled: Boolean)
     begin
     end;
 }

@@ -182,7 +182,9 @@ page 5353 "CRM Sales Order List"
                         if IsEmpty then
                             exit;
 
+                        Session.LogMessage('0000DFA', StrSubstNo(StartingToCreateSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), Rec.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
                         if CRMSalesOrderToSalesOrder.CreateInNAV(Rec, SalesHeader) then begin
+                            Session.LogMessage('0000DFB', StrSubstNo(CommittingAfterCreateSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), Rec.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
                             Commit();
                             PAGE.RunModal(PAGE::"Sales Order", SalesHeader);
                         end;
@@ -210,7 +212,11 @@ page 5353 "CRM Sales Order List"
     end;
 
     var
+        CRMProductName: Codeunit "CRM Product Name";
         CRMIntegrationEnabled: Boolean;
         HasRecords: Boolean;
+        CrmTelemetryCategoryTok: Label 'AL CRM Integration', Locked = true;
+        StartingToCreateSalesOrderTelemetryMsg: Label 'Starting to create sales order from %1 order %2 via a page action.', Locked = true;
+        CommittingAfterCreateSalesOrderTelemetryMsg: Label 'Committing after processing %1 order %2 via a page action.', Locked = true;
 }
 

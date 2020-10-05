@@ -364,11 +364,9 @@ table 1226 "Payment Export Data"
         {
             Caption = 'SEPA DD Mandate Signed Date';
         }
-        field(124; "SEPA Partner Type"; Option)
+        field(124; "SEPA Partner Type"; Enum "Partner Type")
         {
             Caption = 'SEPA Partner Type';
-            OptionCaption = ' ,Company,Person';
-            OptionMembers = " ",Company,Person;
 
             trigger OnValidate()
             begin
@@ -599,6 +597,8 @@ table 1226 "Payment Export Data"
         "Recipient Bank Acc. No." := CopyStr(VendorBankAccount.GetBankAccountNo, 1, MaxStrLen("Recipient Bank Acc. No."));
         "Recipient Bank Clearing Std." := VendorBankAccount."Bank Clearing Standard";
         "Recipient Bank Clearing Code" := VendorBankAccount."Bank Clearing Code";
+
+        OnAfterSetVendorAsRecipient(Rec, Vendor, VendorBankAccount);
     end;
 
     procedure SetEmployeeAsRecipient(var Employee: Record Employee)
@@ -614,6 +614,7 @@ table 1226 "Payment Export Data"
             Error(EmployeeMustHaveBankAccountNoErr, Employee.FullName);
         "Recipient Bank Acc. No." := CopyStr(Employee.GetBankAccountNo, 1, MaxStrLen("Recipient Bank Acc. No."));
         "Recipient Bank BIC" := Employee."SWIFT Code";
+        OnAfterSetEmployeeAsRecipient(Employee);
     end;
 
     procedure SetBankAsSenderBank(BankAccount: Record "Bank Account")
@@ -628,6 +629,7 @@ table 1226 "Payment Export Data"
         "Sender Bank BIC" := BankAccount."SWIFT Code";
         "Sender Bank Clearing Std." := BankAccount."Bank Clearing Standard";
         "Sender Bank Clearing Code" := BankAccount."Bank Clearing Code";
+        OnAfterSetBankAsSenderBank(BankAccount);
     end;
 
     procedure SetCreditorIdentifier(BankAccount: Record "Bank Account")
@@ -661,8 +663,23 @@ table 1226 "Payment Export Data"
         exit(Format(FieldRef.Value) = BlankValue);
     end;
 
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterSetBankAsSenderBank(BankAccount: Record "Bank Account")
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetCustomerAsRecipient(var PaymentExportData: Record "Payment Export Data"; var Customer: Record Customer; var CustomerBankAccount: Record "Customer Bank Account");
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterSetEmployeeAsRecipient(Employee: Record Employee)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetVendorAsRecipient(var PaymentExportData: Record "Payment Export Data"; var Vendor: Record Vendor; var VendorBankAccount: Record "Vendor Bank Account");
     begin
     end;
 }

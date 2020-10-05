@@ -40,12 +40,14 @@ codeunit 550 "VAT Rate Change Conversion"
         GenProductPostingGroup: Record "Gen. Product Posting Group";
         TempGenProductPostingGroup: Record "Gen. Product Posting Group" temporary;
     begin
+        OnBeforeConvert(VATRateChangeSetup);
+
         VATRateChangeSetup.TestField("VAT Rate Change Tool Completed", false);
         if VATRateChangeConversion.IsEmpty then
             Error(Text0015);
         if not AreTablesSelected then
             Error(Text0016);
-        TestVATPostingSetup;
+        TestVATPostingSetup();
         ProgressWindow.Open(Text0001 + Text0002);
         with VATRateChangeSetup do begin
             ProgressWindow.Update;
@@ -59,9 +61,9 @@ codeunit 550 "VAT Rate Change Conversion"
                     TempGenProductPostingGroup.Insert();
                     GenProductPostingGroup."Auto Insert Default" := false;
                     GenProductPostingGroup.Modify();
-                until GenProductPostingGroup.Next = 0;
+                until GenProductPostingGroup.Next() = 0;
             UpdateItem();
-            UpdateRessouce();
+            UpdateResource();
             UpdateGLAccount();
             UpdateServPriceAdjDetail();
             UpdatePurchase();
@@ -69,14 +71,17 @@ codeunit 550 "VAT Rate Change Conversion"
             UpdateService();
             UpdateTables();
 
+            OnBeforeFinishConvert(VATRateChangeSetup);
+
             GenProductPostingGroup.DeleteAll;
             if TempGenProductPostingGroup.Find('-') then
                 repeat
                     GenProductPostingGroup := TempGenProductPostingGroup;
                     GenProductPostingGroup.Insert();
                     TempGenProductPostingGroup.Delete();
-                until TempGenProductPostingGroup.Next = 0;
+                until TempGenProductPostingGroup.Next() = 0;
         end;
+
         ProgressWindow.Close;
 
         if VATRateChangeSetup."Perform Conversion" then begin
@@ -87,8 +92,10 @@ codeunit 550 "VAT Rate Change Conversion"
                 repeat
                     VATRateChangeConversion."Converted Date" := WorkDate;
                     VATRateChangeConversion.Modify();
-                until VATRateChangeConversion.Next = 0;
+                until VATRateChangeConversion.Next() = 0;
         end;
+
+        OnAfterConvert(VATRateChangeSetup);
     end;
 
     local procedure UpdateTables()
@@ -97,6 +104,8 @@ codeunit 550 "VAT Rate Change Conversion"
             UpdateTable(
               DATABASE::"Item Template",
               ConvertVATProdPostGrp("Update Item Templates"), ConvertGenProdPostGrp("Update Item Templates"));
+            UpdateConfigTemplateLine(
+              DATABASE::Item, ConvertVATProdPostGrp("Update Item Templates"), ConvertGenProdPostGrp("Update Item Templates"));
             UpdateTable(
               DATABASE::"Item Charge",
               ConvertVATProdPostGrp("Update Item Charges"), ConvertGenProdPostGrp("Update Item Charges"));
@@ -161,16 +170,23 @@ codeunit 550 "VAT Rate Change Conversion"
                               VATRateChangeConversion."To Code");
                         if VATPostingSetupOld."VAT Identifier" <> '' then
                             VATPostingSetupNew.TestField("VAT Identifier")
-                    until VATPostingSetupOld.Next = 0;
-            until VATRateChangeConversion.Next = 0;
+                    until VATPostingSetupOld.Next() = 0;
+            until VATRateChangeConversion.Next() = 0;
     end;
 
     local procedure UpdateItem()
     var
         Item: Record Item;
         RecRef: RecordRef;
+        IsHandled: Boolean;
     begin
         ProgressWindow.Update(1, Item.TableCaption);
+
+        IsHandled := false;
+        OnBeforeUpdateItem(Item, VATRateChangeSetup, IsHandled);
+        if IsHandled then
+            exit;
+
         with VATRateChangeSetup do
             if "Item Filter" = '' then
                 UpdateTable(DATABASE::Item, ConvertVATProdPostGrp("Update Items"), ConvertGenProdPostGrp("Update Items"))
@@ -180,7 +196,7 @@ codeunit 550 "VAT Rate Change Conversion"
                     repeat
                         RecRef.GetTable(Item);
                         UpdateRec(RecRef, ConvertVATProdPostGrp("Update Items"), ConvertGenProdPostGrp("Update Items"));
-                    until Item.Next = 0;
+                    until Item.Next() = 0;
             end;
     end;
 
@@ -188,8 +204,15 @@ codeunit 550 "VAT Rate Change Conversion"
     var
         GLAccount: Record "G/L Account";
         RecRef: RecordRef;
+        IsHandled: Boolean;
     begin
         ProgressWindow.Update(1, GLAccount.TableCaption);
+
+        IsHandled := false;
+        OnBeforeUpdateGLAccount(GLAccount, VATRateChangeSetup, IsHandled);
+        if IsHandled then
+            exit;
+
         with VATRateChangeSetup do
             if "Account Filter" = '' then
                 UpdateTable(DATABASE::"G/L Account", ConvertVATProdPostGrp("Update G/L Accounts"), ConvertGenProdPostGrp("Update G/L Accounts"))
@@ -199,15 +222,21 @@ codeunit 550 "VAT Rate Change Conversion"
                     repeat
                         RecRef.GetTable(GLAccount);
                         UpdateRec(RecRef, ConvertVATProdPostGrp("Update G/L Accounts"), ConvertGenProdPostGrp("Update G/L Accounts"));
-                    until GLAccount.Next = 0;
+                    until GLAccount.Next() = 0;
             end;
     end;
 
-    local procedure UpdateRessouce()
+    local procedure UpdateResource()
     var
         Resource: Record Resource;
         RecRef: RecordRef;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateResource(Resource, VATRateChangeSetup, IsHandled);
+        if IsHandled then
+            exit;
+
         with VATRateChangeSetup do
             if "Resource Filter" = '' then
                 UpdateTable(DATABASE::Resource, ConvertVATProdPostGrp("Update Resources"), ConvertGenProdPostGrp("Update Resources"))
@@ -217,7 +246,7 @@ codeunit 550 "VAT Rate Change Conversion"
                     repeat
                         RecRef.GetTable(Resource);
                         UpdateRec(RecRef, ConvertVATProdPostGrp("Update Resources"), ConvertGenProdPostGrp("Update Resources"));
-                    until Resource.Next = 0;
+                    until Resource.Next() = 0;
             end;
     end;
 
@@ -243,6 +272,65 @@ codeunit 550 "VAT Rate Change Conversion"
         exit(false);
     end;
 
+    local procedure UpdateConfigTemplateLine(TableID: Integer; ConvertVATProdPostingGroup: Boolean; ConvertGenProdPostingGroup: Boolean)
+    var
+        ConfigTemplateHeader: Record "Config. Template Header";
+        ConfigTemplateLine: Record "Config. Template Line";
+        "Field": Record "Field";
+        VATRateChangeLogEntry: Record "VAT Rate Change Log Entry";
+        DefaultValue: Code[20];
+        i: Integer;
+    begin
+        if not ConvertVATProdPostingGroup and not ConvertGenProdPostingGroup then
+            exit;
+
+        ConfigTemplateHeader.SetRange("Table ID", TableID);
+        if not ConfigTemplateHeader.FindSet() then
+            exit;
+
+        ProgressWindow.Update(1, Format(ConfigTemplateHeader.TableCaption()));
+        ProgressWindow.Update(3, ConfigTemplateHeader.Count());
+        repeat
+            i := i + 1;
+            ProgressWindow.Update(2, i);
+            ConfigTemplateLine.SetRange("Data Template Code", ConfigTemplateHeader.Code);
+            ConfigTemplateLine.SetFilter("Default Value", '<>%1', '');
+            if ConfigTemplateLine.FindSet() then
+                repeat
+                    if Field.Get(ConfigTemplateHeader."Table ID", ConfigTemplateLine."Field ID") then begin
+                        DefaultValue := CopyStr(ConfigTemplateLine."Default Value", 1, MaxStrLen(DefaultValue));
+                        if DefaultValue = ConfigTemplateLine."Default Value" then
+                            case true of
+                                ConvertGenProdPostingGroup and (Field.RelationTableNo = DATABASE::"Gen. Product Posting Group"):
+                                    if VATRateChangeConversion.Get(VATRateChangeConversion.Type::"Gen. Prod. Posting Group", DefaultValue) then begin
+                                        InitVATRateChangeLogEntryFromConfigTemplateLine(VATRateChangeLogEntry, ConfigTemplateLine);
+                                        VATRateChangeLogEntry."Old Gen. Prod. Posting Group" := DefaultValue;
+                                        ConfigTemplateLine.Validate("Default Value", VATRateChangeConversion."To Code");
+                                        VATRateChangeLogEntry."New Gen. Prod. Posting Group" := VATRateChangeConversion."To Code";
+                                    end;
+                                ConvertVATProdPostingGroup and (Field.RelationTableNo = DATABASE::"VAT Product Posting Group"):
+                                    if VATRateChangeConversion.Get(VATRateChangeConversion.Type::"VAT Prod. Posting Group", DefaultValue) then begin
+                                        InitVATRateChangeLogEntryFromConfigTemplateLine(VATRateChangeLogEntry, ConfigTemplateLine);
+                                        VATRateChangeLogEntry."Old VAT Prod. Posting Group" := DefaultValue;
+                                        ConfigTemplateLine.Validate("Default Value", VATRateChangeConversion."To Code");
+                                        VATRateChangeLogEntry."New VAT Prod. Posting Group" := VATRateChangeConversion."To Code";
+                                    end;
+                            end;
+                    end;
+                    if (VATRateChangeLogEntry."New Gen. Prod. Posting Group" <> VATRateChangeLogEntry."Old Gen. Prod. Posting Group") or
+                       (VATRateChangeLogEntry."New VAT Prod. Posting Group" <> VATRateChangeLogEntry."Old VAT Prod. Posting Group")
+                    then begin
+                        if VATRateChangeSetup."Perform Conversion" then begin
+                            ConfigTemplateLine.Modify();
+                            VATRateChangeLogEntry.Converted := true;
+                        end;
+                        WriteLogEntry(VATRateChangeLogEntry);
+                        VATRateChangeLogEntry.Init();
+                    end;
+                until ConfigTemplateLine.Next() = 0;
+        until ConfigTemplateHeader.Next() = 0;
+    end;
+
     local procedure UpdateTable(TableID: Integer; ConvertVATProdPostingGroup: Boolean; ConvertGenProdPostingGroup: Boolean)
     var
         RecRef: RecordRef;
@@ -259,7 +347,7 @@ codeunit 550 "VAT Rate Change Conversion"
                 I := I + 1;
                 ProgressWindow.Update(2, I);
                 UpdateRec(RecRef, ConvertVATProdPostingGroup, ConvertGenProdPostingGroup);
-            until RecRef.Next = 0;
+            until RecRef.Next() = 0;
     end;
 
     local procedure UpdateRec(var RecRef: RecordRef; ConvertVATProdPostingGroup: Boolean; ConvertGenProdPostingGroup: Boolean)
@@ -347,11 +435,18 @@ codeunit 550 "VAT Rate Change Conversion"
         ConvertVATProdPostingGroup: Boolean;
         ConvertGenProdPostingGroup: Boolean;
         RoundingPrecision: Decimal;
+        IsHandled: Boolean;
+        IsModified: Boolean;
     begin
         ProgressWindow.Update(1, SalesHeader.TableCaption);
         ConvertVATProdPostingGroup := ConvertVATProdPostGrp(VATRateChangeSetup."Update Sales Documents");
         ConvertGenProdPostingGroup := ConvertGenProdPostGrp(VATRateChangeSetup."Update Sales Documents");
         if not ConvertVATProdPostingGroup and not ConvertGenProdPostingGroup then
+            exit;
+
+        IsHandled := false;
+        OnBeforeUpdateSales(VATRateChangeSetup, IsHandled);
+        if IsHandled then
             exit;
 
         SalesHeader.SetFilter(
@@ -378,7 +473,7 @@ codeunit 550 "VAT Rate Change Conversion"
                                      ConvertVATProdPostingGroup)
                                 then
                                     if (SalesLine."Shipment No." = '') and (SalesLine."Return Receipt No." = '') and
-                                       IncludeLine(SalesLine.Type, SalesLine."No.")
+                                       IncludeLine(SalesLine.Type.AsInteger(), SalesLine."No.")
                                     then
                                         if SalesLine.Quantity = SalesLine."Outstanding Quantity" then begin
                                             RecRef.GetTable(SalesLine);
@@ -390,14 +485,25 @@ codeunit 550 "VAT Rate Change Conversion"
                                               RecRef, ConvertVATProdPostGrp(VATRateChangeSetup."Update Sales Documents"),
                                               ConvertGenProdPostGrp(VATRateChangeSetup."Update Sales Documents"));
 
-                                            if SalesHeader."Prices Including VAT" and VATRateChangeSetup."Perform Conversion" then begin
-                                                RecRef.SetTable(SalesLine);
+                                            SalesLine.Find();
+                                            IsModified := false;
+                                            if SalesHeader."Prices Including VAT" and VATRateChangeSetup."Perform Conversion" and
+                                               (SalesLine."VAT %" <> SalesLineOld."VAT %") and
+                                               UpdateUnitPriceInclVAT(SalesLine.Type)
+                                            then begin
                                                 RoundingPrecision := GetRoundingPrecision(SalesHeader."Currency Code");
                                                 SalesLine.Validate(
                                                   "Unit Price",
                                                   Round(
-                                                    SalesLineOld."Unit Price" * (100 + SalesLine."VAT %") / (100 + SalesLineOld."VAT %"), RoundingPrecision))
+                                                    SalesLineOld."Unit Price" * (100 + SalesLine."VAT %") / (100 + SalesLineOld."VAT %"), RoundingPrecision));
+                                                IsModified := true;
                                             end;
+                                            if SalesLine."Prepayment %" <> 0 then begin
+                                                SalesLine.UpdatePrepmtSetupFields();
+                                                IsModified := true;
+                                            end;
+                                            if IsModified then
+                                                SalesLine.Modify(true);
                                         end else
                                             if VATRateChangeSetup."Perform Conversion" and (SalesLine."Outstanding Quantity" <> 0) then begin
                                                 NewVATProdPotingGroup := SalesLine."VAT Prod. Posting Group";
@@ -420,14 +526,14 @@ codeunit 550 "VAT Rate Change Conversion"
                                                   SalesLine."VAT Prod. Posting Group", SalesLine."VAT Prod. Posting Group");
                                                 WriteLogEntry(VATRateChangeLogEntry);
                                             end;
-                            until SalesLine.Next = 0;
+                            until SalesLine.Next() = 0;
                     end;
                     if SalesHeaderStatusChanged then begin
                         SalesHeader.Status := SalesHeader2.Status;
                         SalesHeader.Modify();
                     end;
                 end;
-            until SalesHeader.Next = 0;
+            until SalesHeader.Next() = 0;
     end;
 
     local procedure CanUpdateSales(SalesHeader: Record "Sales Header"; ConvertVATProdPostingGroup: Boolean; ConvertGenProdPostingGroup: Boolean): Boolean
@@ -450,7 +556,7 @@ codeunit 550 "VAT Rate Change Conversion"
                         if "Special Order" and ("Special Order Purchase No." <> '') then
                             DescriptionTxt := StrSubstNo(Text0005, "Line No.");
                         if ("Outstanding Quantity" <> Quantity) and
-                           WhseValidateSourceLine.WhseLinesExist(DATABASE::"Sales Line", "Document Type", "Document No.", "Line No.", 0, Quantity)
+                           WhseValidateSourceLine.WhseLinesExist(DATABASE::"Sales Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, Quantity)
                         then
                             DescriptionTxt := Text0006;
                         if ("Outstanding Quantity" <> Quantity) and (Type = Type::"Charge (Item)") then
@@ -460,7 +566,7 @@ codeunit 550 "VAT Rate Change Conversion"
                         if "Qty. to Assemble to Order" <> 0 then
                             DescriptionTxt := Text0018;
                     end;
-                until (Next = 0) or (DescriptionTxt <> '');
+                until (Next() = 0) or (DescriptionTxt <> '');
         end;
         if DescriptionTxt = '' then
             exit(true);
@@ -576,7 +682,7 @@ codeunit 550 "VAT Rate Change Conversion"
                 NewReservationEntry := OldReservationEntry;
                 NewReservationEntry."Source Ref. No." := NewLineNo;
                 NewReservationEntry.Modify();
-            until OldReservationEntry.Next = 0;
+            until OldReservationEntry.Next() = 0;
 
         case SalesLine.Type of
             SalesLine.Type::Item:
@@ -605,7 +711,7 @@ codeunit 550 "VAT Rate Change Conversion"
                             OldItemChargeAssignmentSales."Qty. to Assign" := QtyRemainder;
                             OldItemChargeAssignmentSales."Amount to Assign" := AmountRemainder;
                             OldItemChargeAssignmentSales.Modify();
-                        until OldItemChargeAssignmentSales.Next = 0;
+                        until OldItemChargeAssignmentSales.Next() = 0;
                 end;
         end;
 
@@ -621,7 +727,10 @@ codeunit 550 "VAT Rate Change Conversion"
         else
             OldSalesLine.Validate("Qty. to Invoice", SalesLine."Qty. to Invoice");
 
+        OnAddNewSalesLineOnBeforeOldSalesLineModify(OldSalesLine, NewSalesLine, VATProdPostingGroup, GenProdPostingGroup);
         OldSalesLine.Modify();
+
+        OnAfterAddNewSalesLine(OldSalesLine, NewSalesLine);
     end;
 
     local procedure UpdateSalesBlanketOrder(SalesLine: Record "Sales Line"; OriginalLineNo: Integer)
@@ -653,7 +762,7 @@ codeunit 550 "VAT Rate Change Conversion"
                             SalesLine3.Modify();
                         end;
                     end;
-                until SalesLine2.Next = 0;
+                until SalesLine2.Next() = 0;
         end;
     end;
 
@@ -671,11 +780,19 @@ codeunit 550 "VAT Rate Change Conversion"
         ConvertVATProdPostingGroup: Boolean;
         ConvertGenProdPostingGroup: Boolean;
         RoundingPrecision: Decimal;
+        IsHandled: Boolean;
+        IsModified: Boolean;
     begin
         ProgressWindow.Update(1, PurchaseHeader.TableCaption);
+
         ConvertVATProdPostingGroup := ConvertVATProdPostGrp(VATRateChangeSetup."Update Purchase Documents");
         ConvertGenProdPostingGroup := ConvertGenProdPostGrp(VATRateChangeSetup."Update Purchase Documents");
         if not ConvertVATProdPostingGroup and not ConvertGenProdPostingGroup then
+            exit;
+
+        IsHandled := false;
+        OnBeforeUpdatePurchase(VATRateChangeSetup, IsHandled);
+        if IsHandled then
             exit;
 
         PurchaseHeader.SetFilter(
@@ -703,7 +820,7 @@ codeunit 550 "VAT Rate Change Conversion"
                                      ConvertVATProdPostingGroup)
                                 then
                                     if (PurchaseLine."Receipt No." = '') and
-                                       (PurchaseLine."Return Shipment No." = '') and IncludeLine(PurchaseLine.Type, PurchaseLine."No.")
+                                       (PurchaseLine."Return Shipment No." = '') and IncludeLine(PurchaseLine.Type.AsInteger(), PurchaseLine."No.")
                                     then
                                         if PurchaseLine.Quantity = PurchaseLine."Outstanding Quantity" then begin
                                             if PurchaseHeader."Prices Including VAT" then
@@ -714,7 +831,12 @@ codeunit 550 "VAT Rate Change Conversion"
                                               RecRef, ConvertVATProdPostGrp(VATRateChangeSetup."Update Purchase Documents"),
                                               ConvertGenProdPostGrp(VATRateChangeSetup."Update Purchase Documents"));
 
-                                            if PurchaseHeader."Prices Including VAT" and VATRateChangeSetup."Perform Conversion" then begin
+                                            PurchaseLine.Find();
+                                            IsModified := false;
+                                            if PurchaseHeader."Prices Including VAT" and VATRateChangeSetup."Perform Conversion" and
+                                               (PurchaseLine."VAT %" <> PurchaseLineOld."VAT %") and
+                                               UpdateUnitPriceInclVAT(PurchaseLine.Type)
+                                            then begin
                                                 RecRef.SetTable(PurchaseLine);
                                                 RoundingPrecision := GetRoundingPrecision(PurchaseHeader."Currency Code");
                                                 PurchaseLine.Validate(
@@ -722,7 +844,14 @@ codeunit 550 "VAT Rate Change Conversion"
                                                   Round(
                                                     PurchaseLineOld."Direct Unit Cost" * (100 + PurchaseLine."VAT %") / (100 + PurchaseLineOld."VAT %"),
                                                     RoundingPrecision));
+                                                IsModified := true;
                                             end;
+                                            if PurchaseLine."Prepayment %" <> 0 then begin
+                                                PurchaseLine.UpdatePrepmtSetupFields();
+                                                IsModified := true;
+                                            end;
+                                            if IsModified then
+                                                PurchaseLine.Modify(true);
                                         end else
                                             if VATRateChangeSetup."Perform Conversion" and (PurchaseLine."Outstanding Quantity" <> 0) then begin
                                                 NewVATProdPotingGroup := PurchaseLine."VAT Prod. Posting Group";
@@ -747,14 +876,14 @@ codeunit 550 "VAT Rate Change Conversion"
                                                   PurchaseLine."VAT Prod. Posting Group", PurchaseLine."VAT Prod. Posting Group");
                                                 WriteLogEntry(VATRateChangeLogEntry);
                                             end;
-                            until PurchaseLine.Next = 0;
+                            until PurchaseLine.Next() = 0;
                     end;
                     if StatusChanged then begin
                         PurchaseHeader.Status := PurchaseHeader2.Status;
                         PurchaseHeader.Modify();
                     end;
                 end;
-            until PurchaseHeader.Next = 0;
+            until PurchaseHeader.Next() = 0;
     end;
 
     local procedure CanUpdatePurchase(PurchaseHeader: Record "Purchase Header"; ConvertGenProdPostingGroup: Boolean; ConvertVATProdPostingGroup: Boolean): Boolean
@@ -778,7 +907,7 @@ codeunit 550 "VAT Rate Change Conversion"
                             DescriptionTxt := StrSubstNo(Text0005, "Line No.");
                         if ("Outstanding Quantity" <> Quantity) and
                            WhseValidateSourceLine.WhseLinesExist(
-                             DATABASE::"Purchase Line", "Document Type", "Document No.", "Line No.", 0, Quantity)
+                             DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, Quantity)
                         then
                             DescriptionTxt := Text0006;
                         if ("Outstanding Quantity" <> Quantity) and (Type = Type::"Charge (Item)") then
@@ -786,7 +915,7 @@ codeunit 550 "VAT Rate Change Conversion"
                         if "Prepmt. Amount Inv. (LCY)" <> 0 then
                             DescriptionTxt := Text0011;
                     end;
-                until (Next = 0) or (DescriptionTxt <> '');
+                until (Next() = 0) or (DescriptionTxt <> '');
         end;
         if DescriptionTxt = '' then
             exit(true);
@@ -910,7 +1039,7 @@ codeunit 550 "VAT Rate Change Conversion"
                 NewReservationEntry := OldReservationEntry;
                 NewReservationEntry."Source Ref. No." := NewLineNo;
                 NewReservationEntry.Modify();
-            until OldReservationEntry.Next = 0;
+            until OldReservationEntry.Next() = 0;
 
         case PurchaseLine.Type of
             PurchaseLine.Type::Item:
@@ -939,24 +1068,27 @@ codeunit 550 "VAT Rate Change Conversion"
                             OldItemChargeAssignmentPurch."Qty. to Assign" := QtyRemainder;
                             OldItemChargeAssignmentPurch."Amount to Assign" := AmountRemainder;
                             OldItemChargeAssignmentPurch.Modify();
-                        until OldItemChargeAssignmentPurch.Next = 0;
+                        until OldItemChargeAssignmentPurch.Next() = 0;
                 end;
         end;
 
         OldPurchaseLine.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No.");
+        OldPurchaseLine.Validate("Qty. to Receive", 0);
         OldPurchaseLine.Validate(Quantity, PurchaseLine."Quantity Received");
 
         OldPurchaseLine.Validate("Direct Unit Cost", PurchaseLine."Direct Unit Cost");
 
         OldPurchaseLine.Validate("Line Discount %", PurchaseLine."Line Discount %");
-        OldPurchaseLine.Validate("Qty. to Receive", 0);
         OldPurchaseLine.Validate("Return Qty. to Ship", 0);
         if Abs(PurchaseLine."Qty. to Invoice") > (Abs(PurchaseLine."Quantity Received") - Abs(PurchaseLine."Quantity Invoiced")) then
             OldPurchaseLine.Validate("Qty. to Invoice", PurchaseLine."Quantity Received" - PurchaseLine."Quantity Invoiced")
         else
             OldPurchaseLine.Validate("Qty. to Invoice", PurchaseLine."Qty. to Invoice");
 
+        OnAddNewPurchaseLineOnBeforeOldPurchaseLineModify(OldPurchaseLine, NewPurchaseLine, VATProdPostingGroup, GenProdPostingGroup);
         OldPurchaseLine.Modify();
+
+        OnAfterAddNewPurchaseLine(OldPurchaseLine, NewPurchaseLine);
     end;
 
     procedure GetNextPurchaseLineNo(PurchaseLine: Record "Purchase Line"; var NextLineNo: Integer): Boolean
@@ -1005,8 +1137,20 @@ codeunit 550 "VAT Rate Change Conversion"
                             PurchaseLine3.Modify();
                         end;
                     end;
-                until PurchaseLine2.Next = 0;
+                until PurchaseLine2.Next() = 0;
         end;
+    end;
+
+    local procedure UpdateUnitPriceInclVAT(Type: Enum "Sales Line Type"): Boolean
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        exit(
+          ((VATRateChangeSetup."Update Unit Price For G/L Acc." and
+            (Type = SalesLine.Type::"G/L Account")) or
+           (VATRateChangeSetup."Upd. Unit Price For Item Chrg." and
+            (Type = SalesLine.Type::"Charge (Item)")) or
+           (VATRateChangeSetup."Upd. Unit Price For FA" and (Type = SalesLine.Type::"Fixed Asset"))));
     end;
 
     local procedure LineInScope(GenProdPostingGroup: Code[20]; VATProdPostingGroup: Code[20]; ConvertGenProdPostingGroup: Boolean; ConvertVATProdPostingGroup: Boolean): Boolean
@@ -1070,9 +1214,9 @@ codeunit 550 "VAT Rate Change Conversion"
                             end else
                                 VATRateChangeLogEntry.Description := StrSubstNo(Text0009, VATRateChangeSetup.FieldCaption("Perform Conversion"));
                             WriteLogEntry(VATRateChangeLogEntry);
-                        until Next = 0;
+                        until Next() = 0;
                 end;
-            until VatRateChangeConversion.Next = 0;
+            until VatRateChangeConversion.Next() = 0;
     end;
 
     local procedure GetRoundingPrecision(CurrencyCode: Code[10]): Decimal
@@ -1126,11 +1270,17 @@ codeunit 550 "VAT Rate Change Conversion"
         ServiceHeaderStatusChanged: Boolean;
         RoundingPrecision: Decimal;
         LastDocNo: Code[20];
+        IsHandled: Boolean;
     begin
         ProgressWindow.Update(1, ServiceLine.TableCaption);
         ConvertVATProdPostingGroup := ConvertVATProdPostGrp(VATRateChangeSetup."Update Service Docs.");
         ConvertGenProdPostingGroup := ConvertGenProdPostGrp(VATRateChangeSetup."Update Service Docs.");
         if not ConvertVATProdPostingGroup and not ConvertGenProdPostingGroup then
+            exit;
+
+        IsHandled := false;
+        OnBeforeUpdateService(VATRateChangeSetup, IsHandled);
+        if IsHandled then
             exit;
 
         with ServiceLine do begin
@@ -1163,10 +1313,16 @@ codeunit 550 "VAT Rate Change Conversion"
                                   RecRef, ConvertVATProdPostGrp(VATRateChangeSetup."Update Service Docs."),
                                   ConvertGenProdPostGrp(VATRateChangeSetup."Update Service Docs."));
 
-                                if ServiceHeader."Prices Including VAT" and VATRateChangeSetup."Perform Conversion" then begin
+                                Find();
+                                if ServiceHeader."Prices Including VAT" and VATRateChangeSetup."Perform Conversion" and
+                                   ("VAT %" <> ServiceLineOld."VAT %") and
+                                   VATRateChangeSetup."Update Unit Price For G/L Acc." and
+                                   (Type = Type::"G/L Account")
+                                then begin
                                     RecRef.SetTable(ServiceLine);
                                     RoundingPrecision := GetRoundingPrecision(ServiceHeader."Currency Code");
-                                    Validate("Unit Price", Round("Unit Price" * (100 + "VAT %") / (100 + ServiceLineOld."VAT %"), RoundingPrecision))
+                                    Validate("Unit Price", Round("Unit Price" * (100 + "VAT %") / (100 + ServiceLineOld."VAT %"), RoundingPrecision));
+                                    Modify(true);
                                 end;
                             end else
                                 if VATRateChangeSetup."Perform Conversion" and ("Outstanding Quantity" <> 0) then begin
@@ -1197,7 +1353,7 @@ codeunit 550 "VAT Rate Change Conversion"
                                 ServiceHeaderStatusChanged := false;
                             end;
                         end;
-                until Next = 0;
+                until Next() = 0;
         end;
     end;
 
@@ -1295,7 +1451,7 @@ codeunit 550 "VAT Rate Change Conversion"
                     NewReservationEntry := OldReservationEntry;
                     NewReservationEntry."Source Ref. No." := NewLineNo;
                     NewReservationEntry.Modify();
-                until OldReservationEntry.Next = 0;
+                until OldReservationEntry.Next() = 0;
         end;
 
         OldReservationEntry.Reset();
@@ -1310,7 +1466,7 @@ codeunit 550 "VAT Rate Change Conversion"
                 NewReservationEntry := OldReservationEntry;
                 NewReservationEntry."Source Ref. No." := NewLineNo;
                 NewReservationEntry.Modify();
-            until OldReservationEntry.Next = 0;
+            until OldReservationEntry.Next() = 0;
 
         OldServiceLine.Get(ServiceLine."Document Type", ServiceLine."Document No.", ServiceLine."Line No.");
         OldServiceLine.Validate(Quantity, ServiceLine."Quantity Shipped");
@@ -1325,6 +1481,8 @@ codeunit 550 "VAT Rate Change Conversion"
               "Qty. to Invoice", OldServiceLine."Qty. to Invoice" - ServiceLine."Quantity Shipped" - OldServiceLine."Quantity Consumed")
         else
             OldServiceLine.Validate("Qty. to Invoice", OldServiceLine."Qty. to Invoice");
+
+        OnAddNewServiceLineOnBeforeOldServiceLineModify(OldServiceLine, NewServiceLine, VATProdPostingGroup, GenProdPostingGroup);
         OldServiceLine.Modify();
     end;
 
@@ -1428,6 +1586,16 @@ codeunit 550 "VAT Rate Change Conversion"
         exit(false)
     end;
 
+    local procedure InitVATRateChangeLogEntryFromConfigTemplateLine(var VATRateChangeLogEntry: Record "VAT Rate Change Log Entry"; ConfigTemplateLine: Record "Config. Template Line")
+    var
+        RecRef: RecordRef;
+    begin
+        VATRateChangeLogEntry.Init();
+        RecRef.GetTable(ConfigTemplateLine);
+        VATRateChangeLogEntry."Record ID" := RecRef.RecordId;
+        VATRateChangeLogEntry."Table ID" := RecRef.Number;
+    end;
+
     local procedure IncludeLine(Type: Option " ","G/L Account",Item,Resource; No: Code[20]): Boolean
     begin
         case Type of
@@ -1474,7 +1642,7 @@ codeunit 550 "VAT Rate Change Conversion"
         exit(Res.Find);
     end;
 
-    local procedure IncludeServiceLine(Type: Option " ",Item,Resource,Cost,"G/L Account"; No: Code[20]): Boolean
+    local procedure IncludeServiceLine(Type: Enum "Service Line Type"; No: Code[20]): Boolean
     begin
         case Type of
             Type::"G/L Account":
@@ -1503,7 +1671,77 @@ codeunit 550 "VAT Rate Change Conversion"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterUpdateTables(VATRateChangeSetup: Record "VAT Rate Change Setup")
+    local procedure OnAddNewPurchaseLineOnBeforeOldPurchaseLineModify(var OldPurchaseLine: Record "Purchase Line"; var NewPurchaseLine: Record "Purchase Line"; VATProdPostingGroup: Code[20]; GenProdPostingGroup: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAddNewSalesLineOnBeforeOldSalesLineModify(var OldSalesLine: Record "Sales Line"; var NewSalesLine: Record "Sales Line"; VATProdPostingGroup: Code[20]; GenProdPostingGroup: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAddNewServiceLineOnBeforeOldServiceLineModify(var OldServiceLine: Record "Service Line"; var NewServiceLine: Record "Service Line"; VATProdPostingGroup: Code[20]; GenProdPostingGroup: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateTables(var VATRateChangeSetup: Record "VAT Rate Change Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterConvert(var VATRateChangeSetup: Record "VAT Rate Change Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeConvert(var VATRateChangeSetup: Record "VAT Rate Change Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFinishConvert(var VATRateChangeSetup: Record "VAT Rate Change Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateGLAccount(var GLAccount: Record "G/L Account"; var VATRateChangeSetup: Record "VAT Rate Change Setup"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateItem(var Item: Record Item; var VATRateChangeSetup: Record "VAT Rate Change Setup"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateResource(var Resource: Record Resource; var VATRateChangeSetup: Record "VAT Rate Change Setup"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateSales(var VATRateChangeSetup: Record "VAT Rate Change Setup"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePurchase(var VATRateChangeSetup: Record "VAT Rate Change Setup"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateService(var VATRateChangeSetup: Record "VAT Rate Change Setup"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterAddNewSalesLine(var OldSalesLine: Record "Sales Line"; var NewSalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterAddNewPurchaseLine(var OldPurchaseLine: Record "Purchase Line"; var NewPurchaseLine: Record "Purchase Line")
     begin
     end;
 }

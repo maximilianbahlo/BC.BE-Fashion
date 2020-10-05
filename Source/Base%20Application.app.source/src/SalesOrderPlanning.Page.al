@@ -303,7 +303,7 @@ page 99000883 "Sales Order Planning"
         SalesHeader: Record "Sales Header";
         ReservEntry: Record "Reservation Entry";
         ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
-        NewStatus: Option Simulated,Planned,"Firm Planned",Released,Finished;
+        NewStatus: Enum "Production Order Status";
         NewOrderType: Option ItemOrder,ProjectOrder;
 
     procedure SetSalesOrder(SalesOrderNo: Code[20])
@@ -376,10 +376,10 @@ page 99000883 "Sales Order Planning"
                                           ReservEntry2."Source Subtype", ReservEntry2."Source ID", ReservEntry2."Source Prod. Order Line");
                                         if ProdOrderLine."Due Date" > "Expected Delivery Date" then
                                             "Expected Delivery Date" := ProdOrderLine."Ending Date";
-                                        if ((ProdOrderLine.Status + 1) < "Planning Status") or
+                                        if ((ProdOrderLine.Status.AsInteger() + 1) < "Planning Status") or
                                            ("Planning Status" = "Planning Status"::None)
                                         then
-                                            "Planning Status" := ProdOrderLine.Status + 1;
+                                            "Planning Status" := ProdOrderLine.Status.AsInteger() + 1;
                                     end;
                             end;
                     until ReservEntry.Next = 0;
@@ -445,6 +445,7 @@ page 99000883 "Sales Order Planning"
         SKU: Record "Stockkeeping Unit";
         CreateProdOrder: Boolean;
         EndLoop: Boolean;
+        IsHandled: Boolean;
     begin
         xSalesPlanLine := Rec;
 
@@ -455,7 +456,12 @@ page 99000883 "Sales Order Planning"
             SalesLine.Get(SalesLine."Document Type"::Order, "Sales Order No.", "Sales Order Line No.");
             SalesLine.TestField("Shipment Date");
             SalesLine.CalcFields("Reserved Qty. (Base)");
-            OnCreateOrdersOnBeforeCreateProdOrder(Rec, SalesLine);
+
+            IsHandled := false;
+            OnCreateOrdersOnBeforeCreateProdOrder(Rec, SalesLine, IsHandled);
+            if IsHandled then
+                exit;
+
             if SalesLine."Outstanding Qty. (Base)" > SalesLine."Reserved Qty. (Base)" then begin
                 if SKU.Get(SalesLine."Location Code", SalesLine."No.", SalesLine."Variant Code") then
                     CreateProdOrder := SKU."Replenishment System" = SKU."Replenishment System"::"Prod. Order"
@@ -479,6 +485,7 @@ page 99000883 "Sales Order Planning"
     procedure CreateProdOrder()
     var
         CreateOrderFromSales: Page "Create Order From Sales";
+        NewStatusOption: Option;
         ShowCreateOrderForm: Boolean;
         IsHandled: Boolean;
     begin
@@ -492,7 +499,9 @@ page 99000883 "Sales Order Planning"
             if CreateOrderFromSales.RunModal <> ACTION::Yes then
                 exit;
 
-            CreateOrderFromSales.ReturnPostingInfo(NewStatus, NewOrderType);
+            NewStatusOption := NewStatus.AsInteger();
+            CreateOrderFromSales.ReturnPostingInfo(NewStatusOption, NewOrderType);
+            NewStatus := "Production Order Status".FromInteger(NewStatusOption);
             Clear(CreateOrderFromSales);
         end;
 
@@ -533,7 +542,7 @@ page 99000883 "Sales Order Planning"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateProdOrder(var SalesPlanningLine: Record "Sales Planning Line"; var NewStatus: Option Simulated,Planned,"Firm Planned",Released,Finished; var NewOrderType: Option ItemOrder,ProjectOrder; var ShowCreateOrderForm: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeCreateProdOrder(var SalesPlanningLine: Record "Sales Planning Line"; var NewStatus: Enum "Production Order Status"; var NewOrderType: Option ItemOrder,ProjectOrder; var ShowCreateOrderForm: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -548,7 +557,7 @@ page 99000883 "Sales Order Planning"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreateOrdersOnBeforeCreateProdOrder(var SalesPlanningLine: Record "Sales Planning Line"; var SalesLine: Record "Sales Line")
+    local procedure OnCreateOrdersOnBeforeCreateProdOrder(var SalesPlanningLine: Record "Sales Planning Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 

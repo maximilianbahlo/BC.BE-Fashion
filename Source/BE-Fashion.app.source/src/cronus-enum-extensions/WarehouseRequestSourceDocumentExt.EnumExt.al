@@ -1,7 +1,0 @@
-enumextension 5079201 "Warehouse Request Source Document Ext" extends "Warehouse Request Source Document"
-{
-    value(30; "Advice")
-    {
-        Caption = 'Advice';
-    }
-}

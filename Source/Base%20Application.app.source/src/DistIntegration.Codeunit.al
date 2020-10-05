@@ -6,11 +6,12 @@ codeunit 5702 "Dist. Integration"
     end;
 
     var
-        Text000: Label 'There are no items with cross reference %1.', Comment = '%1=Cross-Reference No.';
-        ItemCrossReference: Record "Item Cross Reference";
+        ItemsNotFoundErr: Label 'There are no items with cross reference %1.', Comment = '%1=Cross-Reference No.';
         SalesLine: Record "Sales Line";
         PurchLine: Record "Purchase Line";
         ItemVariant: Record "Item Variant";
+        ItemCrossReference: Record "Item Cross Reference";
+        ItemReference: Record "Item Reference";
         Item: Record Item;
         Found: Boolean;
         Text001: Label 'The Quantity per Unit of Measure %1 has changed from %2 to %3 since the sales order was created. Adjust the quantity on the sales order or the unit of measure.', Comment = '%1=Unit of Measure Code,%2=Qty. per Unit of Measure in Sales Line,%3=Qty. per Unit of Measure in Item Unit of Measure';
@@ -220,7 +221,7 @@ codeunit 5702 "Dist. Integration"
 
         case true of
             (QtyCustOrVendCR = 0) and (QtyBarCodeAndBlankCR = 0):
-                Error(Text000, CrossRefNo);
+                Error(ItemsNotFoundErr, CrossRefNo);
             (QtyCustOrVendCR = 0) and (QtyBarCodeAndBlankCR = 1):
                 MultipleItemsToChoose := false;
             (QtyCustOrVendCR = 0) and (QtyBarCodeAndBlankCR > 1):
@@ -237,7 +238,7 @@ codeunit 5702 "Dist. Integration"
 
         if ShowDialog and MultipleItemsToChoose then begin
             if not RunPageCrossReferenceListOnRealOrTempRec(ItemCrossReference, TempRecRequired, CrossRefType, CrossRefTypeNo) then
-                Error(Text000, CrossRefNo);
+                Error(ItemsNotFoundErr, CrossRefNo);
         end else
             if not FindFirstCustVendItemCrossReference(ItemCrossReference, CrossRefType, CrossRefTypeNo) then
                 FindFirstBarCodeOrBlankTypeItemCrossReference(ItemCrossReference);
@@ -386,11 +387,8 @@ codeunit 5702 "Dist. Integration"
     procedure GetSpecialOrders(var PurchHeader: Record "Purchase Header")
     var
         SalesHeader: Record "Sales Header";
-        PurchLine2: Record "Purchase Line";
         ItemUnitOfMeasure: Record "Item Unit of Measure";
         Vendor: Record Vendor;
-        TransferExtendedText: Codeunit "Transfer Extended Text";
-        CopyDocMgt: Codeunit "Copy Document Mgt.";
         NextLineNo: Integer;
         IsHandled: Boolean;
     begin
@@ -457,47 +455,98 @@ codeunit 5702 "Dist. Integration"
                                   SalesLine."Unit of Measure Code", SalesLine."Qty. per Unit of Measure",
                                   ItemUnitOfMeasure."Qty. per Unit of Measure");
 
-                    PurchLine.Init();
-                    PurchLine."Document Type" := PurchLine."Document Type"::Order;
-                    PurchLine."Document No." := "No.";
-                    PurchLine."Line No." := NextLineNo;
-                    CopyDocMgt.TransfldsFromSalesToPurchLine(SalesLine, PurchLine);
-                    PurchLine.GetItemTranslation;
-                    PurchLine."Special Order" := true;
-                    PurchLine."Purchasing Code" := SalesLine."Purchasing Code";
-                    PurchLine."Special Order Sales No." := SalesLine."Document No.";
-                    PurchLine."Special Order Sales Line No." := SalesLine."Line No.";
-                    OnBeforeInsertPurchLine(PurchLine, SalesLine);
-                    PurchLine.Insert();
-                    OnAfterInsertPurchLine(PurchLine, SalesLine);
-
-                    NextLineNo := NextLineNo + 10000;
-
-                    SalesLine."Unit Cost (LCY)" := PurchLine."Unit Cost (LCY)";
-                    SalesLine.Validate("Unit Cost (LCY)");
-                    SalesLine."Special Order Purchase No." := PurchLine."Document No.";
-                    SalesLine."Special Order Purch. Line No." := PurchLine."Line No.";
-                    OnBeforeSalesLineModify(SalesLine, PurchLine);
-                    SalesLine.Modify();
-                    OnAfterSalesLineModify(SalesLine, PurchLine);
-                    if TransferExtendedText.PurchCheckIfAnyExtText(PurchLine, true) then begin
-                        TransferExtendedText.InsertPurchExtText(PurchLine);
-                        PurchLine2.SetRange("Document Type", "Document Type");
-                        PurchLine2.SetRange("Document No.", "No.");
-                        if PurchLine2.FindLast then
-                            NextLineNo := PurchLine2."Line No.";
-                        NextLineNo := NextLineNo + 10000;
-                    end;
-                    OnGetSpecialOrdersOnAfterTransferExtendedText(SalesLine, PurchHeader, NextLineNo);
+                    ProcessSalesLine(SalesLine, PurchLine, NextLineNo, PurchHeader);
                 until SalesLine.Next = 0
             else
-                Error(
-                  Text000,
-                  SalesHeader."No.");
+                Error(ItemsNotFoundErr, SalesHeader."No.");
 
             Modify; // Only version check
             SalesHeader.Modify(); // Only version check
         end;
+    end;
+
+    local procedure ProcessSalesLine(var SalesLine: Record "Sales Line"; var PurchLine: Record "Purchase Line"; var NextLineNo: Integer; PurchHeader: Record "Purchase Header")
+    var
+        PurchLine2: Record "Purchase Line";
+        CopyDocMgt: Codeunit "Copy Document Mgt.";
+        TransferExtendedText: Codeunit "Transfer Extended Text";
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeProcessSalesLine(SalesLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        PurchLine.Init();
+        PurchLine."Document Type" := PurchLine."Document Type"::Order;
+        PurchLine."Document No." := PurchHeader."No.";
+        PurchLine."Line No." := NextLineNo;
+        CopyDocMgt.TransfldsFromSalesToPurchLine(SalesLine, PurchLine);
+        PurchLine.GetItemTranslation;
+        PurchLine."Special Order" := true;
+        PurchLine."Purchasing Code" := SalesLine."Purchasing Code";
+        PurchLine."Special Order Sales No." := SalesLine."Document No.";
+        PurchLine."Special Order Sales Line No." := SalesLine."Line No.";
+        OnBeforeInsertPurchLine(PurchLine, SalesLine);
+        PurchLine.Insert();
+        OnAfterInsertPurchLine(PurchLine, SalesLine);
+
+        NextLineNo := NextLineNo + 10000;
+
+        SalesLine."Unit Cost (LCY)" := PurchLine."Unit Cost (LCY)";
+        SalesLine.Validate("Unit Cost (LCY)");
+        SalesLine."Special Order Purchase No." := PurchLine."Document No.";
+        SalesLine."Special Order Purch. Line No." := PurchLine."Line No.";
+        OnBeforeSalesLineModify(SalesLine, PurchLine);
+        SalesLine.Modify();
+        OnAfterSalesLineModify(SalesLine, PurchLine);
+        if TransferExtendedText.PurchCheckIfAnyExtText(PurchLine, true) then begin
+            TransferExtendedText.InsertPurchExtText(PurchLine);
+            PurchLine2.SetRange("Document Type", PurchHeader."Document Type");
+            PurchLine2.SetRange("Document No.", PurchHeader."No.");
+            if PurchLine2.FindLast then
+                NextLineNo := PurchLine2."Line No.";
+            NextLineNo := NextLineNo + 10000;
+        end;
+        OnGetSpecialOrdersOnAfterTransferExtendedText(SalesLine, PurchHeader, NextLineNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterDeleteRelatedData', '', false, false)]
+    local procedure ItemOnAfterDeleteRelatedData(Item: Record Item)
+    begin
+        ItemCrossReference.SetRange("Item No.", Item."No.");
+        ItemCrossReference.DeleteAll();
+
+        ItemReference.SetRange("Item No.", Item."No.");
+        ItemReference.DeleteAll();
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::Customer, 'OnAfterDeleteEvent', '', false, false)]
+    local procedure CustomerOnAfterDelete(var Rec: Record Customer)
+    begin
+        ItemCrossReference.SetCurrentKey("Cross-Reference Type", "Cross-Reference Type No.");
+        ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Customer);
+        ItemCrossReference.SetRange("Cross-Reference Type No.", Rec."No.");
+        ItemCrossReference.DeleteAll();
+
+        ItemReference.SetCurrentKey("Reference Type", "Reference Type No.");
+        ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::Customer);
+        ItemReference.SetRange("Reference Type No.", Rec."No.");
+        ItemReference.DeleteAll();
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::Vendor, 'OnAfterDeleteEvent', '', false, false)]
+    local procedure VendorOnAfterDelete(var Rec: Record Vendor)
+    begin
+        ItemCrossReference.SetCurrentKey("Cross-Reference Type", "Cross-Reference Type No.");
+        ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Vendor);
+        ItemCrossReference.SetRange("Cross-Reference Type No.", Rec."No.");
+        ItemCrossReference.DeleteAll();
+
+        ItemReference.SetCurrentKey("Reference Type", "Reference Type No.");
+        ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::Vendor);
+        ItemReference.SetRange("Reference Type No.", Rec."No.");
+        ItemReference.DeleteAll();
     end;
 
     [IntegrationEvent(false, false)]
@@ -577,6 +626,11 @@ codeunit 5702 "Dist. Integration"
 
     [IntegrationEvent(false, false)]
     local procedure OnGetSpecialOrdersOnBeforeTestSalesLine(SalesLine: Record "Sales Line"; PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessSalesLine(SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 }

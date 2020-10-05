@@ -2,6 +2,7 @@ page 5342 "CRM Contact List"
 {
     ApplicationArea = Suite;
     Caption = 'Contacts - Common Data Service';
+    AdditionalSearchTerms = 'Contacts CDS';
     Editable = false;
     PageType = List;
     SourceTable = "CRM Contact";
@@ -118,7 +119,7 @@ page 5342 "CRM Contact List"
                     CRMIntegrationManagement: Codeunit "CRM Integration Management";
                 begin
                     CurrPage.SetSelectionFilter(CRMContact);
-                    CRMIntegrationManagement.CreateNewRecordsFromCRM(CRMContact);
+                    CRMIntegrationManagement.CreateNewRecordsFromSelectedCRMRecords(CRMContact);
                 end;
             }
         }
@@ -143,12 +144,16 @@ page 5342 "CRM Contact List"
         end;
     end;
 
+    trigger OnInit()
+    begin
+        CODEUNIT.Run(CODEUNIT::"CRM Integration Management");
+        Commit();
+    end;
+
     trigger OnOpenPage()
     var
         LookupCRMTables: Codeunit "Lookup CRM Tables";
     begin
-        CODEUNIT.Run(CODEUNIT::"CRM Integration Management");
-
         FilterGroup(4);
         SetView(LookupCRMTables.GetIntegrationTableMappingView(DATABASE::"CRM Contact"));
         FilterGroup(0);

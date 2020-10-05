@@ -82,7 +82,7 @@ table 7501 "Item Attribute Value"
         }
         field(10; "Attribute Name"; Text[250])
         {
-            CalcFormula = Lookup ("Item Attribute".Name WHERE(ID = FIELD("Attribute ID")));
+            CalcFormula = Lookup("Item Attribute".Name WHERE(ID = FIELD("Attribute ID")));
             Caption = 'Attribute Name';
             FieldClass = FlowField;
         }
@@ -263,7 +263,6 @@ table 7501 "Item Attribute Value"
         exit(AttributeHasBeenUsed);
     end;
 
-    [Scope('OnPrem')]
     procedure SetValueFilter(var ItemAttribute: Record "Item Attribute"; FilterText: Text)
     var
         IndexOfOrCondition: Integer;
@@ -334,6 +333,7 @@ table 7501 "Item Attribute Value"
                     if ItemAttributeValue.Get(ItemAttributeValueMapping."Item Attribute ID", ItemAttributeValueMapping."Item Attribute Value ID") then
                         if not AttributeExists(ItemAttributeValue."Attribute ID") then begin
                             TransferFields(ItemAttributeValue);
+                            OnLoadItemAttributesFactBoxDataOnBeforeInsert(ItemAttributeValueMapping, Rec);
                             Insert;
                         end;
                 until ItemAttributeValueMapping.Next = 0;

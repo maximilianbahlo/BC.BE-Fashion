@@ -115,7 +115,7 @@ codeunit 1012 "Job Jnl.-Post Line"
                 JobLedgEntryNo := CreateJobLedgEntry(JobJnlLine2);
         end;
 
-        OnAfterRunCode(JobJnlLine2, JobLedgEntryNo);
+        OnAfterRunCode(JobJnlLine2, JobLedgEntryNo, JobReg);
 
         exit(JobLedgEntryNo);
     end;
@@ -360,6 +360,7 @@ codeunit 1012 "Job Jnl.-Post Line"
                             OnPostItemOnAfterApplyItemTracking(JobJnlLine2, ItemLedgEntry, JobLedgEntry2, SkipJobLedgerEntry);
                         end;
                     end;
+                    OnPostItemOnAfterSetSkipJobLedgerEntry(JobJnlLine2, ItemLedgEntry, SkipJobLedgerEntry);
                     if not SkipJobLedgerEntry then begin
                         TempRemainingQty := JobJnlLine2."Remaining Qty.";
                         JobJnlLine2.Quantity := -ValueEntry."Invoiced Quantity" / "Qty. per Unit of Measure";
@@ -385,11 +386,17 @@ codeunit 1012 "Job Jnl.-Post Line"
         end;
     end;
 
-    local procedure PostResource(var JobJnlLine2: Record "Job Journal Line"): Integer
+    local procedure PostResource(var JobJnlLine2: Record "Job Journal Line") EntryNo: Integer
     var
         ResJnlLine: Record "Res. Journal Line";
         ResLedgEntry: Record "Res. Ledger Entry";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePostResource(JobJnlLine, JobJnlLine2, EntryNo, IsHandled);
+        if IsHandled then
+            exit(EntryNo);
+
         with ResJnlLine do begin
             Init;
             CopyFromJobJnlLine(JobJnlLine2);
@@ -406,7 +413,13 @@ codeunit 1012 "Job Jnl.-Post Line"
         TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary;
         ItemTrackingManagement: Codeunit "Item Tracking Management";
         WMSManagement: Codeunit "WMS Management";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePostWhseJnlLine(ItemJnlLine, OriginalQuantity, OriginalQuantityBase, TempTrackingSpecification, IsHandled);
+        if IsHandled then
+            exit;
+
         with ItemJnlLine do begin
             if "Entry Type" in ["Entry Type"::Consumption, "Entry Type"::Output] then
                 exit;
@@ -467,7 +480,14 @@ codeunit 1012 "Job Jnl.-Post Line"
     end;
 
     local procedure UpdateJobJnlLineAmount(var JobJnlLineToUpdate: Record "Job Journal Line"; var RemainingAmount: Decimal; var RemainingAmountLCY: Decimal; var RemainingQtyToTrack: Decimal; AmtRoundingPrecision: Decimal)
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateJobJnlLineAmount(JobJnlLineToUpdate, RemainingAmount, RemainingAmountLCY, RemainingQtyToTrack, AmtRoundingPrecision, IsHandled);
+        if IsHandled then
+            exit;
+
         with JobJnlLineToUpdate do begin
             "Line Amount" := Round(RemainingAmount * Quantity / RemainingQtyToTrack, AmtRoundingPrecision);
             "Line Amount (LCY)" := Round(RemainingAmountLCY * Quantity / RemainingQtyToTrack, AmtRoundingPrecision);
@@ -568,7 +588,7 @@ codeunit 1012 "Job Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCopyJobJnlLine(var JobJournalLine: Record "Job Journal Line"; JobJournalLine2: Record "Job Journal Line")
+    local procedure OnAfterCopyJobJnlLine(var JobJournalLine: Record "Job Journal Line"; var JobJournalLine2: Record "Job Journal Line")
     begin
     end;
 
@@ -578,7 +598,7 @@ codeunit 1012 "Job Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterRunCode(var JobJournalLine: Record "Job Journal Line"; JobLedgEntryNo: Integer)
+    local procedure OnAfterRunCode(var JobJournalLine: Record "Job Journal Line"; JobLedgEntryNo: Integer; var JobRegister: Record "Job Register")
     begin
     end;
 
@@ -618,6 +638,21 @@ codeunit 1012 "Job Jnl.-Post Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePostResource(var JobJournalLine: Record "Job Journal Line"; var JobJnlLine2: Record "Job Journal Line"; var EntryNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostWhseJnlLine(ItemJnlLine: Record "Item Journal Line"; OriginalQuantity: Decimal; OriginalQuantityBase: Decimal; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateJobJnlLineAmount(var JobJnlLineToUpdate: Record "Job Journal Line"; var RemainingAmount: Decimal; var RemainingAmountLCY: Decimal; var RemainingQtyToTrack: Decimal; AmtRoundingPrecision: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCheckJobOnBeforeTestJobTaskType(var JobJournalLine: Record "Job Journal Line"; var IsHandled: Boolean)
     begin
     end;
@@ -639,6 +674,11 @@ codeunit 1012 "Job Jnl.-Post Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnPostItemOnAfterApplyItemTracking(var JobJournalLine: Record "Job Journal Line"; ItemLedgerEntry: Record "Item Ledger Entry"; var JobLedgerEntry: Record "Job Ledger Entry"; var SkipJobLedgerEntry: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostItemOnAfterSetSkipJobLedgerEntry(var JobJnlLine2: Record "Job Journal Line"; ItemLedgEntry: Record "Item Ledger Entry"; var SkipJobLedgerEntry: Boolean)
     begin
     end;
 

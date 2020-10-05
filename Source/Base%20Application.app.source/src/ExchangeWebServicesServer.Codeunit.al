@@ -9,6 +9,11 @@ codeunit 5321 "Exchange Web Services Server"
         Service: DotNet ExchangeServiceWrapper;
         ProdEndpointTxt: Label 'https://outlook.office365.com/EWS/Exchange.asmx', Locked = true;
         ExpiredTokenErr: Label 'Trying to reconnect. Please close and reopen the add-in.';
+        CategoryTxt: Label 'AL EWS Server', Locked = true;
+        ExpiredTokenTxt: Label 'Expired token.', Locked = true;
+        InvalidCredentialsTxt: Label 'Invalid credentials.', Locked = true;
+        InitializedTxt: Label 'Service has been initialized.', Locked = true;
+        NotInitializedTxt: Label 'Service has not been initialized.', Locked = true;
 
     local procedure InitializeForVersion(AutodiscoveryEmail: Text[250]; var ServiceUri: Text; Credentials: DotNet ExchangeCredentials; Rediscover: Boolean; ExchangeVersion: DotNet ExchangeVersion; Impersonation: Boolean) Result: Boolean
     var
@@ -33,6 +38,10 @@ codeunit 5321 "Exchange Web Services Server"
             ServiceUri := Service.ExchangeServiceUrl;
         end else
             Result := true;
+        if Result then
+            Session.LogMessage('0000D8V', InitializedTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CategoryTxt)
+        else
+            Session.LogMessage('0000D8W', NotInitializedTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CategoryTxt);
     end;
 
 
@@ -92,6 +101,7 @@ codeunit 5321 "Exchange Web Services Server"
     end;
 
     [Scope('OnPrem')]
+    [NonDebuggable]
     procedure InitializeWithOAuthToken(Token: Text; ExchangeEndpoint: Text)
     var
         AzureADMgt: Codeunit "Azure AD Mgt.";
@@ -110,8 +120,10 @@ codeunit 5321 "Exchange Web Services Server"
         AzureADAuthFlow: Codeunit "Azure AD Auth Flow";
     begin
         if AzureADAuthFlow.CanHandle then
-            if not Service.ValidateCredentials then
+            if not Service.ValidateCredentials then begin
+                Session.LogMessage('0000D8X', InvalidCredentialsTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CategoryTxt);
                 Error('');
+            end;
     end;
 
     [Scope('OnPrem')]
@@ -245,7 +257,7 @@ codeunit 5321 "Exchange Web Services Server"
 
                     Attachments := EmailMessage.Attachments;
                     foreach Attachment in Attachments do begin
-                        Init;
+                        Init();
                         Validate(Type, Type::Attachment);
                         Validate("Item ID", Attachment.Id);
                         Validate(Name, Attachment.Name);
@@ -258,10 +270,14 @@ codeunit 5321 "Exchange Web Services Server"
                         if not Insert(true) then
                             Modify(true);
                     end;
-                end else
-                Error(ExpiredTokenErr)
-        end else
-            Error(ExpiredTokenErr)
+                end else begin
+                Session.LogMessage('0000D8Y', ExpiredTokenTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CategoryTxt);
+                Error(ExpiredTokenErr);
+            end;
+        end else begin
+            Session.LogMessage('0000D8Z', ExpiredTokenTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CategoryTxt);
+            Error(ExpiredTokenErr);
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -271,8 +287,10 @@ codeunit 5321 "Exchange Web Services Server"
     begin
         if TryGetEmailWithAttachments(EmailMessage, ItemID) and not IsNull(EmailMessage) then
             EmailBody := EmailMessage.TextBody
-        else
-            Error(ExpiredTokenErr)
+        else begin
+            Session.LogMessage('0000D90', ExpiredTokenTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CategoryTxt);
+            Error(ExpiredTokenErr);
+        end;
     end;
 
     [TryFunction]
@@ -293,18 +311,19 @@ codeunit 5321 "Exchange Web Services Server"
 
     procedure GetEndpoint() Endpoint: Text
     begin
-        Endpoint := ProdEndpoint;
+        Endpoint := ProdEndpoint();
     end;
 
-    procedure ProdEndpoint(): Text
+    procedure ProdEndpoint() ProdEndpointText: Text
     begin
-        exit(ProdEndpointTxt);
+        ProdEndpointText := ProdEndpointTxt;
+        OnAfterGetProdEndpoint(ProdEndpointText);
     end;
 
     [Scope('OnPrem')]
     procedure GetCurrentUserTimeZone(): Text
     begin
-        exit(Service.GetExchangeUserTimeZone);
+        exit(Service.GetExchangeUserTimeZone());
     end;
 
     [IntegrationEvent(false, false)]
@@ -316,5 +335,9 @@ codeunit 5321 "Exchange Web Services Server"
     local procedure OnBeforeSendEmailMessageWithAttachment(var Subject: Text; var RecipientAddress: Text; var BodyHTML: Text; var SenderAddress: Text)
     begin
     end;
-}
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetProdEndpoint(var ProdEndPointText: Text)
+    begin
+    end;
+}

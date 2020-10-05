@@ -155,7 +155,7 @@ codeunit 7026 "Service Line - Price" implements "Line With Price"
         // Tax
         PriceCalculationBuffer."Prices Including Tax" := ServiceHeader."Prices Including VAT";
         PriceCalculationBuffer."Tax %" := ServiceLine."VAT %";
-        PriceCalculationBuffer."VAT Calculation Type" := ServiceLine."VAT Calculation Type";
+        PriceCalculationBuffer."VAT Calculation Type" := ServiceLine."VAT Calculation Type".AsInteger();
         PriceCalculationBuffer."VAT Bus. Posting Group" := ServiceLine."VAT Bus. Posting Group";
         PriceCalculationBuffer."VAT Prod. Posting Group" := ServiceLine."VAT Prod. Posting Group";
 
@@ -167,6 +167,7 @@ codeunit 7026 "Service Line - Price" implements "Line With Price"
         PriceCalculationBuffer."Line Discount %" := ServiceLine."Line Discount %";
         PriceCalculationBuffer."Allow Line Disc." := IsDiscountAllowed();
         PriceCalculationBuffer."Allow Invoice Disc." := ServiceLine."Allow Invoice Disc.";
+        OnAfterFillBuffer(PriceCalculationBuffer, ServiceHeader, ServiceLine);
     end;
 
     local procedure AddSources()
@@ -177,13 +178,14 @@ codeunit 7026 "Service Line - Price" implements "Line With Price"
         case ServiceLine.Type of
             ServiceLine.Type::Item:
                 begin
+                    PriceSourceList.Add(SourceType::"All Customers");
                     PriceSourceList.Add(SourceType::Customer, ServiceHeader."Bill-to Customer No.");
                     PriceSourceList.Add(SourceType::Contact, ServiceHeader."Bill-to Contact No.");
                     PriceSourceList.Add(SourceType::"Customer Price Group", ServiceLine."Customer Price Group");
                     PriceSourceList.Add(SourceType::"Customer Disc. Group", ServiceLine."Customer Disc. Group");
                 end;
             ServiceLine.Type::Resource:
-                PriceSourceList.Add(SourceType::"All Customers");
+                PriceSourceList.Add(SourceType::"All Jobs");
         end;
     end;
 
@@ -201,12 +203,17 @@ codeunit 7026 "Service Line - Price" implements "Line With Price"
     begin
         case AmountType of
             AmountType::Price:
-                begin
-                    ServiceLine."Unit Price" := PriceListLine."Unit Price";
-                    if PriceListLine.IsRealLine() then
-                        ServiceLine."Allow Line Disc." := PriceListLine."Allow Line Disc.";
-                    ServiceLine."Allow Invoice Disc." := PriceListLine."Allow Invoice Disc.";
-                    PriceCalculated := true;
+                case CurrPriceType of
+                    CurrPriceType::Sale:
+                        begin
+                            ServiceLine."Unit Price" := PriceListLine."Unit Price";
+                            if PriceListLine.IsRealLine() then
+                                ServiceLine."Allow Line Disc." := PriceListLine."Allow Line Disc.";
+                            ServiceLine."Allow Invoice Disc." := PriceListLine."Allow Invoice Disc.";
+                            PriceCalculated := true;
+                        end;
+                    CurrPriceType::Purchase:
+                        ServiceLine."Unit Cost (LCY)" := PriceListLine."Unit Cost";
                 end;
             AmountType::Discount:
                 case ServiceLine.Type of
@@ -221,6 +228,7 @@ codeunit 7026 "Service Line - Price" implements "Line With Price"
                         end;
                 end;
         end;
+        OnAfterSetPrice(ServiceLine, PriceListLine, AmountType);
     end;
 
     procedure ValidatePrice(AmountType: enum "Price Amount Type")
@@ -232,7 +240,12 @@ codeunit 7026 "Service Line - Price" implements "Line With Price"
                     ServiceLine.Validate("Line Discount %");
                 end;
             AmountType::Price:
-                ServiceLine.Validate("Unit Price");
+                case CurrPriceType of
+                    CurrPriceType::Sale:
+                        ServiceLine.Validate("Unit Price");
+                    CurrPriceType::Purchase:
+                        ServiceLine.Validate("Unit Cost (LCY)");
+                end;
         end;
     end;
 
@@ -240,5 +253,16 @@ codeunit 7026 "Service Line - Price" implements "Line With Price"
     begin
         if not ServiceLine."Allow Line Disc." then
             ServiceLine."Line Discount %" := 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillBuffer(
+        var PriceCalculationBuffer: Record "Price Calculation Buffer"; ServiceHeader: Record "Service Header"; ServiceLine: Record "Service Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetPrice(var ServiceLine: Record "Service Line"; PriceListLine: Record "Price List Line"; AmountType: Enum "Price Amount Type")
+    begin
     end;
 }

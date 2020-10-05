@@ -1,6 +1,7 @@
 codeunit 414 "Release Sales Document"
 {
     TableNo = "Sales Header";
+    Permissions = TableData "Sales Header" = rm;
 
     trigger OnRun()
     begin
@@ -183,6 +184,8 @@ codeunit 414 "Release Sales Document"
             exit;
 
         CODEUNIT.Run(CODEUNIT::"Release Sales Document", SalesHeader);
+
+        OnAfterPerformManualCheckAndRelease(SalesHeader, PreviewMode);
     end;
 
     procedure PerformManualReopen(var SalesHeader: Record "Sales Header")
@@ -297,7 +300,7 @@ codeunit 414 "Release Sales Document"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeSalesLineFind(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
+    local procedure OnBeforeSalesLineFind(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header")
     begin
     end;
 
@@ -308,6 +311,11 @@ codeunit 414 "Release Sales Document"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterManualReOpenSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPerformManualCheckAndRelease(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     begin
     end;
 

@@ -99,6 +99,12 @@ page 5979 "Posted Service Invoice Subform"
                     ApplicationArea = Service;
                     ToolTip = 'Specifies the number of the service item to which this invoice line is linked.';
                 }
+                field("Service Item Serial No."; "Service Item Serial No.")
+                {
+                    ApplicationArea = Service;
+                    ToolTip = 'Specifies the serial number of the service item to which this invoice line is linked.';
+                    Visible = false;
+                }
                 field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
                 {
                     ApplicationArea = Dimensions;
@@ -188,7 +194,7 @@ page 5979 "Posted Service Invoice Subform"
 
                     trigger OnAction()
                     begin
-                        ShowDimensions;
+                        ShowDimensions();
                     end;
                 }
                 action(ItemTrackingEntries)
@@ -234,7 +240,7 @@ page 5979 "Posted Service Invoice Subform"
         SetDimensionsVisibility;
     end;
 
-    var
+    protected var
         ShortcutDimCode: array[8] of Code[20];
         DimVisible1: Boolean;
         DimVisible2: Boolean;

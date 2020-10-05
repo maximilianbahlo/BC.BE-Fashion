@@ -32,7 +32,7 @@ codeunit 99000813 "Carry Out Action"
             if TrySourceType = TrySourceType::Production then
                 BlockDynamicTrackingOnComp(true);
             if ProductionExist and AssemblyExist then
-                Delete(true);
+                DeleteRequisitionLine(Rec);
             BlockDynamicTracking(false);
         end;
     end;
@@ -353,11 +353,11 @@ codeunit 99000813 "Carry Out Action"
             TransLine.Modify(true);
             ReqLineReserve.TransferReqLineToTransLine(ReqLine, TransLine, 0, true);
             ReqLineReserve.UpdateDerivedTracking(ReqLine);
-            ReservMgt.SetReservSource(TransLine, 0);
+            ReservMgt.SetReservSource(TransLine, "Transfer Direction"::Outbound);
             ReservMgt.DeleteReservEntries(false, TransLine."Outstanding Qty. (Base)");
             ReservMgt.ClearSurplus;
             ReservMgt.AutoTrack(TransLine."Outstanding Qty. (Base)");
-            ReservMgt.SetReservSource(TransLine, 1);
+            ReservMgt.SetReservSource(TransLine, "Transfer Direction"::Inbound);
             ReservMgt.DeleteReservEntries(false, TransLine."Outstanding Qty. (Base)");
             ReservMgt.ClearSurplus;
             ReservMgt.AutoTrack(TransLine."Outstanding Qty. (Base)");
@@ -520,6 +520,13 @@ codeunit 99000813 "Carry Out Action"
         AsmHeader.Delete(true);
     end;
 
+    local procedure DeleteRequisitionLine(var RequisitionLine: Record "Requisition Line")
+    begin
+        OnBeforeDeleteRequisitionLine(RequisitionLine);
+        RequisitionLine.Delete(true);
+        OnAfterDeleteRequisitionLine(RequisitionLine);
+    end;
+
     procedure InsertProdOrder(ReqLine: Record "Requisition Line"; ProdOrderChoice: Option " ",Planned,"Firm Planned","Firm Planned & Print")
     var
         MfgSetup: Record "Manufacturing Setup";
@@ -547,7 +554,7 @@ codeunit 99000813 "Carry Out Action"
             if ProdOrderChoice = ProdOrderChoice::"Firm Planned & Print" then
                 ProdOrder.Status := ProdOrder.Status::"Firm Planned"
             else
-                ProdOrder.Status := ProdOrderChoice;
+                ProdOrder.Status := "Production Order Status".FromInteger(ProdOrderChoice);
             ProdOrder."No. Series" := ProdOrder.GetNoSeriesCode;
             if ProdOrder."No. Series" = ReqLine."No. Series" then
                 ProdOrder."No." := ReqLine."Ref. Order No.";
@@ -728,7 +735,7 @@ codeunit 99000813 "Carry Out Action"
         PrintAsmOrder(AsmHeader);
         TempDocumentEntry.Init();
         TempDocumentEntry."Table ID" := DATABASE::"Assembly Header";
-        TempDocumentEntry."Document Type" := AsmHeader."Document Type"::Order;
+        TempDocumentEntry."Document Type" := AsmHeader."Document Type"::Order.AsInteger();
         TempDocumentEntry."Document No." := AsmHeader."No.";
         TempDocumentEntry."Entry No." := TempDocumentEntry.Count + 1;
         TempDocumentEntry.Insert();
@@ -793,7 +800,13 @@ codeunit 99000813 "Carry Out Action"
     procedure InsertTransHeader(ReqLine: Record "Requisition Line"; var TransHeader: Record "Transfer Header")
     var
         InvtSetup: Record "Inventory Setup";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInsertTransHeader(ReqLine, TransHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         InvtSetup.Get();
         InvtSetup.TestField("Transfer Order Nos.");
 
@@ -861,7 +874,7 @@ codeunit 99000813 "Carry Out Action"
         TransLine."Receipt Date" := ReqLine."Due Date";
         TransLine."Shipment Date" := ReqLine."Transfer Shipment Date";
         TransLine.Validate("Planning Flexibility", ReqLine."Planning Flexibility");
-        OnInsertTransLineWithReqLine(TransLine, ReqLine);
+        OnInsertTransLineWithReqLine(TransLine, ReqLine, NextLineNo);
         TransLine.Insert();
         OnAfterTransLineInsert(TransLine, ReqLine);
 
@@ -885,13 +898,13 @@ codeunit 99000813 "Carry Out Action"
 
     procedure PrintTransferOrder(TransHeader: Record "Transfer Header")
     var
-        ReportSelection: Record "Report Selections";
+        ReportSelections: Record "Report Selections";
         TransHeader2: Record "Transfer Header";
     begin
         if PrintOrder then begin
             TransHeader2 := TransHeader;
-            TransHeader2.SetRecFilter;
-            ReportSelection.PrintWithGUIYesNoWithCheck(ReportSelection.Usage::Inv1, TransHeader2, false, 0);
+            TransHeader2.SetRecFilter();
+            ReportSelections.PrintWithDialogWithCheckForCust("Report Selection Usage"::Inv1, TransHeader2, false, 0);
         end;
     end;
 
@@ -919,10 +932,44 @@ codeunit 99000813 "Carry Out Action"
             if IsHandled then
                 exit;
 
-            PurchHeader2.SetRecFilter;
-            ReportSelection.PrintWithGUIYesNoWithCheckVendor(
+            PurchHeader2.SetRecFilter();
+            ReportSelection.PrintWithDialogWithCheckForVend(
               ReportSelection.Usage::"P.Order", PurchHeader2, false, PurchHeader2.FieldNo("Buy-from Vendor No."));
         end;
+    end;
+
+    procedure PrintMultiplePurchaseOrders(var TempPurchaseHeader: Record "Purchase Header" temporary)
+    var
+        PurchaseHeader: Record "Purchase Header";
+        ReportSelections: Record "Report Selections";
+        PurchCalcDiscByType: Codeunit "Purch - Calc Disc. By Type";
+        SelectionFilterMgt: Codeunit SelectionFilterManagement;
+        TempRecRef: RecordRef;
+        RecRef: RecordRef;
+        PurchaseOrderNoFilter: Text;
+    begin
+        if not PrintOrder then
+            exit;
+
+        TempPurchaseHeader.Reset();
+        if TempPurchaseHeader.IsEmpty() then
+            exit;
+
+        TempPurchaseHeader.FindSet();
+        repeat
+            PurchaseHeader.Get(TempPurchaseHeader."Document Type", TempPurchaseHeader."No.");
+            PurchCalcDiscByType.ApplyDefaultInvoiceDiscount(0, PurchaseHeader);
+        until TempPurchaseHeader.Next() = 0;
+
+        TempRecRef.GetTable(TempPurchaseHeader);
+        RecRef.GetTable(PurchaseHeader);
+        PurchaseOrderNoFilter := SelectionFilterMgt.CreateFilterFromTempTable(TempRecRef, RecRef, PurchaseHeader.FieldNo("No."));
+
+        PurchaseHeader.SetRange("Document Type", PurchaseHeader."Document Type"::Order);
+        PurchaseHeader.SetFilter("No.", PurchaseOrderNoFilter);
+        PurchaseHeader.SetFilter("Buy-from Vendor No.", '<>%1', '');
+        ReportSelections.PrintWithGUIYesNoWithCheckVendor(
+            ReportSelections.Usage::"P.Order", PurchaseHeader, false, PurchaseHeader.FieldNo("Buy-from Vendor No."));
     end;
 
     procedure PrintAsmOrder(AsmHeader: Record "Assembly Header")
@@ -932,8 +979,8 @@ codeunit 99000813 "Carry Out Action"
     begin
         if PrintOrder and (AsmHeader."Item No." <> '') then begin
             AsmHeader2 := AsmHeader;
-            AsmHeader2.SetRecFilter;
-            ReportSelections.PrintWithGUIYesNoWithCheck(ReportSelections.Usage::"Asm.Order", AsmHeader2, false, 0);
+            AsmHeader2.SetRecFilter();
+            ReportSelections.PrintWithDialogWithCheckForCust(ReportSelections.Usage::"Asm.Order", AsmHeader2, false, 0);
         end;
     end;
 
@@ -944,8 +991,8 @@ codeunit 99000813 "Carry Out Action"
     begin
         if PrintOrder and (ProdOrder."No." <> '') then begin
             ProdOrder2 := ProdOrder;
-            ProdOrder2.SetRecFilter;
-            ReportSelection.PrintWithGUIYesNoWithCheck(ReportSelection.Usage::"Prod.Order", ProdOrder2, false, 0);
+            ProdOrder2.SetRecFilter();
+            ReportSelection.PrintWithDialogWithCheckForCust(ReportSelection.Usage::"Prod.Order", ProdOrder2, false, 0);
         end;
     end;
 
@@ -956,7 +1003,7 @@ codeunit 99000813 "Carry Out Action"
         PlanningRtngLine: Record "Planning Routing Line";
         ProdOrderRtngLine: Record "Prod. Order Routing Line";
         WMSManagement: Codeunit "WMS Management";
-        FlushingMethod: Option;
+        FlushingMethod: Enum "Flushing Method Routing";
     begin
         PlanningRtngLine.SetRange("Worksheet Template Name", ReqLine."Worksheet Template Name");
         PlanningRtngLine.SetRange("Worksheet Batch Name", ReqLine."Journal Batch Name");
@@ -987,13 +1034,15 @@ codeunit 99000813 "Carry Out Action"
 
                 FlushingMethod := ProdOrderRtngLine."Flushing Method";
                 if ProdOrderRtngLine."Flushing Method" = ProdOrderRtngLine."Flushing Method"::Manual then
-                    ProdOrderRtngLine."To-Production Bin Code" := WMSManagement.GetProdCenterBinCode(
-                        PlanningRtngLine.Type, PlanningRtngLine."No.", ReqLine."Location Code", true,
-                        FlushingMethod)
+                    ProdOrderRtngLine."To-Production Bin Code" :=
+                        WMSManagement.GetProdCenterBinCode(
+                            PlanningRtngLine.Type, PlanningRtngLine."No.", ReqLine."Location Code", true,
+                            FlushingMethod.AsInteger())
                 else
-                    ProdOrderRtngLine."Open Shop Floor Bin Code" := WMSManagement.GetProdCenterBinCode(
-                        PlanningRtngLine.Type, PlanningRtngLine."No.", ReqLine."Location Code", true,
-                        FlushingMethod);
+                    ProdOrderRtngLine."Open Shop Floor Bin Code" :=
+                        WMSManagement.GetProdCenterBinCode(
+                            PlanningRtngLine.Type, PlanningRtngLine."No.", ReqLine."Location Code", true,
+                            FlushingMethod.AsInteger());
 
                 ProdOrderRtngLine.UpdateDatetime;
                 OnAfterTransferPlanningRtngLine(PlanningRtngLine, ProdOrderRtngLine);
@@ -1086,7 +1135,7 @@ codeunit 99000813 "Carry Out Action"
 
         TempDocumentEntry.Init();
         TempDocumentEntry."Table ID" := DATABASE::"Production Order";
-        TempDocumentEntry."Document Type" := NewProdOrder.Status;
+        TempDocumentEntry."Document Type" := NewProdOrder.Status.AsInteger();
         TempDocumentEntry."Document No." := NewProdOrder."No.";
         TempDocumentEntry."Entry No." := TempDocumentEntry.Count + 1;
         TempDocumentEntry.Insert();
@@ -1121,9 +1170,11 @@ codeunit 99000813 "Carry Out Action"
         SalesLine: Record "Sales Line";
         ProdOrderComp: Record "Prod. Order Component";
         AsmLine: Record "Assembly Line";
+        ServiceLine: Record "Service Line";
         SalesLineReserve: Codeunit "Sales Line-Reserve";
         ProdOrderCompReserve: Codeunit "Prod. Order Comp.-Reserve";
         AsmLineReserve: Codeunit "Assembly Line-Reserve";
+        ServiceLineReserve: Codeunit "Service Line-Reserve";
         ReservQty: Decimal;
         ReservQtyBase: Decimal;
     begin
@@ -1163,6 +1214,15 @@ codeunit 99000813 "Carry Out Action"
                         AsmLine.Modify();
                     end;
                 end;
+            DATABASE::"Service Line":
+                begin
+                    ServiceLine.Get(ReqLine."Demand Subtype", ReqLine."Demand Order No.", ReqLine."Demand Line No.");
+                    ServiceLineReserve.BindToProdOrder(ServiceLine, ProdOrderLine, ReservQty, ReservQtyBase);
+                    if ServiceLine.Reserve = ServiceLine.Reserve::Never then begin
+                        ServiceLine.Reserve := ServiceLine.Reserve::Optional;
+                        ServiceLine.Modify();
+                    end;
+                end;
         end;
         ProdOrderLine.Modify();
     end;
@@ -1172,9 +1232,11 @@ codeunit 99000813 "Carry Out Action"
         ProdOrderComp: Record "Prod. Order Component";
         SalesLine: Record "Sales Line";
         AsmLine: Record "Assembly Line";
+        ServiceLine: Record "Service Line";
         ProdOrderCompReserve: Codeunit "Prod. Order Comp.-Reserve";
         SalesLineReserve: Codeunit "Sales Line-Reserve";
         AsmLineReserve: Codeunit "Assembly Line-Reserve";
+        ServiceLineReserve: Codeunit "Service Line-Reserve";
         ReservQty: Decimal;
         ReservQtyBase: Decimal;
     begin
@@ -1212,6 +1274,15 @@ codeunit 99000813 "Carry Out Action"
                         AsmLine.Modify();
                     end;
                 end;
+            DATABASE::"Service Line":
+                begin
+                    ServiceLine.Get(ReqLine."Demand Subtype", ReqLine."Demand Order No.", ReqLine."Demand Line No.");
+                    ServiceLineReserve.BindToTransfer(ServiceLine, TransLine, ReservQty, ReservQtyBase);
+                    if ServiceLine.Reserve = ServiceLine.Reserve::Never then begin
+                        ServiceLine.Reserve := ServiceLine.Reserve::Optional;
+                        ServiceLine.Modify();
+                    end;
+                end;
         end;
         TransLine.Modify();
     end;
@@ -1221,9 +1292,11 @@ codeunit 99000813 "Carry Out Action"
         SalesLine: Record "Sales Line";
         ProdOrderComp: Record "Prod. Order Component";
         AsmLine: Record "Assembly Line";
+        ServiceLine: Record "Service Line";
         SalesLineReserve: Codeunit "Sales Line-Reserve";
         ProdOrderCompReserve: Codeunit "Prod. Order Comp.-Reserve";
         AsmLineReserve: Codeunit "Assembly Line-Reserve";
+        ServiceLineReserve: Codeunit "Service Line-Reserve";
         ReservQty: Decimal;
         ReservQtyBase: Decimal;
     begin
@@ -1263,6 +1336,15 @@ codeunit 99000813 "Carry Out Action"
                         AsmLine.Modify();
                     end;
                 end;
+            DATABASE::"Service Line":
+                begin
+                    ServiceLine.Get(ReqLine."Demand Subtype", ReqLine."Demand Order No.", ReqLine."Demand Line No.");
+                    ServiceLineReserve.BindToAssembly(ServiceLine, AsmHeader, ReservQty, ReservQtyBase);
+                    if ServiceLine.Reserve = ServiceLine.Reserve::Never then begin
+                        ServiceLine.Reserve := ServiceLine.Reserve::Optional;
+                        ServiceLine.Modify();
+                    end;
+                end;
         end;
         AsmHeader.Modify();
     end;
@@ -1271,9 +1353,11 @@ codeunit 99000813 "Carry Out Action"
     var
         ProdOrderComp: Record "Prod. Order Component";
         SalesLine: Record "Sales Line";
+        AsmLine: Record "Assembly Line";
         ServiceLine: Record "Service Line";
         ProdOrderCompReserve: Codeunit "Prod. Order Comp.-Reserve";
         SalesLineReserve: Codeunit "Sales Line-Reserve";
+        AssemblyLineReserve: Codeunit "Assembly Line-Reserve";
         ServiceLineReserve: Codeunit "Service Line-Reserve";
     begin
         case SupplyReqLine."Demand Type" of
@@ -1294,6 +1378,12 @@ codeunit 99000813 "Carry Out Action"
                     end;
                     SalesLineReserve.BindToRequisition(
                       SalesLine, DemandReqLine, SupplyReqLine."Demand Quantity", SupplyReqLine."Demand Quantity (Base)");
+                end;
+            DATABASE::"Assembly Line":
+                begin
+                    AsmLine.Get(SupplyReqLine."Demand Subtype", SupplyReqLine."Demand Order No.", SupplyReqLine."Demand Line No.");
+                    AssemblyLineReserve.BindToRequisition(
+                      AsmLine, DemandReqLine, SupplyReqLine."Demand Quantity", SupplyReqLine."Demand Quantity (Base)");
                 end;
             DATABASE::"Service Line":
                 begin
@@ -1338,6 +1428,11 @@ codeunit 99000813 "Carry Out Action"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterDeleteOrderLines(RequisitionLine: Record "Requisition Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterDeleteRequisitionLine(var RequisitionLine: Record "Requisition Line")
     begin
     end;
 
@@ -1407,7 +1502,17 @@ codeunit 99000813 "Carry Out Action"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeDeleteRequisitionLine(var RequisitionLine: Record "Requisition Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeDeleteTransferLines(RequisitionLine: Record "Requisition Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTransHeader(ReqLine: Record "Requisition Line"; var TransHeader: Record "Transfer Header"; var IsHandled: Boolean)
     begin
     end;
 
@@ -1448,7 +1553,7 @@ codeunit 99000813 "Carry Out Action"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnInsertTransLineWithReqLine(var TransferLine: Record "Transfer Line"; var RequisitionLine: Record "Requisition Line")
+    local procedure OnInsertTransLineWithReqLine(var TransferLine: Record "Transfer Line"; var RequisitionLine: Record "Requisition Line"; var NextLineNo: Integer)
     begin
     end;
 

@@ -11,25 +11,40 @@ codeunit 5343 "CRM Sales Order to Sales Order"
 
     var
         CannotCreateSalesOrderInNAVTxt: Label 'The sales order cannot be created.';
-        NoCRMAccountForOrderErr: Label 'Sales order %1 is created for %2 %3, which doesn''t correspond to an account in %4.', Comment = '%1=Dynamics CRM Sales Order Name, %2 - customer id type, %3 customer id, %4 - Microsoft Dynamics CRM';
+        NoCRMAccountForOrderErr: Label 'Sales order %1 is created for %2 %3, which doesn''t correspond to an account in %4.', Comment = '%1=CDS Sales Order Name, %2 - customer id type, %3 customer id, %4 - CDS service name';
         ItemDoesNotExistErr: Label '%1 The item %2 does not exist.', Comment = '%1= the text: "The sales order cannot be created.", %2=product name';
-        NoCustomerErr: Label '%1 There is no potential customer defined on the %3 sales order %2.', Comment = '%1= the text: "The Dynamics CRM Sales Order cannot be created.", %2=sales order title, %3 - Microsoft Dynamics CRM';
+        NoCustomerErr: Label '%1 There is no potential customer defined on the %3 sales order %2.', Comment = '%1= the text: "The sales order cannot be created.", %2=sales order title, %3 - CDS service name';
         CRMSynchHelper: Codeunit "CRM Synch. Helper";
         CRMProductName: Codeunit "CRM Product Name";
         LastSalesLineNo: Integer;
-        NotCoupledCustomerErr: Label '%1 There is no customer coupled to %3 account %2.', Comment = '%1= the text: "The Dynamics CRM Sales Order cannot be created.", %2=account name, %3 - Microsoft Dynamics CRM';
-        NotCoupledCRMProductErr: Label '%1 The %3 product %2 is not coupled to an item.', Comment = '%1= the text: "The Dynamics CRM Sales Order cannot be created.", %2=product name, %3 - Microsoft Dynamics CRM';
-        NotCoupledCRMResourceErr: Label '%1 The %3 resource %2 is not coupled to a resource.', Comment = '%1= the text: "The Dynamics CRM Sales Order cannot be created.", %2=resource name, %3 - Microsoft Dynamics CRM';
-        NotCoupledCRMSalesOrderErr: Label 'The %2 sales order %1 is not coupled.', Comment = '%1=sales order number, %2 - Microsoft Dynamics CRM';
-        NotCoupledSalesHeaderErr: Label 'The sales order %1 is not coupled to %2.', Comment = '%1=sales order number, %2 - Microsoft Dynamics CRM';
-        OverwriteCRMDiscountQst: Label 'There is a discount on the %2 sales order, which will be overwritten by %1 settings. You will have the possibility to update the discounts directly on the sales order, after it is created. Do you want to continue?', Comment = '%1 - product name, %2 - Microsoft Dynamics CRM';
-        ResourceDoesNotExistErr: Label '%1 The resource %2 does not exist.', Comment = '%1= the text: "The Dynamics CRM Sales Order cannot be created.", %2=product name';
-        UnexpectedProductTypeErr: Label '%1 Unexpected value of product type code for product %2. The supported values are: sales inventory, services.', Comment = '%1= the text: "The Dynamics CRM Sales Order cannot be created.", %2=product name';
-        ZombieCouplingErr: Label 'Although the coupling from %2 exists, the sales order had been manually deleted. If needed, please use the menu to create it again in %1.', Comment = '%1 - product name, %2 - Microsoft Dynamics CRM';
-        MissingWriteInProductNoErr: Label '%1 %2 %3 contains a write-in product. You must choose the default write-in product in Sales & Receivables Setup window.', Comment = '%1 - CRM product name,%2 - document type (order or quote), %3 - document number';
+        NotCoupledCustomerErr: Label '%1 There is no customer coupled to %3 account %2.', Comment = '%1= the text: "The sales order cannot be created.", %2=account name, %3 - CDS service name';
+        NotCoupledCRMProductErr: Label '%1 The %3 product %2 is not coupled to an item.', Comment = '%1= the text: "The sales order cannot be created.", %2=product name, %3 - CDS service name';
+        NotCoupledCRMResourceErr: Label '%1 The %3 resource %2 is not coupled to a resource.', Comment = '%1= the text: "The sales order cannot be created.", %2=resource name, %3 - CDS service name';
+        NotCoupledCRMSalesOrderErr: Label 'The %2 sales order %1 is not coupled.', Comment = '%1=sales order number, %2 - CDS service name';
+        NotCoupledSalesHeaderErr: Label 'The sales order %1 is not coupled to %2.', Comment = '%1=sales order number, %2 - CDS service name';
+        OverwriteCRMDiscountQst: Label 'There is a discount on the %2 sales order, which will be overwritten by %1 settings. You will have the possibility to update the discounts directly on the sales order, after it is created. Do you want to continue?', Comment = '%1 - product name, %2 - CDS service name';
+        ResourceDoesNotExistErr: Label '%1 The resource %2 does not exist.', Comment = '%1= the text: "The sales order cannot be created.", %2=product name';
+        UnexpectedProductTypeErr: Label '%1 Unexpected value of product type code for product %2. The supported values are: sales inventory, services.', Comment = '%1= the text: "The sales order cannot be created.", %2=product name';
+        ZombieCouplingErr: Label 'Although the coupling from %2 exists, the sales order had been manually deleted. If needed, please use the menu to create it again in %1.', Comment = '%1 - product name, %2 - CDS service name';
+        MissingWriteInProductNoErr: Label '%1 %2 %3 contains a write-in product. You must choose the default write-in product in Sales & Receivables Setup window.', Comment = '%1 - CDS service name,%2 - document type (order or quote), %3 - document number';
         MisingWriteInProductTelemetryMsg: Label 'The user is missing a default write-in product when creating a sales order from a %1 order.', Locked = true;
         CrmTelemetryCategoryTok: Label 'AL CRM Integration', Locked = true;
-        SuccessfullyCoupledSalesOrderTelemetryMsg: Label 'The user successfully coupled a sales order to a %1 order.', Locked = true;
+        SuccessfullyCoupledSalesOrderTelemetryMsg: Label 'Successfully coupled sales order %2 to %1 order %3.', Locked = true;
+        SuccessfullyCreatedSalesOrderHeaderTelemetryMsg: Label 'Successfully created order header %2 from %1 order %3.', Locked = true;
+        SuccessfullyCreatedSalesOrderNotesTelemetryMsg: Label 'Successfully created notes for sales order %2 from %1 order %3.', Locked = true;
+        SuccessfullyCreatedSalesOrderLinesTelemetryMsg: Label 'Successfully created lines for sales order %2 from %1 order %3.', Locked = true;
+        SuccessfullyAppliedSalesOrderDiscountsTelemetryMsg: Label 'Successfully applied discounts from %1 order %3 to sales order %2.', Locked = true;
+        SuccessfullySetLastBackOfficeSubmitTelemetryMsg: Label 'Successfully set lastbackofficesubmit on %1 order %2 to the following date: %3.', Locked = true;
+        StartingToCreateSalesOrderHeaderTelemetryMsg: Label 'Starting to create order header from %1 order %2.', Locked = true;
+        StartingToCreateSalesOrderLinesTelemetryMsg: Label 'Starting to create order lines from %1 order %2.', Locked = true;
+        StartingToCreateSalesOrderNotesTelemetryMsg: Label 'Starting to create order lines from %1 order %2.', Locked = true;
+        StartingToApplySalesOrderDiscountsTelemetryMsg: Label 'Starting to appliy discounts from %1 order %3 to sales order %2.', Locked = true;
+        StartingToSetLastBackOfficeSubmitTelemetryMsg: Label 'Starting to set lastbackofficesubmit on %1 order %2 to the following date: %3.', Locked = true;
+        NoLinesFoundInSalesOrderTelemetryMsg: Label 'No lines found in %1 order %2.', Locked = true;
+        NoNotesFoundInSalesOrderTelemetryMsg: Label 'No notes found in %1 order %2.', Locked = true;
+        StartingToUncoupleSalesOrderTelemetryMsg: Label 'Starting to uncouple sales order %2 from %1 order %3.', Locked = true;
+        SuccessfullyUncoupledSalesOrderTelemetryMsg: Label 'Successfully uncoupled sales order %2 from %1 order %3.', Locked = true;
+        FailedToUncoupleSalesOrderTelemetryMsg: Label 'Failed to uncouple sales order %2 from %1 order %3.', Locked = true;
 
     local procedure ApplySalesOrderDiscounts(CRMSalesorder: Record "CRM Salesorder"; var SalesHeader: Record "Sales Header")
     var
@@ -40,6 +55,8 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         if (CRMSalesorder.DiscountAmount = 0) and (CRMSalesorder.DiscountPercentage = 0) then
             exit;
 
+        Session.LogMessage('0000DEV', StrSubstNo(StartingToApplySalesOrderDiscountsTelemetryMsg, CRMProductName.CDSServiceName(), SalesHeader.SystemId, CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
+
         // Attempt to set the discount, if NAV general and customer settings allow it
         // Using CRM discounts
         CRMDiscountAmount := CRMSalesorder.TotalLineItemAmount - CRMSalesorder.TotalAmountLessFreight;
@@ -48,8 +65,16 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         // NAV settings (in G/L Setup as well as per-customer discounts) did not allow using the CRM discounts
         // Using NAV discounts
         // But the user will be able to manually update the discounts after the order is created in NAV
-        if not Confirm(StrSubstNo(OverwriteCRMDiscountQst, PRODUCTNAME.Short, CRMProductName.SHORT), true) then
-            Error('');
+        if not HideSalesOrderDiscountsDialog() then
+            if not Confirm(StrSubstNo(OverwriteCRMDiscountQst, PRODUCTNAME.Short, CRMProductName.CDSServiceName()), true) then
+                Error('');
+
+        Session.LogMessage('0000DEW', StrSubstNo(SuccessfullyAppliedSalesOrderDiscountsTelemetryMsg, CRMProductName.CDSServiceName(), SalesHeader.SystemId, CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
+    end;
+
+    local procedure HideSalesOrderDiscountsDialog() Hide: Boolean;
+    begin
+        OnHideSalesOrderDiscountsDialog(Hide);
     end;
 
     local procedure CopyCRMOptionFields(CRMSalesorder: Record "CRM Salesorder"; var SalesHeader: Record "Sales Header")
@@ -58,7 +83,7 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         CRMOptionMapping: Record "CRM Option Mapping";
     begin
         if CRMOptionMapping.FindRecordID(
-             DATABASE::"CRM Account", CRMAccount.FieldNo(Address1_ShippingMethodCodeEnum), CRMSalesorder.ShippingMethodCodeEnum) or
+             DATABASE::"CRM Account", CRMAccount.FieldNo(Address1_ShippingMethodCodeEnum), CRMSalesorder.ShippingMethodCodeEnum.AsInteger()) or
            CRMOptionMapping.FindRecordID(
              DATABASE::"CRM Account", CRMAccount.FieldNo(Address1_ShippingMethodCode), CRMSalesorder.ShippingMethodCode)
         then
@@ -67,7 +92,7 @@ codeunit 5343 "CRM Sales Order to Sales Order"
               CopyStr(CRMOptionMapping.GetRecordKeyValue, 1, MaxStrLen(SalesHeader."Shipping Agent Code")));
 
         if CRMOptionMapping.FindRecordID(
-             DATABASE::"CRM Account", CRMAccount.FieldNo(PaymentTermsCodeEnum), CRMSalesorder.PaymentTermsCodeEnum) or
+             DATABASE::"CRM Account", CRMAccount.FieldNo(PaymentTermsCodeEnum), CRMSalesorder.PaymentTermsCodeEnum.AsInteger()) or
            CRMOptionMapping.FindRecordID(
              DATABASE::"CRM Account", CRMAccount.FieldNo(PaymentTermsCode), CRMSalesorder.PaymentTermsCode)
         then
@@ -76,7 +101,7 @@ codeunit 5343 "CRM Sales Order to Sales Order"
               CopyStr(CRMOptionMapping.GetRecordKeyValue, 1, MaxStrLen(SalesHeader."Payment Terms Code")));
 
         if CRMOptionMapping.FindRecordID(
-             DATABASE::"CRM Account", CRMAccount.FieldNo(Address1_FreightTermsCodeEnum), CRMSalesorder.FreightTermsCodeEnum) or
+             DATABASE::"CRM Account", CRMAccount.FieldNo(Address1_FreightTermsCodeEnum), CRMSalesorder.FreightTermsCodeEnum.AsInteger()) or
            CRMOptionMapping.FindRecordID(
              DATABASE::"CRM Account", CRMAccount.FieldNo(Address1_FreightTermsCode), CRMSalesorder.FreightTermsCode)
         then
@@ -127,21 +152,39 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         SalesHeader.Validate("Ship-to County", CopyStr(CRMSalesorder.ShipTo_StateOrProvince, 1, MaxStrLen(SalesHeader."Ship-to County")));
     end;
 
-    local procedure SetLineDescription(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; LineDescription: Text)
+    local procedure SetLineDescription(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var CRMSalesorderdetail: Record "CRM Salesorderdetail")
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
+        LineDescriptionInStream: InStream;
+        CRMSalesOrderLineDescription: Text;
+        ExtendedDescription: Text;
     begin
-        if StrLen(LineDescription) > MaxStrLen(SalesLine.Description) then begin
-            SalesLine.Description := CopyStr(LineDescription, 1, MaxStrLen(SalesLine.Description));
-            CreateExtendedDescriptionOrderLines(
-              SalesHeader,
-              CopyStr(
-                LineDescription,
-                MaxStrLen(SalesLine.Description) + 1));
-        end else begin
-            SalesReceivablesSetup.get();
-            if (SalesLine."No." = SalesReceivablesSetup."Write-in Product No.") then
-                SalesLine.Description := CopyStr(LineDescription, 1, MaxStrLen(SalesLine.Description));
+        CRMSalesorderdetail.CalcFields(Description);
+        CRMSalesorderdetail.Description.CreateInStream(LineDescriptionInStream, TEXTENCODING::UTF16);
+        LineDescriptionInStream.ReadText(CRMSalesOrderLineDescription);
+
+        if CRMSalesOrderLineDescription = '' then
+            CRMSalesOrderLineDescription := CRMSalesorderdetail.ProductDescription;
+
+        ExtendedDescription := CRMSalesOrderLineDescription;
+
+        // in case of write-in product - write the description directly in the main sales line description
+        if SalesReceivablesSetup.Get() then
+            if SalesLine."No." = SalesReceivablesSetup."Write-in Product No." then begin
+                SalesLine.Description := CopyStr(CRMSalesOrderLineDescription, 1, MaxStrLen(SalesLine.Description));
+                if StrLen(CRMSalesOrderLineDescription) > MaxStrLen(SalesLine.Description) then
+                    ExtendedDescription := CopyStr(CRMSalesOrderLineDescription, MaxStrLen(SalesLine.Description) + 1)
+                else
+                    ExtendedDescription := '';
+            end;
+
+        // in case of inventory item - write the item name in the main line and create extended lines with the extended description
+        CreateExtendedDescriptionOrderLines(SalesHeader, ExtendedDescription);
+
+        // in case of line descriptions with multple lines, add all lines of the line descirption
+        while not LineDescriptionInStream.EOS() do begin
+            LineDescriptionInStream.ReadText(ExtendedDescription);
+            CreateExtendedDescriptionOrderLines(SalesHeader, ExtendedDescription);
         end;
     end;
 
@@ -169,38 +212,38 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         if IsNullGuid(CRMSalesorder.SalesOrderId) then
             exit;
 
-        CreateSalesOrderHeader(CRMSalesorder, SalesHeader);
-        CRMIntegrationRecord.CoupleRecordIdToCRMID(SalesHeader.RecordId, CRMSalesorder.SalesOrderId);
-        CreateSalesOrderNotes(CRMSalesorder, SalesHeader);
-        CreateSalesOrderLines(CRMSalesorder, SalesHeader);
-        ApplySalesOrderDiscounts(CRMSalesorder, SalesHeader);
-        // Flag sales order has been submitted to NAV.
-        SetLastBackOfficeSubmit(CRMSalesorder, Today);
-        SendTraceTag('000083B', CrmTelemetryCategoryTok, VERBOSITY::Normal,
-          StrSubstNo(SuccessfullyCoupledSalesOrderTelemetryMsg, CRMProductName.SHORT), DATACLASSIFICATION::SystemMetadata);
+        // the order can already be coupled as a result of processing the Won quote from which the order was created in Dynamics 365 sales
+        // in this case, we don't need to create one more order - it is already coupled
+        if not CRMIntegrationRecord.FindByCRMID(CRMSalesorder.SalesOrderId) then begin
+            CreateSalesOrderHeader(CRMSalesorder, SalesHeader);
+            CRMIntegrationRecord.CoupleRecordIdToCRMID(SalesHeader.RecordId, CRMSalesorder.SalesOrderId);
+            CreateSalesOrderNotes(CRMSalesorder, SalesHeader);
+            CreateSalesOrderLines(CRMSalesorder, SalesHeader);
+            ApplySalesOrderDiscounts(CRMSalesorder, SalesHeader);
+
+            SetCompanyId(CrmSalesOrder);
+            SetLastBackOfficeSubmit(CRMSalesorder, Today);
+            Session.LogMessage('000083B', StrSubstNo(SuccessfullyCoupledSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), SalesHeader.SystemId, CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
+        end;
 
         exit(true);
     end;
 
-    [EventSubscriber(ObjectType::Table, 36, 'OnBeforeDeleteEvent', '', false, false)]
-    [Scope('OnPrem')]
-    procedure ClearLastBackOfficeSubmitOnSalesHeaderDelete(var Rec: Record "Sales Header"; RunTrigger: Boolean)
+    local procedure SetCompanyId(var CRMSalesorder: Record "CRM Salesorder")
     var
-        CRMSalesorder: Record "CRM Salesorder";
-        CRMIntegrationRecord: Record "CRM Integration Record";
-        CRMIntegrationManagement: Codeunit "CRM Integration Management";
+        CDSIntegrationImpl: Codeunit "CDS Integration Impl.";
+        CDSIntTableSubscriber: Codeunit "CDS Int. Table. Subscriber";
+        DestinationRecordRef: RecordRef;
     begin
-        if Rec.IsTemporary then
-            exit;
-
-        if CRMIntegrationManagement.IsCRMIntegrationEnabled then
-            if CRMIntegrationRecord.FindIDFromRecordID(Rec.RecordId, CRMSalesorder.SalesOrderId) then begin
-                if not CRMIntegrationManagement.IsWorkingConnection then
-                    exit;
-                if CRMSalesorder.Find then
-                    if CRMSalesOrder.StateCode = CRMSalesOrder.StateCode::Submitted then
-                        SetLastBackOfficeSubmit(CRMSalesorder, 0D);
-            end;
+        if CDSIntegrationImpl.IsIntegrationEnabled() then begin
+            DestinationRecordRef.GetTable(CRMSalesorder);
+            CRMSalesorder.StateCode := CRMSalesorder.StateCode::Active;
+            CRMSalesorder.Modify();
+            CDSIntTableSubscriber.SetCompanyId(DestinationRecordRef);
+            DestinationRecordRef.Modify();
+            CRMSalesorder.StateCode := CRMSalesorder.StateCode::Submitted;
+            CRMSalesorder.Modify();
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, 36, 'OnBeforeDeleteEvent', '', false, false)]
@@ -211,6 +254,9 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         CRMIntegrationRecord: Record "CRM Integration Record";
         CRMIntegrationManagement: Codeunit "CRM Integration Management";
     begin
+        if Rec.IsTemporary then
+            exit;
+
         // RunTrigger is expected to be false when deleting Sales Header after posting.
         // In this case, we should not change CRM Salesorder state here.
         if not RunTrigger then
@@ -225,7 +271,17 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         if not CRMIntegrationRecord.FindIDFromRecordID(Rec.RecordId, CRMSalesorder.SalesOrderId) then
             exit;
 
-        if CRMIntegrationRecord.RemoveCouplingToRecord(Rec.RecordId) then;
+        Session.LogMessage('0000DEX', StrSubstNo(StartingToUncoupleSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), Rec.SystemId, CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
+
+        if not CRMIntegrationManagement.IsWorkingConnection() then begin
+            Session.LogMessage('0000DI9', StrSubstNo(FailedToUncoupleSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), Rec.SystemId, CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
+            exit;
+        end;
+
+        if CRMIntegrationManagement.RemoveCoupling(Rec.RecordId(), false) then
+            Session.LogMessage('0000DEY', StrSubstNo(SuccessfullyUncoupledSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), Rec.SystemId, CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok)
+        else
+            Session.LogMessage('0000DEZ', StrSubstNo(FailedToUncoupleSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), Rec.SystemId, CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Assemble-to-Order Link", 'OnBeforeSalesLineCheckAvailShowWarning', '', false, false)]
@@ -256,11 +312,11 @@ codeunit 5343 "CRM Sales Order to Sales Order"
     local procedure CreateSalesOrderHeader(CRMSalesorder: Record "CRM Salesorder"; var SalesHeader: Record "Sales Header")
     var
         Customer: Record Customer;
-        CDSIntegrationImpl: Codeunit "CDS Integration Impl.";
-        CDSIntTableSubscriber: Codeunit "CDS Int. Table. Subscriber";
-        SourceRecordRef: RecordRef;
-        DestinationRecordRef: RecordRef;
+        QuoteSalesHeader: Record "Sales header";
+        CRMQuote: Record "CRM Quote";
+        CRMQuoteToSalesQuote: Codeunit "CRM Quote to Sales Quote";
     begin
+        Session.LogMessage('0000DF0', StrSubstNo(StartingToCreateSalesOrderHeaderTelemetryMsg, CRMProductName.CDSServiceName(), CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
         SalesHeader.Init();
         SalesHeader.Validate("Document Type", SalesHeader."Document Type"::Order);
         SalesHeader.Validate(Status, SalesHeader.Status::Open);
@@ -276,17 +332,19 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         SalesHeader.Validate("Payment Discount %", CRMSalesorder.DiscountPercentage);
         SalesHeader.Validate("External Document No.", CopyStr(CRMSalesorder.Name, 1, MaxStrLen(SalesHeader."External Document No.")));
 
+        // if this order was made out of a won quote, and that won quote is coupled, set the Quote No. on the Sales header too
+        if not IsNullGuid(CRMSalesorder.QuoteId) then
+            if CRMQuote.Get(CRMSalesOrder.QuoteId) then begin
+                QuoteSalesHeader.SetRange("Your Reference", CRMQuote.QuoteNumber);
+                if QuoteSalesHeader.FindLast() then begin
+                    SalesHeader."Quote No." := QuoteSalesHeader."No.";
+                    CRMQuoteToSalesQuote.ManageSalesQuoteArchive(QuoteSalesHeader);
+                end;
+            end;
+
         OnCreateSalesOrderHeaderOnBeforeSalesHeaderInsert(SalesHeader, CRMSalesorder);
         SalesHeader.Insert();
-
-        // set company id and owner on CDS salesorder
-        if CDSIntegrationImpl.IsIntegrationEnabled() then begin
-            SourceRecordRef.GetTable(SalesHeader);
-            DestinationRecordRef.GetTable(CRMSalesorder);
-            CDSIntTableSubscriber.SetCompanyId(DestinationRecordRef);
-            CDSIntTableSubscriber.SetOwnerId(SourceRecordRef, DestinationRecordRef);
-            DestinationRecordRef.Modify();
-        end;
+        Session.LogMessage('0000DF1', StrSubstNo(SuccessfullyCreatedSalesOrderHeaderTelemetryMsg, CRMProductName.CDSServiceName(), SalesHeader.SystemId, CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
     end;
 
     local procedure CreateSalesOrderNotes(CRMSalesorder: Record "CRM Salesorder"; var SalesHeader: Record "Sales Header")
@@ -295,19 +353,24 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         RecordLink: Record "Record Link";
         CRMAnnotationCoupling: Record "CRM Annotation Coupling";
     begin
+        Session.LogMessage('0000DF2', StrSubstNo(StartingToCreateSalesOrderNotesTelemetryMsg, CRMProductName.CDSServiceName(), CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
         CRMAnnotation.SetRange(ObjectId, CRMSalesorder.SalesOrderId);
-        CRMAnnotation.SetRange(IsDocument, true);
+        CRMAnnotation.SetRange(IsDocument, false);
         CRMAnnotation.SetRange(FileSize, 0);
-        if CRMAnnotation.FindSet then
+        if CRMAnnotation.FindSet then begin
             repeat
                 CreateNote(SalesHeader, CRMAnnotation, RecordLink);
                 CRMAnnotationCoupling.CoupleRecordLinkToCRMAnnotation(RecordLink, CRMAnnotation);
             until CRMAnnotation.Next = 0;
+            Session.LogMessage('0000DF3', StrSubstNo(SuccessfullyCreatedSalesOrderNotesTelemetryMsg, CRMProductName.CDSServiceName(), SalesHeader.SystemId, CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok)
+        end else
+            Session.LogMessage('0000DF4', StrSubstNo(NoNotesFoundInSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
     end;
 
     [Scope('OnPrem')]
     procedure CreateNote(SalesHeader: Record "Sales Header"; CRMAnnotation: Record "CRM Annotation"; var RecordLink: Record "Record Link")
     var
+        CRMAnnotationCoupling: Record "CRM Annotation Coupling";
         RecordLinkManagement: Codeunit "Record Link Management";
         InStream: InStream;
         AnnotationText: Text;
@@ -319,6 +382,7 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         CRMAnnotation.CalcFields(NoteText);
         CRMAnnotation.NoteText.CreateInStream(InStream, TEXTENCODING::UTF16);
         InStream.Read(AnnotationText);
+        AnnotationText := CRMAnnotationCoupling.ExtractNoteText(AnnotationText);
         RecordLinkManagement.WriteNote(RecordLink, AnnotationText);
         RecordLink.Created := CRMAnnotation.CreatedOn;
         RecordLink.Company := CompanyName;
@@ -330,19 +394,24 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         CRMSalesorderdetail: Record "CRM Salesorderdetail";
         SalesLine: Record "Sales Line";
     begin
+        Session.LogMessage('0000DF5', StrSubstNo(StartingToCreateSalesOrderLinesTelemetryMsg, CRMProductName.CDSServiceName(), CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
+
         // If any of the products on the lines are not found in NAV, err
         CRMSalesorderdetail.SetRange(SalesOrderId, CRMSalesorder.SalesOrderId); // Get all sales order lines
 
         if CRMSalesorderdetail.FindSet then begin
             repeat
                 InitializeSalesOrderLine(CRMSalesorderdetail, SalesHeader, SalesLine);
+                OnCreateSalesOrderLinesOnBeforeSalesLineInsert(SalesLine, CRMSalesorderdetail);
                 SalesLine.Insert();
                 if SalesLine."Qty. to Assemble to Order" <> 0 then
                     SalesLine.Validate("Qty. to Assemble to Order");
             until CRMSalesorderdetail.Next = 0;
+            Session.LogMessage('0000DF6', StrSubstNo(SuccessfullyCreatedSalesOrderLinesTelemetryMsg, CRMProductName.CDSServiceName(), SalesHeader.SystemId, CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
         end else begin
             SalesLine.Validate("Document Type", SalesHeader."Document Type");
             SalesLine.Validate("Document No.", SalesHeader."No.");
+            Session.LogMessage('0000DF7', StrSubstNo(NoLinesFoundInSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
         end;
 
         SalesLine.InsertFreightLine(CRMSalesorder.FreightAmount);
@@ -381,20 +450,21 @@ codeunit 5343 "CRM Sales Order to Sales Order"
     procedure GetCoupledCRMSalesorder(SalesHeader: Record "Sales Header"; var CRMSalesorder: Record "CRM Salesorder")
     var
         CRMIntegrationRecord: Record "CRM Integration Record";
+        CRMIntegrationManagement: Codeunit "CRM Integration Management";
         CoupledCRMId: Guid;
     begin
         if SalesHeader.IsEmpty then
-            Error(NotCoupledSalesHeaderErr, SalesHeader."No.", CRMProductName.SHORT);
+            Error(NotCoupledSalesHeaderErr, SalesHeader."No.", CRMProductName.CDSServiceName());
 
         if not CRMIntegrationRecord.FindIDFromRecordID(SalesHeader.RecordId, CoupledCRMId) then
-            Error(NotCoupledSalesHeaderErr, SalesHeader."No.", CRMProductName.SHORT);
+            Error(NotCoupledSalesHeaderErr, SalesHeader."No.", CRMProductName.CDSServiceName());
 
         if CRMSalesorder.Get(CoupledCRMId) then
             exit;
 
         // If we reached this point, a zombie coupling exists but the sales order most probably was deleted manually by the user.
-        CRMIntegrationRecord.RemoveCouplingToCRMID(CoupledCRMId, DATABASE::"Sales Header");
-        Error(ZombieCouplingErr, PRODUCTNAME.Short, CRMProductName.SHORT);
+        CRMIntegrationManagement.RemoveCoupling(Database::"Sales Header", Database::"CRM Salesorder", CoupledCRMId, false);
+        Error(ZombieCouplingErr, PRODUCTNAME.Short, CRMProductName.CDSServiceName());
     end;
 
     procedure GetCoupledCustomer(CRMSalesorder: Record "CRM Salesorder"; var Customer: Record Customer): Boolean
@@ -405,15 +475,15 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         CRMAccountId: Guid;
     begin
         if IsNullGuid(CRMSalesorder.CustomerId) then
-            Error(NoCustomerErr, CannotCreateSalesOrderInNAVTxt, CRMSalesorder.Description, CRMProductName.SHORT);
+            Error(NoCustomerErr, CannotCreateSalesOrderInNAVTxt, CRMSalesorder.Description, CRMProductName.CDSServiceName());
 
         // Get the ID of the CRM Account associated to the sales order. Works for both CustomerType(s): account, contact
         if not GetCRMAccountOfCRMSalesOrder(CRMSalesorder, CRMAccount) then
-            Error(NoCRMAccountForOrderErr, CRMSalesorder.Name, CRMSalesorder.CustomerIdType, CRMSalesorder.CustomerId, CRMProductName.SHORT);
+            Error(NoCRMAccountForOrderErr, CRMSalesorder.Name, CRMSalesorder.CustomerIdType, CRMSalesorder.CustomerId, CRMProductName.CDSServiceName());
         CRMAccountId := CRMAccount.AccountId;
 
         if not CRMIntegrationRecord.FindRecordIDFromID(CRMAccountId, DATABASE::Customer, NAVCustomerRecordId) then
-            Error(NotCoupledCustomerErr, CannotCreateSalesOrderInNAVTxt, CRMAccount.Name, CRMProductName.SHORT);
+            Error(NotCoupledCustomerErr, CannotCreateSalesOrderInNAVTxt, CRMAccount.Name, CRMProductName.CDSServiceName());
 
         exit(Customer.Get(NAVCustomerRecordId));
     end;
@@ -421,21 +491,22 @@ codeunit 5343 "CRM Sales Order to Sales Order"
     procedure GetCoupledSalesHeader(CRMSalesorder: Record "CRM Salesorder"; var SalesHeader: Record "Sales Header"): Boolean
     var
         CRMIntegrationRecord: Record "CRM Integration Record";
+        CRMIntegrationManagement: Codeunit "CRM Integration Management";
         NAVSalesHeaderRecordId: RecordID;
     begin
         if IsNullGuid(CRMSalesorder.SalesOrderId) then
-            Error(NotCoupledCRMSalesOrderErr, CRMSalesorder.OrderNumber, CRMProductName.SHORT);
+            Error(NotCoupledCRMSalesOrderErr, CRMSalesorder.OrderNumber, CRMProductName.CDSServiceName());
 
         // Attempt to find the coupled sales header
         if not CRMIntegrationRecord.FindRecordIDFromID(CRMSalesorder.SalesOrderId, DATABASE::"Sales Header", NAVSalesHeaderRecordId) then
-            Error(NotCoupledCRMSalesOrderErr, CRMSalesorder.OrderNumber, CRMProductName.SHORT);
+            Error(NotCoupledCRMSalesOrderErr, CRMSalesorder.OrderNumber, CRMProductName.CDSServiceName());
 
         if SalesHeader.Get(NAVSalesHeaderRecordId) then
             exit(true);
 
         // If we reached this point, a zombie coupling exists but the sales order most probably was deleted manually by the user.
-        CRMIntegrationRecord.RemoveCouplingToCRMID(CRMSalesorder.SalesOrderId, DATABASE::"Sales Header");
-        Error(ZombieCouplingErr, PRODUCTNAME.Short, CRMProductName.SHORT);
+        CRMIntegrationManagement.RemoveCoupling(Database::"Sales Header", Database::"CRM Salesorder", CRMSalesorder.SalesOrderId, false);
+        Error(ZombieCouplingErr, PRODUCTNAME.Short, CRMProductName.CDSServiceName());
     end;
 
     procedure GetCRMAccountOfCRMSalesOrder(CRMSalesorder: Record "CRM Salesorder"; var CRMAccount: Record "CRM Account"): Boolean
@@ -469,8 +540,6 @@ codeunit 5343 "CRM Sales Order to Sales Order"
     local procedure InitializeSalesOrderLine(CRMSalesorderdetail: Record "CRM Salesorderdetail"; SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
     var
         CRMProduct: Record "CRM Product";
-        InStream: InStream;
-        CRMSalesOrderLineDescription: Text;
     begin
         InitNewSalesLine(SalesHeader, SalesLine);
 
@@ -489,13 +558,7 @@ codeunit 5343 "CRM Sales Order to Sales Order"
             end;
         end;
 
-        CRMSalesorderdetail.CalcFields(Description);
-        CRMSalesorderdetail.Description.CreateInStream(InStream, TEXTENCODING::UTF8);
-        InStream.Read(CRMSalesOrderLineDescription);
-
-        if CRMSalesOrderLineDescription = '' then
-            CRMSalesOrderLineDescription := CRMSalesorderdetail.ProductDescription;
-        SetLineDescription(SalesHeader, SalesLine, CRMSalesOrderLineDescription);
+        SetLineDescription(SalesHeader, SalesLine, CRMSalesorderdetail);
 
         SalesLine.Validate(Quantity, CRMSalesorderdetail.Quantity);
         SalesLine.Validate("Unit Price", CRMSalesorderdetail.PricePerUnit);
@@ -514,7 +577,7 @@ codeunit 5343 "CRM Sales Order to Sales Order"
     begin
         // Attempt to find the coupled item
         if not CRMIntegrationRecord.FindRecordIDFromID(CRMProduct.ProductId, DATABASE::Item, NAVItemRecordID) then
-            Error(NotCoupledCRMProductErr, CannotCreateSalesOrderInNAVTxt, CRMProduct.Name, CRMProductName.SHORT);
+            Error(NotCoupledCRMProductErr, CannotCreateSalesOrderInNAVTxt, CRMProduct.Name, CRMProductName.CDSServiceName());
 
         if not Item.Get(NAVItemRecordID) then
             Error(ItemDoesNotExistErr, CannotCreateSalesOrderInNAVTxt, CRMProduct.ProductNumber);
@@ -530,7 +593,7 @@ codeunit 5343 "CRM Sales Order to Sales Order"
     begin
         // Attempt to find the coupled resource
         if not CRMIntegrationRecord.FindRecordIDFromID(CRMProduct.ProductId, DATABASE::Resource, NAVResourceRecordID) then
-            Error(NotCoupledCRMResourceErr, CannotCreateSalesOrderInNAVTxt, CRMProduct.Name, CRMProductName.SHORT);
+            Error(NotCoupledCRMResourceErr, CannotCreateSalesOrderInNAVTxt, CRMProduct.Name, CRMProductName.CDSServiceName());
 
         if not Resource.Get(NAVResourceRecordID) then
             Error(ResourceDoesNotExistErr, CannotCreateSalesOrderInNAVTxt, CRMProduct.ProductNumber);
@@ -546,9 +609,8 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         SalesSetup.Get();
         if SalesSetup."Write-in Product No." = '' then begin
             SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
-            SendTraceTag('000083C', CrmTelemetryCategoryTok, VERBOSITY::Normal,
-              StrSubstNo(MisingWriteInProductTelemetryMsg, CRMProductName.SHORT), DATACLASSIFICATION::SystemMetadata);
-            Error(MissingWriteInProductNoErr, CRMProductName.SHORT, SalesLine."Document Type", SalesHeader."Your Reference");
+            Session.LogMessage('000083C', StrSubstNo(MisingWriteInProductTelemetryMsg, CRMProductName.CDSServiceName()), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
+            Error(MissingWriteInProductNoErr, CRMProductName.CDSServiceName(), SalesLine."Document Type", SalesHeader."Your Reference");
         end;
         SalesSetup.Validate("Write-in Product No.");
         case SalesSetup."Write-in Product Type" of
@@ -560,20 +622,33 @@ codeunit 5343 "CRM Sales Order to Sales Order"
         SalesLine.Validate("No.", SalesSetup."Write-in Product No.");
     end;
 
-    local procedure SetLastBackOfficeSubmit(var CRMSalesorder: Record "CRM Salesorder"; NewDate: Date)
+    [Scope('OnPrem')]
+    procedure SetLastBackOfficeSubmit(var CRMSalesorder: Record "CRM Salesorder"; NewDate: Date)
     begin
         if CRMSalesorder.LastBackofficeSubmit <> NewDate then begin
+            Session.LogMessage('0000DF8', StrSubstNo(StartingToSetLastBackOfficeSubmitTelemetryMsg, CRMProductName.CDSServiceName(), CRMSalesorder.SalesOrderId, Format(NewDate)), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
             CRMSalesorder.StateCode := CRMSalesorder.StateCode::Active;
             CRMSalesorder.Modify(true);
             CRMSalesorder.LastBackofficeSubmit := NewDate;
             CRMSalesorder.Modify(true);
             CRMSalesorder.StateCode := CRMSalesorder.StateCode::Submitted;
             CRMSalesorder.Modify(true);
+            Session.LogMessage('0000DF9', StrSubstNo(SuccessfullySetLastBackOfficeSubmitTelemetryMsg, CRMProductName.CDSServiceName(), CRMSalesorder.SalesOrderId, Format(NewDate)), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
         end;
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateSalesOrderHeaderOnBeforeSalesHeaderInsert(var SalesHeader: Record "Sales Header"; CRMSalesorder: Record "CRM Salesorder")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateSalesOrderLinesOnBeforeSalesLineInsert(var SalesLine: Record "Sales Line"; CRMSalesorderdetail: Record "CRM Salesorderdetail")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnHideSalesOrderDiscountsDialog(var Hide: Boolean)
     begin
     end;
 }

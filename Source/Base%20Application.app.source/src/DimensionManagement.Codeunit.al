@@ -136,7 +136,13 @@ codeunit 408 DimensionManagement
         DimSetEntry: Record "Dimension Set Entry";
         EditDimSetEntries: Page "Edit Dimension Set Entries";
         NewDimSetID: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeEditDimensionSet(DimSetID, NewCaption, NewDimSetID, IsHandled);
+        if IsHandled then
+            exit(NewDimSetID);
+
         NewDimSetID := DimSetID;
         DimSetEntry.Reset();
         DimSetEntry.FilterGroup(2);
@@ -144,7 +150,8 @@ codeunit 408 DimensionManagement
         DimSetEntry.FilterGroup(0);
         EditDimSetEntries.SetTableView(DimSetEntry);
         EditDimSetEntries.SetFormCaption(NewCaption);
-        EditDimSetEntries.RunModal;
+        OnEditDimensionSetOnBeforeEditDimEntries(EditDimSetEntries);
+        EditDimSetEntries.RunModal();
         NewDimSetID := EditDimSetEntries.GetDimensionID;
         exit(NewDimSetID);
     end;
@@ -154,7 +161,13 @@ codeunit 408 DimensionManagement
         DimSetEntry: Record "Dimension Set Entry";
         EditDimSetEntries: Page "Edit Dimension Set Entries";
         NewDimSetID: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeEditDimensionSet2(DimSetID, NewCaption, GlobalDimVal1, GlobalDimVal2, NewDimSetID, IsHandled);
+        if IsHandled then
+            exit(NewDimSetID);
+
         NewDimSetID := DimSetID;
         DimSetEntry.Reset();
         DimSetEntry.FilterGroup(2);
@@ -162,7 +175,8 @@ codeunit 408 DimensionManagement
         DimSetEntry.FilterGroup(0);
         EditDimSetEntries.SetTableView(DimSetEntry);
         EditDimSetEntries.SetFormCaption(NewCaption);
-        EditDimSetEntries.RunModal;
+        OnEditDimensionSetOnBeforeEditDimEntries(EditDimSetEntries);
+        EditDimSetEntries.RunModal();
         NewDimSetID := EditDimSetEntries.GetDimensionID;
         UpdateGlobalDimFromDimSetID(NewDimSetID, GlobalDimVal1, GlobalDimVal2);
         OnAfterEditDimensionSet2(NewDimSetID, GlobalDimVal1, GlobalDimVal2);
@@ -224,7 +238,13 @@ codeunit 408 DimensionManagement
         TempDimSetEntry: Record "Dimension Set Entry" temporary;
         TempDimSetEntryNew: Record "Dimension Set Entry" temporary;
         TempDimSetEntryDeleted: Record "Dimension Set Entry" temporary;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetDeltaDimSetID(DimSetID, NewParentDimSetID, OldParentDimSetID, IsHandled);
+        if IsHandled then
+            exit(DimSetID);
+
         // Returns an updated DimSetID based on parent's old and new DimSetID
         if NewParentDimSetID = OldParentDimSetID then
             exit(DimSetID);
@@ -261,6 +281,7 @@ codeunit 408 DimensionManagement
                 end;
             until TempDimSetEntryNew.Next = 0;
 
+        OnBeforeGetDimensionSetID(TempDimSetEntry);
         exit(GetDimensionSetID(TempDimSetEntry));
     end;
 
@@ -872,8 +893,12 @@ codeunit 408 DimensionManagement
     var
         DimVal: Record "Dimension Value";
         GLSetup: Record "General Ledger Setup";
+        IsHandled: Boolean;
     begin
-        OnBeforeLookupDimValueCode(FieldNumber, ShortcutDimCode);
+        IsHandled := false;
+        OnBeforeLookupDimValueCode(FieldNumber, ShortcutDimCode, IsHandled);
+        if IsHandled then
+            exit;
 
         GetGLSetup;
         if GLSetupShortcutDimCode[FieldNumber] = '' then
@@ -881,6 +906,7 @@ codeunit 408 DimensionManagement
         DimVal.SetRange("Dimension Code", GLSetupShortcutDimCode[FieldNumber]);
         DimVal."Dimension Code" := GLSetupShortcutDimCode[FieldNumber];
         DimVal.Code := ShortcutDimCode;
+        OnLookupDimValueCodeOnBeforeDimValRunModal(DimVal);
         if PAGE.RunModal(0, DimVal) = ACTION::LookupOK then begin
             CheckDim(DimVal."Dimension Code");
             CheckDimValue(DimVal."Dimension Code", DimVal.Code);
@@ -892,8 +918,12 @@ codeunit 408 DimensionManagement
     var
         DimVal: Record "Dimension Value";
         GLSetup: Record "General Ledger Setup";
+        IsHandled: Boolean;
     begin
-        OnBeforeValidateDimValueCode(FieldNumber, ShortcutDimCode);
+        IsHandled := false;
+        OnBeforeValidateDimValueCode(FieldNumber, ShortcutDimCode, IsHandled);
+        if IsHandled then
+            exit;
 
         GetGLSetup;
         if (GLSetupShortcutDimCode[FieldNumber] = '') and (ShortcutDimCode <> '') then
@@ -1113,7 +1143,7 @@ codeunit 408 DimensionManagement
         OnAfterDefaultDimObjectNoWithoutGlobalDimsList(TempAllObjWithCaption);
     end;
 
-    local procedure DefaultDimInsertTempObject(var TempAllObjWithCaption: Record AllObjWithCaption temporary; TableID: Integer)
+    procedure DefaultDimInsertTempObject(var TempAllObjWithCaption: Record AllObjWithCaption temporary; TableID: Integer)
     begin
         if IsObsolete(TableID) then
             exit;
@@ -1257,7 +1287,7 @@ codeunit 408 DimensionManagement
         IsHandled := false;
         OnBeforeCheckDimValue(DimCode, DimValCode, Result, IsHandled);
         if IsHandled then
-            exit;
+            exit(Result);
 
         if (DimCode <> '') and (DimValCode <> '') then
             if DimVal.Get(DimCode, DimValCode) then begin
@@ -1913,7 +1943,7 @@ codeunit 408 DimensionManagement
         HighPriorityNo: array[10] of Code[20];
     begin
         TableID[1] := DATABASE::Job;
-        TableID[2] := TypeToTableID3(PurchaseLine.Type);
+        TableID[2] := TypeToTableID3(PurchaseLine.Type.AsInteger());
         No[1] := PurchaseLine."Job No.";
         No[2] := PurchaseLine."No.";
 
@@ -1934,7 +1964,7 @@ codeunit 408 DimensionManagement
         HighPriorityNo: array[10] of Code[20];
     begin
         TableID[1] := DATABASE::Job;
-        TableID[2] := TypeToTableID3(SalesLine.Type);
+        TableID[2] := TypeToTableID3(SalesLine.Type.AsInteger());
         No[1] := SalesLine."Job No.";
         No[2] := SalesLine."No.";
 
@@ -1955,7 +1985,7 @@ codeunit 408 DimensionManagement
         HighPriorityNo: array[10] of Code[20];
     begin
         TableID[1] := DATABASE::Job;
-        TableID[2] := TypeToTableID2(JobJournalLine.Type);
+        TableID[2] := TypeToTableID2(JobJournalLine.Type.AsInteger());
         TableID[3] := DATABASE::"Resource Group";
         No[1] := JobJournalLine."Job No.";
         No[2] := JobJournalLine."No.";
@@ -2347,7 +2377,7 @@ codeunit 408 DimensionManagement
     begin
     end;
 
-    [IntegrationEvent(false, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterDefaultDimObjectNoWithoutGlobalDimsList(var TempAllObjWithCaption: Record AllObjWithCaption temporary)
     begin
     end;
@@ -2403,12 +2433,27 @@ codeunit 408 DimensionManagement
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeEditDimensionSet(DimSetID: Integer; NewCaption: Text[250]; var NewDimSetID: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeEditDimensionSet2(DimSetID: Integer; NewCaption: Text[250]; var GlobalDimVal1: Code[20]; var GlobalDimVal2: Code[20]; var NewDimSetID: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDeltaDimSetID(var DimSetID: Integer; NewParentDimSetID: Integer; OldParentDimSetID: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeGetTableIDsForHigherPriorities(TableNo: Integer; RecVar: Variant; var FieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeLookupDimValueCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    local procedure OnBeforeLookupDimValueCode(FieldNumber: Integer; var ShortcutDimCode: Code[20]; var IsHandled: Boolean)
     begin
     end;
 
@@ -2433,7 +2478,7 @@ codeunit 408 DimensionManagement
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeValidateDimValueCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    local procedure OnBeforeValidateDimValueCode(FieldNumber: Integer; var ShortcutDimCode: Code[20]; var IsHandled: Boolean)
     begin
     end;
 
@@ -2494,6 +2539,21 @@ codeunit 408 DimensionManagement
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterTypeToTableID5(Type: Integer; var TableId: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDimensionSetID(var TempDimSetEntry: Record "Dimension Set Entry" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEditDimensionSetOnBeforeEditDimEntries(var EditDimSetEntries: Page "Edit Dimension Set Entries")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnLookupDimValueCodeOnBeforeDimValRunModal(var DimensionValue: Record "Dimension Value")
     begin
     end;
 }

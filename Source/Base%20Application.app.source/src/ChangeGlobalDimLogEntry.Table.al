@@ -259,10 +259,8 @@ table 483 "Change Global Dim. Log Entry"
     var
         "Field": Record "Field";
     begin
-        if RecRef.FieldExist(480) then begin // W1 "Dimension Set ID" fields must have ID = 480
-            "Dim. Set ID Field No." := 480;
+        if FindDefaultDimSetIDFieldNo(RecRef) then
             exit(true);
-        end;
         Field.SetRange(TableNo, RecRef.Number);
         Field.SetRange(RelationTableNo, DATABASE::"Dimension Set Entry");
         Field.SetRange(FieldName, 'Dimension Set ID');
@@ -271,6 +269,16 @@ table 483 "Change Global Dim. Log Entry"
             "Dim. Set ID Field No." := Field."No.";
             exit(true);
         end;
+    end;
+
+    local procedure FindDefaultDimSetIDFieldNo(RecRef: RecordRef) Found: Boolean
+    begin
+        // W1 "Dimension Set ID" fields must have ID = 480
+        if RecRef.FieldExist(480) then begin
+            "Dim. Set ID Field No." := 480;
+            Found := true;
+        end;
+        OnAfterFindDefaultDimSetIDFieldNo(RecRef, Found);
     end;
 
     procedure FindDimensionValueCode(RecRef: RecordRef; DimNo: Integer): Code[20]
@@ -389,26 +397,17 @@ table 483 "Change Global Dim. Log Entry"
 
     procedure SendTraceTagOnError()
     begin
-        SendTraceTag(
-          '00001ZB', TagCategoryTxt, VERBOSITY::Error,
-          StrSubstNo(ErrorTraceTagMsg, "Table ID", "Completed Records", "Total Records", GetLastErrorText),
-          DATACLASSIFICATION::SystemMetadata);
+        Session.LogMessage('00001ZB', StrSubstNo(ErrorTraceTagMsg, "Table ID", "Completed Records", "Total Records", GetLastErrorText), Verbosity::Error, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', TagCategoryTxt);
     end;
 
     procedure SendTraceTagOnRerun()
     begin
-        SendTraceTag(
-          '00001ZC', TagCategoryTxt, VERBOSITY::Warning,
-          StrSubstNo(RerunTraceTagMsg, "Table ID", "Completed Records", "Total Records"),
-          DATACLASSIFICATION::SystemMetadata);
+        Session.LogMessage('00001ZC', StrSubstNo(RerunTraceTagMsg, "Table ID", "Completed Records", "Total Records"), Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', TagCategoryTxt);
     end;
 
     procedure SendTraceTagOnScheduling()
     begin
-        SendTraceTag(
-          '00001ZD', TagCategoryTxt, VERBOSITY::Normal,
-          StrSubstNo(ScheduledTraceTagMsg, "Table ID", "Total Records", Format("Earliest Start Date/Time", 0, 9)),
-          DATACLASSIFICATION::SystemMetadata);
+        Session.LogMessage('00001ZD', StrSubstNo(ScheduledTraceTagMsg, "Table ID", "Total Records", Format("Earliest Start Date/Time", 0, 9)), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', TagCategoryTxt);
     end;
 
     procedure SetSessionInProgress()
@@ -489,6 +488,11 @@ table 483 "Change Global Dim. Log Entry"
         OnFindingScheduledTask("Task ID", TaskExists);
         if not TaskExists then
             exit(ScheduledTask.Get("Task ID"));
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterFindDefaultDimSetIDFieldNo(RecRef: RecordRef; var Found: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]

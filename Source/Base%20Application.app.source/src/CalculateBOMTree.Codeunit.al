@@ -514,6 +514,7 @@ codeunit 5870 "Calculate BOM Tree"
     begin
         with BOMBuffer do begin
             CopyOfBOMBuffer.Copy(BOMBuffer);
+            SetRange("Inventoriable", true);
             if Find then
                 repeat
                     if Indentation = 0 then begin
@@ -528,6 +529,7 @@ codeunit 5870 "Calculate BOM Tree"
                         TraverseTree(BOMBuffer, AvailToUse::QtyAvail);
                     end;
                 until Next = 0;
+            SetRange("Inventoriable");
             Copy(CopyOfBOMBuffer);
         end;
     end;
@@ -897,7 +899,7 @@ codeunit 5870 "Calculate BOM Tree"
         CalcStdCost.CalcRtngLineCost(
           RoutingLine, CostCalculationMgt.CalcQtyAdjdForBOMScrap(LotSize, ScrapPct), CapCost, SubcontractedCapCost, CapOverhead);
 
-        OnCalcRoutingLineCostsOnBeforeBOMBufferAdd(RoutingLine, LotSize, ScrapPct, CapCost, SubcontractedCapCost, CapOverhead);
+        OnCalcRoutingLineCostsOnBeforeBOMBufferAdd(RoutingLine, LotSize, ScrapPct, CapCost, SubcontractedCapCost, CapOverhead, BOMBuffer);
 
         BOMBuffer.AddCapacityCost(CapCost, CapCost);
         BOMBuffer.AddSubcontrdCost(SubcontractedCapCost, SubcontractedCapCost);
@@ -1012,7 +1014,7 @@ codeunit 5870 "Calculate BOM Tree"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCalcRoutingLineCostsOnBeforeBOMBufferAdd(RoutingLine: Record "Routing Line"; LotSize: Decimal; ScrapPct: Decimal; var CapCost: Decimal; var SubcontractedCapCost: Decimal; var CapOverhead: Decimal);
+    local procedure OnCalcRoutingLineCostsOnBeforeBOMBufferAdd(RoutingLine: Record "Routing Line"; LotSize: Decimal; ScrapPct: Decimal; var CapCost: Decimal; var SubcontractedCapCost: Decimal; var CapOverhead: Decimal; var BOMBuffer: Record "BOM Buffer");
     begin
     end;
 }

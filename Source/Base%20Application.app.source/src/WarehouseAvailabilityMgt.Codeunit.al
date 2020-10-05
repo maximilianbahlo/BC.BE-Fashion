@@ -5,7 +5,28 @@ codeunit 7314 "Warehouse Availability Mgt."
     begin
     end;
 
+    [Obsolete('Replaced by CalcLineReservedQtyOnInvt with parameter WhseItemTrackingSetup.', '17.0')]
     procedure CalcLineReservedQtyOnInvt(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20]; SourceLineNo: Integer; SourceSubLineNo: Integer; HandleResPickAndShipQty: Boolean; SerialNo: Code[50]; LotNo: Code[50]; var WarehouseActivityLine: Record "Warehouse Activity Line"): Decimal
+    var
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
+    begin
+        WhseItemTrackingSetup."Serial No." := SerialNo;
+        WhseItemTrackingSetup."Lot No." := LotNo;
+        exit(
+            CalcLineReservedQtyOnInvt(SourceType, SourceSubType, SourceNo, SourceLineNo, SourceSubLineNo, HandleResPickAndShipQty,
+            WhseItemTrackingSetup, WarehouseActivityLine));
+    end;
+
+    procedure CalcLineReservedQtyOnInvt(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20]; SourceLineNo: Integer; SourceSubLineNo: Integer; HandleResPickAndShipQty: Boolean; var WarehouseActivityLine: Record "Warehouse Activity Line"): Decimal
+    var
+        DummyItemTrackingSetup: Record "Item Tracking Setup";
+    begin
+        exit(
+            CalcLineReservedQtyOnInvt(SourceType, SourceSubType, SourceNo, SourceLineNo, SourceSubLineNo, HandleResPickAndShipQty,
+            DummyItemTrackingSetup, WarehouseActivityLine));
+    end;
+
+    procedure CalcLineReservedQtyOnInvt(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20]; SourceLineNo: Integer; SourceSubLineNo: Integer; HandleResPickAndShipQty: Boolean; WhseItemTrackingSetup: Record "Item Tracking Setup"; var WarehouseActivityLine: Record "Warehouse Activity Line"): Decimal
     var
         ReservEntry: Record "Reservation Entry";
         ReservEntry2: Record "Reservation Entry";
@@ -20,19 +41,16 @@ codeunit 7314 "Warehouse Availability Mgt."
             ReservEntry.SetSourceFilter(SourceType, SourceSubType, SourceNo, SourceLineNo, true);
         ReservEntry.SetRange("Reservation Status", ReservEntry."Reservation Status"::Reservation);
         if ReservEntry."Serial No." <> '' then
-            ReservEntry.SetRange("Serial No.", SerialNo);
+            ReservEntry.SetRange("Serial No.", WhseItemTrackingSetup."Serial No.");
         if ReservEntry."Lot No." <> '' then
-            ReservEntry.SetRange("Lot No.", LotNo);
+            ReservEntry.SetRange("Lot No.", WhseItemTrackingSetup."Lot No.");
         if ReservEntry.Find('-') then
             repeat
                 ReservEntry2.SetRange("Entry No.", ReservEntry."Entry No.");
                 ReservEntry2.SetRange(Positive, true);
                 ReservEntry2.SetRange("Source Type", DATABASE::"Item Ledger Entry");
                 ReservEntry2.SetRange("Reservation Status", ReservEntry2."Reservation Status"::Reservation);
-                if SerialNo <> '' then
-                    ReservEntry2.SetRange("Serial No.", SerialNo);
-                if LotNo <> '' then
-                    ReservEntry2.SetRange("Lot No.", LotNo);
+                ReservEntry2.SetTrackingFilterFromItemTrackingSetupIfNotBlank(WhseItemTrackingSetup);
                 if ReservEntry2.Find('-') then
                     repeat
                         ReservQtyonInvt += ReservEntry2."Quantity (Base)";
@@ -136,6 +154,7 @@ codeunit 7314 "Warehouse Availability Mgt."
         QtyOnDedicatedBins: Decimal;
         ReservedQtyOnInventory: Decimal;
         SubTotal: Decimal;
+        QtyPicked: Decimal;
     begin
         // Returns the available quantity to pick for pick/ship/receipt/put-away
         // locations without directed put-away and pick
@@ -155,21 +174,24 @@ codeunit 7314 "Warehouse Availability Mgt."
             if Location.RequireShipment(Location.Code) then
                 QtyShipped := CalcQtyShipped(Location, "No.", VariantCode);
             QtyReservedOnPickShip := CalcReservQtyOnPicksShips(Location.Code, "No.", VariantCode, WarehouseActivityLine);
-            QtyOnDedicatedBins := CalcQtyOnDedicatedBins(Location.Code, "No.", VariantCode, '', '');
+            QtyOnDedicatedBins := CalcQtyOnDedicatedBins(Location.Code, "No.", VariantCode);
 
             ReservedQtyOnInventory := "Reserved Qty. on Inventory";
             OnAfterCalcReservedQtyOnInventory(Item, ReservedQtyOnInventory, Location);
 
+            QtyPicked := "Qty. Picked";
+            OnAfterCalcQtyPicked(Item, QtyPicked, Location);
+
             // The reserved qty might exceed the qty available in warehouse and thereby
             // having reserved from the qty not yet put-away
-            if (Inventory - QtyReceivedNotAvail - QtyAssgndtoPick - "Qty. Picked" + QtyShipped - QtyOnDedicatedBins) <
+            if (Inventory - QtyReceivedNotAvail - QtyAssgndtoPick - QtyPicked + QtyShipped - QtyOnDedicatedBins) <
                (Abs(ReservedQtyOnInventory) - QtyReservedOnPickShip)
             then
                 exit(0);
 
             SubTotal :=
               Inventory - QtyReceivedNotAvail - QtyAssgndtoPick -
-              Abs(ReservedQtyOnInventory) - "Qty. Picked" + QtyShipped;
+              Abs(ReservedQtyOnInventory) - QtyPicked + QtyShipped;
 
             exit(SubTotal);
         end;
@@ -180,6 +202,7 @@ codeunit 7314 "Warehouse Availability Mgt."
         PostedWhseRcptLine: Record "Posted Whse. Receipt Line";
         TempBin: Record Bin temporary;
         WarehouseEntry: Record "Warehouse Entry";
+        DummyItemTrackingSetup: Record "Item Tracking Setup";
         QtyRcvdNotAvailable: Decimal;
         QtyAvailToPutAway: Decimal;
     begin
@@ -205,7 +228,8 @@ codeunit 7314 "Warehouse Availability Mgt."
 
                 if TempBin.FindSet() then
                     repeat
-                        QtyAvailToPutAway += CalcQtyOnBin(TempBin."Location Code", TempBin.Code, "Item No.", "Variant Code", '', '');
+                        QtyAvailToPutAway +=
+                            CalcQtyOnBin(TempBin."Location Code", TempBin.Code, "Item No.", "Variant Code", DummyItemTrackingSetup);
                     until TempBin.Next() = 0;
 
                 if QtyAvailToPutAway < QtyRcvdNotAvailable then
@@ -306,7 +330,24 @@ codeunit 7314 "Warehouse Availability Mgt."
         end;
     end;
 
+    [Obsolete('Replaced by CalcQtyOnDedicatedBins with parameters WhseItemTrackingSetup.', '17.0')]
     procedure CalcQtyOnDedicatedBins(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; LotNo: Code[50]; SerialNo: Code[50]): Decimal
+    var
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
+    begin
+        WhseItemTrackingSetup."Serial No." := SerialNo;
+        WhseItemTrackingSetup."Lot No." := LotNo;
+        exit(CalcQtyOnDedicatedBins(LocationCode, ItemNo, VariantCode, WhseItemTrackingSetup));
+    end;
+
+    procedure CalcQtyOnDedicatedBins(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]): Decimal
+    var
+        DummyItemTrackingSetup: Record "Item Tracking Setup";
+    begin
+        exit(CalcQtyOnDedicatedBins(LocationCode, ItemNo, VariantCode, DummyItemTrackingSetup));
+    end;
+
+    procedure CalcQtyOnDedicatedBins(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; WhseItemTrackingSetup: Record "Item Tracking Setup"): Decimal
     var
         WhseEntry: Record "Warehouse Entry";
     begin
@@ -316,15 +357,12 @@ codeunit 7314 "Warehouse Availability Mgt."
         WhseEntry.SetRange("Location Code", LocationCode);
         WhseEntry.SetRange("Variant Code", VariantCode);
         WhseEntry.SetRange(Dedicated, true);
-        if LotNo <> '' then
-            WhseEntry.SetRange("Lot No.", LotNo);
-        if SerialNo <> '' then
-            WhseEntry.SetRange("Serial No.", SerialNo);
+        WhseEntry.SetTrackingFilterFromItemTrackingSetupIfNotBlank(WhseItemTrackingSetup);
         WhseEntry.CalcSums(WhseEntry."Qty. (Base)");
         exit(WhseEntry."Qty. (Base)");
     end;
 
-    [Obsolete('Replaced by CalcLineReservedQtyOnInvt with WhseItemTrackingSetup parameter.','16.0')]
+    [Obsolete('Replaced by CalcLineReservedQtyOnInvt with WhseItemTrackingSetup parameter.', '16.0')]
     procedure CalcQtyOnBin(LocationCode: Code[10]; BinCode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; LotNo: Code[50]; SerialNo: Code[50]): Decimal
     var
         WhseItemTrackingSetup: Record "Item Tracking Setup";
@@ -354,7 +392,19 @@ codeunit 7314 "Warehouse Availability Mgt."
         end;
     end;
 
+    [Obsolete('Replaced by CalcQtyOnBlockedITOrOnBlockedOutbndBins with parameter WhseItemTrackingSetup', '17.0')]
     procedure CalcQtyOnBlockedITOrOnBlockedOutbndBins(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; LotNo: Code[50]; SerialNo: Code[50]; LNRequired: Boolean; SNRequired: Boolean) QtyBlocked: Decimal
+    var
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
+    begin
+        WhseItemTrackingSetup."Serial No." := SerialNo;
+        WhseItemTrackingSetup."Lot No." := LotNo;
+        WhseItemTrackingSetup."Serial No. Required" := SNRequired;
+        WhseItemTrackingSetup."Lot No. Required" := LNRequired;
+        exit(CalcQtyOnBlockedITOrOnBlockedOutbndBins(LocationCode, ItemNo, VariantCode, WhseItemTrackingSetup));
+    end;
+
+    procedure CalcQtyOnBlockedITOrOnBlockedOutbndBins(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; WhseItemTrackingSetup: Record "Item Tracking Setup") QtyBlocked: Decimal
     var
         BinContent: Record "Bin Content";
     begin
@@ -363,13 +413,8 @@ codeunit 7314 "Warehouse Availability Mgt."
             SetRange("Location Code", LocationCode);
             SetRange("Item No.", ItemNo);
             SetRange("Variant Code", VariantCode);
-            if LotNo <> '' then
-                if LNRequired then
-                    SetRange("Lot No. Filter", LotNo);
-            if SerialNo <> '' then
-                if SNRequired then
-                    SetRange("Serial No. Filter", SerialNo);
-            if FindSet then
+            SetTrackingFilterFromItemTrackingSetupifNotBlankIfRequired(WhseItemTrackingSetup);
+            if FindSet() then
                 repeat
                     if "Block Movement" in ["Block Movement"::All, "Block Movement"::Outbound] then begin
                         CalcFields("Quantity (Base)");
@@ -382,43 +427,120 @@ codeunit 7314 "Warehouse Availability Mgt."
 
     procedure CalcQtyOnOutboundBins(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; WhseItemTrackingSetup: Record "Item Tracking Setup"; ExcludeDedicatedBinContent: Boolean) QtyOnOutboundBins: Decimal
     var
-        WhseEntry: Record "Warehouse Entry";
         WhseShptLine: Record "Warehouse Shipment Line";
+        Location: Record Location;
+        TempBinContentBuffer: Record "Bin Content Buffer" temporary;
+    begin
+        Location.Get(LocationCode);
+        if not Location."Require Pick" then
+            exit(0);
+
+        if Location."Directed Put-away and Pick" then
+            QtyOnOutboundBins :=
+                CalcQtyOnOutboundBinsOnDirectedPutAwayPickLocation(
+                  LocationCode, ItemNo, VariantCode, WhseItemTrackingSetup, ExcludeDedicatedBinContent)
+        else
+            if Location."Bin Mandatory" and WhseItemTrackingSetup.TrackingExists() then begin
+                GetOutboundBinsOnBasicWarehouseLocation(
+                  TempBinContentBuffer, LocationCode, ItemNo, VariantCode, WhseItemTrackingSetup);
+                TempBinContentBuffer.CalcSums("Qty. Outstanding (Base)");
+                QtyOnOutboundBins := TempBinContentBuffer."Qty. Outstanding (Base)";
+            end else begin
+                WhseShptLine.SetRange("Item No.", ItemNo);
+                WhseShptLine.SetRange("Location Code", LocationCode);
+                WhseShptLine.SetRange("Variant Code", VariantCode);
+                WhseShptLine.CalcSums("Qty. Picked (Base)", "Qty. Shipped (Base)");
+                QtyOnOutboundBins := WhseShptLine."Qty. Picked (Base)" - WhseShptLine."Qty. Shipped (Base)";
+            end;
+    end;
+
+    local procedure CalcQtyOnOutboundBinsOnDirectedPutAwayPickLocation(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; WhseItemTrackingSetup: Record "Item Tracking Setup"; ExcludeDedicatedBinContent: Boolean) QtyOnOutboundBins: Decimal
+    var
+        WhseEntry: Record "Warehouse Entry";
         Location: Record Location;
         CreatePick: Codeunit "Create Pick";
     begin
-        // Directed put-away and pick
         Location.Get(LocationCode);
+        if not Location."Directed Put-away and Pick" then
+            exit(0);
 
         WhseItemTrackingSetup."Serial No. Required" := true;
         WhseItemTrackingSetup."Lot No. Required" := true;
 
-        if Location."Directed Put-away and Pick" then begin
-            WhseEntry.SetCalculationFilters(ItemNo, LocationCode, VariantCode, WhseItemTrackingSetup, ExcludeDedicatedBinContent);
-            WhseEntry.SetFilter("Bin Type Code", CreatePick.GetBinTypeFilter(1)); // Shipping area
+        WhseEntry.SetCalculationFilters(ItemNo, LocationCode, VariantCode, WhseItemTrackingSetup, ExcludeDedicatedBinContent);
+        WhseEntry.SetFilter("Bin Type Code", CreatePick.GetBinTypeFilter(1)); // Shipping area
+        WhseEntry.CalcSums("Qty. (Base)");
+        QtyOnOutboundBins := WhseEntry."Qty. (Base)";
+        if Location."Adjustment Bin Code" <> '' then begin
+            WhseEntry.SetRange("Bin Type Code");
+            WhseEntry.SetRange("Bin Code", Location."Adjustment Bin Code");
             WhseEntry.CalcSums("Qty. (Base)");
-            QtyOnOutboundBins := WhseEntry."Qty. (Base)";
-            if Location."Adjustment Bin Code" <> '' then begin
-                WhseEntry.SetRange("Bin Type Code");
-                WhseEntry.SetRange("Bin Code", Location."Adjustment Bin Code");
-                WhseEntry.CalcSums("Qty. (Base)");
-                QtyOnOutboundBins += WhseEntry."Qty. (Base)";
-            end;
-        end else
-            if Location."Require Pick" then
-                if Location."Bin Mandatory" and WhseItemTrackingSetup.TrackingExists() then begin
-                    WhseEntry.SetCalculationFilters(ItemNo, LocationCode, VariantCode, WhseItemTrackingSetup, false);
-                    WhseEntry.SetRange("Whse. Document Type", WhseEntry."Whse. Document Type"::Shipment);
-                    WhseEntry.SetRange("Reference Document", WhseEntry."Reference Document"::Pick);
-                    WhseEntry.SetFilter("Qty. (Base)", '>%1', 0);
-                    QtyOnOutboundBins := CalcResidualPickedQty(WhseEntry);
-                end else begin
-                    WhseShptLine.SetRange("Item No.", ItemNo);
-                    WhseShptLine.SetRange("Location Code", LocationCode);
-                    WhseShptLine.SetRange("Variant Code", VariantCode);
-                    WhseShptLine.CalcSums("Qty. Picked (Base)", "Qty. Shipped (Base)");
-                    QtyOnOutboundBins := WhseShptLine."Qty. Picked (Base)" - WhseShptLine."Qty. Shipped (Base)";
+            QtyOnOutboundBins += WhseEntry."Qty. (Base)";
+        end;
+    end;
+
+    procedure GetOutboundBinsOnBasicWarehouseLocation(var TempBinContentBuffer: Record "Bin Content Buffer" temporary; LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; WhseItemTrackingSetup: Record "Item Tracking Setup")
+    var
+        Location: Record Location;
+        WhseEntry: Record "Warehouse Entry";
+        QtyInBin: Decimal;
+    begin
+        TempBinContentBuffer.DeleteAll();
+
+        Location.Get(LocationCode);
+        if not Location."Bin Mandatory" then
+            exit;
+        if not Location."Require Pick" or Location."Directed Put-away and Pick" then
+            exit;
+
+        WhseItemTrackingSetup."Serial No. Required" := true;
+        WhseItemTrackingSetup."Lot No. Required" := true;
+
+        WhseEntry.SetCalculationFilters(ItemNo, LocationCode, VariantCode, WhseItemTrackingSetup, false);
+        WhseEntry.SetRange("Whse. Document Type", WhseEntry."Whse. Document Type"::Shipment);
+        WhseEntry.SetRange("Reference Document", WhseEntry."Reference Document"::Pick);
+        WhseEntry.SetFilter("Qty. (Base)", '>%1', 0);
+        if WhseEntry.FindSet() then
+            repeat
+                WhseEntry.SetRange("Bin Code", WhseEntry."Bin Code");
+                QtyInBin := CalcQtyOnBin(LocationCode, WhseEntry."Bin Code", ItemNo, VariantCode, WhseItemTrackingSetup);
+                if QtyInBin > 0 then begin
+                    TempBinContentBuffer.Init();
+                    TempBinContentBuffer."Location Code" := LocationCode;
+                    TempBinContentBuffer."Bin Code" := WhseEntry."Bin Code";
+                    TempBinContentBuffer."Item No." := ItemNo;
+                    TempBinContentBuffer."Variant Code" := VariantCode;
+                    TempBinContentBuffer."Qty. Outstanding (Base)" := QtyInBin;
+                    TempBinContentBuffer.Insert();
                 end;
+
+                WhseEntry.FindLast();
+                WhseEntry.SetRange("Bin Code");
+            until WhseEntry.Next() = 0;
+    end;
+
+    procedure CalcQtyOnSpecialBinsOnLocation(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10]; WhseItemTrackingSetup: Record "Item Tracking Setup"; var TempBinContentBufferExcluded: Record "Bin Content Buffer" temporary) QtyOnSpecialBins: Decimal
+    var
+        Location: Record Location;
+        SpecialBins: List of [Code[20]];
+        SpecialBin: Code[20];
+    begin
+        Location.Get(LocationCode);
+
+        if Location."To-Assembly Bin Code" <> '' then
+            SpecialBins.Add(Location."To-Assembly Bin Code");
+        if (Location."Open Shop Floor Bin Code" <> '') and not SpecialBins.Contains(Location."Open Shop Floor Bin Code") then
+            SpecialBins.Add(Location."Open Shop Floor Bin Code");
+        if (Location."To-Production Bin Code" <> '') and not SpecialBins.Contains(Location."To-Production Bin Code") then
+            SpecialBins.Add(Location."To-Production Bin Code");
+
+        foreach SpecialBin in SpecialBins do begin
+            TempBinContentBufferExcluded.SetRange("Location Code", LocationCode);
+            TempBinContentBufferExcluded.SetRange("Bin Code", SpecialBin);
+            if TempBinContentBufferExcluded.IsEmpty() then
+                QtyOnSpecialBins +=
+                    CalcQtyOnBin(LocationCode, SpecialBin, ItemNo, VariantCode, WhseItemTrackingSetup);
+        end;
     end;
 
     procedure CalcResidualPickedQty(var WhseEntry: Record "Warehouse Entry") Result: Decimal
@@ -525,6 +647,11 @@ codeunit 7314 "Warehouse Availability Mgt."
         WarehouseActivityLine.CalcSums("Qty. Outstanding (Base)");
 
         exit(WhseActivityLine."Qty. Outstanding (Base)" + WarehouseActivityLine."Qty. Outstanding (Base)");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcQtyPicked(var Item: Record Item; var QtyPicked: Decimal; Location: Record Location)
+    begin
     end;
 
     [IntegrationEvent(false, false)]

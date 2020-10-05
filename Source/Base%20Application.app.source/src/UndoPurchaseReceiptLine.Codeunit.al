@@ -93,7 +93,7 @@ codeunit 5813 "Undo Purchase Receipt Line"
                         DATABASE::"Purch. Rcpt. Line",
                         "Document No.",
                         DATABASE::"Purchase Line",
-                        PurchLine."Document Type"::Order,
+                        PurchLine."Document Type"::Order.AsInteger(),
                         "Order No.",
                         "Order Line No.");
 
@@ -254,7 +254,7 @@ codeunit 5813 "Undo Purchase Receipt Line"
 
             WhseUndoQty.InsertTempWhseJnlLine(ItemJnlLine,
               DATABASE::"Purchase Line",
-              PurchLine."Document Type"::Order,
+              PurchLine."Document Type"::Order.AsInteger(),
               "Order No.",
               "Line No.",
               TempWhseJnlLine."Reference Document"::"Posted Rcpt.",
@@ -272,23 +272,26 @@ codeunit 5813 "Undo Purchase Receipt Line"
 
                 UndoPostingMgt.PostItemJnlLine(ItemJnlLine);
 
-                if "Job No." <> '' then begin
-                    Item.Get("No.");
-                    if Item.Type = Item.Type::Inventory then begin
-                        UndoPostingMgt.FindItemReceiptApplication(ItemApplicationEntry, "Item Rcpt. Entry No.");
-                        ItemJnlPostLine.UndoValuePostingWithJob(
-                          "Item Rcpt. Entry No.", ItemApplicationEntry."Outbound Item Entry No.");
-                        IsHandled := false;
-                        OnPostItemJournalInboundItemEntryPostingWithJob(ItemJnlLine, ItemApplicationEntry, IsHandled);
-                        if not IsHandled then begin
-                            UndoPostingMgt.FindItemShipmentApplication(ItemApplicationEntry, ItemJnlLine."Item Shpt. Entry No.");
+                IsHandled := false;
+                OnPostItemJnlLineOnBeforeUndoValuePostingWithJob(PurchRcptHeader, PurchRcptLine, ItemJnlLine, IsHandled);
+                if not IsHandled then
+                    if "Job No." <> '' then begin
+                        Item.Get("No.");
+                        if Item.Type = Item.Type::Inventory then begin
+                            UndoPostingMgt.FindItemReceiptApplication(ItemApplicationEntry, "Item Rcpt. Entry No.");
                             ItemJnlPostLine.UndoValuePostingWithJob(
-                              ItemApplicationEntry."Inbound Item Entry No.", ItemJnlLine."Item Shpt. Entry No.");
+                              "Item Rcpt. Entry No.", ItemApplicationEntry."Outbound Item Entry No.");
+                            IsHandled := false;
+                            OnPostItemJournalInboundItemEntryPostingWithJob(ItemJnlLine, ItemApplicationEntry, IsHandled);
+                            if not IsHandled then begin
+                                UndoPostingMgt.FindItemShipmentApplication(ItemApplicationEntry, ItemJnlLine."Item Shpt. Entry No.");
+                                ItemJnlPostLine.UndoValuePostingWithJob(
+                                  ItemApplicationEntry."Inbound Item Entry No.", ItemJnlLine."Item Shpt. Entry No.");
+                            end;
+                            Clear(UndoPostingMgt);
+                            UndoPostingMgt.ReapplyJobConsumption("Item Rcpt. Entry No.");
                         end;
-                        Clear(UndoPostingMgt);
-                        UndoPostingMgt.ReapplyJobConsumption("Item Rcpt. Entry No.");
                     end;
-                end;
 
                 exit(ItemJnlLine."Item Shpt. Entry No.");
             end;
@@ -302,16 +305,28 @@ codeunit 5813 "Undo Purchase Receipt Line"
                 exit(0); // "Item Shpt. Entry No."
 
             if "Job No." <> '' then
-                if TempApplyToEntryList.FindSet then
-                    repeat
-                        UndoPostingMgt.ReapplyJobConsumption(TempApplyToEntryList."Entry No.");
-                    until TempApplyToEntryList.Next = 0;
+                ReapplyJobConsumptionFromApplyToEntryList(PurchRcptHeader, PurchRcptLine, ItemJnlLine, TempApplyToEntryList);
 
             UndoPostingMgt.PostItemJnlLineAppliedToList(ItemJnlLine, TempApplyToEntryList,
               Quantity - "Quantity Invoiced", "Quantity (Base)" - "Qty. Invoiced (Base)", TempGlobalItemLedgEntry, TempGlobalItemEntryRelation, "Qty. Rcd. Not Invoiced" <> Quantity);
 
             exit(0); // "Item Shpt. Entry No."
         end;
+    end;
+
+    local procedure ReapplyJobConsumptionFromApplyToEntryList(PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchRcptLine: Record "Purch. Rcpt. Line"; ItemJnlLine: Record "Item Journal Line"; var TempApplyToEntryList: Record "Item Ledger Entry" temporary)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeReapplyJobConsumptionFromApplyToEntryList(PurchRcptHeader, PurchRcptLine, ItemJnlLine, TempApplyToEntryList, IsHandled);
+        if IsHandled then
+            exit;
+
+        if TempApplyToEntryList.FindSet then
+            repeat
+                UndoPostingMgt.ReapplyJobConsumption(TempApplyToEntryList."Entry No.");
+            until TempApplyToEntryList.Next = 0;
     end;
 
     local procedure InsertNewReceiptLine(OldPurchRcptLine: Record "Purch. Rcpt. Line"; ItemRcptEntryNo: Integer; DocLineNo: Integer)
@@ -517,6 +532,11 @@ codeunit 5813 "Undo Purchase Receipt Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeReapplyJobConsumptionFromApplyToEntryList(PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchRcptLine: Record "Purch. Rcpt. Line"; ItemJnlLine: Record "Item Journal Line"; var TempApplyToEntryList: Record "Item Ledger Entry" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnPostItemJournalInboundItemEntryPostingWithJob(var ItemJournalLine: Record "Item Journal Line"; ItemApplicationEntry: Record "Item Application Entry"; var IsHandled: Boolean)
     begin
     end;
@@ -528,6 +548,11 @@ codeunit 5813 "Undo Purchase Receipt Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnPostItemJnlLineOnBeforeUndoPosting(var ItemJournalLine: Record "Item Journal Line"; var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchRcptLine: Record "Purch. Rcpt. Line"; SourceCodeSetup: Record "Source Code Setup"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostItemJnlLineOnBeforeUndoValuePostingWithJob(PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchRcptLine: Record "Purch. Rcpt. Line"; var ItemJnlLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
     end;
 }

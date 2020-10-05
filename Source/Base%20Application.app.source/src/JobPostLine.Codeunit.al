@@ -91,7 +91,6 @@ codeunit 1001 "Job Post-Line"
         Job: Record Job;
         JobPlanningLine: Record "Job Planning Line";
         JobPlanningLineInvoice: Record "Job Planning Line Invoice";
-        EntryType: Option Usage,Sale;
         JobLedgEntryNo: Integer;
         JobLineChecked: Boolean;
         IsHandled: Boolean;
@@ -166,7 +165,7 @@ codeunit 1001 "Job Post-Line"
         OnAfterJobPlanningLineModify(JobPlanningLine);
 
         if JobPlanningLine.Type <> JobPlanningLine.Type::Text then
-            PostJobOnSalesLine(JobPlanningLine, SalesHeader, SalesLine, EntryType::Sale);
+            PostJobOnSalesLine(JobPlanningLine, SalesHeader, SalesLine, "Job Journal Line Entry Type"::Sale);
 
         OnAfterPostInvoiceContractLine(SalesHeader, SalesLine);
     end;
@@ -230,7 +229,13 @@ codeunit 1001 "Job Post-Line"
         end;
     end;
 
+    [Obsolete('EntryType parameter converted to Enum', '17.0')]
     procedure PostJobOnSalesLine(JobPlanningLine: Record "Job Planning Line"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; EntryType: Option Usage,Sale)
+    begin
+        PostJobOnSalesLine(JobPlanningLine, SalesHeader, SalesLine, "Job Journal Line Entry Type".FromInteger(EntryType));
+    end;
+
+    procedure PostJobOnSalesLine(JobPlanningLine: Record "Job Planning Line"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; EntryType: Enum "Job Journal Line Entry Type")
     var
         JobJnlLine: Record "Job Journal Line";
     begin
@@ -408,6 +413,7 @@ codeunit 1001 "Job Post-Line"
             SetRange("Gen. Prod. Posting Group", TempInvoicePostBuffer."Gen. Prod. Posting Group");
             SetRange("VAT Bus. Posting Group", TempInvoicePostBuffer."VAT Bus. Posting Group");
             SetRange("VAT Prod. Posting Group", TempInvoicePostBuffer."VAT Prod. Posting Group");
+            OnPostPurchaseGLAccountsOnAfterTempPurchaseLineJobSetFilters(TempPurchaseLineJob, TempInvoicePostBuffer);
             if FindSet then begin
                 repeat
                     TempJobJournalLine.Reset();
@@ -422,6 +428,7 @@ codeunit 1001 "Job Post-Line"
                 DeleteAll();
             end;
         end;
+        OnAfterPostPurchaseGLAccounts(TempInvoicePostBuffer, JobJnlPostLine, GLEntryNo);
     end;
 
     procedure PostSalesGLAccounts(TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; GLEntryNo: Integer)
@@ -493,6 +500,11 @@ codeunit 1001 "Job Post-Line"
     begin
     end;
 
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterPostPurchaseGLAccounts(TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; var JobJnlPostLine: Codeunit "Job Jnl.-Post Line"; GLEntryNo: Integer)
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckItemQuantityPurchCredit(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
@@ -545,6 +557,11 @@ codeunit 1001 "Job Post-Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnPostInvoiceContractLineOnBeforeCheckBillToCustomer(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var JobPlanningLine: Record "Job Planning Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostPurchaseGLAccountsOnAfterTempPurchaseLineJobSetFilters(var TempPurchaseLineJob: Record "Purchase Line" temporary; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary)
     begin
     end;
 

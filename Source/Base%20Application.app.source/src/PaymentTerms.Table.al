@@ -116,6 +116,7 @@ table 3 "Payment Terms"
     begin
         if PaymentTermsTranslation.Get(PaymentTerms.Code, Language) then
             PaymentTerms.Description := PaymentTermsTranslation.Description;
+        OnAfterTranslateDescription(PaymentTerms, Language);
     end;
 
     procedure GetDescriptionInCurrentLanguage(): Text[50]
@@ -136,6 +137,11 @@ table 3 "Payment Terms"
         PaymentTerms.SetFilter("Discount %", '<>%1', 0);
 
         exit(not PaymentTerms.IsEmpty);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterTranslateDescription(var PaymentTerms: Record "Payment Terms"; Language: Code[10])
+    begin
     end;
 }
 

@@ -8,11 +8,9 @@ table 5407 "Prod. Order Component"
 
     fields
     {
-        field(1; Status; Option)
+        field(1; Status; Enum "Production Order Status")
         {
             Caption = 'Status';
-            OptionCaption = 'Simulated,Planned,Firm Planned,Released,Finished';
-            OptionMembers = Simulated,Planned,"Firm Planned",Released,Finished;
         }
         field(2; "Prod. Order No."; Code[20])
         {
@@ -242,7 +240,7 @@ table 5407 "Prod. Order Component"
         field(27; "Act. Consumption (Qty)"; Decimal)
         {
             AccessByPermission = TableData "Production Order" = R;
-            CalcFormula = - Sum ("Item Ledger Entry".Quantity WHERE("Entry Type" = CONST(Consumption),
+            CalcFormula = - Sum("Item Ledger Entry".Quantity WHERE("Entry Type" = CONST(Consumption),
                                                                    "Order Type" = CONST(Production),
                                                                    "Order No." = FIELD("Prod. Order No."),
                                                                    "Order Line No." = FIELD("Prod. Order Line No."),
@@ -252,11 +250,9 @@ table 5407 "Prod. Order Component"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(28; "Flushing Method"; Option)
+        field(28; "Flushing Method"; Enum "Flushing Method")
         {
             Caption = 'Flushing Method';
-            OptionCaption = 'Manual,Forward,Backward,Pick + Forward,Pick + Backward';
-            OptionMembers = Manual,Forward,Backward,"Pick + Forward","Pick + Backward";
 
             trigger OnValidate()
             var
@@ -560,7 +556,7 @@ table 5407 "Prod. Order Component"
         }
         field(63; "Reserved Qty. (Base)"; Decimal)
         {
-            CalcFormula = - Sum ("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Prod. Order No."),
+            CalcFormula = - Sum("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Prod. Order No."),
                                                                             "Source Ref. No." = FIELD("Line No."),
                                                                             "Source Type" = CONST(5407),
                                                                             "Source Subtype" = FIELD(Status),
@@ -574,7 +570,7 @@ table 5407 "Prod. Order Component"
         }
         field(71; "Reserved Quantity"; Decimal)
         {
-            CalcFormula = - Sum ("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Prod. Order No."),
+            CalcFormula = - Sum("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Prod. Order No."),
                                                                    "Source Ref. No." = FIELD("Line No."),
                                                                    "Source Type" = CONST(5407),
                                                                    "Source Subtype" = FIELD(Status),
@@ -628,7 +624,7 @@ table 5407 "Prod. Order Component"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
 
             trigger OnValidate()
@@ -638,7 +634,7 @@ table 5407 "Prod. Order Component"
         }
         field(5702; "Substitution Available"; Boolean)
         {
-            CalcFormula = Exist ("Item Substitution" WHERE(Type = CONST(Item),
+            CalcFormula = Exist("Item Substitution" WHERE(Type = CONST(Item),
                                                            "Substitute Type" = CONST(Item),
                                                            "No." = FIELD("Item No."),
                                                            "Variant Code" = FIELD("Variant Code")));
@@ -660,7 +656,7 @@ table 5407 "Prod. Order Component"
         }
         field(5750; "Pick Qty."; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FILTER(<> "Put-away"),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FILTER(<> "Put-away"),
                                                                                   "Source Type" = CONST(5407),
                                                                                   "Source Subtype" = FIELD(Status),
                                                                                   "Source No." = FIELD("Prod. Order No."),
@@ -702,7 +698,7 @@ table 5407 "Prod. Order Component"
         }
         field(7303; "Pick Qty. (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding (Base)" WHERE("Activity Type" = FILTER(<> "Put-away"),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding (Base)" WHERE("Activity Type" = FILTER(<> "Put-away"),
                                                                                          "Source Type" = CONST(5407),
                                                                                          "Source Subtype" = FIELD(Status),
                                                                                          "Source No." = FIELD("Prod. Order No."),
@@ -860,8 +856,7 @@ table 5407 "Prod. Order Component"
         WhseProdRelease.DeleteLine(Rec);
 
         ItemTrackingMgt.DeleteWhseItemTrkgLines(
-          DATABASE::"Prod. Order Component", Status, "Prod. Order No.", '',
-          "Prod. Order Line No.", "Line No.", "Location Code", true);
+            DATABASE::"Prod. Order Component", Status.AsInteger(), "Prod. Order No.", '', "Prod. Order Line No.", "Line No.", "Location Code", true);
     end;
 
     trigger OnInsert()
@@ -1208,8 +1203,8 @@ table 5407 "Prod. Order Component"
         ItemTrackingMgt: Codeunit "Item Tracking Management";
     begin
         exit(
-          ItemTrackingMgt.ComposeRowID(DATABASE::"Prod. Order Component", Status,
-            "Prod. Order No.", '', "Prod. Order Line No.", "Line No."));
+          ItemTrackingMgt.ComposeRowID(
+              DATABASE::"Prod. Order Component", Status.AsInteger(), "Prod. Order No.", '', "Prod. Order Line No.", "Line No."));
     end;
 
     local procedure GetLocation(LocationCode: Code[10])
@@ -1341,7 +1336,7 @@ table 5407 "Prod. Order Component"
 
     procedure SetReservationEntry(var ReservEntry: Record "Reservation Entry")
     begin
-        ReservEntry.SetSource(DATABASE::"Prod. Order Component", Status, "Prod. Order No.", "Line No.", '', "Prod. Order Line No.");
+        ReservEntry.SetSource(DATABASE::"Prod. Order Component", Status.AsInteger(), "Prod. Order No.", "Line No.", '', "Prod. Order Line No.");
         ReservEntry.SetItemData("Item No.", Description, "Location Code", "Variant Code", "Qty. per Unit of Measure");
         ReservEntry."Expected Receipt Date" := "Due Date";
         ReservEntry."Shipment Date" := "Due Date";
@@ -1349,7 +1344,7 @@ table 5407 "Prod. Order Component"
 
     procedure SetReservationFilters(var ReservEntry: Record "Reservation Entry")
     begin
-        ReservEntry.SetSourceFilter(DATABASE::"Prod. Order Component", Status, "Prod. Order No.", "Line No.", false);
+        ReservEntry.SetSourceFilter(DATABASE::"Prod. Order Component", Status.AsInteger(), "Prod. Order No.", "Line No.", false);
         ReservEntry.SetSourceFilter('', "Prod. Order Line No.");
 
         OnAfterSetReservationFilters(ReservEntry, Rec);
@@ -1432,7 +1427,7 @@ table 5407 "Prod. Order Component"
             then
                 if Confirm(Text99000009, true) then begin
                     Commit();
-                    ShowReservation;
+                    ShowReservation();
                     Find;
                 end;
         end;
@@ -1515,6 +1510,7 @@ table 5407 "Prod. Order Component"
         SetFilter("Shortcut Dimension 2 Code", Item.GetFilter("Global Dimension 2 Filter"));
         SetFilter("Remaining Qty. (Base)", '<>0');
         SetFilter("Unit of Measure Code", Item.GetFilter("Unit of Measure Filter"));
+        OnAfterFilterLinesWithItemToPlan(Rec, Item, IncludeFirmPlanned);
     end;
 
     procedure FindLinesWithItemToPlan(var Item: Record Item; IncludeFirmPlanned: Boolean): Boolean
@@ -1616,6 +1612,11 @@ table 5407 "Prod. Order Component"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateDimTableIDs(var ProdOrderComponent: Record "Prod. Order Component"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterLinesWithItemToPlan(var ProdOrderComponent: Record "Prod. Order Component"; var Item: Record Item; IncludeFirmPlanned: Boolean)
     begin
     end;
 

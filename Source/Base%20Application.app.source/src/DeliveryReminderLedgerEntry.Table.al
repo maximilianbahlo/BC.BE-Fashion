@@ -112,7 +112,7 @@ table 5005274 "Delivery Reminder Ledger Entry"
     fieldgroups
     {
     }
-    
+
     procedure GetLastEntryNo(): Integer;
     var
         FindRecordManagement: Codeunit "Find Record Management";

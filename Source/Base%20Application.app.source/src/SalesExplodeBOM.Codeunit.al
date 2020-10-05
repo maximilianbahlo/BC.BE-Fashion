@@ -33,7 +33,7 @@ codeunit 63 "Sales-Explode BOM"
         SalesHeader.TestField(Status, SalesHeader.Status::Open);
 
         FromBOMComp.SetRange("Parent Item No.", "No.");
-        OnAfterFromBOMCompSetfilter_FN(FromBOMComp, Rec); // beterna SKe 08.08.2019 Fashion Event
+        OnAfterFromBOMCompSetFilters(FromBOMComp, Rec);
         NoOfBOMComp := FromBOMComp.Count();
 
         OnBeforeConfirmExplosion(Rec, Selection, HideDialog);
@@ -66,9 +66,12 @@ codeunit 63 "Sales-Explode BOM"
                     ToSalesLine."Unit of Measure Code" := FromBOMComp."Unit of Measure Code";
                     ToSalesLine."Qty. per Unit of Measure" := UOMMgt.GetQtyPerUnitOfMeasure(Item, FromBOMComp."Unit of Measure Code");
                     ToSalesLine."Outstanding Quantity" := Round("Quantity (Base)" * FromBOMComp."Quantity per", UOMMgt.QtyRndPrecision);
-                    if ToSalesLine."Outstanding Quantity" > 0 then
-                        if ItemCheckAvail.SalesLineCheck(ToSalesLine) then
-                            ItemCheckAvail.RaiseUpdateInterruptedError;
+                    IsHandled := false;
+                    OnRunOnBeforeItemCheckAvailSalesLineCheck(ToSalesLine, FromBOMComp, Rec);
+                    if not IsHandled then
+                        if ToSalesLine."Outstanding Quantity" > 0 then
+                            if ItemCheckAvail.SalesLineCheck(ToSalesLine) then
+                                ItemCheckAvail.RaiseUpdateInterruptedError;
                 until FromBOMComp.Next = 0;
         end;
 
@@ -89,6 +92,8 @@ codeunit 63 "Sales-Explode BOM"
             TransferExtendedText.InsertSalesExtText(ToSalesLine);
 
         ExplodeBOMCompLines(Rec);
+
+        OnAfterOnRun(ToSalesLine, Rec);
     end;
 
     var
@@ -142,7 +147,7 @@ codeunit 63 "Sales-Explode BOM"
 
             FromBOMComp.Reset();
             FromBOMComp.SetRange("Parent Item No.", "No.");
-            OnAfterFromBOMCompSetfilter_FN(FromBOMComp, SalesLine); // beterna SKe 08.08.2019 Fashion Event
+            OnExplodeBOMCompLinesOnAfterFromBOMCompSetFilters(FromBOMComp, SalesLine);
             FromBOMComp.FindSet;
             repeat
                 ToSalesLine.Init();
@@ -204,11 +209,12 @@ codeunit 63 "Sales-Explode BOM"
                 OnInsertOfExplodedBOMLineToSalesLine(ToSalesLine, SalesLine, FromBOMComp);
 
                 ToSalesLine.Insert();
+                OnExplodeBOMCompLinesOnAfterToSalesLineInsert(ToSalesLine, SalesLine, FromBOMComp);
 
                 ToSalesLine.Validate("Qty. to Assemble to Order");
 
                 if (ToSalesLine.Type = ToSalesLine.Type::Item) and (ToSalesLine.Reserve = ToSalesLine.Reserve::Always) then
-                    ToSalesLine.AutoReserve;
+                    ToSalesLine.AutoReserve();
 
                 if Selection = 1 then begin
                     ToSalesLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
@@ -262,6 +268,11 @@ codeunit 63 "Sales-Explode BOM"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnExplodeBOMCompLinesOnAfterFromBOMCompSetFilters(var BOMComponent: Record "BOM Component"; SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeToSalesLineModify(var ToSalesLine: Record "Sales Line"; FromSalesLine: Record "Sales Line")
     begin
     end;
@@ -272,9 +283,18 @@ codeunit 63 "Sales-Explode BOM"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFromBOMCompSetfilter_FN(var BOMComponent: Record "BOM Component"; SalesLine: Record "Sales Line")
+    local procedure OnRunOnBeforeItemCheckAvailSalesLineCheck(var ToSalesLine: Record "Sales Line"; FromBOMComp: Record "BOM Component"; SalesLine: Record "Sales Line")
     begin
-        // beterna SKe 08.08.2019 Fashion Event
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnExplodeBOMCompLinesOnAfterToSalesLineInsert(ToSalesLine: Record "Sales Line"; SalesLine: Record "Sales Line"; FromBOMComp: Record "BOM Component")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterOnRun(ToSalesLine: Record "Sales Line"; SalesLine: Record "Sales Line")
+    begin
     end;
 }
 

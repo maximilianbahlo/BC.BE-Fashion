@@ -134,7 +134,7 @@ codeunit 5616 "Depreciation Calculation"
                         repeat
                             if "Part of Book Value" or "Part of Depreciable Basis" then
                                 if "FA Posting Date" > EntryDates[i] then
-                                    EntryDates[i] := CheckEntryDate(FALedgEntry, i - 1);
+                                    EntryDates[i] := CheckEntryDate(FALedgEntry, "FA Ledger Entry FA Posting Type".FromInteger(i - 1));
                         until Next = 0;
                 end;
             end;
@@ -329,9 +329,16 @@ codeunit 5616 "Depreciation Calculation"
     procedure CalcRounding(DeprBookCode: Code[10]; DeprAmount: Decimal): Decimal
     var
         DeprBook: Record "Depreciation Book";
+        IsHandled: Boolean;
     begin
         with DeprBook do begin
             Get(DeprBookCode);
+
+            IsHandled := false;
+            OnBeforeCalcRounding(DeprBook, DeprAmount, IsHandled);
+            if IsHandled then
+                exit(DeprAmount);
+
             if "Use Rounding in Periodic Depr." then
                 exit(Round(DeprAmount, 1));
 
@@ -583,6 +590,11 @@ codeunit 5616 "Depreciation Calculation"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCalcDepreciation(DeprBookCode: Code[10]; var Depreciation: Decimal; BookValue: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcRounding(DeprBook: Record "Depreciation Book"; var DeprAmount: Decimal; var IsHandled: Boolean)
     begin
     end;
 }

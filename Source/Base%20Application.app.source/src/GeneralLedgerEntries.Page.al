@@ -248,6 +248,7 @@ page 20 "General Ledger Entries"
             {
                 ApplicationArea = Basic, Suite;
                 ShowFilter = false;
+                SubPageLink = "Posting Date" = field("Posting Date"), "Document No." = field("Document No.");
             }
             systempart(Control1900383207; Links)
             {
@@ -284,7 +285,7 @@ page 20 "General Ledger Entries"
 
                     trigger OnAction()
                     begin
-                        ShowDimensions;
+                        ShowDimensions();
                         CurrPage.SaveRecord;
                     end;
                 }
@@ -427,11 +428,12 @@ page 20 "General Ledger Entries"
             action("&Navigate")
             {
                 ApplicationArea = Basic, Suite;
-                Caption = '&Navigate';
+                Caption = 'Find entries...';
                 Image = Navigate;
                 Promoted = true;
                 PromotedCategory = Category4;
-                ToolTip = 'Find all entries and documents that exist for the document number and posting date on the selected entry or document.';
+                ShortCutKey = 'Shift+Ctrl+I';
+                ToolTip = 'Find entries and documents that exist for the document number and posting date on the selected document. (Formerly this action was named Navigate.)';
 
                 trigger OnAction()
                 var
@@ -460,7 +462,6 @@ page 20 "General Ledger Entries"
             {
                 ApplicationArea = Basic, Suite;
                 Caption = 'Show Change History';
-                Enabled = ShowChangeHistoryEnabled;
                 Image = History;
                 ToolTip = 'View the history of changes for this entry.';
 
@@ -480,8 +481,6 @@ page 20 "General Ledger Entries"
         IncomingDocument: Record "Incoming Document";
     begin
         HasIncomingDocument := IncomingDocument.PostedDocExists("Document No.", "Posting Date");
-        CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
-        SetControlEnabled;
     end;
 
     trigger OnInit()
@@ -509,7 +508,6 @@ page 20 "General Ledger Entries"
         HasIncomingDocument: Boolean;
         AmountVisible: Boolean;
         DebitCreditVisible: Boolean;
-        ShowChangeHistoryEnabled: Boolean;
 
     local procedure GetCaption(): Text[250]
     begin
@@ -529,11 +527,6 @@ page 20 "General Ledger Entries"
         DebitCreditVisible := not (GLSetup."Show Amounts" = GLSetup."Show Amounts"::"Amount Only");
     end;
 
-    local procedure SetControlEnabled()
-    begin
-        ShowChangeHistoryEnabled := HasChangeLogEntries;
-    end;
-
     local procedure CheckEntryPostedFromJournal()
     var
         ReversalEntry: Record "Reversal Entry";
@@ -546,14 +539,6 @@ page 20 "General Ledger Entries"
 
         if "Journal Batch Name" = '' then
             ReversalEntry.TestFieldError;
-    end;
-
-    local procedure HasChangeLogEntries(): Boolean
-    var
-        ChangeLogEntry: Record "Change Log Entry";
-    begin
-        SetChangeLogEntriesFilter(ChangeLogEntry);
-        exit(not ChangeLogEntry.IsEmpty);
     end;
 
     local procedure SetChangeLogEntriesFilter(var ChangeLogEntry: Record "Change Log Entry")

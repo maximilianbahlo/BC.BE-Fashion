@@ -654,11 +654,7 @@ table 5740 "Transfer Header"
     trigger OnInsert()
     begin
         GetInventorySetup;
-        if "No." = '' then begin
-            TestNoSeries;
-            NoSeriesMgt.InitSeries(GetNoSeriesCode, xRec."No. Series", "Posting Date", "No.", "No. Series");
-        end;
-        InitRecord;
+        InitInsert();
         Validate("Shipment Date", WorkDate);
     end;
 
@@ -681,10 +677,12 @@ table 5740 "Transfer Header"
         DimMgt: Codeunit DimensionManagement;
         NoSeriesMgt: Codeunit NoSeriesManagement;
         WhseSourceHeader: Codeunit "Whse. Validate Source Header";
-        HideValidationDialog: Boolean;
         HasInventorySetup: Boolean;
         CalledFromWhse: Boolean;
         Text007: Label 'You may have changed a dimension.\\Do you want to update the lines?';
+
+    protected var
+        HideValidationDialog: Boolean;
 
     procedure InitRecord()
     begin
@@ -819,6 +817,7 @@ table 5740 "Transfer Header"
     procedure UpdateTransLines(TransferHeader: Record "Transfer Header"; FieldID: Integer)
     var
         TransferLine: Record "Transfer Line";
+        TempTransferLine: Record "Transfer Line" temporary;
     begin
         TransferLine.SetRange("Document No.", "No.");
         TransferLine.SetFilter("Item No.", '<>%1', '');
@@ -893,7 +892,9 @@ table 5740 "Transfer Header"
                     FieldNo("Direct Transfer"):
                         begin
                             TransferLine.Validate("In-Transit Code", TransferHeader."In-Transit Code");
-                            TransferLine.Validate("Item No.", TransferLine."Item No.");
+                            TempTransferLine := TransferLine;
+                            TransferLine.Validate("Item No.", TempTransferLine."Item No.");
+                            TransferLine.Validate("Variant Code", TempTransferLine."Variant Code");
                         end;
                     else
                         OnUpdateTransLines(TransferLine, TransferHeader, FieldID);
@@ -934,7 +935,13 @@ table 5740 "Transfer Header"
         WhseRequest: Record "Warehouse Request";
         InvtCommentLine: Record "Inventory Comment Line";
         No: Code[20];
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeDeleteOneTransferOrder(TransHeader2, TransLine2, IsHandled);
+        if IsHandled then
+            exit;
+
         No := TransHeader2."No.";
 
         WhseRequest.SetRange("Source Type", DATABASE::"Transfer Line");
@@ -1024,8 +1031,10 @@ table 5740 "Transfer Header"
 
         if NewParentDimSetID = OldParentDimSetID then
             exit;
-        if not (HideValidationDialog or ConfirmManagement.GetResponseOrDefault(Text007, true)) then
-            exit;
+
+        if not HideValidationDialog and GuiAllowed then
+            if not ConfirmManagement.GetResponseOrDefault(Text007, true) then
+                exit;
 
         TransLine.Reset();
         TransLine.SetRange("Document No.", "No.");
@@ -1228,6 +1237,22 @@ table 5740 "Transfer Header"
         Location.TestField("Require Receive", false);
     end;
 
+    local procedure InitInsert()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnInitInsertOnBeforeInitSeries(xRec, IsHandled);
+        if not IsHandled then
+            if "No." = '' then begin
+                TestNoSeries();
+                NoSeriesMgt.InitSeries(GetNoSeriesCode(), xRec."No. Series", "Posting Date", "No.", "No. Series");
+            end;
+
+        OnInitInsertOnBeforeInitRecord(xRec);
+        InitRecord();
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAddTransferLineFromReceiptLineOnBeforeTransferLineInsert(var TransferLine: Record "Transfer Line"; PurchRcptLine: Record "Purch. Rcpt. Line")
     begin
@@ -1325,6 +1350,21 @@ table 5740 "Transfer Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateShipmentDateOnBeforeCalcReceiptDate(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnInitInsertOnBeforeInitSeries(var xTransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnInitInsertOnBeforeInitRecord(var xTransferHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDeleteOneTransferOrder(var TransHeader2: Record "Transfer Header"; var TransLine2: Record "Transfer Line"; var IsHandled: Boolean)
     begin
     end;
 }

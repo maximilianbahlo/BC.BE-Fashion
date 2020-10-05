@@ -32,7 +32,7 @@ page 1190 "Create Payment"
                         if GeneralJournalTemplates.RunModal = ACTION::LookupOK then begin
                             GeneralJournalTemplates.GetRecord(GenJnlTemplate);
                             JournalTemplateName := GenJnlTemplate.Name;
-                            BatchSelection(JournalTemplateName, JournalBatchName);
+                            BatchSelection(JournalTemplateName, JournalBatchName, false);
                         end;
                     end;
 
@@ -41,7 +41,7 @@ page 1190 "Create Payment"
                         GenJnlTemplate: Record "Gen. Journal Template";
                     begin
                         GenJnlTemplate.Get(JournalTemplateName);
-                        BatchSelection(JournalTemplateName, JournalBatchName);
+                        BatchSelection(JournalTemplateName, JournalBatchName, false);
                     end;
                 }
                 field("Batch Name"; JournalBatchName)
@@ -67,14 +67,14 @@ page 1190 "Create Payment"
                         if GeneralJournalBatches.RunModal = ACTION::LookupOK then begin
                             GeneralJournalBatches.GetRecord(GenJournalBatch);
                             JournalBatchName := GenJournalBatch.Name;
-                            BatchSelection(JournalTemplateName, JournalBatchName);
+                            BatchSelection(JournalTemplateName, JournalBatchName, false);
                         end;
                     end;
 
                     trigger OnValidate()
                     begin
                         if JournalBatchName <> '' then
-                            BatchSelection(JournalTemplateName, JournalBatchName);
+                            BatchSelection(JournalTemplateName, JournalBatchName, false);
                     end;
                 }
                 field("Posting Date"; PostingDate)
@@ -83,6 +83,12 @@ page 1190 "Create Payment"
                     Caption = 'Posting Date';
                     ShowMandatory = true;
                     ToolTip = 'Specifies the entry''s posting date.';
+
+                    trigger OnValidate()
+                    begin
+                        if JournalBatchName <> '' then
+                            BatchSelection(JournalTemplateName, JournalBatchName, false);
+                    end;
                 }
                 field("Starting Document No."; NextDocNo)
                 {
@@ -133,13 +139,10 @@ page 1190 "Create Payment"
             Clear(JournalBatchName);
 
         if JournalTemplateName = '' then
-            if GenJnlManagement.TemplateSelectionSimple(GenJnlTemplate, GenJnlTemplate.Type::Payments, false) then begin
+            if GenJnlManagement.TemplateSelectionSimple(GenJnlTemplate, GenJnlTemplate.Type::Payments, false) then
                 JournalTemplateName := GenJnlTemplate.Name;
-                BatchSelection(JournalTemplateName, JournalBatchName);
-            end;
 
-        if JournalBatchName = '' then
-            BatchSelection(JournalTemplateName, JournalBatchName);
+        BatchSelection(JournalTemplateName, JournalBatchName, true);
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -181,7 +184,7 @@ page 1190 "Create Payment"
 
     procedure GetBankPaymentType(): Integer
     begin
-        exit(BankPaymentType);
+        exit(BankPaymentType.AsInteger());
     end;
 
     procedure GetBatchNumber(): Code[10]
@@ -263,7 +266,6 @@ page 1190 "Create Payment"
         Vendor: Record Vendor;
         GenJournalTemplate: Record "Gen. Journal Template";
         GenJournalBatch: Record "Gen. Journal Batch";
-        BalAccType: Option "G/L Account",Customer,Vendor,"Bank Account";
         LastLineNo: Integer;
     begin
         GenJnlLine.LockTable();
@@ -305,7 +307,7 @@ page 1190 "Create Payment"
                         Vendor.Get(TempPaymentBuffer."Vendor No.");
                     Description := Vendor.Name;
 
-                    "Bal. Account Type" := BalAccType::"Bank Account";
+                    "Bal. Account Type" := "Bal. Account Type"::"Bank Account";
                     Validate("Bal. Account No.", BalAccountNo);
                     Validate("Currency Code", TempPaymentBuffer."Currency Code");
 
@@ -365,8 +367,8 @@ page 1190 "Create Payment"
                 "Dimension Set ID" := NewDimensionID;
 
                 CreateDim(
-                DimMgt.TypeToTableID1("Account Type"), "Account No.",
-                DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
+                DimMgt.TypeToTableID1("Account Type".AsInteger()), "Account No.",
+                DimMgt.TypeToTableID1("Bal. Account Type".AsInteger()), "Bal. Account No.",
                 DATABASE::Job, "Job No.",
                 DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code",
                 DATABASE::Campaign, "Campaign No.");
@@ -394,20 +396,21 @@ page 1190 "Create Payment"
     begin
     end;
 
-    local procedure SetNextNo(GenJournalBatchNoSeries: Code[20])
+    local procedure SetNextNo(GenJournalBatchNoSeries: Code[20]; KeepSavedDocumentNo: Boolean)
     var
         GenJournalLine: Record "Gen. Journal Line";
         NoSeriesMgt: Codeunit NoSeriesManagement;
     begin
-        if GenJournalBatchNoSeries = '' then
-            NextDocNo := ''
-        else begin
+        if (GenJournalBatchNoSeries = '') then begin
+            if not KeepSavedDocumentNo then
+                NextDocNo := ''
+        end else begin
             GenJournalLine.SetRange("Journal Template Name", JournalTemplateName);
             GenJournalLine.SetRange("Journal Batch Name", JournalBatchName);
             if GenJournalLine.FindLast then
                 NextDocNo := IncStr(GenJournalLine."Document No.")
             else
-                NextDocNo := NoSeriesMgt.GetNextNo(GenJournalBatchNoSeries, PostingDate, false);
+                NextDocNo := NoSeriesMgt.GetNextNo3(GenJournalBatchNoSeries, PostingDate, false, true);
             Clear(NoSeriesMgt);
         end;
     end;
@@ -417,9 +420,8 @@ page 1190 "Create Payment"
         NewCVLedgEntryBuf: Record "CV Ledger Entry Buffer";
         OldCVLedgEntryBuf2: Record "CV Ledger Entry Buffer";
         PaymentToleranceManagement: Codeunit "Payment Tolerance Management";
-        DocumentType: Option " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund;
     begin
-        NewCVLedgEntryBuf."Document Type" := DocumentType::Payment;
+        NewCVLedgEntryBuf."Document Type" := NewCVLedgEntryBuf."Document Type"::Payment;
         NewCVLedgEntryBuf."Posting Date" := PostingDate;
         NewCVLedgEntryBuf."Remaining Amount" := RemainingAmt;
         OldCVLedgEntryBuf2.CopyFromVendLedgEntry(OldVendLedgEntry2);
@@ -449,13 +451,13 @@ page 1190 "Create Payment"
             TempPaymentBuffer."Applies-to Ext. Doc. No."));
     end;
 
-    local procedure BatchSelection(CurrentJnlTemplateName: Code[10]; var CurrentJnlBatchName: Code[10])
+    local procedure BatchSelection(CurrentJnlTemplateName: Code[10]; var CurrentJnlBatchName: Code[10]; KeepSaveDocumentNo: Boolean)
     var
         GenJournalBatch: Record "Gen. Journal Batch";
     begin
         GenJnlManagement.CheckTemplateName(CurrentJnlTemplateName, CurrentJnlBatchName);
         GenJournalBatch.Get(CurrentJnlTemplateName, CurrentJnlBatchName);
-        SetNextNo(GenJournalBatch."No. Series");
+        SetNextNo(GenJournalBatch."No. Series", KeepSaveDocumentNo);
     end;
 }
 

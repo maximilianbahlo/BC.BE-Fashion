@@ -817,6 +817,7 @@ codeunit 1605 "PEPPOL Management"
     procedure GetTotals(SalesLine: Record "Sales Line"; var VATAmtLine: Record "VAT Amount Line")
     var
         VATPostingSetup: Record "VAT Posting Setup";
+        IsHandled: Boolean;
     begin
         if not VATPostingSetup.Get(SalesLine."VAT Bus. Posting Group", SalesLine."VAT Prod. Posting Group") then
             VATPostingSetup.Init();
@@ -833,12 +834,13 @@ codeunit 1605 "PEPPOL Management"
                 "Inv. Disc. Base Amount" := SalesLine."Line Amount";
             "Invoice Discount Amount" := SalesLine."Inv. Discount Amount";
 
-            OnGetTotalsOnBeforeInsertVATAmtLine(SalesLine, VATAmtLine);
-
-            if InsertLine then begin
-                "Line Amount" += SalesLine."Line Amount";
-                Modify();
-            end;
+            IsHandled := false;
+            OnGetTotalsOnBeforeInsertVATAmtLine(SalesLine, VATAmtLine, VATPostingSetup, IsHandled);
+            if not IsHandled then
+                if InsertLine then begin
+                    "Line Amount" += SalesLine."Line Amount";
+                    Modify();
+                end;
         end;
     end;
 
@@ -1006,7 +1008,24 @@ codeunit 1605 "PEPPOL Management"
             OutFile.Open(XmlServerPath);
     end;
 
-    procedure MapServiceLineTypeToSalesLineType(ServiceLineType: Option): Integer
+    procedure MapServiceLineTypeToSalesLineType(ServiceLineType: Enum "Service Line Type"): Integer
+    var
+        SalesLine: Record "Sales Line";
+        ServiceInvoiceLine: Record "Service Invoice Line";
+    begin
+        case ServiceLineType of
+            ServiceInvoiceLine.Type::" ":
+                exit(SalesLine.Type::" ".AsInteger());
+            ServiceInvoiceLine.Type::Item:
+                exit(SalesLine.Type::Item.AsInteger());
+            ServiceInvoiceLine.Type::Resource:
+                exit(SalesLine.Type::Resource.AsInteger());
+            else
+                exit(SalesLine.Type::"G/L Account".AsInteger());
+        end;
+    end;
+
+    procedure MapServiceLineTypeToSalesLineTypeEnum(ServiceLineType: Enum "Service Line Type"): Enum "Sales Line Type"
     var
         SalesLine: Record "Sales Line";
         ServiceInvoiceLine: Record "Service Invoice Line";
@@ -1128,11 +1147,12 @@ codeunit 1605 "PEPPOL Management"
                         Found := ServiceInvoiceLine.Next <> 0;
                     if Found then begin
                         TransferLineToSalesLine(ServiceInvoiceLine, SalesLine);
-                        SalesLine.Type := MapServiceLineTypeToSalesLineType(ServiceInvoiceLine.Type);
+                        SalesLine.Type := MapServiceLineTypeToSalesLineTypeEnum(ServiceInvoiceLine.Type);
                     end;
                 end;
         end;
 
+        OnAfterFindNextInvoiceLineRec(SalesInvoiceLine, ServiceInvoiceLine, SalesLine, ProcessedDocType, Found);
         exit(Found);
     end;
 
@@ -1190,12 +1210,17 @@ codeunit 1605 "PEPPOL Management"
                         Found := ServiceCrMemoLine.Next <> 0;
                     if Found then begin
                         TransferLineToSalesLine(ServiceCrMemoLine, SalesLine);
-                        SalesLine.Type := MapServiceLineTypeToSalesLineType(ServiceCrMemoLine.Type);
+                        SalesLine.Type := MapServiceLineTypeToSalesLineTypeEnum(ServiceCrMemoLine.Type);
                     end;
                 end;
         end;
 
         exit(Found);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFindNextInvoiceLineRec(var SalesInvoiceLine: Record "Sales Invoice Line"; var ServiceInvoiceLine: Record "Service Invoice Line"; var SalesLine: Record "Sales Line"; ProcessedDocType: Option Sale,Service; var Found: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -1244,7 +1269,7 @@ codeunit 1605 "PEPPOL Management"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnGetTotalsOnBeforeInsertVATAmtLine(SalesLine: Record "Sales Line"; var VATAmtLine: Record "VAT Amount Line")
+    local procedure OnGetTotalsOnBeforeInsertVATAmtLine(SalesLine: Record "Sales Line"; var VATAmtLine: Record "VAT Amount Line"; VATPostingSetup: Record "VAT Posting Setup"; var IsHandled: Boolean)
     begin
     end;
 }

@@ -24,6 +24,7 @@ table 175 "Standard Vendor Purchase Code"
                     exit;
                 StdPurchCode.Get(Code);
                 Description := StdPurchCode.Description;
+                "Currency Code" := StdPurchCode."Currency Code";
             end;
         }
         field(3; Description; Text[100])
@@ -150,7 +151,8 @@ table 175 "Standard Vendor Purchase Code"
                 PurchLine.Validate(Type, StdPurchLine.Type);
                 if StdPurchLine.Type = StdPurchLine.Type::" " then begin
                     PurchLine.Validate("No.", StdPurchLine."No.");
-                    PurchLine.Description := StdPurchLine.Description
+                    PurchLine.Description := StdPurchLine.Description;
+                    PurchLine."Buy-from Vendor No." := PurchHeader."Buy-from Vendor No.";
                 end else
                     if not StdPurchLine.EmptyLine then begin
                         StdPurchLine.TestField("No.");
@@ -179,7 +181,7 @@ table 175 "Standard Vendor Purchase Code"
                 if StdPurchLine.InsertLine then begin
                     PurchLine."Line No." := GetNextLineNo(PurchLine);
                     PurchLine.Insert(true);
-                    InsertExtendedText(PurchLine);
+                    InsertExtendedText(PurchLine, PurchHeader);
                 end;
             until StdPurchLine.Next = 0;
     end;
@@ -201,7 +203,17 @@ table 175 "Standard Vendor Purchase Code"
     var
         TransferExtendedText: Codeunit "Transfer Extended Text";
     begin
+        if PurchLine.Type = PurchLine.Type::" " then
+            exit;
         if TransferExtendedText.PurchCheckIfAnyExtText(PurchLine, false) then
+            TransferExtendedText.InsertPurchExtText(PurchLine);
+    end;
+
+    procedure InsertExtendedText(PurchLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
+    var
+        TransferExtendedText: Codeunit "Transfer Extended Text";
+    begin
+        if TransferExtendedText.PurchCheckIfAnyExtText(PurchLine, false, PurchaseHeader) then
             TransferExtendedText.InsertPurchExtText(PurchLine);
     end;
 

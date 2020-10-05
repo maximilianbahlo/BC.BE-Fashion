@@ -56,12 +56,12 @@ table 5902 "Service Line"
                 ClearFields;
 
                 "Currency Code" := ServiceLine."Currency Code";
-                Validate("Service Item Line No.", ServiceLine."Service Item Line No.");
+                ValidateServiceItemLineNumber(ServiceLine."Service Item Line No.");
 
                 if Type = Type::Item then begin
-                    if ServHeader.InventoryPickConflict("Document Type", "Document No.", ServHeader."Shipping Advice") then
+                    if ServHeader.WhsePickConflict("Document Type", "Document No.", ServHeader."Shipping Advice") then
                         DisplayConflictError(ServHeader.InvPickConflictResolutionTxt);
-                    if ServHeader.WhseShpmntConflict("Document Type", "Document No.", ServHeader."Shipping Advice") then
+                    if ServHeader.WhseShipmentConflict("Document Type", "Document No.", ServHeader."Shipping Advice") then
                         DisplayConflictError(ServHeader.WhseShpmtConflictResolutionTxt);
                 end;
             end;
@@ -163,7 +163,7 @@ table 5902 "Service Line"
 
                 if not IsTemporary then
                     CreateDim(
-                      DimMgt.TypeToTableID5(Type), "No.",
+                      DimMgt.TypeToTableID5(Type.AsInteger()), "No.",
                       DATABASE::Job, "Job No.",
                       DATABASE::"Responsibility Center", "Responsibility Center");
 
@@ -237,8 +237,7 @@ table 5902 "Service Line"
                 TestField("No.");
                 TestStatusOpen;
 
-                if Quantity < 0 then
-                    FieldError(Quantity, Text029);
+                TestQuantityPositive();
 
                 case "Spare Part Action" of
                     "Spare Part Action"::Permanent, "Spare Part Action"::"Temporary":
@@ -745,7 +744,7 @@ table 5902 "Service Line"
 
                 CreateDim(
                   DATABASE::Job, "Job No.",
-                  DimMgt.TypeToTableID5(Type), "No.",
+                  DimMgt.TypeToTableID5(Type.AsInteger()), "No.",
                   DATABASE::"Responsibility Center", "Responsibility Center");
             end;
         }
@@ -787,6 +786,7 @@ table 5902 "Service Line"
             trigger OnValidate()
             var
                 WorkType: Record "Work Type";
+                PriceType: Enum "Price Type";
             begin
                 if Type = Type::Resource then begin
                     TestStatusOpen;
@@ -796,7 +796,8 @@ table 5902 "Service Line"
                         PlanPriceCalcByField(FieldNo("Work Type Code"));
                     UpdateUnitPriceByField(FieldNo("Work Type Code"));
                     Validate("Unit Price");
-                    FindResUnitCost;
+                    ApplyPrice(PriceType::Purchase, ServHeader, FieldNo("Work Type Code"));
+                    Validate("Unit Cost (LCY)");
                 end;
             end;
         }
@@ -1082,10 +1083,10 @@ table 5902 "Service Line"
                 end;
                 GetServHeader;
                 if ServHeader."Prices Including VAT" and (Type in [Type::Item, Type::Resource]) then
-                    "Unit Price" :=
+                    Validate("Unit Price",
                       Round(
                         "Unit Price" * (100 + "VAT %") / (100 + xRec."VAT %"),
-                        Currency."Unit-Amount Rounding Precision");
+                        Currency."Unit-Amount Rounding Precision"));
                 UpdateAmounts;
             end;
         }
@@ -1169,15 +1170,21 @@ table 5902 "Service Line"
             Caption = 'Line Amount';
 
             trigger OnValidate()
+            var
+                ServAmountsMgt: Codeunit "Serv-Amounts Mgt.";
+                LineDiscountAmountExpected: Decimal;
             begin
                 TestField(Type);
                 TestField(Quantity);
                 TestField("Unit Price");
                 Currency.Initialize("Currency Code");
                 "Line Amount" := Round("Line Amount", Currency."Amount Rounding Precision");
-                Validate(
-                  "Line Discount Amount",
-                  Round(CalcChargeableQty * "Unit Price", Currency."Amount Rounding Precision") - "Line Amount");
+                LineDiscountAmountExpected := Round(CalcChargeableQty * "Unit Price", Currency."Amount Rounding Precision") - "Line Amount";
+                if ServAmountsMgt.AmountsDifferByMoreThanRoundingPrecision(LineDiscountAmountExpected, "Line Discount Amount", Currency."Amount Rounding Precision") then
+                    Validate("Line Discount Amount", LineDiscountAmountExpected);
+                GetServHeader();
+                if ServHeader."Tax Area Code" = '' then
+                    UpdateVATAmounts;
             end;
         }
         field(104; "VAT Difference"; Decimal)
@@ -1462,7 +1469,7 @@ table 5902 "Service Line"
                       FieldCaption("Bin Code"),
                       "Location Code",
                       "Bin Code",
-                      "Document Type");
+                      "Document Type".AsInteger());
             end;
         }
         field(5404; "Qty. per Unit of Measure"; Decimal)
@@ -1492,6 +1499,7 @@ table 5902 "Service Line"
                 UnitOfMeasure: Record "Unit of Measure";
                 UnitOfMeasureTranslation: Record "Unit of Measure Translation";
                 ResUnitofMeasure: Record "Resource Unit of Measure";
+                PriceType: Enum "Price Type";
             begin
                 TestField("Quantity Shipped", 0);
                 TestField("Qty. Shipped (Base)", 0);
@@ -1540,7 +1548,8 @@ table 5902 "Service Line"
                             "Qty. per Unit of Measure" := ResUnitofMeasure."Qty. per Unit of Measure";
                             if "Unit of Measure Code" <> xRec."Unit of Measure Code" then
                                 PlanPriceCalcByField(FieldNo("Unit of Measure Code"));
-                            FindResUnitCost;
+                            ApplyPrice(PriceType::Purchase, ServHeader, FieldNo("Unit of Measure Code"));
+                            Validate("Unit Cost (LCY)");
                         end;
                     Type::"G/L Account", Type::" ", Type::Cost:
                         "Qty. per Unit of Measure" := 1;
@@ -1647,10 +1656,17 @@ table 5902 "Service Line"
             TableRelation = "Responsibility Center";
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateResponsibilityCenter(Rec, DimMgt, IsHandled);
+                if IsHandled then
+                    exit;
+
                 CreateDim(
                   DATABASE::"Responsibility Center", "Responsibility Center",
-                  DimMgt.TypeToTableID5(Type), "No.",
+                  DimMgt.TypeToTableID5(Type.AsInteger()), "No.",
                   DATABASE::Job, "Job No.");
             end;
         }
@@ -1678,8 +1694,6 @@ table 5902 "Service Line"
             Caption = 'Product Group Code';
             ObsoleteReason = 'Product Groups became first level children of Item Categories.';
             ObsoleteState = Removed;
-            TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
-            ValidateTableRelation = false;
             ObsoleteTag = '15.0';
         }
         field(5750; "Whse. Outstanding Qty. (Base)"; Decimal)
@@ -1820,6 +1834,7 @@ table 5902 "Service Line"
                     ServItem.FilterGroup(2);
                     ServItem.SetRange("Customer No.", "Customer No.");
                     ServItem.FilterGroup(0);
+                    OnLookupServiceItemNoOnAfterServItemSetFilters(Rec, ServHeader, ServItem);
                     if PAGE.RunModal(0, ServItem) = ACTION::LookupOK then
                         Validate("Service Item No.", ServItem."No.");
                 end
@@ -1840,7 +1855,14 @@ table 5902 "Service Line"
             end;
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateServiceItemNo(Rec, xRec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 TestField("Quantity Shipped", 0);
                 TestField("Shipment No.", '');
                 if "Service Item No." <> '' then begin
@@ -1886,6 +1908,7 @@ table 5902 "Service Line"
                     "Resolution Code" := ServItemLine."Resolution Code";
                     "Service Price Group Code" := ServItemLine."Service Price Group Code";
                     "Serv. Price Adjmt. Gr. Code" := ServItemLine."Serv. Price Adjmt. Gr. Code";
+                    OnValidateServiceItemLineNoOnBeforeValidateContractNo(Rec, ServItemLine);
                     if "No." <> '' then
                         Validate("Contract No.", ServItemLine."Contract No.");
                 end else begin
@@ -2385,11 +2408,9 @@ table 5902 "Service Line"
                 end;
             end;
         }
-        field(5970; "Replaced Item Type"; Option)
+        field(5970; "Replaced Item Type"; Enum "Replaced Service Item Component Type")
         {
             Caption = 'Replaced Item Type';
-            OptionCaption = ' ,Service Item,Item';
-            OptionMembers = " ","Service Item",Item;
         }
         field(5994; "Price Adjmt. Status"; Option)
         {
@@ -2606,7 +2627,7 @@ table 5902 "Service Line"
             ReserveServLine.VerifyQuantity(Rec, xRec);
 
         if Type = Type::Item then
-            if ServHeader.InventoryPickConflict("Document Type", "Document No.", ServHeader."Shipping Advice") then
+            if ServHeader.WhsePickConflict("Document Type", "Document No.", ServHeader."Shipping Advice") then
                 DisplayConflictError(ServHeader.InvPickConflictResolutionTxt);
 
         IsCustCrLimitChecked := false;
@@ -2759,7 +2780,13 @@ table 5902 "Service Line"
         TableID: array[10] of Integer;
         No: array[10] of Code[20];
         DimensionSetID: Integer;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateDim(Rec, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
         SourceCodeSetup.Get();
         GetServHeader;
         if not ServItemLine.Get(ServHeader."Document Type", ServHeader."No.", "Service Item Line No.") then
@@ -2784,11 +2811,18 @@ table 5902 "Service Line"
             Rec, CurrFieldNo, TableID, No, SourceCodeSetup."Service Management",
             "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", DimensionSetID, DATABASE::Customer);
         DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
+
+        OnAfterCreateDim(Rec, CurrFieldNo);
     end;
 
     procedure ValidateShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    var
+        IsHandled: Boolean;
     begin
-        OnBeforeValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
+        IsHandled := false;
+        OnBeforeValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode, IsHandled);
+        if IsHandled then
+            exit;
 
         DimMgt.ValidateShortcutDimValues(FieldNumber, ShortcutDimCode, "Dimension Set ID");
 
@@ -2796,7 +2830,14 @@ table 5902 "Service Line"
     end;
 
     procedure LookupShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeLookupShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode, IsHandled);
+        if IsHandled then
+            exit;
+
         DimMgt.LookupDimValueCode(FieldNumber, ShortcutDimCode);
         ValidateShortcutDimCode(FieldNumber, ShortcutDimCode);
     end;
@@ -2806,7 +2847,7 @@ table 5902 "Service Line"
         DimMgt.GetShortcutDimensions("Dimension Set ID", ShortcutDimCode);
     end;
 
-    local procedure ReplaceServItem(): Boolean
+    protected procedure ReplaceServItem(): Boolean
     var
         Item: Record Item;
         ServItemReplacement: Page "Service Item Replacement";
@@ -2879,6 +2920,19 @@ table 5902 "Service Line"
         ItemTrackingCode.Get(ReplacementItem."Item Tracking Code");
         if ItemTrackingCode."SN Specific Tracking" then
             Error(Text023);
+    end;
+
+    local procedure TestQuantityPositive()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeTestQuantityPositive(Rec, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
+        if Quantity < 0 then
+            FieldError(Quantity, Text029);
     end;
 
     local procedure ErrorIfAlreadySelectedSI(ServItemLineNo: Integer)
@@ -2958,7 +3012,7 @@ table 5902 "Service Line"
         OnAfterCalculateDiscount(Rec);
     end;
 
-    local procedure GetLineWithPrice(var PriceCalculation: Interface "Price Calculation")
+    local procedure GetLineWithCalculatedPrice(var PriceCalculation: Interface "Price Calculation")
     var
         Line: Variant;
     begin
@@ -2966,53 +3020,65 @@ table 5902 "Service Line"
         Rec := Line;
     end;
 
-    local procedure GetPriceCalculationHandler(ServiceHeader: Record "Service Header"; var PriceCalculation: Interface "Price Calculation")
+    local procedure GetPriceCalculationHandler(PriceType: Enum "Price Type"; ServiceHeader: Record "Service Header"; var PriceCalculation: Interface "Price Calculation")
     var
         PriceCalculationMgt: codeunit "Price Calculation Mgt.";
-        ServiceLinePrice: Codeunit "Service Line - Price";
-        PriceType: Enum "Price Type";
+        LineWithPrice: Interface "Line With Price";
     begin
         if (ServiceHeader."No." = '') and ("Document No." <> '') then
             ServiceHeader.Get("Document Type", "Document No.");
-        ServiceLinePrice.SetLine(PriceType::Sale, ServiceHeader, Rec);
-        PriceCalculationMgt.GetHandler(ServiceLinePrice, PriceCalculation);
+        GetLineWithPrice(LineWithPrice);
+        LineWithPrice.SetLine(PriceType, ServiceHeader, Rec);
+        PriceCalculationMgt.GetHandler(LineWithPrice, PriceCalculation);
+    end;
+
+    procedure GetLineWithPrice(var LineWithPrice: Interface "Line With Price")
+    var
+        ServiceLinePrice: Codeunit "Service Line - Price";
+    begin
+        LineWithPrice := ServiceLinePrice;
+        OnAfterGetLineWithPrice(LineWithPrice);
     end;
 
     procedure ApplyDiscount(ServiceHeader: Record "Service Header")
     var
         PriceCalculation: Interface "Price Calculation";
+        PriceType: Enum "Price Type";
     begin
-        GetPriceCalculationHandler(ServiceHeader, PriceCalculation);
+        GetPriceCalculationHandler(PriceType::Sale, ServiceHeader, PriceCalculation);
         PriceCalculation.ApplyDiscount();
-        GetLineWithPrice(PriceCalculation);
+        GetLineWithCalculatedPrice(PriceCalculation);
     end;
 
     procedure PickDiscount()
     var
         ServiceHeader: Record "Service Header";
         PriceCalculation: Interface "Price Calculation";
+        PriceType: Enum "Price Type";
     begin
-        GetPriceCalculationHandler(ServiceHeader, PriceCalculation);
+        GetPriceCalculationHandler(PriceType::Sale, ServiceHeader, PriceCalculation);
         PriceCalculation.PickDiscount();
-        GetLineWithPrice(PriceCalculation);
+        GetLineWithCalculatedPrice(PriceCalculation);
     end;
 
     procedure PickPrice()
     var
         ServiceHeader: Record "Service Header";
         PriceCalculation: Interface "Price Calculation";
+        PriceType: Enum "Price Type";
     begin
-        GetPriceCalculationHandler(ServiceHeader, PriceCalculation);
+        GetPriceCalculationHandler(PriceType::Sale, ServiceHeader, PriceCalculation);
         PriceCalculation.PickPrice();
-        GetLineWithPrice(PriceCalculation);
+        GetLineWithCalculatedPrice(PriceCalculation);
     end;
 
     procedure CountDiscount(ShowAll: Boolean): Integer;
     var
         ServiceHeader: Record "Service Header";
         PriceCalculation: Interface "Price Calculation";
+        PriceType: Enum "Price Type";
     begin
-        GetPriceCalculationHandler(ServiceHeader, PriceCalculation);
+        GetPriceCalculationHandler(PriceType::Sale, ServiceHeader, PriceCalculation);
         exit(PriceCalculation.CountDiscount(ShowAll));
     end;
 
@@ -3020,8 +3086,9 @@ table 5902 "Service Line"
     var
         ServiceHeader: Record "Service Header";
         PriceCalculation: Interface "Price Calculation";
+        PriceType: Enum "Price Type";
     begin
-        GetPriceCalculationHandler(ServiceHeader, PriceCalculation);
+        GetPriceCalculationHandler(PriceType::Sale, ServiceHeader, PriceCalculation);
         exit(PriceCalculation.CountPrice(ShowAll));
     end;
 
@@ -3029,8 +3096,9 @@ table 5902 "Service Line"
     var
         ServiceHeader: Record "Service Header";
         PriceCalculation: Interface "Price Calculation";
+        PriceType: Enum "Price Type";
     begin
-        GetPriceCalculationHandler(ServiceHeader, PriceCalculation);
+        GetPriceCalculationHandler(PriceType::Sale, ServiceHeader, PriceCalculation);
         exit(PriceCalculation.IsDiscountExists(ShowAll));
     end;
 
@@ -3038,14 +3106,16 @@ table 5902 "Service Line"
     var
         ServiceHeader: Record "Service Header";
         PriceCalculation: Interface "Price Calculation";
+        PriceType: Enum "Price Type";
     begin
-        GetPriceCalculationHandler(ServiceHeader, PriceCalculation);
+        GetPriceCalculationHandler(PriceType::Sale, ServiceHeader, PriceCalculation);
         exit(PriceCalculation.IsPriceExists(ShowAll));
     end;
 
     procedure UpdateAmounts()
     var
         CustCheckCrLimit: Codeunit "Cust-Check Cr. Limit";
+        ExpectedLineAmount: Decimal;
     begin
         if GuiAllowed and (CurrFieldNo <> 0) then
             ConfirmAdjPriceLineChange;
@@ -3054,14 +3124,11 @@ table 5902 "Service Line"
 
         if "Line Amount" <> xRec."Line Amount" then
             "VAT Difference" := 0;
-        if "Line Amount" <>
-           Round(
-             CalcChargeableQty * "Unit Price",
-             Currency."Amount Rounding Precision") - "Line Discount Amount"
-        then begin
-            "Line Amount" :=
-              Round(CalcChargeableQty * "Unit Price",
-                Currency."Amount Rounding Precision") - "Line Discount Amount";
+        ExpectedLineAmount := Round(
+                     CalcChargeableQty * "Unit Price",
+                     Currency."Amount Rounding Precision") - "Line Discount Amount";
+        if "Line Amount" <> ExpectedLineAmount then begin
+            "Line Amount" := ExpectedLineAmount;
             "VAT Difference" := 0;
         end;
         if ServHeader."Tax Area Code" = '' then
@@ -3161,7 +3228,7 @@ table 5902 "Service Line"
         if ("Location Code" = '') and (not IsNonInventoriableItem) then
             "Location Code" := ServHeader."Location Code";
 
-        OnInitHeaderDefaultsOnAfterAssignLocationCode(Rec);
+        OnInitHeaderDefaultsOnAfterAssignLocationCode(Rec, ServHeader);
 
         if Type = Type::Item then begin
             if (xRec."No." <> "No.") and (Quantity <> 0) then
@@ -3184,18 +3251,18 @@ table 5902 "Service Line"
         OnAfterAssignHeaderValues(Rec, ServHeader);
     end;
 
-    local procedure IsPriceCalcCalledByField(CurrPriceFieldNo: Integer): Boolean;
+    procedure IsPriceCalcCalledByField(CurrPriceFieldNo: Integer): Boolean;
     begin
         exit(FieldCausedPriceCalculation = CurrPriceFieldNo);
     end;
 
-    local procedure PlanPriceCalcByField(CurrPriceFieldNo: Integer)
+    procedure PlanPriceCalcByField(CurrPriceFieldNo: Integer)
     begin
         if FieldCausedPriceCalculation = 0 then
             FieldCausedPriceCalculation := CurrPriceFieldNo;
     end;
 
-    local procedure ClearFieldCausedPriceCalculation()
+    procedure ClearFieldCausedPriceCalculation()
     begin
         FieldCausedPriceCalculation := 0;
     end;
@@ -3208,6 +3275,8 @@ table 5902 "Service Line"
     end;
 
     local procedure UpdateUnitPriceByField(CalledByFieldNo: Integer)
+    var
+        PriceType: Enum "Price Type";
     begin
         if not IsPriceCalcCalledByField(CalledByFieldNo) then
             exit;
@@ -3218,26 +3287,33 @@ table 5902 "Service Line"
         ServHeader.Get("Document Type", "Document No.");
 
         CalculateDiscount;
-        ApplyPrice(ServHeader, CalledByFieldNo);
+        ApplyPrice(PriceType::Sale, ServHeader, CalledByFieldNo);
         Validate("Unit Price");
 
         ClearFieldCausedPriceCalculation();
         OnAfterUpdateUnitPrice(Rec, xRec, CalledByFieldNo, CurrFieldNo);
     end;
 
-    local procedure ApplyPrice(ServiceHeader: Record "Service Header"; CalledByFieldNo: Integer)
+    local procedure ApplyPrice(PriceType: Enum "Price Type"; ServiceHeader: Record "Service Header"; CalledByFieldNo: Integer)
     var
         PriceCalculation: Interface "Price Calculation";
         Line: Variant;
     begin
-        GetPriceCalculationHandler(ServiceHeader, PriceCalculation);
+        GetPriceCalculationHandler(PriceType, ServiceHeader, PriceCalculation);
         PriceCalculation.ApplyPrice(CalledByFieldNo);
         PriceCalculation.GetLine(Line);
         Rec := Line;
     end;
 
     procedure ShowDimensions()
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeShowDimensions(Rec, xRec, IsHandled);
+        if IsHandled then
+            exit;
+
         if ("Contract No." <> '') and ("Appl.-to Service Entry" <> 0) then
             ViewDimensionSetEntries
         else
@@ -3291,7 +3367,7 @@ table 5902 "Service Line"
             ReservMgt.SetReservSource(Rec);
             if ReplaceServItemAction then begin
                 ReserveServLine.FindReservEntry(Rec, ReservationEntry);
-                ReservMgt.SetSerialLotNo(ReservationEntry."Serial No.", ReservationEntry."Lot No.");
+                ReservMgt.SetTrackingFromReservEntry(ReservationEntry);
             end;
             ReservMgt.AutoReserve(FullAutoReservation, '', "Order Date", QtyToReserve, QtyToReserveBase);
             Find;
@@ -3481,7 +3557,10 @@ table 5902 "Service Line"
         "Item Category Code" := Item."Item Category Code";
         "Variant Code" := '';
         Nonstock := Item."Created From Nonstock Item";
-        "Unit of Measure Code" := Item."Sales Unit of Measure";
+        if Item."Sales Unit of Measure" <> '' then
+            "Unit of Measure Code" := Item."Sales Unit of Measure"
+        else
+            "Unit of Measure Code" := Item."Base Unit of Measure";
 
         if ServHeader."Language Code" <> '' then
             GetItemTranslation;
@@ -3514,7 +3593,7 @@ table 5902 "Service Line"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCopyFromServItem(Rec, ServItem, ServItemComponent, IsHandled, HideReplacementDialog);
+        OnBeforeCopyFromServItem(Rec, ServItem, ServItemComponent, IsHandled, HideReplacementDialog, ServItemLine, Select, ReplaceServItemAction);
         if IsHandled then
             exit;
 
@@ -3537,7 +3616,8 @@ table 5902 "Service Line"
                             ServItemComponent.SetRange(Active, true);
                             ServItemComponent.SetRange("Parent Service Item No.", ServItem."No.");
                             if PAGE.RunModal(0, ServItemComponent) = ACTION::LookupOK then begin
-                                "Replaced Item Type" := ServItemComponent.Type + 1;
+                                "Replaced Item Type" :=
+                                    "Replaced Service Item Component Type".FromInteger(ServItemComponent.Type.AsInteger() + 1);
                                 "Replaced Item No." := ServItemComponent."No.";
                                 "Component Line No." := ServItemComponent."Line No.";
                                 CheckIfServItemReplacement("Component Line No.");
@@ -3565,6 +3645,7 @@ table 5902 "Service Line"
     local procedure CopyFromResource()
     var
         Res: Record Resource;
+        PriceType: Enum "Price Type";
     begin
         Res.Get("No.");
         Res.CheckResourcePrivacyBlocked(false);
@@ -3585,11 +3666,11 @@ table 5902 "Service Line"
             "Warranty Disc. %" := 0;
         end;
         "Unit of Measure Code" := Res."Base Unit of Measure";
-        Validate("Unit Cost (LCY)", Res."Unit Cost");
         "Gen. Prod. Posting Group" := Res."Gen. Prod. Posting Group";
         "VAT Prod. Posting Group" := Res."VAT Prod. Posting Group";
         "Tax Group Code" := Res."Tax Group Code";
-        FindResUnitCost;
+        ApplyPrice(PriceType::Purchase, ServHeader, FieldNo("Unit of Measure Code"));
+        Validate("Unit Cost (LCY)");
 
         OnAfterAssignResourceValues(Rec, Res);
     end;
@@ -3649,7 +3730,7 @@ table 5902 "Service Line"
         ReserveServLine.CallItemTracking(Rec);
     end;
 
-    local procedure InsertItemTracking()
+    protected procedure InsertItemTracking()
     var
         ReservEntry: Record "Reservation Entry";
         CreateReservEntry: Codeunit "Create Reserv. Entry";
@@ -3658,15 +3739,15 @@ table 5902 "Service Line"
         if TempTrackingSpecification.FindFirst then begin
             ReserveServLine.DeleteLine(Rec);
             Clear(CreateReservEntry);
-            with ServiceLine do begin
-                CreateReservEntry.CreateReservEntryFor(
-                    DATABASE::"Service Line", "Document Type", "Document No.",
-                    '', 0, "Line No.", "Qty. per Unit of Measure", Quantity, "Quantity (Base)",
-                    TempTrackingSpecification."Serial No.", TempTrackingSpecification."Lot No.");
-                CreateReservEntry.CreateEntry(
-                    "No.", "Variant Code", "Location Code", Description,
-                    0D, "Posting Date", 0, ReservEntry."Reservation Status"::Surplus);
-            end;
+            ReservEntry.CopyTrackingFromSpec(TempTrackingSpecification);
+            CreateReservEntry.CreateReservEntryFor(
+                DATABASE::"Service Line",
+                ServiceLine."Document Type".AsInteger(), ServiceLine."Document No.",
+                '', 0, ServiceLine."Line No.", ServiceLine."Qty. per Unit of Measure",
+                ServiceLine.Quantity, ServiceLine."Quantity (Base)", ReservEntry);
+            CreateReservEntry.CreateEntry(
+                ServiceLine."No.", ServiceLine."Variant Code", ServiceLine."Location Code", ServiceLine.Description,
+                0D, ServiceLine."Posting Date", 0, "Reservation Status"::Surplus);
             TempTrackingSpecification.DeleteAll();
         end;
     end;
@@ -3680,12 +3761,18 @@ table 5902 "Service Line"
                 Location.Get(LocationCode);
     end;
 
-    local procedure GetDefaultBin()
+    procedure GetDefaultBin()
     var
         Bin: Record Bin;
         BinType: Record "Bin Type";
         WMSManagement: Codeunit "WMS Management";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetDefaultBin(Rec, CurrFieldNo, IsHandled, ReplaceServItemAction);
+        if IsHandled then
+            exit;
+
         if Type <> Type::Item then
             exit;
 
@@ -3774,7 +3861,7 @@ table 5902 "Service Line"
 
     procedure SetReservationEntry(var ReservEntry: Record "Reservation Entry")
     begin
-        ReservEntry.SetSource(DATABASE::"Service Line", "Document Type", "Document No.", "Line No.", '', 0);
+        ReservEntry.SetSource(DATABASE::"Service Line", "Document Type".AsInteger(), "Document No.", "Line No.", '', 0);
         ReservEntry.SetItemData("No.", Description, "Location Code", "Variant Code", "Qty. per Unit of Measure");
         if Type <> Type::Item then
             ReservEntry."Item No." := '';
@@ -3784,7 +3871,7 @@ table 5902 "Service Line"
 
     procedure SetReservationFilters(var ReservEntry: Record "Reservation Entry")
     begin
-        ReservEntry.SetSourceFilter(DATABASE::"Service Line", "Document Type", "Document No.", "Line No.", false);
+        ReservEntry.SetSourceFilter(DATABASE::"Service Line", "Document Type".AsInteger(), "Document No.", "Line No.", false);
         ReservEntry.SetSourceFilter('', 0);
     end;
 
@@ -3808,6 +3895,12 @@ table 5902 "Service Line"
         CODEUNIT.Run(CODEUNIT::"Resource-Find Cost", ResCost);
         OnAfterResourseFindCost(Rec, ResCost);
         Validate("Unit Cost (LCY)", ResCost."Unit Cost" * "Qty. per Unit of Measure");
+    end;
+
+    [Obsolete('Replaced by the new implementation (V16) of price calculation.', '17.0')]
+    procedure AfterResourseFindCost(var ResourceCost: Record "Resource Cost");
+    begin
+        OnAfterResourseFindCost(Rec, ResourceCost);
     end;
 
     procedure InitOutstanding()
@@ -4758,8 +4851,9 @@ table 5902 "Service Line"
     var
         ItemTrackingMgt: Codeunit "Item Tracking Management";
     begin
-        exit(ItemTrackingMgt.ComposeRowID(DATABASE::"Service Line", "Document Type",
-            "Document No.", '', 0, "Line No."));
+        exit(
+            ItemTrackingMgt.ComposeRowID(
+                DATABASE::"Service Line", "Document Type".AsInteger(), "Document No.", '', 0, "Line No."));
     end;
 
     local procedure UpdateReservation(CalledByFieldNo: Integer)
@@ -4800,7 +4894,7 @@ table 5902 "Service Line"
         OrderPromisingLine.SetRange("Source ID", "Document No.");
         OrderPromisingLine.SetRange("Source Line No.", "Line No.");
 
-        OrderPromisingLines.SetSourceType(OrderPromisingLine."Source Type"::"Service Order");
+        OrderPromisingLines.SetSourceType(OrderPromisingLine."Source Type"::"Service Order".AsInteger());
         OrderPromisingLines.SetTableView(OrderPromisingLine);
         OrderPromisingLines.RunModal;
     end;
@@ -4896,6 +4990,18 @@ table 5902 "Service Line"
         ServiceLedgerEntry.Modify();
     end;
 
+    local procedure ValidateServiceItemLineNumber(LineNo: Integer)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeValidateServiceItemLineNumber(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
+        Validate("Service Item Line No.", LineNo);
+    end;
+
     local procedure UpdateWithWarehouseShip()
     begin
         if Type <> Type::Item then
@@ -4936,7 +5042,7 @@ table 5902 "Service Line"
                     DialogText := DialogText + Location2.GetRequirementText(Location2.FieldNo("Require Receive"));
             end else begin
                 if (Quantity >= 0) and (Location2."Require Shipment" or Location2."Require Pick") then begin
-                    if WhseValidateSourceLine.WhseLinesExist(DATABASE::"Service Line", "Document Type", "Document No.", "Line No.", 0, Quantity)
+                    if WhseValidateSourceLine.WhseLinesExist(DATABASE::"Service Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, Quantity)
                     then
                         ShowDialog := ShowDialog::Error
                     else
@@ -4954,12 +5060,7 @@ table 5902 "Service Line"
 
                 if (Quantity < 0) and (Location2."Require Receive" or Location2."Require Put-away") then begin
                     if WhseValidateSourceLine.WhseLinesExist(
-                         DATABASE::"Service Line",
-                         "Document Type",
-                         "Document No.",
-                         "Line No.",
-                         0,
-                         Quantity)
+                         DATABASE::"Service Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, Quantity)
                     then
                         ShowDialog := ShowDialog::Error
                     else
@@ -5045,6 +5146,7 @@ table 5902 "Service Line"
 
     procedure OutstandingInvoiceAmountFromShipment(CustomerNo: Code[20]): Decimal
     var
+        [SecurityFiltering(SecurityFilter::Filtered)]
         ServiceLine: Record "Service Line";
     begin
         ServiceLine.SetCurrentKey("Document Type", "Customer No.", "Shipment No.");
@@ -5264,7 +5366,13 @@ table 5902 "Service Line"
     local procedure UpdateLineDiscPct()
     var
         LineDiscountPct: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateLineDiscPct(Rec, Currency, IsHandled);
+        if IsHandled then
+            exit;
+
         if Round(CalcChargeableQty * "Unit Price", Currency."Amount Rounding Precision") <> 0 then begin
             LineDiscountPct := Round(
                 "Line Discount Amount" / Round(CalcChargeableQty * "Unit Price", Currency."Amount Rounding Precision") * 100,
@@ -5328,6 +5436,11 @@ table 5902 "Service Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetItemTranslation(var ServiceLine: Record "Service Line"; ServiceHeader: Record "Service Header"; ItemTranslation: Record "Item Translation")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterGetLineWithPrice(var LineWithPrice: Interface "Line With Price")
     begin
     end;
 
@@ -5413,7 +5526,17 @@ table 5902 "Service Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCopyFromServItem(var ServiceLine: Record "Service Line"; ServiceItem: Record "Service Item"; ServItemComponent: Record "Service Item Component"; var IsHandled: Boolean; var HideReplacementDialog: Boolean)
+    local procedure OnBeforeCopyFromServItem(var ServiceLine: Record "Service Line"; ServiceItem: Record "Service Item"; ServItemComponent: Record "Service Item Component"; var IsHandled: Boolean; var HideReplacementDialog: Boolean; ServItemLine: Record "Service Item Line"; var Select: Integer; var ReplaceServItemAction: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateDim(var ServiceLine: Record "Service Line"; CallingFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetDefaultBin(var ServiceLine: Record "Service Line"; CallingFieldNo: Integer; var IsHandled: Boolean; ReplaceServItemAction: Boolean)
     begin
     end;
 
@@ -5423,7 +5546,22 @@ table 5902 "Service Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestQuantityPositive(var ServiceLine: Record "Service Line"; CallingFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupShortcutDimCode(var ServiceLine: Record "Service Line"; var xServiceLine: Record "Service Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeTestStatusOpen(var ServiceLine: Record "Service Line"; ServiceHeader: Record "Service Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateLineDiscPct(var ServiceLine: Record "Service Line"; Currency: Record Currency; var IsHandled: Boolean)
     begin
     end;
 
@@ -5438,7 +5576,22 @@ table 5902 "Service Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeValidateShortcutDimCode(var ServiceLine: Record "Service Line"; var xServiceLine: Record "Service Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    local procedure OnBeforeValidateResponsibilityCenter(var Rec: Record "Service Line"; var DimMgt: Codeunit DimensionManagement; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateServiceItemNo(var ServiceLine: Record "Service Line"; var xServiceLine: Record "Service Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateServiceItemLineNumber(var ServiceLine: Record "Service Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateShortcutDimCode(var ServiceLine: Record "Service Line"; var xServiceLine: Record "Service Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20]; var IsHandled: Boolean)
     begin
     end;
 
@@ -5448,7 +5601,7 @@ table 5902 "Service Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnInitHeaderDefaultsOnAfterAssignLocationCode(var ServiceLine: Record "Service Line")
+    local procedure OnInitHeaderDefaultsOnAfterAssignLocationCode(var ServiceLine: Record "Service Line"; ServHeader: Record "Service Header")
     begin
     end;
 
@@ -5459,6 +5612,11 @@ table 5902 "Service Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateContractNoOnBeforeContractDiscountFind(var ServiceLine: Record "Service Line"; var ContractServDisc: Record "Contract/Service Discount"; ServItem: Record "Service Item")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateServiceItemLineNoOnBeforeValidateContractNo(var ServiceLine: Record "Service Line"; ServItemLine: Record "Service Item Line")
     begin
     end;
 
@@ -5484,6 +5642,21 @@ table 5902 "Service Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnDeleteOnAfterServiceLineSetFilter(var ServiceLine2: Record "Service Line"; var ServiceLine: Record "Service Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateDim(var ServiceLine: Record "Service Line"; CurrFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowDimensions(var ServiceLine: Record "Service Line"; xServiceLine: Record "Service Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnLookupServiceItemNoOnAfterServItemSetFilters(var ServiceLine: Record "Service Line"; ServHeader: Record "Service Header"; var ServItem: Record "Service Item")
     begin
     end;
 }

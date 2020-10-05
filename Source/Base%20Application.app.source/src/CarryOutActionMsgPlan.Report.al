@@ -38,6 +38,8 @@ report 99001020 "Carry Out Action Msg. - Plan."
                         CurrReport.Skip();
                 end;
                 Commit();
+
+                OnAfterRequisitionLineOnAfterGetRecord("Requisition Line", ProdOrderChoice);
             end;
 
             trigger OnPostDataItem()
@@ -261,7 +263,7 @@ report 99001020 "Carry Out Action Msg. - Plan."
                     {
                         ApplicationArea = Location;
                         Caption = 'Combine Transfer Orders';
-                        ToolTip = 'Specifies whether to stop as soon as the batch job encounters an error.';
+                        ToolTip = 'Specifies whether to combine transfer orders with other orders that are being sent to and from the same locations.';
                     }
                 }
                 field(NoPlanningResiliency; NoPlanningResiliency)
@@ -431,7 +433,8 @@ report 99001020 "Carry Out Action Msg. - Plan."
             if ReqLineFilters.GetFilters <> '' then
                 CopyFilters(ReqLineFilters);
             SetRange("Worksheet Template Name", CurrReqWkshTemp);
-            SetRange("Journal Batch Name", CurrReqWkshName);
+            if CurrReqWkshTemp <> '' then
+                SetRange("Journal Batch Name", CurrReqWkshName);
             SetRange(Type, Type::Item);
             SetFilter("Action Message", '<>%1', "Action Message"::" ");
         end;
@@ -634,6 +637,11 @@ report 99001020 "Carry Out Action Msg. - Plan."
 
     [IntegrationEvent(TRUE, false)]
     local procedure OnBeforePreReport()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterRequisitionLineOnAfterGetRecord(var RequisitionLine: Record "Requisition Line"; ProdOrderChoice: Option)
     begin
     end;
 }

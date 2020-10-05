@@ -895,9 +895,11 @@ codeunit 7307 "Whse.-Activity-Register"
                           InsufficientQtyItemTrkgErr, TempWhseActivLine."Source Line No.", TempWhseActivLine."Source Document",
                           TempWhseActivLine."Source No.");
 
-                    if TempWhseActivLine.TrackingExists then
+                    if TempWhseActivLine.TrackingExists then begin
+                        WhseItemTrackingSetup.CopyTrackingFromWhseActivityLine(TempWhseActivLine);
                         if not IsQtyAvailToPickNonSpecificReservation(TempWhseActivLine, WhseItemTrackingSetup, QtyToRegisterBase) then
                             AvailabilityError(TempWhseActivLine);
+                    end;
 
                     // Clear filters, Lot/SN
                     TempWhseActivLine.ClearTrackingFilter;
@@ -957,6 +959,8 @@ codeunit 7307 "Whse.-Activity-Register"
                ((WhseActivLine2."Activity Type" = WhseActivLine2."Activity Type"::"Invt. Movement") and
                 (WhseActivLine2."Source Type" > 0))
             then begin
+                OnRegisterWhseItemTrkgLineOnBeforeCreateSpecification(WhseActivLine2, DueDate);
+
                 if (WhseActivLine2."Whse. Document Type" = WhseActivLine2."Whse. Document Type"::Shipment) and
                    WhseActivLine2."Assemble to Order"
                 then
@@ -1296,6 +1300,7 @@ codeunit 7307 "Whse.-Activity-Register"
         ItemLedgEntry: Record "Item Ledger Entry";
         TempWhseActivLine2: Record "Warehouse Activity Line" temporary;
         WarehouseActivityLine: Record "Warehouse Activity Line";
+        WhseActivLineItemTrackingSetup: Record "Item Tracking Setup";
         CreatePick: Codeunit "Create Pick";
         WhseAvailMgt: Codeunit "Warehouse Availability Mgt.";
         BinTypeFilter: Text;
@@ -1333,9 +1338,11 @@ codeunit 7307 "Whse.-Activity-Register"
                 QtyOnOutboundBinsBase :=
                     WhseAvailMgt.CalcQtyOnOutboundBins("Location Code", "Item No.", "Variant Code", WhseItemTrackingSetup, true);
 
-                if "Activity Type" <> "Activity Type"::"Invt. Movement" then // Invt. Movement from Dedicated Bin is allowed
+                if "Activity Type" <> "Activity Type"::"Invt. Movement" then begin// Invt. Movement from Dedicated Bin is allowed
+                    WhseActivLineItemTrackingSetup.CopyTrackingFromWhseActivityLine(WhseActivLine);
                     QtyOnDedicatedBinsBase :=
-                        WhseAvailMgt.CalcQtyOnDedicatedBins("Location Code", "Item No.", "Variant Code", "Lot No.", "Serial No.");
+                        WhseAvailMgt.CalcQtyOnDedicatedBins("Location Code", "Item No.", "Variant Code", WhseActivLineItemTrackingSetup);
+                end;
 
                 SubTotalBase :=
                   QtyInWhseBase -
@@ -1360,7 +1367,7 @@ codeunit 7307 "Whse.-Activity-Register"
 
                     LineReservedQtyBase :=
                       WhseAvailMgt.CalcLineReservedQtyOnInvt(
-                        "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Subline No.", true, '', '', TempWhseActivLine2);
+                        "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Subline No.", true, TempWhseActivLine2);
 
                     if Abs(SubTotalBase) < QtyReservedOnPickShipBase + LineReservedQtyBase then
                         QtyReservedOnPickShipBase := Abs(SubTotalBase) - LineReservedQtyBase;
@@ -1386,8 +1393,8 @@ codeunit 7307 "Whse.-Activity-Register"
                 QtyPickedNotShipped := CalcQtyPickedNotShipped(WhseActivLine, WhseItemTrackingSetup);
 
                 LineReservedQtyBase :=
-                  WhseAvailMgt.CalcLineReservedQtyOnInvt(
-                    "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Subline No.", false, '', '', TempWhseActivLine2);
+                    WhseAvailMgt.CalcLineReservedQtyOnInvt(
+                        "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Subline No.", false, TempWhseActivLine2);
 
                 TotalAvailQtyBase :=
                   QtyInWhseBase -
@@ -1651,7 +1658,7 @@ codeunit 7307 "Whse.-Activity-Register"
                 SalesLine.Get(
                   SalesLine."Document Type"::Order, TempWhseActivLineToReserve."Source No.", TempWhseActivLineToReserve."Source Line No.");
                 ReservationEntry.SetSourceFilter(
-                  DATABASE::"Sales Line", SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.", true);
+                  DATABASE::"Sales Line", SalesLine."Document Type".AsInteger(), SalesLine."Document No.", SalesLine."Line No.", true);
                 ReservationEntry.SetFilter("Item Tracking", '<>%1', ReservationEntry."Item Tracking"::None);
                 ReservationEntry.SetRange(Binding, ReservationEntry.Binding::"Order-to-Order");
 
@@ -2030,6 +2037,11 @@ codeunit 7307 "Whse.-Activity-Register"
 
     [IntegrationEvent(false, false)]
     local procedure OnGroupWhseActivLinesByWhseDocAndSourceOnBeforeTempWarehouseActivityLineModify(var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; WarehouseActivityLine: Record "Warehouse Activity Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRegisterWhseItemTrkgLineOnBeforeCreateSpecification(var WhseActivLine2: Record "Warehouse Activity Line"; var DueDate: Date)
     begin
     end;
 }

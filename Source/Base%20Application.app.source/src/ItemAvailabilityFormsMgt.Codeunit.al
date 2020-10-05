@@ -193,7 +193,7 @@ codeunit 353 "Item Availability Forms Mgt"
     var
         AssemblyHeader: Record "Assembly Header";
     begin
-        AssemblyHeader.FindLinesWithItemToPlan(Item, AssemblyHeader."Document Type"::Order);
+        AssemblyHeader.FindItemToPlanLines(Item, AssemblyHeader."Document Type"::Order);
         PAGE.Run(0, AssemblyHeader);
     end;
 
@@ -201,7 +201,7 @@ codeunit 353 "Item Availability Forms Mgt"
     var
         AssemblyLine: Record "Assembly Line";
     begin
-        AssemblyLine.FindLinesWithItemToPlan(Item, AssemblyLine."Document Type"::Order);
+        AssemblyLine.FindItemToPlanLines(Item, AssemblyLine."Document Type"::Order);
         PAGE.Run(0, AssemblyLine);
     end;
 
@@ -1014,7 +1014,7 @@ codeunit 353 "Item Availability Forms Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeShowItemAvailByEvent(var Item: Record Item; FieldCaption: Text[80]; OldDate: Date; var NewDate: Date; IncludeForecast: Boolean; var Result: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeShowItemAvailByEvent(var Item: Record Item; FieldCaption: Text[80]; OldDate: Date; var NewDate: Date; var IncludeForecast: Boolean; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
 

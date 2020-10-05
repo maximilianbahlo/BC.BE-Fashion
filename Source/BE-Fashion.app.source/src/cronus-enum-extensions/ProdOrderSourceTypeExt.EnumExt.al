@@ -1,7 +1,0 @@
-enumextension 5079200 "Prod. Order Source Type Ext." extends "Prod. Order Source Type"
-{
-    value(3; "Item Group")
-    {
-        Caption = 'Item Group';
-    }
-}

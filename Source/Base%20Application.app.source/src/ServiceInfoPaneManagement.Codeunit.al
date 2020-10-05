@@ -29,7 +29,7 @@ codeunit 5972 "Service Info-Pane Management"
             Item.SetRange("Variant Filter", ServLine."Variant Code");
             Item.SetRange("Location Filter", ServLine."Location Code");
             Item.SetRange("Drop Shipment Filter", false);
-            OnCalcAvailabilityOnAfterSetItemFilters(Item);
+            OnCalcAvailabilityOnAfterSetItemFilters(Item, ServLine);
 
             exit(
               AvailableToPromise.QtyAvailabletoPromise(
@@ -136,7 +136,6 @@ codeunit 5972 "Service Info-Pane Management"
         Res: Record Resource;
         ServOrderAllocMgt: Codeunit ServAllocationManagement;
         NoOfSkilledResources: Integer;
-        ResourceSkillType: Option Resource,"Service Item Group",Item,"Service Item";
         ResultValue: Integer;
         IsHandled: Boolean;
     begin
@@ -149,7 +148,7 @@ codeunit 5972 "Service Info-Pane Management"
             Res.Reset();
             if Res.Find('-') then
                 repeat
-                    if ServOrderAllocMgt.ResourceQualified(Res."No.", ResourceSkillType::"Service Item", ServItem."No.") then
+                    if ServOrderAllocMgt.ResourceQualified(Res."No.", "Resource Skill Type"::"Service Item", ServItem."No.") then
                         NoOfSkilledResources += 1;
                 until Res.Next = 0;
             exit(NoOfSkilledResources);
@@ -211,7 +210,7 @@ codeunit 5972 "Service Info-Pane Management"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCalcAvailabilityOnAfterSetItemFilters(var Item: Record Item)
+    local procedure OnCalcAvailabilityOnAfterSetItemFilters(var Item: Record Item; var ServLine: Record "Service Line")
     begin
     end;
 }

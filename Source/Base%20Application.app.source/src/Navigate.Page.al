@@ -2,7 +2,7 @@ page 344 Navigate
 {
     AdditionalSearchTerms = 'find,search,analyze';
     ApplicationArea = Basic, Suite, FixedAssets, Service, CostAccounting;
-    Caption = 'Navigate';
+    Caption = 'Find entries';
     DataCaptionExpression = GetCaptionText;
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -106,7 +106,7 @@ page 344 Navigate
                         SetDocNo('');
                         SetPostingDate('');
                         ClearTrackingInfo;
-                        ContactNoOnAfterValidate;
+                        ContactNoOnAfterValidate();
                         FilterSelectionChanged();
                     end;
                 }
@@ -121,7 +121,7 @@ page 344 Navigate
                         SetDocNo('');
                         SetPostingDate('');
                         ClearTrackingInfo;
-                        ExtDocNoOnAfterValidate;
+                        ExtDocNoOnAfterValidate();
                         FilterSelectionChanged();
                     end;
                 }
@@ -431,6 +431,7 @@ page 344 Navigate
         ServiceInvoiceTxt: Label 'Service Invoice';
         ServiceCreditMemoTxt: Label 'Service Credit Memo';
         ProductionOrderTxt: Label 'Production Order';
+        PostedGenJournalLineTxt: Label 'Posted Gen. Journal Line';
         [SecurityFiltering(SecurityFilter::Filtered)]
         Cust: Record Customer;
         [SecurityFiltering(SecurityFilter::Filtered)]
@@ -473,8 +474,6 @@ page 344 Navigate
         PostedWhseRcptLine: Record "Posted Whse. Receipt Line";
         [SecurityFiltering(SecurityFilter::Filtered)]
         PostedWhseShptLine: Record "Posted Whse. Shipment Line";
-        [SecurityFiltering(SecurityFilter::Filtered)]
-        PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr";
         [SecurityFiltering(SecurityFilter::Filtered)]
         GLEntry: Record "G/L Entry";
         [SecurityFiltering(SecurityFilter::Filtered)]
@@ -530,6 +529,8 @@ page 344 Navigate
         CostEntry: Record "Cost Entry";
         [SecurityFiltering(SecurityFilter::Filtered)]
         IncomingDocument: Record "Incoming Document";
+        [SecurityFiltering(SecurityFilter::Filtered)]
+        PostedGenJournalLine: Record "Posted Gen. Journal Line";
         FilterTokens: Codeunit "Filter Tokens";
         ItemTrackingNavigateMgt: Codeunit "Item Tracking Navigate Mgt.";
         Window: Dialog;
@@ -582,6 +583,8 @@ page 344 Navigate
         SOServHeader: Record "Service Header";
         SIServHeader: Record "Service Header";
         SCMServHeader: Record "Service Header";
+        [SecurityFiltering(SecurityFilter::Filtered)]
+        PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr";
         DocNoFilter: Text;
         PostingDateFilter: Text;
         NewDocNo: Code[20];
@@ -787,6 +790,7 @@ page 344 Navigate
         FindWhseEntries();
         FindServEntries();
         FindCostEntries();
+        FindPostedGenJournalLine();
         FindDeliveryReminderEntries();
     end;
 
@@ -1016,6 +1020,7 @@ page 344 Navigate
 
     local procedure FindDeliveryReminderEntries()
     begin
+        OnBeforeFindDeliveryReminderEntries();
         if DelivReminLedgerEntries.ReadPermission then begin
             DelivReminLedgerEntries.Reset();
             DelivReminLedgerEntries.SetCurrentKey("Reminder No.", "Posting Date");
@@ -1327,7 +1332,7 @@ page 344 Navigate
         end;
     end;
 
-    local procedure NoOfRecords(TableID: Integer): Integer
+    protected procedure NoOfRecords(TableID: Integer): Integer
     begin
         SetRange("Table ID", TableID);
         if not FindFirst then
@@ -1336,7 +1341,7 @@ page 344 Navigate
         exit("No. of Records");
     end;
 
-    local procedure SetSource(PostingDate: Date; DocType2: Text[100]; DocNo: Text[50]; SourceType2: Integer; SourceNo2: Code[20])
+    protected procedure SetSource(PostingDate: Date; DocType2: Text[100]; DocNo: Text[50]; SourceType2: Integer; SourceNo2: Code[20])
     begin
         if SourceType2 = 0 then begin
             DocType := '';
@@ -1429,6 +1434,8 @@ page 344 Navigate
                 IssuedDeliveryReminderHeader."Posting Date", Format("Table Name"), IssuedDeliveryReminderHeader."No.",
                 2, IssuedDeliveryReminderHeader."Vendor No.");
         end;
+
+        OnAfterSetSourceForPurchase();
     end;
 
     local procedure SetSourceForSales()
@@ -1694,6 +1701,8 @@ page 344 Navigate
                     PAGE.Run(0, CostEntry);
                 DATABASE::"Pstd. Phys. Invt. Order Hdr":
                     PAGE.Run(0, PstdPhysInvtOrderHdr);
+                Database::"Posted Gen. Journal Line":
+                    Page.Run(0, PostedGenJournalLine);
                 DATABASE::"Issued Deliv. Reminder Header":
                     PAGE.Run(0, IssuedDeliveryReminderHeader);
                 DATABASE::"Delivery Reminder Ledger Entry":
@@ -1821,13 +1830,13 @@ page 344 Navigate
     begin
         if (DocNoFilter = '') and (PostingDateFilter = '') and
            (not ItemTrackingSearch) and
-           ((ContactType <> 0) or (ContactNo <> '') or (ExtDocNo <> ''))
+           ((ContactType <> ContactType::" ") or (ContactNo <> '') or (ExtDocNo <> ''))
         then
             FindExtRecords
         else
             if ItemTrackingSearch and
                (DocNoFilter = '') and (PostingDateFilter = '') and
-               (ContactType = 0) and (ContactNo = '') and (ExtDocNo = '')
+               (ContactType = ContactType::" ") and (ContactNo = '') and (ExtDocNo = '')
             then
                 FindTrackingRecords
             else
@@ -1842,7 +1851,7 @@ page 344 Navigate
         Error(Text016);
     end;
 
-    local procedure FindUnpostedSalesDocs(DocType: Option; DocTableName: Text[100]; var SalesHeader: Record "Sales Header")
+    local procedure FindUnpostedSalesDocs(DocType: Enum "Sales Document Type"; DocTableName: Text[100]; var SalesHeader: Record "Sales Header")
     begin
         SalesHeader."SecurityFiltering"(SECURITYFILTER::Filtered);
         if SalesHeader.ReadPermission then begin
@@ -1851,11 +1860,11 @@ page 344 Navigate
             SalesHeader.SetFilter("Sell-to Customer No.", ContactNo);
             SalesHeader.SetFilter("External Document No.", ExtDocNo);
             SalesHeader.SetRange("Document Type", DocType);
-            InsertIntoDocEntry(Rec, DATABASE::"Sales Header", DocType, DocTableName, SalesHeader.Count);
+            InsertIntoDocEntry(Rec, DATABASE::"Sales Header", DocType.AsInteger(), DocTableName, SalesHeader.Count);
         end;
     end;
 
-    local procedure FindUnpostedServDocs(DocType: Option; DocTableName: Text[100]; var ServHeader: Record "Service Header")
+    local procedure FindUnpostedServDocs(DocType: Enum "Service Document Type"; DocTableName: Text[100]; var ServHeader: Record "Service Header")
     begin
         ServHeader."SecurityFiltering"(SECURITYFILTER::Filtered);
         if ServHeader.ReadPermission then
@@ -1864,7 +1873,7 @@ page 344 Navigate
                 ServHeader.SetCurrentKey("Customer No.");
                 ServHeader.SetFilter("Customer No.", ContactNo);
                 ServHeader.SetRange("Document Type", DocType);
-                InsertIntoDocEntry(Rec, DATABASE::"Service Header", DocType, DocTableName, ServHeader.Count);
+                InsertIntoDocEntry(Rec, DATABASE::"Service Header", DocType.AsInteger(), DocTableName, ServHeader.Count);
             end;
     end;
 
@@ -2059,12 +2068,22 @@ page 344 Navigate
         exit('');
     end;
 
+    local procedure FindPostedGenJournalLine()
+    begin
+        if PostedGenJournalLine.ReadPermission then begin
+            PostedGenJournalLine.Reset();
+            PostedGenJournalLine.SetFilter("Document No.", DocNoFilter);
+            PostedGenJournalLine.SetFilter("Posting Date", PostingDateFilter);
+            InsertIntoDocEntry(Rec, Database::"Posted Gen. Journal Line", 0, PostedGenJournalLineTxt, PostedGenJournalLine.Count);
+        end;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterFindRecords(var DocumentEntry: Record "Document Entry"; DocNoFilter: Text; PostingDateFilter: Text)
     begin
     end;
 
-    [IntegrationEvent(false, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterGetDocumentCount(var DocCount: Integer)
     begin
     end;
@@ -2074,7 +2093,7 @@ page 344 Navigate
     begin
     end;
 
-    [IntegrationEvent(false, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterNavigateFindRecords(var DocumentEntry: Record "Document Entry"; DocNoFilter: Text; PostingDateFilter: Text)
     begin
     end;
@@ -2084,13 +2103,18 @@ page 344 Navigate
     begin
     end;
 
-    [IntegrationEvent(false, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterNavigateShowRecords(TableID: Integer; DocNoFilter: Text; PostingDateFilter: Text; ItemTrackingSearch: Boolean; var TempDocumentEntry: Record "Document Entry" temporary; SalesInvoiceHeader: Record "Sales Invoice Header"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; PurchInvHeader: Record "Purch. Inv. Header"; PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; ServiceInvoiceHeader: Record "Service Invoice Header"; ServiceCrMemoHeader: Record "Service Cr.Memo Header")
     begin
     end;
 
     [IntegrationEvent(true, false)]
     local procedure OnAfterSetRec(NewSourceRecVar: Variant)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterSetSourceForPurchase()
     begin
     end;
 
@@ -2106,6 +2130,11 @@ page 344 Navigate
 
     [IntegrationEvent(TRUE, false)]
     local procedure OnBeforeUpdateFormAfterFindRecords()
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeFindDeliveryReminderEntries()
     begin
     end;
 

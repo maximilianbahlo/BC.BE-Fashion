@@ -60,6 +60,12 @@ page 41 "Sales Quote"
                         if ApplicationAreaMgmtFacade.IsFoundationEnabled then
                             SalesCalcDiscByType.ApplyDefaultInvoiceDiscount(0, Rec);
                     end;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        if LookupSellToCustomerName() then
+                            CurrPage.Update();
+                    end;
                 }
                 field("External Document No."; "External Document No.")
                 {
@@ -132,7 +138,7 @@ page 41 "Sales Quote"
                         ApplicationArea = Basic, Suite;
                         Caption = 'Contact No.';
                         Importance = Additional;
-                        ToolTip = 'Specifies the number of the contact that the sales document will be sent to.';
+                        ToolTip = 'Specifies the number of the contact person that the sales document will be sent to.';
 
                         trigger OnValidate()
                         begin
@@ -140,6 +146,33 @@ page 41 "Sales Quote"
                             ActivateFields;
                             CurrPage.Update
                         end;
+                    }
+                    field(SellToPhoneNo; SellToContact."Phone No.")
+                    {
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Phone No.';
+                        Importance = Additional;
+                        Editable = false;
+                        ExtendedDatatype = PhoneNo;
+                        ToolTip = 'Specifies the telephone number of the contact person that the sales document will be sent to.';
+                    }
+                    field(SellToMobilePhoneNo; SellToContact."Mobile Phone No.")
+                    {
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Mobile Phone No.';
+                        Importance = Additional;
+                        Editable = false;
+                        ExtendedDatatype = PhoneNo;
+                        ToolTip = 'Specifies the mobile telephone number of the contact person that the sales document will be sent to.';
+                    }
+                    field(SellToEmail; SellToContact."E-Mail")
+                    {
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Email';
+                        Importance = Additional;
+                        Editable = false;
+                        ExtendedDatatype = EMail;
+                        ToolTip = 'Specifies the email address of the contact person that the sales document will be sent to.';
                     }
                 }
                 field("Sell-to Contact"; "Sell-to Contact")
@@ -456,6 +489,8 @@ page 41 "Sales Quote"
                                 ShipToAddress: Record "Ship-to Address";
                                 ShipToAddressList: Page "Ship-to Address List";
                             begin
+                                OnBeforeValidateShipToOptions(Rec, ShipToOptions);
+
                                 case ShipToOptions of
                                     ShipToOptions::"Default (Sell-to Address)":
                                         begin
@@ -481,6 +516,8 @@ page 41 "Sales Quote"
                                             IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
                                         end;
                                 end;
+
+                                OnAfterValidateShipToOptions(Rec, ShipToOptions);
                             end;
                         }
                         group(Control72)
@@ -748,6 +785,33 @@ page 41 "Sales Quote"
                         Enabled = (BillToOptions = BillToOptions::"Custom Address") OR ("Bill-to Customer No." <> "Sell-to Customer No.");
                         ToolTip = 'Specifies the name of the person you should contact at the customer who you are sending the invoice to.';
                     }
+                    field(BillToContactPhoneNo; BillToContact."Phone No.")
+                    {
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Phone No.';
+                        Editable = false;
+                        Importance = Additional;
+                        ExtendedDatatype = PhoneNo;
+                        ToolTip = 'Specifies the telephone number of the person you should contact at the customer you are sending the invoice to.';
+                    }
+                    field(BillToContactMobilePhoneNo; BillToContact."Mobile Phone No.")
+                    {
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Mobile Phone No.';
+                        Editable = false;
+                        Importance = Additional;
+                        ExtendedDatatype = PhoneNo;
+                        ToolTip = 'Specifies the mobile telephone number of the person you should contact at the customer you are sending the invoice to.';
+                    }
+                    field(BillToContactEmail; BillToContact."E-Mail")
+                    {
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Email';
+                        Editable = false;
+                        Importance = Additional;
+                        ExtendedDatatype = EMail;
+                        ToolTip = 'Specifies the email address of the person you should contact at the customer you are sending the invoice to.';
+                    }
                 }
             }
             group("Foreign Trade")
@@ -895,7 +959,7 @@ page 41 "Sales Quote"
                     var
                         WorkflowsEntriesBuffer: Record "Workflows Entries Buffer";
                     begin
-                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId, DATABASE::"Sales Header", "Document Type", "No.");
+                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId, DATABASE::"Sales Header", "Document Type".AsInteger(), "No.");
                     end;
                 }
                 action(Dimensions)
@@ -1075,7 +1139,7 @@ page 41 "Sales Quote"
                     ApplicationArea = Suite;
                     Caption = 'Get Recurring Sales Lines';
                     Ellipsis = true;
-                    Enabled = IsCustomerOrContactNotEmpty;
+                    Enabled = IsSellToCustomerNotEmpty;
                     Image = CustomerCode;
                     ToolTip = 'Get standard sales lines that are available to assign to customers.';
 
@@ -1372,7 +1436,7 @@ page 41 "Sales Quote"
                         Image = Flow;
                         Promoted = true;
                         PromotedCategory = Category7;
-                        ToolTip = 'Create a new Flow from a list of relevant Flow templates.';
+                        ToolTip = 'Create a new flow in Power Automate from a list of relevant flow templates.';
                         Visible = IsSaaS;
 
                         trigger OnAction()
@@ -1393,7 +1457,7 @@ page 41 "Sales Quote"
                         Promoted = true;
                         PromotedCategory = Category7;
                         RunObject = Page "Flow Selector";
-                        ToolTip = 'View and configure Flows that you created.';
+                        ToolTip = 'View and configure Power Automate flows that you created.';
                     }
                 }
             }
@@ -1522,6 +1586,8 @@ page 41 "Sales Quote"
         SetControlAppearance;
         WorkDescription := GetWorkDescription;
         UpdateShipToBillToGroupVisibility;
+        if SellToContact.Get("Sell-to Contact No.") then;
+        if BillToContact.Get("Bill-to Contact No.") then;
     end;
 
     trigger OnDeleteRecord(): Boolean
@@ -1582,6 +1648,8 @@ page 41 "Sales Quote"
 
     var
         SalesHeaderArchive: Record "Sales Header Archive";
+        SellToContact: Record Contact;
+        BillToContact: Record Contact;
         DocPrint: Codeunit "Document-Print";
         UserMgt: Codeunit "User Setup Management";
         ArchiveManagement: Codeunit ArchiveManagement;
@@ -1612,6 +1680,7 @@ page 41 "Sales Quote"
         IsBillToCountyVisible: Boolean;
         IsSellToCountyVisible: Boolean;
         IsShipToCountyVisible: Boolean;
+        IsSellToCustomerNotEmpty: Boolean;
 
     protected var
         ShipToOptions: Option "Default (Sell-to Address)","Alternate Shipping Address","Custom Address";
@@ -1669,6 +1738,7 @@ page 41 "Sales Quote"
         OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RecordId);
         CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RecordId);
         IsCustomerOrContactNotEmpty := ("Sell-to Customer No." <> '') or ("Sell-to Contact No." <> '');
+        IsSellToCustomerNotEmpty := ("Sell-to Customer No." <> '');
 
         WorkflowWebhookMgt.GetCanRequestAndCanCancel(RecordId, CanRequestApprovalForFlow, CanCancelApprovalForFlow);
     end;
@@ -1696,6 +1766,16 @@ page 41 "Sales Quote"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeStatisticsAction(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateShipToOptions(var SalesHeader: Record "Sales Header"; ShipToOptions: Option)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterValidateShipToOptions(var SalesHeader: Record "Sales Header"; ShipToOptions: Option)
     begin
     end;
 }

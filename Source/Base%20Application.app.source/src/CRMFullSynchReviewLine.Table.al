@@ -118,15 +118,30 @@ table 5373 "CRM Full Synch. Review Line"
         "Field": Record "Field";
         CDSConnectionSetup: Record "CDS Connection Setup";
         CRMSynchHelper: Codeunit "CRM Synch. Helper";
+        CRMIntegrationManagement: Codeunit "CRM Integration Management";
         OwnershipModel: Option;
         handled: Boolean;
+        IntegrationTableMappingFilter: Text;
     begin
+        CODEUNIT.Run(CODEUNIT::"CRM Integration Management");
         CRMSynchHelper.OnGetCDSOwnershipModel(OwnershipModel, handled);
         IntegrationTableMapping.SetRange("Synch. Codeunit ID", CODEUNIT::"CRM Integration Table Synch.");
         IntegrationTableMapping.SetRange("Int. Table UID Field Type", Field.Type::GUID);
         IntegrationTableMapping.SetRange("Delete After Synchronization", false);
-        if handled and (OwnershipModel = CDSConnectionSetup."Ownership Model"::Team) then
-            IntegrationTableMapping.SetFilter(Name, '<>SALESPEOPLE');
+        if not CRMIntegrationManagement.IsCRMIntegrationEnabled() then
+            if handled and (OwnershipModel = CDSConnectionSetup."Ownership Model"::Team) then
+                IntegrationTableMappingFilter := 'CUSTOMER|VENDOR|CONTACT|CURRENCY|PAYMENT TERMS|SHIPPING AGENT|SHIPMENT METHOD'
+            else
+                IntegrationTableMappingFilter := 'CUSTOMER|VENDOR|CONTACT|CURRENCY|PAYMENT TERMS|SHIPPING AGENT|SHIPMENT METHOD|SALESPEOPLE'
+        else
+            if handled and (OwnershipModel = CDSConnectionSetup."Ownership Model"::Team) then
+                IntegrationTableMappingFilter := '<>SALESPEOPLE&<>SALESORDER-ORDER&<>POSTEDSALESLINE-INV'
+            else
+                IntegrationTableMappingFilter := '<>SALESORDER-ORDER&<>POSTEDSALESLINE-INV';
+
+        if IntegrationTableMappingFilter <> '' then
+            IntegrationTableMapping.SetFilter(Name, IntegrationTableMappingFilter);
+
         if IntegrationTableMapping.FindSet() then
             repeat
                 InsertOrModifyCRMFullSynchReviewLines(IntegrationTableMapping, SkipNotFullSyncReady)
@@ -142,13 +157,13 @@ table 5373 "CRM Full Synch. Review Line"
                 Validate("Dependency Filter", IntegrationTableMapping."Dependency Filter");
                 Validate("Initial Synch Recommendation", GetInitialSynchRecommendation(IntegrationTableMapping));
                 Direction := IntegrationTableMapping.Direction;
-                SendTraceTag('0000CDF', CategoryTok, Verbosity::Normal, StrSubstNo(SynchRecommDetailsTxt, Name, Format(Direction), Format("Initial Synch Recommendation")), DataClassification::SystemMetadata);
+                Session.LogMessage('0000CDF', StrSubstNo(SynchRecommDetailsTxt, Name, Format(Direction), Format("Initial Synch Recommendation")), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CategoryTok);
                 Insert(true);
             end else
                 if "Job Queue Entry Status" = "Job Queue Entry Status"::" " then begin
                     Validate("Dependency Filter", IntegrationTableMapping."Dependency Filter");
                     Validate("Initial Synch Recommendation", GetInitialSynchRecommendation(IntegrationTableMapping));
-                    SendTraceTag('0000CDF', CategoryTok, Verbosity::Normal, StrSubstNo(SynchRecommDetailsTxt, Name, Format(Direction), Format("Initial Synch Recommendation")), DataClassification::SystemMetadata);
+                    Session.LogMessage('0000CDF', StrSubstNo(SynchRecommDetailsTxt, Name, Format(Direction), Format("Initial Synch Recommendation")), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CategoryTok);
                     Modify(true);
                 end;
         end;
@@ -187,8 +202,6 @@ table 5373 "CRM Full Synch. Review Line"
 
         BCRecRef.Open(IntegrationTableMapping."Table ID");
         CDSRecRef.Open(IntegrationTableMapping."Integration Table ID");
-
-        CODEUNIT.Run(CODEUNIT::"CRM Integration Management");
 
         case IntegrationTableMapping.Name of
             'SALESPEOPLE':
@@ -263,7 +276,6 @@ table 5373 "CRM Full Synch. Review Line"
         CRMTransactionCurrency: Record "CRM Transactioncurrency";
         LookupCRMTables: Codeunit "Lookup CRM Tables";
     begin
-        CODEUNIT.Run(CODEUNIT::"CRM Integration Management");
         CRMTransactionCurrency.Reset();
         CRMTransactionCurrency.SetView(LookupCRMTables.GetIntegrationTableMappingView(DATABASE::"CRM Transactioncurrency"));
         if CRMTransactionCurrency.Count() = 1 then

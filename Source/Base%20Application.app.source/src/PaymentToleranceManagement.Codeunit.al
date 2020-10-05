@@ -776,10 +776,16 @@ codeunit 426 "Payment Tolerance Management"
             end;
     end;
 
-    local procedure CheckPmtDiscTolCust(NewPostingdate: Date; NewDocType: Option " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund; NewAmount: Decimal; OldCustLedgEntry: Record "Cust. Ledger Entry"; ApplnRoundingPrecision: Decimal; MaxPmtTolAmount: Decimal): Boolean
+    local procedure CheckPmtDiscTolCust(NewPostingdate: Date; NewDocType: Enum "Gen. Journal Document Type"; NewAmount: Decimal; OldCustLedgEntry: Record "Cust. Ledger Entry"; ApplnRoundingPrecision: Decimal; MaxPmtTolAmount: Decimal) Result: Boolean
     var
         ToleranceAmount: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckPmtDiscTolCust(NewPostingdate, NewDocType, NewAmount, OldCustLedgEntry, ApplnRoundingPrecision, MaxPmtTolAmount, IsHandled, Result);
+        if IsHandled then
+            exit;
+
         if ((NewDocType = NewDocType::Payment) and
             ((OldCustLedgEntry."Document Type" in [OldCustLedgEntry."Document Type"::Invoice,
                                                    OldCustLedgEntry."Document Type"::"Credit Memo"]) and
@@ -799,7 +805,7 @@ codeunit 426 "Payment Tolerance Management"
         exit(false);
     end;
 
-    local procedure CheckPmtTolCust(NewDocType: Option " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund; OldCustLedgEntry: Record "Cust. Ledger Entry"): Boolean
+    local procedure CheckPmtTolCust(NewDocType: Enum "Gen. Journal Document Type"; OldCustLedgEntry: Record "Cust. Ledger Entry"): Boolean
     begin
         if ((NewDocType = NewDocType::Payment) and
             (OldCustLedgEntry."Document Type" = OldCustLedgEntry."Document Type"::Invoice)) or
@@ -811,7 +817,7 @@ codeunit 426 "Payment Tolerance Management"
         exit(false);
     end;
 
-    local procedure CheckPmtDiscTolVend(NewPostingdate: Date; NewDocType: Option " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund; NewAmount: Decimal; OldVendLedgEntry: Record "Vendor Ledger Entry"; ApplnRoundingPrecision: Decimal; MaxPmtTolAmount: Decimal): Boolean
+    local procedure CheckPmtDiscTolVend(NewPostingdate: Date; NewDocType: Enum "Gen. Journal Document Type"; NewAmount: Decimal; OldVendLedgEntry: Record "Vendor Ledger Entry"; ApplnRoundingPrecision: Decimal; MaxPmtTolAmount: Decimal): Boolean
     var
         ToleranceAmount: Decimal;
     begin
@@ -834,7 +840,7 @@ codeunit 426 "Payment Tolerance Management"
         exit(false);
     end;
 
-    local procedure CheckPmtTolVend(NewDocType: Option " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund; OldVendLedgEntry: Record "Vendor Ledger Entry"): Boolean
+    local procedure CheckPmtTolVend(NewDocType: Enum "Gen. Journal Document Type"; OldVendLedgEntry: Record "Vendor Ledger Entry"): Boolean
     begin
         if ((NewDocType = NewDocType::Payment) and
             (OldVendLedgEntry."Document Type" = OldVendLedgEntry."Document Type"::Invoice)) or
@@ -1566,7 +1572,7 @@ codeunit 426 "Payment Tolerance Management"
         end;
     end;
 
-    local procedure GetCustPositiveFilter(DocumentType: Option " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund; TempAmount: Decimal) PositiveFilter: Boolean
+    local procedure GetCustPositiveFilter(DocumentType: Enum "Gen. Journal Document Type"; TempAmount: Decimal) PositiveFilter: Boolean
     begin
         PositiveFilter := TempAmount <= 0;
         if ((TempAmount > 0) and (DocumentType = DocumentType::Refund) or (DocumentType = DocumentType::Invoice) or
@@ -1576,7 +1582,7 @@ codeunit 426 "Payment Tolerance Management"
         exit(PositiveFilter);
     end;
 
-    local procedure GetVendPositiveFilter(DocumentType: Option " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund; TempAmount: Decimal) PositiveFilter: Boolean
+    local procedure GetVendPositiveFilter(DocumentType: Enum "Gen. Journal Document Type"; TempAmount: Decimal) PositiveFilter: Boolean
     begin
         PositiveFilter := TempAmount >= 0;
         if ((TempAmount < 0) and (DocumentType = DocumentType::Refund) or (DocumentType = DocumentType::Invoice) or
@@ -1817,7 +1823,7 @@ codeunit 426 "Payment Tolerance Management"
         end;
     end;
 
-    procedure CalcMaxPmtTolerance(DocumentType: Option " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund; CurrencyCode: Code[10]; Amount: Decimal; AmountLCY: Decimal; Sign: Decimal; var MaxPaymentTolerance: Decimal)
+    procedure CalcMaxPmtTolerance(DocumentType: Enum "Gen. Journal Document Type"; CurrencyCode: Code[10]; Amount: Decimal; AmountLCY: Decimal; Sign: Decimal; var MaxPaymentTolerance: Decimal)
     var
         Currency: Record Currency;
         GLSetup: Record "General Ledger Setup";
@@ -1828,7 +1834,7 @@ codeunit 426 "Payment Tolerance Management"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCalcMaxPmtTolerance(DocumentType, CurrencyCode, Amount, AmountLCY, Sign, MaxPaymentTolerance, IsHandled);
+        OnBeforeCalcMaxPmtTolerance(DocumentType.AsInteger(), CurrencyCode, Amount, AmountLCY, Sign, MaxPaymentTolerance, IsHandled);
         if IsHandled then
             exit;
 
@@ -1864,7 +1870,7 @@ codeunit 426 "Payment Tolerance Management"
         if Abs(MaxPaymentTolerance) > Abs(Amount) then
             MaxPaymentTolerance := Amount;
 
-        OnAfterCalcMaxPmtTolerance(DocumentType, CurrencyCode, Amount, AmountLCY, Sign, MaxPaymentTolerance);
+        OnAfterCalcMaxPmtTolerance(DocumentType.AsInteger(), CurrencyCode, Amount, AmountLCY, Sign, MaxPaymentTolerance);
     end;
 
     procedure CheckCalcPmtDisc(var NewCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; var OldCVLedgEntryBuf2: Record "CV Ledger Entry Buffer"; ApplnRoundingPrecision: Decimal; CheckFilter: Boolean; CheckAmount: Boolean): Boolean
@@ -2123,7 +2129,7 @@ codeunit 426 "Payment Tolerance Management"
             exit(false);
     end;
 
-    local procedure CheckAccountType(GenJnlLine: Record "Gen. Journal Line"; AccountType: Option)
+    local procedure CheckAccountType(GenJnlLine: Record "Gen. Journal Line"; AccountType: Enum "Gen. Journal Account Type")
     var
         DummyGenJnlLine: Record "Gen. Journal Line";
     begin
@@ -2171,6 +2177,11 @@ codeunit 426 "Payment Tolerance Management"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckCalcPmtDisc(NewCVLedgEntryBuf: Record "CV Ledger Entry Buffer"; OldCVLedgEntryBuf2: Record "CV Ledger Entry Buffer"; ApplnRoundingPrecision: Decimal; CheckFilter: Boolean; CheckAmount: Boolean; var Handled: Boolean; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckPmtDiscTolCust(NewPostingdate: Date; NewDocType: Enum "Gen. Journal Document Type"; NewAmount: Decimal; OldCustLedgEntry: Record "Cust. Ledger Entry"; ApplnRoundingPrecision: Decimal; MaxPmtTolAmount: Decimal; var IsHandled: Boolean; var Result: Boolean)
     begin
     end;
 

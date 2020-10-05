@@ -145,7 +145,13 @@ codeunit 1004 "Job Transfer Line"
         OnAfterFromJnlToPlanningLine(JobPlanningLine, JobJnlLine);
     end;
 
+    [Obsolete('EntryType parameter converted to Enum', '17.0')]
     procedure FromPlanningSalesLineToJnlLine(JobPlanningLine: Record "Job Planning Line"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var JobJnlLine: Record "Job Journal Line"; EntryType: Option Usage,Sale)
+    begin
+        FromPlanningSalesLineToJnlLine(JobPlanningLine, SalesHeader, SalesLine, JobJnlLine, "Job Journal Line Entry Type".FromInteger(EntryType));
+    end;
+
+    procedure FromPlanningSalesLineToJnlLine(JobPlanningLine: Record "Job Planning Line"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var JobJnlLine: Record "Job Journal Line"; EntryType: Enum "Job Journal Line Entry Type")
     var
         SourceCodeSetup: Record "Source Code Setup";
         JobTask: Record "Job Task";
@@ -464,6 +470,7 @@ codeunit 1004 "Job Transfer Line"
                 JobJnlLine.Validate(Type, JobJnlLine.Type::"G/L Account")
             else
                 JobJnlLine.Validate(Type, JobJnlLine.Type::Item);
+            OnFromPurchaseLineToJnlLineOnBeforeValidateNo(JobJnlLine, PurchLine);
             JobJnlLine.Validate("No.", "No.");
             JobJnlLine.Validate("Variant Code", "Variant Code");
             if UpdateBaseQtyForPurchLine(Item, PurchLine) then begin
@@ -491,6 +498,7 @@ codeunit 1004 "Job Transfer Line"
             GetCurrencyRounding(JobJnlLine."Currency Code");
 
             JobJnlLine."Unit Cost (LCY)" := "Unit Cost (LCY)" / "Qty. per Unit of Measure";
+            OnFromPurchaseLineToJnlLineOnAfterCalcUnitCostLCY(JobJnlLine, PurchLine);
 
             if Type = Type::Item then begin
                 if Item."Inventory Value Zero" then
@@ -661,7 +669,7 @@ codeunit 1004 "Job Transfer Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFromPlanningSalesLineToJnlLine(var JobJnlLine: Record "Job Journal Line"; JobPlanningLine: Record "Job Planning Line"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; EntryType: Option Usage,Sale)
+    local procedure OnAfterFromPlanningSalesLineToJnlLine(var JobJnlLine: Record "Job Journal Line"; JobPlanningLine: Record "Job Planning Line"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; EntryType: Enum "Job Journal Line Entry Type")
     begin
     end;
 
@@ -691,12 +699,22 @@ codeunit 1004 "Job Transfer Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFromPlanningSalesLineToJnlLine(var JobPlanningLine: Record "Job Planning Line"; var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var JobJnlLine: Record "Job Journal Line"; var EntryType: Option Usage,Sale)
+    local procedure OnBeforeFromPlanningSalesLineToJnlLine(var JobPlanningLine: Record "Job Planning Line"; var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var JobJnlLine: Record "Job Journal Line"; var EntryType: Enum "Job Journal Line Entry Type")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFromPurchaseLineToJnlLine(PurchHeader: Record "Purchase Header"; PurchInvHeader: Record "Purch. Inv. Header"; PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr."; PurchLine: Record "Purchase Line"; SourceCode: Code[10]; var JobJnlLine: Record "Job Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFromPurchaseLineToJnlLineOnBeforeValidateNo(var JobJnlLine: Record "Job Journal Line"; var PurchLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFromPurchaseLineToJnlLineOnAfterCalcUnitCostLCY(var JobJnlLine: Record "Job Journal Line"; var PurchLine: Record "Purchase Line")
     begin
     end;
 }

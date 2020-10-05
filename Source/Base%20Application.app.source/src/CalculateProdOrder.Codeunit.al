@@ -266,6 +266,8 @@ codeunit 99000773 "Calculate Prod. Order"
             GetPlanningParameters.AtSKU(
               ComponentSKU, ProdOrderComp."Item No.", ProdOrderComp."Variant Code", ProdOrderComp."Location Code");
 
+            OnTransferBOMProcessItemOnAfterGetPlanningParameters(ProdOrderLine, ComponentSKU);
+
             ProdOrderComp."Flushing Method" := ComponentSKU."Flushing Method";
             if (SKU."Manufacturing Policy" = SKU."Manufacturing Policy"::"Make-to-Order") and
                (ComponentSKU."Manufacturing Policy" = ComponentSKU."Manufacturing Policy"::"Make-to-Order") and
@@ -294,7 +296,7 @@ codeunit 99000773 "Calculate Prod. Order"
         end;
         if ProdOrderComp.HasErrorOccured then
             ErrorOccured := true;
-        ProdOrderComp.AutoReserve;
+        ProdOrderComp.AutoReserve();
         CopyProdBOMComments(ProdBOMLine[Level]);
     end;
 
@@ -306,7 +308,7 @@ codeunit 99000773 "Calculate Prod. Order"
         ProdOrderComp.SetRange(Status, ProdOrderLine.Status);
         ProdOrderComp.SetRange("Prod. Order No.", ProdOrderLine."Prod. Order No.");
         ProdOrderComp.SetRange("Prod. Order Line No.", ProdOrderLine."Line No.");
-        if ProdOrderComp.Find('-') then
+        if ProdOrderComp.Find('-') then begin
             repeat
                 ProdOrderComp.BlockDynamicTracking(Blocked);
                 IsHandled := false;
@@ -314,9 +316,11 @@ codeunit 99000773 "Calculate Prod. Order"
                 if not IsHandled then begin
                     ProdOrderComp.Validate("Routing Link Code");
                     ProdOrderComp.Modify();
-                    ProdOrderComp.AutoReserve;
+                    ProdOrderComp.AutoReserve();
                 end;
             until ProdOrderComp.Next = 0;
+            OnAfterCalculateComponents(ProdOrderLine);
+        end;
     end;
 
     procedure CalculateRoutingFromActual(ProdOrderRoutingLine: Record "Prod. Order Routing Line"; Direction: Option Forward,Backward; CalcStartEndDate: Boolean)
@@ -397,6 +401,7 @@ codeunit 99000773 "Calculate Prod. Order"
         ProdOrderRoutingLine.SetRange("Routing No.", ProdOrderLine."Routing No.");
         ProdOrderRoutingLine.SetFilter("Routing Status", '<>%1', ProdOrderRoutingLine."Routing Status"::Finished);
         if not ProdOrderRoutingLine.FindFirst then begin
+            OnCalculateRoutingOnBeforeSetLeadTime(ProdOrderLine);
             LeadTime :=
               LeadTimeMgt.ManufacturingLeadTime(
                 ProdOrderLine."Item No.",
@@ -515,7 +520,7 @@ codeunit 99000773 "Calculate Prod. Order"
         ProdOrderLine := ProdOrderLine2;
 
         IsHandled := false;
-        OnBeforeCalculate(ItemLedgEntry, CapLedgEntry, Direction, CalcRouting, CalcComponents, DeleteRelations, LetDueDateDecrease, IsHandled);
+        OnBeforeCalculate(ItemLedgEntry, CapLedgEntry, Direction, CalcRouting, CalcComponents, DeleteRelations, LetDueDateDecrease, IsHandled, ProdOrderLine);
         if IsHandled then
             exit;
 
@@ -598,7 +603,7 @@ codeunit 99000773 "Calculate Prod. Order"
                   ProdOrderLine."Item No.",
                   ProdOrderLine."Variant Code",
                   ProdOrderLine."Location Code");
-
+                OnCalculateOnAfterGetpLanningParameterAtSKUCalcComponents(ProdOrderLine, SKU);
                 if not TransferBOM(
                      ProdOrderLine."Production BOM No.",
                      1,
@@ -611,7 +616,7 @@ codeunit 99000773 "Calculate Prod. Order"
                 then
                     ErrorOccured := true;
             end;
-        Recalculate(ProdOrderLine, Direction, LetDueDateDecrease);
+        Recalculate(ProdOrderLine, Direction, LetDueDateDecrease, CalcRouting, CalcComponents);
 
         OnAfterCalculate(ProdOrderLine, ErrorOccured);
 
@@ -712,12 +717,24 @@ codeunit 99000773 "Calculate Prod. Order"
             until RoutingTool.Next = 0;
     end;
 
+    local procedure Recalculate(var ProdOrderLine: Record "Prod. Order Line"; Direction: Option; LetDueDateDecrease: Boolean; CalcRouting: Boolean; CalcComponents: Boolean)
+    begin
+        OnBeforeRecalculate(ProdOrderLine, CalcRouting, CalcComponents);
+        Recalculate(ProdOrderLine, Direction, LetDueDateDecrease);
+        OnAfterRecalculate(ProdOrderLine, CalcRouting, CalcComponents);
+    end;
+
     procedure Recalculate(var ProdOrderLine2: Record "Prod. Order Line"; Direction: Option Forward,Backward; LetDueDateDecrease: Boolean)
+    var
+        IsHandled: Boolean;
     begin
         ProdOrderLine := ProdOrderLine2;
         ProdOrderLine.BlockDynamicTracking(Blocked);
 
-        CalculateRouting(Direction, LetDueDateDecrease);
+        IsHandled := false;
+        OnRecalculateOnBeforeCalculateRouting(ProdOrderLine, IsHandled);
+        if not IsHandled then
+            CalculateRouting(Direction, LetDueDateDecrease);
         CalculateComponents;
         ProdOrderLine2 := ProdOrderLine;
     end;
@@ -767,12 +784,9 @@ codeunit 99000773 "Calculate Prod. Order"
             exit;
 
         ProdOrderRoutingLineBinCode :=
-          WMSManagement.GetProdRtngLastOperationFromBinCode(
-            ProdOrderLine.Status,
-            ProdOrderLine."Prod. Order No.",
-            ProdOrderLine."Line No.",
-            ProdOrderLine."Routing No.",
-            ProdOrderLine."Location Code");
+            WMSManagement.GetProdRoutingLastOperationFromBinCode(
+                ProdOrderLine.Status, ProdOrderLine."Prod. Order No.", ProdOrderLine."Line No.",
+                ProdOrderLine."Routing No.", ProdOrderLine."Location Code");
         SetProdOrderLineBinCode(ProdOrderLine, ProdOrderRoutingLineBinCode, ProdOrderLine."Location Code");
     end;
 
@@ -797,6 +811,12 @@ codeunit 99000773 "Calculate Prod. Order"
         Location: Record Location;
         FromProdBinCode: Code[20];
     begin
+        ProdOrder.Get(ProdOrderLine.Status, ProdOrderLine."Prod. Order No.");
+        if (ProdOrder."Location Code" = ProdOrderLine."Location Code") and (ProdOrder."Bin Code" <> '') then begin
+            ProdOrderLine.Validate("Bin Code", ProdOrder."Bin Code");
+            exit;
+        end;
+
         if ParentBinCode <> '' then
             ProdOrderLine.Validate("Bin Code", ParentBinCode)
         else
@@ -812,7 +832,13 @@ codeunit 99000773 "Calculate Prod. Order"
             end;
     end;
 
+    [Obsolete('Replaced by FindAndSetProdOrderLineBinCodeFromProdRoutingLines with enum Production Order Status.', '17.0')]
     procedure FindAndSetProdOrderLineBinCodeFromProdRtngLines(ProdOrderStatus: Option; ProdOrderNo: Code[20]; ProdOrderLineNo: Integer)
+    begin
+        FindAndSetProdOrderLineBinCodeFromProdRoutingLines("Production Order Status".FromInteger(ProdOrderStatus), ProdOrderNo, ProdOrderLineNo);
+    end;
+
+    procedure FindAndSetProdOrderLineBinCodeFromProdRoutingLines(ProdOrderStatus: Enum "Production Order Status"; ProdOrderNo: Code[20]; ProdOrderLineNo: Integer)
     begin
         if ProdOrderLine.Get(ProdOrderStatus, ProdOrderNo, ProdOrderLineNo) then begin
             SetProdOrderLineBinCodeFromProdRtngLines(ProdOrderLine);
@@ -831,7 +857,7 @@ codeunit 99000773 "Calculate Prod. Order"
             then begin
                 ProdOrderRoutingLine.Type := ProdOrderRoutingLine.Type::"Machine Center";
                 ProdOrderRoutingLine.Validate("No.", MachineCenter."No.");
-                FindAndSetProdOrderLineBinCodeFromProdRtngLines(
+                FindAndSetProdOrderLineBinCodeFromProdRoutingLines(
                   ProdOrderRoutingLine.Status, ProdOrderRoutingLine."Prod. Order No.", ProdOrderRoutingLine."Routing Reference No.");
             end;
     end;
@@ -882,7 +908,7 @@ codeunit 99000773 "Calculate Prod. Order"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCalculate(var ItemLedgerEntry: Record "Item Ledger Entry"; var CapacityLedgerEntry: Record "Capacity Ledger Entry"; Direction: Option Forward,Backward; CalcRouting: Boolean; CalcComponents: Boolean; DeleteRelations: Boolean; LetDueDateDecrease: Boolean; var IsHandled: Boolean)
+    local procedure OnBeforeCalculate(var ItemLedgerEntry: Record "Item Ledger Entry"; var CapacityLedgerEntry: Record "Capacity Ledger Entry"; Direction: Option Forward,Backward; CalcRouting: Boolean; CalcComponents: Boolean; DeleteRelations: Boolean; LetDueDateDecrease: Boolean; var IsHandled: Boolean; var ProdOrderLine: Record "Prod. Order Line")
     begin
     end;
 
@@ -918,6 +944,11 @@ codeunit 99000773 "Calculate Prod. Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateProdOrderDates(var ProductionOrder: Record "Production Order"; var ProdOrderLine: Record "Prod. Order Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateOnAfterGetpLanningParameterAtSKUCalcComponents(var ProdOrderLine: Record "Prod. Order Line"; var SKU: Record "Stockkeeping Unit")
     begin
     end;
 
@@ -977,12 +1008,42 @@ codeunit 99000773 "Calculate Prod. Order"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnTransferBOMProcessItemOnAfterGetPlanningParameters(var ProdOrderLine: Record "Prod. Order Line"; var ComponentSKU: Record "Stockkeeping Unit")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnTransferBOMProcessItemOnBeforeGetPlanningParameters(var ProdOrderComponent: Record "Prod. Order Component"; ProductionBOMLine: Record "Production BOM Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnTransferRoutingOnbeforeValidateDirectUnitCost(var ProdOrderRoutingLine: Record "Prod. Order Routing Line"; ProdOrderLine: Record "Prod. Order Line"; RoutingLine: Record "Routing Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalculateRoutingOnBeforeSetLeadTime(var ProdOrderLine: Record "Prod. Order Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalculateComponents(ProdOrderLine: Record "Prod. Order Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRecalculate(var ProdOrderLine: Record "Prod. Order Line"; CalcRouting: Boolean; CalcComponents: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterRecalculate(var ProdOrderLine: Record "Prod. Order Line"; CalcRouting: Boolean; CalcComponents: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure OnRecalculateOnBeforeCalculateRouting(var ProdOrderLine: Record "Prod. Order Line"; var IsHandled: Boolean)
     begin
     end;
 }

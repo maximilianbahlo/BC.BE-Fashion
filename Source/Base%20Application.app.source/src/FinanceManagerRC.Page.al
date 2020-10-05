@@ -221,7 +221,9 @@ page 8901 "Finance Manager Role Center"
                     action("Navigate")
                     {
                         ApplicationArea = Basic, Suite, FixedAssets, CostAccounting;
-                        Caption = 'Navigate';
+                        Caption = 'Find entries...';
+                        ShortCutKey = 'Shift+Ctrl+I';
+                        ToolTip = 'Find entries and documents that exist for the document number and posting date on the selected document. (Formerly this action was named Navigate.)';
                         RunObject = page "Navigate";
                     }
                     action("General Ledger Entries")
@@ -942,7 +944,7 @@ page 8901 "Finance Manager Role Center"
                 }
                 group("Group30")
                 {
-                    Caption = 'Collection';
+                    Caption = 'Reminder/Fin. Charge Memos';
                     action("Reminders")
                     {
                         ApplicationArea = Suite;
@@ -1777,7 +1779,7 @@ page 8901 "Finance Manager Role Center"
                 action("Phys. Invt. Counting Periods")
                 {
                     ApplicationArea = Warehouse, Basic, Suite;
-                    Caption = 'Physical Invtory Counting Periods';
+                    Caption = 'Physical Inventory Counting Periods';
                     RunObject = page "Phys. Invt. Counting Periods";
                 }
                 action("Application Worksheet")

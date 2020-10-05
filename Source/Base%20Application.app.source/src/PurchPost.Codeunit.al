@@ -39,6 +39,7 @@ codeunit 90 "Purch.-Post"
         BiggestLineNo: Integer;
         ICGenJnlLineNo: Integer;
         LineCount: Integer;
+        SavedHideProgressWindow: Boolean;
     begin
         OnBeforePostPurchaseDoc(Rec, PreviewMode, SuppressCommit, HideProgressWindow);
         if not GuiAllowed then
@@ -48,9 +49,11 @@ codeunit 90 "Purch.-Post"
 
         SavedPreviewMode := PreviewMode;
         SavedSuppressCommit := SuppressCommit;
+        SavedHideProgressWindow := HideProgressWindow;
         ClearAllVariables;
         PreviewMode := SavedPreviewMode;
         SuppressCommit := SavedSuppressCommit;
+        HideProgressWindow := SavedHideProgressWindow;
 
         GetGLSetup();
         GetCurrency("Currency Code");
@@ -176,6 +179,7 @@ codeunit 90 "Purch.-Post"
         CannotAssignInvoicedErr: Label 'You cannot assign item charges to the %1 %2 = %3,%4 = %5, %6 = %7, because it has been invoiced.', Comment = '%1 = Purchase Line, %2/%3 = Document Type, %4/%5 - Document No.,%6/%7 = Line No.';
         PurchSetup: Record "Purchases & Payables Setup";
         GLSetup: Record "General Ledger Setup";
+        [SecurityFiltering(SecurityFilter::Ignored)]
         GLEntry: Record "G/L Entry";
         TempPurchLineGlobal: Record "Purchase Line" temporary;
         JobPurchLine: Record "Purchase Line";
@@ -237,7 +241,7 @@ codeunit 90 "Purch.-Post"
         GenJnlLineExtDocNo: Code[35];
         SrcCode: Code[10];
         ItemLedgShptEntryNo: Integer;
-        GenJnlLineDocType: Integer;
+        GenJnlLineDocType: Enum "Gen. Journal Document Type";
         FALineNo: Integer;
         RoundingLineNo: Integer;
         DeferralLineNo: Integer;
@@ -294,6 +298,13 @@ codeunit 90 "Purch.-Post"
         HideProgressWindow: Boolean;
         OverReceiptApprovalErr: Label 'There are lines with over-receipt required for approval.';
         PostDocumentLinesMsg: Label 'Post document lines.';
+        PurchRcptHeaderConflictErr: Label 'Cannot post the purchase receipt because its ID, %1, is already assigned to a record. Update the number series and try again.', Comment = '%1 = Receiving No.';
+        ReturnShptHeaderConflictErr: Label 'Cannot post the return shipment because its ID, %1, is already assigned to a record. Update the number series and try again.', Comment = '%1 = Return Shipment No.';
+        PurchInvHeaderConflictErr: Label 'Cannot post the purchase invoice because its ID, %1, is already assigned to a record. Update the number series and try again.', Comment = '%1 = Posting No.';
+        PurchCrMemoHeaderConflictErr: Label 'Cannot post the purchase credit memo because its ID, %1, is already assigned to a record. Update the number series and try again.', Comment = '%1 = Posting No.';
+        PurchLinePostCategoryTok: Label 'Purchase Line Post', Locked = true;
+        SameIdFoundLbl: Label 'Same line id found.', Locked = true;
+        EmptyIdFoundLbl: Label 'Empty line id found.', Locked = true;
 
     local procedure GetZeroPurchLineRecID(PurchHeader: Record "Purchase Header"; var PurchLineRecID: RecordId)
     var
@@ -555,7 +566,9 @@ codeunit 90 "Purch.-Post"
     var
         PurchRcptLine: Record "Purch. Rcpt. Line";
         PurchInvLine: Record "Purch. Inv. Line";
+        SearchPurchInvLine: Record "Purch. Inv. Line";
         PurchCrMemoLine: Record "Purch. Cr. Memo Line";
+        SearchPurchCrMemoLine: Record "Purch. Cr. Memo Line";
         InvoicePostBuffer: Record "Invoice Post. Buffer";
         CostBaseAmount: Decimal;
         IsHandled: Boolean;
@@ -613,7 +626,7 @@ codeunit 90 "Purch.-Post"
                     PostItemChargeLine(PurchHeader, PurchLine);
             end;
 
-            if (Type >= Type::"G/L Account") and ("Qty. to Invoice" <> 0) then begin
+            if (Type <> Type::" ") and ("Qty. to Invoice" <> 0) then begin
                 AdjustPrepmtAmountLCY(PurchHeader, PurchLine);
                 FillInvoicePostBuffer(PurchHeader, PurchLine, PurchLineACY, TempInvoicePostBuffer, InvoicePostBuffer);
                 InsertPrepmtAdjInvPostingBuf(PurchHeader, PurchLine, TempInvoicePostBuffer, InvoicePostBuffer);
@@ -651,7 +664,19 @@ codeunit 90 "Purch.-Post"
                                 PurchInvLine."Order Line No." := PurchRcptLine."Order Line No.";
                             end;
                         OnBeforePurchInvLineInsert(PurchInvLine, PurchInvHeader, PurchLine, SuppressCommit);
-                        PurchInvLine.Insert(true);
+                        if not IsNullGuid(PurchLine.SystemId) then begin
+                            SearchPurchInvLine.SetRange(SystemId, PurchLine.SystemId);
+                            if SearchPurchInvLine.IsEmpty() then begin
+                                PurchInvLine.SystemId := PurchLine.SystemId;
+                                PurchInvLine.Insert(true, true);
+                            end else begin
+                                Session.LogMessage('0000DD4', SameIdFoundLbl, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', PurchLinePostCategoryTok);
+                                PurchInvLine.Insert(true);
+                            end;
+                        end else begin
+                            PurchInvLine.Insert(true);
+                            Session.LogMessage('0000DDA', EmptyIdFoundLbl, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', PurchLinePostCategoryTok);
+                        end;
                         OnAfterPurchInvLineInsert(
                             PurchInvLine, PurchInvHeader, PurchLine, ItemLedgShptEntryNo, WhseShip, WhseReceive, SuppressCommit);
                         CreatePostedDeferralScheduleFromPurchDoc(xPurchLine, PurchInvLine.GetDocumentType,
@@ -665,7 +690,19 @@ codeunit 90 "Purch.-Post"
                         PurchCrMemoLine."Order Line No." := "Line No.";
                     end;
                     OnBeforePurchCrMemoLineInsert(PurchCrMemoLine, PurchCrMemoHeader, PurchLine, SuppressCommit);
-                    PurchCrMemoLine.Insert(true);
+                    if not IsNullGuid(PurchLine.SystemId) then begin
+                        SearchPurchCrMemoLine.SetRange(SystemId, PurchLine.SystemId);
+                        if SearchPurchCrMemoLine.IsEmpty() then begin
+                            PurchCrMemoLine.SystemId := PurchLine.SystemId;
+                            PurchCrMemoLine.Insert(true, true);
+                        end else begin
+                            Session.LogMessage('0000DD5', SameIdFoundLbl, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', PurchLinePostCategoryTok);
+                            PurchCrMemoLine.Insert(true);
+                        end;
+                    end else begin
+                        PurchCrMemoLine.Insert(true);
+                        Session.LogMessage('0000DDB', EmptyIdFoundLbl, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', PurchLinePostCategoryTok);
+                    end;
                     OnAfterPurchCrMemoLineInsert(PurchCrMemoLine, PurchCrMemoHeader, PurchLine, SuppressCommit);
                     CreatePostedDeferralScheduleFromPurchDoc(xPurchLine, PurchCrMemoLine.GetDocumentType,
                       PurchCrMemoHeader."No.", PurchCrMemoLine."Line No.", PurchCrMemoHeader."Posting Date");
@@ -676,8 +713,13 @@ codeunit 90 "Purch.-Post"
     end;
 
     local procedure PostGLAndVendor(var PurchHeader: Record "Purchase Header"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary)
+    var
+        IsHandled: Boolean;
     begin
-        OnBeforePostGLAndVendor(PurchHeader, TempInvoicePostBuffer, PreviewMode, SuppressCommit, GenJnlPostLine);
+        IsHandled := false;
+        OnBeforePostGLAndVendor(PurchHeader, TempInvoicePostBuffer, PreviewMode, SuppressCommit, GenJnlPostLine, IsHandled);
+        if IsHandled then
+            exit;
 
         with PurchHeader do begin
             // Post purchase and VAT to G/L entries from buffer
@@ -760,19 +802,31 @@ codeunit 90 "Purch.-Post"
                         PurchLine."Qty. to Receive" - RemQtyToBeInvoiced,
                         PurchLine."Qty. to Receive (Base)" - RemQtyToBeInvoicedBase,
                         0, 0, 0, '', DummyTrackingSpecification);
-                if (PurchLine."Qty. to Receive" <> 0) and (PurchLine."Sales Order Line No." <> 0) then begin
-                    TempDropShptPostBuffer."Order No." := PurchLine."Sales Order No.";
-                    TempDropShptPostBuffer."Order Line No." := PurchLine."Sales Order Line No.";
-                    TempDropShptPostBuffer.Quantity := PurchLine."Qty. to Receive";
-                    TempDropShptPostBuffer."Quantity (Base)" := PurchLine."Qty. to Receive (Base)";
-                    TempDropShptPostBuffer."Item Shpt. Entry No." :=
-                      PostAssocItemJnlLine(PurchHeader, PurchLine, TempDropShptPostBuffer.Quantity, TempDropShptPostBuffer."Quantity (Base)");
-                    OnBeforeTempDropShptPostBufferInsert(TempDropShptPostBuffer, PurchLine);
-                    TempDropShptPostBuffer.Insert();
-                end;
+                ProcessAssocItemJnlLine(PurchHeader, PurchLine, TempDropShptPostBuffer);
             end;
 
             OnAfterPostItemLine(PurchLine, SuppressCommit, PurchHeader, RemQtyToBeInvoiced, RemQtyToBeInvoicedBase);
+        end;
+    end;
+
+    local procedure ProcessAssocItemJnlLine(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var TempDropShptPostBuffer: Record "Drop Shpt. Post. Buffer" temporary)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeProcessAssocItemJnlLine(PurchLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        if (PurchLine."Qty. to Receive" <> 0) and (PurchLine."Sales Order Line No." <> 0) then begin
+            TempDropShptPostBuffer."Order No." := PurchLine."Sales Order No.";
+            TempDropShptPostBuffer."Order Line No." := PurchLine."Sales Order Line No.";
+            TempDropShptPostBuffer.Quantity := PurchLine."Qty. to Receive";
+            TempDropShptPostBuffer."Quantity (Base)" := PurchLine."Qty. to Receive (Base)";
+            TempDropShptPostBuffer."Item Shpt. Entry No." :=
+              PostAssocItemJnlLine(PurchHeader, PurchLine, TempDropShptPostBuffer.Quantity, TempDropShptPostBuffer."Quantity (Base)");
+            OnBeforeTempDropShptPostBufferInsert(TempDropShptPostBuffer, PurchLine);
+            TempDropShptPostBuffer.Insert();
         end;
     end;
 
@@ -878,9 +932,12 @@ codeunit 90 "Purch.-Post"
             RemDiscAmt := 0;
         end;
 
+        IsHandled := false;
         OnBeforePostItemJnlLine(
           PurchHeader, PurchLine, QtyToBeReceived, QtyToBeReceivedBase, QtyToBeInvoiced, QtyToBeInvoicedBase,
-          ItemLedgShptEntryNo, ItemChargeNo, TrackingSpecification, SuppressCommit);
+          ItemLedgShptEntryNo, ItemChargeNo, TrackingSpecification, SuppressCommit, IsHandled);
+        if IsHandled then
+            exit;
 
         with ItemJnlLine do begin
             Init;
@@ -1001,6 +1058,7 @@ codeunit 90 "Purch.-Post"
                       TempHandlingSpecification, "Item Shpt. Entry No.");
 
             if PostWhseJnlLine then begin
+                OnPostItemJnlLineOnBeforePostWhseJnlLine(TempHandlingSpecification, TempWhseJnlLine, ItemJnlLine);
                 PostItemJnlLineWhseLine(TempWhseJnlLine, TempWhseTrackingSpecification, PurchLine, PostJobConsumptionBeforePurch);
                 OnAfterPostWhseJnlLine(PurchLine, ItemLedgShptEntryNo, WhseShip, WhseReceive, SuppressCommit);
             end;
@@ -1633,6 +1691,7 @@ codeunit 90 "Purch.-Post"
         ItemEntryRelation: Record "Item Entry Relation";
         SalesOrderHeader: Record "Sales Header";
         SalesOrderLine: Record "Sales Line";
+        IsHandled: Boolean;
     begin
         SalesOrderHeader.Get(
           SalesOrderHeader."Document Type"::Order, PurchLine."Sales Order No.");
@@ -1641,7 +1700,9 @@ codeunit 90 "Purch.-Post"
 
         InitAssocItemJnlLine(ItemJnlLine, SalesOrderHeader, SalesOrderLine, PurchHeader, QtyToBeShipped, QtyToBeShippedBase);
 
-        if SalesOrderLine."Job Contract Entry No." = 0 then begin
+        IsHandled := false;
+        OnPostAssocItemJnlLineOnBeforePost(ItemJnlLine, SalesOrderLine, IsHandled);
+        if (SalesOrderLine."Job Contract Entry No." = 0) or IsHandled then begin
             TransferReservToItemJnlLine(SalesOrderLine, ItemJnlLine, PurchLine, QtyToBeShippedBase, true);
             OnBeforePostAssocItemJnlLine(ItemJnlLine, SalesOrderLine, SuppressCommit, PurchLine);
             RunItemJnlPostLine(ItemJnlLine);
@@ -1726,7 +1787,7 @@ codeunit 90 "Purch.-Post"
         PurchaseHeaderCopy: Record "Purchase Header";
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         LinesWereModified: Boolean;
-        PrevStatus: Option;
+        PrevStatus: Enum "Purchase Document Status";
         IsHandled: Boolean;
     begin
         with PurchHeader do begin
@@ -1775,7 +1836,7 @@ codeunit 90 "Purch.-Post"
             case Type of
                 Type::Item:
                     DummyTrackingSpecification.CheckItemTrackingQuantity(
-                      DATABASE::"Purchase Line", "Document Type", "Document No.", "Line No.",
+                      DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.",
                       "Qty. to Receive (Base)", "Qty. to Invoice (Base)", PurchHeader.Receive, PurchHeader.Invoice);
                 Type::"Charge (Item)":
                     TestPurchLineItemCharge(PurchLine);
@@ -1806,6 +1867,9 @@ codeunit 90 "Purch.-Post"
                         TestField("Qty. to Invoice", Quantity);
                     end;
             end;
+
+            if "Blanket Order No." <> '' then
+                TestField("Blanket Order Line No.");
         end;
 
         OnAfterTestPurchLine(PurchHeader, PurchLine, WhseReceive, WhseShip);
@@ -1845,6 +1909,8 @@ codeunit 90 "Purch.-Post"
         FixedAsset: Record "Fixed Asset";
         DeprBook: Record "Depreciation Book";
         FASetup: Record "FA Setup";
+        FADepreciationBook: Record "FA Depreciation Book";
+        FACheckConsistency: Codeunit "FA Check Consistency";
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -1859,6 +1925,8 @@ codeunit 90 "Purch.-Post"
             FixedAsset.Get("No.");
             FixedAsset.TestField("Budgeted Asset", false);
             DeprBook.Get("Depreciation Book Code");
+            if FADepreciationBook.Get("No.", "Depreciation Book Code") then
+                FACheckConsistency.CheckDisposalDate(FADepreciationBook, FixedAsset);
             if "Budgeted FA No." <> '' then begin
                 FixedAsset.Get("Budgeted FA No.");
                 FixedAsset.TestField("Budgeted Asset", true);
@@ -2020,6 +2088,8 @@ codeunit 90 "Purch.-Post"
     var
         NoSeriesMgt: Codeunit NoSeriesManagement;
         IsHandled: Boolean;
+        TelemetryCustomDimensions: Dictionary of [Text, Text];
+        PreviewTokenFoundLbl: Label 'Preview token %1 found on fields.', Locked = true;
     begin
         IsHandled := false;
         OnBeforeUpdatePostingNos(PurchHeader, NoSeriesMgt, ModifyHeader, SuppressCommit, IsHandled);
@@ -2027,14 +2097,40 @@ codeunit 90 "Purch.-Post"
             exit;
 
         with PurchHeader do begin
+            if ("Receiving No." = PostingPreviewNoTok) or ("Return Shipment No." = PostingPreviewNoTok) or ("Posting No." = PostingPreviewNoTok) then begin
+                TelemetryCustomDimensions.Add(FieldCaption("No."), "No.");
+                TelemetryCustomDimensions.Add(FieldCaption("Document Type"), Format("Document Type"));
+
+                if "Receiving No." = PostingPreviewNoTok then begin
+                    TelemetryCustomDimensions.Add(FieldCaption("Receiving No."), "Receiving No.");
+                    "Receiving No." := '';
+                end;
+                if "Return Shipment No." = PostingPreviewNoTok then begin
+                    TelemetryCustomDimensions.Add(FieldCaption("Return Shipment No."), "Return Shipment No.");
+                    "Return Shipment No." := '';
+                end;
+                if "Posting No." = PostingPreviewNoTok then begin
+                    TelemetryCustomDimensions.Add(FieldCaption("Posting No."), "Posting No.");
+                    "Posting No." := '';
+                end;
+
+                Session.LogMessage('0000CUW', StrSubstNo(PreviewTokenFoundLbl, PostingPreviewNoTok), Verbosity::Error, DataClassification::SystemMetadata, TelemetryScope::All, TelemetryCustomDimensions);
+            end;
+
             if Receive and ("Receiving No." = '') then
                 if ("Document Type" = "Document Type"::Order) or
                    (("Document Type" = "Document Type"::Invoice) and PurchSetup."Receipt on Invoice")
                 then
                     if not PreviewMode then begin
+                        ResetPostingNoSeriesFromSetup("Receiving No. Series", PurchSetup."Posted Receipt Nos.");
                         TestField("Receiving No. Series");
                         "Receiving No." := NoSeriesMgt.GetNextNo("Receiving No. Series", "Posting Date", true);
                         ModifyHeader := true;
+
+                        // Check for posting conflicts.
+                        if PurchRcptHeader.Get("Receiving No.") then
+                            Error(PurchRcptHeaderConflictErr, "Receiving No.");
+
                     end else
                         "Receiving No." := PostingPreviewNoTok;
 
@@ -2043,17 +2139,28 @@ codeunit 90 "Purch.-Post"
                    (("Document Type" = "Document Type"::"Credit Memo") and PurchSetup."Return Shipment on Credit Memo")
                 then
                     if not PreviewMode then begin
+                        ResetPostingNoSeriesFromSetup("Return Shipment No. Series", PurchSetup."Posted Return Shpt. Nos.");
                         TestField("Return Shipment No. Series");
                         "Return Shipment No." := NoSeriesMgt.GetNextNo("Return Shipment No. Series", "Posting Date", true);
                         ModifyHeader := true;
+
+                        // Check for posting conflicts.
+                        if ReturnShptHeader.Get("Return Shipment No.") then
+                            Error(ReturnShptHeaderConflictErr, "Return Shipment No.");
+
                     end else
                         "Return Shipment No." := PostingPreviewNoTok;
 
             if Invoice and ("Posting No." = '') then begin
                 if ("No. Series" <> '') or
                    ("Document Type" in ["Document Type"::Order, "Document Type"::"Return Order"])
-                then
+                then begin
+                    if "Document Type" in ["Document Type"::"Return Order"] then
+                        ResetPostingNoSeriesFromSetup("Posting No. Series", PurchSetup."Posted Credit Memo Nos.")
+                    else
+                        ResetPostingNoSeriesFromSetup("Posting No. Series", PurchSetup."Posted Invoice Nos.");
                     TestField("Posting No. Series");
+                end;
                 if ("No. Series" <> "Posting No. Series") or
                    ("Document Type" in ["Document Type"::Order, "Document Type"::"Return Order"])
                 then begin
@@ -2063,10 +2170,25 @@ codeunit 90 "Purch.-Post"
                     end else
                         "Posting No." := PostingPreviewNoTok;
                 end;
+
+                // Check for posting conflicts.
+                if not PreviewMode then
+                    if "Document Type" in ["Document Type"::Order, "Document Type"::Invoice] then begin
+                        if PurchInvHeader.Get("Posting No.") then
+                            Error(PurchInvHeaderConflictErr, "Posting No.");
+                    end else
+                        if PurchCrMemoHeader.Get("Posting No.") then
+                            Error(PurchCrMemoHeaderConflictErr, "Posting No.");
             end;
         end;
 
         OnAfterUpdatePostingNos(PurchHeader, NoSeriesMgt, SuppressCommit);
+    end;
+
+    local procedure ResetPostingNoSeriesFromSetup(var PostingNoSeries: Code[20]; SetupNoSeries: Code[20])
+    begin
+        if (PostingNoSeries = '') and (SetupNoSeries <> '') then
+            PostingNoSeries := SetupNoSeries;
     end;
 
     local procedure UpdatePurchLineBeforePost(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line")
@@ -2148,13 +2270,8 @@ codeunit 90 "Purch.-Post"
                 repeat
                     if TempPurchLine."Deferral Code" <> '' then
                         DeferralUtilities.RemoveOrSetDeferralSchedule(
-                          '', DeferralUtilities.GetPurchDeferralDocType, '', '',
-                          TempPurchLine."Document Type",
-                          TempPurchLine."Document No.",
-                          TempPurchLine."Line No.", 0, 0D,
-                          TempPurchLine.Description,
-                          '',
-                          true);
+                            '', "Deferral Document Type"::Purchase.AsInteger(), '', '', TempPurchLine."Document Type".AsInteger(),
+                            TempPurchLine."Document No.", TempPurchLine."Line No.", 0, 0D, TempPurchLine.Description, '', true);
                     if TempPurchLine.HasLinks then
                         TempPurchLine.DeleteLinks;
                 until TempPurchLine.Next() = 0;
@@ -2165,8 +2282,8 @@ codeunit 90 "Purch.-Post"
             PurchLine.DeleteAll();
 
             DeleteItemChargeAssgnt(PurchHeader);
-            PurchCommentLine.DeleteComments("Document Type", "No.");
-            WarehouseRequest.DeleteRequest(DATABASE::"Purchase Line", "Document Type", "No.");
+            PurchCommentLine.DeleteComments("Document Type".AsInteger(), "No.");
+            WarehouseRequest.DeleteRequest(DATABASE::"Purchase Line", "Document Type".AsInteger(), "No.");
         end;
 
         OnAfterDeleteAfterPosting(PurchHeader, PurchInvHeader, PurchCrMemoHeader, SuppressCommit);
@@ -2190,7 +2307,7 @@ codeunit 90 "Purch.-Post"
                 UpdateAssocOrder(TempDropShptPostBuffer);
                 UpdateWhseDocuments;
                 WhsePurchRelease.Release(PurchHeader);
-                UpdateItemChargeAssgnt;
+                UpdateItemChargeAssgnt();
             end else begin
                 case "Document Type" of
                     "Document Type"::Invoice:
@@ -2322,6 +2439,7 @@ codeunit 90 "Purch.-Post"
                     InvoicePostBuffer.UpdateVATBase(TotalVATBase, TotalVATBaseACY);
                     UpdateInvoicePostBuffer(TempInvoicePostBuffer, InvoicePostBuffer);
                 end;
+                OnFillInvoicePostingBufferOnAfterSetLineDiscAccount(PurchLine, GenPostingSetup, InvoicePostBuffer, TempInvoicePostBuffer);
             end;
         end;
 
@@ -2979,7 +3097,7 @@ codeunit 90 "Purch.-Post"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeUpdatePurchaseHeader(VendorLedgerEntry, PurchInvHeader, PurchCrMemoHeader, GenJnlLineDocType, IsHandled);
+        OnBeforeUpdatePurchaseHeader(VendorLedgerEntry, PurchInvHeader, PurchCrMemoHeader, GenJnlLineDocType.AsInteger(), IsHandled);
         if IsHandled then
             exit;
 
@@ -2998,10 +3116,10 @@ codeunit 90 "Purch.-Post"
                 end;
         end;
 
-        OnAfterUpdatePurchaseHeader(VendorLedgerEntry, PurchInvHeader, PurchCrMemoHeader, GenJnlLineDocType);
+        OnAfterUpdatePurchaseHeader(VendorLedgerEntry, PurchInvHeader, PurchCrMemoHeader, GenJnlLineDocType.AsInteger());
     end;
 
-    local procedure PostVendorEntry(var PurchHeader: Record "Purchase Header"; TotalPurchLine2: Record "Purchase Line"; TotalPurchLineLCY2: Record "Purchase Line"; DocType: Option; DocNo: Code[20]; ExtDocNo: Code[35]; SourceCode: Code[10])
+    local procedure PostVendorEntry(var PurchHeader: Record "Purchase Header"; TotalPurchLine2: Record "Purchase Line"; TotalPurchLineLCY2: Record "Purchase Line"; DocType: Enum "Gen. Journal Document Type"; DocNo: Code[20]; ExtDocNo: Code[35]; SourceCode: Code[10])
     var
         GenJnlLine: Record "Gen. Journal Line";
     begin
@@ -3033,7 +3151,7 @@ codeunit 90 "Purch.-Post"
         end;
     end;
 
-    local procedure PostBalancingEntry(PurchHeader: Record "Purchase Header"; TotalPurchLine2: Record "Purchase Line"; TotalPurchLineLCY2: Record "Purchase Line"; DocType: Option; DocNo: Code[20]; ExtDocNo: Code[35]; SourceCode: Code[10])
+    local procedure PostBalancingEntry(PurchHeader: Record "Purchase Header"; TotalPurchLine2: Record "Purchase Line"; TotalPurchLineLCY2: Record "Purchase Line"; DocType: Enum "Gen. Journal Document Type"; DocNo: Code[20]; ExtDocNo: Code[35]; SourceCode: Code[10])
     var
         GenJnlLine: Record "Gen. Journal Line";
         VendLedgEntry: Record "Vendor Ledger Entry";
@@ -3046,7 +3164,7 @@ codeunit 90 "Purch.-Post"
               PurchHeader."Shortcut Dimension 1 Code", PurchHeader."Shortcut Dimension 2 Code",
               PurchHeader."Dimension Set ID", PurchHeader."Reason Code");
 
-            CopyDocumentFields(0, DocNo, ExtDocNo, SourceCode, '');
+            CopyDocumentFields("Gen. Journal Document Type"::" ", DocNo, ExtDocNo, SourceCode, '');
             "Account Type" := "Account Type"::Vendor;
             "Account No." := PurchHeader."Pay-to Vendor No.";
             CopyFromPurchHeader(PurchHeader);
@@ -3076,7 +3194,7 @@ codeunit 90 "Purch.-Post"
         end;
     end;
 
-    local procedure SetApplyToDocNo(PurchHeader: Record "Purchase Header"; var GenJnlLine: Record "Gen. Journal Line"; DocType: Option; DocNo: Code[20])
+    local procedure SetApplyToDocNo(PurchHeader: Record "Purchase Header"; var GenJnlLine: Record "Gen. Journal Line"; DocType: Enum "Gen. Journal Document Type"; DocNo: Code[20])
     begin
         with GenJnlLine do begin
             if PurchHeader."Bal. Account Type" = PurchHeader."Bal. Account Type"::"Bank Account" then
@@ -3089,7 +3207,7 @@ codeunit 90 "Purch.-Post"
         OnAfterSetApplyToDocNo(GenJnlLine, PurchHeader);
     end;
 
-    local procedure FindVendorLedgerEntry(DocType: Option; DocNo: Code[20]; var VendorLedgerEntry: Record "Vendor Ledger Entry")
+    local procedure FindVendorLedgerEntry(DocType: Enum "Gen. Journal Document Type"; DocNo: Code[20]; var VendorLedgerEntry: Record "Vendor Ledger Entry")
     begin
         VendorLedgerEntry.SetRange("Document Type", DocType);
         VendorLedgerEntry.SetRange("Document No.", DocNo);
@@ -3250,7 +3368,7 @@ codeunit 90 "Purch.-Post"
         end;
     end;
 
-    local procedure UpdatePurchChargeAssgntLines(PurchOrderLine: Record "Purchase Line"; ApplToDocType: Option; ApplToDocNo: Code[20]; ApplToDocLineNo: Integer; QtytoAssign: Decimal)
+    local procedure UpdatePurchChargeAssgntLines(PurchOrderLine: Record "Purchase Line"; ApplToDocType: Enum "Purchase Applies-to Document Type"; ApplToDocNo: Code[20]; ApplToDocLineNo: Integer; QtytoAssign: Decimal)
     var
         ItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)";
         TempItemChargeAssgntPurch2: Record "Item Charge Assignment (Purch)";
@@ -3299,16 +3417,12 @@ codeunit 90 "Purch.-Post"
                       (TotalToAssign = PurchOrderLine.Quantity);
 
             InsertAssocOrderCharge(
-              PurchOrderLine,
-              ApplToDocType,
-              ApplToDocNo,
-              ApplToDocLineNo,
-              LastLineNo,
+              PurchOrderLine, ApplToDocType, ApplToDocNo, ApplToDocLineNo, LastLineNo,
               TempItemChargeAssgntPurch."Applies-to Doc. Line Amount");
         end;
     end;
 
-    local procedure InsertAssocOrderCharge(PurchOrderLine: Record "Purchase Line"; ApplToDocType: Option; ApplToDocNo: Code[20]; ApplToDocLineNo: Integer; LastLineNo: Integer; ApplToDocLineAmt: Decimal)
+    local procedure InsertAssocOrderCharge(PurchOrderLine: Record "Purchase Line"; ApplToDocType: Enum "Purchase Applies-to Document Type"; ApplToDocNo: Code[20]; ApplToDocLineNo: Integer; LastLineNo: Integer; ApplToDocLineAmt: Decimal)
     var
         NewItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)";
     begin
@@ -3643,7 +3757,7 @@ codeunit 90 "Purch.-Post"
                                     ShowError := true
                                 else
                                     if WhseValidateSourceLine.WhseLinesExist(
-                                         DATABASE::"Purchase Line", "Document Type", "Document No.", "Line No.", 0, Quantity)
+                                         DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, Quantity)
                                     then
                                         ShowError := true;
                             end;
@@ -3655,7 +3769,7 @@ codeunit 90 "Purch.-Post"
                                     ShowError := true
                                 else
                                     if WhseValidateSourceLine.WhseLinesExist(
-                                         DATABASE::"Purchase Line", "Document Type", "Document No.", "Line No.", 0, Quantity)
+                                         DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0, Quantity)
                                     then
                                         ShowError := true;
                             end;
@@ -3682,8 +3796,8 @@ codeunit 90 "Purch.-Post"
             WMSMgt.CheckAdjmtBin(Location, ItemJnlLine.Quantity, true);
             WMSMgt.CreateWhseJnlLine(ItemJnlLine, 0, TempWhseJnlLine, false);
             TempWhseJnlLine."Source Type" := DATABASE::"Purchase Line";
-            TempWhseJnlLine."Source Subtype" := "Document Type";
-            TempWhseJnlLine."Source Document" := WhseMgt.GetSourceDocument(TempWhseJnlLine."Source Type", TempWhseJnlLine."Source Subtype");
+            TempWhseJnlLine."Source Subtype" := "Document Type".AsInteger();
+            TempWhseJnlLine."Source Document" := WhseMgt.GetWhseJnlSourceDocument(TempWhseJnlLine."Source Type", TempWhseJnlLine."Source Subtype");
             TempWhseJnlLine."Source No." := "Document No.";
             TempWhseJnlLine."Source Line No." := "Line No.";
             TempWhseJnlLine."Source Code" := SrcCode;
@@ -3703,6 +3817,11 @@ codeunit 90 "Purch.-Post"
             end;
             TempWhseJnlLine."Reference No." := ItemJnlLine."Document No.";
         end;
+    end;
+
+    procedure WhseHandlingRequiredExternal(PurchaseLine: Record "Purchase Line"): Boolean
+    begin
+        exit(WhseHandlingRequired(PurchaseLine));
     end;
 
     local procedure WhseHandlingRequired(PurchLine: Record "Purchase Line") Required: Boolean
@@ -3817,7 +3936,7 @@ codeunit 90 "Purch.-Post"
 
             if FindSet then begin
                 ReservationEntry."Source Type" := DATABASE::"Purchase Line";
-                ReservationEntry."Source Subtype" := PurchHeader."Document Type";
+                ReservationEntry."Source Subtype" := PurchHeader."Document Type".AsInteger();
                 SignFactor := CreateReservEntry.SignFactor(ReservationEntry);
                 repeat
                     // Only Item where no SerialNo or LotNo is required
@@ -3826,7 +3945,7 @@ codeunit 90 "Purch.-Post"
                         Inbound := (Quantity * SignFactor) > 0;
                         ItemTrackingCode.Code := Item."Item Tracking Code";
                         ItemTrackingManagement.GetItemTrackingSetup(
-                            ItemTrackingCode, ItemJnlLine."Entry Type"::Purchase, Inbound, ItemTrackingSetup);
+                            ItemTrackingCode, ItemJnlLine."Entry Type"::Purchase.AsInteger(), Inbound, ItemTrackingSetup);
                         CheckPurchLine := not ItemTrackingSetup.TrackingRequired();
                         if CheckPurchLine then
                             CheckPurchLine := CheckTrackingExists(TempItemPurchLine);
@@ -3857,14 +3976,14 @@ codeunit 90 "Purch.-Post"
     begin
         exit(
           ItemTrackingMgt.ItemTrackingExistsOnDocumentLine(
-            DATABASE::"Purchase Line", PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No."));
+            DATABASE::"Purchase Line", PurchLine."Document Type".AsInteger(), PurchLine."Document No.", PurchLine."Line No."));
     end;
 
     local procedure GetTrackingQuantities(PurchLine: Record "Purchase Line"): Decimal
     begin
         exit(
           ItemTrackingMgt.CalcQtyToHandleForTrackedQtyOnDocumentLine(
-            DATABASE::"Purchase Line", PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No."));
+            DATABASE::"Purchase Line", PurchLine."Document Type".AsInteger(), PurchLine."Document No.", PurchLine."Line No."));
     end;
 
     local procedure SaveInvoiceSpecification(var TempInvoicingSpecification: Record "Tracking Specification" temporary)
@@ -3883,6 +4002,7 @@ codeunit 90 "Purch.-Post"
                     TempTrackingSpecification."Qty. to Invoice" += TempInvoicingSpecification."Qty. to Invoice";
                     TempTrackingSpecification.Modify();
                 end;
+                OnSaveInvoiceSpecificationOnAfterUpdateTempTrackingSpecification(TempTrackingSpecification, TempInvoicingSpecification);
             until TempInvoicingSpecification.Next() = 0;
             TempInvoicingSpecification.DeleteAll();
         end;
@@ -3992,7 +4112,7 @@ codeunit 90 "Purch.-Post"
             repeat
                 TempWhseSplitSpecification := TempHandlingSpecification;
                 TempWhseSplitSpecification."Source Type" := DATABASE::"Purchase Line";
-                TempWhseSplitSpecification."Source Subtype" := PurchLine3."Document Type";
+                TempWhseSplitSpecification."Source Subtype" := PurchLine3."Document Type".AsInteger();
                 TempWhseSplitSpecification."Source ID" := PurchLine3."Document No.";
                 TempWhseSplitSpecification."Source Ref. No." := PurchLine3."Line No.";
                 TempWhseSplitSpecification.Insert();
@@ -4018,7 +4138,7 @@ codeunit 90 "Purch.-Post"
             ReserveSalesLine.SetApplySpecificItemTracking(true);
             TempTrackingSpecification.Reset();
             TempTrackingSpecification.SetSourceFilter(
-              DATABASE::"Purchase Line", PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.", false);
+              DATABASE::"Purchase Line", PurchLine."Document Type".AsInteger(), PurchLine."Document No.", PurchLine."Line No.", false);
             TempTrackingSpecification.SetSourceFilter('', 0);
             if TempTrackingSpecification.IsEmpty then
                 ReserveSalesLine.TransferSalesLineToItemJnlLine(
@@ -4156,6 +4276,7 @@ codeunit 90 "Purch.-Post"
                             TempPrepmtPurchLine."Document No." := PurchHeader."No.";
                             TempPrepmtPurchLine."Line No." := 0;
                             TempPrepmtPurchLine."System-Created Entry" := true;
+                            OnCreatePrepmtLinesOnAfterInitTempPrepmtPurchLineFromPurchHeader(TempPrepmtPurchLine);
                             if CompleteFunctionality then
                                 TempPrepmtPurchLine.Validate(Type, TempPrepmtPurchLine.Type::"G/L Account")
                             else
@@ -4387,6 +4508,7 @@ codeunit 90 "Purch.-Post"
             "Prepmt. Amt. Inv." := PurchOrderLine."Prepmt. Amt. Inv.";
             "Line Discount Amount" := PurchOrderLine."Line Discount Amount";
         end;
+        OnAfterGetLineDataFromOrder(PurchLine, PurchOrderLine);
     end;
 
     local procedure CalcPrepmtRoundingAmounts(var PrepmtPurchLineBuf: Record "Purchase Line"; PurchLine: Record "Purchase Line"; DeductionFactor: Decimal; var TotalRoundingAmount: array[2] of Decimal)
@@ -4425,10 +4547,10 @@ codeunit 90 "Purch.-Post"
               GetAmountRoundingPrecisionInLCY("Document Type", "Document No.", "Currency Code");
 
             if (Abs(TotalRoundingAmount[1]) <= AmountRoundingPrecision) and
-               (Abs(TotalRoundingAmount[2]) <= AmountRoundingPrecision)
+               (Abs(TotalRoundingAmount[2]) <= AmountRoundingPrecision) and
+               ("Prepayment %" = 100)
             then begin
-                if "Prepayment %" = 100 then
-                    Prepmt100PctVATRoundingAmt := TotalRoundingAmount[1];
+                Prepmt100PctVATRoundingAmt := TotalRoundingAmount[1];
                 TotalRoundingAmount[1] := 0;
             end;
             "Prepmt. Amount Inv. (LCY)" := -TotalRoundingAmount[1];
@@ -4541,7 +4663,7 @@ codeunit 90 "Purch.-Post"
         with TempPrepmtDeductLCYPurchLine do
             if PurchLine."Prepayment %" = 100 then
                 if Get(PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.") then
-                    exit("Prepmt Amt to Deduct" + "Inv. Discount Amount" - "Line Amount");
+                    exit("Prepmt Amt to Deduct" + "Inv. Disc. Amount to Invoice" - "Line Amount");
         exit(0);
     end;
 
@@ -4837,7 +4959,7 @@ codeunit 90 "Purch.-Post"
                     Quantity := -Quantity;
                     "Qty. to Handle (Base)" := -"Qty. to Handle (Base)";
                     "Qty. to Invoice (Base)" := -"Qty. to Invoice (Base)";
-                    "Source Subtype" := ItemJournalLine."Entry Type";
+                    "Source Subtype" := ItemJournalLine."Entry Type".AsInteger();
                     "Source Ref. No." := ItemJournalLine."Line No.";
 
                     if not (ItemJournalLine.IsPurchaseReturn or IsNonInventoriableItem) then begin
@@ -4972,26 +5094,26 @@ codeunit 90 "Purch.-Post"
         if PostJobConsumptionBeforePurch or (JobNo = '') or PositiveWhseEntrycreated then
             exit(false);
 
-        with TempWhseJnlLine do begin
-            "Entry Type" := "Entry Type"::"Negative Adjmt.";
-            Quantity := -Quantity;
-            "Qty. (Base)" := -"Qty. (Base)";
-            "From Bin Code" := "To Bin Code";
-            "To Bin Code" := '';
-        end;
+        TempWhseJnlLine."Entry Type" := TempWhseJnlLine."Entry Type"::"Negative Adjmt.";
+        TempWhseJnlLine.Quantity := -TempWhseJnlLine.Quantity;
+        TempWhseJnlLine."Qty. (Base)" := -TempWhseJnlLine."Qty. (Base)";
+        TempWhseJnlLine."From Bin Code" := TempWhseJnlLine."To Bin Code";
+        TempWhseJnlLine."To Bin Code" := '';
+
+        OnAfterRevertWarehouseEntry(TempWhseJnlLine);
         exit(true);
     end;
 
     local procedure CreatePositiveEntry(WhseJnlLine: Record "Warehouse Journal Line"; JobNo: Code[20]; PostJobConsumptionBeforePurch: Boolean)
     begin
         if PostJobConsumptionBeforePurch or (JobNo <> '') then begin
-            with WhseJnlLine do begin
-                Quantity := -Quantity;
-                "Qty. (Base)" := -"Qty. (Base)";
-                "Qty. (Absolute)" := -"Qty. (Absolute)";
-                "To Bin Code" := "From Bin Code";
-                "From Bin Code" := '';
-            end;
+            WhseJnlLine.Quantity := -WhseJnlLine.Quantity;
+            WhseJnlLine."Qty. (Base)" := -WhseJnlLine."Qty. (Base)";
+            WhseJnlLine."Qty. (Absolute)" := -WhseJnlLine."Qty. (Absolute)";
+            WhseJnlLine."To Bin Code" := WhseJnlLine."From Bin Code";
+            WhseJnlLine."From Bin Code" := '';
+
+            OnCreatePositiveOnBeforeWhseJnlPostLine(WhseJnlLine);
             WhseJnlPostLine.Run(WhseJnlLine);
             PositiveWhseEntrycreated := true;
         end;
@@ -5080,9 +5202,12 @@ codeunit 90 "Purch.-Post"
     var
         ItemUnitOfMeasure: Record "Item Unit of Measure";
     begin
+        // Skip UoM validation for partially received documents and lines fetch through "Get Receipts Lines"
+        if (PurchLine.Type = PurchLine.Type::Item) and (PurchLine."No." <> '') and (PurchLine."Qty. Received (Base)" = 0) and (PurchLine."Receipt No." = '') then
+            PurchLine.TestField("Unit of Measure Code");
+
         if PurchLine."Qty. per Unit of Measure" = 0 then
             if (PurchLine.Type = PurchLine.Type::Item) and
-               (PurchLine."Unit of Measure Code" <> '') and
                ItemUnitOfMeasure.Get(PurchLine."No.", PurchLine."Unit of Measure Code")
             then
                 PurchLine."Qty. per Unit of Measure" := ItemUnitOfMeasure."Qty. per Unit of Measure"
@@ -5346,7 +5471,7 @@ codeunit 90 "Purch.-Post"
 
                 if PurchSetup."Copy Comments Order to Receipt" then begin
                     PurchCommentLine.CopyComments(
-                      "Document Type", PurchCommentLine."Document Type"::Receipt, "No.", PurchRcptHeader."No.");
+                      "Document Type".AsInteger(), PurchCommentLine."Document Type"::Receipt.AsInteger(), "No.", PurchRcptHeader."No.");
                     RecordLinkManagement.CopyLinks(PurchHeader, PurchRcptHeader);
                 end;
             end;
@@ -5381,10 +5506,12 @@ codeunit 90 "Purch.-Post"
         PurchRcptLine."Qty. Invoiced (Base)" := RemQtyToBeInvoicedBase;
         PurchRcptLine."Qty. Rcd. Not Invoiced" := PurchRcptLine.Quantity - PurchRcptLine."Quantity Invoiced";
 
+        OnInsertReceiptLineOnAfterInitPurchRcptLine(PurchRcptLine, PurchLine, ItemLedgShptEntryNo);
+
         if (PurchLine.Type = PurchLine.Type::Item) and (PurchLine."Qty. to Receive" <> 0) then begin
             if WhseReceive then
                 if WhseRcptLine.GetWhseRcptLine(
-                     WhseRcptHeader."No.", DATABASE::"Purchase Line", PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
+                     WhseRcptHeader."No.", DATABASE::"Purchase Line", PurchLine."Document Type".AsInteger(), PurchLine."Document No.", PurchLine."Line No.")
                 then begin
                     WhseRcptLine.TestField("Qty. to Receive", PurchRcptLine.Quantity);
                     SaveTempWhseSplitSpec(PurchLine);
@@ -5394,7 +5521,7 @@ codeunit 90 "Purch.-Post"
 
             if WhseShip then
                 if WhseShptLine.GetWhseShptLine(
-                     WhseShptHeader."No.", DATABASE::"Purchase Line", PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
+                     WhseShptHeader."No.", DATABASE::"Purchase Line", PurchLine."Document Type".AsInteger(), PurchLine."Document No.", PurchLine."Line No.")
                 then begin
                     WhseShptLine.TestField("Qty. to Ship", -PurchRcptLine.Quantity);
                     SaveTempWhseSplitSpec(PurchLine);
@@ -5435,7 +5562,7 @@ codeunit 90 "Purch.-Post"
 
             if PurchSetup."Copy Cmts Ret.Ord. to Ret.Shpt" then begin
                 PurchCommentLine.CopyComments(
-                  "Document Type", PurchCommentLine."Document Type"::"Posted Return Shipment", "No.", ReturnShptHeader."No.");
+                  "Document Type".AsInteger(), PurchCommentLine."Document Type"::"Posted Return Shipment".AsInteger(), "No.", ReturnShptHeader."No.");
                 RecordLinkManagement.CopyLinks(PurchHeader, ReturnShptHeader);
             end;
             if WhseShip then begin
@@ -5471,7 +5598,7 @@ codeunit 90 "Purch.-Post"
         if (PurchLine.Type = PurchLine.Type::Item) and (PurchLine."Return Qty. to Ship" <> 0) then begin
             if WhseShip then
                 if WhseShptLine.GetWhseShptLine(
-                     WhseShptHeader."No.", DATABASE::"Purchase Line", PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
+                     WhseShptHeader."No.", DATABASE::"Purchase Line", PurchLine."Document Type".AsInteger(), PurchLine."Document No.", PurchLine."Line No.")
                 then begin
                     WhseShptLine.TestField("Qty. to Ship", ReturnShptLine.Quantity);
                     SaveTempWhseSplitSpec(PurchLine);
@@ -5480,7 +5607,7 @@ codeunit 90 "Purch.-Post"
                 end;
             if WhseReceive then
                 if WhseRcptLine.GetWhseRcptLine(
-                     WhseRcptHeader."No.", DATABASE::"Purchase Line", PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
+                     WhseRcptHeader."No.", DATABASE::"Purchase Line", PurchLine."Document Type".AsInteger(), PurchLine."Document No.", PurchLine."Line No.")
                 then begin
                     WhseRcptLine.TestField("Qty. to Receive", -ReturnShptLine.Quantity);
                     SaveTempWhseSplitSpec(PurchLine);
@@ -5536,7 +5663,7 @@ codeunit 90 "Purch.-Post"
             ApprovalsMgmt.PostApprovalEntries(RecordId, PurchInvHeader.RecordId, PurchInvHeader."No.");
             if PurchSetup."Copy Comments Order to Invoice" then begin
                 PurchCommentLine.CopyComments(
-                  "Document Type", PurchCommentLine."Document Type"::"Posted Invoice", "No.", PurchInvHeader."No.");
+                  "Document Type".AsInteger(), PurchCommentLine."Document Type"::"Posted Invoice".AsInteger(), "No.", PurchInvHeader."No.");
                 RecordLinkManagement.CopyLinks(PurchHeader, PurchInvHeader);
             end;
         end;
@@ -5577,7 +5704,7 @@ codeunit 90 "Purch.-Post"
 
             if PurchSetup."Copy Cmts Ret.Ord. to Cr. Memo" then begin
                 PurchCommentLine.CopyComments(
-                  "Document Type", PurchCommentLine."Document Type"::"Posted Credit Memo", "No.", PurchCrMemoHdr."No.");
+                  "Document Type".AsInteger(), PurchCommentLine."Document Type"::"Posted Credit Memo".AsInteger(), "No.", PurchCrMemoHdr."No.");
                 RecordLinkManagement.CopyLinks(PurchHeader, PurchCrMemoHdr);
             end;
         end;
@@ -5860,7 +5987,7 @@ codeunit 90 "Purch.-Post"
             FindSet;
             repeat
                 if WarehouseActivityLine.ActivityExists(
-                     DATABASE::"Purchase Line", "Document Type", "Document No.", "Line No.", 0,
+                     DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0,
                      WarehouseActivityLine."Activity Type"::"Invt. Put-away")
                 then
                     exit(true);
@@ -5884,7 +6011,7 @@ codeunit 90 "Purch.-Post"
             FindSet;
             repeat
                 if WarehouseActivityLine.ActivityExists(
-                     DATABASE::"Purchase Line", "Document Type", "Document No.", "Line No.", 0,
+                     DATABASE::"Purchase Line", "Document Type".AsInteger(), "Document No.", "Line No.", 0,
                      WarehouseActivityLine."Activity Type"::"Invt. Pick")
                 then
                     exit(true);
@@ -5978,7 +6105,7 @@ codeunit 90 "Purch.-Post"
                     ApprovalsMgmt.PostApprovalEntries(RecordId, SalesShptHeader.RecordId, SalesShptHeader."No.");
                     if SalesSetup."Copy Comments Order to Shpt." then begin
                         SalesCommentLine.CopyComments(
-                          SalesOrderHeader."Document Type", SalesCommentLine."Document Type"::Shipment,
+                          SalesOrderHeader."Document Type".AsInteger(), SalesCommentLine."Document Type"::Shipment.AsInteger(),
                           SalesOrderHeader."No.", SalesShptHeader."No.");
                         RecordLinkManagement.CopyLinks(SalesOrderHeader, SalesShptHeader);
                     end;
@@ -6070,13 +6197,13 @@ codeunit 90 "Purch.-Post"
         if PurchLine."Deferral Code" <> '' then begin
             DeferralTemplate.Get(PurchLine."Deferral Code");
 
-            if TempDeferralHeader.Get(DeferralUtilities.GetPurchDeferralDocType, '', '',
-                 PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
+            if TempDeferralHeader.Get(
+                "Deferral Document Type"::Purchase, '', '', PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
             then begin
                 if TempDeferralHeader."Amount to Defer" <> 0 then begin
                     DeferralUtilities.FilterDeferralLines(
-                      TempDeferralLine, DeferralUtilities.GetPurchDeferralDocType, '', '',
-                      PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.");
+                      TempDeferralLine, "Deferral Document Type"::Purchase.AsInteger(), '', '',
+                      PurchLine."Document Type".AsInteger(), PurchLine."Document No.", PurchLine."Line No.");
                     // Remainder\Initial deferral pair
                     DeferralPostBuffer.PreparePurch(PurchLine, GenJnlLineDocNo);
                     DeferralPostBuffer."Posting Date" := PurchHeader."Posting Date";
@@ -6135,8 +6262,8 @@ codeunit 90 "Purch.-Post"
             DeferralTemplate.TestField("Deferral Account");
             DeferralAccount := DeferralTemplate."Deferral Account";
 
-            if TempDeferralHeader.Get(DeferralUtilities.GetPurchDeferralDocType, '', '',
-                 PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
+            if TempDeferralHeader.Get(
+                "Deferral Document Type"::Purchase, '', '', PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
             then begin
                 AmtToDeferACY := TempDeferralHeader."Amount to Defer";
                 AmtToDefer := TempDeferralHeader."Amount to Defer (LCY)";
@@ -6233,7 +6360,6 @@ codeunit 90 "Purch.-Post"
     local procedure ValidatePostingAndDocumentDate(var PurchaseHeader: Record "Purchase Header")
     var
         BatchProcessingMgt: Codeunit "Batch Processing Mgt.";
-        BatchPostParameterTypes: Codeunit "Batch Post Parameter Types";
         PostingDate: Date;
         ModifyHeader: Boolean;
         PostingDateExists: Boolean;
@@ -6243,12 +6369,12 @@ codeunit 90 "Purch.-Post"
         OnBeforeValidatePostingAndDocumentDate(PurchaseHeader, SuppressCommit);
 
         PostingDateExists :=
-          BatchProcessingMgt.GetParameterBoolean(
-            PurchaseHeader.RecordId, BatchPostParameterTypes.ReplacePostingDate, ReplacePostingDate) and
-          BatchProcessingMgt.GetParameterBoolean(
-            PurchaseHeader.RecordId, BatchPostParameterTypes.ReplaceDocumentDate, ReplaceDocumentDate) and
-          BatchProcessingMgt.GetParameterDate(
-            PurchaseHeader.RecordId, BatchPostParameterTypes.PostingDate, PostingDate);
+          BatchProcessingMgt.GetBooleanParameter(
+            PurchaseHeader.RecordId, "Batch Posting Parameter Type"::"Replace Posting Date", ReplacePostingDate) and
+          BatchProcessingMgt.GetBooleanParameter(
+            PurchaseHeader.RecordId, "Batch Posting Parameter Type"::"Replace Document Date", ReplaceDocumentDate) and
+          BatchProcessingMgt.GetDateParameter(
+            PurchaseHeader.RecordId, "Batch Posting Parameter Type"::"Posting Date", PostingDate);
 
         if PostingDateExists and (ReplacePostingDate or (PurchaseHeader."Posting Date" = 0D)) then begin
             PurchaseHeader."Posting Date" := PostingDate;
@@ -6272,7 +6398,7 @@ codeunit 90 "Purch.-Post"
         VendorMgt: Codeunit "Vendor Mgt.";
         Handled: Boolean;
     begin
-        OnBeforeCheckExternalDocumentNumber(VendLedgEntry, PurchaseHeader, Handled, GenJnlLineDocType, GenJnlLineExtDocNo);
+        OnBeforeCheckExternalDocumentNumber(VendLedgEntry, PurchaseHeader, Handled, GenJnlLineDocType.AsInteger(), GenJnlLineExtDocNo);
         if Handled then
             exit;
 
@@ -6626,6 +6752,7 @@ codeunit 90 "Purch.-Post"
                         "Quantity Received" += "Qty. to Receive";
                         "Qty. Received (Base)" += "Qty. to Receive (Base)";
                         "Over-Receipt Quantity" := 0;
+                        OnPostUpdateOrderLineOnPurchHeaderReceive(TempPurchLine, PurchRcptHeader);
                     end;
                     if PurchHeader.Ship then begin
                         "Return Qty. Shipped" += "Return Qty. to Ship";
@@ -6665,7 +6792,7 @@ codeunit 90 "Purch.-Post"
 
                     SetDefaultQtyBlank := PurchSetup."Default Qty. to Receive" = PurchSetup."Default Qty. to Receive"::Blank;
                     OnPostUpdateOrderLineOnSetDefaultQtyBlank(PurchHeader, TempPurchLine, PurchSetup, SetDefaultQtyBlank);
-                    if WhseHandlingRequired(TempPurchLine) or SetDefaultQtyBlank then begin
+                    if WhseHandlingRequiredExternal(TempPurchLine) or SetDefaultQtyBlank then begin
                         if "Document Type" = "Document Type"::"Return Order" then begin
                             "Return Qty. to Ship" := 0;
                             "Return Qty. to Ship (Base)" := 0;
@@ -6736,6 +6863,8 @@ codeunit 90 "Purch.-Post"
                     OnPostUpdateInvoiceLineOnAfterPurchOrderLineModify(PurchOrderLine, TempPurchLine);
                 until Next() = 0;
         end;
+
+        OnAfterPostUpdateInvoiceLine(TempPurchLine);
     end;
 
     local procedure PostUpdateCreditMemoLine()
@@ -6768,6 +6897,8 @@ codeunit 90 "Purch.-Post"
                     PurchOrderLine.Modify();
                 until Next() = 0;
         end;
+
+        OnAfterPostUpdateCreditMemoLine(TempPurchLine);
     end;
 
     procedure SetPostingFlags(var PurchHeader: Record "Purchase Header")
@@ -6820,13 +6951,13 @@ codeunit 90 "Purch.-Post"
             DeferralAccount := DeferralTemplate."Deferral Account";
 
         if TempDeferralHeader.Get(
-             DeferralUtilities.GetPurchDeferralDocType, '', '', PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
+             "Deferral Document Type"::Purchase, '', '', PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
         then begin
             PostedDeferralHeader.InitFromDeferralHeader(TempDeferralHeader, '', '', NewDocumentType,
               NewDocumentNo, NewLineNo, DeferralAccount, PurchLine."Buy-from Vendor No.", PostingDate);
             DeferralUtilities.FilterDeferralLines(
-              TempDeferralLine, DeferralUtilities.GetPurchDeferralDocType, '', '',
-              PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.");
+              TempDeferralLine, "Deferral Document Type"::Purchase.AsInteger(), '', '',
+              PurchLine."Document Type".AsInteger(), PurchLine."Document No.", PurchLine."Line No.");
             if TempDeferralLine.FindSet() then
                 repeat
                     PostedDeferralLine.InitFromDeferralLine(
@@ -6855,7 +6986,7 @@ codeunit 90 "Purch.-Post"
             UseDate := PurchHeader."Posting Date";
 
         if DeferralHeader.Get(
-             DeferralUtilities.GetPurchDeferralDocType, '', '', PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
+             "Deferral Document Type"::Purchase, '', '', PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.")
         then begin
             TempDeferralHeader := DeferralHeader;
             if PurchLine.Quantity <> PurchLine."Qty. to Invoice" then
@@ -6871,9 +7002,9 @@ codeunit 90 "Purch.-Post"
 
             with DeferralLine do begin
                 DeferralUtilities.FilterDeferralLines(
-                  DeferralLine, DeferralHeader."Deferral Doc. Type",
+                  DeferralLine, DeferralHeader."Deferral Doc. Type".AsInteger(),
                   DeferralHeader."Gen. Jnl. Template Name", DeferralHeader."Gen. Jnl. Batch Name",
-                  PurchLine."Document Type", PurchLine."Document No.", PurchLine."Line No.");
+                  PurchLine."Document Type".AsInteger(), PurchLine."Document No.", PurchLine."Line No.");
                 if FindSet then begin
                     TotalDeferralCount := Count;
                     repeat
@@ -6906,7 +7037,7 @@ codeunit 90 "Purch.-Post"
         end;
     end;
 
-    local procedure GetAmountRoundingPrecisionInLCY(DocType: Option; DocNo: Code[20]; CurrencyCode: Code[10]) AmountRoundingPrecision: Decimal
+    local procedure GetAmountRoundingPrecisionInLCY(DocType: Enum "Purchase Document Type"; DocNo: Code[20]; CurrencyCode: Code[10]) AmountRoundingPrecision: Decimal
     var
         PurchHeader: Record "Purchase Header";
     begin
@@ -7073,6 +7204,11 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterGetLineDataFromOrder(var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterGetPurchSetup(var PurchSetup: Record "Purchases & Payables Setup")
     begin
     end;
@@ -7163,6 +7299,16 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterPostUpdateCreditMemoLine(var PurchaseLine: Record "Purchase Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostUpdateInvoiceLine(var PurchaseLine: Record "Purchase Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterPurchRcptHeaderInsert(var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchaseHeader: Record "Purchase Header"; CommitIsSupressed: Boolean)
     begin
     end;
@@ -7199,6 +7345,11 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterReturnShptLineInsert(var ReturnShptLine: Record "Return Shipment Line"; ReturnShptHeader: Record "Return Shipment Header"; PurchLine: Record "Purchase Line"; ItemLedgShptEntryNo: Integer; WhseShip: Boolean; WhseReceive: Boolean; CommitIsSupressed: Boolean; var TempWhseShptHeader: Record "Warehouse Shipment Header" temporary; PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr.")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterRevertWarehouseEntry(var TempWhseJnlLine: Record "Warehouse Journal Line" temporary)
     begin
     end;
 
@@ -7408,7 +7559,7 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeDivideAmount(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; QtyType: Option General,Invoicing,Shipping; PurchLineQty: Decimal; var TempVATAmountLine: Record "VAT Amount Line" temporary; var TempVATAmountLineRemainder: Record "VAT Amount Line" temporary)
+    local procedure OnBeforeDivideAmount(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; QtyType: Option General,Invoicing,Shipping; var PurchLineQty: Decimal; var TempVATAmountLine: Record "VAT Amount Line" temporary; var TempVATAmountLineRemainder: Record "VAT Amount Line" temporary)
     begin
     end;
 
@@ -7468,7 +7619,7 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostGLAndVendor(var PurchHeader: Record "Purchase Header"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; PreviewMode: Boolean; CommitIsSupressed: Boolean; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line")
+    local procedure OnBeforePostGLAndVendor(var PurchHeader: Record "Purchase Header"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; PreviewMode: Boolean; CommitIsSupressed: Boolean; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7489,6 +7640,11 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostInvoicePostBufferLine(var PurchaseHeader: Record "Purchase Header"; var InvoicePostBuffer: Record "Invoice Post. Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessAssocItemJnlLine(var PurchaseLine: Record "Purchase Line"; IsHandled: Boolean)
     begin
     end;
 
@@ -7583,7 +7739,7 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostItemJnlLine(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var QtyToBeReceived: Decimal; var QtyToBeReceivedBase: Decimal; var QtyToBeInvoiced: Decimal; var QtyToBeInvoicedBase: Decimal; var ItemLedgShptEntryNo: Integer; var ItemChargeNo: Code[20]; var TrackingSpecification: Record "Tracking Specification"; CommitIsSupressed: Boolean)
+    local procedure OnBeforePostItemJnlLine(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var QtyToBeReceived: Decimal; var QtyToBeReceivedBase: Decimal; var QtyToBeInvoiced: Decimal; var QtyToBeInvoicedBase: Decimal; var ItemLedgShptEntryNo: Integer; var ItemChargeNo: Code[20]; var TrackingSpecification: Record "Tracking Specification"; CommitIsSupressed: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -7803,7 +7959,7 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCheckAssocOrderLinesOnBeforeCheckOrderLine(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; SalesOrderLine: Record "Sales Line")
+    local procedure OnCheckAssocOrderLinesOnBeforeCheckOrderLine(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; SalesOrderLine: Record "Sales Line")
     begin
     end;
 
@@ -7828,12 +7984,22 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCreatePrepmtLinesOnAfterInitTempPrepmtPurchLineFromPurchHeader(var TempPrepmtPurchLine: Record "Purchase Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnDivideAmountOnBeforeTempVATAmountLineRemainderModify(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var TempVATAmountLine: Record "VAT Amount Line" temporary; var TempVATAmountLineRemainder: Record "VAT Amount Line" temporary; Currency: Record Currency)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnFillInvoicePostBufferOnAfterInitAmounts(PurchHeader: Record "Purchase Header"; var PurchLine: Record "Purchase Line"; var PurchLineACY: Record "Purchase Line"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer" temporary; var InvoicePostBuffer: Record "Invoice Post. Buffer"; var TotalAmount: Decimal; var TotalAmountACY: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillInvoicePostingBufferOnAfterSetLineDiscAccount(var PurchaseLine: Record "Purchase Line"; var GenPostingSetup: Record "General Posting Setup"; var InvoicePostBuffer: Record "Invoice Post. Buffer"; var TempInvoicePostBuffer: Record "Invoice Post. Buffer")
     begin
     end;
 
@@ -7849,6 +8015,16 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertICGenJnlLineOnBeforeICGenJnlLineInsert(var TempICGenJournalLine: Record "Gen. Journal Line" temporary; PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; CommitIsSuppressed: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertReceiptLineOnAfterInitPurchRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; PurchLine: Record "Purchase Line"; ItemLedgShptEntryNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostAssocItemJnlLineOnBeforePost(var ItemJournalLine: Record "Item Journal Line"; SalesOrderLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -7919,6 +8095,11 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnPostItemJnlLineOnBeforeCopyDocumentFields(var ItemJournalLine: Record "Item Journal Line"; PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; WhseReceive: Boolean; WhseShip: Boolean; InvtPickPutaway: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostItemJnlLineOnBeforePostWhseJnlLine(TempHandlingSpecification: Record "Tracking Specification"; var TempWhseJnlLine: Record "Warehouse Journal Line"; ItemJnlLine: Record "Item Journal Line")
     begin
     end;
 
@@ -8021,6 +8202,11 @@ codeunit 90 "Purch.-Post"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnPostUpdateOrderLineOnPurchHeaderReceive(var TempPurchLine: Record "Purchase Line"; PurchRcptHeader: Record "Purch. Rcpt. Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnPostUpdateOrderLineOnSetDefaultQtyBlank(var PurchaseHeader: Record "Purchase Header"; var TempPurchaseLine: Record "Purchase Line" temporary; PurchPost: Record "Purchases & Payables Setup"; var SetDefaultQtyBlank: Boolean)
     begin
     end;
@@ -8087,6 +8273,16 @@ codeunit 90 "Purch.-Post"
 
     [IntegrationEvent(true, false)]
     local procedure OnCheckAndUpdateOnAfterCopyAndCheckItemCharge(PurchHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePositiveOnBeforeWhseJnlPostLine(var WhseJnlLine: Record "Warehouse Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSaveInvoiceSpecificationOnAfterUpdateTempTrackingSpecification(var TempTrackingSpecification: Record "Tracking Specification" temporary; var TempInvoicingSpecification: Record "Tracking Specification" temporary)
     begin
     end;
 }

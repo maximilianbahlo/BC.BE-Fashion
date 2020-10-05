@@ -7,6 +7,7 @@ codeunit 1305 "Sales-Quote to Invoice"
         Cust: Record Customer;
         SalesInvoiceLine: Record "Sales Line";
         SalesSetup: Record "Sales & Receivables Setup";
+        ArchiveManagement: Codeunit ArchiveManagement;
         CustCheckCrLimit: Codeunit "Cust-Check Cr. Limit";
     begin
         OnBeforeOnRun(Rec);
@@ -26,6 +27,7 @@ codeunit 1305 "Sales-Quote to Invoice"
         ValidateSalesPersonOnSalesHeader(Rec, true, false);
 
         CheckForBlockedLines;
+        CheckForAssembleToOrderLines(Rec);
 
         SalesInvoiceHeader := Rec;
 
@@ -36,6 +38,8 @@ codeunit 1305 "Sales-Quote to Invoice"
         OnAfterInsertAllSalesInvLines(SalesInvoiceLine, Rec);
 
         SalesSetup.Get();
+        ArchiveManagement.AutoArchiveSalesDocument(Rec);
+
         if SalesSetup."Default Posting Date" = SalesSetup."Default Posting Date"::"No Date" then begin
             SalesInvoiceHeader."Posting Date" := 0D;
             SalesInvoiceHeader.Modify();
@@ -58,6 +62,7 @@ codeunit 1305 "Sales-Quote to Invoice"
         SalesInvoiceHeader: Record "Sales Header";
         SpecifyCustomerErr: Label 'You must select a customer before you can convert a quote to an invoice.';
         SpecifyBillToCustomerNoErr: Label 'You must specify the %1 before you can convert a quote to an invoice.', Comment = '%1 is Bill-To Customer No.';
+        CannotConvertAssembleToOrderItemErr: Label 'You can not convert sales quote to sales invoice because one or more lines is linked to assembly quote. Change the %1 to zero or convert the quote to order instead.', Comment = '%1 = field name';
 
     procedure GetSalesInvoiceHeader(var SalesHeader2: Record "Sales Header")
     begin
@@ -74,6 +79,7 @@ codeunit 1305 "Sales-Quote to Invoice"
             SalesInvoiceHeader."No." := '';
 
             SalesInvoiceHeader."Quote No." := "No.";
+            OnCreateSalesInvoiceHeaderOnBeforeSalesInvoiceHeaderInsert(SalesInvoiceHeader, SalesQuoteHeader);
             SalesInvoiceHeader.Insert(true);
 
             if "Posting Date" <> 0D then
@@ -126,7 +132,7 @@ codeunit 1305 "Sales-Quote to Invoice"
         RecordLinkManagement: Codeunit "Record Link Management";
     begin
         SalesCommentLine.CopyComments(
-          SalesQuoteHeader."Document Type", SalesInvoiceHeader."Document Type", SalesQuoteHeader."No.", SalesInvoiceHeader."No.");
+          SalesQuoteHeader."Document Type".AsInteger(), SalesInvoiceHeader."Document Type".AsInteger(), SalesQuoteHeader."No.", SalesInvoiceHeader."No.");
         RecordLinkManagement.CopyLinks(SalesQuoteHeader, SalesInvoiceHeader);
     end;
 
@@ -150,6 +156,19 @@ codeunit 1305 "Sales-Quote to Invoice"
                 O365CouponClaimDocLink.Rename(
                   O365CouponClaimDocLink."Claim ID", O365CouponClaimDocLink."Graph Contact ID", SalesHeader."Document Type", SalesHeader."No.");
             until O365CouponClaimDocLink.Next = 0;
+    end;
+
+    local procedure CheckForAssembleToOrderLines(QuoteSalesHeader: Record "Sales Header")
+    var
+        CurrentSalesLine: Record "Sales Line";
+    begin
+        CurrentSalesLine.SetRange("Document Type", QuoteSalesHeader."Document Type");
+        CurrentSalesLine.SetRange("Document No.", QuoteSalesHeader."No.");
+        CurrentSalesLine.SetRange(Type, CurrentSalesLine.Type::Item);
+        CurrentSalesLine.SetFilter("Qty. to Assemble to Order", '<> 0');
+
+        if not CurrentSalesLine.IsEmpty() then
+            Error(CannotConvertAssembleToOrderItemErr, CurrentSalesLine.FieldCaption("Qty. to Assemble to Order"));
     end;
 
     [IntegrationEvent(false, false)]
@@ -195,6 +214,11 @@ codeunit 1305 "Sales-Quote to Invoice"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeDeletionOfQuote(var SalesHeader: Record "Sales Header"; var SalesInvoiceHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateSalesInvoiceHeaderOnBeforeSalesInvoiceHeaderInsert(var SalesInvoiceHeader: Record "Sales Header"; SalesQuoteHeader: Record "Sales Header")
     begin
     end;
 }

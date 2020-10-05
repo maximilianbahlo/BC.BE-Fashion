@@ -24,10 +24,12 @@ codeunit 5703 "Catalog Item Management"
         BOMComp: Record "BOM Component";
         ProdBOMLine: Record "Production BOM Line";
         ProdBOMHeader: Record "Production BOM Header";
+        ItemReferenceMgt: Codeunit "Item Reference Management";
         ProgWindow: Dialog;
 
     procedure NonstockAutoItem(NonStock2: Record "Nonstock Item")
     begin
+        OnBeforeNonstockAutoItem(NonStock2);
         if NewItem.Get(NonStock2."Item No.") then
             Error(Text000, NonStock2."Item No.");
 
@@ -45,19 +47,22 @@ codeunit 5703 "Catalog Item Management"
             Error(Text000, NonStock2."Item No.");
 
         CreateNewItem(NonStock2."Item No.", NonStock2);
+        OnNonstockAutoItemOnAfterCreateNewItem(NewItem);
         Message(Text001, NonStock2."Item No.");
 
         if CheckLicensePermission(DATABASE::"Item Vendor") then
             NonstockItemVend(NonStock2);
-        if CheckLicensePermission(DATABASE::"Item Cross Reference") then
+        if CheckLicensePermission(DATABASE::"Item Reference") and ItemReferenceMgt.IsEnabled() then
+            NonstockItemReference(NonStock2);
+        if CheckLicensePermission(DATABASE::"Item Cross Reference") and not ItemReferenceMgt.IsEnabled() then
             NonstockItemCrossRef(NonStock2);
     end;
 
-    local procedure NonstockItemVend(NonStock2: Record "Nonstock Item")
+    procedure NonstockItemVend(NonStock2: Record "Nonstock Item")
     begin
         ItemVend.SetRange("Item No.", NonStock2."Item No.");
         ItemVend.SetRange("Vendor No.", NonStock2."Vendor No.");
-        if ItemVend.FindFirst then
+        if ItemVend.FindFirst() then
             exit;
 
         ItemVend."Item No." := NonStock2."Item No.";
@@ -67,27 +72,31 @@ codeunit 5703 "Catalog Item Management"
         ItemVend.Insert(true);
     end;
 
+    [Obsolete('Replaced by NonstockItemReference().', '17.0')]
     local procedure NonstockItemCrossRef(var NonStock2: Record "Nonstock Item")
     var
         ItemCrossReference: Record "Item Cross Reference";
+        IsHandled: Boolean;
     begin
-        OnBeforeNonstockItemCrossRef(NonStock2);
-
-        ItemCrossReference.SetRange("Item No.", NonStock2."Item No.");
-        ItemCrossReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
-        ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Vendor);
-        ItemCrossReference.SetRange("Cross-Reference Type No.", NonStock2."Vendor No.");
-        ItemCrossReference.SetRange("Cross-Reference No.", NonStock2."Vendor Item No.");
-        OnAfterItemCrossReferenceFilter(ItemCrossReference, NonStock2);
-        if not ItemCrossReference.FindFirst then begin
-            ItemCrossReference.Init();
-            ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
-            ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
-            ItemCrossReference.Validate("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Vendor);
-            ItemCrossReference.Validate("Cross-Reference Type No.", NonStock2."Vendor No.");
-            ItemCrossReference.Validate("Cross-Reference No.", NonStock2."Vendor Item No.");
-            ItemCrossReference.Insert();
-            OnAfterItemCrossReferenceInsert(ItemCrossReference, NonStock2);
+        IsHandled := false;
+        OnBeforeNonstockItemCrossRef(NonStock2, IsHandled);
+        if not IsHandled then begin
+            ItemCrossReference.SetRange("Item No.", NonStock2."Item No.");
+            ItemCrossReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
+            ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Vendor);
+            ItemCrossReference.SetRange("Cross-Reference Type No.", NonStock2."Vendor No.");
+            ItemCrossReference.SetRange("Cross-Reference No.", NonStock2."Vendor Item No.");
+            OnAfterItemCrossReferenceFilter(ItemCrossReference, NonStock2);
+            if not ItemCrossReference.FindFirst() then begin
+                ItemCrossReference.Init();
+                ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
+                ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
+                ItemCrossReference.Validate("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::Vendor);
+                ItemCrossReference.Validate("Cross-Reference Type No.", NonStock2."Vendor No.");
+                ItemCrossReference.Validate("Cross-Reference No.", NonStock2."Vendor Item No.");
+                ItemCrossReference.Insert();
+                OnAfterItemCrossReferenceInsert(ItemCrossReference, NonStock2);
+            end;
         end;
         if NonStock2."Bar Code" <> '' then begin
             ItemCrossReference.Reset();
@@ -96,7 +105,7 @@ codeunit 5703 "Catalog Item Management"
             ItemCrossReference.SetRange("Cross-Reference Type", ItemCrossReference."Cross-Reference Type"::"Bar Code");
             ItemCrossReference.SetRange("Cross-Reference No.", NonStock2."Bar Code");
             OnAfterItemCrossReferenceFilter(ItemCrossReference, NonStock2);
-            if not ItemCrossReference.FindFirst then begin
+            if not ItemCrossReference.FindFirst() then begin
                 ItemCrossReference.Init();
                 ItemCrossReference.Validate("Item No.", NonStock2."Item No.");
                 ItemCrossReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
@@ -106,19 +115,70 @@ codeunit 5703 "Catalog Item Management"
                 OnAfterItemCrossReferenceInsert(ItemCrossReference, NonStock2);
             end;
         end;
+
+        OnAfterNonstockItemCrossRef(NonStock2);
+    end;
+
+    procedure NonstockItemReference(var NonStock2: Record "Nonstock Item")
+    var
+        ItemReference: Record "Item Reference";
+        IsHandled: Boolean;
+    begin
+        OnBeforeNonstockItemCrossRef(NonStock2, IsHandled);
+
+        ItemReference.SetRange("Item No.", NonStock2."Item No.");
+        ItemReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
+        ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::Vendor);
+        ItemReference.SetRange("Reference Type No.", NonStock2."Vendor No.");
+        ItemReference.SetRange("Reference No.", NonStock2."Vendor Item No.");
+        OnNonstockItemReferenceOnAfterSetVendorItemNoFilters(ItemReference, NonStock2);
+        if not ItemReference.FindFirst() then begin
+            ItemReference.Init();
+            ItemReference.Validate("Item No.", NonStock2."Item No.");
+            ItemReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
+            ItemReference.Validate("Reference Type", ItemReference."Reference Type"::Vendor);
+            ItemReference.Validate("Reference Type No.", NonStock2."Vendor No.");
+            ItemReference.Validate("Reference No.", NonStock2."Vendor Item No.");
+            ItemReference.Insert();
+            OnAfterItemReferenceInsert(ItemReference, NonStock2);
+        end;
+        if NonStock2."Bar Code" <> '' then begin
+            ItemReference.Reset();
+            ItemReference.SetRange("Item No.", NonStock2."Item No.");
+            ItemReference.SetRange("Unit of Measure", NonStock2."Unit of Measure");
+            ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
+            ItemReference.SetRange("Reference No.", NonStock2."Bar Code");
+            OnNonstockItemReferenceOnAfterSetBarCodeFilters(ItemReference, NonStock2);
+            if not ItemReference.FindFirst() then begin
+                ItemReference.Init();
+                ItemReference.Validate("Item No.", NonStock2."Item No.");
+                ItemReference.Validate("Unit of Measure", NonStock2."Unit of Measure");
+                ItemReference.Validate("Reference Type", ItemReference."Reference Type"::"Bar Code");
+                ItemReference.Validate("Reference No.", NonStock2."Bar Code");
+                ItemReference.Insert();
+                OnAfterItemReferenceInsert(ItemReference, NonStock2);
+            end;
+        end;
     end;
 
     procedure NonstockItemDel(var Item: Record Item)
     var
         ItemCrossReference: Record "Item Cross Reference";
+        ItemReference: Record "Item Reference";
     begin
         ItemVend.SetRange("Item No.", Item."No.");
         ItemVend.SetRange("Vendor No.", Item."Vendor No.");
         ItemVend.DeleteAll();
 
-        ItemCrossReference.SetRange("Item No.", Item."No.");
-        ItemCrossReference.SetRange("Variant Code", Item."Variant Filter");
-        ItemCrossReference.DeleteAll();
+        if not ItemReferenceMgt.IsEnabled() then begin
+            ItemCrossReference.SetRange("Item No.", Item."No.");
+            ItemCrossReference.SetRange("Variant Code", Item."Variant Filter");
+            ItemCrossReference.DeleteAll();
+        end else begin
+            ItemReference.SetRange("Item No.", Item."No.");
+            ItemReference.SetRange("Variant Code", Item."Variant Filter");
+            ItemReference.DeleteAll();
+        end;
 
         NonStock.SetCurrentKey("Item No.");
         NonStock.SetRange("Item No.", Item."No.");
@@ -129,7 +189,13 @@ codeunit 5703 "Catalog Item Management"
     end;
 
     procedure NonStockSales(var SalesLine2: Record "Sales Line")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeNonStockSales(NonStock, SalesLine2, IsHandled);
+        If IsHandled then
+            exit;
         if (SalesLine2."Document Type" in
             [SalesLine2."Document Type"::"Return Order", SalesLine2."Document Type"::"Credit Memo"])
         then
@@ -149,7 +215,7 @@ codeunit 5703 "Catalog Item Management"
         InsertItemUnitOfMeasure(NonStock."Unit of Measure", SalesLine2."No.");
 
         NewItem.SetRange("No.", SalesLine2."No.");
-        if NewItem.FindFirst then
+        if NewItem.FindFirst() then
             exit;
 
         ProgWindow.Open(Text003 +
@@ -163,13 +229,16 @@ codeunit 5703 "Catalog Item Management"
         ProgWindow.Update(4, SalesLine2."No.");
 
         CreateNewItem(SalesLine2."No.", NonStock);
+        OnNonStockSalesOnAfterCreateNewItem(NewItem);
 
         if CheckLicensePermission(DATABASE::"Item Vendor") then
             NonstockItemVend(NonStock);
-        if CheckLicensePermission(DATABASE::"Item Cross Reference") then
+        if CheckLicensePermission(DATABASE::"Item Reference") and ItemReferenceMgt.IsEnabled() then
+            NonstockItemReference(NonStock);
+        if CheckLicensePermission(DATABASE::"Item Cross Reference") and not ItemReferenceMgt.IsEnabled() then
             NonstockItemCrossRef(NonStock);
 
-        ProgWindow.Close;
+        ProgWindow.Close();
     end;
 
     procedure DelNonStockSales(var SalesLine2: Record "Sales Line")
@@ -234,7 +303,7 @@ codeunit 5703 "Catalog Item Management"
         InsertItemUnitOfMeasure(NonStock."Unit of Measure", ServInvLine2."No.");
 
         NewItem.SetRange("No.", ServInvLine2."No.");
-        if NewItem.FindFirst then
+        if NewItem.FindFirst() then
             exit;
 
         ProgWindow.Open(Text003 +
@@ -248,17 +317,21 @@ codeunit 5703 "Catalog Item Management"
         ProgWindow.Update(4, ServInvLine2."No.");
 
         CreateNewItem(ServInvLine2."No.", NonStock);
+        OnNonStockFSMOnAfterCreateNewItem(NewItem);
 
         if CheckLicensePermission(DATABASE::"Item Vendor") then
             NonstockItemVend(NonStock);
-        if CheckLicensePermission(DATABASE::"Item Cross Reference") then
+        if CheckLicensePermission(DATABASE::"Item Reference") and ItemReferenceMgt.IsEnabled() then
+            NonstockItemReference(NonStock);
+        if CheckLicensePermission(DATABASE::"Item Cross Reference") and not ItemReferenceMgt.IsEnabled() then
             NonstockItemCrossRef(NonStock);
 
-        ProgWindow.Close;
+        ProgWindow.Close();
     end;
 
     procedure CreateItemFromNonstock(Nonstock2: Record "Nonstock Item")
     begin
+        OnBeforeCreateItemFromNonstock(Nonstock2);
         if NewItem.Get(Nonstock2."Item No.") then
             Error(Text000, Nonstock2."Item No.");
 
@@ -279,7 +352,9 @@ codeunit 5703 "Catalog Item Management"
 
         if CheckLicensePermission(DATABASE::"Item Vendor") then
             NonstockItemVend(Nonstock2);
-        if CheckLicensePermission(DATABASE::"Item Cross Reference") then
+        if CheckLicensePermission(DATABASE::"Item Reference") and ItemReferenceMgt.IsEnabled() then
+            NonstockItemReference(Nonstock2);
+        if CheckLicensePermission(DATABASE::"Item Cross Reference") and not ItemReferenceMgt.IsEnabled() then
             NonstockItemCrossRef(Nonstock2);
     end;
 
@@ -299,31 +374,31 @@ codeunit 5703 "Catalog Item Management"
     begin
         ItemLedgEntry.SetCurrentKey("Item No.");
         ItemLedgEntry.SetRange("Item No.", Item."No.");
-        if ItemLedgEntry.FindFirst then
+        if ItemLedgEntry.FindFirst() then
             exit;
 
         SalesLine.SetCurrentKey(Type, "No.");
         SalesLine.SetRange(Type, SalesLine.Type::Item);
         SalesLine.SetRange("No.", Item."No.");
-        if SalesLine.FindFirst then
+        if SalesLine.FindFirst() then
             exit;
 
         PurchLine.SetCurrentKey(Type, "No.");
         PurchLine.SetRange(Type, PurchLine.Type::Item);
         PurchLine.SetRange("No.", Item."No.");
-        if PurchLine.FindFirst then
+        if PurchLine.FindFirst() then
             exit;
 
         ServInvLine.SetCurrentKey(Type, "No.");
         ServInvLine.SetRange(Type, ServInvLine.Type::Item);
         ServInvLine.SetRange("No.", Item."No.");
-        if ServInvLine.FindFirst then
+        if ServInvLine.FindFirst() then
             exit;
 
         BOMComp.SetCurrentKey(Type, "No.");
         BOMComp.SetRange(Type, BOMComp.Type::Item);
         BOMComp.SetRange("No.", Item."No.");
-        if BOMComp.FindFirst then
+        if BOMComp.FindFirst() then
             exit;
 
         SalesLineArch.SetCurrentKey(Type, "No.");
@@ -375,7 +450,12 @@ codeunit 5703 "Catalog Item Management"
     local procedure GetNewItemNo(NonstockItem: Record "Nonstock Item"; Length1: Integer; Length2: Integer) NewItemNo: Code[20]
     var
         NonstockItemSetupMy: Record "Nonstock Item Setup";
+        IsHandled: Boolean;
     begin
+        OnBeforeGetNewItemNo(NonstockItem, Length1, Length2, NewItemNo, IsHandled);
+        if IsHandled then
+            exit(NewItemNo);
+
         NonstockItemSetupMy.Get();
         case NonstockItemSetupMy."No. Format" of
             NonstockItemSetupMy."No. Format"::"Vendor Item No.":
@@ -475,7 +555,27 @@ codeunit 5703 "Catalog Item Management"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnNonstockItemReferenceOnAfterSetBarCodeFilters(var ItemReference: Record "Item Reference"; NonstockItem: Record "Nonstock Item")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnNonstockItemReferenceOnAfterSetVendorItemNoFilters(var ItemReference: Record "Item Reference"; NonstockItem: Record "Nonstock Item")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterItemReferenceInsert(var ItemReference: Record "Item Reference"; NonstockItem: Record "Nonstock Item")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterNonstockItemDel(var Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    procedure OnBeforeCreateItemFromNonstock(var NonstockItem: Record "Nonstock Item")
     begin
     end;
 
@@ -485,12 +585,47 @@ codeunit 5703 "Catalog Item Management"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeNonstockItemCrossRef(var NonstockItem: Record "Nonstock Item")
+    local procedure OnBeforeGetNewItemNo(NonstockItem: Record "Nonstock Item"; Length1: Integer; Length2: Integer; var NewItemNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeNonstockAutoItem(var NonStock2: Record "Nonstock Item")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeNonstockItemCrossRef(var NonstockItem: Record "Nonstock Item"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeNonStockSales(var NonStockItem: Record "Nonstock Item"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnNonstockItemVendOnBeforeItemVendInsert(var ItemVend: Record "Item Vendor"; NonStockItem: Record "Nonstock Item")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnNonstockAutoItemOnAfterCreateNewItem(var NewItem: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnNonStockSalesOnAfterCreateNewItem(var NewItem: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnNonStockFSMOnAfterCreateNewItem(var NewItem: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterNonstockItemCrossRef(var NonStock2: Record "Nonstock Item")
     begin
     end;
 }

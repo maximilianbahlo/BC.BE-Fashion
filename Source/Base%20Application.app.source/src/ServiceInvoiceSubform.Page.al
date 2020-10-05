@@ -23,7 +23,7 @@ page 5934 "Service Invoice Subform"
 
                     trigger OnValidate()
                     begin
-                        NoOnAfterValidate;
+                        NoOnAfterValidate();
                     end;
                 }
                 field("No."; "No.")
@@ -34,7 +34,7 @@ page 5934 "Service Invoice Subform"
                     trigger OnValidate()
                     begin
                         ShowShortcutDimCode(ShortcutDimCode);
-                        NoOnAfterValidate;
+                        NoOnAfterValidate();
                     end;
                 }
                 field("Variant Code"; "Variant Code")
@@ -85,7 +85,7 @@ page 5934 "Service Invoice Subform"
 
                     trigger OnValidate()
                     begin
-                        QuantityOnAfterValidate;
+                        QuantityOnAfterValidate();
                     end;
                 }
                 field("Unit of Measure Code"; "Unit of Measure Code")
@@ -95,7 +95,7 @@ page 5934 "Service Invoice Subform"
 
                     trigger OnValidate()
                     begin
-                        UnitofMeasureCodeOnAfterValida;
+                        UnitofMeasureCodeOnAfterValidate();
                     end;
                 }
                 field("Unit of Measure"; "Unit of Measure")
@@ -132,7 +132,7 @@ page 5934 "Service Invoice Subform"
                 field("Tax Group Code"; "Tax Group Code")
                 {
                     ApplicationArea = SalesTax;
-                    ShowMandatory = true;
+                    ShowMandatory = "Tax Area Code" <> '';
                     ToolTip = 'Specifies the tax group that is used to calculate and post sales tax.';
                 }
                 field("Line Discount %"; "Line Discount %")
@@ -180,6 +180,12 @@ page 5934 "Service Invoice Subform"
                 {
                     ApplicationArea = Service;
                     ToolTip = 'Specifies the service item number linked to this service line.';
+                    Visible = false;
+                }
+                field("Service Item Serial No."; "Service Item Serial No.")
+                {
+                    ApplicationArea = Service;
+                    ToolTip = 'Specifies the serial number of the service item to which this service line is linked.';
                     Visible = false;
                 }
                 field("Appl.-to Service Entry"; "Appl.-to Service Entry")
@@ -329,6 +335,24 @@ page 5934 "Service Invoice Subform"
                     Ellipsis = true;
                     Image = LineDiscount;
                     ToolTip = 'Insert the best possible discount in the Line Discount field according to any special discounts that you have set up.';
+                    Visible = not ExtendedPriceEnabled;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
+
+                    trigger OnAction()
+                    begin
+                        PickDiscount();
+                    end;
+                }
+                action(GetLineDiscount)
+                {
+                    ApplicationArea = Service;
+                    Caption = 'Get Li&ne Discount';
+                    Ellipsis = true;
+                    Image = LineDiscount;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'Insert the best possible discount in the Line Discount field according to any special discounts that you have set up.';
 
                     trigger OnAction()
                     begin
@@ -443,7 +467,7 @@ page 5934 "Service Invoice Subform"
 
                     trigger OnAction()
                     begin
-                        ShowDimensions;
+                        ShowDimensions();
                     end;
                 }
                 action("Item &Tracking Lines")
@@ -456,7 +480,7 @@ page 5934 "Service Invoice Subform"
 
                     trigger OnAction()
                     begin
-                        OpenItemTrackingLines;
+                        OpenItemTrackingLines();
                     end;
                 }
             }
@@ -487,7 +511,10 @@ page 5934 "Service Invoice Subform"
     end;
 
     trigger OnOpenPage()
+    var
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
         SetDimensionsVisibility;
     end;
 
@@ -495,8 +522,11 @@ page 5934 "Service Invoice Subform"
         ServHeader: Record "Service Header";
         TransferExtendedText: Codeunit "Transfer Extended Text";
         ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
-        ShortcutDimCode: array[8] of Code[20];
         Text000: Label 'This service invoice was created from the service contract. If you want to get shipment lines, you must create another service invoice.';
+        ExtendedPriceEnabled: Boolean;
+
+    protected var
+        ShortcutDimCode: array[8] of Code[20];
         DimVisible1: Boolean;
         DimVisible2: Boolean;
         DimVisible3: Boolean;
@@ -535,24 +565,24 @@ page 5934 "Service Invoice Subform"
         CurrPage.Update(SetSaveRecord);
     end;
 
-    local procedure NoOnAfterValidate()
+    protected procedure NoOnAfterValidate()
     begin
         InsertExtendedText(false);
     end;
 
-    local procedure QuantityOnAfterValidate()
+    protected procedure QuantityOnAfterValidate()
     begin
         if Reserve = Reserve::Always then begin
             CurrPage.SaveRecord;
-            AutoReserve;
+            AutoReserve();
         end;
     end;
 
-    local procedure UnitofMeasureCodeOnAfterValida()
+    protected procedure UnitofMeasureCodeOnAfterValidate()
     begin
         if Reserve = Reserve::Always then begin
             CurrPage.SaveRecord;
-            AutoReserve;
+            AutoReserve();
         end;
     end;
 

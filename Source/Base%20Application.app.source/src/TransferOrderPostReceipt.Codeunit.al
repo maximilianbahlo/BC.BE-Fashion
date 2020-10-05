@@ -146,7 +146,7 @@ codeunit 5705 "TransferOrder-Post Receipt"
                 DeleteOneTransferOrder(TransHeader, TransLine)
             else begin
                 WhseTransferRelease.Release(TransHeader);
-                ReserveTransLine.UpdateItemTrackingAfterPosting(TransHeader, 1);
+                ReserveTransLine.UpdateItemTrackingAfterPosting(TransHeader, TransferDirection::Inbound);
             end;
 
             OnRunOnBeforeCommit(TransHeader, TransRcptHeader, PostedWhseRcptHeader);
@@ -199,7 +199,6 @@ codeunit 5705 "TransferOrder-Post Receipt"
         InvtAdjmt: Codeunit "Inventory Adjustment";
         WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
         SourceCode: Code[10];
-        HideValidationDialog: Boolean;
         WhsePosting: Boolean;
         WhseReference: Integer;
         OriginalQuantity: Decimal;
@@ -207,6 +206,10 @@ codeunit 5705 "TransferOrder-Post Receipt"
         WhseReceive: Boolean;
         InvtPickPutaway: Boolean;
         SuppressCommit: Boolean;
+
+    protected var
+        TransferDirection: Enum "Transfer Direction";
+        HideValidationDialog: Boolean;
 
     local procedure PostItemJnlLine(var TransLine3: Record "Transfer Line"; TransRcptHeader2: Record "Transfer Receipt Header"; TransRcptLine2: Record "Transfer Receipt Line")
     var
@@ -264,7 +267,7 @@ codeunit 5705 "TransferOrder-Post Receipt"
         WriteDownDerivedLines(TransLine3);
         ItemJnlPostLine.SetPostponeReservationHandling(true);
 
-        OnBeforePostItemJournalLine(ItemJnlLine, TransLine3, TransRcptHeader2, TransRcptLine2, SuppressCommit);
+        OnBeforePostItemJournalLine(ItemJnlLine, TransLine3, TransRcptHeader2, TransRcptLine2, SuppressCommit, TransLine);
         ItemJnlPostLine.RunWithCheck(ItemJnlLine);
     end;
 
@@ -309,6 +312,8 @@ codeunit 5705 "TransferOrder-Post Receipt"
                 Error(
                   Text006,
                   TransHeader."No.", TransferLine."Line No.", DimMgt.GetDimCombErr);
+
+        OnAfterCheckDimComb(TransferHeader, TransferLine);
     end;
 
     local procedure CheckDimValuePosting(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line")
@@ -384,7 +389,7 @@ codeunit 5705 "TransferOrder-Post Receipt"
                 end;
                 if TransLine4."Qty. to Receive (Base)" <= BaseQtyToReceive then begin
                     ReserveTransLine.TransferTransferToItemJnlLine(
-                      TransLine4, ItemJnlLine, TransLine4."Qty. to Receive (Base)", 1);
+                      TransLine4, ItemJnlLine, TransLine4."Qty. to Receive (Base)", TransferDirection::Inbound);
                     TransLine4."Quantity (Base)" :=
                       TransLine4."Quantity (Base)" - TransLine4."Qty. to Receive (Base)";
                     TransLine4.Quantity :=
@@ -393,7 +398,7 @@ codeunit 5705 "TransferOrder-Post Receipt"
                     QtyToReceive := QtyToReceive - TransLine4."Qty. to Receive";
                 end else begin
                     ReserveTransLine.TransferTransferToItemJnlLine(
-                      TransLine4, ItemJnlLine, BaseQtyToReceive, 1);
+                      TransLine4, ItemJnlLine, BaseQtyToReceive, TransferDirection::Inbound);
                     TransLine4.Quantity := TransLine4.Quantity - QtyToReceive;
                     TransLine4."Quantity (Base)" := TransLine4."Quantity (Base)" - BaseQtyToReceive;
                     BaseQtyToReceive := 0;
@@ -465,11 +470,17 @@ codeunit 5705 "TransferOrder-Post Receipt"
     end;
 
     local procedure InsertTransRcptLine(ReceiptNo: Code[20]; var TransRcptLine: Record "Transfer Receipt Line"; TransLine: Record "Transfer Line")
+    var
+        IsHandled: Boolean;
     begin
         TransRcptLine.Init();
         TransRcptLine."Document No." := ReceiptNo;
         TransRcptLine.CopyFromTransferLine(TransLine);
-        OnBeforeInsertTransRcptLine(TransRcptLine, TransLine, SuppressCommit);
+        IsHandled := false;
+        OnBeforeInsertTransRcptLine(TransRcptLine, TransLine, SuppressCommit, IsHandled);
+        if IsHandled then
+            exit;
+
         TransRcptLine.Insert();
         OnAfterInsertTransRcptLine(TransRcptLine, TransLine, SuppressCommit);
 
@@ -597,6 +608,7 @@ codeunit 5705 "TransferOrder-Post Receipt"
             if Location."Bin Mandatory" then
                 if WMSMgmt.CreateWhseJnlLine(ItemJnlLine, 1, WhseJnlLine, true) then begin
                     WMSMgmt.SetTransferLine(TransLine, WhseJnlLine, 1, TransRcptHeader."No.");
+                    OnPostWhseJnlLineOnBeforeSplitWhseJnlLine();
                     ItemTrackingMgt.SplitWhseJnlLine(WhseJnlLine, TempWhseJnlLine2, TempHandlingSpecification, true);
                     if TempWhseJnlLine2.Find('-') then
                         repeat
@@ -647,7 +659,7 @@ codeunit 5705 "TransferOrder-Post Receipt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferReceiptHeader: Record "Transfer Receipt Header"; TransferReceiptLine: Record "Transfer Receipt Line"; CommitIsSuppressed: Boolean)
+    local procedure OnBeforePostItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferReceiptHeader: Record "Transfer Receipt Header"; TransferReceiptLine: Record "Transfer Receipt Line"; CommitIsSuppressed: Boolean; TransLine: Record "Transfer Line")
     begin
     end;
 
@@ -687,7 +699,7 @@ codeunit 5705 "TransferOrder-Post Receipt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertTransRcptLine(var TransRcptLine: Record "Transfer Receipt Line"; TransLine: Record "Transfer Line"; CommitIsSuppressed: Boolean)
+    local procedure OnBeforeInsertTransRcptLine(var TransRcptLine: Record "Transfer Receipt Line"; TransLine: Record "Transfer Line"; CommitIsSuppressed: Boolean; var IsHandled: Boolean)
     begin
     end;
 
@@ -737,7 +749,17 @@ codeunit 5705 "TransferOrder-Post Receipt"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnPostWhseJnlLineOnBeforeSplitWhseJnlLine()
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnRunOnBeforeCommit(var TransHeader: Record "Transfer Header"; TransRcptHeader: Record "Transfer Receipt Header"; PostedWhseRcptHeader: Record "Posted Whse. Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckDimComb(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line")
     begin
     end;
 }

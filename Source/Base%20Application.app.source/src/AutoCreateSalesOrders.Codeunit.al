@@ -9,6 +9,12 @@ codeunit 5349 "Auto Create Sales Orders"
         CreateNAVSalesOrdersFromSubmittedCRMSalesorders;
     end;
 
+    var
+        CRMProductName: Codeunit "CRM Product Name";
+        CrmTelemetryCategoryTok: Label 'AL CRM Integration', Locked = true;
+        StartingToCreateSalesOrderTelemetryMsg: Label 'Job queue entry starting to create sales order from %1 order %2.', Locked = true;
+        CommittingAfterCreateSalesOrderTelemetryMsg: Label 'Job queue entry committing after processing %1 order %2.', Locked = true;
+
     local procedure CreateNAVSalesOrdersFromSubmittedCRMSalesorders()
     var
         CRMSalesorder: Record "CRM Salesorder";
@@ -17,8 +23,11 @@ codeunit 5349 "Auto Create Sales Orders"
         CRMSalesorder.SetRange(LastBackofficeSubmit, 0D);
         if CRMSalesorder.FindSet(true) then
             repeat
-                if CODEUNIT.Run(CODEUNIT::"CRM Sales Order to Sales Order", CRMSalesorder) then
+                Session.LogMessage('0000DET', StrSubstNo(StartingToCreateSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
+                if CODEUNIT.Run(CODEUNIT::"CRM Sales Order to Sales Order", CRMSalesorder) then begin
+                    Session.LogMessage('0000DEU', StrSubstNo(CommittingAfterCreateSalesOrderTelemetryMsg, CRMProductName.CDSServiceName(), CRMSalesorder.SalesOrderId), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CrmTelemetryCategoryTok);
                     Commit();
+                end;
             until CRMSalesorder.Next = 0;
     end;
 }

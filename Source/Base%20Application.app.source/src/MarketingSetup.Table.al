@@ -50,6 +50,11 @@ table 5079 "Marketing Setup"
             Caption = 'Bus. Rel. Code for Bank Accs.';
             TableRelation = "Business Relation";
         }
+        field(10; "Bus. Rel. Code for Employees"; Code[10])
+        {
+            Caption = 'Bus. Rel. Code for Employees';
+            TableRelation = "Business Relation";
+        }
         field(22; "Inherit Salesperson Code"; Boolean)
         {
             Caption = 'Inherit Salesperson Code';
@@ -195,6 +200,11 @@ table 5079 "Marketing Setup"
         field(69; "Autodiscovery E-Mail Address"; Text[250])
         {
             Caption = 'Autodiscovery Email Address';
+
+            trigger OnValidate()
+            begin
+                ResetExchangeTenantId();
+            end;
         }
         field(70; "Email Batch Size"; Integer)
         {
@@ -204,6 +214,11 @@ table 5079 "Marketing Setup"
         field(71; "Exchange Service URL"; Text[250])
         {
             Caption = 'Exchange Service URL';
+
+            trigger OnValidate()
+            begin
+                ResetExchangeTenantId();
+            end;
         }
         field(72; "Exchange Account User Name"; Text[250])
         {
@@ -218,17 +233,20 @@ table 5079 "Marketing Setup"
         {
             Caption = 'Sync with Microsoft Graph';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'The field will be removed. The API that this field was used for was discontinued.';
+            ObsoleteTag = '17.0';
 
             trigger OnValidate()
             var
                 WebhookManagement: Codeunit "Webhook Management";
             begin
-                if WebhookManagement.IsSyncAllowed and "Sync with Microsoft Graph" then begin
+                if WebhookManagement.IsSyncAllowed() and "Sync with Microsoft Graph" then begin
                     CODEUNIT.Run(CODEUNIT::"Graph Data Setup");
-                    "WebHook Run Notification As" := GetWebhookSubscriptionUser;
+                    "WebHook Run Notification As" := GetWebhookSubscriptionUser();
                     if UserIsNotValidForWebhookSubscription("WebHook Run Notification As") then
-                        if CurrentUserHasPermissionsForWebhookSubscription then
-                            TrySetWebhookSubscriptionUser(UserSecurityId);
+                        if CurrentUserHasPermissionsForWebhookSubscription() then
+                            TrySetWebhookSubscriptionUser(UserSecurityId());
                 end else
                     "Sync with Microsoft Graph" := false;
             end;
@@ -254,11 +272,21 @@ table 5079 "Marketing Setup"
         {
             Caption = 'Exchange Client Id';
             DataClassification = EndUserIdentifiableInformation;
+
+            trigger OnValidate()
+            begin
+                ResetExchangeTenantId();
+            end;
         }
         field(80; "Exchange Client Secret Key"; Guid)
         {
             Caption = 'Exchange Client Secret Key';
             DataClassification = EndUserPseudonymousIdentifiers;
+
+            trigger OnValidate()
+            begin
+                ResetExchangeTenantId();
+            end;
         }
         field(81; "Email Logging Enabled"; Boolean)
         {
@@ -269,6 +297,11 @@ table 5079 "Marketing Setup"
         {
             Caption = 'Exchange Redirect URL';
             DataClassification = EndUserIdentifiableInformation;
+
+            trigger OnValidate()
+            begin
+                ResetExchangeTenantId();
+            end;
         }
     }
 
@@ -285,6 +318,7 @@ table 5079 "Marketing Setup"
     }
 
     var
+        IsolatedStorageManagement: Codeunit "Isolated Storage Management";
         Text010: Label 'The queue and storage folders cannot be the same. Choose a different folder.';
         ExchangeAccountNotConfiguredErr: Label 'You must set up an Exchange account for email logging.';
         DuplicateSearchQst: Label 'Do you want to generate duplicate search strings?';
@@ -297,7 +331,8 @@ table 5079 "Marketing Setup"
         StorageFolderNotSetTxt: Label 'Storage folder is not set.', Locked = true;
         StorageFolderSetTxt: Label 'Storage folder is set.', Locked = true;
         SetExchangeAccountPasswordTxt: Label 'Set Exchange account password.', Locked = true;
-        IsolatedStorageManagement: Codeunit "Isolated Storage Management";
+        ExchangeTenantIdClearedTxt: Label 'Exchange tenant ID is cleared.', Locked = true;
+        ExchangeTenantIdSetTxt: Label 'Exchange tenant ID is set.', Locked = true;
 
     [Scope('OnPrem')]
     procedure SetQueueFolder(ExchangeFolder: Record "Exchange Folder")
@@ -306,22 +341,22 @@ table 5079 "Marketing Setup"
         OutStream: OutStream;
     begin
         if (ExchangeFolder.FullPath = "Storage Folder Path") and (ExchangeFolder.FullPath <> '') then begin
-            SendTraceTag('0000BXS', EmailLoggingTelemetryCategoryTxt, Verbosity::Warning, QueueFolderNotSetTxt, DataClassification::SystemMetadata);
+            Session.LogMessage('0000BXS', QueueFolderNotSetTxt, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
             Error(Text010);
         end;
-        if (ExchangeFolder.ReadUniqueID = GetStorageFolderUID) and ExchangeFolder."Unique ID".HasValue then begin
-            SendTraceTag('0000BXT', EmailLoggingTelemetryCategoryTxt, Verbosity::Warning, QueueFolderNotSetTxt, DataClassification::SystemMetadata);
+        if (ExchangeFolder.ReadUniqueID() = GetStorageFolderUID()) and ExchangeFolder."Unique ID".HasValue() then begin
+            Session.LogMessage('0000BXT', QueueFolderNotSetTxt, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
             Error(Text010);
         end;
 
-        SendTraceTag('0000BXU', EmailLoggingTelemetryCategoryTxt, Verbosity::Normal, QueueFolderSetTxt, DataClassification::SystemMetadata);
+        Session.LogMessage('0000BXU', QueueFolderSetTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
 
         "Queue Folder Path" := ExchangeFolder.FullPath;
 
         ExchangeFolder."Unique ID".CreateInStream(InStream);
         "Queue Folder UID".CreateOutStream(OutStream);
         CopyStream(OutStream, InStream);
-        Modify;
+        Modify();
     end;
 
     [Scope('OnPrem')]
@@ -331,22 +366,22 @@ table 5079 "Marketing Setup"
         OutStream: OutStream;
     begin
         if (ExchangeFolder.FullPath = "Queue Folder Path") and (ExchangeFolder.FullPath <> '') then begin
-            SendTraceTag('0000BXV', EmailLoggingTelemetryCategoryTxt, Verbosity::Warning, StorageFolderNotSetTxt, DataClassification::SystemMetadata);
+            Session.LogMessage('0000BXV', StorageFolderNotSetTxt, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
             Error(Text010);
         end;
-        if (ExchangeFolder.ReadUniqueID = GetQueueFolderUID) and ExchangeFolder."Unique ID".HasValue then begin
-            SendTraceTag('0000BXW', EmailLoggingTelemetryCategoryTxt, Verbosity::Warning, StorageFolderNotSetTxt, DataClassification::SystemMetadata);
+        if (ExchangeFolder.ReadUniqueID() = GetQueueFolderUID()) and ExchangeFolder."Unique ID".HasValue then begin
+            Session.LogMessage('0000BXW', StorageFolderNotSetTxt, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
             Error(Text010);
         end;
 
-        SendTraceTag('0000BXX', EmailLoggingTelemetryCategoryTxt, Verbosity::Normal, StorageFolderSetTxt, DataClassification::SystemMetadata);
+        Session.LogMessage('0000BXX', StorageFolderSetTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
 
         "Storage Folder Path" := ExchangeFolder.FullPath;
 
         ExchangeFolder."Unique ID".CreateInStream(InStream);
         "Storage Folder UID".CreateOutStream(OutStream);
         CopyStream(OutStream, InStream);
-        Modify;
+        Modify();
     end;
 
     procedure GetQueueFolderUID() Return: Text
@@ -370,10 +405,10 @@ table 5079 "Marketing Setup"
     [Scope('OnPrem')]
     procedure SetExchangeAccountPassword(Password: Text)
     begin
-        SendTraceTag('0000BY0', EmailLoggingTelemetryCategoryTxt, Verbosity::Normal, SetExchangeAccountPasswordTxt, DataClassification::SystemMetadata);
+        Session.LogMessage('0000BY0', SetExchangeAccountPasswordTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
 
         if IsNullGuid("Exchange Account Password Key") then
-            "Exchange Account Password Key" := CreateGuid;
+            "Exchange Account Password Key" := CreateGuid();
 
         IsolatedStorageManagement.Set("Exchange Account Password Key", Password, DATASCOPE::Company);
     end;
@@ -383,23 +418,23 @@ table 5079 "Marketing Setup"
     var
         Value: Text;
     begin
-        SendTraceTag('0000BY1', EmailLoggingTelemetryCategoryTxt, Verbosity::Normal, ConfigureExchangeAccountTxt, DataClassification::SystemMetadata);
+        Session.LogMessage('0000BY1', ConfigureExchangeAccountTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
 
         if "Exchange Account User Name" = '' then begin
-            SendTraceTag('0000BY2', EmailLoggingTelemetryCategoryTxt, Verbosity::Warning, ExchangeAccountNotConfiguredTxt, DataClassification::SystemMetadata);
+            Session.LogMessage('0000BY2', ExchangeAccountNotConfiguredTxt, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
             Error(ExchangeAccountNotConfiguredErr);
         end;
         if IsNullGuid("Exchange Account Password Key") or
            not ISOLATEDSTORAGE.Contains("Exchange Account Password Key", DATASCOPE::Company)
         then begin
-            SendTraceTag('0000BY3', EmailLoggingTelemetryCategoryTxt, Verbosity::Warning, ExchangeAccountNotConfiguredTxt, DataClassification::SystemMetadata);
+            Session.LogMessage('0000BY3', ExchangeAccountNotConfiguredTxt, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
             Error(ExchangeAccountNotConfiguredErr);
         end;
 
         IsolatedStorageManagement.Get("Exchange Account Password Key", DATASCOPE::Company, Value);
         WebCredentials := WebCredentials.WebCredentials("Exchange Account User Name", Value);
 
-        SendTraceTag('0000BY4', EmailLoggingTelemetryCategoryTxt, Verbosity::Normal, ExchangeAccountConfiguredTxt, DataClassification::SystemMetadata);
+        Session.LogMessage('0000BY4', ExchangeAccountConfiguredTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
     end;
 
     procedure TrySetWebhookSubscriptionUser(UserSecurityID: Guid): Boolean
@@ -419,7 +454,7 @@ table 5079 "Marketing Setup"
     var
         MarketingSetup: Record "Marketing Setup";
     begin
-        if MarketingSetup.Get then
+        if MarketingSetup.Get() then
             exit(MarketingSetup."WebHook Run Notification As");
     end;
 
@@ -442,12 +477,12 @@ table 5079 "Marketing Setup"
     var
         MarketingSetup: Record "Marketing Setup";
     begin
-        if not MarketingSetup.Get then
+        if not MarketingSetup.Get() then
             MarketingSetup.Insert(true);
 
         if UserIsNotValidForWebhookSubscription(MarketingSetup."WebHook Run Notification As") then
-            if CurrentUserHasPermissionsForWebhookSubscription then
-                if MarketingSetup.TrySetWebhookSubscriptionUser(UserSecurityId) then
+            if CurrentUserHasPermissionsForWebhookSubscription() then
+                if MarketingSetup.TrySetWebhookSubscriptionUser(UserSecurityId()) then
                     MarketingSetup.Modify(true);
 
         exit(MarketingSetup."WebHook Run Notification As");
@@ -469,6 +504,15 @@ table 5079 "Marketing Setup"
 
     [Scope('OnPrem')]
     [NonDebuggable]
+    procedure ResetExchangeTenantId()
+    var
+        EmptyGuid: Guid;
+    begin
+        SetExchangeTenantId(EmptyGuid);
+    end;
+
+    [Scope('OnPrem')]
+    [NonDebuggable]
     procedure SetExchangeTenantId(TenantId: Text)
     begin
         if IsNullGuid("Exchange Tenant Id Key") then begin
@@ -477,6 +521,10 @@ table 5079 "Marketing Setup"
         end;
 
         IsolatedStorageManagement.Set("Exchange Tenant Id Key", TenantId, DATASCOPE::Company);
+        if TenantId <> '' then
+            Session.LogMessage('0000D9J', ExchangeTenantIdSetTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt)
+        else
+            Session.LogMessage('0000D9K', ExchangeTenantIdClearedTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
     end;
 
 
@@ -489,7 +537,7 @@ table 5079 "Marketing Setup"
         if IsNullGuid("Exchange Tenant Id Key") or
            not IsolatedStorage.Contains("Exchange Tenant Id Key", DATASCOPE::Company)
         then begin
-            SendTraceTag('0000CF8', EmailLoggingTelemetryCategoryTxt, Verbosity::Warning, ExchangeAccountNotConfiguredTxt, DataClassification::SystemMetadata);
+            Session.LogMessage('0000CF8', ExchangeAccountNotConfiguredTxt, Verbosity::Warning, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
             Error(ExchangeAccountNotConfiguredErr);
         end;
 
@@ -524,8 +572,8 @@ table 5079 "Marketing Setup"
         if IsNullGuid("Exchange Client Secret Key") or
            not IsolatedStorage.Contains("Exchange Client Secret Key", DATASCOPE::Company)
         then begin
-            SendTraceTag('0000CF9', EmailLoggingTelemetryCategoryTxt, Verbosity::Warning, ExchangeAccountNotConfiguredTxt, DataClassification::SystemMetadata);
-            Error(ExchangeAccountNotConfiguredErr);
+            Session.LogMessage('0000CF9', ExchangeAccountNotConfiguredTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', EmailLoggingTelemetryCategoryTxt);
+            exit('');
         end;
 
         IsolatedStorageManagement.Get("Exchange Client Secret Key", DATASCOPE::Company, ClientSecret);

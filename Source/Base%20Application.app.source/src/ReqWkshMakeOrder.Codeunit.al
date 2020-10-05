@@ -31,10 +31,12 @@ codeunit 333 "Req. Wksh.-Make Order"
         SalesOrderHeader: Record "Sales Header";
         SalesOrderLine: Record "Sales Line";
         TransHeader: Record "Transfer Header";
+        TempTransHeader: Record "Transfer Header" temporary;
         AccountingPeriod: Record "Accounting Period";
         TempFailedReqLine: Record "Requisition Line" temporary;
         PurchasingCode: Record Purchasing;
         TempDocumentEntry: Record "Document Entry" temporary;
+        TempPurchaseOrderToPrint: Record "Purchase Header" temporary;
         ReqWkshMakeOrders: Codeunit "Req. Wksh.-Make Order";
         TransferExtendedText: Codeunit "Transfer Extended Text";
         ReserveReqLine: Codeunit "Req. Line-Reserve";
@@ -152,13 +154,16 @@ codeunit 333 "Req. Wksh.-Make Order"
 
             ProcessReqLineActions(ReqLine);
 
-            if PrintPurchOrders then
+            IsHandled := false;
+            OnCodeOnBeforeFinalizeOrderHeader(PurchOrderHeader, ReqLine, IsHandled);
+            if not IsHandled then
+                if PurchOrderHeader."Buy-from Vendor No." <> '' then
+                    FinalizeOrderHeader(PurchOrderHeader, ReqLine);
+
+            if PrintPurchOrders then begin
                 PrintTransOrder(TransHeader);
-
-            OnCodeOnBeforeFinalizeOrderHeader(PurchOrderHeader);
-
-            if PurchOrderHeader."Buy-from Vendor No." <> '' then
-                FinalizeOrderHeader(PurchOrderHeader, ReqLine);
+                PrintMultiplePurchaseOrders();
+            end;
 
             if PrevChangedDocOrderNo <> '' then
                 PrintChangedDocument(PrevChangedDocOrderType, PrevChangedDocOrderNo);
@@ -186,6 +191,7 @@ codeunit 333 "Req. Wksh.-Make Order"
 
                     ReqLine3.SetRange("Worksheet Template Name", "Worksheet Template Name");
                     ReqLine3.SetRange("Journal Batch Name", "Journal Batch Name");
+                    OnCodeOnAfterReqLine3SetFilters(ReqLine, ReqLine3);
                     if not ReqLine3.FindLast then
                         if IncStr("Journal Batch Name") <> '' then begin
                             ReqWkshName.Get("Worksheet Template Name", "Journal Batch Name");
@@ -218,8 +224,8 @@ codeunit 333 "Req. Wksh.-Make Order"
         repeat
             LineCount := LineCount + 1;
             Window.Update(2, LineCount);
-            CheckRecurringLine(ReqLine);
-            CheckReqWkshLine(ReqLine);
+            CheckRecurringReqLine(ReqLine);
+            CheckRequisitionLine(ReqLine);
             if ReqLine.Next = 0 then
                 ReqLine.FindSet();
         until ReqLine."Line No." = StartLineNo;
@@ -239,7 +245,7 @@ codeunit 333 "Req. Wksh.-Make Order"
         TempDocumentEntry.Copy(TempDocumentEntryNew, true);
     end;
 
-    local procedure CheckReqWkshLine(var ReqLine2: Record "Requisition Line")
+    procedure CheckRequisitionLine(var ReqLine2: Record "Requisition Line")
     var
         SalesLine: Record "Sales Line";
         Purchasing: Record Purchasing;
@@ -254,11 +260,9 @@ codeunit 333 "Req. Wksh.-Make Order"
                 if ("Action Message" = "Action Message"::" ") or
                    ("Action Message" = "Action Message"::New)
                 then
-                    if "Replenishment System" = "Replenishment System"::Purchase then begin
-                        if "Planning Line Origin" = "Planning Line Origin"::"Order Planning" then
-                            TestField("Supply From");
-                        TestField("Vendor No.")
-                    end else
+                    if "Replenishment System" = "Replenishment System"::Purchase then
+                        TestFieldsForPurchase(ReqLine2)
+                    else
                         if "Replenishment System" = "Replenishment System"::Transfer then begin
                             TestField("Location Code");
                             if "Planning Line Origin" = "Planning Line Origin"::"Order Planning" then
@@ -319,6 +323,19 @@ codeunit 333 "Req. Wksh.-Make Order"
         OnAfterCheckReqWkshLine(ReqLine2, SuppressCommit);
     end;
 
+    local procedure TestFieldsForPurchase(var RequisitionLine: Record "Requisition Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeTestFieldsForPurchase(RequisitionLine, IsHandled);
+        if IsHandled then
+            exit;
+        if RequisitionLine."Planning Line Origin" = RequisitionLine."Planning Line Origin"::"Order Planning" then
+            RequisitionLine.TestField("Supply From");
+        RequisitionLine.TestField("Vendor No.")
+    end;
+
     local procedure CarryOutReqLineAction(var ReqLine: Record "Requisition Line")
     var
         CarryOutAction: Codeunit "Carry Out Action";
@@ -359,7 +376,9 @@ codeunit 333 "Req. Wksh.-Make Order"
                         "Action Message"::New, "Action Message"::" ":
                             begin
                                 CarryOutAction.SetPrintOrder(PrintPurchOrders);
+                                GetTransferHeader(TransHeader, ReqLine);
                                 CarryOutAction.InsertTransLine(ReqLine, TransHeader);
+                                SetTransferHeader(TransHeader);
                                 OnCarryOutReqLineActionOnAfterInsertTransLine(TransHeader);
                                 OrderCounter := OrderCounter + 1;
                             end;
@@ -501,7 +520,10 @@ codeunit 333 "Req. Wksh.-Make Order"
         DimensionSetIDArr: array[10] of Integer;
         IsHandled: Boolean;
     begin
-        OnBeforeInsertPurchOrderLine(ReqLine2, PurchOrderHeader, NextLineNo);
+        IsHandled := false;
+        OnBeforeInsertPurchOrderLine(ReqLine2, PurchOrderHeader, NextLineNo, IsHandled);
+        if IsHandled then
+            exit;
 
         with ReqLine2 do begin
             if ("No." = '') or ("Vendor No." = '') or (Quantity = 0) then
@@ -610,7 +632,7 @@ codeunit 333 "Req. Wksh.-Make Order"
             end;
         end;
 
-        OnAfterInsertPurchOrderLine(PurchOrderLine, NextLineNo, ReqLine2);
+        OnAfterInsertPurchOrderLine(PurchOrderLine, NextLineNo, ReqLine2, PurchOrderHeader);
     end;
 
     local procedure CheckPurchOrderLineShipToCode(var RequisitionLine: Record "Requisition Line")
@@ -651,7 +673,7 @@ codeunit 333 "Req. Wksh.-Make Order"
             PurchOrderHeader."Your Reference" := ReferenceReq;
             PurchOrderHeader."Order Date" := OrderDateReq;
             PurchOrderHeader."Expected Receipt Date" := ReceiveDateReq;
-            PurchOrderHeader.Validate("Buy-from Vendor No.", "Vendor No.");
+            ValidateBuyFromVendorNo(PurchOrderHeader, ReqLine2);
             if "Order Address Code" <> '' then
                 PurchOrderHeader.Validate("Order Address Code", "Order Address Code");
 
@@ -692,11 +714,21 @@ codeunit 333 "Req. Wksh.-Make Order"
             PurchOrderHeader.Mark(true);
             TempDocumentEntry.Init();
             TempDocumentEntry."Table ID" := DATABASE::"Purchase Header";
-            TempDocumentEntry."Document Type" := PurchOrderHeader."Document Type"::Order;
+            TempDocumentEntry."Document Type" := PurchOrderHeader."Document Type"::Order.AsInteger();
             TempDocumentEntry."Document No." := PurchOrderHeader."No.";
             TempDocumentEntry."Entry No." := TempDocumentEntry.Count + 1;
             TempDocumentEntry.Insert();
         end;
+    end;
+
+    local procedure ValidateBuyFromVendorNo(var PurchOrderHeader: Record "Purchase Header"; var RequisitionLine: Record "Requisition Line")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeValidateBuyFromVendorNo(PurchOrderHeader, RequisitionLine, IsHandled);
+        if not IsHandled then
+            PurchOrderHeader.Validate("Buy-from Vendor No.", RequisitionLine."Vendor No.");
     end;
 
     local procedure UpdateShipToOrLocationCode(var RequisitionLine: Record "Requisition Line"; PurchaseHeader: Record "Purchase Header")
@@ -717,7 +749,6 @@ codeunit 333 "Req. Wksh.-Make Order"
     local procedure FinalizeOrderHeader(PurchOrderHeader: Record "Purchase Header"; var ReqLine: Record "Requisition Line")
     var
         ReqLine2: Record "Requisition Line";
-        CarryOutAction: Codeunit "Carry Out Action";
         IsHandled: Boolean;
     begin
         if ReqTemplate.Recurring then begin
@@ -787,11 +818,14 @@ codeunit 333 "Req. Wksh.-Make Order"
         if not SuppressCommit then
             Commit();
 
-        CarryOutAction.SetPrintOrder(PrintPurchOrders);
-        CarryOutAction.PrintPurchaseOrder(PurchOrderHeader);
+        if PrintPurchOrders then
+            if PurchOrderHeader.Get(PurchOrderHeader."Document Type", PurchOrderHeader."No.") then begin
+                TempPurchaseOrderToPrint := PurchOrderHeader;
+                TempPurchaseOrderToPrint.Insert();
+            end;
     end;
 
-    local procedure CheckRecurringLine(var ReqLine2: Record "Requisition Line")
+    procedure CheckRecurringReqLine(var ReqLine2: Record "Requisition Line")
     var
         DummyDateFormula: DateFormula;
     begin
@@ -993,6 +1027,21 @@ codeunit 333 "Req. Wksh.-Make Order"
         end;
     end;
 
+    local procedure PrintMultiplePurchaseOrders()
+    var
+        PurchaseHeader: Record "Purchase Header";
+        CarryOutAction: Codeunit "Carry Out Action";
+    begin
+        if TempPurchaseOrderToPrint.Count() = 1 then begin
+            TempPurchaseOrderToPrint.FindFirst();
+            PurchaseHeader.Get(TempPurchaseOrderToPrint."Document Type", TempPurchaseOrderToPrint."No.");
+            PrintPurchOrder(PurchaseHeader);
+        end else begin
+            CarryOutAction.SetPrintOrder(PrintPurchOrders);
+            CarryOutAction.PrintMultiplePurchaseOrders(TempPurchaseOrderToPrint);
+        end;
+    end;
+
     local procedure ProcessReqLineActions(var ReqLine: Record "Requisition Line")
     begin
         OnBeforeProcessReqLineActions(ReqLine, SuppressCommit, PlanningResiliency);
@@ -1036,7 +1085,7 @@ codeunit 333 "Req. Wksh.-Make Order"
               "Transfer-from Code", "Purchasing Code");
     end;
 
-    local procedure CheckAddressDetails(SalesOrderNo: Code[20]; SalesLineNo: Integer; UpdateAddressDetails: Boolean) Result: Boolean
+    procedure CheckAddressDetails(SalesOrderNo: Code[20]; SalesLineNo: Integer; UpdateAddressDetails: Boolean) Result: Boolean
     var
         SalesLine: Record "Sales Line";
         Purchasing: Record Purchasing;
@@ -1076,7 +1125,7 @@ codeunit 333 "Req. Wksh.-Make Order"
               (PrevPurchCode <> "Purchasing Code") or
               CheckAddressDetails("Sales Order No.", "Sales Order Line No.", UpdateAddressDetails);
 
-        OnBeforeCheckInsertFinalizePurchaseOrderHeader(RequisitionLine, PurchOrderHeader, CheckInsert, OrderCounter);
+        OnBeforeCheckInsertFinalizePurchaseOrderHeader(RequisitionLine, PurchOrderHeader, CheckInsert, OrderCounter, PrevPurchCode, PrevLocationCode, PrevShipToCode, UpdateAddressDetails);
         exit(CheckInsert);
     end;
 
@@ -1144,7 +1193,7 @@ codeunit 333 "Req. Wksh.-Make Order"
         SuppressCommit := NewSuppressCommit;
     end;
 
-    local procedure PurchaseOrderLineMatchReqLine(ReqLine: Record "Requisition Line"): Boolean
+    procedure PurchaseOrderLineMatchReqLine(ReqLine: Record "Requisition Line"): Boolean
     begin
         if PurchOrderLine."Drop Shipment" then
             exit(
@@ -1157,6 +1206,20 @@ codeunit 333 "Req. Wksh.-Make Order"
               (ReqLine."Sales Order Line No." = PurchOrderLine."Special Order Sales Line No."));
 
         exit(true);
+    end;
+
+    local procedure GetTransferHeader(var TransferHeader: Record "Transfer Header"; RequisitionLine: Record "Requisition Line")
+    begin
+        TempTransHeader.SetRange("Transfer-from Code", RequisitionLine."Transfer-from Code");
+        TempTransHeader.SetRange("Transfer-to Code", RequisitionLine."Location Code");
+        if TempTransHeader.FindFirst() then
+            TransferHeader.Get(TempTransHeader."No.");
+    end;
+
+    local procedure SetTransferHeader(TransferHeader: Record "Transfer Header")
+    begin
+        TempTransHeader := TransferHeader;
+        if TempTransHeader.Insert() then;
     end;
 
     [IntegrationEvent(false, false)]
@@ -1195,7 +1258,7 @@ codeunit 333 "Req. Wksh.-Make Order"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertPurchOrderLine(var RequisitionLine: Record "Requisition Line"; var PurchaseHeader: Record "Purchase Header"; var NextLineNo: Integer)
+    local procedure OnBeforeInsertPurchOrderLine(var RequisitionLine: Record "Requisition Line"; var PurchaseHeader: Record "Purchase Header"; var NextLineNo: Integer; var IsHandled: Boolean)
     begin
     end;
 
@@ -1224,13 +1287,18 @@ codeunit 333 "Req. Wksh.-Make Order"
     begin
     end;
 
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckInsertFinalizePurchaseOrderHeader(RequisitionLine: Record "Requisition Line"; var PurchaseHeader: Record "Purchase Header"; var CheckInsert: Boolean; var OrderCounter: Integer)
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeCheckInsertFinalizePurchaseOrderHeader(RequisitionLine: Record "Requisition Line"; var PurchaseHeader: Record "Purchase Header"; var CheckInsert: Boolean; var OrderCounter: Integer; var PrevPurchCode: Code[10]; PrevLocationCode: Code[10]; var PrevShipToCode: Code[10]; var UpdateAddressDetails: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetReqLineSortingKey(var RequisitionLine: Record "Requisition Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestFieldsForPurchase(var RequisitionLine: Record "Requisition Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -1275,7 +1343,7 @@ codeunit 333 "Req. Wksh.-Make Order"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterInsertPurchOrderLine(var PurchOrderLine: Record "Purchase Line"; var NextLineNo: Integer; var RequisitionLine: Record "Requisition Line")
+    local procedure OnAfterInsertPurchOrderLine(var PurchOrderLine: Record "Purchase Line"; var NextLineNo: Integer; var RequisitionLine: Record "Requisition Line"; var PurchOrderHeader: Record "Purchase Header")
     begin
     end;
 
@@ -1305,6 +1373,11 @@ codeunit 333 "Req. Wksh.-Make Order"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateBuyFromVendorNo(var PurchOrderHeader: Record "Purchase Header"; var RequisitionLine: Record "Requisition Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnCarryOutReqLineActionOnCaseReplenishmentSystemElse(var ReqLine: Record "Requisition Line");
     begin
     end;
@@ -1325,7 +1398,12 @@ codeunit 333 "Req. Wksh.-Make Order"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCodeOnBeforeFinalizeOrderHeader(PurchOrderHeader: Record "Purchase Header")
+    local procedure OnCodeOnAfterReqLine3SetFilters(ReqLine: Record "Requisition Line"; var ReqLine3: Record "Requisition Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCodeOnBeforeFinalizeOrderHeader(PurchOrderHeader: Record "Purchase Header"; var ReqLine: Record "Requisition Line"; var IsHandled: Boolean)
     begin
     end;
 

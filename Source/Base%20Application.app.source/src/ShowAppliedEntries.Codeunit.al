@@ -5,16 +5,15 @@ codeunit 5801 "Show Applied Entries"
     TableNo = "Item Ledger Entry";
 
     trigger OnRun()
+    var
+        TempItemLedgerEntry: Record "Item Ledger Entry" temporary;
     begin
-        TempItemEntry.DeleteAll();
-        FindAppliedEntry(Rec);
-        PAGE.RunModal(PAGE::"Applied Item Entries", TempItemEntry);
+        TempItemLedgerEntry.DeleteAll();
+        FindAppliedEntries(Rec, TempItemLedgerEntry);
+        PAGE.RunModal(PAGE::"Applied Item Entries", TempItemLedgerEntry);
     end;
 
-    var
-        TempItemEntry: Record "Item Ledger Entry" temporary;
-
-    local procedure FindAppliedEntry(ItemLedgEntry: Record "Item Ledger Entry")
+    procedure FindAppliedEntries(ItemLedgEntry: Record "Item Ledger Entry"; var TempItemLedgerEntry: Record "Item Ledger Entry" temporary)
     var
         ItemApplnEntry: Record "Item Application Entry";
     begin
@@ -28,7 +27,7 @@ codeunit 5801 "Show Applied Entries"
                 OnFindAppliedEntryOnAfterSetFilters(ItemApplnEntry, ItemLedgEntry);
                 if ItemApplnEntry.Find('-') then
                     repeat
-                        InsertTempEntry(ItemApplnEntry."Outbound Item Entry No.", ItemApplnEntry.Quantity);
+                        InsertTempEntry(TempItemLedgerEntry, ItemApplnEntry."Outbound Item Entry No.", ItemApplnEntry.Quantity);
                     until ItemApplnEntry.Next = 0;
             end else begin
                 ItemApplnEntry.Reset();
@@ -39,12 +38,12 @@ codeunit 5801 "Show Applied Entries"
                 OnFindAppliedEntryOnAfterSetFilters(ItemApplnEntry, ItemLedgEntry);
                 if ItemApplnEntry.Find('-') then
                     repeat
-                        InsertTempEntry(ItemApplnEntry."Inbound Item Entry No.", -ItemApplnEntry.Quantity);
+                        InsertTempEntry(TempItemLedgerEntry, ItemApplnEntry."Inbound Item Entry No.", -ItemApplnEntry.Quantity);
                     until ItemApplnEntry.Next = 0;
             end;
     end;
 
-    local procedure InsertTempEntry(EntryNo: Integer; AppliedQty: Decimal)
+    local procedure InsertTempEntry(var TempItemLedgerEntry: Record "Item Ledger Entry" temporary; EntryNo: Integer; AppliedQty: Decimal)
     var
         ItemLedgEntry: Record "Item Ledger Entry";
         IsHandled: Boolean;
@@ -52,26 +51,26 @@ codeunit 5801 "Show Applied Entries"
         ItemLedgEntry.Get(EntryNo);
 
         IsHandled := false;
-        OnBeforeInsertTempEntry(ItemLedgEntry, IsHandled, TempItemEntry);
+        OnBeforeInsertTempEntry(ItemLedgEntry, IsHandled, TempItemLedgerEntry, AppliedQty);
         if IsHandled then
             exit;
 
         if AppliedQty * ItemLedgEntry.Quantity < 0 then
             exit;
 
-        if not TempItemEntry.Get(EntryNo) then begin
-            TempItemEntry.Init();
-            TempItemEntry := ItemLedgEntry;
-            TempItemEntry.Quantity := AppliedQty;
-            TempItemEntry.Insert();
+        if not TempItemLedgerEntry.Get(EntryNo) then begin
+            TempItemLedgerEntry.Init();
+            TempItemLedgerEntry := ItemLedgEntry;
+            TempItemLedgerEntry.Quantity := AppliedQty;
+            TempItemLedgerEntry.Insert();
         end else begin
-            TempItemEntry.Quantity := TempItemEntry.Quantity + AppliedQty;
-            TempItemEntry.Modify();
+            TempItemLedgerEntry.Quantity := TempItemLedgerEntry.Quantity + AppliedQty;
+            TempItemLedgerEntry.Modify();
         end;
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertTempEntry(ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean; var TempItemLedgerEntry: Record "Item Ledger Entry" temporary)
+    local procedure OnBeforeInsertTempEntry(ItemLedgerEntry: Record "Item Ledger Entry"; var IsHandled: Boolean; var TempItemLedgerEntry: Record "Item Ledger Entry" temporary; AppliedQty: Decimal)
     begin
     end;
 

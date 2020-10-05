@@ -75,11 +75,9 @@ table 1301 "Item Template"
             DecimalPlaces = 0 : 5;
             MaxValue = 100;
         }
-        field(21; "Costing Method"; Option)
+        field(21; "Costing Method"; Enum "Costing Method")
         {
             Caption = 'Costing Method';
-            OptionCaption = 'FIFO,LIFO,Specific,Average,Standard';
-            OptionMembers = FIFO,LIFO,Specific,"Average",Standard;
         }
         field(28; "Indirect Cost %"; Decimal)
         {
@@ -151,7 +149,7 @@ table 1301 "Item Template"
 
     trigger OnInsert()
     var
-        FieldRefArray: array[17] of FieldRef;
+        FieldRefArray: array[30] of FieldRef;
         RecRef: RecordRef;
     begin
         TestField("Template Name");
@@ -163,7 +161,7 @@ table 1301 "Item Template"
 
     trigger OnModify()
     var
-        FieldRefArray: array[17] of FieldRef;
+        FieldRefArray: array[30] of FieldRef;
         RecRef: RecordRef;
     begin
         TestField(Code);
@@ -238,7 +236,7 @@ table 1301 "Item Template"
         DimensionsTemplate: Record "Dimensions Template";
         ConfigTemplateHeader: Record "Config. Template Header";
         RecRef: RecordRef;
-        FieldRefArray: array[17] of FieldRef;
+        FieldRefArray: array[30] of FieldRef;
         NewTemplateCode: Code[10];
     begin
         RecRef.GetTable(Item);
@@ -264,7 +262,7 @@ table 1301 "Item Template"
 
     local procedure InsertConfigurationTemplateHeaderAndLines()
     var
-        FieldRefArray: array[17] of FieldRef;
+        FieldRefArray: array[30] of FieldRef;
         RecRef: RecordRef;
     begin
         RecRef.GetTable(Rec);

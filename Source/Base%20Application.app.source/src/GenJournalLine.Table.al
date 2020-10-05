@@ -91,6 +91,8 @@ table 81 "Gen. Journal Line"
             IF ("Account Type" = CONST(Employee)) Employee;
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
                 if "Account No." <> xRec."Account No." then begin
                     ClearAppliedAutomatically;
@@ -130,9 +132,15 @@ table 81 "Gen. Journal Line"
                 Validate("VAT Prod. Posting Group");
                 UpdateLineBalance;
                 UpdateSource;
+
+                IsHandled := false;
+                OnAccountNoOnValidateOnBeforeCreateDim(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 CreateDim(
-                  DimMgt.TypeToTableID1("Account Type"), "Account No.",
-                  DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
+                  DimMgt.TypeToTableID1("Account Type".AsInteger()), "Account No.",
+                  DimMgt.TypeToTableID1("Bal. Account Type".AsInteger()), "Bal. Account No.",
                   DATABASE::Job, "Job No.",
                   DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code",
                   DATABASE::Campaign, "Campaign No.");
@@ -161,8 +169,10 @@ table 81 "Gen. Journal Line"
                 Validate("Document Date", "Posting Date");
                 ValidateCurrencyCode();
 
+                OnValidatePostingDateOnAfterValidateCurrencyCode(Rec, xRec);
+
                 if ("Posting Date" <> xRec."Posting Date") and (Amount <> 0) then begin
-                    ChangePostingDateWarning;
+                    ChangePostingDateWarning();
                     PaymentToleranceMgt.PmtTolGenJnl(Rec);
                 end;
 
@@ -319,8 +329,8 @@ table 81 "Gen. Journal Line"
                     UpdateLineBalance;
                     UpdateSource;
                     CreateDim(
-                      DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
-                      DimMgt.TypeToTableID1("Account Type"), "Account No.",
+                      DimMgt.TypeToTableID1("Bal. Account Type".AsInteger()), "Bal. Account No.",
+                      DimMgt.TypeToTableID1("Account Type".AsInteger()), "Account No.",
                       DATABASE::Job, "Job No.",
                       DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code",
                       DATABASE::Campaign, "Campaign No.");
@@ -362,8 +372,8 @@ table 81 "Gen. Journal Line"
                 UpdateLineBalance;
                 UpdateSource;
                 CreateDim(
-                  DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
-                  DimMgt.TypeToTableID1("Account Type"), "Account No.",
+                  DimMgt.TypeToTableID1("Bal. Account Type".AsInteger()), "Bal. Account No.",
+                  DimMgt.TypeToTableID1("Account Type".AsInteger()), "Account No.",
                   DATABASE::Job, "Job No.",
                   DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code",
                   DATABASE::Campaign, "Campaign No.");
@@ -595,8 +605,8 @@ table 81 "Gen. Journal Line"
 
                 CreateDim(
                   DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code",
-                  DimMgt.TypeToTableID1("Account Type"), "Account No.",
-                  DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
+                  DimMgt.TypeToTableID1("Account Type".AsInteger()), "Account No.",
+                  DimMgt.TypeToTableID1("Bal. Account Type".AsInteger()), "Bal. Account No.",
                   DATABASE::Job, "Job No.",
                   DATABASE::Campaign, "Campaign No.");
             end;
@@ -633,7 +643,7 @@ table 81 "Gen. Journal Line"
             trigger OnLookup()
             var
                 PaymentToleranceMgt: Codeunit "Payment Tolerance Management";
-                AccType: Option "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset","IC Partner",Employee;
+                AccType: Enum "Gen. Journal Account Type";
                 AccNo: Code[20];
             begin
                 xRec.Amount := Amount;
@@ -693,6 +703,7 @@ table 81 "Gen. Journal Line"
                                     CustLedgEntry.SetRange("Document Type", xRec."Applies-to Doc. Type");
                                 CustLedgEntry.SetRange("Customer No.", TempGenJnlLine."Account No.");
                                 CustLedgEntry.SetRange(Open, true);
+                                OnAppliesToDocNoOnValidateOnAfterCustLedgEntrySetFilters(Rec, CustLedgEntry);
                                 if CustLedgEntry.FindFirst then begin
                                     if CustLedgEntry."Amount to Apply" <> 0 then begin
                                         CustLedgEntry."Amount to Apply" := 0;
@@ -710,6 +721,7 @@ table 81 "Gen. Journal Line"
                                     VendLedgEntry.SetRange("Document Type", xRec."Applies-to Doc. Type");
                                 VendLedgEntry.SetRange("Vendor No.", TempGenJnlLine."Account No.");
                                 VendLedgEntry.SetRange(Open, true);
+                                OnAppliesToDocNoOnValidateOnAfterVendLedgEntrySetFilters(Rec, VendLedgEntry);
                                 if VendLedgEntry.FindFirst then begin
                                     if VendLedgEntry."Amount to Apply" <> 0 then begin
                                         VendLedgEntry."Amount to Apply" := 0;
@@ -793,18 +805,16 @@ table 81 "Gen. Journal Line"
                 if "Job No." = '' then begin
                     CreateDim(
                       DATABASE::Job, "Job No.",
-                      DimMgt.TypeToTableID1("Account Type"), "Account No.",
-                      DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
+                      DimMgt.TypeToTableID1("Account Type".AsInteger()), "Account No.",
+                      DimMgt.TypeToTableID1("Bal. Account Type".AsInteger()), "Bal. Account No.",
                       DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code",
                       DATABASE::Campaign, "Campaign No.");
                     exit;
                 end;
 
-                TestField("Account Type", "Account Type"::"G/L Account");
+                CheckAccountTypeOnJobValidation();
 
-                if "Bal. Account No." <> '' then
-                    if not ("Bal. Account Type" in ["Bal. Account Type"::"G/L Account", "Bal. Account Type"::"Bank Account"]) then
-                        Error(Text016, FieldCaption("Bal. Account Type"));
+                CheckBalAccountNoOnJobNoValidation();
 
                 Job.Get("Job No.");
                 Job.TestBlocked;
@@ -812,8 +822,8 @@ table 81 "Gen. Journal Line"
 
                 CreateDim(
                   DATABASE::Job, "Job No.",
-                  DimMgt.TypeToTableID1("Account Type"), "Account No.",
-                  DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
+                  DimMgt.TypeToTableID1("Account Type".AsInteger()), "Account No.",
+                  DimMgt.TypeToTableID1("Bal. Account Type".AsInteger()), "Bal. Account No.",
                   DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code",
                   DATABASE::Campaign, "Campaign No.");
             end;
@@ -979,12 +989,10 @@ table 81 "Gen. Journal Line"
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
         }
-        field(53; "Recurring Method"; Option)
+        field(53; "Recurring Method"; Enum "Gen. Journal Recurring Method")
         {
             BlankZero = true;
             Caption = 'Recurring Method';
-            OptionCaption = ' ,F  Fixed,V  Variable,B  Balance,RF Reversing Fixed,RV Reversing Variable,RB Reversing Balance';
-            OptionMembers = " ","F  Fixed","V  Variable","B  Balance","RF Reversing Fixed","RV Reversing Variable","RB Reversing Balance";
 
             trigger OnValidate()
             begin
@@ -1006,18 +1014,16 @@ table 81 "Gen. Journal Line"
         field(56; "Allocated Amt. (LCY)"; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Gen. Jnl. Allocation".Amount WHERE("Journal Template Name" = FIELD("Journal Template Name"),
+            CalcFormula = Sum("Gen. Jnl. Allocation".Amount WHERE("Journal Template Name" = FIELD("Journal Template Name"),
                                                                    "Journal Batch Name" = FIELD("Journal Batch Name"),
                                                                    "Journal Line No." = FIELD("Line No.")));
             Caption = 'Allocated Amt. (LCY)';
             Editable = false;
             FieldClass = FlowField;
         }
-        field(57; "Gen. Posting Type"; Option)
+        field(57; "Gen. Posting Type"; Enum "General Posting Type")
         {
             Caption = 'Gen. Posting Type';
-            OptionCaption = ' ,Purchase,Sale,Settlement';
-            OptionMembers = " ",Purchase,Sale,Settlement;
 
             trigger OnValidate()
             var
@@ -1030,7 +1036,7 @@ table 81 "Gen. Journal Line"
                 if ("Gen. Posting Type" = "Gen. Posting Type"::Settlement) and (CurrFieldNo <> 0) then
                     Error(Text006, "Gen. Posting Type");
                 CheckVATInAlloc;
-                if "Gen. Posting Type" > 0 then
+                if "Gen. Posting Type" <> "Gen. Posting Type"::" " then
                     Validate("VAT Prod. Posting Group");
                 if "Gen. Posting Type" <> "Gen. Posting Type"::Purchase then
                     Validate("Use Tax", false)
@@ -1105,6 +1111,8 @@ table 81 "Gen. Journal Line"
                 if ("Bal. Account Type" = "Bal. Account Type"::Employee) and ("Currency Code" <> '') then
                     Error(OnlyLocalCurrencyForEmployeeErr);
 
+                OnValidateBalAccountTypeOnBeforeSetBalAccountNo(Rec, xRec);
+
                 Validate("Bal. Account No.", '');
                 Validate("IC Partner G/L Acc. No.", '');
                 if "Bal. Account Type" in
@@ -1148,11 +1156,9 @@ table 81 "Gen. Journal Line"
                 end;
             end;
         }
-        field(64; "Bal. Gen. Posting Type"; Option)
+        field(64; "Bal. Gen. Posting Type"; Enum "General Posting Type")
         {
             Caption = 'Bal. Gen. Posting Type';
-            OptionCaption = ' ,Purchase,Sale,Settlement';
-            OptionMembers = " ",Purchase,Sale,Settlement;
 
             trigger OnValidate()
             var
@@ -1165,7 +1171,7 @@ table 81 "Gen. Journal Line"
                     TestField("Bal. Gen. Posting Type", "Bal. Gen. Posting Type"::" ");
                 if ("Bal. Gen. Posting Type" = "Gen. Posting Type"::Settlement) and (CurrFieldNo <> 0) then
                     Error(Text006, "Bal. Gen. Posting Type");
-                if "Bal. Gen. Posting Type" > 0 then
+                if "Bal. Gen. Posting Type" <> "Bal. Gen. Posting Type"::" " then
                     Validate("Bal. VAT Prod. Posting Group");
 
                 if ("Account Type" <> "Account Type"::"Fixed Asset") and
@@ -1625,7 +1631,7 @@ table 81 "Gen. Journal Line"
                 if JobTaskIsSet then begin
                     CreateTempJobJnlLine();
                     UpdatePricesFromJobJnlLine();
-                end
+                end;
             end;
         }
         field(91; "VAT Prod. Posting Group"; Code[20])
@@ -1647,7 +1653,7 @@ table 81 "Gen. Journal Line"
                 IsHandled := false;
                 OnValidateVATProdPostingGroupOnBeforeVATCalculationCheck(Rec, VATPostingSetup, IsHandled);
                 if not IsHandled then
-                    if "Gen. Posting Type" <> 0 then begin
+                    if "Gen. Posting Type" <> "Gen. Posting Type"::" " then begin
                         GetVATPostingSetup("VAT Bus. Posting Group", "VAT Prod. Posting Group");
                         "VAT Calculation Type" := VATPostingSetup."VAT Calculation Type";
                         case "VAT Calculation Type" of
@@ -1667,7 +1673,7 @@ table 81 "Gen. Journal Line"
                 if JobTaskIsSet then begin
                     CreateTempJobJnlLine();
                     UpdatePricesFromJobJnlLine();
-                end
+                end;
             end;
         }
         field(92; "Bal. VAT Bus. Posting Group"; Code[20])
@@ -1699,7 +1705,7 @@ table 81 "Gen. Journal Line"
 
                 "Bal. VAT %" := 0;
                 "Bal. VAT Calculation Type" := "Bal. VAT Calculation Type"::"Normal VAT";
-                if "Bal. Gen. Posting Type" <> 0 then begin
+                if "Bal. Gen. Posting Type" <> "Bal. Gen. Posting Type"::" " then begin
                     GetVATPostingSetup("Bal. VAT Bus. Posting Group", "Bal. VAT Prod. Posting Group");
                     "Bal. VAT Calculation Type" := VATPostingSetup."VAT Calculation Type";
                     case "Bal. VAT Calculation Type" of
@@ -2012,7 +2018,7 @@ table 81 "Gen. Journal Line"
         }
         field(291; "Has Payment Export Error"; Boolean)
         {
-            CalcFormula = Exist ("Payment Jnl. Export Error Text" WHERE("Journal Template Name" = FIELD("Journal Template Name"),
+            CalcFormula = Exist("Payment Jnl. Export Error Text" WHERE("Journal Template Name" = FIELD("Journal Template Name"),
                                                                         "Journal Batch Name" = FIELD("Journal Batch Name"),
                                                                         "Journal Line No." = FIELD("Line No.")));
             Caption = 'Has Payment Export Error';
@@ -2027,7 +2033,7 @@ table 81 "Gen. Journal Line"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
 
             trigger OnValidate()
@@ -2048,7 +2054,14 @@ table 81 "Gen. Journal Line"
             TableRelation = "Job Task"."Job Task No." WHERE("Job No." = FIELD("Job No."));
 
             trigger OnValidate()
+            var
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeValidateJobTaskNo(xRec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if "Job Task No." <> xRec."Job Task No." then
                     Validate("Job Planning Line No.", 0);
                 if "Job Task No." = '' then begin
@@ -2392,8 +2405,9 @@ table 81 "Gen. Journal Line"
                 if "Deferral Code" <> '' then
                     TestField("Account Type", "Account Type"::"G/L Account");
 
-                DeferralUtilities.DeferralCodeOnValidate("Deferral Code", DeferralDocType::"G/L", "Journal Template Name", "Journal Batch Name",
-                  0, '', "Line No.", GetDeferralAmount(), "Posting Date", Description, "Currency Code");
+                DeferralUtilities.DeferralCodeOnValidate(
+                    "Deferral Code", DeferralDocType::"G/L".AsInteger(), "Journal Template Name", "Journal Batch Name",
+                    0, '', "Line No.", GetDeferralAmount(), "Posting Date", Description, "Currency Code");
             end;
         }
         field(1701; "Deferral Line No."; Integer)
@@ -2409,8 +2423,8 @@ table 81 "Gen. Journal Line"
             begin
                 CreateDim(
                   DATABASE::Campaign, "Campaign No.",
-                  DimMgt.TypeToTableID1("Account Type"), "Account No.",
-                  DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
+                  DimMgt.TypeToTableID1("Account Type".AsInteger()), "Account No.",
+                  DimMgt.TypeToTableID1("Bal. Account Type".AsInteger()), "Bal. Account No.",
                   DATABASE::Job, "Job No.",
                   DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code");
             end;
@@ -2597,6 +2611,23 @@ table 81 "Gen. Journal Line"
         {
             Caption = 'Check Transmitted';
         }
+        field(5703; "Reverse Date Calculation"; DateFormula)
+        {
+            Caption = 'Reverse Date Calculation';
+
+            trigger OnValidate()
+            var
+                GenJournalTemplate: Record "Gen. Journal Template";
+            begin
+                if Format("Reverse Date Calculation") = '' then
+                    exit;
+
+                GenJournalTemplate.Get("Journal Template Name");
+                GenJournalTemplate.TestField(Recurring);
+                if not ("Recurring Method" in ["Recurring Method"::"RF Reversing Fixed", "Recurring Method"::"RV Reversing Variable", "Recurring Method"::"RB Reversing Balance"]) then
+                    FieldError("Recurring Method");
+            end;
+        }
         field(8000; Id; Guid)
         {
             Caption = 'Id';
@@ -2607,7 +2638,7 @@ table 81 "Gen. Journal Line"
         field(8001; "Account Id"; Guid)
         {
             Caption = 'Account Id';
-            TableRelation = "G/L Account".Id;
+            TableRelation = "G/L Account".SystemId;
 
             trigger OnValidate()
             begin
@@ -2617,7 +2648,7 @@ table 81 "Gen. Journal Line"
         field(8002; "Customer Id"; Guid)
         {
             Caption = 'Customer Id';
-            TableRelation = Customer.Id;
+            TableRelation = Customer.SystemId;
 
             trigger OnValidate()
             begin
@@ -2627,7 +2658,8 @@ table 81 "Gen. Journal Line"
         field(8003; "Applies-to Invoice Id"; Guid)
         {
             Caption = 'Applies-to Invoice Id';
-            TableRelation = "Sales Invoice Header".Id;
+            TableRelation = "Sales Invoice Entity Aggregate".Id;
+            ValidateTableRelation = false;
 
             trigger OnValidate()
             begin
@@ -2645,7 +2677,7 @@ table 81 "Gen. Journal Line"
         field(8006; "Journal Batch Id"; Guid)
         {
             Caption = 'Journal Batch Id';
-            TableRelation = "Gen. Journal Batch".Id;
+            TableRelation = "Gen. Journal Batch".SystemId;
 
             trigger OnValidate()
             begin
@@ -2655,7 +2687,7 @@ table 81 "Gen. Journal Line"
         field(8007; "Payment Method Id"; Guid)
         {
             Caption = 'Payment Method Id';
-            TableRelation = "Payment Method".Id;
+            TableRelation = "Payment Method".SystemId;
 
             trigger OnValidate()
             begin
@@ -2741,9 +2773,8 @@ table 81 "Gen. Journal Line"
             GenJnlAlloc.DeleteAll();
 
         DeferralUtilities.DeferralCodeOnDelete(
-          DeferralDocType::"G/L",
-          "Journal Template Name",
-          "Journal Batch Name", 0, '', "Line No.");
+            DeferralDocType::"G/L".AsInteger(),
+            "Journal Template Name", "Journal Batch Name", 0, '', "Line No.");
 
         Validate("Incoming Document Entry No.", 0);
     end;
@@ -2808,8 +2839,6 @@ table 81 "Gen. Journal Line"
         GenJnlTemplate: Record "Gen. Journal Template";
         GenJnlBatch: Record "Gen. Journal Batch";
         GenJnlLine: Record "Gen. Journal Line";
-        Currency: Record Currency;
-        CurrExchRate: Record "Currency Exchange Rate";
         PaymentTerms: Record "Payment Terms";
         CustLedgEntry: Record "Cust. Ledger Entry";
         VendLedgEntry: Record "Vendor Ledger Entry";
@@ -2836,14 +2865,13 @@ table 81 "Gen. Journal Line"
         DeferralUtilities: Codeunit "Deferral Utilities";
         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
         Window: Dialog;
-        DeferralDocType: Option Purchase,Sales,"G/L";
+        DeferralDocType: Enum "Deferral Document Type";
         CurrencyCode: Code[10];
         Text014: Label 'The %1 %2 has a %3 %4.\\Do you still want to use %1 %2 in this journal line?', Comment = '%1=Caption of Table Customer, %2=Customer No, %3=Caption of field Bill-to Customer No, %4=Value of Bill-to customer no.';
         TemplateFound: Boolean;
         Text015: Label 'You are not allowed to apply and post an entry to an entry with an earlier posting date.\\Instead, post %1 %2 and then apply it to %3 %4.';
         CurrencyDate: Date;
         Text016: Label '%1 must be G/L Account or Bank Account.';
-        HideValidationDialog: Boolean;
         Text018: Label '%1 can only be set when %2 is set.';
         Text019: Label '%1 cannot be changed when %2 is set.';
         GLSetupRead: Boolean;
@@ -2861,6 +2889,12 @@ table 81 "Gen. Journal Line"
         SalespersonPurchPrivacyBlockErr: Label 'Privacy Blocked must not be true for Salesperson / Purchaser %1.', Comment = '%1 = salesperson / purchaser code.';
         BlockedErr: Label 'The Blocked field must not be %1 for %2 %3.', Comment = '%1=Blocked field value,%2=Account Type,%3=Account No.';
         BlockedEmplErr: Label 'You cannot export file because employee %1 is blocked due to privacy.', Comment = '%1 = Employee no. ';
+        InvoiceForGivenIDDoesNotExistErr: Label 'Invoice for given Applies-to Invoice Id does not exist.';
+
+    protected var
+        Currency: Record Currency;
+        CurrExchRate: Record "Currency Exchange Rate";
+        HideValidationDialog: Boolean;
 
     procedure EmptyLine() Result: Boolean
     var
@@ -2931,7 +2965,7 @@ table 81 "Gen. Journal Line"
             "Posting Date" := LastGenJnlLine."Posting Date";
             "Document Date" := LastGenJnlLine."Posting Date";
             "Document No." := LastGenJnlLine."Document No.";
-            OnSetUpNewLineOnBeforeIncrDocNo(GenJnlLine, LastGenJnlLine);
+            OnSetUpNewLineOnBeforeIncrDocNo(GenJnlLine, LastGenJnlLine, Balance, BottomLine);
             if BottomLine and
                (Balance - LastGenJnlLine."Balance (LCY)" = 0) and
                not LastGenJnlLine.EmptyLine
@@ -2987,6 +3021,18 @@ table 81 "Gen. Journal Line"
         "Dimension Set ID" := DimSetID;
         "Reason Code" := ReasonCode;
         OnAfterInitNewLine(Rec);
+    end;
+
+    local procedure CheckAccountTypeOnJobValidation()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckAccountTypeOnJobValidation(IsHandled);
+        if IsHandled then
+            exit;
+
+        TestField("Account Type", "Account Type"::"G/L Account");
     end;
 
     procedure CheckDocNoOnLines()
@@ -3113,7 +3159,7 @@ table 81 "Gen. Journal Line"
         CustLedgEntry2: Record "Cust. Ledger Entry";
         VendLedgEntry: Record "Vendor Ledger Entry";
         VendLedgEntry2: Record "Vendor Ledger Entry";
-        AccType: Option;
+        AccType: Enum "Gen. Journal Account Type";
         AccNo: Code[20];
     begin
         GetAccTypeAndNo(GenJnlLine2, AccType, AccNo);
@@ -3122,6 +3168,7 @@ table 81 "Gen. Journal Line"
                 begin
                     CustLedgEntry.SetRange("Customer No.", AccNo);
                     CustLedgEntry.SetRange("Applies-to ID", OriginalAppliesToID);
+                    OnRenumberAppliesToIDOnAfterCustLedgEntrySetFilters(GenJnlLine2, AccNo, CustLedgEntry);
                     if CustLedgEntry.FindSet then
                         repeat
                             CustLedgEntry2.Get(CustLedgEntry."Entry No.");
@@ -3159,7 +3206,7 @@ table 81 "Gen. Journal Line"
 
     local procedure CheckVATInAlloc()
     begin
-        if "Gen. Posting Type" <> 0 then begin
+        if "Gen. Posting Type" <> "Gen. Posting Type"::" " then begin
             GenJnlAlloc.Reset();
             GenJnlAlloc.SetRange("Journal Template Name", "Journal Template Name");
             GenJnlAlloc.SetRange("Journal Batch Name", "Journal Batch Name");
@@ -3171,7 +3218,7 @@ table 81 "Gen. Journal Line"
         end;
     end;
 
-    local procedure SetCurrencyCode(AccType2: Option "G/L Account",Customer,Vendor,"Bank Account"; AccNo2: Code[20]): Boolean
+    local procedure SetCurrencyCode(AccType2: Enum "Gen. Journal Account Type"; AccNo2: Code[20]): Boolean
     var
         BankAcc: Record "Bank Account";
     begin
@@ -3192,7 +3239,7 @@ table 81 "Gen. Journal Line"
             "Currency Factor" := CurrencyFactor;
     end;
 
-    local procedure GetCurrency()
+    protected procedure GetCurrency()
     begin
         if "Additional-Currency Posting" =
            "Additional-Currency Posting"::"Additional-Currency Amount Only"
@@ -3229,12 +3276,12 @@ table 81 "Gen. Journal Line"
         case true of
             SourceExists1 and not SourceExists2:
                 begin
-                    "Source Type" := "Account Type".AsInteger();
+                    "Source Type" := "Account Type";
                     "Source No." := "Account No.";
                 end;
             SourceExists2 and not SourceExists1:
                 begin
-                    "Source Type" := "Bal. Account Type".AsInteger();
+                    "Source Type" := "Bal. Account Type";
                     "Source No." := "Bal. Account No.";
                 end;
             else begin
@@ -3258,7 +3305,7 @@ table 81 "Gen. Journal Line"
         CheckDirectPosting(GLAcc);
     end;
 
-    local procedure CheckICPartner(ICPartnerCode: Code[20]; AccountType: Option "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset","IC Partner"; AccountNo: Code[20])
+    local procedure CheckICPartner(ICPartnerCode: Code[20]; AccountType: Enum "Gen. Journal Account Type"; AccountNo: Code[20])
     var
         ICPartner: Record "IC Partner";
     begin
@@ -3319,6 +3366,8 @@ table 81 "Gen. Journal Line"
                         UseFAAddCurrExchRate := DeprBook."Add.-Curr. Exch. Rate - Disp.";
                     "FA Posting Type"::Maintenance:
                         UseFAAddCurrExchRate := DeprBook."Add.-Curr. Exch. Rate - Maint.";
+                    else
+                        OnGetFAAddCurrExchRateOnCaseElse(Rec, DeprBook, UseFAAddCurrExchRate);
                 end;
                 if UseFAAddCurrExchRate then begin
                     FADeprBook.Get(FANo, "Depreciation Book Code");
@@ -3474,11 +3523,18 @@ table 81 "Gen. Journal Line"
         "Dimension Set ID" :=
           DimMgt.GetRecDefaultDimID(
             Rec, CurrFieldNo, TableID, No, "Source Code", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", 0, 0);
+
+        OnAfterCreateDim(Rec, CurrFieldNo);
     end;
 
     procedure ValidateShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    var
+        IsHandled: Boolean;
     begin
-        OnBeforeValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode);
+        IsHandled := false;
+        OnBeforeValidateShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode, IsHandled);
+        if IsHandled then
+            exit;
 
         TestField("Check Printed", false);
         DimMgt.ValidateShortcutDimValues(FieldNumber, ShortcutDimCode, "Dimension Set ID");
@@ -3529,7 +3585,14 @@ table 81 "Gen. Journal Line"
     end;
 
     procedure LookupShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeLookupShortcutDimCode(Rec, xRec, FieldNumber, ShortcutDimCode, IsHandled);
+        if IsHandled then
+            exit;
+
         TestField("Check Printed", false);
         DimMgt.LookupDimValueCode(FieldNumber, ShortcutDimCode);
         DimMgt.ValidateShortcutDimValues(FieldNumber, ShortcutDimCode, "Dimension Set ID");
@@ -3541,11 +3604,38 @@ table 81 "Gen. Journal Line"
     end;
 
     procedure ShowDimensions()
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeShowDimensions(Rec, xRec, IsHandled);
+        if IsHandled then
+            exit;
+
         "Dimension Set ID" :=
           DimMgt.EditDimensionSet(
             "Dimension Set ID", StrSubstNo('%1 %2 %3', "Journal Template Name", "Journal Batch Name", "Line No."),
             "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
+    end;
+
+    procedure SwitchLinesWithErrorsFilter(var ShowAllLinesEnabled: Boolean)
+    var
+        TempErrorMessage: Record "Error Message" temporary;
+        JournalErrorsMgt: Codeunit "Journal Errors Mgt.";
+    begin
+        if ShowAllLinesEnabled then begin
+            MarkedOnly(false);
+            ShowAllLinesEnabled := false;
+        end else begin
+            JournalErrorsMgt.GetErrorMessages(TempErrorMessage);
+            if TempErrorMessage.FindSet() then
+                repeat
+                    if Rec.Get(TempErrorMessage."Record ID") then
+                        Rec.Mark(true)
+                until TempErrorMessage.Next() = 0;
+            MarkedOnly(true);
+            ShowAllLinesEnabled := true;
+        end;
     end;
 
     procedure GetFAVATSetup()
@@ -3577,7 +3667,7 @@ table 81 "Gen. Journal Line"
                 ("FA Posting Type" = "FA Posting Type"::Maintenance)) and
                ("Posting Group" <> '')
             then
-                if FAPostingGr.Get("Posting Group") then begin
+                if FAPostingGr.GetPostingGroup("Posting Group", "Depreciation Book Code") then begin
                     case "FA Posting Type" of
                         "FA Posting Type"::"Acquisition Cost":
                             LocalGLAcc.Get(FAPostingGr.GetAcquisitionCostAccount);
@@ -3853,6 +3943,7 @@ table 81 "Gen. Journal Line"
                     CustLedgEntry.SetRange("Document No.", "Applies-to Doc. No.");
                     CustLedgEntry.SetRange("Customer No.", "Account No.");
                     CustLedgEntry.SetRange(Open, true);
+                    OnSetApplyToAmountOnAfterCustLedgEntrySetFilters(Rec, CustLedgEntry);
                     if CustLedgEntry.FindFirst then
                         if CustLedgEntry."Amount to Apply" = 0 then begin
                             CustLedgEntry.CalcFields("Remaining Amount");
@@ -3894,7 +3985,6 @@ table 81 "Gen. Journal Line"
         IsHandled: Boolean;
     begin
         if (TempGenJnlLine."Bal. Account Type" = TempGenJnlLine."Bal. Account Type"::Customer) or
-           (TempGenJnlLine."Bal. Account Type" = TempGenJnlLine."Bal. Account Type"::Vendor) or
            (TempGenJnlLine."Bal. Account Type" = TempGenJnlLine."Bal. Account Type"::Vendor)
         then
             CODEUNIT.Run(CODEUNIT::"Exchange Acc. G/L Journal Line", TempGenJnlLine);
@@ -3910,6 +4000,7 @@ table 81 "Gen. Journal Line"
                     CustLedgEntry.SetRange("Customer No.", TempGenJnlLine."Account No.");
                     CustLedgEntry.SetRange("Applies-to ID", TempGenJnlLine."Applies-to ID");
                     CustLedgEntry.SetRange(Open, true);
+                    OnValidateApplyRequirementsOnAfterCustLedgEntrySetFiltersWithAppliesToID(TempGenJnlLine, CustLedgEntry);
                     if CustLedgEntry.FindSet then
                         repeat
                             CheckIfPostingDateIsEarlier(
@@ -3923,6 +4014,7 @@ table 81 "Gen. Journal Line"
                             CustLedgEntry.SetRange("Document Type", TempGenJnlLine."Applies-to Doc. Type");
                         CustLedgEntry.SetRange("Customer No.", TempGenJnlLine."Account No.");
                         CustLedgEntry.SetRange(Open, true);
+                        OnValidateApplyRequirementsOnAfterCustLedgEntrySetFiltersWithoutAppliesToID(TempGenJnlLine, CustLedgEntry);
                         if CustLedgEntry.FindFirst then
                             CheckIfPostingDateIsEarlier(
                               TempGenJnlLine, CustLedgEntry."Posting Date", CustLedgEntry."Document Type", CustLedgEntry."Document No.");
@@ -4033,8 +4125,11 @@ table 81 "Gen. Journal Line"
             exit;
 
         TestField("Posting Date");
+
         Clear(TempJobJnlLine);
         TempJobJnlLine.DontCheckStdCost;
+        OnCreateTempJobJnlLimeOnBeforeValidateFields(TempJobJnlLine, Rec, XRec, CurrFieldNo);
+
         TempJobJnlLine.Validate("Job No.", "Job No.");
         TempJobJnlLine.Validate("Job Task No.", "Job Task No.");
         if CurrFieldNo <> FieldNo("Posting Date") then
@@ -4044,7 +4139,7 @@ table 81 "Gen. Journal Line"
         TempJobJnlLine.Validate(Type, TempJobJnlLine.Type::"G/L Account");
         if "Job Currency Code" <> '' then begin
             if "Posting Date" = 0D then
-                CurrencyDate := WorkDate
+                CurrencyDate := WorkDate()
             else
                 CurrencyDate := "Posting Date";
 
@@ -4310,7 +4405,7 @@ table 81 "Gen. Journal Line"
         Validate("Currency Code");
     end;
 
-    local procedure SetAppliesToFields(DocType: Option; DocNo: Code[20]; ExtDocNo: Code[35])
+    local procedure SetAppliesToFields(DocType: Enum "Gen. Journal Document Type"; DocNo: Code[20]; ExtDocNo: Code[35])
     begin
         UpdateDocumentTypeAndAppliesTo(DocType, DocNo);
 
@@ -4370,6 +4465,19 @@ table 81 "Gen. Journal Line"
     begin
         if "Applied Automatically" then
             exit('Favorable')
+    end;
+
+    procedure GetDocumentBalance(var GenJournalLine: Record "Gen. Journal Line"): Decimal
+    var
+        DocGenJournalLine: Record "Gen. Journal Line";
+    begin
+        DocGenJournalLine.CopyFilters(GenJournalLine);
+        DocGenJournalLine.SetRange("Document No.", GenJournalLine."Document No.");
+        DocGenJournalLine.SetRange("Posting Date", GenJournalLine."Posting Date");
+        if GenJnlTemplate.Get(GenJournalLine."Journal Template Name") and GenJnlTemplate."Force Doc. Balance" then
+            DocGenJournalLine.SetRange("Document Type", GenJournalLine."Document Type");
+        DocGenJournalLine.CalcSums("Balance (LCY)");
+        exit(DocGenJournalLine."Balance (LCY)");
     end;
 
     procedure GetOverdueDateInteractions(var OverdueWarningText: Text): Text
@@ -4518,7 +4626,7 @@ table 81 "Gen. Journal Line"
     var
         CustLedgEntry: Record "Cust. Ledger Entry";
         VendLedgEntry: Record "Vendor Ledger Entry";
-        AccType: Option "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset","IC Partner",Employee;
+        AccType: Enum "Gen. Journal Account Type";
         AccNo: Code[20];
     begin
         GetAccTypeAndNo(Rec, AccType, AccNo);
@@ -4545,7 +4653,7 @@ table 81 "Gen. Journal Line"
     var
         CustLedgEntry: Record "Cust. Ledger Entry";
         VendLedgEntry: Record "Vendor Ledger Entry";
-        AccType: Option "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset";
+        AccType: Enum "Gen. Journal Account Type";
         AccNo: Code[20];
     begin
         GetAccTypeAndNo(Rec, AccType, AccNo);
@@ -4613,7 +4721,7 @@ table 81 "Gen. Journal Line"
     [Scope('OnPrem')]
     procedure SetJournalLineFieldsFromApplication()
     var
-        AccType: Option "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset","IC Partner",Employee;
+        AccType: Enum "Gen. Journal Account Type";
         AccNo: Code[20];
     begin
         "Exported to Payment File" := false;
@@ -4661,7 +4769,7 @@ table 81 "Gen. Journal Line"
         OnAfterSetJournalLineFieldsFromApplication(Rec, AccType, AccNo, xRec);
     end;
 
-    local procedure GetAccTypeAndNo(GenJnlLine2: Record "Gen. Journal Line"; var AccType: Option; var AccNo: Code[20])
+    local procedure GetAccTypeAndNo(GenJnlLine2: Record "Gen. Journal Line"; var AccType: Enum "Gen. Journal Account Type"; var AccNo: Code[20])
     begin
         if GenJnlLine2."Bal. Account Type" in
            [GenJnlLine2."Bal. Account Type"::Customer, GenJnlLine2."Bal. Account Type"::Vendor, GenJnlLine2."Bal. Account Type"::Employee]
@@ -4681,6 +4789,7 @@ table 81 "Gen. Journal Line"
         CustLedgEntry.SetRange("Customer No.", AccNo);
         CustLedgEntry.SetRange("Applies-to ID", AppliesToID);
         CustLedgEntry.SetRange(Open, true);
+        OnFindFirstCustLedgEntryWithAppliesToIDOnAfterSetFilters(Rec, CustLedgEntry);
         exit(CustLedgEntry.FindFirst)
     end;
 
@@ -4692,6 +4801,7 @@ table 81 "Gen. Journal Line"
         CustLedgEntry.SetRange("Document Type", "Applies-to Doc. Type");
         CustLedgEntry.SetRange("Customer No.", AccNo);
         CustLedgEntry.SetRange(Open, true);
+        OnFindFirstCustLedgEntryWithAppliesToDocNoOnAfterSetFilters(Rec, AccNo, CustLedgEntry);
         exit(CustLedgEntry.FindFirst)
     end;
 
@@ -4702,6 +4812,7 @@ table 81 "Gen. Journal Line"
         VendLedgEntry.SetRange("Vendor No.", AccNo);
         VendLedgEntry.SetRange("Applies-to ID", AppliesToID);
         VendLedgEntry.SetRange(Open, true);
+        OnFindFirstVendLedgEntryWithAppliesToIDOnAfterSetFilters(Rec, VendLedgEntry);
         exit(VendLedgEntry.FindFirst)
     end;
 
@@ -4775,8 +4886,8 @@ table 81 "Gen. Journal Line"
         UpdateLineBalance;
         UpdateSource;
         CreateDim(
-          DimMgt.TypeToTableID1("Account Type"), "Account No.",
-          DimMgt.TypeToTableID1("Bal. Account Type"), "Bal. Account No.",
+          DimMgt.TypeToTableID1("Account Type".AsInteger()), "Account No.",
+          DimMgt.TypeToTableID1("Bal. Account Type".AsInteger()), "Bal. Account No.",
           DATABASE::Job, "Job No.",
           DATABASE::"Salesperson/Purchaser", "Salespers./Purch. Code",
           DATABASE::Campaign, "Campaign No.");
@@ -4811,7 +4922,7 @@ table 81 "Gen. Journal Line"
         exit(GenJnlBatch."Bal. Account No." <> '');
     end;
 
-    local procedure AddCustVendIC(AccountType: Option; AccountNo: Code[20]): Boolean
+    local procedure AddCustVendIC(AccountType: Enum "Gen. Journal Account Type"; AccountNo: Code[20]): Boolean
     begin
         SetRange("Account Type", AccountType);
         SetRange("Account No.", AccountNo);
@@ -4829,7 +4940,14 @@ table 81 "Gen. Journal Line"
     end;
 
     procedure IsCustVendICAdded(GenJournalLine: Record "Gen. Journal Line"): Boolean
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeIsCustVendICAdded(GenJournalLine, IsHandled);
+        if IsHandled then
+            exit;
+
         if (GenJournalLine."Account No." <> '') and
            (GenJournalLine."Account Type" in ["Account Type"::Customer, "Account Type"::Vendor, "Account Type"::"IC Partner"])
         then
@@ -5016,7 +5134,7 @@ table 81 "Gen. Journal Line"
         "Shortcut Dimension 2 Code" := TempJobJnlLine."Shortcut Dimension 2 Code";
     end;
 
-    procedure CopyDocumentFields(DocType: Option; DocNo: Code[20]; ExtDocNo: Text[35]; SourceCode: Code[10]; NoSeriesCode: Code[20])
+    procedure CopyDocumentFields(DocType: Enum "Gen. Journal Document Type"; DocNo: Code[20]; ExtDocNo: Text[35]; SourceCode: Code[10]; NoSeriesCode: Code[20])
     begin
         "Document Type" := DocType;
         "Document No." := DocNo;
@@ -5286,13 +5404,21 @@ table 81 "Gen. Journal Line"
     end;
 
     procedure CopyFromPurchHeaderPayment(PurchHeader: Record "Purchase Header")
+    var
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
     begin
         "Due Date" := PurchHeader."Due Date";
         "Payment Terms Code" := PurchHeader."Payment Terms Code";
         "Pmt. Discount Date" := PurchHeader."Pmt. Discount Date";
         "Payment Discount %" := PurchHeader."Payment Discount %";
         "Creditor No." := PurchHeader."Creditor No.";
-        "Payment Reference" := PurchHeader."Payment Reference";
+        if PurchHeader."Payment Reference" <> '' then
+            "Payment Reference" := PurchHeader."Payment Reference"
+        else begin
+            PurchasesPayablesSetup.Get();
+            if PurchasesPayablesSetup."Copy Inv. No. To Pmt. Ref." then
+                "Payment Reference" := PurchHeader."Vendor Invoice No.";
+        end;
         "Payment Method Code" := PurchHeader."Payment Method Code";
 
         OnAfterCopyGenJnlLineFromPurchHeaderPayment(PurchHeader, Rec);
@@ -5442,6 +5568,8 @@ table 81 "Gen. Journal Line"
         "System-Created Entry" := true;
         "Financial Void" := true;
         Correction := true;
+
+        OnAfterCopyGenJnlLineFromPaymentCustLedgEntry(CustLedgEntry, Rec);
     end;
 
     procedure CopyFromPaymentVendLedgEntry(VendLedgEntry: Record "Vendor Ledger Entry")
@@ -5459,6 +5587,8 @@ table 81 "Gen. Journal Line"
         "System-Created Entry" := true;
         "Financial Void" := true;
         Correction := true;
+
+        OnAfterCopyGenJnlLineFromPaymentVendLedgEntry(VendLedgEntry, Rec);
     end;
 
     procedure CopyFromPaymentEmpLedgEntry(EmployeeLedgerEntry: Record "Employee Ledger Entry")
@@ -5476,6 +5606,8 @@ table 81 "Gen. Journal Line"
         "System-Created Entry" := true;
         "Financial Void" := true;
         Correction := true;
+
+        OnAfterCopyGenJnlLineFromPaymentEmplLedgEntry(EmployeeLedgerEntry, Rec);
     end;
 
     local procedure CopyVATSetupToJnlLines(): Boolean
@@ -5522,7 +5654,7 @@ table 81 "Gen. Journal Line"
         end;
     end;
 
-    procedure CheckModifyCurrencyCode(AccountType: Option; CustVendLedgEntryCurrencyCode: Code[10])
+    procedure CheckModifyCurrencyCode(AccountType: Enum "Gen. Journal Account Type"; CustVendLedgEntryCurrencyCode: Code[10])
     begin
         if Amount = 0 then
             UpdateCurrencyCode(CustVendLedgEntryCurrencyCode)
@@ -5605,13 +5737,14 @@ table 81 "Gen. Journal Line"
 
         exit(
           DeferralUtilities.OpenLineScheduleEdit(
-            "Deferral Code", GetDeferralDocType, "Journal Template Name", "Journal Batch Name", 0, '', "Line No.",
+            "Deferral Code", "Deferral Document Type"::"G/L".AsInteger(), "Journal Template Name", "Journal Batch Name", 0, '', "Line No.",
             GetDeferralAmount(), PostingDate, Description, CurrencyCode));
     end;
 
+    [Obsolete('Replace by enum "Deferral Document Type" value.', '17.0')]
     procedure GetDeferralDocType(): Integer
     begin
-        exit(DeferralDocType::"G/L");
+        exit(DeferralDocType::"G/L".AsInteger());
     end;
 
     procedure IsForPurchase(): Boolean
@@ -6129,7 +6262,7 @@ table 81 "Gen. Journal Line"
         FAGenJournalLine.TestField("Posting Group");
 
         // Inserting additional fields in Fixed Asset line required for acquisition
-        if FAPostingGr.Get(FAGenJournalLine."Posting Group") then begin
+        if FAPostingGr.GetPostingGroup(FAGenJournalLine."Posting Group", FAGenJournalLine."Depreciation Book Code") then begin
             LocalGLAcc.Get(FAPostingGr."Acquisition Cost Account");
             LocalGLAcc.CheckGLAcc;
             FAGenJournalLine.Validate("Gen. Posting Type", LocalGLAcc."Gen. Posting Type");
@@ -6301,12 +6434,12 @@ table 81 "Gen. Journal Line"
         end;
     end;
 
-    local procedure CheckIfPostingDateIsEarlier(GenJournalLine: Record "Gen. Journal Line"; ApplyPostingDate: Date; ApplyDocType: Option " ",Payment,Invoice,"Credit Memo","Finance Charge Memo",Reminder,Refund; ApplyDocNo: Code[20])
+    local procedure CheckIfPostingDateIsEarlier(GenJournalLine: Record "Gen. Journal Line"; ApplyPostingDate: Date; ApplyDocType: Enum "Gen. Journal Document Type"; ApplyDocNo: Code[20])
     var
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCheckIfPostingDateIsEarlier(GenJournalLine, ApplyPostingDate, ApplyDocType, ApplyDocNo, IsHandled);
+        OnBeforeCheckIfPostingDateIsEarlier(GenJournalLine, ApplyPostingDate, ApplyDocType.AsInteger(), ApplyDocNo, IsHandled);
         if IsHandled then
             exit;
 
@@ -6330,6 +6463,25 @@ table 81 "Gen. Journal Line"
             if BankAccount."Currency Code" = "Currency Code" then
                 "Currency Code" := '';
         end;
+    end;
+
+    local procedure CheckBalAccountNoOnJobNoValidation()
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCheckBalAccountNoOnJobNoValidation(IsHandled);
+        if IsHandled then
+            exit;
+
+        if "Bal. Account No." <> '' then
+            if not ("Bal. Account Type" in ["Bal. Account Type"::"G/L Account", "Bal. Account Type"::"Bank Account"]) then
+                Error(Text016, FieldCaption("Bal. Account Type"));
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAccountNoOnValidateOnBeforeCreateDim(var GenJournalLine: Record "Gen. Journal Line"; var IsHandled: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
@@ -6443,6 +6595,21 @@ table 81 "Gen. Journal Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyGenJnlLineFromPaymentCustLedgEntry(CustLedgEntry: Record "Cust. Ledger Entry"; var GenJournalLine: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyGenJnlLineFromPaymentVendLedgEntry(VendLedgEntry: Record "Vendor Ledger Entry"; var GenJournalLine: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCopyGenJnlLineFromPaymentEmplLedgEntry(EmployeeLedgerEntry: Record "Employee Ledger Entry"; var GenJournalLine: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterAccountNoOnValidateGetGLAccount(var GenJournalLine: Record "Gen. Journal Line"; var GLAccount: Record "G/L Account")
     begin
     end;
@@ -6514,6 +6681,16 @@ table 81 "Gen. Journal Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateTempJobJnlLine(var JobJournalLine: Record "Job Journal Line"; GenJournalLine: Record "Gen. Journal Line"; xGenJournalLine: Record "Gen. Journal Line"; CurrFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAppliesToDocNoOnValidateOnAfterVendLedgEntrySetFilters(var GenJournalLine: Record "Gen. Journal Line"; var VendorLedgerEntry: Record "Vendor Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAppliesToDocNoOnValidateOnAfterCustLedgEntrySetFilters(var GenJournalLine: Record "Gen. Journal Line"; var CustLedgerEntry: Record "Cust. Ledger Entry")
     begin
     end;
 
@@ -6613,7 +6790,7 @@ table 81 "Gen. Journal Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterSetJournalLineFieldsFromApplication(var GenJournalLine: Record "Gen. Journal Line"; AccType: Option "G/L Account",Customer,Vendor,"Bank Account","Fixed Asset","IC Partner",Employee; AccNo: Code[20]; xGenJournalLine: Record "Gen. Journal Line")
+    local procedure OnAfterSetJournalLineFieldsFromApplication(var GenJournalLine: Record "Gen. Journal Line"; AccType: Enum "Gen. Journal Account Type"; AccNo: Code[20]; xGenJournalLine: Record "Gen. Journal Line")
     begin
     end;
 
@@ -6624,6 +6801,11 @@ table 81 "Gen. Journal Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeBlankJobNo(GenJournalLine: Record "Gen. Journal Line"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeCheckAccountTypeOnJobValidation(var IsHandled: Boolean)
     begin
     end;
 
@@ -6649,6 +6831,11 @@ table 81 "Gen. Journal Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeEmptyLine(GenJournalLine: Record "Gen. Journal Line"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeIsCustVendICAdded(GenJournalLine: Record "Gen. Journal Line"; var IsHandled: Boolean)
     begin
     end;
 
@@ -6733,7 +6920,27 @@ table 81 "Gen. Journal Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeValidateShortcutDimCode(var GenJournalLine: Record "Gen. Journal Line"; var xGenJournalLine: Record "Gen. Journal Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    local procedure OnBeforeValidateShortcutDimCode(var GenJournalLine: Record "Gen. Journal Line"; var xGenJournalLine: Record "Gen. Journal Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateTempJobJnlLimeOnBeforeValidateFields(var TempJobJnlLine: Record "Job Journal Line"; var GenJournalLine: Record "Gen. Journal Line"; var xGenJournalLine: Record "Gen. Journal Line"; FieldNumber: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindFirstCustLedgEntryWithAppliesToIDOnAfterSetFilters(var GenJournalLine: Record "Gen. Journal Line"; var CustLedgEntry: Record "Cust. Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindFirstVendLedgEntryWithAppliesToIDOnAfterSetFilters(var GenJournalLine: Record "Gen. Journal Line"; var VendLedgEntry: Record "Vendor Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindFirstCustLedgEntryWithAppliesToDocNoOnAfterSetFilters(var GenJournalLine: Record "Gen. Journal Line"; AccNo: Code[20]; var CustLedgEntry: Record "Cust. Ledger Entry")
     begin
     end;
 
@@ -6743,12 +6950,12 @@ table 81 "Gen. Journal Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnGetCustLedgerEntryOnAfterAssignCustomerNo(var GenJournalLine: Record "Gen. Journal Line"; CustLedgerEntry: Record "Cust. Ledger Entry")
+    local procedure OnGetCustLedgerEntryOnAfterAssignCustomerNo(var GenJournalLine: Record "Gen. Journal Line"; var CustLedgerEntry: Record "Cust. Ledger Entry")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnGetVendLedgerEntryOnAfterAssignVendorNo(var GenJournalLine: Record "Gen. Journal Line"; VendorLedgerEntry: Record "Vendor Ledger Entry")
+    local procedure OnGetVendLedgerEntryOnAfterAssignVendorNo(var GenJournalLine: Record "Gen. Journal Line"; var VendorLedgerEntry: Record "Vendor Ledger Entry")
     begin
     end;
 
@@ -6783,7 +6990,17 @@ table 81 "Gen. Journal Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnSetUpNewLineOnBeforeIncrDocNo(var GenJournalLine: Record "Gen. Journal Line"; LastGenJournalLine: Record "Gen. Journal Line")
+    local procedure OnRenumberAppliesToIDOnAfterCustLedgEntrySetFilters(var GenJournalLine: Record "Gen. Journal Line"; AccNo: Code[20]; var CustLedgEntry: Record "Cust. Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetApplyToAmountOnAfterCustLedgEntrySetFilters(GenJournalLine: Record "Gen. Journal Line"; var CustLedgEntry: Record "Cust. Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetUpNewLineOnBeforeIncrDocNo(var GenJournalLine: Record "Gen. Journal Line"; LastGenJournalLine: Record "Gen. Journal Line"; var Balance: Decimal; var BottomLine: Boolean)
     begin
     end;
 
@@ -6858,6 +7075,16 @@ table 81 "Gen. Journal Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnValidateApplyRequirementsOnAfterCustLedgEntrySetFiltersWithAppliesToID(TempGenJnlLine: Record "Gen. Journal Line" temporary; var CustLedgEntry: Record "Cust. Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateApplyRequirementsOnAfterCustLedgEntrySetFiltersWithoutAppliesToID(TempGenJnlLine: Record "Gen. Journal Line" temporary; var CustLedgEntry: Record "Cust. Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnValidateBalAccountNoOnAfterAssignValue(var GenJournalLine: Record "Gen. Journal Line"; var xGenJournalLine: Record "Gen. Journal Line")
     begin
     end;
@@ -6874,13 +7101,13 @@ table 81 "Gen. Journal Line"
         "Last Modified DateTime" := DotNet_DateTimeOffset.ConvertToUtcDateTime(CurrentDateTime);
     end;
 
-    local procedure UpdateDocumentTypeAndAppliesTo(DocType: Integer; DocNo: Code[20])
+    local procedure UpdateDocumentTypeAndAppliesTo(DocType: Enum "Gen. Journal Document Type"; DocNo: Code[20])
     begin
         "Applies-to Doc. Type" := DocType;
         "Applies-to Doc. No." := DocNo;
         "Applies-to ID" := '';
 
-        OnAfterUpdateDocumentTypeAndAppliesToFields(Rec, DocType, DocNo);
+        OnAfterUpdateDocumentTypeAndAppliesToFields(Rec, DocType.AsInteger(), DocNo);
 
         if "Document Type" <> "Document Type"::" " then
             exit;
@@ -6891,12 +7118,12 @@ table 81 "Gen. Journal Line"
         case "Applies-to Doc. Type" of
             "Applies-to Doc. Type"::Payment:
                 "Document Type" := "Document Type"::Invoice;
-        "Applies-to Doc. Type"::"Credit Memo":
+            "Applies-to Doc. Type"::"Credit Memo":
                 "Document Type" := "Document Type"::Refund;
-        "Applies-to Doc. Type"::Invoice,
-          "Applies-to Doc. Type"::Refund:
+            "Applies-to Doc. Type"::Invoice,
+            "Applies-to Doc. Type"::Refund:
                 "Document Type" := "Document Type"::Payment;
-    end;
+        end;
     end;
 
     procedure UpdateAccountID()
@@ -6914,7 +7141,7 @@ table 81 "Gen. Journal Line"
         if not GLAccount.Get("Account No.") then
             exit;
 
-        "Account Id" := GLAccount.Id;
+        "Account Id" := GLAccount.SystemId;
     end;
 
     local procedure UpdateAccountNo()
@@ -6924,8 +7151,7 @@ table 81 "Gen. Journal Line"
         if IsNullGuid("Account Id") then
             exit;
 
-        GLAccount.SetRange(Id, "Account Id");
-        if not GLAccount.FindFirst then
+        if not GLAccount.GetBySystemId("Account Id") then
             exit;
 
         "Account No." := GLAccount."No.";
@@ -6978,7 +7204,7 @@ table 81 "Gen. Journal Line"
         if not Customer.Get("Account No.") then
             exit;
 
-        "Customer Id" := Customer.Id;
+        "Customer Id" := Customer.SystemId;
     end;
 
     local procedure UpdateCustomerNo()
@@ -6988,8 +7214,7 @@ table 81 "Gen. Journal Line"
         if IsNullGuid("Customer Id") then
             exit;
 
-        Customer.SetRange(Id, "Customer Id");
-        if not Customer.FindFirst then
+        if not Customer.GetBySystemId("Customer Id") then
             exit;
 
         "Account No." := Customer."No.";
@@ -6998,6 +7223,7 @@ table 81 "Gen. Journal Line"
     procedure UpdateAppliesToInvoiceID()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
+        SalesInvoiceAggregator: Codeunit "Sales Invoice Aggregator";
     begin
         if "Applies-to Doc. Type" <> "Applies-to Doc. Type"::Invoice then
             exit;
@@ -7010,19 +7236,19 @@ table 81 "Gen. Journal Line"
         if not SalesInvoiceHeader.Get("Applies-to Doc. No.") then
             exit;
 
-        "Applies-to Invoice Id" := SalesInvoiceHeader.Id;
+        "Applies-to Invoice Id" := SalesInvoiceAggregator.GetSalesInvoiceHeaderId(SalesInvoiceHeader);
     end;
 
     local procedure UpdateAppliesToInvoiceNo()
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
+        SalesInvoiceAggregator: Codeunit "Sales Invoice Aggregator";
     begin
         if IsNullGuid("Applies-to Invoice Id") then
             exit;
 
-        SalesInvoiceHeader.SetRange(Id, "Applies-to Invoice Id");
-        if not SalesInvoiceHeader.FindFirst then
-            exit;
+        if not SalesInvoiceAggregator.GetSalesInvoiceHeaderFromId(Format("Applies-to Invoice Id"), SalesInvoiceHeader) then
+            Error(InvoiceForGivenIDDoesNotExistErr);
 
         "Applies-to Doc. No." := SalesInvoiceHeader."No.";
     end;
@@ -7034,11 +7260,13 @@ table 81 "Gen. Journal Line"
         GraphIntContact: Codeunit "Graph Int. - Contact";
         GraphID: Text[250];
     begin
+        if not GraphIntContact.IsUpdateContactIdEnabled() then
+            exit;
+
         if IsNullGuid("Customer Id") then
             Clear("Contact Graph Id");
 
-        Customer.SetRange(Id, "Customer Id");
-        if not Customer.FindFirst then
+        if not Customer.GetBySystemId("Customer Id") then
             Clear("Contact Graph Id");
 
         if not GraphIntContact.FindGraphContactIdFromCustomer(GraphID, Customer, Contact) then
@@ -7054,15 +7282,14 @@ table 81 "Gen. Journal Line"
         if not GenJournalBatch.Get("Journal Template Name", "Journal Batch Name") then
             exit;
 
-        "Journal Batch Id" := GenJournalBatch.Id;
+        "Journal Batch Id" := GenJournalBatch.SystemId;
     end;
 
     local procedure UpdateJournalBatchName()
     var
         GenJournalBatch: Record "Gen. Journal Batch";
     begin
-        GenJournalBatch.SetRange(Id, "Journal Batch Id");
-        if not GenJournalBatch.FindFirst then
+        if not GenJournalBatch.GetBySystemId("Journal Batch Id") then
             exit;
 
         "Journal Batch Name" := GenJournalBatch.Name;
@@ -7080,7 +7307,7 @@ table 81 "Gen. Journal Line"
         if not PaymentMethod.Get("Payment Method Code") then
             exit;
 
-        "Payment Method Id" := PaymentMethod.Id;
+        "Payment Method Id" := PaymentMethod.SystemId;
     end;
 
     local procedure UpdatePaymentMethodCode()
@@ -7090,8 +7317,7 @@ table 81 "Gen. Journal Line"
         if IsNullGuid("Payment Method Id") then
             exit;
 
-        PaymentMethod.SetRange(Id, "Payment Method Id");
-        if not PaymentMethod.FindFirst then
+        if not PaymentMethod.GetBySystemId("Payment Method Id") then
             exit;
 
         "Payment Method Code" := PaymentMethod.Code;
@@ -7111,7 +7337,6 @@ table 81 "Gen. Journal Line"
     begin
     end;
 
-    [Obsolete('Function scope will be changed to OnPrem', '15.1')]
     procedure ShowDeferralSchedule()
     begin
         if "Account Type" = "Account Type"::"Fixed Asset" then
@@ -7134,7 +7359,7 @@ table 81 "Gen. Journal Line"
     local procedure OnBeforeUpdateSource(var GenJournalLine: Record "Gen. Journal Line"; var IsHandled: Boolean);
     begin
     end;
-	
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeShowDeferrals(GenJournalLine: Record "Gen. Journal Line"; var ReturnValue: Boolean; var IsHandled: Boolean);
     begin
@@ -7142,6 +7367,46 @@ table 81 "Gen. Journal Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateSource(var GenJournalLine: Record "Gen. Journal Line"; CurrFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateDim(var GenJournalLine: Record "Gen. Journal Line"; CurrFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowDimensions(var GenJournalLine: Record "Gen. Journal Line"; xGenJournalLine: Record "Gen. Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupShortcutDimCode(var GenJournalLine: Record "Gen. Journal Line"; xGenJournalLine: Record "Gen. Journal Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeCheckBalAccountNoOnJobNoValidation(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeValidateJobTaskNo(xGenJournalLine: Record "Gen. Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetFAAddCurrExchRateOnCaseElse(GenJournalLine: Record "Gen. Journal Line"; DepreciationBook: Record "Depreciation Book"; var UseFAAddCurrExchRate: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateBalAccountTypeOnBeforeSetBalAccountNo(var GenJournalLine: Record "Gen. Journal Line"; var xGenJournalLine: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidatePostingDateOnAfterValidateCurrencyCode(var GenJournalLine: Record "Gen. Journal Line"; var xGenJournalLine: Record "Gen. Journal Line")
     begin
     end;
 }

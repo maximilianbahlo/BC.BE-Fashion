@@ -156,7 +156,13 @@ table 246 "Requisition Line"
             trigger OnLookup()
             var
                 Vend: Record Vendor;
+                IsHandled: Boolean;
             begin
+                IsHandled := false;
+                OnBeforeLookupVendorNo(Rec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if LookupVendor(Vend, true) then
                     Validate("Vendor No.", Vend."No.");
             end;
@@ -190,9 +196,7 @@ table 246 "Requisition Line"
 
                         Validate("Currency Code", Vend."Currency Code");
                         "Price Calculation Method" := Vend.GetPriceCalculationMethod();
-                        if Type = Type::Item then
-                            UpdateDescription;
-                        Validate(Quantity);
+                        ValidateItemDescriptionAndQuantity(Vend);
                     end else begin
                         if ValidateFields then
                             Error(Text005, FieldCaption("Vendor No."), "Vendor No.");
@@ -206,6 +210,7 @@ table 246 "Requisition Line"
                 UpdateDescription;
 
                 GetLocationCode;
+                OnValidateVendorNoOnAfterGetLocationCode(Rec);
 
                 if (Type = Type::Item) and ("No." <> '') and ("Prod. Order No." = '') then begin
                     if ItemVend.Get("Vendor No.", "No.", "Variant Code") then begin
@@ -222,9 +227,7 @@ table 246 "Requisition Line"
                 end;
                 "Supply From" := "Vendor No.";
 
-                CreateDim(
-                  DATABASE::Vendor, "Vendor No.",
-                  DimMgt.TypeToTableID3(Type), "No.");
+                UpdateDim(DATABASE::Vendor, "Vendor No.", DimMgt.TypeToTableID3(Type), "No.");
             end;
         }
         field(10; "Direct Unit Cost"; Decimal)
@@ -474,7 +477,7 @@ table 246 "Requisition Line"
         }
         field(31; "Reserved Quantity"; Decimal)
         {
-            CalcFormula = Sum ("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Worksheet Template Name"),
+            CalcFormula = Sum("Reservation Entry".Quantity WHERE("Source ID" = FIELD("Worksheet Template Name"),
                                                                   "Source Ref. No." = FIELD("Line No."),
                                                                   "Source Type" = CONST(246),
                                                                   "Source Subtype" = CONST("0"),
@@ -494,7 +497,7 @@ table 246 "Requisition Line"
 
             trigger OnLookup()
             begin
-                ShowDimensions;
+                ShowDimensions();
             end;
 
             trigger OnValidate()
@@ -638,7 +641,7 @@ table 246 "Requisition Line"
         }
         field(5431; "Reserved Qty. (Base)"; Decimal)
         {
-            CalcFormula = Sum ("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Worksheet Template Name"),
+            CalcFormula = Sum("Reservation Entry"."Quantity (Base)" WHERE("Source ID" = FIELD("Worksheet Template Name"),
                                                                            "Source Ref. No." = FIELD("Line No."),
                                                                            "Source Type" = CONST(246),
                                                                            "Source Subtype" = CONST("0"),
@@ -729,7 +732,7 @@ table 246 "Requisition Line"
                     TestField(Reserve, Item.Reserve = Item.Reserve::Always);
                 if Reserve and
                    ("Demand Type" = DATABASE::"Prod. Order Component") and
-                   ("Demand Subtype" = ProdOrderCapNeed.Status::Planned)
+                   ("Demand Subtype" = ProdOrderCapNeed.Status::Planned.AsInteger())
                 then
                     Error(Text030);
                 TestField("Planning Level", 0);
@@ -832,8 +835,6 @@ table 246 "Requisition Line"
             Caption = 'Product Group Code';
             ObsoleteReason = 'Product Groups became first level children of Item Categories.';
             ObsoleteState = Removed;
-            TableRelation = "Product Group".Code WHERE("Item Category Code" = FIELD("Item Category Code"));
-            ValidateTableRelation = false;
             ObsoleteTag = '15.0';
         }
         field(5706; "Transfer-from Code"; Code[10])
@@ -866,7 +867,7 @@ table 246 "Requisition Line"
         }
         field(7100; "Blanket Purch. Order Exists"; Boolean)
         {
-            CalcFormula = Exist ("Purchase Line" WHERE("Document Type" = CONST("Blanket Order"),
+            CalcFormula = Exist("Purchase Line" WHERE("Document Type" = CONST("Blanket Order"),
                                                        Type = CONST(Item),
                                                        "No." = FIELD("No."),
                                                        "Outstanding Quantity" = FILTER(<> 0)));
@@ -1375,7 +1376,7 @@ table 246 "Requisition Line"
         field(99000909; "Expected Operation Cost Amt."; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Planning Routing Line"."Expected Operation Cost Amt." WHERE("Worksheet Template Name" = FIELD("Worksheet Template Name"),
+            CalcFormula = Sum("Planning Routing Line"."Expected Operation Cost Amt." WHERE("Worksheet Template Name" = FIELD("Worksheet Template Name"),
                                                                                             "Worksheet Batch Name" = FIELD("Journal Batch Name"),
                                                                                             "Worksheet Line No." = FIELD("Line No.")));
             Caption = 'Expected Operation Cost Amt.';
@@ -1385,7 +1386,7 @@ table 246 "Requisition Line"
         field(99000910; "Expected Component Cost Amt."; Decimal)
         {
             AutoFormatType = 1;
-            CalcFormula = Sum ("Planning Component"."Cost Amount" WHERE("Worksheet Template Name" = FIELD("Worksheet Template Name"),
+            CalcFormula = Sum("Planning Component"."Cost Amount" WHERE("Worksheet Template Name" = FIELD("Worksheet Template Name"),
                                                                         "Worksheet Batch Name" = FIELD("Journal Batch Name"),
                                                                         "Worksheet Line No." = FIELD("Line No.")));
             Caption = 'Expected Component Cost Amt.';
@@ -1656,6 +1657,18 @@ table 246 "Requisition Line"
         GLAcc.Get("No.");
         GLAcc.CheckGLAcc;
         GLAcc.TestField("Direct Posting", true);
+        CopyDescriptionFromGLAcc(GLAcc);
+    end;
+
+    local procedure CopyDescriptionFromGLAcc(GLAcc: Record "G/L Account")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeCopyDescriptionFromGLAcc(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         Description := GLAcc.Name;
     end;
 
@@ -1801,20 +1814,19 @@ table 246 "Requisition Line"
 
     procedure UpdateDescription()
     var
-        Vend: Record Vendor;
-        ItemCrossRef: Record "Item Cross Reference";
-        ItemTranslation: Record "Item Translation";
         ItemVariant: Record "Item Variant";
         SalesLine: Record "Sales Line";
+        ItemReferenceMgt: Codeunit "Item Reference Management";
         IsHandled: Boolean;
     begin
         OnBeforeUpdateDescription(Rec, CurrFieldNo, IsHandled);
         if IsHandled then
             exit;
+
         if (Type <> Type::Item) or ("No." = '') then
             exit;
         if "Variant Code" = '' then begin
-            GetItem;
+            GetItem();
             Description := Item.Description;
             "Description 2" := Item."Description 2";
             OnUpdateDescriptionFromItem(Rec, Item);
@@ -1832,18 +1844,65 @@ table 246 "Requisition Line"
         end;
 
         if "Vendor No." <> '' then
-            if not ItemCrossRef.GetItemDescription(
-                 Description, "Description 2", "No.", "Variant Code", "Unit of Measure Code",
-                 ItemCrossRef."Cross-Reference Type"::Vendor, "Vendor No.")
-            then begin
-                Vend.Get("Vendor No.");
-                if Vend."Language Code" <> '' then
-                    if ItemTranslation.Get("No.", "Variant Code", Vend."Language Code") then begin
-                        Description := ItemTranslation.Description;
-                        "Description 2" := ItemTranslation."Description 2";
-                        OnUpdateDescriptionFromItemTranslation(Rec, ItemTranslation);
-                    end;
-            end;
+            if ItemReferencemgt.IsEnabled() then
+                UpdateItemReferenceDescription()
+            else
+                UpdateItemCrossRefDescription();
+    end;
+
+    local procedure ValidateItemDescriptionAndQuantity(Vendor: Record Vendor)
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeValidateItemDescriptionAndQuantity(Rec, Vendor, IsHandled);
+        if IsHandled then
+            exit;
+
+        if Type = Type::Item then
+            UpdateDescription;
+        Validate(Quantity);
+    end;
+
+    local procedure UpdateItemReferenceDescription()
+    var
+        ItemReference: Record "Item Reference";
+        ItemTranslation: Record "Item Translation";
+        Vendor: Record Vendor;
+    begin
+        if not ItemReference.FindItemDescription(
+                Description, "Description 2", "No.", "Variant Code", "Unit of Measure Code",
+                "Item Reference Type"::Vendor, "Vendor No.")
+        then begin
+            Vendor.Get("Vendor No.");
+            if Vendor."Language Code" <> '' then
+                if ItemTranslation.Get("No.", "Variant Code", Vendor."Language Code") then begin
+                    Description := ItemTranslation.Description;
+                    "Description 2" := ItemTranslation."Description 2";
+                    OnUpdateDescriptionFromItemTranslation(Rec, ItemTranslation);
+                end;
+        end;
+    end;
+
+    [Obsolete('Replaced by Item Reference feature.', '17.0')]
+    local procedure UpdateItemCrossRefDescription()
+    var
+        ItemCrossRef: Record "Item Cross Reference";
+        ItemTranslation: Record "Item Translation";
+        Vendor: Record Vendor;
+    begin
+        if not ItemCrossRef.FindItemDescription(
+                Description, "Description 2", "No.", "Variant Code", "Unit of Measure Code",
+                ItemCrossRef."Cross-Reference Type"::Vendor, "Vendor No.")
+        then begin
+            Vendor.Get("Vendor No.");
+            if Vendor."Language Code" <> '' then
+                if ItemTranslation.Get("No.", "Variant Code", Vendor."Language Code") then begin
+                    Description := ItemTranslation.Description;
+                    "Description 2" := ItemTranslation."Description 2";
+                    OnUpdateDescriptionFromItemTranslation(Rec, ItemTranslation);
+                end;
+        end;
     end;
 
     procedure BlockDynamicTracking(SetBlock: Boolean)
@@ -1881,6 +1940,22 @@ table 246 "Requisition Line"
             GetDimFromRefOrderLine(true);
 
         OnAfterCreateDim(Rec, xRec);
+    end;
+
+    procedure UpdateDim(Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20])
+    var
+        SalesLine: Record "Sales Line";
+        DimManagement: Codeunit DimensionManagement;
+        DimSetIDArr: array[10] of Integer;
+    begin
+        CreateDim(Type1, No1, Type2, No2);
+        if "Demand Type" <> DATABASE::"Sales Line" then
+            exit;
+        SalesLine.Get("Demand Subtype", "Demand Order No.", "Demand Line No.");
+        DimSetIDArr[2] := SalesLine."Dimension Set ID";
+        DimSetIDArr[1] := "Dimension Set ID";
+        DimSetIDArr[1] := DimManagement.GetCombinedDimensionSetID(DimSetIDArr, "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
+        Validate("Dimension Set ID", DimSetIDArr[1]);
     end;
 
     procedure ValidateShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
@@ -2266,7 +2341,7 @@ table 246 "Requisition Line"
         "Planning Flexibility" := ProdOrderLine."Planning Flexibility";
         "Ref. Order No." := ProdOrderLine."Prod. Order No.";
         "Ref. Order Type" := "Ref. Order Type"::"Prod. Order";
-        "Ref. Order Status" := ProdOrderLine.Status;
+        "Ref. Order Status" := ProdOrderLine.Status.AsInteger();
         "Ref. Line No." := ProdOrderLine."Line No.";
 
         OnAfterTransferFromProdOrderLine(Rec, ProdOrderLine);
@@ -2362,7 +2437,7 @@ table 246 "Requisition Line"
         "MPS Order" := AsmHeader."MPS Order";
         "Planning Flexibility" := AsmHeader."Planning Flexibility";
         "Ref. Order Type" := "Ref. Order Type"::Assembly;
-        "Ref. Order Status" := AsmHeader."Document Type";
+        "Ref. Order Status" := AsmHeader."Document Type".AsInteger();
         "Ref. Order No." := AsmHeader."No.";
         "Ref. Line No." := 0;
 
@@ -2529,7 +2604,7 @@ table 246 "Requisition Line"
     procedure GetDirectCost(CalledByFieldNo: Integer)
     var
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        RequisitionLinePrice: Codeunit "Requisition Line - Price";
+        LineWithPrice: Interface "Line With Price";
         PriceCalculation: Interface "Price Calculation";
         PriceType: enum "Price Type";
         Line: Variant;
@@ -2542,8 +2617,9 @@ table 246 "Requisition Line"
 
         GetWorkCenter;
         if ("Replenishment System" = "Replenishment System"::Purchase) and not Subcontracting then begin
-            RequisitionLinePrice.SetLine(PriceType::Purchase, Rec);
-            PriceCalculationMgt.GetHandler(RequisitionLinePrice, PriceCalculation);
+            GetLineWithPrice(LineWithPrice);
+            LineWithPrice.SetLine(PriceType::Purchase, Rec);
+            PriceCalculationMgt.GetHandler(LineWithPrice, PriceCalculation);
             PriceCalculation.ApplyDiscount();
             PriceCalculation.ApplyPrice(CalledByFieldNo);
             PriceCalculation.GetLine(Line);
@@ -2551,6 +2627,14 @@ table 246 "Requisition Line"
         end;
 
         OnAfterGetDirectCost(Rec, CalledByFieldNo);
+    end;
+
+    procedure GetLineWithPrice(var LineWithPrice: Interface "Line With Price")
+    var
+        RequisitionLinePrice: Codeunit "Requisition Line - Price";
+    begin
+        LineWithPrice := RequisitionLinePrice;
+        OnAfterGetLineWithPrice(LineWithPrice);
     end;
 
     local procedure ValidateLocationChange()
@@ -2587,6 +2671,8 @@ table 246 "Requisition Line"
 
     procedure CalcEndingDate(LeadTime: Code[20])
     begin
+        OnBeforeCalcEndingDate(Rec);
+
         case "Ref. Order Type" of
             "Ref. Order Type"::Purchase:
                 if LeadTime = '' then
@@ -2613,6 +2699,8 @@ table 246 "Requisition Line"
 
     procedure CalcStartingDate(LeadTime: Code[20])
     begin
+        OnBeforeCalcStartingDate(Rec);
+
         case "Ref. Order Type" of
             "Ref. Order Type"::Purchase:
                 if LeadTime = '' then
@@ -2677,6 +2765,7 @@ table 246 "Requisition Line"
     procedure TransferFromUnplannedDemand(var UnplannedDemand: Record "Unplanned Demand")
     begin
         Init;
+        "Journal Batch Name" := GetJnlBatchNameForOrderPlanning();
         "Line No." := "Line No." + 10000;
         "Planning Line Origin" := "Planning Line Origin"::"Order Planning";
 
@@ -2713,6 +2802,8 @@ table 246 "Requisition Line"
         Level := 1;
         "Action Message" := ReqLine."Action Message"::New;
         "User ID" := UserId;
+
+        UpdateDim(DATABASE::Vendor,"Vendor No.",DimMgt.TypeToTableID3(Type),"No.");
 
         OnAfterTransferFromUnplannedDemand(Rec, UnplannedDemand);
     end;
@@ -3205,6 +3296,8 @@ table 246 "Requisition Line"
         Validate("Vendor No.", '');
 
         if not Subcontracting then begin
+            OnSetReplenishmentSystemFromProdOrderOnBeforeSetProdFields(
+                Rec, Item, Subcontracting, PlanningResiliency, TempPlanningErrorLog);
             Validate("Production BOM No.", Item."Production BOM No.");
             Validate("Routing No.", Item."Routing No.");
         end else begin
@@ -3236,7 +3329,7 @@ table 246 "Requisition Line"
         Item.TestField("Base Unit of Measure");
         if "Ref. Order No." = '' then begin
             "Ref. Order Type" := "Ref. Order Type"::Assembly;
-            "Ref. Order Status" := AssemblyHeader."Document Type"::Order;
+            "Ref. Order Status" := AssemblyHeader."Document Type"::Order.AsInteger();
         end;
         Validate("Vendor No.", '');
         Validate("Production BOM No.", '');
@@ -3286,6 +3379,23 @@ table 246 "Requisition Line"
         Validate("Replenishment System", StockkeepingUnit."Replenishment System");
     end;
 
+    procedure GetJnlBatchNameForOrderPlanning(): Code[10]
+    var
+        RequisitionLine: Record "Requisition Line";
+    begin
+        RequisitionLine.SetRange("Worksheet Template Name", '');
+        RequisitionLine.SetFilter("Journal Batch Name", '<>%1', '');
+        RequisitionLine.SetRange("User ID", UserId());
+        if RequisitionLine.FindFirst() then
+            exit(RequisitionLine."Journal Batch Name");
+
+        RequisitionLine.SetRange("User ID");
+        if RequisitionLine.FindLast() then
+            exit(IncStr(RequisitionLine."Journal Batch Name"));
+
+        exit('0');
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCopyFromItem(var RequisitionLine: Record "Requisition Line"; Item: Record Item)
     begin
@@ -3321,6 +3431,11 @@ table 246 "Requisition Line"
     begin
     end;
 
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterGetLineWithPrice(var LineWithPrice: Interface "Line With Price")
+    begin
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetReplenishmentSystemFromPurchase(var RequisitionLine: Record "Requisition Line"; Item: Record Item; StockkeepingUnit: Record "Stockkeeping Unit")
     begin
@@ -3333,6 +3448,11 @@ table 246 "Requisition Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnSetReplenishmentSystemFromProdOrderOnAfterSetProdFields(var RequisitionLine: Record "Requisition Line"; Item: Record Item; Subcontracting: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetReplenishmentSystemFromProdOrderOnBeforeSetProdFields(var RequisitionLine: Record "Requisition Line"; Item: Record Item; Subcontracting: Boolean; PlanningResiliency: Boolean; var TempPlanningErrorLog: Record "Planning Error Log")
     begin
     end;
 
@@ -3395,10 +3515,12 @@ table 246 "Requisition Line"
     local procedure OnBeforeCheckEndingDate(var RequisitionLine: Record "Requisition Line"; var ShowWarning: Boolean; var IsHandled: Boolean);
     begin
     end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeDeleteMultiLevel(var RequisitionLine: Record "Requisition Line")
     begin
     end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetDefaultBin(var RequisitionLine: Record "Requisition Line"; var ShouldGetDefaultBin: Boolean)
     begin
@@ -3415,7 +3537,17 @@ table 246 "Requisition Line"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeLookupVendorNo(var RequisitionLine: Record "Requisition Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeSetFromBinCode(var RequisitionLine: Record "Requisition Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateItemDescriptionAndQuantity(var RequisitionLine: Record "Requisition Line"; Vendor: Record Vendor; var IsHandled: Boolean)
     begin
     end;
 
@@ -3496,6 +3628,26 @@ table 246 "Requisition Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateReplenishmentSystemCaseElse(var RequisitionLine: Record "Requisition Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateVendorNoOnAfterGetLocationCode(var RequisitionLine: Record "Requisition Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcStartingDate(var RequisitionLine: Record "Requisition Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcEndingDate(var RequisitionLine: Record "Requisition Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyDescriptionFromGLAcc(var RequisitionLine: Record "Requisition Line"; var IsHandled: Boolean)
     begin
     end;
 }

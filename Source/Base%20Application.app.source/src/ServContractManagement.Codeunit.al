@@ -282,6 +282,7 @@ codeunit 5940 ServContractManagement
                         ServLedgEntry."Service Item No. (Serviced)" := ServContractLine."Service Item No.";
                         ServLedgEntry."Item No. (Serviced)" := ServContractLine."Item No.";
                         ServLedgEntry."Serial No. (Serviced)" := ServContractLine."Serial No.";
+                        OnCreateServiceLedgerEntryBeforeCountLineInvFrom(ServLedgEntry, ServContractLine);
                         LineInvFrom := CountLineInvFrom(SigningContract, ServContractLine, InvFrom);
                         if (LineInvFrom <> 0D) and (LineInvFrom <= InvTo) then begin
                             SetServLedgEntryAmounts(
@@ -361,6 +362,7 @@ codeunit 5940 ServContractManagement
         ServHeader2."Document Type" := ServHeader2."Document Type"::Invoice;
         ServMgtSetup.Get();
         ServMgtSetup.TestField("Contract Invoice Nos.");
+        OnCreateServHeaderOnBeforeInitSeries(ServHeader2, ServMgtSetup);
         NoSeriesMgt.InitSeries(
           ServMgtSetup."Contract Invoice Nos.", '',
           PostDate, ServHeader2."No.", ServHeader2."No. Series");
@@ -594,7 +596,7 @@ codeunit 5940 ServContractManagement
             ServLine.Insert();
         end;
 
-        CreateDescriptionServiceLines(ServContractLine."Service Item No.", ServContractLine.Description);
+        CreateDescriptionServiceLines(ServContractLine."Service Item No.", ServContractLine.Description, ServContractLine."Serial No.");
     end;
 
     local procedure CreateLastServLines(ServHeader: Record "Service Header"; ContractType: Integer; ContractNo: Code[20])
@@ -689,6 +691,7 @@ codeunit 5940 ServContractManagement
         ServHeader2."Document Type" := ServHeader2."Document Type"::"Credit Memo";
         ServMgtSetup.Get();
         ServMgtSetup.TestField("Contract Credit Memo Nos.");
+        OnCreateOrGetCreditHeaderOnBeforeInitSeries(ServHeader2, ServMgtSetup);
         NoSeriesMgt.InitSeries(
           ServMgtSetup."Contract Credit Memo Nos.", ServHeader2."No. Series", 0D,
           ServHeader2."No.", ServHeader2."No. Series");
@@ -810,7 +813,7 @@ codeunit 5940 ServContractManagement
         if ApplyDiscAmt then
             ServLine2.Validate("Line Discount Amount", DiscAmount);
         ServLine2.CreateDim(
-          DimMgt.TypeToTableID5(ServLine2.Type), ServLine2."No.",
+          DimMgt.TypeToTableID5(ServLine2.Type.AsInteger()), ServLine2."No.",
           DATABASE::Job, ServLine2."Job No.",
           DATABASE::"Responsibility Center", ServLine2."Responsibility Center");
         OnBeforeServLineInsert(ServLine2, ServHeader2, ServContract);
@@ -1361,6 +1364,8 @@ codeunit 5940 ServContractManagement
         ServHeader: Record "Service Header";
         InvoiceFrom: Date;
         InvoiceTo: Date;
+        PartInvoiceFrom: Date;
+        PartInvoiceTo: Date;
         ServiceApplyEntry: Integer;
     begin
         GetNextInvoicePeriod(ServContractToInvoice, InvoiceFrom, InvoiceTo);
@@ -1385,6 +1390,19 @@ codeunit 5940 ServContractManagement
                                 then
                                     CreateDetailedServLine(ServHeader, ServContractLine, "Contract Type", "Contract No.");
 
+                        if Prepaid then
+                            if (ServContractLine."Starting Date" < "Next Invoice Date") and (ServContractLine."Invoiced to Date" = 0D) then begin
+                                PartInvoiceFrom := ServContractLine."Starting Date";
+                                PartInvoiceTo := "Next Invoice Date" - 1;
+                                ServiceApplyEntry :=
+                                  CreateServiceLedgerEntry(
+                                    ServHeader, "Contract Type", "Contract No.", CalcDate('<-CM>', PartInvoiceFrom), PartInvoiceTo,
+                                    false, false, ServContractLine."Line No.");
+                                if ServiceApplyEntry <> 0 then
+                                    CreateServLine(ServHeader, "Contract Type", "Contract No.", PartInvoiceFrom, PartInvoiceTo, ServiceApplyEntry, false);
+                                ServiceApplyEntry := 0;
+                            end;
+
                         ServiceApplyEntry :=
                           CreateServiceLedgerEntry(
                             ServHeader, "Contract Type", "Contract No.", InvoiceFrom, InvoiceTo,
@@ -1393,7 +1411,7 @@ codeunit 5940 ServContractManagement
                         if ServiceApplyEntry <> 0 then
                             CreateServLine(
                               ServHeader, "Contract Type", "Contract No.",
-                              GetMaxDate(ServContractLine."Starting Date", InvoiceFrom), InvoiceTo, ServiceApplyEntry, false);
+                              CountLineInvFrom(false, ServContractLine, InvoiceFrom), InvoiceTo, ServiceApplyEntry, false);
                     until ServContractLine.Next = 0;
             end;
             CreateLastServLines(ServHeader, "Contract Type", "Contract No.");
@@ -1811,10 +1829,14 @@ codeunit 5940 ServContractManagement
             "Shortcut Dimension 2 Code" := ServiceLedgerEntry."Global Dimension 2 Code";
             "Dimension Set ID" := ServiceLedgerEntry."Dimension Set ID";
 
-            OnServLedgEntryToServiceLineOnBeforeServLineInsert(ServLine, TotalServLine, TotalServLineLCY, ServHeader, ServLedgEntry, ServiceLedgerEntry);
+            IsHandled := false;
+            OnServLedgEntryToServiceLineOnBeforeServLineInsert(ServLine, TotalServLine, TotalServLineLCY, ServHeader, ServLedgEntry, ServiceLedgerEntry, IsHandled);
+            if IsHandled then
+                exit;
+
             Insert;
             CreateDim(
-              DimMgt.TypeToTableID5(Type), "No.",
+              DimMgt.TypeToTableID5(Type.AsInteger()), "No.",
               DATABASE::Job, "Job No.",
               DATABASE::"Responsibility Center", "Responsibility Center");
         end;
@@ -1891,7 +1913,7 @@ codeunit 5940 ServContractManagement
         end;
     end;
 
-    procedure GetInvoicePeriodText(InvoicePeriod: Option): Text[4]
+    procedure GetInvoicePeriodText(InvoicePeriod: Enum "Service Contract Header Invoice Period"): Text[4]
     var
         ServiceContractHeader: Record "Service Contract Header";
     begin
@@ -1920,23 +1942,14 @@ codeunit 5940 ServContractManagement
         OnAfterFilterServContractLine(ServContractLine, ContractNo, ContractType);
     end;
 
-    local procedure CountLineInvFrom(SigningContract: Boolean; var ServContractLine: Record "Service Contract Line"; InvFrom: Date) LineInvFrom: Date
+    local procedure CountLineInvFrom(SigningContract: Boolean; ServContractLine: Record "Service Contract Line"; InvFrom: Date) LineInvFrom: Date
     begin
-        if SigningContract then begin
-            if ServContractLine."Invoiced to Date" = 0D then
-                LineInvFrom := ServContractLine."Starting Date"
-            else
+        if ServContractLine."Invoiced to Date" = 0D then
+            LineInvFrom := ServContractLine."Starting Date"
+        else
+            if SigningContract then begin
                 if ServContractLine."Invoiced to Date" <> CalcDate('<CM>', ServContractLine."Invoiced to Date") then
                     LineInvFrom := ServContractLine."Invoiced to Date" + 1
-        end else
-            if ServContractLine."Invoiced to Date" = 0D then begin
-                if ServContractLine."Starting Date" >= CalcDate('<-CM>', ServContractLine."Starting Date") then
-                    LineInvFrom := ServContractLine."Starting Date"
-                else
-                    if ServContractLine."Starting Date" <= InvFrom then
-                        LineInvFrom := CalcDate('<CM+1D>', ServContractLine."Starting Date")
-                    else
-                        LineInvFrom := 0D;
             end else
                 LineInvFrom := InvFrom;
     end;
@@ -1999,13 +2012,13 @@ codeunit 5940 ServContractManagement
             ServContractLine."Invoiced to Date" := InvTo;
     end;
 
-    local procedure CreateDescriptionServiceLines(ServContractLineItemNo: Code[20]; ServContractLineDesc: Text[100])
+    local procedure CreateDescriptionServiceLines(ServContractLineItemNo: Code[20]; ServContractLineDesc: Text[100]; ServContractLineItemSerialNo: Code[50])
     var
         ServLineDescription: Text;
         RequiredLength: Integer;
     begin
         if ServContractLineItemNo <> '' then begin
-            ServLineDescription := StrSubstNo('%1 %2', ServContractLineItemNo, ServContractLineDesc);
+            ServLineDescription := StrSubstNo('%1 %2 %3', ServContractLineItemNo, ServContractLineDesc, ServContractLineItemSerialNo);
             RequiredLength := MaxStrLen(ServLine.Description);
             InsertDescriptionServiceLine(CopyStr(ServLineDescription, 1, RequiredLength));
             if StrLen(ServLineDescription) > RequiredLength then
@@ -2015,7 +2028,14 @@ codeunit 5940 ServContractManagement
     end;
 
     local procedure InsertDescriptionServiceLine(Description: Text[100])
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeInsertDescriptionServiceLine(ServLine, Description, IsHandled);
+        if IsHandled then
+            exit;
+
         ServLine.Init();
         ServLine."Line No." := ServLine.GetLineNo();
         ServLine.Description := Description;
@@ -2035,6 +2055,7 @@ codeunit 5940 ServContractManagement
 
     local procedure PostPartialServLedgEntry(var InvAmountRounded: array[4] of Decimal; ServContractLine: Record "Service Contract Line"; ServHeader: Record "Service Header"; InvFrom: Date; InvTo: Date; DueDate: Date; AmtRoundingPrecision: Decimal) YearContractCorrection: Boolean
     begin
+        OnBeforePostPartialServLedgEntry(ServLedgEntry, ServContractLine);
         ServLedgEntry."Service Item No. (Serviced)" := ServContractLine."Service Item No.";
         ServLedgEntry."Item No. (Serviced)" := ServContractLine."Item No.";
         ServLedgEntry."Serial No. (Serviced)" := ServContractLine."Serial No.";
@@ -2096,6 +2117,8 @@ codeunit 5940 ServContractManagement
         if CountOfEntryLoop = 0 then
             exit;
 
+        OnBeforeInsertMultipleServLedgEntries(ServLedgEntry, ServContractLine);
+
         CheckMParts := false;
         if DueDate <> CalcDate('<CM>', DueDate) then begin
             DueDate := CalcDate('<-CM-1D>', DueDate);
@@ -2115,8 +2138,12 @@ codeunit 5940 ServContractManagement
         ServLedgEntry."Item No. (Serviced)" := ServContractLine."Item No.";
         ServLedgEntry."Serial No. (Serviced)" := ServContractLine."Serial No.";
         DueDate := NextInvDate;
-        if CheckMParts and (NoOfPayments > 1) then
+        if CheckMParts and (NoOfPayments > 1) then begin
             NoOfPayments := NoOfPayments - 1;
+            // the count of invoice lines should never exceed the count of payments
+            if CountOfEntryLoop > NoOfPayments then
+                CountOfEntryLoop := NoOfPayments;
+        end;
 
         if AddingNewLines then
             DueDate := InvFrom;
@@ -2144,13 +2171,6 @@ codeunit 5940 ServContractManagement
             NextEntry += 1;
             DueDate := CalcDate('<1M>', DueDate);
         end;
-    end;
-
-    local procedure GetMaxDate(FirstDate: Date; SecondDate: Date): Date
-    begin
-        if FirstDate > SecondDate then
-            exit(FirstDate);
-        exit(SecondDate);
     end;
 
     local procedure SetSalespersonCode(SalesPersonCodeToCheck: Code[20]; var SalesPersonCodeToAssign: Code[20])
@@ -2194,6 +2214,16 @@ codeunit 5940 ServContractManagement
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertDescriptionServiceLine(var ServLine: Record "Service Line"; Description: Text[100]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertMultipleServLedgEntries(var ServLedgEntry: Record "Service Ledger Entry"; ServContractLine: Record "Service Contract Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeServContractHeaderModify(var ServiceContractHeader: Record "Service Contract Header")
     begin
     end;
@@ -2229,6 +2259,16 @@ codeunit 5940 ServContractManagement
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnCreateOrGetCreditHeaderOnBeforeInitSeries(var ServiceHeader: Record "Service Header"; ServMgtSetup: Record "Service Mgt. Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateServHeaderOnBeforeInitSeries(var ServiceHeader: Record "Service Header"; ServMgtSetup: Record "Service Mgt. Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateContractLineCreditMemo(var ServiceContractLine: Record "Service Contract Line"; Deleting: Boolean)
     begin
     end;
@@ -2255,6 +2295,11 @@ codeunit 5940 ServContractManagement
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateServiceLedgerEntryOnBeforeServLedgEntryInsert(var ServiceLedgerEntry: Record "Service Ledger Entry"; ServiceContractHeader: Record "Service Contract Header"; ServiceContractLine: Record "Service Contract Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateServiceLedgerEntryBeforeCountLineInvFrom(var ServLedgEntry: Record "Service Ledger Entry"; ServContractLine: Record "Service Contract Line")
     begin
     end;
 
@@ -2289,12 +2334,17 @@ codeunit 5940 ServContractManagement
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforePostPartialServLedgEntry(var ServLedgEntry: Record "Service Ledger Entry"; ServContractLine: Record "Service Contract Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnBeforeServLedgEntryToServiceLine(var TotalServiceLine: Record "Service Line"; var TotalServiceLineLCY: Record "Service Line"; ServiceHeader: Record "Service Header"; ServiceLedgerEntry: Record "Service Ledger Entry"; var IsHandled: Boolean; ServiceLedgerEntryParm: Record "Service Ledger Entry")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnServLedgEntryToServiceLineOnBeforeServLineInsert(var ServiceLine: Record "Service Line"; TotalServiceLine: Record "Service Line"; TotalServiceLineLCY: Record "Service Line"; ServiceHeader: Record "Service Header"; ServiceLedgerEntry: Record "Service Ledger Entry"; ServiceLedgerEntryParm: Record "Service Ledger Entry")
+    local procedure OnServLedgEntryToServiceLineOnBeforeServLineInsert(var ServiceLine: Record "Service Line"; TotalServiceLine: Record "Service Line"; TotalServiceLineLCY: Record "Service Line"; ServiceHeader: Record "Service Header"; ServiceLedgerEntry: Record "Service Ledger Entry"; ServiceLedgerEntryParm: Record "Service Ledger Entry"; var IsHandled: Boolean)
     begin
     end;
 

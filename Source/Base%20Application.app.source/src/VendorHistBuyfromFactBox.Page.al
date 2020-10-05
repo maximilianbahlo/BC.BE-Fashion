@@ -13,7 +13,6 @@ page 9095 "Vendor Hist. Buy-from FactBox"
                 ApplicationArea = All;
                 Caption = 'Vendor No.';
                 ToolTip = 'Specifies the number of the vendor. The field is either filled automatically from a defined number series, or you enter the number manually because you have enabled manual number entry in the number-series setup.';
-                Visible = ShowVendorNo;
 
                 trigger OnDrillDown()
                 begin
@@ -23,7 +22,7 @@ page 9095 "Vendor Hist. Buy-from FactBox"
             group(Control23)
             {
                 ShowCaption = false;
-                Visible = RegularFastTabVisible;
+                Visible = false;
                 field("No. of Quotes"; "No. of Quotes")
                 {
                     ApplicationArea = Suite;
@@ -100,7 +99,6 @@ page 9095 "Vendor Hist. Buy-from FactBox"
             cuegroup(Control1)
             {
                 ShowCaption = false;
-                Visible = CuesVisible;
                 field(CueQuotes; "No. of Quotes")
                 {
                     ApplicationArea = Suite;
@@ -181,23 +179,7 @@ page 9095 "Vendor Hist. Buy-from FactBox"
     {
     }
 
-    trigger OnInit()
-    begin
-        ShowVendorNo := true;
-    end;
-
-    trigger OnOpenPage()
     var
-        OfficeManagement: Codeunit "Office Management";
-    begin
-        RegularFastTabVisible := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows;
-        CuesVisible := (not RegularFastTabVisible) or OfficeManagement.IsAvailable;
-    end;
-
-    var
-        ClientTypeManagement: Codeunit "Client Type Management";
-        RegularFastTabVisible: Boolean;
-        CuesVisible: Boolean;
         ShowVendorNo: Boolean;
 
     local procedure ShowDetails()
@@ -205,6 +187,7 @@ page 9095 "Vendor Hist. Buy-from FactBox"
         PAGE.Run(PAGE::"Vendor Card", Rec);
     end;
 
+    [Obsolete('Visibility of the Vendor No. can be controlled through personalizaition or PTE', '17.0')]
     procedure SetVendorNoVisibility(Visible: Boolean)
     begin
         ShowVendorNo := Visible;

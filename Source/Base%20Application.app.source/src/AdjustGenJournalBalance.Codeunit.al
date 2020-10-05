@@ -14,6 +14,7 @@ codeunit 407 "Adjust Gen. Journal Balance"
         GenJnlLine.SetRange("Journal Batch Name", "Journal Batch Name");
 
         with GenJnlLine do begin
+            OnRunOnBeforeGenJnlLineFind(GenJnlLine);
             if not Find('-') then
                 exit;
             PrevGenJnlLine := GenJnlLine;
@@ -49,13 +50,13 @@ codeunit 407 "Adjust Gen. Journal Balance"
                 end;
 
                 if "Document Type" <> PrevGenJnlLine."Document Type" then
-                    "Document Type" := 0;
+                    "Document Type" := "Document Type"::" ";
                 if "Business Unit Code" <> PrevGenJnlLine."Business Unit Code" then
                     "Business Unit Code" := '';
                 if "Reason Code" <> PrevGenJnlLine."Reason Code" then
                     "Reason Code" := '';
                 if "Recurring Method" <> PrevGenJnlLine."Recurring Method" then
-                    "Recurring Method" := 0;
+                    "Recurring Method" := "Gen. Journal Recurring Method"::" ";
                 if "Recurring Frequency" <> PrevGenJnlLine."Recurring Frequency" then
                     Evaluate("Recurring Frequency", '<>');
 
@@ -139,6 +140,11 @@ codeunit 407 "Adjust Gen. Journal Balance"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGenJnlLineInsert(var NewGenJnlLine: Record "Gen. Journal Line"; GenJnlLine2: Record "Gen. Journal Line"; PrevGenJnlLine2: Record "Gen. Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRunOnBeforeGenJnlLineFind(var GenJnlLine: Record "Gen. Journal Line")
     begin
     end;
 }

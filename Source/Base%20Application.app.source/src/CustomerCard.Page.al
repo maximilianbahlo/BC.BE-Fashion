@@ -261,6 +261,13 @@ page 21 "Customer Card"
                         ApplicationArea = Basic, Suite;
                         ToolTip = 'Specifies the customer''s telephone number.';
                     }
+                    field(MobilePhoneNo; "Mobile Phone No.")
+                    {
+                        Caption = 'Mobile Phone No.';
+                        ApplicationArea = Basic, Suite;
+                        ExtendedDatatype = PhoneNo;
+                        ToolTip = 'Specifies the customer''s mobile telephone number.';
+                    }
                     field("E-Mail"; "E-Mail")
                     {
                         ApplicationArea = Basic, Suite;
@@ -333,7 +340,6 @@ page 21 "Customer Card"
                 field("Tax Area Code"; "Tax Area Code")
                 {
                     ApplicationArea = SalesTax;
-                    ShowMandatory = true;
                     ToolTip = 'Specifies the tax area that is used to calculate and post sales tax.';
                 }
                 field("Invoice Copies"; "Invoice Copies")
@@ -380,8 +386,7 @@ page 21 "Customer Card"
                     }
                     field("Price Calculation Method"; "Price Calculation Method")
                     {
-                        // Visibility should be turned on by an extension for Price Calculation
-                        Visible = false;
+                        Visible = ExtendedPriceEnabled;
                         ApplicationArea = Basic, Suite;
                         Importance = Promoted;
                         ToolTip = 'Specifies the default price calculation method.';
@@ -603,20 +608,20 @@ page 21 "Customer Card"
                         Caption = 'Money Owed - Expected';
                         Editable = false;
                         Importance = Additional;
-                        ToolTip = 'Specifies the payment amount that the customer will owe when ongoing sales invoices and credit memos are completed.';
+                        ToolTip = 'Specifies the payment amount that the customer will owe when ongoing sales invoices and credit memos are completed. The value is calculated asynchronously so there might be a delay in updating this field.';
 
                         trigger OnDrillDown()
                         begin
                             CustomerMgt.DrillDownMoneyOwedExpected("No.");
                         end;
                     }
-                    field(TotalMoneyOwed; "Balance (LCY)" + ExpectedMoneyOwed)
+                    field(TotalMoneyOwed; TotalMoneyOwed)
                     {
                         ApplicationArea = Basic, Suite;
                         Caption = 'Money Owed - Total';
                         Style = Strong;
                         StyleExpr = TRUE;
-                        ToolTip = 'Specifies the payment amount that the customer owes for completed sales plus sales that are still ongoing. The value is the sum of the values in the Money Owed - Current and Money Owed - Expected fields.';
+                        ToolTip = 'Specifies the payment amount that the customer owes for completed sales plus sales that are still ongoing. The value is calculated asynchronously so there might be a delay in updating this field.';
                     }
                     field(CreditLimit; "Credit Limit (LCY)")
                     {
@@ -661,13 +666,13 @@ page 21 "Customer Card"
                         Caption = 'Payments This Year';
                         ToolTip = 'Specifies the sum of payments received from the customer in the current fiscal year.';
                     }
-                    field("CustomerMgt.AvgDaysToPay(""No."")"; CustomerMgt.AvgDaysToPay("No."))
+                    field("CustomerMgt.AvgDaysToPay(""No."")"; AvgDaysToPay)
                     {
                         ApplicationArea = Basic, Suite;
                         Caption = 'Average Collection Period (Days)';
                         DecimalPlaces = 0 : 1;
                         Importance = Additional;
-                        ToolTip = 'Specifies how long the customer typically takes to pay invoices in the current fiscal year.';
+                        ToolTip = 'Specifies how long the customer typically takes to pay invoices in the current fiscal year. The value is calculated asynchronously so there might be a delay in updating this field.';
                     }
                     field(DaysPaidPastDueDate; DaysPastDueDate)
                     {
@@ -677,7 +682,7 @@ page 21 "Customer Card"
                         Importance = Additional;
                         Style = Attention;
                         StyleExpr = AttentionToPaidDay;
-                        ToolTip = 'Specifies the average number of days the customer is late with payments.';
+                        ToolTip = 'Specifies the average number of days the customer is late with payments. The value is calculated asynchronously so there might be a delay in updating this field.';
                     }
                 }
                 group("Sales This Year")
@@ -687,7 +692,6 @@ page 21 "Customer Card"
                     {
                         ApplicationArea = Basic, Suite;
                         CaptionClass = StrSubstNo(PostedInvoicesMsg, Format(NoPostedInvoices));
-                        ShowCaption = false;
                         ToolTip = 'Specifies your sales to the customer in the current fiscal year based on posted sales invoices. The figure in parenthesis Specifies the number of posted sales invoices.';
 
                         trigger OnDrillDown()
@@ -699,7 +703,6 @@ page 21 "Customer Card"
                     {
                         ApplicationArea = Basic, Suite;
                         CaptionClass = StrSubstNo(CreditMemosMsg, Format(NoPostedCrMemos));
-                        ShowCaption = false;
                         ToolTip = 'Specifies your expected refunds to the customer in the current fiscal year based on posted sales credit memos. The figure in parenthesis shows the number of posted sales credit memos.';
 
                         trigger OnDrillDown()
@@ -711,7 +714,6 @@ page 21 "Customer Card"
                     {
                         ApplicationArea = Basic, Suite;
                         CaptionClass = StrSubstNo(OutstandingInvoicesMsg, Format(NoOutstandingInvoices));
-                        ShowCaption = false;
                         ToolTip = 'Specifies your expected sales to the customer in the current fiscal year based on ongoing sales invoices. The figure in parenthesis shows the number of ongoing sales invoices.';
 
                         trigger OnDrillDown()
@@ -723,7 +725,6 @@ page 21 "Customer Card"
                     {
                         ApplicationArea = Basic, Suite;
                         CaptionClass = StrSubstNo(OutstandingCrMemosMsg, Format(NoOutstandingCrMemos));
-                        ShowCaption = false;
                         ToolTip = 'Specifies your refunds to the customer in the current fiscal year based on ongoing sales credit memos. The figure in parenthesis shows the number of ongoing sales credit memos.';
 
                         trigger OnDrillDown()
@@ -805,7 +806,10 @@ page 21 "Customer Card"
                 ApplicationArea = All;
                 SubPageLink = "Source Type" = CONST(Customer),
                               "Source No." = FIELD("No.");
-                Visible = SocialListeningVisible;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Microsoft Social Engagement has been discontinued.';
+                ObsoleteTag = '17.0';
             }
             part(Control27; "Social Listening Setup FactBox")
             {
@@ -813,7 +817,10 @@ page 21 "Customer Card"
                 SubPageLink = "Source Type" = CONST(Customer),
                               "Source No." = FIELD("No.");
                 UpdatePropagation = Both;
-                Visible = SocialListeningSetupVisible;
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Microsoft Social Engagement has been discontinued.';
+                ObsoleteTag = '17.0';
             }
             part(SalesHistSelltoFactBox; "Sales Hist. Sell-to FactBox")
             {
@@ -971,6 +978,20 @@ page 21 "Customer Card"
                     RunPageView = SORTING("Cross-Reference Type", "Cross-Reference Type No.");
                     ToolTip = 'Set up the customer''s own identification of items that you sell to the customer. Cross-references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                 }
+                action("Item References")
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Item References';
+                    Visible = ItemReferenceVisible;
+                    Image = Change;
+                    Promoted = true;
+                    PromotedCategory = Category9;
+                    RunObject = Page "Item References";
+                    RunPageLink = "Reference Type" = CONST(Customer),
+                                  "Reference Type No." = FIELD("No.");
+                    RunPageView = SORTING("Reference Type", "Reference Type No.");
+                    ToolTip = 'Set up the customer''s own identification of items that you sell to the customer. Item references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
+                }
                 action("Co&mments")
                 {
                     ApplicationArea = Comments;
@@ -1039,7 +1060,7 @@ page 21 "Customer Card"
             group(ActionGroupCRM)
             {
                 Caption = 'Common Data Service';
-                Enabled = Blocked = Blocked::" ";
+                Enabled = (BlockedFilterApplied and (Blocked = Blocked::" ")) or not BlockedFilterApplied;
                 Visible = CRMIntegrationEnabled or CDSIntegrationEnabled;
                 action(CRMGotoAccount)
                 {
@@ -1230,7 +1251,7 @@ page 21 "Customer Card"
                     var
                         ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                     begin
-                        ItemTrackingDocMgt.ShowItemTrackingForMasterData(1, "No.", '', '', '', '', '');
+                        ItemTrackingDocMgt.ShowItemTrackingForEntity(1, "No.", '', '', '');
                     end;
                 }
                 separator(Action140)
@@ -1251,12 +1272,48 @@ page 21 "Customer Card"
                     RunPageLink = Code = FIELD("Invoice Disc. Code");
                     ToolTip = 'Set up different discounts that are applied to invoices for the customer. An invoice discount is automatically granted to the customer when the total on a sales invoice exceeds a certain amount.';
                 }
+                action(PriceLists)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Price Lists (Prices)';
+                    Image = Price;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'View or set up different prices for products that you sell to the customer. A product price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        PriceUXManagement: Codeunit "Price UX Management";
+                        AmountType: Enum "Price Amount Type";
+                    begin
+                        PriceUXManagement.ShowPriceLists(Rec, AmountType::Price);
+                    end;
+                }
+                action(PriceListsDiscounts)
+                {
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Price Lists (Discounts)';
+                    Image = LineDiscount;
+                    Visible = ExtendedPriceEnabled;
+                    ToolTip = 'View or set up different discounts for products that you sell to the customer. A product line discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+
+                    trigger OnAction()
+                    var
+                        PriceUXManagement: Codeunit "Price UX Management";
+                        AmountType: Enum "Price Amount Type";
+                    begin
+                        PriceUXManagement.ShowPriceLists(Rec, AmountType::Discount);
+                    end;
+                }
                 action(Prices)
                 {
                     ApplicationArea = Basic, Suite;
                     Caption = 'Prices';
                     Image = Price;
+                    Visible = not ExtendedPriceEnabled;
                     ToolTip = 'View or set up different prices for items that you sell to the customer. An item price is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
 
                     trigger OnAction()
                     var
@@ -1273,7 +1330,11 @@ page 21 "Customer Card"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Line Discounts';
                     Image = LineDiscount;
+                    Visible = not ExtendedPriceEnabled;
                     ToolTip = 'View or set up different discounts for items that you sell to the customer. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
 
                     trigger OnAction()
                     var
@@ -1290,7 +1351,11 @@ page 21 "Customer Card"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Special Prices & Discounts Overview';
                     Image = PriceWorksheet;
+                    Visible = not ExtendedPriceEnabled;
                     ToolTip = 'View all the special prices and line discounts that you grant for this customer when certain criteria are met, such as quantity, or ending date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by the new implementation (V16) of price calculation.';
+                    ObsoleteTag = '17.0';
 
                     trigger OnAction()
                     var
@@ -1835,7 +1900,7 @@ page 21 "Customer Card"
                         Image = Flow;
                         Promoted = true;
                         PromotedCategory = Category6;
-                        ToolTip = 'Create a new Flow from a list of relevant Flow templates.';
+                        ToolTip = 'Create a new flow in Power Automate from a list of relevant flow templates.';
                         Visible = IsSaaS;
 
                         trigger OnAction()
@@ -1856,7 +1921,7 @@ page 21 "Customer Card"
                         Promoted = true;
                         PromotedCategory = Category6;
                         RunObject = Page "Flow Selector";
-                        ToolTip = 'View and configure Flows that you created.';
+                        ToolTip = 'View and configure Power Automate flows that you created.';
                     }
                 }
             }
@@ -2064,7 +2129,7 @@ page 21 "Customer Card"
                     RecRef.Open(DATABASE::Customer);
                     CustomLayoutReporting.SetOutputFileBaseName(StatementFileNameTxt);
                     CustomLayoutReporting.SetTableFilterForReportID(Report::"Standard Statement", "No.");
-                    CustomLayoutReporting.ProcessReportForData(ReportSelections.Usage::"C.Statement", RecRef, Customer.FieldName("No."),
+                    CustomLayoutReporting.ProcessReportData(ReportSelections.Usage::"C.Statement", RecRef, Customer.FieldName("No."),
                       DATABASE::Customer, Customer.FieldName("No."), true);
                 end;
             }
@@ -2089,16 +2154,21 @@ page 21 "Customer Card"
 
     trigger OnAfterGetCurrRecord()
     var
+        WorkflowStepInstance: Record "Workflow Step Instance";
         CRMCouplingManagement: Codeunit "CRM Coupling Management";
         WorkflowManagement: Codeunit "Workflow Management";
         WorkflowEventHandling: Codeunit "Workflow Event Handling";
         WorkflowWebhookManagement: Codeunit "Workflow Webhook Management";
-        AgedAccReceivable: Codeunit "Aged Acc. Receivable";
+        CustomerCardCalculation: Codeunit "Customer Card Calculations";
+        Args: Dictionary of [Text, Text];
     begin
         CreateCustomerFromTemplate;
         ActivateFields;
         StyleTxt := SetStyle;
-        ShowWorkflowStatus := CurrPage.WorkflowStatus.PAGE.SetFilterOnWorkflowRecord(RecordId);
+        WorkflowStepInstance.SetRange("Record ID", RecordId);
+        ShowWorkflowStatus := not WorkflowStepInstance.IsEmpty();
+        if ShowWorkflowStatus then
+            CurrPage.WorkflowStatus.PAGE.SetFilterOnWorkflowRecord(RecordId);
         if CRMIntegrationEnabled or CDSIntegrationEnabled then begin
             CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RecordId);
             if "No." <> xRec."No." then
@@ -2110,8 +2180,20 @@ page 21 "Customer Card"
         if FoundationOnly and ("No." <> '') then begin
             OnBeforeGetSalesPricesAndSalesLineDisc(LoadOnDemand);
             BalanceExhausted := 10000 <= CalcCreditLimitLCYExpendedPct;
-            DaysPastDueDate := AgedAccReceivable.InvoicePaymentDaysAverage("No.");
-            AttentionToPaidDay := DaysPastDueDate > 0;
+
+            if (BackgroundTaskId <> 0) then
+                CurrPage.CancelBackgroundTask(BackgroundTaskId);
+
+            DaysPastDueDate := 0;
+            ExpectedMoneyOwed := 0;
+            AvgDaysToPay := 0;
+            TotalMoneyOwed := 0;
+            AttentionToPaidDay := false;
+
+            Args.Add(CustomerCardCalculation.GetCustomerNoLabel(), "No.");
+            CurrPage.EnqueueBackgroundTask(BackgroundTaskId, Codeunit::"Customer Card Calculations", Args);
+
+            Session.LogMessage('0000D4Q', StrSubstNo(PageBckGrndTaskStartedTxt, "No."), Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CustomerCardServiceCategoryTxt);
         end;
 
         CanCancelApprovalForRecord := ApprovalsMgmt.CanCancelApprovalForRecord(RecordId);
@@ -2122,9 +2204,6 @@ page 21 "Customer Card"
         EnabledApprovalWorkflowsExist := WorkflowManagement.EnabledWorkflowExist(DATABASE::Customer, EventFilter);
 
         WorkflowWebhookManagement.GetCanRequestAndCanCancel(RecordId, CanRequestApprovalForFlow, CanCancelApprovalForFlow);
-
-
-        ExpectedMoneyOwed := GetMoneyOwedExpected;
     end;
 
     trigger OnInit()
@@ -2132,8 +2211,6 @@ page 21 "Customer Card"
         ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
     begin
         FoundationOnly := ApplicationAreaMgmtFacade.IsFoundationEnabled;
-
-        SetCustomerNoVisibilityOnFactBoxes;
 
         ContactEditable := true;
 
@@ -2156,13 +2233,46 @@ page 21 "Customer Card"
 
     trigger OnOpenPage()
     var
+        IntegrationTableMapping: Record "Integration Table Mapping";
         EnvironmentInfo: Codeunit "Environment Information";
+        ItemReferenceMgt: Codeunit "Item Reference Management";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
     begin
-        CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
-        CDSIntegrationEnabled := CRMIntegrationManagement.IsCDSIntegrationEnabled;
+        CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled();
+        CDSIntegrationEnabled := CRMIntegrationManagement.IsCDSIntegrationEnabled();
+        if CRMIntegrationEnabled or CDSIntegrationEnabled then
+            if IntegrationTableMapping.Get('CUSTOMER') then
+                BlockedFilterApplied := IntegrationTableMapping.GetTableFilter().Contains('Field39=1(0)');
+        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
 
-        SetNoFieldVisible;
-        IsSaaS := EnvironmentInfo.IsSaaS;
+        SetNoFieldVisible();
+        IsSaaS := EnvironmentInfo.IsSaaS();
+        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+    end;
+
+    trigger OnPageBackgroundTaskCompleted(TaskId: Integer; Results: Dictionary of [Text, Text])
+    var
+        CustomerCardCalculations: Codeunit "Customer Card Calculations";
+        DictionaryValue: Text;
+    begin
+        if (TaskId = BackgroundTaskId) then begin
+            if Results.Count() = 0 then
+                exit;
+
+            if TryGetDictionaryValueFromKey(Results, CustomerCardCalculations.GetAvgDaysPastDueDateLabel(), DictionaryValue) then
+                Evaluate(DaysPastDueDate, DictionaryValue);
+
+            if TryGetDictionaryValueFromKey(Results, CustomerCardCalculations.GetExpectedMoneyOwedLabel(), DictionaryValue) then
+                Evaluate(ExpectedMoneyOwed, DictionaryValue);
+
+            if TryGetDictionaryValueFromKey(Results, CustomerCardCalculations.GetAvgDaysToPayLabel(), DictionaryValue) then
+                Evaluate(AvgDaysToPay, DictionaryValue);
+
+            AttentionToPaidDay := DaysPastDueDate > 0;
+            TotalMoneyOwed := "Balance (LCY)" + ExpectedMoneyOwed;
+
+            Session.LogMessage('0000D4R', PageBckGrndTaskCompletedTxt, Verbosity::Normal, DataClassification::SystemMetadata, TelemetryScope::ExtensionPublisher, 'Category', CustomerCardServiceCategoryTxt);
+        end;
     end;
 
     var
@@ -2182,6 +2292,8 @@ page 21 "Customer Card"
         ShowCharts: Boolean;
         CRMIntegrationEnabled: Boolean;
         CDSIntegrationEnabled: Boolean;
+        BlockedFilterApplied: Boolean;
+        ExtendedPriceEnabled: Boolean;
         CRMIsCoupledToRecord: Boolean;
         OpenApprovalEntriesExistCurrUser: Boolean;
         OpenApprovalEntriesExist: Boolean;
@@ -2213,7 +2325,12 @@ page 21 "Customer Card"
         OutstandingInvoicesMsg: Label 'Ongoing Invoices (%1)', Comment = 'Ongoing Invoices (4)';
         OutstandingCrMemosMsg: Label 'Ongoing Credit Memos (%1)', Comment = 'Ongoing Credit Memos (4)';
         ShowMapLbl: Label 'Show on Map';
+        CustomerCardServiceCategoryTxt: Label 'Customer Card', Locked = true;
+        PageBckGrndTaskStartedTxt: Label 'Page Background Task to calculate customer statistics for customer %1 started.', Locked = true, Comment = '%1 = Customer No.';
+        PageBckGrndTaskCompletedTxt: Label 'Page Background Task to calculate customer statistics completed successfully.', Locked = true;
         ExpectedMoneyOwed: Decimal;
+        TotalMoneyOwed: Decimal;
+        AvgDaysToPay: Decimal;
         FoundationOnly: Boolean;
         CanCancelApprovalForRecord: Boolean;
         EnabledApprovalWorkflowsExist: Boolean;
@@ -2224,8 +2341,17 @@ page 21 "Customer Card"
         CanCancelApprovalForFlow: Boolean;
         IsSaaS: Boolean;
         IsCountyVisible: Boolean;
+        [InDataSet]
+        ItemReferenceVisible: Boolean;
         StatementFileNameTxt: Label 'Statement', Comment = 'Shortened form of ''Customer Statement''';
         LoadOnDemand: Boolean;
+        BackgroundTaskId: Integer;
+
+    [TryFunction]
+    local procedure TryGetDictionaryValueFromKey(var DictionaryToLookIn: Dictionary of [Text, Text]; KeyToSearchFor: Text; var ReturnValue: Text)
+    begin
+        ReturnValue := DictionaryToLookIn.Get(KeyToSearchFor);
+    end;
 
     local procedure GetTotalSales(): Decimal
     begin
@@ -2271,11 +2397,6 @@ page 21 "Customer Card"
         exit(AmountOnOutstandingCrMemos)
     end;
 
-    local procedure GetMoneyOwedExpected(): Decimal
-    begin
-        exit(CustomerMgt.CalculateAmountsWithVATOnUnpostedDocuments("No."))
-    end;
-
     local procedure ActivateFields()
     var
         OfficeManagement: Codeunit "Office Management";
@@ -2292,6 +2413,7 @@ page 21 "Customer Card"
         ActivateFields;
     end;
 
+    [Obsolete('Microsoft Social Engagement has been discontinued.', '17.0')]
     local procedure SetSocialListeningFactboxVisibility()
     var
         SocialListeningMgt: Codeunit "Social Listening Management";
@@ -2306,13 +2428,6 @@ page 21 "Customer Card"
         NoFieldVisible := DocumentNoVisibility.CustomerNoIsVisible;
     end;
 
-    local procedure SetCustomerNoVisibilityOnFactBoxes()
-    begin
-        CurrPage.SalesHistSelltoFactBox.PAGE.SetCustomerNoVisibility(false);
-        CurrPage.SalesHistBilltoFactBox.PAGE.SetCustomerNoVisibility(false);
-        CurrPage.CustomerStatisticsFactBox.PAGE.SetCustomerNoVisibility(false);
-    end;
-
     procedure RunReport(ReportNumber: Integer; CustomerNumber: Code[20])
     var
         Customer: Record Customer;
@@ -2323,36 +2438,38 @@ page 21 "Customer Card"
 
     local procedure CreateCustomerFromTemplate()
     var
-        MiniCustomerTemplate: Record "Mini Customer Template";
         Customer: Record Customer;
-        VATRegNoSrvConfig: Record "VAT Reg. No. Srv Config";
-        ConfigTemplateHeader: Record "Config. Template Header";
-        EUVATRegistrationNoCheck: Page "EU VAT Registration No Check";
-        CustomerRecRef: RecordRef;
+        CustomerTemplMgt: Codeunit "Customer Templ. Mgt.";
     begin
         OnBeforeCreateCustomerFromTemplate(NewMode, Customer);
 
-        if NewMode then begin
-            if MiniCustomerTemplate.NewCustomerFromTemplate(Customer) then begin
-                if VATRegNoSrvConfig.VATRegNoSrvIsEnabled then
-                    if Customer."Validate EU Vat Reg. No." then begin
-                        EUVATRegistrationNoCheck.SetRecordRef(Customer);
-                        Commit();
-                        EUVATRegistrationNoCheck.RunModal;
-                        EUVATRegistrationNoCheck.GetRecordRef(CustomerRecRef);
-                        CustomerRecRef.SetTable(Customer);
-                    end;
+        if not NewMode then
+            exit;
+        NewMode := false;
 
-                Copy(Customer);
-                CurrPage.Update;
-            end else begin
-                ConfigTemplateHeader.SetRange("Table ID", DATABASE::Customer);
-                ConfigTemplateHeader.SetRange(Enabled, true);
-                if not ConfigTemplateHeader.IsEmpty then
-                    CurrPage.Close;
+        if CustomerTemplMgt.InsertCustomerFromTemplate(Customer) then begin
+            VerifyVatRegNo(Customer);
+            Copy(Customer);
+            CurrPage.Update;
+        end else
+            if CustomerTemplMgt.TemplatesAreNotEmpty() then
+                CurrPage.Close;
+    end;
+
+    local procedure VerifyVatRegNo(var Customer: Record Customer)
+    var
+        VATRegNoSrvConfig: Record "VAT Reg. No. Srv Config";
+        EUVATRegistrationNoCheck: Page "EU VAT Registration No Check";
+        CustomerRecRef: RecordRef;
+    begin
+        if VATRegNoSrvConfig.VATRegNoSrvIsEnabled then
+            if Customer."Validate EU Vat Reg. No." then begin
+                EUVATRegistrationNoCheck.SetRecordRef(Customer);
+                Commit();
+                EUVATRegistrationNoCheck.RunModal;
+                EUVATRegistrationNoCheck.GetRecordRef(CustomerRecRef);
+                CustomerRecRef.SetTable(Customer);
             end;
-            NewMode := false;
-        end;
     end;
 
     [IntegrationEvent(false, false)]

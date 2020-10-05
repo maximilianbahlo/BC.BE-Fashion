@@ -270,7 +270,7 @@ table 49 "Invoice Post. Buffer"
     procedure PrepareSales(var SalesLine: Record "Sales Line")
     begin
         Clear(Rec);
-        Type := SalesLine.Type;
+        Type := SalesLine.Type.AsInteger();
         "System-Created Entry" := true;
         "Gen. Bus. Posting Group" := SalesLine."Gen. Bus. Posting Group";
         "Gen. Prod. Posting Group" := SalesLine."Gen. Prod. Posting Group";
@@ -375,7 +375,7 @@ table 49 "Invoice Post. Buffer"
     procedure PreparePurchase(var PurchLine: Record "Purchase Line")
     begin
         Clear(Rec);
-        Type := PurchLine.Type;
+        Type := PurchLine.Type.AsInteger();
         "System-Created Entry" := true;
         "Gen. Bus. Posting Group" := PurchLine."Gen. Bus. Posting Group";
         "Gen. Prod. Posting Group" := PurchLine."Gen. Prod. Posting Group";
@@ -522,6 +522,7 @@ table 49 "Invoice Post. Buffer"
             "Global Dimension 2 Code" := InvoicePostBuffer."Global Dimension 2 Code";
             "System-Created Entry" := true;
             "Entry Description" := InvoicePostBuffer."Entry Description";
+            OnFillPrepmtAdjBufferOnBeforeAssignInvoicePostBuffer(PrepmtAdjInvPostBuffer, InvoicePostBuffer);
             InvoicePostBuffer := PrepmtAdjInvPostBuffer;
 
             TempInvoicePostBuffer := InvoicePostBuffer;
@@ -675,6 +676,11 @@ table 49 "Invoice Post. Buffer"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInvPostBufferModify(var InvoicePostBuffer: Record "Invoice Post. Buffer"; FromInvoicePostBuffer: Record "Invoice Post. Buffer")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillPrepmtAdjBufferOnBeforeAssignInvoicePostBuffer(var PrepmtAdjInvPostBuffer: Record "Invoice Post. Buffer"; InvoicePostBuffer: Record "Invoice Post. Buffer")
     begin
     end;
 }

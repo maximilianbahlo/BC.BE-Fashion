@@ -38,7 +38,6 @@ codeunit 5980 "Service-Post"
         ReplaceDocumentDate: Boolean;
         ReplacePostingDate: Boolean;
         PostingDateExists: Boolean;
-        HideValidationDialog: Boolean;
         Ship: Boolean;
         Consume: Boolean;
         Invoice: Boolean;
@@ -51,12 +50,17 @@ codeunit 5980 "Service-Post"
         Text007: Label 'is not within your range of allowed posting dates';
         WhseShip: Boolean;
         PreviewMode: Boolean;
+        SuppressCommit: Boolean;
         NotSupportedDocumentTypeErr: Label 'Document type %1 is not supported.', Comment = '%1=Document Type e.g. Invoice';
+
+    protected var
+        HideValidationDialog: Boolean;
 
     procedure PostWithLines(var PassedServHeader: Record "Service Header"; var PassedServLine: Record "Service Line"; var PassedShip: Boolean; var PassedConsume: Boolean; var PassedInvoice: Boolean)
     var
         ServiceHeader: Record "Service Header";
         ServiceLine: Record "Service Line";
+        [SecurityFiltering(SecurityFilter::Ignored)]
         GLEntry: Record "G/L Entry";
         ServDocReg: Record "Service Document Register";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
@@ -103,7 +107,7 @@ codeunit 5980 "Service-Post"
 
             // fetch related document (if any), for testing invoices and credit memos fields.
             Clear(ServDocReg);
-            ServDocReg.ServiceDocument("Document Type", "No.", ServDocType, ServDocNo);
+            ServDocReg.ServiceDocument("Document Type".AsInteger(), "No.", ServDocType, ServDocNo);
 
             // update quantites upon posting options and test related fields.
             ServDocumentsMgt.CheckAndBlankQtys(ServDocType);
@@ -162,7 +166,9 @@ codeunit 5980 "Service-Post"
 
         if WhseShip then
             WhseServiceRelease.Release(ServiceHeader);
-        Commit();
+
+        if not SuppressCommit then
+            Commit();
 
         OnAfterPostServiceDoc(ServiceHeader, ServShipmentNo, ServInvoiceNo, ServCrMemoNo);
 
@@ -247,6 +253,8 @@ codeunit 5980 "Service-Post"
     var
         GenJnlCheckLine: Codeunit "Gen. Jnl.-Check Line";
     begin
+        OnBeforeTestMandatoryFields(PassedServiceHeader);
+
         with PassedServiceHeader do begin
             TestField("Document Type");
             TestField("Customer No.");
@@ -290,6 +298,11 @@ codeunit 5980 "Service-Post"
         HideValidationDialog := NewHideValidationDialog;
     end;
 
+    procedure SetSuppressCommit(NewSuppressCommit: Boolean)
+    begin
+        SuppressCommit := NewSuppressCommit;
+    end;
+
     procedure TestDeleteHeader(ServiceHeader: Record "Service Header"; var ServiceShptHeader: Record "Service Shipment Header"; var ServiceInvHeader: Record "Service Invoice Header"; var ServiceCrMemoHeader: Record "Service Cr.Memo Header")
     begin
         with ServiceHeader do begin
@@ -304,6 +317,7 @@ codeunit 5980 "Service-Post"
 
             if ("Shipping No. Series" <> '') and ("Shipping No." <> '') then begin
                 ServiceShptHeader.TransferFields(ServiceHeader);
+                OnTestDeleteHeaderOnAfterServiceShptHeaderTransferFields(ServiceShptHeader, ServiceHeader);
                 ServiceShptHeader."No." := "Shipping No.";
                 ServiceShptHeader."Posting Date" := Today;
                 ServiceShptHeader."User ID" := UserId;
@@ -317,6 +331,7 @@ codeunit 5980 "Service-Post"
                 ("No. Series" = "Posting No. Series"))
             then begin
                 ServiceInvHeader.TransferFields(ServiceHeader);
+                OnTestDeleteHeaderOnAfterServiceInvHeaderTransferFields(ServiceInvHeader, ServiceHeader);
                 if "Posting No." <> '' then
                     ServiceInvHeader."No." := "Posting No.";
                 if "Document Type" = "Document Type"::Invoice then begin
@@ -340,6 +355,7 @@ codeunit 5980 "Service-Post"
                 ("No. Series" = "Posting No. Series"))
             then begin
                 ServiceCrMemoHeader.TransferFields(ServiceHeader);
+                OnTestDeleteHeaderOnAfterServiceCrMemoHeaderTransferFields(ServiceCrMemoHeader, ServiceHeader);
                 if "Posting No." <> '' then
                     ServiceCrMemoHeader."No." := "Posting No.";
                 ServiceCrMemoHeader."Pre-Assigned No. Series" := "No. Series";
@@ -433,7 +449,7 @@ codeunit 5980 "Service-Post"
         until ServiceLine.Next = 0;
     end;
 
-    local procedure TestServLinePostingDate(ServHeaderDocType: Integer; ServHeaderNo: Code[20])
+    local procedure TestServLinePostingDate(ServHeaderDocType: Enum "Service Document Type"; ServHeaderNo: Code[20])
     var
         ServLine: Record "Service Line";
         GenJnlCheckLine: Codeunit "Gen. Jnl.-Check Line";
@@ -587,6 +603,26 @@ codeunit 5980 "Service-Post"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeServiceCrMemoHeaderInsert(var ServiceCrMemoHeader: Record "Service Cr.Memo Header"; ServiceHeader: Record "Service Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestMandatoryFields(var PassedServiceHeader: Record "Service Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnTestDeleteHeaderOnAfterServiceShptHeaderTransferFields(var ServiceShipmentHeader: Record "Service Shipment Header"; ServiceHeader: Record "Service Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnTestDeleteHeaderOnAfterServiceInvHeaderTransferFields(var ServiceInvoiceHeader: Record "Service Invoice Header"; ServiceHeader: Record "Service Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnTestDeleteHeaderOnAfterServiceCrMemoHeaderTransferFields(var ServiceCrMemoHeader: Record "Service Cr.Memo Header"; ServiceHeader: Record "Service Header")
     begin
     end;
 }

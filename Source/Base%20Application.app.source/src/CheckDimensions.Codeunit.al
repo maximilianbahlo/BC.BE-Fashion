@@ -70,6 +70,7 @@ codeunit 481 "Check Dimensions"
                     then begin
                         CheckPurchDimCombLine(TempPurchLine);
                         CheckPurchDimValuePostingLine(TempPurchLine);
+                        OnCheckPurchDimLinesOnAfterCheckPurchDimValuePostingLine(TempPurchLine);
                     end
                 until Next = 0;
         end;
@@ -109,7 +110,7 @@ codeunit 481 "Check Dimensions"
         NumberArr: array[10] of Code[20];
     begin
         with PurchLine do begin
-            TableIDArr[1] := DimMgt.TypeToTableID3(Type);
+            TableIDArr[1] := DimMgt.TypeToTableID3(Type.AsInteger());
             NumberArr[1] := "No.";
             TableIDArr[2] := DATABASE::Job;
             NumberArr[2] := "Job No.";
@@ -248,7 +249,7 @@ codeunit 481 "Check Dimensions"
         NumberArr: array[10] of Code[20];
     begin
         with SalesLine do begin
-            TableIDArr[1] := DimMgt.TypeToTableID3(Type);
+            TableIDArr[1] := DimMgt.TypeToTableID3(Type.AsInteger());
             NumberArr[1] := "No.";
             TableIDArr[2] := DATABASE::Job;
             NumberArr[2] := "Job No.";
@@ -415,6 +416,11 @@ codeunit 481 "Check Dimensions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckSalesDim(SalesHeader: Record "Sales Header"; var TempSalesLine: Record "Sales Line" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckPurchDimLinesOnAfterCheckPurchDimValuePostingLine(var TempPurchLine: Record "Purchase Line")
     begin
     end;
 

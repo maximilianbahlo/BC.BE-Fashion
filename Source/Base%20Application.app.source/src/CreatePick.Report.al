@@ -224,7 +224,7 @@ report 5754 "Create Pick"
         MaxNoOfLines: Integer;
         MaxNoOfSourceDoc: Integer;
         TempNo: Integer;
-        SortPick: Option " ",Item,Document,"Shelf No.","Due Date",Destination,"Bin Ranking","Action Type";
+        SortPick: Enum "Whse. Activity Sorting Method";
         PerDestination: Boolean;
         PerItem: Boolean;
         PerZone: Boolean;
@@ -240,6 +240,7 @@ report 5754 "Create Pick"
     local procedure CreateTempLine()
     var
         DummySalesHeader: Record "Sales Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
         PickWhseActivHeader: Record "Warehouse Activity Header";
         TempWhseItemTrkgLine: Record "Whse. Item Tracking Line" temporary;
         ItemTrackingMgt: Codeunit "Item Tracking Management";
@@ -270,9 +271,17 @@ report 5754 "Create Pick"
             CreatePick.SetWhseWkshLine(PickWhseWkshLine, TempNo);
             case PickWhseWkshLine."Whse. Document Type" of
                 PickWhseWkshLine."Whse. Document Type"::Shipment:
-                    CreatePick.SetTempWhseItemTrkgLine(
-                      PickWhseWkshLine."Whse. Document No.", DATABASE::"Warehouse Shipment Line", '', 0,
-                      PickWhseWkshLine."Whse. Document Line No.", PickWhseWkshLine."Location Code");
+                    begin
+                        WarehouseShipmentLine.Get(PickWhseWkshLine."Whse. Document No.", PickWhseWkshLine."Whse. Document Line No.");
+                        if not WarehouseShipmentLine."Assemble to Order" then
+                            CreatePick.SetTempWhseItemTrkgLine(
+                              PickWhseWkshLine."Whse. Document No.", DATABASE::"Warehouse Shipment Line", '', 0,
+                              PickWhseWkshLine."Whse. Document Line No.", PickWhseWkshLine."Location Code")
+                        else
+                            CreatePick.SetTempWhseItemTrkgLine(
+                              PickWhseWkshLine."Source No.", DATABASE::"Assembly Line", '', 0,
+                              PickWhseWkshLine."Source Line No.", PickWhseWkshLine."Location Code");
+                    end;
                 PickWhseWkshLine."Whse. Document Type"::Assembly:
                     CreatePick.SetTempWhseItemTrkgLine(
                       PickWhseWkshLine."Whse. Document No.", DATABASE::"Assembly Line", '', 0,
@@ -350,8 +359,8 @@ report 5754 "Create Pick"
         PickWhseActivHeader.SetRange("No.", FirstSetPickNo, LastPickNo);
         PickWhseActivHeader.Find('-');
         repeat
-            if SortPick > 0 then
-                PickWhseActivHeader.SortWhseDoc;
+            if SortPick <> SortPick::None then
+                PickWhseActivHeader.SortWhseDoc();
             Commit();
             if PrintPick then begin
                 PickListReportID := REPORT::"Picking List";
@@ -364,11 +373,15 @@ report 5754 "Create Pick"
     end;
 
     procedure SetWkshPickLine(var PickWhseWkshLine2: Record "Whse. Worksheet Line")
+    var
+        SortingMethod: Option;
     begin
         PickWhseWkshLine.CopyFilters(PickWhseWkshLine2);
         LocationCode := PickWhseWkshLine2."Location Code";
 
-        OnAfterSetWkshPickLine(PickWhseWkshLine2, SortPick);
+        SortingMethod := SortPick.AsInteger();
+        OnAfterSetWkshPickLine(PickWhseWkshLine2, SortingMethod);
+        SortPick := "Whse. Activity Sorting Method".FromInteger(SortingMethod);
     end;
 
     procedure GetResultMessage() ReturnValue: Boolean
@@ -383,7 +396,7 @@ report 5754 "Create Pick"
         exit(ReturnValue);
     end;
 
-    procedure InitializeReport(AssignedID2: Code[50]; MaxNoOfLines2: Integer; MaxNoOfSourceDoc2: Integer; SortPick2: Option " ",Item,Document,"Shelf/Bin No.","Due Date","Ship-To","Bin Ranking","Action Type"; PerDestination2: Boolean; PerItem2: Boolean; PerZone2: Boolean; PerBin2: Boolean; PerWhseDoc2: Boolean; PerDate2: Boolean; PrintPick2: Boolean; DoNotFillQtytoHandle2: Boolean; BreakbulkFilter2: Boolean)
+    procedure InitializeReport(AssignedID2: Code[50]; MaxNoOfLines2: Integer; MaxNoOfSourceDoc2: Integer; SortPick2: Enum "Whse. Activity Sorting Method"; PerDestination2: Boolean; PerItem2: Boolean; PerZone2: Boolean; PerBin2: Boolean; PerWhseDoc2: Boolean; PerDate2: Boolean; PrintPick2: Boolean; DoNotFillQtytoHandle2: Boolean; BreakbulkFilter2: Boolean)
     begin
         AssignedID := AssignedID2;
         MaxNoOfLines := MaxNoOfLines2;

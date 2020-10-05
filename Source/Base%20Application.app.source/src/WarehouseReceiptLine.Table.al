@@ -38,12 +38,10 @@ table 7317 "Warehouse Receipt Line"
             Caption = 'Source Line No.';
             Editable = false;
         }
-        field(9; "Source Document"; Option)
+        field(9; "Source Document"; Enum "Warehouse Activity Source Document")
         {
             Caption = 'Source Document';
             Editable = false;
-            OptionCaption = ',Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer';
-            OptionMembers = ,"Sales Order",,,"Sales Return Order","Purchase Order",,,"Purchase Return Order","Inbound Transfer";
         }
         field(10; "Location Code"; Code[10])
         {
@@ -343,6 +341,7 @@ table 7317 "Warehouse Receipt Line"
                     "Over-Receipt Quantity" := 0;
                     exit;
                 end;
+                TestField("Source Document", "Source Document"::"Purchase Order");
                 if CurrFieldNo = FieldNo("Over-Receipt Quantity") then
                     if xRec."Over-Receipt Quantity" = "Over-Receipt Quantity" then
                         exit;
@@ -486,7 +485,14 @@ table 7317 "Warehouse Receipt Line"
     end;
 
     procedure AutofillQtyToReceive(var WhseReceiptLine: Record "Warehouse Receipt Line")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeAutofillQtyToReceive(WhseReceiptLine, IsHandled);
+        if IsHandled then
+            exit;
+
         with WhseReceiptLine do begin
             if Find('-') then
                 repeat
@@ -498,15 +504,20 @@ table 7317 "Warehouse Receipt Line"
     end;
 
     procedure DeleteQtyToReceive(var WhseReceiptLine: Record "Warehouse Receipt Line")
+    var
+        IsHandled: Boolean;
     begin
-        with WhseReceiptLine do begin
-            if Find('-') then
-                repeat
-                    Validate("Qty. to Receive", 0);
-                    OnDeleteQtyToReceiveOnBeforeModify(WhseReceiptLine);
-                    Modify;
-                until Next = 0;
-        end;
+        IsHandled := false;
+        OnBeforeDeleteQtyToReceive(WhseReceiptLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        if WhseReceiptLine.FindSet() then
+            repeat
+                WhseReceiptLine.Validate("Qty. to Receive", 0);
+                OnDeleteQtyToReceiveOnBeforeModify(WhseReceiptLine);
+                WhseReceiptLine.Modify();
+            until WhseReceiptLine.Next() = 0;
     end;
 
     local procedure GetItem()
@@ -680,7 +691,7 @@ table 7317 "Warehouse Receipt Line"
         "Source Subtype" := SourceSubType;
         "Source No." := SourceNo;
         "Source Line No." := SourceLineNo;
-        "Source Document" := WhseMgt.GetSourceDocument("Source Type", "Source Subtype");
+        "Source Document" := WhseMgt.GetWhseActivSourceDocument("Source Type", "Source Subtype");
     end;
 
     procedure SetSourceFilter(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20]; SourceLineNo: Integer; SetKey: Boolean)
@@ -738,6 +749,16 @@ table 7317 "Warehouse Receipt Line"
 
     [IntegrationEvent(false, false)]
     local procedure OnDeleteQtyToReceiveOnBeforeModify(var WhseReceiptLine: Record "Warehouse Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAutofillQtyToReceive(var WhseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDeleteQtyToReceive(var WhseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
     begin
     end;
 }
