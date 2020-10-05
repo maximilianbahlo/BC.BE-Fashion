@@ -1,0 +1,16 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 903 "Release Assembly Document".
+/// Modules: [cronus-object-functions]
+/// </summary>
+codeunit 5407855 C_903_ReleaseAssemblyDoc_EH
+{
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Assembly Document", 'OnBeforeReleaseAssemblyDoc', '', false, false)]
+    local procedure OnBeforeReleaseAssemblyDoc_FN(var AssemblyHeader: Record "Assembly Header")
+    var
+        AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";
+    begin
+        // [cronus-object-functions] Check Unit Cost on Assembly Lines.
+        AssemblyLineFunctions_LC.CheckUnitCost_FN(AssemblyHeader);
+    end;
+}
+

@@ -1,0 +1,577 @@
+page 5407804 "Inventory Matrix Restacking"
+{
+    // //TODO
+    // //Timer aus alter Version - prüfen ob Funktionalität notwendig
+    // //Prüfen subpage temporär
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Inventory Matrix Restacking';
+    PageType = Document;
+    SourceTable = Item;
+
+    layout
+    {
+        area(content)
+        {
+            group(Allgemein)
+            {
+                group(Control5079202)
+                {
+                    ShowCaption = false;
+                    field("No."; "No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
+                        Editable = false;
+                    }
+                    field(Description; Description)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
+                        Editable = false;
+                    }
+                    field("Item Category Code"; "Item Category Code")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Category Code.';
+                        Editable = false;
+                    }
+                    field("Vendor No."; "Vendor No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor No.';
+                        Editable = false;
+                    }
+                    field("Vendor Item No."; "Vendor Item No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Item No.';
+                        Editable = false;
+                    }
+                    field("Lines Existing"; LinesExisting_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if lines are existing.';
+                        Caption = 'Lines Existing (F9)';
+                        Editable = false;
+                    }
+                    field("Restacking Quantity"; Restacking_Quantity)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Restacking Quantity.';
+                        Caption = 'Current Quantity';
+
+                        trigger OnValidate()
+                        begin
+                            CurrPage.MatrixSub.Page.SetRestacking(Restacking_Type, Restacking_Quantity);
+                        end;
+                    }
+                }
+                group(Control5079227)
+                {
+                    ShowCaption = false;
+                    field("Colour Filter Text"; ColourFilterText_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Filter.';
+                        Caption = 'Colourfilter';
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            ColoursAssigned_LT: Record "Colours Assigned";
+                        begin
+                            ColoursAssigned_LT.Reset();
+                            ColoursAssigned_LT.SetRange("Item No.", "No.");
+                            if not (Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK) then
+                                exit(false)
+                            else
+                                if Text = '' then
+                                    Text := ColoursAssigned_LT."Colour Code"
+                                else
+                                    Text := Text + '|' + ColoursAssigned_LT."Colour Code";
+                            exit(true);
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            SetFilter("Colour Filter", ColourFilterText_G);
+                            ColourFilterText_G := GetFilter("Colour Filter");
+                            UpdateMatrix();
+                        end;
+                    }
+                    field("Size Run Filter Text"; SizeRunFilterText_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run Filter.';
+                        Caption = 'Size Run Filter';
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            SizeRunsAssigned_LT: Record "Size Runs Assigned";
+                        begin
+                            SizeRunsAssigned_LT.Reset();
+                            SizeRunsAssigned_LT.SetCurrentKey("Item No.");
+                            SizeRunsAssigned_LT.SetRange("Item No.", "No.");
+                            if not (Page.RunModal(0, SizeRunsAssigned_LT) = Action::LookupOK) then
+                                exit(false)
+                            else
+                                if Text = '' then
+                                    Text := SizeRunsAssigned_LT."Size Run"
+                                else
+                                    Text := Text + '|' + SizeRunsAssigned_LT."Size Run";
+                            exit(true);
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            SetFilter("Size Run Filter", SizeRunFilterText_G);
+                            SizeRunFilterText_G := GetFilter("Size Run Filter");
+                            UpdateMatrix();
+                        end;
+                    }
+                    field("Date Filter Text"; DateFilterText_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for Purchase Orders.';
+                        Caption = 'Date Filter Purchase Orders';
+
+                        trigger OnValidate()
+                        begin
+                            SetFilter("Date Filter", DateFilterText_G);
+                            DateFilterText_G := GetFilter("Date Filter");
+                            if ShowPurchase_G then
+                                UpdateMatrix();
+                        end;
+                    }
+                    field("Show Inventory"; ShowInventory_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the inventory will be shown.';
+                        Caption = 'Inventory';
+                    }
+                    field(Inventory; Inventory)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Inventory.';
+                    }
+                    field("Show Sale"; ShowSale_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the sales will be shown.';
+                        Caption = 'Sale';
+
+                        trigger OnValidate()
+                        begin
+                            UpdateMatrix();
+                        end;
+                    }
+                    field("Sales (Qty.)"; "Sales (Qty.)")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of sales.';
+                    }
+                    field("Show Purchase Order"; ShowPurchaseOrder_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if purchase orders will be shown.';
+                        Caption = 'Purchase Order';
+
+                        trigger OnValidate()
+                        begin
+                            UpdateMatrix();
+                        end;
+                    }
+                    field("Qty. on Purch. Order"; "Qty. on Purch. Order")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity in purchase orders.';
+                    }
+                }
+            }
+            part(MatrixSub; "Inventory MatrixSub Restacking")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Item No." = FIELD("No.");
+            }
+            group(Lieferdaten)
+            {
+                group(Control5079225)
+                {
+                    ShowCaption = false;
+                    field("First Shipment"; FirstShipment)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the date of the First Shipment.';
+                        Caption = 'First Shipment';
+                        Editable = false;
+                    }
+                    field("First Shipped Qty."; FirstShippedQty)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of the First Shipment.';
+                        Caption = 'Qty. First Shipment';
+                        DecimalPlaces = 0 : 2;
+                        Editable = false;
+                    }
+                    field("Last Shipment"; LastShipment)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the date of the Last Shipment.';
+                        Caption = 'Last Shipment';
+                        Editable = false;
+                    }
+                    field("Last Shipped Qty."; LastShippedQty)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Quantity of the Last Shipment.';
+                        Caption = 'Qty. Last Shipment';
+                        DecimalPlaces = 0 : 2;
+                        Editable = false;
+                    }
+                }
+                group(Control5079226)
+                {
+                    ShowCaption = false;
+                    field("Next Shipment"; NextShipment)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the date of the Next Shipment.';
+                        Caption = 'Next Shipment';
+                        Editable = false;
+                    }
+                    field("Purch Qty."; PurchQty)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Quantity of the Next Shipment.';
+                        Caption = 'Qty. Next Shipment';
+                        DecimalPlaces = 0 : 2;
+                        Editable = false;
+                    }
+                }
+            }
+        }
+        area(factboxes)
+        {
+            // part(AttachmentPreviewPart; "Attachment Preview Part")
+            // {
+            //    ApplicationArea = All;
+            //     Caption = 'Preview';
+            //     Provider = MatrixSub;
+            //     SubPageLink = "Item Filter" = FIELD("Item No."),
+            //                   "Colour Filter" = FIELD(Colour);
+            // }
+            part(ItemPicturePart; "Item Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = MatrixSub;
+                SubPageLink = "No." = FIELD("Item No.");
+                SubPageView = SORTING("No.");
+            }
+            part(Control5079240; "Fashion Item Detail Part")
+            {
+                ApplicationArea = All;
+                SubPageLink = "No." = FIELD("No."),
+                              "Date Filter" = FIELD("Date Filter"),
+                              "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
+                              "Global Dimension 2 Filter" = FIELD("Global Dimension 1 Filter"),
+                              "Location Filter" = FIELD("Location Filter"),
+                              "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
+                              "Bin Filter" = FIELD("Bin Filter"),
+                              "Variant Filter" = FIELD("Variant Filter"),
+                              "Lot No. Filter" = FIELD("Lot No. Filter"),
+                              "Serial No. Filter" = FIELD("Serial No. Filter");
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action(UpdateMatrixAction)
+            {
+                ApplicationArea = All;
+                Caption = 'Update Inventory Matrix';
+                Tooltip = 'Update Inventory Matrix';
+                Image = Refresh;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    CurrPage.MatrixSub.Page.CallInventoryMatrixCreation(Rec, ShowSale_G, ShowPurchase_G);
+                end;
+            }
+            action(Statistics)
+            {
+                ApplicationArea = All;
+                Caption = 'Statistics';
+                Tooltip = 'Statistics';
+                Image = Statistics;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                ShortCutKey = 'F7';
+
+                trigger OnAction()
+                var
+                    RestackingStatistics_LP: Page "Restacking Statistics";
+                begin
+                    RestackingStatistics_LP.Run();
+                end;
+            }
+            group(Release)
+            {
+                Caption = 'Release';
+                action(ReleasePrint)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Release and Print';
+                    Tooltip = 'Release and Print';
+                    Image = ReleaseDoc;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+
+                    trigger OnAction()
+                    var
+                        RegistrationNo_L: Code[20];
+                    begin
+                        if CurrPage.MatrixSub.Page.RegRestacking("No.", RegistrationNo_L) then begin
+                            Commit();
+                            CurrPage.MatrixSub.Page.PrintRegInventoryMatrix(false, RegistrationNo_L);
+                        end;
+                    end;
+                }
+                action(ReleaseMail)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Release and Send Mail';
+                    Tooltip = 'Release and Send Mail';
+                    Image = ReleaseDoc;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+
+                    trigger OnAction()
+                    var
+                        RegistrationNo_L: Code[20];
+                    begin
+                        if CurrPage.MatrixSub.Page.RegRestacking("No.", RegistrationNo_L) then begin
+                            Commit();
+                            CurrPage.MatrixSub.Page.PrintRegInventoryMatrix(true, RegistrationNo_L);
+                        end;
+                    end;
+                }
+            }
+        }
+        area(navigation)
+        {
+            action(RegRestocking)
+            {
+                ApplicationArea = All;
+                Caption = 'reg. Restockings';
+                Tooltip = 'Show Reg. Inv. Restacking Lines';
+                Image = RegisteredDocs;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    RegInvRestackingLines_LT: Record "Reg. Inv. Restacking Lines";
+                begin
+                    RegInvRestackingLines_LT.Reset();
+                    RegInvRestackingLines_LT.SetCurrentKey("User ID");
+                    RegInvRestackingLines_LT.SetRange("User ID", UserId());
+                    Page.RunModal(0, RegInvRestackingLines_LT);
+                end;
+            }
+        }
+        area(reporting)
+        {
+            action(Preview)
+            {
+                ApplicationArea = All;
+                Caption = 'Preview';
+                Tooltip = 'Preview';
+                Image = "Report";
+                Promoted = true;
+                PromotedCategory = "Report";
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    InventoryMatrixRestacking_LT: Record "Inventory Matrix Restacking";
+                begin
+                    InventoryMatrixRestacking_LT.PrintInventoryMatrix(false);
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        if ("No." <> xRec."No.") or ("No. 2" <> xRec."No. 2") then begin
+            SetRange("Size Run Filter");
+            SetRange("Colour Filter");
+        end;
+
+        if ("No." <> xRec."No.") or UpdateMatrix_G then begin
+            CurrPage.MatrixSub.Page.CallInventoryMatrixCreation(Rec, ShowSale_G, ShowPurchaseOrder_G);
+            UpdateMatrix_G := false;
+        end;
+
+
+        FirstShipment := 0D;
+        LastShipment := 0D;
+
+        FirstShippedQty := 0;
+
+        FashionEntry.Reset();
+        FashionEntry.SetCurrentKey("Item No.", "Entry Type", "Posting Date");
+        FashionEntry.SetRange("Item No.", "No.");
+        FashionEntry.SetRange("Entry Type", FashionEntry."Entry Type"::Purchase);
+        if not FashionEntry.IsEmpty() then begin
+            FashionEntry.FindFirst();
+            FirstShipment := FashionEntry."Posting Date";
+            FashionEntry.FindLast();
+            LastShipment := FashionEntry."Posting Date";
+        end;
+        if FirstShipment <> 0D then begin
+            FashionEntry.SetRange(FashionEntry."Posting Date", FirstShipment);
+            FirstShippedQty := 0;
+            FashionEntry.CalcSums(Quantity);
+            FirstShippedQty := FashionEntry.Quantity;
+        end;
+
+        if LastShipment <> 0D then begin
+            FashionEntry.SetRange(FashionEntry."Posting Date", LastShipment);
+            LastShippedQty := 0;
+            FashionEntry.CalcSums(Quantity);
+            LastShippedQty := FashionEntry.Quantity;
+        end;
+        FashionEntry.SetRange(FashionEntry."Posting Date");
+
+
+        PurchaseLine.SetCurrentKey(
+        "Document Type", "Document No.", Type, "No.", "Size Run", Size, "Expected Receipt Date", "Outstanding Quantity"); //BEDAV LOS 07.01.11
+
+        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine.SetRange("No.", "No.");
+
+        PurchaseLine.SetFilter("Outstanding Quantity", '>0');
+
+        if GetFilter("Size Run Filter") <> '' then
+            PurchaseLine.SetFilter("Size Run", GetFilter("Size Run Filter"));
+        if GetFilter("Sizes Filter") <> '' then
+            PurchaseLine.SetFilter(Size, GetFilter("Sizes Filter"));
+        if PurchaseLine.FindFirst() then //BEDAV LOS 07.01.11 statt Find('-')
+            NextShipment := PurchaseLine."Expected Receipt Date"
+        else
+            NextShipment := 0D;
+
+
+        PurchQty := 0;
+        if not PurchaseLine.IsEmpty() then begin //BEDAV LOS 07.01.11
+            PurchaseLine.FindFirst();
+            NextShipment := PurchaseLine."Expected Receipt Date";
+            PurchaseLine.SetRange(PurchaseLine."Document No.", PurchaseLine."Document No.");
+            PurchaseLine.CalcSums("Outstanding Quantity");
+            PurchQty := PurchaseLine."Outstanding Quantity";
+        end else
+            NextShipment := 0D;
+
+        //TODO Prüfen, was das soll
+        //CurrForm.SubForm.FORM.InitShapes;
+        //IF (GETPOSITION <> ItemPosition_GT.GETPOSITION) AND CurrPage.ACTIVE then begin
+        /*
+        IF (GETPOSITION <> ItemPosition_GT.GETPOSITION) then begin
+          LinesCalculated_G := FALSE;
+          ItemPosition_GT.SETPOSITION(GETPOSITION);
+        end;
+        */
+
+        UpdateLinesExisting();
+
+    end;
+
+    trigger OnClosePage()
+    var
+        InvRestackingLines_LT: Record "Inventory Restacking Lines";
+        DiscardChangesQst: Label '%1 found for %2 %3. Discard changes?', Comment = '%1 %2 %3';
+        PrintsFoundDiscardChangesQst: Label 'Already printed %1 found for %2 %3. Really discard changes?', Comment = '%1 %2 %3';
+    begin
+        UpdateLinesExisting();
+        if LinesExisting_G then
+            if Confirm(DiscardChangesQst, false, InvRestackingLines_LT.TableCaption(), InvRestackingLines_LT.FieldCaption("User ID"), UserId()) then begin
+                InvRestackingLines_LT.Reset();
+                InvRestackingLines_LT.SetRange("User ID", UserId());
+                InvRestackingLines_LT.SetFilter("First Printing Date", '<>%1', 0D);
+                if not InvRestackingLines_LT.IsEmpty() then begin
+                    if Confirm(PrintsFoundDiscardChangesQst, false, InvRestackingLines_LT.TableCaption(), InvRestackingLines_LT.FieldCaption("User ID"), UserId()) then begin
+                        InvRestackingLines_LT.Reset();
+                        InvRestackingLines_LT.SetRange("User ID", UserId());
+                        InvRestackingLines_LT.DeleteAll();
+                    end;
+                end else begin
+                    InvRestackingLines_LT.Reset();
+                    InvRestackingLines_LT.SetRange("User ID", UserId());
+                    InvRestackingLines_LT.DeleteAll();
+                end;
+            end;
+    end;
+
+    trigger OnOpenPage()
+    begin
+        Restacking_Quantity := 1;
+        CurrPage.MatrixSub.Page.SetRestacking(Restacking_Type, Restacking_Quantity);
+        ShowInventory_G := true;
+    end;
+
+    var
+        FashionEntry: Record "Item Ledger Entry";
+        PurchaseLine: Record "Purchase Line";
+        FirstShippedQty: Decimal;
+        LastShippedQty: Decimal;
+        PurchQty: Decimal;
+        FirstShipment: Date;
+        LastShipment: Date;
+        NextShipment: Date;
+        ColourFilterText_G: Text[30];
+        SizeRunFilterText_G: Text[30];
+        DateFilterText_G: Text[60];
+        ShowInventory_G: Boolean;
+        ShowSale_G: Boolean;
+        ShowPurchase_G: Boolean;
+        ShowPurchaseOrder_G: Boolean;
+        Restacking_Type: Option Deliver,Receive;
+        Restacking_Quantity: Integer;
+        // LinesCalculated_G: Boolean;
+        // ItemPosition_GT: Record Item;
+        LinesExisting_G: Boolean;
+        UpdateMatrix_G: Boolean;
+
+    [Scope('OnPrem')]
+    procedure UpdateLinesExisting()
+    var
+        InvRestackingLines_LT: Record "Inventory Restacking Lines";
+    begin
+        InvRestackingLines_LT.Reset();
+        InvRestackingLines_LT.SetRange("User ID", UserId());
+        LinesExisting_G := not InvRestackingLines_LT.IsEmpty();
+    end;
+
+    local procedure UpdateMatrix()
+    begin
+        UpdateMatrix_G := true;
+        CurrPage.Update(false);
+    end;
+}
+

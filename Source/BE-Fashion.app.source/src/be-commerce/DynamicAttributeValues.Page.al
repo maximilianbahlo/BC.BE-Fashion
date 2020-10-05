@@ -1,0 +1,103 @@
+page 5407566 "Dynamic Attribute Values"
+{
+    // BE.Commerce
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Dynamic Attribute Values';
+    PageType = List;
+    SourceTable = "Dynamic Attribute Value";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Dynamic Attribute Code"; "Dynamic Attribute Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Dynamic Attribute Code.';
+                    Visible = false;
+                }
+                field("Code"; Code)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
+                }
+                field(Description; Description)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        WebshopTextMgt_LC: Codeunit "Webshop Text Mgt.";
+                    begin
+                        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"Dynamic Attribute Value",
+                                                                   "Dynamic Attribute Code",
+                                                                   Code,
+                                                                   '',
+                                                                   '',
+                                                                   false,
+                                                                   true,
+                                                                   FieldNo(Description));
+                        CurrPage.Update(false);
+                    end;
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control5079208; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control5079205; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("Master Data")
+            {
+                Caption = 'Master Data';
+                Image = DataEntry;
+                action("Übersetzungen")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Translations';
+                    Tooltip = 'Translations';
+                    Image = Translations;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        WebshopTextMgt_LC: Codeunit "Webshop Text Mgt.";
+                    begin
+                        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"Dynamic Attribute Value",
+                                                                   "Dynamic Attribute Code",
+                                                                   Code,
+                                                                   '',
+                                                                   '',
+                                                                   false,
+                                                                   true,
+                                                                   FieldNo(Description));
+
+                        CurrPage.Update(false);
+                    end;
+                }
+            }
+        }
+    }
+}
+

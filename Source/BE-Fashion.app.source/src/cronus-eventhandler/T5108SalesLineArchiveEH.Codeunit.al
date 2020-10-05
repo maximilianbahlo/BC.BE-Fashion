@@ -1,0 +1,17 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 5108 "Sales Line Archive".
+/// Modules: [commission]
+/// </summary>
+codeunit 5232649 T_5108_SalesLineArchive_EH
+{
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line Archive", 'OnAfterDeleteEvent', '', false, false)]
+    local procedure OnAfterDelete(var Rec: Record "Sales Line Archive"; RunTrigger: Boolean)
+    var
+        CommissionMgt_LC: Codeunit "Commission Mgt.";
+    begin
+        if RunTrigger then
+            // [commission] Delete archived commission lines.
+            CommissionMgt_LC.DeleteArchivedSalesCommissionLinesForSalesLine(Rec);
+    end;
+}
+

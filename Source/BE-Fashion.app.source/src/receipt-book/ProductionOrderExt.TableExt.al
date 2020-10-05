@@ -1,0 +1,105 @@
+tableextension 5079207 "Production Order Ext" extends "Production Order"
+{
+    fields
+    {
+        field(5138661; "Remaining Qty. (Base)"; Decimal)
+        {
+
+            CalcFormula = Sum ("Prod. Order Line"."Remaining Qty. (Base)" WHERE(Status = FIELD(Status),
+                                                                                "Prod. Order No." = FIELD("No.")));
+            Caption = 'Remaining Qty. (Base)';
+            DecimalPlaces = 0 : 5;
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138662; "Finished Qty. (Base)"; Decimal)
+        {
+
+            CalcFormula = Sum ("Prod. Order Line"."Finished Qty. (Base)" WHERE(Status = FIELD(Status),
+                                                                               "Prod. Order No." = FIELD("No.")));
+            Caption = 'Finished Qty. (Base)';
+            DecimalPlaces = 0 : 5;
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5138663; Split; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Splitted';
+            Description = 'FN';
+        }
+        field(5138664; "Source No. Fashion"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Source No. Fashion';
+            Description = 'FN';
+
+            trigger OnValidate()
+            var
+                Item_LT: Record Item;
+                Family_LT: Record Family;
+                SalesHeader_LT: Record "Sales Header";
+            begin
+                // Fashion..
+                if "Source No." <> xRec."Source No." then
+                    CheckProdOrderStatus(FieldCaption("Source No."));
+
+                if "Source No." = '' then
+                    exit;
+
+                case "Source Type" of
+                    "Source Type"::Item:
+                        begin
+                            Item_LT.Get("Source No.");
+                            Item_LT.TestField(Blocked, false);
+                            Description := Item_LT.Description;
+                            "Description 2" := Item_LT."Description 2";
+                            "Routing No." := Item_LT."Routing No.";
+                            "Inventory Posting Group" := Item_LT."Inventory Posting Group";
+                            "Gen. Prod. Posting Group" := Item_LT."Gen. Prod. Posting Group";
+                            "Unit Cost" := Item_LT."Unit Cost";
+                            CreateDim(Database::Item, "Source No.");
+                        end;
+                    "Source Type"::Family:
+                        begin
+                            Family_LT.Get("Source No.");
+                            Description := Family_LT.Description;
+                            "Description 2" := Family_LT."Description 2";
+                            "Routing No." := Family_LT."Routing No.";
+                            "Inventory Posting Group" := '';
+                            "Gen. Prod. Posting Group" := '';
+                            "Unit Cost" := 0;
+                        end;
+                    "Source Type"::"Sales Header":
+                        begin
+                            if Status = Status::Simulated then
+                                SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Quote, "Source No.")
+                            else
+                                SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, "Source No.");
+                            Description := SalesHeader_LT."Ship-to Name";
+                            "Description 2" := SalesHeader_LT."Ship-to Name 2";
+                            "Routing No." := '';
+                            "Inventory Posting Group" := '';
+                            "Gen. Prod. Posting Group" := '';
+                            "Gen. Bus. Posting Group" := SalesHeader_LT."Gen. Bus. Posting Group";
+                            "Unit Cost" := 0;
+                            "Location Code" := SalesHeader_LT."Location Code";
+                            "Due Date" := SalesHeader_LT."Shipment Date";
+                            "Ending Date" := SalesHeader_LT."Shipment Date";
+                        end;
+                end;
+                Validate(Description);
+                InitRecord();
+                UpdateDatetime();
+            end;
+        }
+        field(5138665; "Ingredients completed"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ingredients completed';
+            Description = 'FN';
+        }
+    }
+}

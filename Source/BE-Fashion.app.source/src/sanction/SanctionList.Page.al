@@ -1,0 +1,98 @@
+page 5407667 "Sanction List"
+{
+    ApplicationArea = All;
+    Caption = 'Sanction List';
+    CardPageID = "Sanction Card";
+    Editable = false;
+    PageType = List;
+    SourceTable = "Sanction Header";
+    UsageCategory = Lists;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control5079209)
+            {
+                ShowCaption = false;
+                field("No."; "No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
+                }
+                field(Description; Description)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
+                }
+                field("Order No."; "Order No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order No.';
+                }
+                field("Vendor No."; "Vendor No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
+                }
+                field("Vendor Name"; "Vendor Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor Name.';
+                }
+                field("Purchaser Code"; "Purchaser Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchaser Code.';
+                }
+                field("Creation Date"; "Creation Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Creation Date.';
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control5079201; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control5079200; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            action("Credit Memos")
+            {
+                ApplicationArea = All;
+                Caption = 'Credit Memos';
+                Tooltip = 'Credit Memos';
+                Image = CreditMemo;
+                RunObject = Page "Purchase Credit Memos";
+                RunPageLink = "Document Type" = CONST("Credit Memo"),
+                              "Source Type" = CONST(5407665),
+                              "Source No." = FIELD("No.");
+            }
+            action("Posted Purch. Credit Memos")
+            {
+                ApplicationArea = All;
+                Caption = 'Posted Purch. Credit Memos';
+                Tooltip = 'Posted Purch. Credit Memos';
+                Image = PostedMemo;
+                RunObject = Page "Posted Purchase Credit Memos";
+                RunPageLink = "Source Type" = CONST(5407665),
+                              "Source No." = FIELD("No.");
+            }
+        }
+    }
+}
+

@@ -1,0 +1,57 @@
+page 5079347 "Sales Bonus"
+{
+    ApplicationArea = All;
+    Caption = 'Sales Bonus Codes';
+    PageType = List;
+    SourceTable = "Sales Bonus";
+    UsageCategory = Lists;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1117300000)
+            {
+                ShowCaption = false;
+                field("Code"; Code)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
+                }
+                field(Type; Type)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Type.';
+                }
+                field(Amount; Amount)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Amount.';
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("&Sales Bonus")
+            {
+                Caption = '&Sales Bonus';
+                action("&Item")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Item';
+                    Tooltip = '&Item';
+                    Image = ViewPage;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    RunObject = Page "Sales Bonus Item";
+                    RunPageLink = "Bonus Code" = FIELD(Code);
+                }
+            }
+        }
+    }
+}
+

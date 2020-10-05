@@ -1,0 +1,14 @@
+{
+  "al.enableCodeAnalysis":  true,
+  "al.incrementalBuild":  true,
+  "al.enableCodeActions":  false,
+  "al.assemblyProbingPaths":  [
+      ".netpackages"
+  ],
+  "al.compilationOptions": {
+    "generateReportLayout": false,
+  },
+  "al.packageCachePath":  ".alpackages",
+  "editor.codeLens": false,
+  "git.ignoreLimitWarning": true,
+}

@@ -1,0 +1,16 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 7312 "Create Pick".
+/// Modules: [cronus-object-functions] 
+/// </summary>
+codeunit 5407755 C_7312_CreatePick_EH
+{
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Pick", 'OnCreateTempActivityLineOnAfterTransferFrom', '', false, false)]
+    local procedure OnCreateTempActivityLineOnAfterTransferFrom_FN(var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary)
+    var
+        WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
+    begin
+        // [cronus-object-functions] Fill FN fields.
+        WhseActivLineFunctions_LC.FillFNFieldsInTempActivityLine(TempWarehouseActivityLine);
+    end;
+}
+

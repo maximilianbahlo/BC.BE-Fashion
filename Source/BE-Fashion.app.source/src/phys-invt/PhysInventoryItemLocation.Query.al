@@ -1,0 +1,56 @@
+query 5407545 "Phys.Inventory Item Location"
+{
+
+    elements
+    {
+        dataitem(Value_Entry; "Value Entry")
+        {
+            filter(LocationCode_Filter; "Location Code")
+            {
+            }
+            filter(PostingDate_Filter; "Posting Date")
+            {
+            }
+            filter(ItemNo_Filter; "Item No.")
+            {
+            }
+            column(ItemNo; "Item No.")
+            {
+            }
+            column(VariantCode; "Variant Code")
+            {
+            }
+            column(LocationCode; "Location Code")
+            {
+            }
+            column(Colour; Colour)
+            {
+            }
+            column(Size; Size)
+            {
+            }
+            column(ItemLedgerEntryQuantity; "Item Ledger Entry Quantity")
+            {
+                Method = Sum;
+            }
+            dataitem(Item; Item)
+            {
+                DataItemLink = "No." = Value_Entry."Item No.";
+                SqlJoinType = InnerJoin;
+                filter(ItemNo2_Filter; "No. 2")
+                {
+                }
+                filter(ItemCategoryCode_Filter; "Item Category Code")
+                {
+                }
+                column(ItemNo2; "No. 2")
+                {
+                }
+                column(ItemCategoryCode; "Item Category Code")
+                {
+                }
+            }
+        }
+    }
+}
+

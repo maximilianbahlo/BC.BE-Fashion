@@ -1,0 +1,671 @@
+tableextension 5232709 "Sales Shipment Line Ext" extends "Sales Shipment Line"
+{
+    // Fashion Keys:
+    // key(Key7; "No.", Colour, "Size Run", Size, "Posting Date")
+    // {
+    // }
+    // key(Key8; "Bill-to Customer No.", Type, "No.", "Variant Code")
+    // {
+    // }
+    // key(Key9; "Bill-to Customer No.", "Sell-to Customer No.", "Document No.", "Line No.", "Complete in Invoice", "Qty. Shipped Not Invoiced", "Authorized for Credit Card")
+    // {
+    // }
+
+    fields
+    {
+        field(5079204; "Ident Numbers Type"; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            Description = 'FN';
+            OptionCaption = 'Default,Single Ident,Group Ident,EAN';
+            OptionMembers = Default,"Single Ident","Group Ident",EAN;
+        }
+        field(5079205; "Size Run"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size Run Code';
+            Description = 'FN';
+            TableRelation = IF (Type = CONST(Item),
+                                "No." = FILTER(<> '')) "Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."))
+            ELSE
+            IF (Type = CONST(Item),
+                                         "No." = FILTER(= '')) "Size Runs Total";
+        }
+        field(5079207; Size; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size';
+            Description = 'FN';
+            TableRelation = "Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+        }
+        field(5079214; "Statistic Colour Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Statistic Colour Code';
+            Description = 'FN BEDAV USC 14.10.15';
+            TableRelation = "Statistic Colour";
+        }
+        field(5079215; Colour; Code[35])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Colour Code';
+            Description = 'FN BEDAV USC 14.10.15 Code10 => Code35';
+            TableRelation = IF (Type = CONST(Item),
+                                "No." = FILTER(<> '')) "Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
+            ELSE
+            IF (Type = CONST(Item),
+                                         "No." = FILTER(= '')) Colour;
+        }
+        field(5079217; "Lot Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Lot Code';
+            Description = 'FN';
+            TableRelation = "Lot Header"."Lot Code" WHERE("Item No." = FIELD("No."));
+        }
+        field(5079218; "Lot Quantity"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Lot Quantity';
+            DecimalPlaces = 0 : 0;
+            Description = 'FN';
+        }
+        field(5079219; "Lot Quantity (Base)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Lot Quantity (Base)';
+            DecimalPlaces = 0 : 3;
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079220; "EAN-Code"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'EAN Code';
+            Description = 'FN';
+            TableRelation = IF (Type = CONST(Item),
+                                "No." = FILTER(<> '')) EAN.Code WHERE("Item No." = FIELD("No."))
+            ELSE
+            IF (Type = CONST(Item),
+                                         "No." = FILTER(= '')) EAN.Code;
+            ValidateTableRelation = false;
+        }
+        field(5079230; Season; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Season Code';
+            Description = 'FN';
+            TableRelation = Season;
+        }
+        field(5079256; "Order Season"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Order Season Code';
+            Description = 'FN';
+            TableRelation = Season;
+        }
+        field(5079265; Brand; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Brand';
+            Description = 'FN';
+        }
+        field(5079270; "Order Type (variable)"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Order Type (variable)';
+            Description = 'FN';
+            TableRelation = "Order Type".Code WHERE(Type = CONST(Sale));
+        }
+        field(5079280; Division; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Divison Code';
+            Description = 'FN';
+            Editable = false;
+            TableRelation = Division;
+        }
+        field(5079281; "Main Waregroup"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Main Waregroup Code';
+            Description = 'FN';
+            Editable = false;
+            TableRelation = "Main Waregroup";
+        }
+        field(5079310; "Label Price (LCY)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatType = 2;
+            Caption = 'Label Price';
+            Description = 'FN';
+        }
+        field(5079315; "Gross Sales Price (LCY)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatType = 2;
+            Caption = 'Gross Sales Price (LCY)';
+            Description = 'FN';
+        }
+        field(5079351; FDim1; Code[20])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '12,1,1';
+            Caption = 'Fashion Dimension 1 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 1".Code;
+        }
+        field(5079352; FDim2; Code[20])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '12,2,1';
+            Caption = 'Fashion Dimension 2 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 2".Code;
+        }
+        field(5079353; FDim3; Code[20])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '12,3,1';
+            Caption = 'Fashion Dimension 3 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 3".Code;
+        }
+        field(5079354; FDim4; Code[20])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '12,4,1';
+            Caption = 'Fashion Dimension 4 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 4".Code;
+        }
+        field(5079355; FDim5; Code[20])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '12,5,1';
+            Caption = 'Fashion Dimension 5 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 5".Code;
+        }
+        field(5079356; FDim6; Code[20])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '12,6,1';
+            Caption = 'Fashion Dimension 6 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 6".Code;
+        }
+        field(5079357; FDim7; Code[20])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '12,7,1';
+            Caption = 'Fashion Dimension 7 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 7".Code;
+        }
+        field(5079358; FDim8; Code[20])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '12,8,1';
+            Caption = 'Fashion Dimension 8 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 8".Code;
+        }
+        field(5079359; FDim9; Code[20])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '12,9,1';
+            Caption = 'Fashion Dimension 9 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 9".Code;
+        }
+        field(5079360; FDim10; Code[20])
+        {
+            DataClassification = CustomerContent;
+            CaptionClass = '12,10,1';
+            Caption = 'Fashion Dimension 10 Code';
+            Description = 'FN';
+            TableRelation = "Fashion Dimension 10".Code;
+        }
+        field(5079361; "Agent No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Agent No.';
+            Description = 'FN';
+            TableRelation = Agent;
+        }
+        field(5079362; "Option Order"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Option Order';
+            Description = 'FN';
+        }
+        field(5079363; "Option Order End Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Option Order End Date';
+            Description = 'FN';
+        }
+        field(5079364; "Customer Type"; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Customer Type';
+            Description = 'FN';
+            OptionCaption = 'Whole Sale Customer,Retail Customer,Agent,Sub Agent,Licence Partner,Franchise Partner';
+            OptionMembers = "Whole Sale Customer","Retail Customer",Agent,"Sub Agent","Licence Partner","Franchise Partner";
+        }
+        field(5079365; "Business Type"; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Business Type';
+            Description = 'FN';
+            Editable = false;
+            OptionCaption = 'Whole Sale,Retail';
+            OptionMembers = "Whole Sale",Retail;
+        }
+        field(5079366; "Order Type (fix)"; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Order Type (fix)';
+            Description = 'FN';
+            OptionCaption = ' ,Preorder,Immediatly Order,Sample,Special';
+            OptionMembers = " ",Preorder,"Immediatly Order",Sample,Special;
+        }
+        field(5079367; "Commission Code"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Commission Code';
+            Description = 'FN PROV';
+            TableRelation = Commission;
+        }
+        field(5079368; "No. of Commission Lines"; Integer)
+        {
+
+            BlankZero = true;
+            CalcFormula = Count ("Posted Doc. Commission Line" WHERE(Type = CONST(Sale),
+                                                                     "Posted Document No." = FIELD("Document No."),
+                                                                     "Posted Document Line No." = FIELD("Line No.")));
+            Caption = 'No. of Commission Lines';
+            Description = 'FN PROV';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079376; "Order Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Order Date';
+            Description = 'FN';
+        }
+        field(5079377; Canceled; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Canceled';
+            Description = 'FN';
+        }
+        field(5079378; "Cancel Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Cancel Date';
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079379; "Canceled Quantity"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Canceled Quantity';
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079380; "Due Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Due Date';
+            Description = 'FN';
+        }
+        field(5079381; "Qty. to Pack"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Qty. to Pack';
+            DecimalPlaces = 0 : 5;
+            Description = 'FN';
+        }
+        field(5079382; "Qty. to Pack (Base)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Qty. to Pack (Base)';
+            DecimalPlaces = 0 : 5;
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079385; "Block Order Quantity"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Block Order Quantity';
+            Description = 'FN';
+        }
+        field(5079386; "Attached to Block Order No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Attached to Block Order No.';
+            Description = 'FN';
+            TableRelation = "Sales Line"."Document No." WHERE("Document Type" = CONST(Order));
+        }
+        field(5079387; "Attached to Block Order Line"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Attached to Block Order Line';
+            Description = 'FN';
+            TableRelation = "Sales Line"."Line No." WHERE("Document Type" = CONST(Order),
+                                                           "Document No." = FIELD("Blanket Order No."));
+        }
+        field(5079388; "Cancel Reason Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Cancel Reason Code';
+            Description = 'FN';
+            TableRelation = "Cancel Reason";
+        }
+        field(5079389; "Canceled Amount (LCY)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatType = 1;
+            Caption = 'Canceled Amount (LCY)';
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079390; "Substitute Order No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Substitute Order No.';
+            Description = 'FN';
+            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order),
+                                                        "No." = FIELD("Substitute Order No."));
+        }
+        field(5079391; "Substitute Order Line No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Substitute Order Line No.';
+            Description = 'FN';
+        }
+        field(5079392; "From Return Order No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'From Return Order No.';
+            Description = 'FN';
+            TableRelation = "Sales Header" WHERE("Document Type" = CONST("Return Order"),
+                                                  "No." = FIELD("From Return Order No."));
+        }
+        field(5079393; "From Return Order Line No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'From Return Order Line No.';
+            Description = 'FN';
+        }
+        field(5079394; "Last Modification User ID"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Last Modification User ID';
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079395; "Last Modification Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Last Modification Date';
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079396; "Last Modification Time"; Time)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Last Modification Time';
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079401; "Colour Description"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Colour Description';
+            Description = 'FN BEDAV USC 01.06.16 Text30 => Text50';
+            Editable = false;
+        }
+        field(5079402; Comment; Boolean)
+        {
+
+            CalcFormula = Exist ("Sales Comment Line" WHERE("Document Type" = CONST(Shipment),
+                                                            "No." = FIELD("Document No."),
+                                                            "Document Line No." = FIELD("Line No.")));
+            Caption = 'Comment';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079403; "Latest Shipment Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Latest Shipment Date';
+            Description = 'FN';
+        }
+        field(5079404; Status; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Status';
+            Description = 'FN';
+            Editable = false;
+            OptionCaption = 'Open,Released,Pending Approval,Pending Prepayment';
+            OptionMembers = Open,Released,"Pending Approval","Pending Prepayment";
+        }
+        field(5079405; Priority; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Priority';
+            Description = 'FN';
+        }
+        field(5079406; "Block Order"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Block Order';
+            Description = 'FN';
+        }
+        field(5079407; "Suggested Retail Price"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Suggested Retail Price';
+            Description = 'FN';
+        }
+        field(5079408; "Inv. Discount Amount (LCY)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatExpression = "Currency Code";
+            AutoFormatType = 1;
+            Caption = 'Inv. Discount Amount (LCY)';
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079409; "Ship-to Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ship-to Code';
+            Description = 'FN';
+            TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Sell-to Customer No."));
+        }
+        field(5079410; "Ship-to Country/Region Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ship-to Country/Region Code';
+            Description = 'FN';
+            TableRelation = "Country/Region";
+        }
+        field(5079411; "No. 2"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'No. 2';
+            Description = 'FN';
+        }
+        field(5079412; "Whse. Shipment No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Whse. Shipment No.';
+            Description = 'FN';
+        }
+        field(5079413; "Discount Amount Gross (LCY)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Discount Amount Gross (LCY)';
+            Description = 'FN';
+        }
+        field(5079414; "Realized Gross Sales Price (L."; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Realized Gross Sales Price (L.';
+            Description = 'FN';
+        }
+        field(5079415; "Posted Whs. Shipm. No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Posted Whs. Shipm. No.';
+            Description = 'FN für Lieferung';
+        }
+        field(5079416; "Posted Whs. Shipm. Line No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Posted Whs. Shipm. Line No.';
+            Description = 'FN für Lieferung';
+        }
+        field(5079417; "Return Reason Description"; Text[100])
+        {
+
+            CalcFormula = Lookup ("Return Reason".Description WHERE(Code = FIELD("Return Reason Code")));
+            Caption = 'Return Reason Description';
+            Description = 'FN';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(5079419; "Post.Whs.Ship.FreightCostLine"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Whse.Ship.FreigtCost Line No.';
+            Description = 'FN FK BEDAV SF 26.02.16';
+        }
+        field(5079441; "Quantity in Invoice"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Quantity in Invoice';
+            DecimalPlaces = 0 : 5;
+            Description = 'FN';
+
+            trigger OnValidate()
+            begin
+                "Complete in Invoice" := "Quantity in Invoice" = Quantity;
+            end;
+        }
+        field(5079442; "Complete in Invoice"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Complete in Invoice';
+            Description = 'FN';
+        }
+        field(5079480; "Currency Code Normal"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Currency Code Normal';
+            Description = 'FN';
+        }
+        field(5079481; "Amount (LCY)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatExpression = "Currency Code";
+            AutoFormatType = 1;
+            Caption = 'Amount (LCY)';
+            Description = 'FN';
+            Editable = false;
+        }
+        field(5079482; Amount; Decimal)
+        {
+            DataClassification = CustomerContent;
+            AutoFormatExpression = "Currency Code";
+            AutoFormatType = 1;
+            Caption = 'Amount';
+            Description = 'FN BEDAV SF 22.02.16';
+            Editable = false;
+        }
+        field(5232600; "IC Source Company"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'IC Source Company';
+            Description = 'FN IC';
+            TableRelation = Company;
+        }
+        field(5232601; "IC Source Subtype"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'IC Source Subtype';
+            Description = 'FN IC';
+        }
+        field(5232602; "IC Source No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'IC Source No.';
+            Description = 'FN IC';
+        }
+        field(5232603; "IC Source Line No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'IC Source Line No.';
+            Description = 'FN IC';
+            Editable = false;
+        }
+        field(5407700; "Retail Consigment Type"; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Retail Consigment Type';
+            Description = 'FN KONSI BEDAV CZ 12.02.16';
+            OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
+            OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
+        }
+        field(5407701; "Source Type"; Integer)
+        {
+
+            Caption = 'Source Type';
+            DataClassification = CustomerContent;
+            Description = 'beterna SKe 03.06.2019';
+        }
+        field(5407702; "Source Subtype"; Integer)
+        {
+
+            Caption = 'Source Subtype';
+            DataClassification = CustomerContent;
+            Description = 'beterna SKe 03.06.2019';
+        }
+        field(5407703; "Source No."; Code[20])
+        {
+
+            Caption = 'Source No.';
+            DataClassification = CustomerContent;
+            Description = 'beterna SKe 03.06.2019';
+        }
+        field(5407704; "Source Line No."; Integer)
+        {
+
+            Caption = 'Source Line No.';
+            DataClassification = CustomerContent;
+            Description = 'beterna SKe 03.06.2019';
+        }
+        field(5407832; "Comp. Prov. Document No."; Code[20])
+        {
+
+            Caption = 'Comp. Document No.';
+            DataClassification = CustomerContent;
+            Description = 'FN KBS beterna MTH 25.07.18';
+            TableRelation = "Component Providing Header"."No.";
+        }
+        field(5407833; "Comp. Prov. Line No."; Integer)
+        {
+
+            Caption = 'Purch. Comp. Document Line No.';
+            DataClassification = CustomerContent;
+            Description = 'FN KBS beterna MTH 25.07.18';
+        }
+    }
+}

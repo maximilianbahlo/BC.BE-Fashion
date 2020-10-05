@@ -1,0 +1,47 @@
+table 5138685 "Property Text Line"
+{
+    Caption = 'Property Text Line';
+    DataCaptionFields = "Text Code";
+    DrillDownPageID = "Property Text Line";
+    LookupPageID = "Property Text Line";
+
+    fields
+    {
+        field(1; "Text Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Text Code';
+            TableRelation = "Property Text Header";
+        }
+        field(2; "Line No."; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Line No.';
+        }
+        field(3; Text; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Text';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Text Code", "Line No.")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Rename not allowed.';
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+}
+

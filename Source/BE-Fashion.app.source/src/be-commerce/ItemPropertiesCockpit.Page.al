@@ -1,0 +1,153 @@
+page 5407598 "Item Properties Cockpit"
+{
+    // BE.Commerce
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Item Properties Cockpit';
+    DelayedInsert = false;
+    DeleteAllowed = false;
+    Editable = false;
+    InsertAllowed = false;
+    LinksAllowed = false;
+    ModifyAllowed = false;
+    PageType = List;
+    SourceTable = "Item Properties Check Buffer";
+    SourceTableTemporary = true;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Webshop Channel Code"; "Webshop Channel Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Channel Code.';
+                }
+                field("Item No."; "Item No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
+                }
+                field("Item No. 2"; "Item No. 2")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No. 2.';
+                    Enabled = false;
+                }
+                field("No. of Colours"; "No. of Colours")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Colours.';
+                }
+                field("No. of Variants"; "No. of Variants")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Variants.';
+                }
+                field("No. of Webshop Variants"; "No. of Webshop Variants")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Webshop Variants.';
+                }
+                field("No. of Released Item Variants"; "No. of Released Item Variants")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Released Item Variants.';
+                }
+                field("No. of Meta Titles"; "No. of Meta Titles")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Meta Titles.';
+                }
+                field("No. of Short Descriptions"; "No. of Short Descriptions")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Short Descriptions.';
+                }
+                field("No. of Long Descriptions"; "No. of Long Descriptions")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Long Descriptions.';
+                }
+                field("No. of Webshop Categories"; "No. of Webshop Categories")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Webshop Categories.';
+                }
+                field("No. of Free Text Attributes"; "No. of Free Text Attributes")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Free Text Attributes.';
+                }
+                field("No. of Dynamic Attributes"; "No. of Dynamic Attributes")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Dynamic Attributes.';
+                }
+                field("No. of Item Cross Sellings"; "No. of Item Cross Sellings")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Item Cross Sellings.';
+                }
+                field("No. of Item Prices"; "No. of Item Prices")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Item Prices.';
+                }
+                field("No. of Attachments"; "No. of Attachments")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Attachments.';
+                }
+                field("No. of Errors"; "No. of Errors")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Errors.';
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            action("Webshop Item Card")
+            {
+                ApplicationArea = All;
+                Caption = 'Webshop Item Card';
+                Tooltip = 'Webshop Item Card';
+                Image = ViewPage;
+                Promoted = true;
+                PromotedCategory = Process;
+                RunObject = Page "Webshop Item Card";
+                RunPageLink = "No." = FIELD("Item No.");
+            }
+            action("Webshop Item Price")
+            {
+                ApplicationArea = All;
+                Caption = 'Webshop Item Price';
+                Tooltip = 'Webshop Item Price';
+                Image = ViewPage;
+                Promoted = true;
+                PromotedCategory = Process;
+                RunObject = Page "Sales Prices";
+                RunPageLink = "Item No." = FIELD("Item No.");
+            }
+        }
+    }
+
+    [Scope('OnPrem')]
+    procedure SetTempRecord(var ItemPropertiesCheckBuffer_PTT: Record "Item Properties Check Buffer" temporary)
+    begin
+        if ItemPropertiesCheckBuffer_PTT.FindSet() then
+            repeat
+                Rec := ItemPropertiesCheckBuffer_PTT;
+                Insert();
+            until ItemPropertiesCheckBuffer_PTT.Next() = 0;
+    end;
+}
+

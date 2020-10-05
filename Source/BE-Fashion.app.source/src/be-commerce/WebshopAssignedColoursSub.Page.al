@@ -1,0 +1,139 @@
+page 5407575 "Webshop Assigned Colours Sub"
+{
+    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
+    // beterna KWE 26.04.19 - Code-Isolierung: RGB Value OnAssistEdit() entfernt
+
+    Caption = 'Webshop Assigned Colours Sub';
+    DataCaptionFields = "Item No.", "Colour Code";
+    PageType = ListPart;
+    SourceTable = "Colours Assigned";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1)
+            {
+                ShowCaption = false;
+                field("Item No."; "Item No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
+                    Visible = false;
+                }
+                field("Colour Code"; "Colour Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Code.';
+                }
+                field("Webshop Description"; WebshopDescription_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Description.';
+                    Caption = 'Webshop Description';
+                    Editable = false;
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    begin
+                        LookUpDescription();
+                    end;
+                }
+                field(Picture; Picture)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Picture.';
+                }
+                field("Colour Description"; "Colour Description")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Colour Description.';
+                }
+                field("Statistic Colour Code"; "Statistic Colour Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Statistic Colour Code.';
+                }
+                field("Webshop Colour"; "Webshop Colour")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Colour.';
+                }
+                field("Webshop Colour Description"; "Webshop Colour Description")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Webshop Colour Description.';
+                }
+                field("Nos. Seasons"; "Nos. Seasons")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of seasons.';
+                    Visible = false;
+                }
+                field("Last Season"; "Last Season")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Last Season.';
+                    Visible = false;
+                }
+                field(NOS; NOS)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
+                }
+                field("Restocking by"; "Restocking by")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies how the item will be restocked.';
+                }
+                field("NOS Starting Date"; "NOS Starting Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the NOS Starting Date.';
+                }
+                field("NOS Ending Date"; "NOS Ending Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the NOS Ending Date.';
+                }
+                field("RGB Value"; "RGB Value")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the RGB-Value.';
+                    Visible = false;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        GetDescription();
+    end;
+
+    var
+        WebshopDescription_G: Text[50];
+
+    [Scope('OnPrem')]
+    procedure GetDescription()
+    var
+        WebshopTextMgt_LC: Codeunit "Webshop Text Mgt.";
+    begin
+        Clear(WebshopTextMgt_LC);
+        WebshopDescription_G := WebshopTextMgt_LC.GetWebshopDescription(Database::"Colours Assigned", "Item No.", "Colour Code", '', '', FieldNo("Colour Description"));
+    end;
+
+    [Scope('OnPrem')]
+    procedure LookUpDescription()
+    var
+        WebshopTextMgt_LC: Codeunit "Webshop Text Mgt.";
+    begin
+        Clear(WebshopTextMgt_LC);
+        WebshopTextMgt_LC.LookUpWebshopDescription(Database::"Colours Assigned", "Item No.", "Colour Code", '', '', false, true, FieldNo("Colour Description"));
+        CurrPage.Update(false);
+    end;
+}
+

@@ -1,0 +1,45 @@
+codeunit 5232542 "Sales Invoice Line Functions"
+{
+    // beterna KWE 05.08.2019 - angelegt
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeletePstdDocCommissionLines_FN(SalesInvoiceLine_PT: Record "Sales Invoice Line")
+    var
+        PostedDocCommissionLine_LT: Record "Posted Doc. Commission Line";
+    begin
+        // beterna KWE 05.08.2019
+        // Übernommen aus TAB113
+        // Fashion PROV
+        PostedDocCommissionLine_LT.Reset();
+        PostedDocCommissionLine_LT.SetRange("Posted Document No.", SalesInvoiceLine_PT."Document No.");
+        PostedDocCommissionLine_LT.SetRange("Posted Document Line No.", SalesInvoiceLine_PT."Line No.");
+        if not PostedDocCommissionLine_LT.IsEmpty() then
+            PostedDocCommissionLine_LT.DeleteAll();
+    end;
+
+    [Scope('OnPrem')]
+    procedure FillShipmentNo(SalesInvoiceLine_PT: Record "Sales Invoice Line"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesLine_PT: Record "Sales Line")
+    begin
+        // beterna KWE 05.08.2019
+        // Übernommen aus TAB113 InitFromSalesLine()
+        // Lieferungsnr. füllen wenn Artikel in Rechnung eingetragen u. nicht Lief.zeilen holen...
+        // Fashion IC (wg. Sachkontenrechnung)
+        if (SalesInvoiceLine_PT."Shipment No." = '') and
+           (SalesInvoiceLine_PT."Shipment Line No." = 0) and
+           (SalesLine_PT."Return Receipt No." = '') and
+           (SalesLine_PT.Type = SalesLine_PT.Type::Item) and
+           (SalesLine_PT."Qty. to Invoice" <> 0) // BEDAV USC 22.07.15
+        then begin
+            //  "Shipment No." := SalesShptLine."Document No.";  // BEDAV CLI 20.11.15 Testing
+            //  "Shipment Line No." := SalesShptLine."Line No.";  // BEDAV CLI 20.11.15 Testing
+            SalesInvoiceLine_PT."Shipment No." := SalesLine_PT."Shipment No.";
+            SalesInvoiceLine_PT."Shipment Line No." := SalesLine_PT."Shipment Line No.";
+        end;
+    end;
+}
+

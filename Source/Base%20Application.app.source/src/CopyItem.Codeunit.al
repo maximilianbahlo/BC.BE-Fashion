@@ -219,7 +219,14 @@ codeunit 730 "Copy Item"
     local procedure CopyItemVariants(FromItemNo: Code[20]; ToItemNo: Code[20])
     var
         ItemVariant: Record "Item Variant";
+        IsHandled: Boolean;
     begin
+        // FN Event ..
+        OnBeforeCopyItemVariants_FN(CopyItemBuffer, FromItemNo, ToItemNo, IsHandled);
+        if IsHandled then
+            exit;
+        // .. FN Event
+
         if not CopyItemBuffer."Item Variants" then
             exit;
 
@@ -506,6 +513,12 @@ codeunit 730 "Copy Item"
         CopyItemReport: Report "Copy Item";
     begin
         CopyItemReport.AfterCopyItem(SourceItem, TargetItem);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyItemVariants_FN(var CopyItemBuffer: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
+    begin
+        // FN Event
     end;
 }
 

@@ -1,0 +1,90 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 7320 "Warehouse Shipment Header".
+/// Modules: [cronus-object-functions] [customer-block] [prepayment]
+/// </summary>
+codeunit 5407807 T_7320_WhseShptHeader_EH
+{
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterValidateEvent', 'Customer Block Reason Code', false, false)]
+    local procedure OnAfterValidateWhseShptBlockReason_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    var
+        CustomerBlockReasonMgt_LC: Codeunit "Customer Block Reason Mgt.";
+    begin
+        // [customer-block] Create change log entry.
+        CustomerBlockReasonMgt_LC.CreateChangeLogEntryForWhseShipHeader(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnBeforeErrorIfUserIsNotWhseEmployee', '', false, false)]
+    local procedure OnBeforeErrorIfUserIsNotWhseEmployee(LocationCode: Code[10]; var IsHandled: Boolean)
+    var
+        WMSManagementFunctions_LC: Codeunit "WMS Management Functions";
+    begin
+        // [cronus-object-functions]
+        WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterValidateEvent', 'Location Code', false, false)]
+    local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    var
+        WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
+    begin
+        // [cronus-object-functions]
+        WhseShpmtHeaderFunctions_LC.GetPickingZone_FN(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterValidateEvent', 'Assigned User ID', false, false)]
+    local procedure OnAfterValidateAssignedUserID_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    var
+        WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
+    begin
+        // beterna CLI 23.08.19
+        WhseShpmtHeaderFunctions_LC.UpdateWhsShptLines_FN(Rec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterValidateEvent', 'Shipping Agent Code', false, false)]
+    local procedure OnAfterValidateShippingAgentCode(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    var
+        PackageHeader_LT: Record "Package Header";
+    begin
+        // [cronus-object-functions] Update packages.
+        PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(Rec, Rec.FieldNo(Rec."Shipping Agent Code"));
+        PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(Rec, Rec.FieldNo(Rec."Shipping Agent Service Code"));
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnBeforeValidateEvent', 'Shipping Agent Service Code', false, false)]
+    local procedure OnBeforeValidateShippingAgentServiceCode(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    var
+        PackageHeader_LT: Record "Package Header";
+    begin
+        // [cronus-object-functions] Update packages.
+        PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(Rec, Rec.FieldNo(Rec."Shipping Agent Service Code"));
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnAfterDeleteEvent', '', false, false)]
+    local procedure OnAfterDelete(var Rec: Record "Warehouse Shipment Header"; RunTrigger: Boolean)
+    var
+        WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
+        PrepaymentFNMgt_LC: Codeunit "Prepayment FN Mgt.";
+    begin
+        if RunTrigger then begin
+            // [prepayment]
+            PrepaymentFNMgt_LC.CallCheckAllowDeleteWhseShipment(Rec);
+
+            // [cronus-object-functions] Delete packages.
+            WhseShpmtHeaderFunctions_LC.DeletePackages_FN(Rec);
+            WhseShpmtHeaderFunctions_LC.DeleteWhseShipFreightCost_FN(Rec);
+
+            // [cronus-object-functions] Delete warehouse activity headers.
+            WhseShpmtHeaderFunctions_LC.DeleteWarehouseActivityHeaders(Rec);
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", 'OnBeforeInsertEvent', '', false, false)]
+    local procedure OnBeforeInsert(var Rec: Record "Warehouse Shipment Header"; RunTrigger: Boolean)
+    var
+        WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
+    begin
+        // [cronus-object-functions]
+        WhseShpmtHeaderFunctions_LC.GetPickingZone_FN(Rec);
+    end;
+}
+

@@ -1,0 +1,2221 @@
+codeunit 5232714 "Picking Proposal Mgt."
+{
+    // Fashion FL 12.05.14 Ship-To Felder durchbuchen
+    // BEDAV Fashion SF 19.03.15 new Fkt. CreatePickingPropFromSalesOrder, PickProposalFromSingleOrder erw. um 2 Paramater (ShowWhseShipments_P,ReleaseWhseShipments_)
+    // BEDAV Fashion SF 27.03.15 CreatePreselectionOrder Umstellung auf Query
+    // BEDAV LT 17.04.15 FindWhseShpmtHeader Beachtung Aufträge WA-Datum in Vergangenheit WA´s zusammenfassen
+    // BEDAV LT 27.04.15 Kennzeichen ProAuftragEinWA
+    // 
+    // Fashion BE.Commerce
+    // BEDAV LT 29.02.16 PickProposalFromSingleOrder -->wenn ShowWhseShipments_P dann WA´s ohne Rückfrage anzeigen, da sonst Sperren entstehen wenn Confirm nicht bestätigt wird
+    // BEDAV SF 15.03.16 Vorauszahlung
+    // BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt
+    // BEDAV SF 17.11.16 FN Ticket 744 Auftrag nicht doppel in Zuteilung
+    // BEDAV FD 26.01.17 - AllocateSalesOrderLine um Parameter Sperrcode erweitert
+    //                   - Vererbung "Customer Block Reason Code" auf "Blocking Code" im Kommissioniervorschlag
+    //                   - FindWhseShpmtHeader um Parameter Sperrcode erweitert
+    //                   - Vererbung "Customer Block Reason Code" auf Warenausgangsbeleg
+    // BEDAV FD 30.01.17 - Variable von SalesHeader_LT auf SalesHeader_PT geändert
+    // beterna MTH 26.09.18 - Fkt. SetSkipAskConfirm + SetPercentValueToCreateWarehouseShipment
+    //                      - Kundengruppe,Priorität,Verkäufer als Filtermöglichkeit
+    // beterna MTH 01.10.18 Fkt. SetPreselectionFilterFromTemplate
+    // beterna CLI 08.11.2018 #1236 Fkt. PickPrposalFromSingleOrder -> Abgrenzung der Auftragszeilen auf Art = Artikel
+    // beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "InsertWhseShpmtHeader" angepasst
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    var
+        SkipAskConfirm_G: Boolean;
+        PercentValueToCreateWhseShipment_G: Decimal;
+
+    [Scope('OnPrem')]
+    procedure GetQuantityToAllocate(var SalesLine_PT: Record "Sales Line"): Decimal
+    var
+        ValueEntry_LT: Record "Value Entry";
+        WhseShpmtLine_LT: Record "Warehouse Shipment Line";
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        Location_LT: Record Location;
+        ZoneGroup_LT: Record "Zone Group";
+        QuantityRequired_L: Decimal;
+        QuantityAvailable_L: Decimal;
+        InventoryQuantity_L: Decimal;
+        ZoneFilter_L: Text[250];
+    begin
+        WhseShpmtLine_LT.Reset();
+        WhseShpmtLine_LT.SetCurrentKey("Source No.");
+
+        WhseShpmtLine_LT.SetRange("Source Type", Database::"Sales Line");
+        WhseShpmtLine_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
+        WhseShpmtLine_LT.SetRange("Source No.", SalesLine_PT."Document No.");
+        WhseShpmtLine_LT.SetRange("Source Line No.", SalesLine_PT."Line No.");
+        WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
+
+        //Bedarf
+        QuantityRequired_L := SalesLine_PT."Outstanding Quantity" - WhseShpmtLine_LT."Qty. Outstanding (Base)";
+
+        if QuantityRequired_L <= 0 then
+            exit(0);
+
+        //Lagerbestand
+        Location_LT.Get(SalesLine_PT."Location Code");
+        InventoryQuantity_L := 0;
+        // Fashion WHS...
+        /*
+        // ...Fashion WHS
+        Location_LT.TestField("Directed Put-away and Pick",FALSE);
+        
+        // Fashion WHS...
+        */
+        if not Location_LT."Bin Mandatory" then begin
+            // ...Fashion WHS
+
+            ValueEntry_LT.Reset();
+            ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", Colour, "Size Run", Size, "Item Ledger Entry Type", "Location Code",
+                                        "Entry Type", "Phys. Inventory", "Drop Shipment", "Item Category Code", "Posting Date");
+            ValueEntry_LT.SetRange("Location Code", SalesLine_PT."Location Code");
+            ValueEntry_LT.SetRange("Item No.", SalesLine_PT."No.");
+            ValueEntry_LT.SetRange("Variant Code", SalesLine_PT."Variant Code");
+            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+            InventoryQuantity_L := ValueEntry_LT."Item Ledger Entry Quantity";
+            // Fashion WHS...
+        end else begin
+            Location_LT.TestField("Allocation Zone Group");
+            ZoneFilter_L := ZoneGroup_LT.GetZoneFilter(Location_LT."Allocation Zone Group", '');
+            InventoryQuantity_L := InventoryQtyWhsEntry(SalesLine_PT."No.",
+                                                        ZoneFilter_L,
+                                                        SalesLine_PT."Location Code",
+                                                        SalesLine_PT."Variant Code");
+
+        end;
+        // ...Fashion WHS
+
+        //bereits in WA
+        WhseShpmtLine_LT.Reset();
+        WhseShpmtLine_LT.SetCurrentKey("Item No.", "Variant Code", "Location Code");
+
+        WhseShpmtLine_LT.SetRange("Location Code", SalesLine_PT."Location Code");
+        WhseShpmtLine_LT.SetRange("Item No.", SalesLine_PT."No.");
+        WhseShpmtLine_LT.SetRange("Variant Code", SalesLine_PT."Variant Code");
+        WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
+
+        //bereits zugeteilt
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetCurrentKey("Item No.", "Variant Code", "Location Code", Finished, "To Delete");
+        PickingProposalLine_LT.SetRange("Location Code", SalesLine_PT."Location Code");
+        PickingProposalLine_LT.SetRange("Item No.", SalesLine_PT."No.");
+        PickingProposalLine_LT.SetRange("Variant Code", SalesLine_PT."Variant Code");
+        PickingProposalLine_LT.SetRange(Finished, false);
+        PickingProposalLine_LT.SetRange("To Delete", false);
+
+        PickingProposalLine_LT.CalcSums(Quantity);
+
+        //machbare Menge
+        QuantityAvailable_L :=
+          InventoryQuantity_L - WhseShpmtLine_LT."Qty. Outstanding (Base)" - PickingProposalLine_LT.Quantity;
+
+        if QuantityAvailable_L <= 0 then
+            exit(0);
+
+        if QuantityAvailable_L > QuantityRequired_L then
+            exit(QuantityRequired_L)
+        else
+            exit(QuantityAvailable_L);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetMaxQuantityToAllocate(Location_P: Code[10]; Item_P: Code[20]; VariantCode_P: Code[10]): Decimal
+    var
+        ValueEntry_LT: Record "Value Entry";
+        WhseShpmtLine_LT: Record "Warehouse Shipment Line";
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        Location_LT: Record Location;
+        ZoneGroup_LT: Record "Zone Group";
+        QuantityAvailable_L: Decimal;
+        InventoryQuantity_L: Decimal;
+        ZoneFilter_L: Text[250];
+    begin
+        //Menge die max. zuteilbar ist
+        Location_LT.Get(Location_P);
+        InventoryQuantity_L := 0;
+
+        // Fashion WHS...
+        /*
+        //Prüfung auskommentiert, da Lagerorte mit Stellplätzen und Zonen verwendet werden sollen
+        // ...Fashion WHS
+        
+        Location_LT.TestField("Directed Put-away and Pick",FALSE);
+        
+        // Fashion WHS...
+        */
+        // ...Fashion WHS
+
+        InventoryQuantity_L := 0;
+
+        // Fashion WHS...
+        if not Location_LT."Bin Mandatory" then begin
+            // ...Fashion WHS
+
+            ValueEntry_LT.Reset();
+            ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", Colour, "Size Run", Size, "Item Ledger Entry Type", "Location Code",
+                                        "Entry Type", "Phys. Inventory", "Drop Shipment", "Item Category Code", "Posting Date");
+            ValueEntry_LT.SetRange("Location Code", Location_P);
+            ValueEntry_LT.SetRange("Item No.", Item_P);
+            ValueEntry_LT.SetRange("Variant Code", VariantCode_P);
+            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+            InventoryQuantity_L := ValueEntry_LT."Item Ledger Entry Quantity";
+
+            // Fashion WHS...
+        end else begin
+            Location_LT.TestField("Allocation Zone Group");
+            ZoneFilter_L := ZoneGroup_LT.GetZoneFilter(Location_LT."Allocation Zone Group", '');
+            InventoryQuantity_L := InventoryQtyWhsEntry(Item_P,
+                                                        ZoneFilter_L,
+                                                        Location_P,
+                                                        VariantCode_P);
+        end;
+        // ...Fashion WHS
+
+        WhseShpmtLine_LT.Reset();
+        WhseShpmtLine_LT.SetCurrentKey("Item No.", "Variant Code", "Location Code");
+
+        WhseShpmtLine_LT.SetRange("Location Code", Location_P);
+        WhseShpmtLine_LT.SetRange("Item No.", Item_P);
+        WhseShpmtLine_LT.SetRange("Variant Code", VariantCode_P);
+        WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
+
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetCurrentKey("Item No.", "Variant Code", "Location Code", Finished, "To Delete");
+        PickingProposalLine_LT.SetRange("Location Code", Location_P);
+        PickingProposalLine_LT.SetRange("Item No.", Item_P);
+        PickingProposalLine_LT.SetRange("Variant Code", VariantCode_P);
+        PickingProposalLine_LT.SetRange(Finished, false);
+        PickingProposalLine_LT.SetRange("To Delete", false);
+
+        PickingProposalLine_LT.CalcSums(Quantity);
+
+        QuantityAvailable_L :=
+          InventoryQuantity_L - WhseShpmtLine_LT."Qty. Outstanding (Base)" - PickingProposalLine_LT.Quantity;
+
+        if QuantityAvailable_L <= 0 then
+            exit(0)
+        else
+            exit(QuantityAvailable_L);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure AllocateSalesOrderLines(var SalesLine_PT: Record "Sales Line"; PickingProposalHeader_PT: Record "Picking Proposal Header"; var NextLineNo_P: Integer; CustomerBlockReasonCode_P: Code[10])
+    var
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        SalesHeader_LT: Record "Sales Header";
+        Item_LT: Record Item;
+        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
+        QuantityToAllocate_L: Decimal;
+        DecimalBuffer_L: Decimal;
+        PrepaymentAmountLCY_L: Decimal;
+        InsertLine_L: Boolean;
+        ProcessLine_L: Boolean;
+        LineAlreadyExistsErr: Label 'Line already existing';
+    begin
+        // BEDAV FD 26.01.17 Neuer Parameter CustomerBlockReasonCode_P
+        if SalesLine_PT.FindSet() then
+            repeat
+
+                ProcessLine_L := true;
+
+                if ProcessLine_L then begin
+                    QuantityToAllocate_L := GetQuantityToAllocate(SalesLine_PT);
+
+                    InsertLine_L := false;
+
+                    PickingProposalLine_LT.Reset();
+                    PickingProposalLine_LT.SetCurrentKey("Source No.", "Source Line No.", "Source Type", "Source Subtype");
+                    PickingProposalLine_LT.SetRange("Source No.", SalesLine_PT."Document No.");
+                    PickingProposalLine_LT.SetRange("Source Line No.", SalesLine_PT."Line No.");
+                    PickingProposalLine_LT.SetRange("Source Type", Database::"Sales Line");
+                    PickingProposalLine_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
+                    PickingProposalLine_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+                    if not PickingProposalLine_LT.FindFirst() then begin
+                        PickingProposalLine_LT.Init();
+                        PickingProposalLine_LT."Document No." := PickingProposalHeader_PT."No.";
+                        PickingProposalLine_LT."Line No." := NextLineNo_P;
+                        NextLineNo_P := NextLineNo_P + 1;
+                        PickingProposalLine_LT."Source Type" := Database::"Sales Line";
+                        PickingProposalLine_LT."Source Subtype" := SalesLine_PT."Document Type";
+                        PickingProposalLine_LT."Source No." := SalesLine_PT."Document No.";
+                        PickingProposalLine_LT."Source Line No." := SalesLine_PT."Line No.";
+                        PickingProposalLine_LT."Source Document" := PickingProposalLine_LT."Source Document"::"Sales Order";
+                        PickingProposalLine_LT."Ship-to Code" := SalesLine_PT."Ship-to Code";
+                        InsertLine_L := true;
+                    end else
+                        Error(LineAlreadyExistsErr);
+
+                    PickingProposalLine_LT."Item No." := SalesLine_PT."No.";
+                    PickingProposalLine_LT."Variant Code" := SalesLine_PT."Variant Code";
+                    PickingProposalLine_LT.Description := SalesLine_PT.Description;
+                    PickingProposalLine_LT.Quantity := QuantityToAllocate_L;
+
+
+                    PrepaymentAmountLCY_L := 0;
+                    if SalesLine_PT."Prepmt. Line Amount" <> 0 then
+                        if SalesLine_PT."Currency Code" <> '' then begin
+                            SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
+                            PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
+                                                                                                 SalesLine_PT."Currency Code",
+                                                                                                 SalesLine_PT."Prepmt. Line Amount",
+                                                                                                 SalesHeader_LT."Currency Factor");
+                        end else
+                            PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
+
+                    //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
+                    //DecimalBuffer_L := Round((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
+                    DecimalBuffer_L := Round(SalesLine_PT."Amount (LCY)" / SalesLine_PT.Quantity);
+                    //...BEDAV LT 17.03.16
+
+                    PickingProposalLine_LT."Amount (LCY)" := PickingProposalLine_LT.Quantity * DecimalBuffer_L;
+
+                    PickingProposalLine_LT."EAN-Code" := SalesLine_PT."EAN-Code";
+                    PickingProposalLine_LT."Location Code" := SalesLine_PT."Location Code";
+                    PickingProposalLine_LT."Colour Code" := SalesLine_PT.Colour;
+                    PickingProposalLine_LT."Size Run Code" := SalesLine_PT."Size Run";
+                    PickingProposalLine_LT.Size := SalesLine_PT.Size;
+                    PickingProposalLine_LT."Source Quantity" := SalesLine_PT."Outstanding Quantity";
+
+                    SalesLine_PT.CalcFields("Outst. Qty. in Warehouse");
+                    PickingProposalLine_LT."Outst. Qty. in Whse. Shipment" := SalesLine_PT."Outst. Qty. in Warehouse";
+                    PickingProposalLine_LT."Qty. not allocated" := SalesLine_PT."Outstanding Quantity" - SalesLine_PT."Outst. Qty. in Warehouse"
+                                                                    - QuantityToAllocate_L;
+
+                    PickingProposalLine_LT."Amount (LCY) not allocated" := PickingProposalLine_LT."Qty. not allocated" * DecimalBuffer_L;
+                    PickingProposalLine_LT."Sell-to Customer No." := SalesLine_PT."Sell-to Customer No.";
+                    SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
+                    PickingProposalLine_LT."Ship-to Country/Region Code" := SalesHeader_LT."Ship-to Country/Region Code";
+                    PickingProposalLine_LT."Order Date" := SalesHeader_LT."Order Date";
+                    PickingProposalLine_LT."Order Type (variable)" := SalesHeader_LT."Order Type (variable)";
+                    PickingProposalLine_LT."Sell-to Customer Name" := SalesHeader_LT."Sell-to Customer Name";
+
+                    PickingProposalLine_LT."To Show" := (PickingProposalLine_LT.Quantity <> 0) and
+                      (PickingProposalLine_LT."Qty. not allocated" <> 0);
+
+                    PickingProposalLine_LT."To Process" := true;
+                    PickingProposalLine_LT."Colour Description" := SalesLine_PT."Colour Description";
+                    Item_LT.Get(PickingProposalLine_LT."Item No.");
+                    PickingProposalLine_LT."Item No. 2" := Item_LT."No. 2";
+                    PickingProposalLine_LT."Item Category Code" := SalesLine_PT."Item Category Code";
+                    PickingProposalLine_LT."Customer Block Reason Code" := CustomerBlockReasonCode_P; // BEDAV FD 26.01.17
+
+                    if InsertLine_L then
+                        PickingProposalLine_LT.Insert()
+                    else
+                        PickingProposalLine_LT.Modify();
+                end;
+            until SalesLine_PT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateAggregations(DocumentNo_P: Code[20]; ItemNo_P: Code[20]; LocationCode_P: Code[10])
+    var
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        PickingProposalAggregation_LT: Record "Picking Proposal Aggregation";
+        Window_L: Dialog;
+        Index_L: Integer;
+        Count_L: Integer;
+        NextLineNo_L: Integer;
+        LevelIndex_L: Integer;
+        CreatingAggregationsLbl: Label 'Creating aggregations';
+    begin
+        //1 = Artikel, Lagerort
+        //2 = Artikel, Auftrag, Lagerort
+
+        PickingProposalAggregation_LT.Reset();
+        PickingProposalAggregation_LT.SetRange("Document No.", DocumentNo_P);
+
+        if ItemNo_P <> '' then
+            PickingProposalAggregation_LT.SetRange("Item No.", ItemNo_P);
+
+        if LocationCode_P <> '' then
+            PickingProposalAggregation_LT.SetRange("Location Code", LocationCode_P);
+
+        PickingProposalAggregation_LT.DeleteAll();
+
+        PickingProposalAggregation_LT.Reset();
+        PickingProposalAggregation_LT.SetRange("Document No.", DocumentNo_P);
+        if PickingProposalAggregation_LT.FindLast() then
+            NextLineNo_L := PickingProposalAggregation_LT."Line No." + 1
+        else
+            NextLineNo_L := 1;
+
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetCurrentKey("Document No.", "To Process", "Item No.");
+        PickingProposalLine_LT.SetRange("Document No.", DocumentNo_P);
+
+        if ItemNo_P <> '' then
+            PickingProposalLine_LT.SetRange("Item No.", ItemNo_P);
+
+        if LocationCode_P <> '' then
+            PickingProposalLine_LT.SetRange("Location Code", LocationCode_P);
+
+        PickingProposalLine_LT.SetRange("To Process", true);
+        if PickingProposalLine_LT.FindSet() then begin
+            Window_L.Open(CreatingAggregationsLbl + '\@1@@@@@@@@@@@@@@@@@@@@');
+            Count_L := PickingProposalLine_LT.Count();
+            repeat
+
+                for LevelIndex_L := 1 to 2 do begin
+                    PickingProposalAggregation_LT.Reset();
+
+                    PickingProposalAggregation_LT.SetCurrentKey("Document No.", "Item No.", "Source No.");
+                    PickingProposalAggregation_LT.SetRange("Document No.", PickingProposalLine_LT."Document No.");
+                    PickingProposalAggregation_LT.SetRange("Item No.", PickingProposalLine_LT."Item No.");
+                    PickingProposalAggregation_LT.SetRange("Location Code", PickingProposalLine_LT."Location Code");
+
+                    if LevelIndex_L = 2 then begin
+                        PickingProposalAggregation_LT.SetRange("Source Type", PickingProposalLine_LT."Source Type");
+                        PickingProposalAggregation_LT.SetRange("Source Subtype", PickingProposalLine_LT."Source Subtype");
+                        PickingProposalAggregation_LT.SetRange("Source No.", PickingProposalLine_LT."Source No.");
+                        PickingProposalAggregation_LT.SetRange("Source Document", PickingProposalLine_LT."Source Document");
+                    end;
+
+                    PickingProposalAggregation_LT.LockTable();
+                    if PickingProposalAggregation_LT.FindFirst() then begin
+                        PickingProposalAggregation_LT.Quantity := PickingProposalAggregation_LT.Quantity + PickingProposalLine_LT.Quantity;
+                        PickingProposalAggregation_LT."Source Quantity" := PickingProposalAggregation_LT."Source Quantity" +
+                          PickingProposalLine_LT."Source Quantity";
+                        PickingProposalAggregation_LT."Outst. Qty. in Whse. Shipment" :=
+                          PickingProposalAggregation_LT."Outst. Qty. in Whse. Shipment" + PickingProposalLine_LT."Outst. Qty. in Whse. Shipment";
+                        PickingProposalAggregation_LT."Qty. not allocated" := PickingProposalAggregation_LT."Qty. not allocated" +
+                          PickingProposalLine_LT."Qty. not allocated";
+
+                        PickingProposalAggregation_LT."To Show" := (PickingProposalAggregation_LT.Quantity <> 0) and
+                          (PickingProposalAggregation_LT."Qty. not allocated" <> 0);
+                        PickingProposalAggregation_LT.Modify();
+                    end else begin
+                        PickingProposalAggregation_LT.Init();
+                        PickingProposalAggregation_LT."Document No." := DocumentNo_P;
+                        PickingProposalAggregation_LT."Line No." := NextLineNo_L;
+                        NextLineNo_L := NextLineNo_L + 1;
+                        PickingProposalAggregation_LT."Item No." := PickingProposalLine_LT."Item No.";
+                        PickingProposalAggregation_LT.Description := PickingProposalLine_LT.Description;
+                        PickingProposalAggregation_LT."Location Code" := PickingProposalLine_LT."Location Code";
+
+                        if LevelIndex_L = 2 then begin
+                            PickingProposalAggregation_LT."Source Type" := PickingProposalLine_LT."Source Type";
+                            PickingProposalAggregation_LT."Source Subtype" := PickingProposalLine_LT."Source Subtype";
+                            PickingProposalAggregation_LT."Source No." := PickingProposalLine_LT."Source No.";
+                            PickingProposalAggregation_LT."Source Document" := PickingProposalLine_LT."Source Document";
+                        end;
+
+                        PickingProposalAggregation_LT.Quantity := PickingProposalLine_LT.Quantity;
+                        PickingProposalAggregation_LT."Source Quantity" := PickingProposalLine_LT."Source Quantity";
+
+                        PickingProposalAggregation_LT."Aggregation Level" := LevelIndex_L;
+
+                        PickingProposalAggregation_LT."Outst. Qty. in Whse. Shipment" := PickingProposalLine_LT."Outst. Qty. in Whse. Shipment";
+                        PickingProposalAggregation_LT."Qty. not allocated" := PickingProposalLine_LT."Qty. not allocated";
+                        PickingProposalAggregation_LT."Sell-to Customer No." := PickingProposalLine_LT."Sell-to Customer No.";
+                        PickingProposalAggregation_LT."Ship-to Country/Region Code" := PickingProposalLine_LT."Ship-to Country/Region Code";
+
+                        PickingProposalAggregation_LT."Order Date" := PickingProposalLine_LT."Order Date";
+                        PickingProposalAggregation_LT."Order Type (variable)" := PickingProposalLine_LT."Order Type (variable)";
+
+                        PickingProposalAggregation_LT."Sell-to Customer Name" := PickingProposalLine_LT."Sell-to Customer Name";
+                        PickingProposalAggregation_LT."Item No. 2" := PickingProposalLine_LT."Item No. 2";
+                        PickingProposalAggregation_LT."To Show" := (PickingProposalAggregation_LT.Quantity <> 0) and
+                          (PickingProposalAggregation_LT."Qty. not allocated" <> 0);
+                        PickingProposalAggregation_LT.Insert();
+                    end;
+                end;
+
+                Index_L := Index_L + 1;
+                if Index_L mod 100 = 0 then
+                    Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+            until PickingProposalLine_LT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateWhseShipments(var PickingProposalHeader_PT: Record "Picking Proposal Header"; PickingProposalAggregation_PT: Record "Picking Proposal Aggregation"; FilteredByAggregation_P: Boolean; var CreatedWhseShpmtHeader_PT: Record "Warehouse Shipment Header"; var CheckedCustomer_PT: Record Customer; FilterAllocationDocNo_P: Boolean)
+    var
+        Location_LT: Record Location;
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        SalesLine_LT: Record "Sales Line";
+        WhseShpmtHeader_LT: Record "Warehouse Shipment Header";
+        WhseShpmtLine_LT: Record "Warehouse Shipment Line";
+        WhseCreateSourceDoc_LC: Codeunit "Whse.-Create Source Document";
+        AllocationDocumentNo_L: Code[20];
+        DecimalBuffer_L: Decimal;
+        QuantityToShip_L: Decimal;
+        SalesLineCorrQty_L: Decimal;
+        WhseShpmtLineCorrQty_L: Decimal;
+        Window_L: Dialog;
+        Count_L: Integer;
+        Index_L: Integer;
+        UpdateIterations_L: Integer;
+        CreatingWhseShipmentsLbl: Label 'Creating Whse. Shipments';
+        OrderItemLocationLbl: Label 'Order %1, Item %2, Location %3', Comment = '%1 %2 %3';
+        StatusMustBePresetErr: Label 'Status muss Vorauswahl erstellt / zugeteilt sein.';
+        WindowText_L: Text[80];
+    begin
+        if not (PickingProposalHeader_PT.Status in [PickingProposalHeader_PT.Status::"Preselection created",
+                                                    PickingProposalHeader_PT.Status::Allocated])
+        then
+            Error(StatusMustBePresetErr);
+
+        AllocationDocumentNo_L := PickingProposalHeader_PT."No.";
+
+        if not FilteredByAggregation_P then
+            UpdateAndDeleteLines(PickingProposalHeader_PT."No.");
+
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetCurrentKey("Document No.", "To Process", "Item No.");
+        PickingProposalLine_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+
+        if FilteredByAggregation_P then begin
+            PickingProposalLine_LT.SetFilter("Item No.", PickingProposalAggregation_PT."Item No.");
+            PickingProposalLine_LT.SetFilter("Location Code", PickingProposalAggregation_PT."Location Code");
+            PickingProposalLine_LT.SetRange("Source No.", PickingProposalAggregation_PT."Source No.");
+            WindowText_L := StrSubstNo(OrderItemLocationLbl, PickingProposalAggregation_PT."Source No.", PickingProposalAggregation_PT."Item No.",
+              PickingProposalAggregation_PT."Location Code");
+            UpdateIterations_L := 10;
+        end else
+            UpdateIterations_L := 100;
+
+        PickingProposalLine_LT.SetRange("To Process", true);
+        PickingProposalLine_LT.SetFilter(Quantity, '<>%1', 0);
+        if PickingProposalLine_LT.FindSet(true, false) then begin
+            Window_L.Open(CreatingWhseShipmentsLbl + ' ' + WindowText_L + '\@1@@@@@@@@@@@@@@@@@@@@');
+            Count_L := PickingProposalLine_LT.Count();
+            repeat
+                SalesLine_LT.Get(PickingProposalLine_LT."Source Subtype", PickingProposalLine_LT."Source No.",
+                  PickingProposalLine_LT."Source Line No.");
+
+                IF Location_LT.Get(SalesLine_LT."Location Code") THEN
+                    Location_LT.TestField("Require Shipment");
+
+                WhseShpmtLine_LT.Reset();
+                WhseShpmtLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+                WhseShpmtLine_LT.SetRange("Source Type", Database::"Sales Line");
+                WhseShpmtLine_LT.SetRange("Source Subtype", SalesLine_LT."Document Type");
+                WhseShpmtLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
+                WhseShpmtLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
+                WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
+
+                QuantityToShip_L := PickingProposalLine_LT.Quantity;
+
+                // Prüfen, ob unterdessen mehr zuteilbar ist wegen Umlagerungen...
+                if PickingProposalLine_LT."Qty. not allocated" > 0 then begin
+                    DecimalBuffer_L := GetQuantityToAllocate(SalesLine_LT);
+
+                    if DecimalBuffer_L > PickingProposalLine_LT."Qty. not allocated" then
+                        QuantityToShip_L := QuantityToShip_L + PickingProposalLine_LT."Qty. not allocated"
+                    else
+                        QuantityToShip_L := QuantityToShip_L + DecimalBuffer_L;
+                end;
+
+                SalesLineCorrQty_L := PickingProposalLine_LT."Source Quantity" - SalesLine_LT."Outstanding Quantity";
+                WhseShpmtLineCorrQty_L := WhseShpmtLine_LT."Qty. Outstanding (Base)" - PickingProposalLine_LT."Outst. Qty. in Whse. Shipment";
+
+                if SalesLineCorrQty_L > 0 then
+                    QuantityToShip_L := QuantityToShip_L - SalesLineCorrQty_L;
+
+                if WhseShpmtLineCorrQty_L > 0 then
+                    QuantityToShip_L := QuantityToShip_L - WhseShpmtLineCorrQty_L;
+
+                if QuantityToShip_L <> 0 then begin
+                    if not FindWhseShpmtHeader(WhseShpmtHeader_LT, SalesLine_LT, AllocationDocumentNo_L, FilterAllocationDocNo_P, PickingProposalLine_LT."Customer Block Reason Code") then begin
+                        InsertWhseShpmtHeader(WhseShpmtHeader_LT, SalesLine_LT, PickingProposalHeader_PT."Whs. Shipments for User");
+                        WhseShpmtHeader_LT."Allocation Document No." := PickingProposalLine_LT."Document No.";
+                        WhseShpmtHeader_LT."Customer Block Reason Code" := PickingProposalLine_LT."Customer Block Reason Code"; // BEDAV FD 26.01.17
+                        WhseShpmtHeader_LT.Modify();
+
+                        CreatedWhseShpmtHeader_PT.Init();
+                        CreatedWhseShpmtHeader_PT.TransferFields(WhseShpmtHeader_LT);
+                        CreatedWhseShpmtHeader_PT.Insert();
+                    end;
+
+                    //prüfen ob für Auftragszeile schon im konkreten WA eine Zeile existiert
+                    //wenn nein dann wie bisher
+                    if ExistShpmtLineForSalesline(WhseShpmtHeader_LT, SalesLine_LT, WhseShpmtLine_LT) then begin
+                        //erhöhe Menge in WA Zeile
+                        WhseShpmtLine_LT.Validate(Quantity, WhseShpmtLine_LT.Quantity + QuantityToShip_L);
+                        WhseShpmtLine_LT."Allocation Document No." := PickingProposalLine_LT."Document No.";
+                        WhseShpmtLine_LT.Modify();
+                    end else begin
+                        // beterna SKe 11.02.2020 .. Bereinigung BC/AL, statt:
+                        // WhseCreateSourceDoc_LC.SetOutstandingQuantity_FN(QuantityToShip_L);  //Menge setzen
+                        // WhseCreateSourceDoc_LC.FromSalesLine2ShptLine(WhseShpmtHeader_LT, SalesLine_LT);
+                        // WhseCreateSourceDoc_LC.GetWhseShpmtLine_FN(WhseShpmtLine_LT);
+                        // WhseShpmtLine_LT.SetRecFilter();
+                        // WhseShpmtLine_LT.FindSet(true, false);
+                        // create shipment line
+                        WhseCreateSourceDoc_LC.FromSalesLine2ShptLine(WhseShpmtHeader_LT, SalesLine_LT);
+                        // find created shipment line
+                        WhseShpmtLine_LT.Reset();
+                        WhseShpmtLine_LT.SetCurrentKey("No.", "Line No."); // sort by PK
+                        WhseShpmtLine_LT.SetRange("No.", WhseShpmtHeader_LT."No.");
+                        WhseShpmtLine_LT.SetRange("Source Type", Database::"Sales Line");
+                        WhseShpmtLine_LT.SetRange("Source Subtype", SalesLine_LT."Document Type");
+                        WhseShpmtLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
+                        WhseShpmtLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
+                        WhseShpmtLine_LT.LockTable();
+                        WhseShpmtLine_LT.FindLast();
+                        WhseShpmtLine_LT.Validate(Quantity, QuantityToShip_L);
+                        // .. beterna SKe 11.02.2020
+
+                        WhseShpmtLine_LT."Allocation Document No." := PickingProposalLine_LT."Document No.";
+                        WhseShpmtLine_LT.Modify();
+                    end;
+
+                    PickingProposalLine_LT."Whs. Shipment No." := WhseShpmtLine_LT."No.";
+                    PickingProposalLine_LT."Whs. Shipment Line No." := WhseShpmtLine_LT."Line No.";
+
+                    PickingProposalLine_LT."To Delete" := true;
+                    PickingProposalLine_LT.Modify();
+                end;
+
+                Index_L := Index_L + 1;
+                if Index_L mod UpdateIterations_L = 0 then
+                    Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+            until PickingProposalLine_LT.Next() = 0;
+        end;
+
+        if not FilteredByAggregation_P then begin
+            PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::Allocated;
+            PickingProposalHeader_PT.Modify();
+
+            PickingProposalLine_LT.Reset();
+            PickingProposalLine_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+            PickingProposalLine_LT.ModifyAll(Finished, true);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure MarkLinesForDeleteFromAggr(PickingProposalAggregation_PT: Record "Picking Proposal Aggregation")
+    var
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+    begin
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetRange("Document No.", PickingProposalAggregation_PT."Document No.");
+        PickingProposalLine_LT.SetRange("Location Code", PickingProposalAggregation_PT."Location Code");
+
+        case PickingProposalAggregation_PT."Aggregation Level" of
+            1:
+                PickingProposalLine_LT.SetRange("Item No.", PickingProposalAggregation_PT."Item No.");
+            2:
+                begin
+                    PickingProposalLine_LT.SetRange("Item No.", PickingProposalAggregation_PT."Item No.");
+                    PickingProposalLine_LT.SetRange("Source Type", PickingProposalAggregation_PT."Source Type");
+                    PickingProposalLine_LT.SetRange("Source Subtype", PickingProposalAggregation_PT."Source Subtype");
+                    PickingProposalLine_LT.SetRange("Source No.", PickingProposalAggregation_PT."Source No.");
+                    PickingProposalLine_LT.SetRange("Source Document", PickingProposalAggregation_PT."Source Document");
+                end;
+        end;
+
+        PickingProposalLine_LT.ModifyAll("To Delete", true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateAndDeleteLines(DocumentNo_P: Code[20])
+    var
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        PickingProposalLineTemp1_LTT: Record "Picking Proposal Line" temporary;
+        PickingProposalLineTemp2_LTT: Record "Picking Proposal Line" temporary;
+        NextLineNo_L: Integer;
+        Window_L: Dialog;
+        Count_L: Integer;
+        Index_L: Integer;
+    begin
+        NextLineNo_L := 1;
+
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetCurrentKey("Document No.", "To Delete");
+
+        PickingProposalLine_LT.SetRange("Document No.", DocumentNo_P);
+        PickingProposalLine_LT.SetRange("To Delete", true);
+        if PickingProposalLine_LT.Find('-') then begin
+            Window_L.Open('@1@@@@@@@@@@@@@@@@@@@@');
+            Count_L := PickingProposalLine_LT.Count();
+            repeat
+                PickingProposalLineTemp1_LTT.Reset();
+                PickingProposalLineTemp1_LTT.SetCurrentKey("Item No.");
+                PickingProposalLineTemp1_LTT.SetRange("Item No.", PickingProposalLine_LT."Item No.");
+                PickingProposalLineTemp1_LTT.SetRange("Location Code", PickingProposalLine_LT."Location Code");
+                if PickingProposalLineTemp1_LTT.IsEmpty() then begin
+                    PickingProposalLineTemp1_LTT.Init();
+                    PickingProposalLineTemp1_LTT."Item No." := PickingProposalLine_LT."Item No.";
+                    PickingProposalLineTemp1_LTT."Location Code" := PickingProposalLine_LT."Location Code";
+                    PickingProposalLineTemp1_LTT."Line No." := NextLineNo_L;
+                    NextLineNo_L := NextLineNo_L + 1;
+                    PickingProposalLineTemp1_LTT.Insert();
+                end;
+
+                PickingProposalLineTemp2_LTT.Reset();
+                PickingProposalLineTemp2_LTT.SetCurrentKey("Source No.");
+                PickingProposalLineTemp2_LTT.SetRange("Item No.", PickingProposalLine_LT."Item No.");
+                PickingProposalLineTemp2_LTT.SetRange("Location Code", PickingProposalLine_LT."Location Code");
+                PickingProposalLineTemp2_LTT.SetRange("Colour Code", PickingProposalLine_LT."Colour Code");
+                PickingProposalLineTemp2_LTT.SetRange("Size Run Code", PickingProposalLine_LT."Size Run Code");
+                PickingProposalLineTemp2_LTT.SetRange("Source Type", PickingProposalLine_LT."Source Type");
+                PickingProposalLineTemp2_LTT.SetRange("Source Subtype", PickingProposalLine_LT."Source Subtype");
+                PickingProposalLineTemp2_LTT.SetRange("Source No.", PickingProposalLine_LT."Source No.");
+                PickingProposalLineTemp2_LTT.SetRange("Source Document", PickingProposalLine_LT."Source Document");
+                if PickingProposalLineTemp2_LTT.IsEmpty() then begin
+
+                    PickingProposalLineTemp2_LTT.Init();
+                    PickingProposalLineTemp2_LTT."Item No." := PickingProposalLine_LT."Item No.";
+                    PickingProposalLineTemp2_LTT."Location Code" := PickingProposalLine_LT."Location Code";
+                    PickingProposalLineTemp2_LTT."Colour Code" := PickingProposalLine_LT."Colour Code";
+                    PickingProposalLineTemp2_LTT."Size Run Code" := PickingProposalLine_LT."Size Run Code";
+                    PickingProposalLineTemp2_LTT."Source Type" := PickingProposalLine_LT."Source Type";
+                    PickingProposalLineTemp2_LTT."Source Subtype" := PickingProposalLine_LT."Source Subtype";
+                    PickingProposalLineTemp2_LTT."Source No." := PickingProposalLine_LT."Source No.";
+                    PickingProposalLineTemp2_LTT."Source Document" := PickingProposalLine_LT."Source Document";
+                    PickingProposalLineTemp2_LTT."Line No." := NextLineNo_L;
+                    NextLineNo_L := NextLineNo_L + 1;
+                    PickingProposalLineTemp2_LTT.Insert();
+                end;
+
+                Index_L := Index_L + 1;
+                if Index_L mod 10 = 0 then
+                    Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+            until PickingProposalLine_LT.Next() = 0;
+        end;
+
+        PickingProposalLine_LT.Reset();
+
+        PickingProposalLine_LT.SetCurrentKey("Document No.", "To Delete");
+        PickingProposalLine_LT.SetRange("Document No.", DocumentNo_P);
+        PickingProposalLine_LT.SetRange("To Delete", true);
+
+        if not PickingProposalLine_LT.IsEmpty() then
+            PickingProposalLine_LT.DeleteAll();
+
+        PickingProposalLineTemp1_LTT.Reset();
+        if PickingProposalLineTemp1_LTT.Find('-') then
+            repeat
+                CreateAggregations(DocumentNo_P, PickingProposalLineTemp1_LTT."Item No.", PickingProposalLineTemp1_LTT."Location Code");
+            until PickingProposalLineTemp1_LTT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ReopenPickingProposal(var PickingProposalHeader_PT: Record "Picking Proposal Header"; IsCalledFromDelete_P: Boolean)
+    var
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        PickingProposalAggregation_LT: Record "Picking Proposal Aggregation";
+        PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
+        PickingProposalPreselDet_LT: Record "Picking Proposal Presel. Det.";
+        PickingProposalItemPresel_LT: Record "Picking Proposal Item Presel.";
+        ReopeningQst: Label 'Reopening %1 %2. Continue?', Comment = '%1 %2';
+    begin
+        if not IsCalledFromDelete_P then begin
+            if not Confirm(ReopeningQst, false, PickingProposalHeader_PT.TableCaption(), PickingProposalHeader_PT."No.") then
+                exit;
+
+            PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::Open;
+            PickingProposalHeader_PT.Modify();
+        end;
+
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalLine_LT.DeleteAll();
+
+        PickingProposalAggregation_LT.Reset();
+        PickingProposalAggregation_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalAggregation_LT.DeleteAll();
+
+        PickingProposalPreselection_LT.Reset();
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.DeleteAll();
+
+        PickingProposalPreselDet_LT.Reset();
+        PickingProposalPreselDet_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselDet_LT.DeleteAll();
+
+        PickingProposalItemPresel_LT.Reset();
+        PickingProposalItemPresel_LT.SetRange("Picking Proposal No.", PickingProposalHeader_PT."No.");
+        PickingProposalItemPresel_LT.DeleteAll();
+    end;
+
+    [Scope('OnPrem')]
+    procedure FinishAllocation(var PickingProposalHeader_PT: Record "Picking Proposal Header")
+    var
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+    begin
+        CreateAggregations(PickingProposalHeader_PT."No.", '', '');
+
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalLine_LT.SetRange("To Process", true);
+        if not PickingProposalLine_LT.IsEmpty() then begin
+            PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::Finished;
+            PickingProposalHeader_PT.Modify();
+        end else
+            ReopenPickingProposal(PickingProposalHeader_PT, true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure InsertWhseShpmtHeader(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; SalesLine_PT: Record "Sales Line"; AssignToUser_P: Code[20])
+    var
+        WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
+    begin
+        WhseShpmtHeader_PT.Init();
+        WhseShpmtHeader_PT."No." := '';
+
+        WhseShpmtHeader_PT."Location Code" := SalesLine_PT."Location Code";
+        WhseShpmtHeader_PT."Destination Type" := WhseShpmtHeader_PT."Destination Type"::Customer;
+        WhseShpmtHeader_PT."Destination No." := SalesLine_PT."Sell-to Customer No.";
+        WhseShpmtHeader_PT.Insert(true);
+
+        // beterna CLI 30.07.19...
+        // WhseShpmtHeader_PT.FillWhseShpmtHeaderFields_FN(WhseShpmtHeader_PT,SalesLine_PT);
+        WhseShpmtHeaderFunctions_LC.FillWhseShpmtHeaderFields_FN(WhseShpmtHeader_PT, SalesLine_PT);
+        // ...beterna CLI 30.07.19
+        if AssignToUser_P <> '' then
+            WhseShpmtHeader_PT.Validate("Assigned User ID", AssignToUser_P);
+        WhseShpmtHeader_PT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure FindWhseShpmtHeader(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; SalesLine_PT: Record "Sales Line"; AllocationDocumentNo_P: Code[20]; FilterAllocationDocNo_P: Boolean; CustomerBlockReasonCode_P: Code[10]): Boolean
+    var
+        SalesHeader_LT: Record "Sales Header";
+    begin
+        // BEDAV FD 26.01.17 Neuer Parameter CustomerBlockReasonCode_P
+        SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
+
+        WhseShpmtHeader_PT.Reset();
+        WhseShpmtHeader_PT.SetRange("Location Code", SalesLine_PT."Location Code");
+        WhseShpmtHeader_PT.SetRange("Shipping Agent Code", SalesHeader_LT."Shipping Agent Code");
+        WhseShpmtHeader_PT.SetRange("Shipping Agent Service Code", SalesHeader_LT."Shipping Agent Service Code");
+
+        //BEDAV LT 17.04.15...
+        //WhseShpmtHeader_PT.SetRange("Shipment Date",SalesLine_PT."Shipment Date");
+        if SalesLine_PT."Shipment Date" > WorkDate() then
+            WhseShpmtHeader_PT.SetRange("Shipment Date", SalesLine_PT."Shipment Date")
+        else
+            WhseShpmtHeader_PT.SetFilter("Shipment Date", '<=%1', WorkDate());
+        //...BEDAV LT 17.04.15
+
+        WhseShpmtHeader_PT.SetRange("Source Type", Database::"Sales Line");
+        WhseShpmtHeader_PT.SetRange("Source Subtype", SalesLine_PT."Document Type");
+        WhseShpmtHeader_PT.SetRange("Source Document", WhseShpmtHeader_PT."Source Document"::"Sales Order");
+        WhseShpmtHeader_PT.SetRange(Status, WhseShpmtHeader_PT.Status::Open);
+        WhseShpmtHeader_PT.SetRange("Currency Code", SalesHeader_LT."Currency Code");
+        WhseShpmtHeader_PT.SetRange("Shipment Method Code", SalesHeader_LT."Shipment Method Code");
+        // BEDAV USC 19.06.14..
+        WhseShpmtHeader_PT.SetRange("Destination Type", WhseShpmtHeader_PT."Destination Type"::Customer);
+        WhseShpmtHeader_PT.SetRange("Destination No.", SalesLine_PT."Sell-to Customer No.");
+        // ..BEDAV USC 19.06.14
+
+        // BEDAV FL 12.05.14...
+        WhseShpmtHeader_PT.SetRange("Ship-to Name", SalesHeader_LT."Ship-to Name");
+        WhseShpmtHeader_PT.SetRange("Ship-to Name 2", SalesHeader_LT."Ship-to Name 2");
+        WhseShpmtHeader_PT.SetRange("Ship-to Address", SalesHeader_LT."Ship-to Address");
+        WhseShpmtHeader_PT.SetRange("Ship-to Address 2", SalesHeader_LT."Ship-to Address 2");
+        WhseShpmtHeader_PT.SetRange("Ship-to City", SalesHeader_LT."Ship-to City");
+        WhseShpmtHeader_PT.SetRange("Ship-to Contact", SalesHeader_LT."Ship-to Contact");
+        WhseShpmtHeader_PT.SetRange("Ship-to Post Code", SalesHeader_LT."Ship-to Post Code");
+        WhseShpmtHeader_PT.SetRange("Ship-to County", SalesHeader_LT."Ship-to County");
+        WhseShpmtHeader_PT.SetRange("Ship-to Country/Region Code", SalesHeader_LT."Ship-to Country/Region Code");
+        // ...BEDAV FL 12.05.14
+
+        if FilterAllocationDocNo_P then
+            WhseShpmtHeader_PT.SetRange("Allocation Document No.", AllocationDocumentNo_P);
+
+        //bei Vorauskasse immer nur EIN Auftrag je Warenausgang
+        if (SalesHeader_LT."Prepayment %" <> 0) then
+            WhseShpmtHeader_PT.SetRange("Source No.", SalesLine_PT."Document No.");
+
+        //BEDAV LT 27.04.15...
+        if SalesHeader_LT."Per Order one Whs.Shipment" then begin
+            WhseShpmtHeader_PT.SetRange("Per Order one Whs.Shipment", true);
+            WhseShpmtHeader_PT.SetRange("Source No.", SalesLine_PT."Document No.");
+        end else
+            WhseShpmtHeader_PT.SetRange("Per Order one Whs.Shipment", false);
+        //...BEDAV LT 27.04.15
+
+        //BEDAV SF 15.03.16...
+        WhseShpmtHeader_PT.SetRange("Prepayment Invoice Posted", false); //wenn Vorauszahlungsrechnung erstellt/gebucht, nicht mehr anfügen
+        //...BEDAV SF 15.03.16
+
+        // BEDAV FD 26.01.17...
+        WhseShpmtHeader_PT.SetRange("Customer Block Reason Code", CustomerBlockReasonCode_P);
+        // ...BEDAV FD 26.01.17
+
+        exit(WhseShpmtHeader_PT.FindFirst());
+    end;
+
+    [Scope('OnPrem')]
+    procedure FinishPickingProposal(var PickingProposalHeader_PT: Record "Picking Proposal Header"; AskConfirm_P: Boolean)
+    var
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        FinishingQst: Label 'Finishing %1 %2. Continue?', Comment = '%1 %2';
+    begin
+        if AskConfirm_P then
+            if not Confirm(FinishingQst, false, PickingProposalHeader_PT.TableCaption(), PickingProposalHeader_PT."No.") then
+                exit;
+
+        PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::Finished;
+        PickingProposalHeader_PT.Modify();
+
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalLine_LT.ModifyAll(Finished, true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure ExistShpmtLineForSalesline(WarehouseShipmentHeader_LPT: Record "Warehouse Shipment Header"; SalesLine_LPT: Record "Sales Line"; var WarehouseShipmentLine_RPT: Record "Warehouse Shipment Line"): Boolean
+    begin
+        WarehouseShipmentLine_RPT.SetRange("No.", WarehouseShipmentHeader_LPT."No.");
+        WarehouseShipmentLine_RPT.SetRange("Source Type", Database::"Sales Line");
+        WarehouseShipmentLine_RPT.SetRange("Source Subtype", SalesLine_LPT."Document Type");
+        WarehouseShipmentLine_RPT.SetRange("Source No.", SalesLine_LPT."Document No.");
+        WarehouseShipmentLine_RPT.SetRange("Source Line No.", SalesLine_LPT."Line No.");
+
+        WarehouseShipmentLine_RPT.SetRange("Item No.", SalesLine_LPT."No.");
+        WarehouseShipmentLine_RPT.SetRange("Variant Code", SalesLine_LPT."Variant Code");
+        exit(WarehouseShipmentLine_RPT.FindFirst());
+    end;
+
+    [Scope('OnPrem')]
+    procedure Preselection(var PickingProposalPresFilter_PT: Record "Picking Proposal Pres. Filter"; var PickingProposalHeader_PT: Record "Picking Proposal Header"; CalledFromSingleOrder_P: Boolean; OrdersWithItemNo_P: Code[200]; OrdersWithItemNo2_P: Code[200]; OrdersItemCat_P: Code[200])
+    var
+        PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
+        PickingProposalPresOrder_LT: Record "Picking Proposal Preselection";
+        TempPickingPropQtyBuffer_LTT: Record "Picking Prop. Qty. Buffer" temporary;
+        PickProposalItemPreselect_LT: Record "Picking Proposal Item Presel.";
+        SalesLine_LT: Record "Sales Line";
+        PickingProposal_LQ: Query "Picking Proposal";
+        Dialog_L: Dialog;
+        NextLineNo_L: Integer;
+        ExistsSourceNoInPickingProp_L: Boolean;
+        CancelledErr: Label 'Cancelled.';
+        OrderNoIsEmptyErr: Label 'Order no. is empty.';
+        CalculateValuesLbl: Label 'Calculate Values...';
+        FilterIsEmptyErr: Label 'Filter %1 is empty.', Comment = '%1';
+    begin
+        PickingProposalHeader_PT.TestField("No.");
+        PickingProposalHeader_PT.TestField(Status, PickingProposalHeader_PT.Status::Open);
+
+        TempPickingPropQtyBuffer_LTT.Reset();
+        TempPickingPropQtyBuffer_LTT.DeleteAll();
+
+        Dialog_L.Open(CalculateValuesLbl);
+        if CalledFromSingleOrder_P then begin
+            if PickingProposalPresFilter_PT.GetFilter("Sales Document No.") = '' then
+                Error(OrderNoIsEmptyErr);
+        end else
+            if PickingProposalPresFilter_PT.GetFilter("Shipment Date") = '' then
+                Error(FilterIsEmptyErr, PickingProposalPresFilter_PT.FieldCaption("Shipment Date"));
+
+        PickProposalItemPreselect_LT.Reset();
+        PickProposalItemPreselect_LT.SetRange("Picking Proposal No.", PickingProposalHeader_PT."No.");
+        if not PickProposalItemPreselect_LT.FindSet(false, false) then begin
+            //ohne Artikelmengenvorauswahl
+            Clear(PickingProposal_LQ);
+            PickingProposal_LQ.SetFilter(Filter_ItemNo, PickingProposalPresFilter_PT.GetFilter("Item No."));
+            PickingProposal_LQ.SetFilter(Filter_ItemNo_2, PickingProposalPresFilter_PT.GetFilter("Item No. 2"));
+            PickingProposal_LQ.SetFilter(Filter_Colour, PickingProposalPresFilter_PT.GetFilter(Colour));
+            PickingProposal_LQ.SetFilter(Filter_SizeRun, PickingProposalPresFilter_PT.GetFilter("Size Run"));
+            PickingProposal_LQ.SetFilter(Filter_Size, PickingProposalPresFilter_PT.GetFilter(Size));
+            PickingProposal_LQ.SetFilter(Filter_Location_Code, PickingProposalPresFilter_PT.GetFilter("Location Code"));
+            PickingProposal_LQ.SetFilter(Filter_Shipment_Date, PickingProposalPresFilter_PT.GetFilter("Shipment Date"));
+            PickingProposal_LQ.SetFilter(Filter_DocumentNo, PickingProposalPresFilter_PT.GetFilter("Sales Document No."));
+            PickingProposal_LQ.SetFilter(Filter_Sell_to_Customer_No, PickingProposalPresFilter_PT.GetFilter("Sell-to Customer No."));
+            PickingProposal_LQ.SetFilter(Filter_Ship_to_Country_Region, PickingProposalPresFilter_PT.GetFilter("Ship-to Country/Region Code"));
+            PickingProposal_LQ.SetFilter(Filter_Order_Season, PickingProposalPresFilter_PT.GetFilter("Order Season"));
+            PickingProposal_LQ.SetFilter(Filter_Order_Type_variable, PickingProposalPresFilter_PT.GetFilter("Order Type (variable)"));
+            PickingProposal_LQ.SetFilter(Filter_Status, '%1|%2', PickingProposal_LQ.Filter_Status::Released, PickingProposal_LQ.Filter_Status::"Pending Prepayment");
+            PickingProposal_LQ.SetFilter(Filter_Shipment_Method_Code, PickingProposalPresFilter_PT.GetFilter("Shipment Method Code"));
+            PickingProposal_LQ.SetFilter(Filter_Shipping_Agent_Code, PickingProposalPresFilter_PT.GetFilter("Shipping Agent Code"));
+            PickingProposal_LQ.SetFilter(Filter_Currency_Code, PickingProposalPresFilter_PT.GetFilter("Currency Code"));
+            // beterna MTH 26.09.18 ...
+            PickingProposal_LQ.SetFilter(Filter_Customer_Group, PickingProposalPresFilter_PT.GetFilter("Customer Group"));
+            PickingProposal_LQ.SetFilter(Filter_Priority, PickingProposalPresFilter_PT.GetFilter(Priority));
+            PickingProposal_LQ.SetFilter(Filter_Salesperson_Code, PickingProposalPresFilter_PT.GetFilter("Salesperson Code"));
+            // ... beterna MTH 26.09.18
+            PickingProposal_LQ.Open();
+            while PickingProposal_LQ.Read() do begin
+                SalesLine_LT.Get(PickingProposal_LQ.Document_Type, PickingProposal_LQ.Document_No, PickingProposal_LQ.Line_No);
+                ExistsSourceNoInPickingProp_L := ExistsSourceNoInPickingProposal(SalesLine_LT."Document No.", SalesLine_LT."Line No.");//BEDAV SF 17.11.16
+                SalesLine_LT.CalcFields("Outst. Qty. in Whs. (Base)");
+                if (SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."Outst. Qty. in Whs. (Base)" > 0) and (not ExistsSourceNoInPickingProp_L) then begin //BEDAV SF 17.11.16 + ExistsSourceNoInPickingProp_L
+                    NextLineNo_L := NextLineNo_L + 1;
+                    CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, TempPickingPropQtyBuffer_LTT);
+                end;
+
+            end;
+            PickingProposal_LQ.Close();
+        end else
+            //Zuteilung nur der Artikel zuvor eingetragen wurden
+            repeat
+                Clear(PickingProposal_LQ);
+                PickingProposal_LQ.SetFilter(Filter_ItemNo, PickProposalItemPreselect_LT."Item No.");
+                PickingProposal_LQ.SetFilter(Filter_ItemNo_2, PickProposalItemPreselect_LT."Item No. 2");
+                PickingProposal_LQ.SetFilter(Filter_Colour, PickProposalItemPreselect_LT."Colour Code");
+                PickingProposal_LQ.SetFilter(Filter_SizeRun, PickProposalItemPreselect_LT."Size Run");
+                PickingProposal_LQ.SetFilter(Filter_Size, PickProposalItemPreselect_LT.Size);
+                PickingProposal_LQ.SetFilter(Filter_Location_Code, PickProposalItemPreselect_LT."Location Code");
+
+                PickingProposal_LQ.SetFilter(Filter_Shipment_Date, PickingProposalPresFilter_PT.GetFilter("Shipment Date"));
+                PickingProposal_LQ.SetFilter(Filter_DocumentNo, PickingProposalPresFilter_PT.GetFilter("Sales Document No."));
+                PickingProposal_LQ.SetFilter(Filter_Sell_to_Customer_No, PickingProposalPresFilter_PT.GetFilter("Sell-to Customer No."));
+                PickingProposal_LQ.SetFilter(Filter_Ship_to_Country_Region, PickingProposalPresFilter_PT.GetFilter("Ship-to Country/Region Code"));
+                PickingProposal_LQ.SetFilter(Filter_Order_Season, PickingProposalPresFilter_PT.GetFilter("Order Season"));
+                PickingProposal_LQ.SetFilter(Filter_Order_Type_variable, PickingProposalPresFilter_PT.GetFilter("Order Type (variable)"));
+                PickingProposal_LQ.SetFilter(Filter_Status, '%1|%2', PickingProposal_LQ.Filter_Status::Released, PickingProposal_LQ.Filter_Status::"Pending Prepayment");
+                PickingProposal_LQ.SetFilter(Filter_Shipment_Method_Code, PickingProposalPresFilter_PT.GetFilter("Shipment Method Code"));
+                PickingProposal_LQ.SetFilter(Filter_Shipping_Agent_Code, PickingProposalPresFilter_PT.GetFilter("Shipping Agent Code"));
+                PickingProposal_LQ.SetFilter(Filter_Currency_Code, PickingProposalPresFilter_PT.GetFilter("Currency Code"));
+                // beterna MTH 26.09.18 ...
+                PickingProposal_LQ.SetFilter(Filter_Customer_Group, PickingProposalPresFilter_PT.GetFilter("Customer Group"));
+                PickingProposal_LQ.SetFilter(Filter_Priority, PickingProposalPresFilter_PT.GetFilter(Priority));
+                PickingProposal_LQ.SetFilter(Filter_Salesperson_Code, PickingProposalPresFilter_PT.GetFilter("Salesperson Code"));
+                // ... beterna MTH 26.09.18
+                PickingProposal_LQ.Open();
+                while PickingProposal_LQ.Read() do begin
+                    SalesLine_LT.Get(PickingProposal_LQ.Document_Type, PickingProposal_LQ.Document_No, PickingProposal_LQ.Line_No);
+                    SalesLine_LT.CalcFields("Outst. Qty. in Whs. (Base)");
+                    if SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."Outst. Qty. in Whs. (Base)" > 0 then begin
+                        NextLineNo_L := NextLineNo_L + 1;
+                        CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, TempPickingPropQtyBuffer_LTT);
+                    end;
+
+                end;
+                PickingProposal_LQ.Close();
+            until PickProposalItemPreselect_LT.Next() = 0;
+
+        PickingProposalHeader_PT."Selected Filter" := CopyStr(PickingProposal_LQ.GetFilters(), 1, MaxStrLen(PickingProposalHeader_PT."Selected Filter"));
+        PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::"Preselection created";
+        PickingProposalHeader_PT.Modify();
+
+        case PickingProposalHeader_PT."Allocation sequence" of
+            PickingProposalHeader_PT."Allocation sequence"::"Customer and Order sorted by Max Shipment Amount":
+                CreatePreselectionCustOrder(PickingProposalHeader_PT);
+            PickingProposalHeader_PT."Allocation sequence"::"Order sorted by Priority and Order Date":
+                CreatePreselectionOrder(PickingProposalHeader_PT);
+            else
+                Error(CancelledErr);
+        end;
+
+
+        //Filter Sendungswert
+        if PickingProposalHeader_PT."Max. Outst. Amount Filter" <> 0 then
+            case PickingProposalHeader_PT."Allocation sequence" of
+                PickingProposalHeader_PT."Allocation sequence"::"Customer and Order sorted by Max Shipment Amount":
+                    begin
+                        PickingProposalPreselection_LT.Reset();
+                        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+                        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::Customer);
+                        PickingProposalPreselection_LT.SetFilter("Outstanding Amount (LCY)", '%1..',
+                                                                  PickingProposalHeader_PT."Max. Outst. Amount Filter");
+                        if PickingProposalPreselection_LT.Find('-') then
+                            repeat
+                                PickingProposalPresOrder_LT.Reset();
+                                PickingProposalPresOrder_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+                                PickingProposalPresOrder_LT.SetRange("Line Type", PickingProposalPresOrder_LT."Line Type"::"Sales Order");
+                                PickingProposalPresOrder_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_LT."Sell-to Customer No.");
+                                PickingProposalPresOrder_LT.SetRange("Ship-to Code", PickingProposalPreselection_LT."Ship-to Code");
+                                PickingProposalPresOrder_LT.DeleteAll(true);
+
+                                PickingProposalPreselection_LT.Delete(true);
+                            until PickingProposalPreselection_LT.Next() = 0;
+
+                        //Leerzeilen löschen
+                        PickingProposalPreselection_LT.Reset();
+                        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+                        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::Customer);
+                        if PickingProposalPreselection_LT.FindFirst() then begin
+                            PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Empty Line");
+                            PickingProposalPreselection_LT.SetFilter("Line No.", '..%1', PickingProposalPreselection_LT."Line No.");
+                            PickingProposalPreselection_LT.DeleteAll();
+                        end;
+                    end;
+
+                PickingProposalHeader_PT."Allocation sequence"::"Order sorted by Priority and Order Date":
+                    begin
+                        PickingProposalPreselection_LT.Reset();
+                        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+                        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+                        PickingProposalPreselection_LT.SetFilter("Outstanding Amount (LCY)", '%1..',
+                                                                  PickingProposalHeader_PT."Max. Outst. Amount Filter");
+                        PickingProposalPreselection_LT.DeleteAll(true);
+                    end;
+            end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePreselectionDetail(PickingProposalHeader_PT: Record "Picking Proposal Header"; var SalesLine_PT: Record "Sales Line"; NextLineNo_P: Integer; var PickingPropQtyBuffer_PTT: Record "Picking Prop. Qty. Buffer")
+    var
+        PickingProposalPreselDet_LT: Record "Picking Proposal Presel. Det.";
+        SalesHeader_LT: Record "Sales Header";
+        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
+        Customer_LT: Record Customer;
+        DecimalBuffer_L: Decimal;
+        PrepaymentAmountLCY_L: Decimal;
+        LineAlreadyExistingErr: Label 'Line already existing';
+    begin
+        PickingProposalPreselDet_LT.Reset();
+        PickingProposalPreselDet_LT.SetCurrentKey("Source No.", "Source Line No.", "Source Type", "Source Subtype");
+        PickingProposalPreselDet_LT.SetRange("Source No.", SalesLine_PT."Document No.");
+        PickingProposalPreselDet_LT.SetRange("Source Line No.", SalesLine_PT."Line No.");
+        PickingProposalPreselDet_LT.SetRange("Source Type", Database::"Sales Line");
+        PickingProposalPreselDet_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
+        PickingProposalPreselDet_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        if not PickingProposalPreselDet_LT.FindFirst() then begin
+            PickingProposalPreselDet_LT.Init();
+            PickingProposalPreselDet_LT."Document No." := PickingProposalHeader_PT."No.";
+            PickingProposalPreselDet_LT."Line No." := NextLineNo_P;
+            PickingProposalPreselDet_LT."Source Type" := Database::"Sales Line";
+            PickingProposalPreselDet_LT."Source Subtype" := SalesLine_PT."Document Type";
+            PickingProposalPreselDet_LT."Source No." := SalesLine_PT."Document No.";
+            PickingProposalPreselDet_LT."Source Line No." := SalesLine_PT."Line No.";
+            PickingProposalPreselDet_LT."Source Document" := PickingProposalPreselDet_LT."Source Document"::"Sales Order";
+            PickingProposalPreselDet_LT."Ship-to Code" := SalesLine_PT."Ship-to Code";
+            PickingProposalPreselDet_LT.Insert(true);
+        end else
+            Error(LineAlreadyExistingErr);
+
+        PickingProposalPreselDet_LT."Item No." := SalesLine_PT."No.";
+        PickingProposalPreselDet_LT."Variant Code" := SalesLine_PT."Variant Code";
+        PickingProposalPreselDet_LT.Description := SalesLine_PT.Description;
+        PickingProposalPreselDet_LT."EAN-Code" := SalesLine_PT."EAN-Code";
+        PickingProposalPreselDet_LT."Location Code" := SalesLine_PT."Location Code";
+        PickingProposalPreselDet_LT.Colour := SalesLine_PT.Colour;
+        PickingProposalPreselDet_LT."Size Run" := SalesLine_PT."Size Run";
+        PickingProposalPreselDet_LT.Size := SalesLine_PT.Size;
+        PickingProposalPreselDet_LT."Sell-to Customer No." := SalesLine_PT."Sell-to Customer No.";
+
+        PickingProposalPreselDet_LT."Outstanding Quantity" := SalesLine_PT."Outstanding Qty. (Base)" -
+                                                              SalesLine_PT."Outst. Qty. in Whs. (Base)";
+
+        PrepaymentAmountLCY_L := 0;
+        if SalesLine_PT."Prepmt. Line Amount" <> 0 then
+            if SalesLine_PT."Currency Code" <> '' then begin
+                SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
+                PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
+                                                                                     SalesLine_PT."Currency Code",
+                                                                                     SalesLine_PT."Prepmt. Line Amount",
+                                                                                     SalesHeader_LT."Currency Factor");
+            end else
+                PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
+
+        //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
+        //DecimalBuffer_L := Round((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
+        DecimalBuffer_L := Round(SalesLine_PT."Amount (LCY)" / SalesLine_PT.Quantity);
+        //...BEDAV LT 17.03.16
+
+        PickingProposalPreselDet_LT."Outstanding Amount (LCY)" := DecimalBuffer_L * PickingProposalPreselDet_LT."Outstanding Quantity";
+
+        //theoret. Lieferwert bestimmen
+        if not PickingPropQtyBuffer_PTT.Get(SalesLine_PT."Location Code",
+                                            SalesLine_PT."No.",
+                                            SalesLine_PT."Variant Code")
+        then begin
+            PickingPropQtyBuffer_PTT.Init();
+            PickingPropQtyBuffer_PTT."Location Code" := SalesLine_PT."Location Code";
+            PickingPropQtyBuffer_PTT."Item No." := SalesLine_PT."No.";
+            PickingPropQtyBuffer_PTT."Variant Code" := SalesLine_PT."Variant Code";
+            PickingPropQtyBuffer_PTT.Quantity :=
+                                      GetMaxQuantityToAllocate(SalesLine_PT."Location Code", SalesLine_PT."No.", SalesLine_PT."Variant Code");
+            PickingPropQtyBuffer_PTT.Insert();
+        end;
+
+        if PickingProposalPreselDet_LT."Outstanding Quantity" > PickingPropQtyBuffer_PTT.Quantity then
+            PickingProposalPreselDet_LT."Shipment Quantity" := PickingPropQtyBuffer_PTT.Quantity
+        else
+            PickingProposalPreselDet_LT."Shipment Quantity" := PickingProposalPreselDet_LT."Outstanding Quantity";
+
+        PickingProposalPreselDet_LT."Shipment Amount (LCY)" := PickingProposalPreselDet_LT."Shipment Quantity" * DecimalBuffer_L;
+
+        // beterna MTH 26.09.18...
+        Customer_LT.Get(SalesLine_PT."Sell-to Customer No.");
+        PickingProposalPreselDet_LT."Customer Group" := Customer_LT."Customer Group";
+        // ...beterna MTH 26.09.18
+
+        PickingProposalPreselDet_LT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePreselectionCustOrder(PickingProposalHeader_PT: Record "Picking Proposal Header")
+    var
+        PickingProposalPreselDet_LT: Record "Picking Proposal Presel. Det.";
+        PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
+        PickingProposalPres2_LT: Record "Picking Proposal Preselection";
+        PickingProposalPres_LTT: Record "Picking Proposal Preselection" temporary;
+        SalesHeader_LT: Record "Sales Header";
+        ShippingAgent_LT: Record "Shipping Agent";
+        NextLineNo_L: Integer;
+        Dialog_L: Dialog;
+        Index_L: Integer;
+        Count_L: Integer;
+        SalesOrderLbl: Label 'Sales Order  ';
+        HorizontalRuleTxt: Label '------------------------';
+        ConsolidationByOrderLbl: Label 'Verdichtung nach Auftrag @1@@@@@@@@@@@@@@@@';
+        ConsolidationByCustomerLbl: Label 'Verdichtung nach Debitor @1@@@@@@@@@@@@@@@@';
+        SortDeliveryValueLbl: Label 'Sortierung Lieferwert @1@@@@@@@@@@@@@@@@';
+    begin
+        //Aggregation für Zeilenart Auftrag/Lief.An Code
+        PickingProposalPreselDet_LT.Reset();
+        PickingProposalPreselDet_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        if PickingProposalPreselDet_LT.Find('-') then begin
+            Dialog_L.Open(ConsolidationByOrderLbl);
+            Count_L := PickingProposalPreselDet_LT.Count();
+            Index_L := 0;
+            repeat
+                Index_L := Index_L + 1;
+                if (Index_L / 10) = Round(Index_L / 10, 1) then
+                    Dialog_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+
+                PickingProposalPreselection_LT.Reset();
+                PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+                PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+                PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselDet_LT."Source No.");
+                PickingProposalPreselection_LT.SetRange("Ship-to Code", PickingProposalPreselDet_LT."Ship-to Code");
+                if not PickingProposalPreselection_LT.FindFirst() then begin
+                    NextLineNo_L := NextLineNo_L + 10000;
+                    SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, PickingProposalPreselDet_LT."Source No.");
+                    PickingProposalPreselection_LT.Init();
+                    PickingProposalPreselection_LT."Document No." := PickingProposalHeader_PT."No.";
+                    PickingProposalPreselection_LT."Line No." := NextLineNo_L;
+                    PickingProposalPreselection_LT."Line Type" := PickingProposalPreselection_LT."Line Type"::"Sales Order";
+                    PickingProposalPreselection_LT."No." := PickingProposalPreselDet_LT."Source No.";
+                    PickingProposalPreselection_LT."Ship-to Code" := PickingProposalPreselDet_LT."Ship-to Code";
+                    PickingProposalPreselection_LT.Description := '  ' + SalesOrderLbl + PickingProposalPreselDet_LT."Source No.";
+                    PickingProposalPreselection_LT.Priority := SalesHeader_LT.Priority;
+                    PickingProposalPreselection_LT."Order Date" := SalesHeader_LT."Order Date";
+                    PickingProposalPreselection_LT."Shipment Date" := SalesHeader_LT."Shipment Date";
+                    PickingProposalPreselection_LT."Sell-to Customer No." := PickingProposalPreselDet_LT."Sell-to Customer No.";
+                    PickingProposalPreselection_LT."Customer Group" := PickingProposalPreselDet_LT."Customer Group";    // beterna MTH 26.09.18
+                    case SalesHeader_LT."Shipping Advice" of
+                        SalesHeader_LT."Shipping Advice"::Partial:
+                            PickingProposalPreselection_LT."Shipping Advice" := PickingProposalPreselection_LT."Shipping Advice"::Partial;
+                        SalesHeader_LT."Shipping Advice"::Complete:
+                            PickingProposalPreselection_LT."Shipping Advice" := PickingProposalPreselection_LT."Shipping Advice"::Complete;
+                    end;
+                    PickingProposalPreselection_LT."Shipping Agent" := SalesHeader_LT."Shipping Agent Code";
+                    if ShippingAgent_LT.Get(PickingProposalPreselection_LT."Shipping Agent") then
+                        PickingProposalPreselection_LT."Shipping Agent Name" := ShippingAgent_LT.Name;
+                    PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."Customer Block Reason Code"); // BEDAV FD 26.01.17
+
+                    PickingProposalPreselection_LT.Insert(true);
+                end;
+
+                PickingProposalPreselection_LT."Outstanding Amount (LCY)" := PickingProposalPreselection_LT."Outstanding Amount (LCY)" +
+                                                                             PickingProposalPreselDet_LT."Outstanding Amount (LCY)";
+
+                PickingProposalPreselection_LT."Outstanding Quantity" := PickingProposalPreselection_LT."Outstanding Quantity" +
+                                                                         PickingProposalPreselDet_LT."Outstanding Quantity";
+
+                PickingProposalPreselection_LT."Max. Shipment Amount (LCY)" := PickingProposalPreselection_LT."Max. Shipment Amount (LCY)" +
+                                                                          PickingProposalPreselDet_LT."Shipment Amount (LCY)";
+
+                PickingProposalPreselection_LT."Max. Shipment Quantity" := PickingProposalPreselection_LT."Max. Shipment Quantity" +
+                                                                      PickingProposalPreselDet_LT."Shipment Quantity";
+
+                PickingProposalPreselection_LT.Modify();
+            until PickingProposalPreselDet_LT.Next() = 0;
+            Dialog_L.Close();
+        end;
+
+        //Zeilen mit Lieferwert 0 löschen
+        PickingProposalPreselection_LT.Reset();
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+        PickingProposalPreselection_LT.SetRange("Max. Shipment Quantity", 0);
+        if PickingProposalPreselection_LT.FindSet(true, false) then
+            repeat
+                PickingProposalPreselection_LT.Delete(true);
+            until PickingProposalPreselection_LT.Next() = 0;
+
+        //Aggregationen für Zeilenart Debitor/Lief.An Code
+        PickingProposalPreselection_LT.Reset();
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+        if PickingProposalPreselection_LT.Find('-') then begin
+            Dialog_L.Open(ConsolidationByCustomerLbl);
+            Count_L := PickingProposalPreselection_LT.Count();
+            Index_L := 0;
+            repeat
+                Index_L := Index_L + 1;
+                if (Index_L / 5) = Round(Index_L / 5, 1) then
+                    Dialog_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+
+                PickingProposalPres2_LT.Reset();
+                PickingProposalPres2_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+                PickingProposalPres2_LT.SetRange("Line Type", PickingProposalPres2_LT."Line Type"::Customer);
+                PickingProposalPres2_LT.SetRange("No.", PickingProposalPreselection_LT."Sell-to Customer No.");
+                PickingProposalPres2_LT.SetRange("Ship-to Code", PickingProposalPreselection_LT."Ship-to Code");
+                if not PickingProposalPres2_LT.FindFirst() then begin
+                    SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, PickingProposalPreselection_LT."No.");
+                    NextLineNo_L := NextLineNo_L + 10000;
+                    PickingProposalPres2_LT.Init();
+                    PickingProposalPres2_LT."Document No." := PickingProposalHeader_PT."No.";
+                    PickingProposalPres2_LT."Line No." := NextLineNo_L;
+                    PickingProposalPres2_LT."Line Type" := PickingProposalPres2_LT."Line Type"::Customer;
+                    PickingProposalPres2_LT."No." := PickingProposalPreselection_LT."Sell-to Customer No.";
+                    PickingProposalPres2_LT."Ship-to Code" := PickingProposalPreselection_LT."Ship-to Code";
+                    PickingProposalPres2_LT.Description := SalesHeader_LT."Ship-to Name" + '; ' +
+                                                           SalesHeader_LT."Ship-to Address" + '; ' +
+                                                           SalesHeader_LT."Ship-to Post Code" + '; ' +
+                                                           SalesHeader_LT."Ship-to City" + ';' +
+                                                           SalesHeader_LT."Ship-to Country/Region Code";
+                    PickingProposalPres2_LT."Sell-to Customer No." := PickingProposalPreselection_LT."Sell-to Customer No.";
+                    PickingProposalPres2_LT.Insert(true);
+                end;
+
+                PickingProposalPres2_LT."Outstanding Amount (LCY)" := PickingProposalPres2_LT."Outstanding Amount (LCY)" +
+                                                                      PickingProposalPreselection_LT."Outstanding Amount (LCY)";
+                PickingProposalPres2_LT."Outstanding Quantity" := PickingProposalPres2_LT."Outstanding Quantity" +
+                                                                  PickingProposalPreselection_LT."Outstanding Quantity";
+
+                PickingProposalPres2_LT."Max. Shipment Amount (LCY)" := PickingProposalPres2_LT."Max. Shipment Amount (LCY)" +
+                                                                   PickingProposalPreselection_LT."Max. Shipment Amount (LCY)";
+
+                PickingProposalPres2_LT."Max. Shipment Quantity" := PickingProposalPres2_LT."Max. Shipment Quantity" +
+                                                               PickingProposalPreselection_LT."Max. Shipment Quantity";
+
+                PickingProposalPres2_LT.Modify();
+            until PickingProposalPreselection_LT.Next() = 0;
+            Dialog_L.Close();
+        end;
+
+        //Sortierung Debitor mit höchsten Auftragswert/Lieferwert zuerst u. untergeordnet zugehörige Aufträge
+        NextLineNo_L := 0;
+        PickingProposalPreselection_LT.Reset();
+
+        if PickingProposalHeader_PT."Allocation sequence" =
+            PickingProposalHeader_PT."Allocation sequence"::"Customer and Order sorted by Max Shipment Amount"
+        then
+            PickingProposalPreselection_LT.SetCurrentKey("Document No.", "Outstanding Amount (LCY)");
+
+        // beterna CLI 07.05.2020 #1363...
+        // IF PickingProposalHeader_PT."Allocation sequence" =
+        // PickingProposalHeader_PT."Allocation sequence"::"2"
+        // THEN
+        //  PickingProposalPreselection_LT.SetCurrentKey("Document No.","Max. Shipment Amount (LCY)");
+        // ...beterna CLI 07.05.2020
+
+        PickingProposalPreselection_LT.Ascending(false);
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::Customer);
+        if PickingProposalPreselection_LT.Find('-') then begin
+            Dialog_L.Open(SortDeliveryValueLbl);
+            Count_L := PickingProposalPreselection_LT.Count();
+            Index_L := 0;
+
+            repeat
+                Index_L := Index_L + 1;
+                if (Index_L / 10) = Round(Index_L / 10, 1) then
+                    Dialog_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+
+                NextLineNo_L := NextLineNo_L + 10000;
+                PickingProposalPres_LTT.Init();
+                PickingProposalPres_LTT.TransferFields(PickingProposalPreselection_LT);
+                PickingProposalPres_LTT."Line No." := NextLineNo_L;
+                PickingProposalPres_LTT.Insert();
+
+                //Aufträge für Kunden/Lief.An Code
+                PickingProposalPres2_LT.Reset();
+                PickingProposalPres2_LT.SetCurrentKey("Document No.", "Outstanding Amount (LCY)");
+                PickingProposalPres2_LT.Ascending(false);
+                PickingProposalPres2_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+                PickingProposalPres2_LT.SetRange("Line Type", PickingProposalPres2_LT."Line Type"::"Sales Order");
+                PickingProposalPres2_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_LT."Sell-to Customer No.");
+                PickingProposalPres2_LT.SetRange("Ship-to Code", PickingProposalPreselection_LT."Ship-to Code");
+                PickingProposalPres2_LT.Find('-');
+                repeat
+                    NextLineNo_L := NextLineNo_L + 10000;
+                    PickingProposalPres_LTT.Init();
+                    PickingProposalPres_LTT.TransferFields(PickingProposalPres2_LT);
+                    PickingProposalPres_LTT."Line No." := NextLineNo_L;
+                    PickingProposalPres_LTT.Insert();
+                until PickingProposalPres2_LT.Next() = 0;
+
+                NextLineNo_L := NextLineNo_L + 10000;
+                PickingProposalPres_LTT.Init();
+                PickingProposalPres_LTT."Document No." := PickingProposalHeader_PT."No.";
+                PickingProposalPres_LTT."Line No." := NextLineNo_L;
+                PickingProposalPres_LTT."Line Type" := PickingProposalPres_LTT."Line Type"::"Empty Line";
+                PickingProposalPres_LTT.Description := HorizontalRuleTxt;
+                PickingProposalPres_LTT.Insert();
+            until PickingProposalPreselection_LT.Next() = 0;
+            Dialog_L.Close();
+        end;
+
+        //Vorauswahl löschen u. temp. Tab. zurückschreiben
+        PickingProposalPreselection_LT.Reset();
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.DeleteAll();
+
+        PickingProposalPres_LTT.Reset();
+        if PickingProposalPres_LTT.Find('-') then
+            repeat
+                PickingProposalPreselection_LT.Init();
+                PickingProposalPreselection_LT.TransferFields(PickingProposalPres_LTT);
+                PickingProposalPreselection_LT.Insert();
+            until PickingProposalPres_LTT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePreselectionOrder(PickingProposalHeader_PT: Record "Picking Proposal Header")
+    var
+        PickingProposalPreselDet_LT: Record "Picking Proposal Presel. Det.";
+        PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
+        PickingProposalPres_LTT: Record "Picking Proposal Preselection" temporary;
+        SalesHeader_LT: Record "Sales Header";
+        Customer_LT: Record Customer;
+        ShippingAgent_LT: Record "Shipping Agent";
+        PickingProposalOrderAggr_LQ: Query "Picking Proposal Order Aggr";
+        NextLineNo_L: Integer;
+        Dialog_L: Dialog;
+        Index_L: Integer;
+        SalesOrderLbl: Label 'Sales Order  ';
+        PackingByOrderLbl: Label 'Verdichtung nach Auftrag @1@@@@@@@@@@@@@@@@';
+    begin
+        //Aggregation für Zeilenart Auftrag
+        Dialog_L.Open(PackingByOrderLbl);
+        PickingProposalOrderAggr_LQ.SetRange(Document_No_Filter, PickingProposalHeader_PT."No.");
+        PickingProposalOrderAggr_LQ.Open();
+        while PickingProposalOrderAggr_LQ.Read() do begin
+            Index_L := Index_L + 1;
+            if Index_L mod 20 = 0 then
+                Dialog_L.Update(1, Index_L);
+
+            PickingProposalPreselDet_LT.Reset();
+            PickingProposalPreselDet_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+            PickingProposalPreselDet_LT.SetRange("Source No.", PickingProposalOrderAggr_LQ.Source_No);
+            PickingProposalPreselDet_LT.SetRange("Source Document", PickingProposalPreselDet_LT."Source Document"::"Sales Order");
+            PickingProposalPreselDet_LT.SetRange("Ship-to Code", PickingProposalOrderAggr_LQ.Ship_to_Code);
+            PickingProposalPreselDet_LT.FindFirst();
+
+            NextLineNo_L := NextLineNo_L + 10000;
+            SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, PickingProposalPreselDet_LT."Source No.");
+            PickingProposalPreselection_LT.Init();
+            PickingProposalPreselection_LT."Document No." := PickingProposalHeader_PT."No.";
+            PickingProposalPreselection_LT."Line No." := NextLineNo_L;
+            PickingProposalPreselection_LT."Line Type" := PickingProposalPreselection_LT."Line Type"::"Sales Order";
+            PickingProposalPreselection_LT."No." := PickingProposalPreselDet_LT."Source No.";
+            PickingProposalPreselection_LT."Ship-to Code" := PickingProposalPreselDet_LT."Ship-to Code";
+            PickingProposalPreselection_LT.Description := '  ' + SalesOrderLbl + PickingProposalPreselDet_LT."Source No.";
+            PickingProposalPreselection_LT.Priority := SalesHeader_LT.Priority;
+            PickingProposalPreselection_LT."Order Date" := SalesHeader_LT."Order Date";
+            PickingProposalPreselection_LT."Shipment Date" := SalesHeader_LT."Shipment Date";
+            PickingProposalPreselection_LT."Sell-to Customer No." := PickingProposalPreselDet_LT."Sell-to Customer No.";
+            Customer_LT.Get(PickingProposalPreselection_LT."Sell-to Customer No.");
+            PickingProposalPreselection_LT."Sell-to Name" := Customer_LT.Name;
+            PickingProposalPreselection_LT."Customer Group" := Customer_LT."Customer Group";    // beterna MTH 26.09.18
+
+            PickingProposalPreselection_LT."Shipping Agent" := SalesHeader_LT."Shipping Agent Code";
+            if ShippingAgent_LT.Get(PickingProposalPreselection_LT."Shipping Agent") then
+                PickingProposalPreselection_LT."Shipping Agent Name" := ShippingAgent_LT.Name;
+
+            PickingProposalPreselection_LT."Outstanding Amount (LCY)" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Amount_LCY;
+            PickingProposalPreselection_LT."Outstanding Quantity" := PickingProposalOrderAggr_LQ.Sum_Outstanding_Quantity;
+            PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."Customer Block Reason Code"); // BEDAV FD 26.01.17
+
+            PickingProposalPreselection_LT.Insert(true);
+        end;
+
+        //Sortiert in Temp. Tab. schreiben u. dann zurück schreiben
+        NextLineNo_L := 0;
+        PickingProposalPreselection_LT.Reset();
+        PickingProposalPreselection_LT.SetCurrentKey("Document No.", Priority, "Order Date");
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+        if PickingProposalPreselection_LT.Find('-') then
+            repeat
+                NextLineNo_L := NextLineNo_L + 10000;
+                PickingProposalPres_LTT.Init();
+                PickingProposalPres_LTT.TransferFields(PickingProposalPreselection_LT);
+                PickingProposalPres_LTT."Line No." := NextLineNo_L;
+                PickingProposalPres_LTT.Insert();
+            until PickingProposalPreselection_LT.Next() = 0;
+
+        //Vorauswahl löschen u. temp. Tab. zurückschreiben
+        PickingProposalPreselection_LT.Reset();
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.DeleteAll();
+
+        PickingProposalPres_LTT.Reset();
+        if PickingProposalPres_LTT.Find('-') then
+            repeat
+                PickingProposalPreselection_LT.Init();
+                PickingProposalPreselection_LT.TransferFields(PickingProposalPres_LTT);
+                PickingProposalPreselection_LT.Insert();
+            until PickingProposalPres_LTT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure StartAllocationWithPreselect(var PickingProposalHeader_PT: Record "Picking Proposal Header"; var PickingProposalPreselection_PT: Record "Picking Proposal Preselection")
+    var
+        PickingProposalPreselDet_LT: Record "Picking Proposal Presel. Det.";
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        SalesLine_LT: Record "Sales Line";
+        PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
+        NextLineNo_L: Integer;
+        Dialog_L: Dialog;
+        Index_L: Integer;
+        Count_L: Integer;
+        StartAllocationForLinesQst: Label 'Would you like to start the allocation for %1 lines?', Comment = '%1';
+        StatusMustBePresetErr: Label 'Status muss Vorauswahl erstellt / zugeteilt sein.';
+        AllocationLbl: Label 'Allocation @1@@@@@@@@@@@@@@@@@';
+    begin
+        if not (PickingProposalHeader_PT.Status in [PickingProposalHeader_PT.Status::"Preselection created",
+                                                    PickingProposalHeader_PT.Status::Allocated])
+        then
+            Error(StatusMustBePresetErr);
+
+        if not SkipAskConfirm_G then    // beterna MTH 26.09.18
+            if not Confirm(StrSubstNo(StartAllocationForLinesQst, PickingProposalPreselection_PT.Count())) then
+                exit;
+
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        if PickingProposalLine_LT.FindLast() then
+            NextLineNo_L := PickingProposalLine_LT."Line No." + 1;
+
+        PickingProposalPreselection_PT.SetFilter("Line Type", '<>%1', PickingProposalPreselection_PT."Line Type"::"Empty Line");
+        PickingProposalPreselection_PT.Find('-');
+        Dialog_L.Open(AllocationLbl);
+        Index_L := 0;
+        Count_L := PickingProposalPreselection_PT.Count();
+        repeat
+            Index_L := Index_L + 1;
+            Dialog_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+
+            PickingProposalPreselection_LT.Reset();
+            PickingProposalPreselection_LT.SetCurrentKey("Document No.", "Outstanding Amount (LCY)");
+            PickingProposalPreselection_LT.Ascending(false);
+            PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+            PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+            PickingProposalPreselection_LT.SetRange(Allocated, false);
+            PickingProposalPreselection_LT.SetRange("Block Allocation", false);
+            case PickingProposalPreselection_PT."Line Type" of
+                PickingProposalPreselection_PT."Line Type"::Customer:
+                    begin
+                        PickingProposalPreselection_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_PT."Sell-to Customer No.");
+                        PickingProposalPreselection_LT.SetRange("Ship-to Code", PickingProposalPreselection_PT."Ship-to Code");
+                    end;
+
+                PickingProposalPreselection_PT."Line Type"::"Sales Order":
+                    PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
+            end;
+            if PickingProposalPreselection_LT.Find('-') then
+                repeat
+
+                    PickingProposalPreselDet_LT.Reset();
+                    PickingProposalPreselDet_LT.SetRange("Document No.", PickingProposalPreselection_LT."Document No.");
+                    PickingProposalPreselDet_LT.SetRange("Source Document", PickingProposalPreselDet_LT."Source Document"::"Sales Order");
+                    PickingProposalPreselDet_LT.SetRange("Source No.", PickingProposalPreselection_LT."No.");
+                    PickingProposalPreselDet_LT.SetRange("Ship-to Code", PickingProposalPreselection_LT."Ship-to Code");
+                    PickingProposalPreselDet_LT.Find('-');
+                    repeat
+                        SalesLine_LT.Reset();
+                        SalesLine_LT.SetRange("Document Type", PickingProposalPreselDet_LT."Source Document");
+                        SalesLine_LT.SetRange("Document No.", PickingProposalPreselDet_LT."Source No.");
+                        SalesLine_LT.SetRange("Line No.", PickingProposalPreselDet_LT."Source Line No.");
+                        AllocateSalesOrderLines(SalesLine_LT, PickingProposalHeader_PT, NextLineNo_L, PickingProposalPreselection_LT."Blocking Code");
+                    until PickingProposalPreselDet_LT.Next() = 0;
+
+                    //Menge/Wert zugeteilt auf Zeile Vorauswahl schreiben
+                    PickingProposalLine_LT.Reset();
+                    PickingProposalLine_LT.SetCurrentKey("Document No.", "Source Document", "Source No.", "Sell-to Customer No.");
+                    PickingProposalLine_LT.SetRange("Source Document", PickingProposalLine_LT."Source Document"::"Sales Order");
+                    PickingProposalLine_LT.SetRange("Document No.", PickingProposalPreselection_LT."Document No.");
+                    PickingProposalLine_LT.SetRange("Source No.", PickingProposalPreselection_LT."No.");
+                    PickingProposalLine_LT.CalcSums(Quantity, "Amount (LCY)", "Qty. not allocated", "Amount (LCY) not allocated");
+
+                    PickingProposalPreselection_LT."Allocable Amount (LCY)" := PickingProposalLine_LT."Amount (LCY)";
+                    PickingProposalPreselection_LT."Allocable Quantity" := PickingProposalLine_LT.Quantity;
+                    PickingProposalPreselection_LT."Not Allocable Amount (LCY)" := PickingProposalLine_LT."Amount (LCY) not allocated";
+                    PickingProposalPreselection_LT."Not Allocable Quantity" := PickingProposalLine_LT."Qty. not allocated";
+                    PickingProposalPreselection_LT.Allocated := true;
+                    PickingProposalPreselection_LT.Modify();
+                until PickingProposalPreselection_LT.Next() = 0;
+        until PickingProposalPreselection_PT.Next() = 0;
+
+        if PickingProposalHeader_PT.Status <> PickingProposalHeader_PT.Status::Allocated then begin
+            PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::Allocated;
+            PickingProposalHeader_PT.Modify();
+        end;
+
+        PreselectionSetAllocated(PickingProposalHeader_PT);
+        Dialog_L.Close();
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteAllocationFromPreselect(var PickingProposalHeader_PT: Record "Picking Proposal Header"; var PickingProposalPreselection_PT: Record "Picking Proposal Preselection")
+    var
+        PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        Dialog_L: Dialog;
+        Index_L: Integer;
+        Count_L: Integer;
+        DeleteAllocationQst: Label 'Would you like to delete the allocation for %1 lines?', Comment = '%1';
+        StatusMustBePresetErr: Label 'Status muss Vorauswahl erstellt / zugeteilt sein.';
+        ResetAllocationLbl: Label 'Reset allocation @1@@@@@@@@@@@@@@@@@@@@';
+    begin
+        if not (PickingProposalHeader_PT.Status in [PickingProposalHeader_PT.Status::"Preselection created",
+                                                    PickingProposalHeader_PT.Status::Allocated])
+        then
+            Error(StatusMustBePresetErr);
+
+        if not SkipAskConfirm_G then    // beterna MTH 26.09.18
+            if not Confirm(StrSubstNo(DeleteAllocationQst, PickingProposalPreselection_PT.Count())) then
+                exit;
+
+        PickingProposalPreselection_PT.SetFilter("Line Type", '<>%1', PickingProposalPreselection_PT."Line Type"::"Empty Line");
+        PickingProposalPreselection_PT.Find('-');
+        Dialog_L.Open(ResetAllocationLbl);
+        Index_L := 0;
+        Count_L := PickingProposalPreselection_PT.Count();
+        repeat
+            Index_L := Index_L + 1;
+            Dialog_L.Update(1, Round(Index_L / Count_L * 10000, 1));
+
+            PickingProposalPreselection_LT.Reset();
+            PickingProposalPreselection_LT.SetCurrentKey("Document No.", "Outstanding Amount (LCY)");
+            PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+            PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+            PickingProposalPreselection_LT.SetRange(Allocated, true);
+            PickingProposalPreselection_LT.SetRange("Whs. Shipment created", false);
+            case PickingProposalPreselection_PT."Line Type" of
+                PickingProposalPreselection_PT."Line Type"::Customer:
+                    begin
+                        PickingProposalPreselection_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_PT."Sell-to Customer No.");
+                        PickingProposalPreselection_LT.SetRange("Ship-to Code", PickingProposalPreselection_PT."Ship-to Code");
+                    end;
+                PickingProposalPreselection_PT."Line Type"::"Sales Order":
+                    PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
+            end;
+            if PickingProposalPreselection_LT.FindSet(true, false) then
+                repeat
+
+                    PickingProposalLine_LT.Reset();
+                    PickingProposalLine_LT.SetRange("Document No.", PickingProposalPreselection_PT."Document No.");
+                    PickingProposalLine_LT.SetRange("Source Document", PickingProposalLine_LT."Source Document"::"Sales Order");
+                    PickingProposalLine_LT.SetRange("Source No.", PickingProposalPreselection_LT."No.");
+                    PickingProposalLine_LT.DeleteAll(true);
+
+                    PickingProposalPreselection_LT.Allocated := false;
+                    PickingProposalPreselection_LT."Allocable Amount (LCY)" := 0;
+                    PickingProposalPreselection_LT."Allocable Quantity" := 0;
+                    PickingProposalPreselection_LT."Not Allocable Amount (LCY)" := 0;
+                    PickingProposalPreselection_LT."Not Allocable Quantity" := 0;
+
+                    PickingProposalPreselection_LT.Modify();
+                until PickingProposalPreselection_LT.Next() = 0;
+        until PickingProposalPreselection_PT.Next() = 0;
+
+        PreselectionSetAllocated(PickingProposalHeader_PT);
+        Dialog_L.Close();
+    end;
+
+    [Scope('OnPrem')]
+    procedure PreselectionSetAllocated(PickingProposalHeader_PT: Record "Picking Proposal Header")
+    var
+        PickingProposalPresCust_LT: Record "Picking Proposal Preselection";
+        PickingProposalPresOrder_LT: Record "Picking Proposal Preselection";
+        PickingProposalPresOrder2_LT: Record "Picking Proposal Preselection";
+    begin
+        PickingProposalPresCust_LT.Reset();
+        PickingProposalPresCust_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPresCust_LT.SetRange("Line Type", PickingProposalPresCust_LT."Line Type"::Customer);
+        if PickingProposalPresCust_LT.FindSet(true, false) then
+            repeat
+                PickingProposalPresOrder_LT.Reset();
+                PickingProposalPresOrder_LT.SetRange("Document No.", PickingProposalPresCust_LT."Document No.");
+                PickingProposalPresOrder_LT.SetRange("Line Type", PickingProposalPresOrder_LT."Line Type"::"Sales Order");
+                PickingProposalPresOrder_LT.SetRange("Sell-to Customer No.", PickingProposalPresCust_LT."Sell-to Customer No.");
+                PickingProposalPresOrder_LT.SetRange("Ship-to Code", PickingProposalPresCust_LT."Ship-to Code");
+                PickingProposalPresOrder_LT.SetRange(Allocated, false);
+                PickingProposalPresCust_LT.Allocated := PickingProposalPresOrder_LT.IsEmpty();
+
+                PickingProposalPresOrder2_LT.Reset();
+                PickingProposalPresOrder2_LT.SetCurrentKey("Document No.", "Line Type", "Sell-to Customer No.");
+                PickingProposalPresOrder2_LT.SetRange("Document No.", PickingProposalPresCust_LT."Document No.");
+                PickingProposalPresOrder2_LT.SetRange("Line Type", PickingProposalPresOrder2_LT."Line Type"::"Sales Order");
+                PickingProposalPresOrder2_LT.SetRange("Sell-to Customer No.", PickingProposalPresCust_LT."Sell-to Customer No.");
+                PickingProposalPresOrder2_LT.SetRange("Ship-to Code", PickingProposalPresCust_LT."Ship-to Code");
+                PickingProposalPresOrder2_LT.CalcSums("Allocable Amount (LCY)", "Allocable Quantity",
+                                                      "Not Allocable Amount (LCY)", "Not Allocable Quantity");
+
+                PickingProposalPresCust_LT."Allocable Amount (LCY)" := PickingProposalPresOrder2_LT."Allocable Amount (LCY)";
+                PickingProposalPresCust_LT."Allocable Quantity" := PickingProposalPresOrder2_LT."Allocable Quantity";
+                PickingProposalPresCust_LT."Not Allocable Amount (LCY)" := PickingProposalPresOrder2_LT."Not Allocable Amount (LCY)";
+                PickingProposalPresCust_LT."Not Allocable Quantity" := PickingProposalPresOrder2_LT."Not Allocable Quantity";
+                PickingProposalPresCust_LT.Modify();
+            until PickingProposalPresCust_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure StartCreateWhsShpWithPresel(PickingProposalHeader_PT: Record "Picking Proposal Header"; var PickingProposalPreselection_PT: Record "Picking Proposal Preselection")
+    var
+        PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
+        PickingProposalAggregation_LT: Record "Picking Proposal Aggregation";
+        WhsShipHeaderCreated_LTT: Record "Warehouse Shipment Header" temporary;
+        CustomerCreated_LTT: Record Customer temporary;
+        StartAllocation_L: Boolean;
+        AllocablePercent_L: Decimal;
+        CreateWhseShipmentsForLinesQst: Label 'Would you like to create the whs. shipments for %1 lines?', Comment = '%1';
+        CreateWhseShipmentsWithPartialQst: Label 'Wollen Sie den WA für Auftrag %1 erstellen obwohl nur Teilmengen zuteilbar sind u. Versandanweisung Komplettlieferung ist?', Comment = '%1';
+    begin
+        PickingProposalPreselection_PT.SetRange("Whs. Shipment created", false);
+        PickingProposalPreselection_PT.SetRange(Allocated, true);
+        if not SkipAskConfirm_G then    // beterna MTH 26.09.18
+            if not Confirm(StrSubstNo(CreateWhseShipmentsForLinesQst, PickingProposalPreselection_PT.Count())) then
+                exit;
+
+        PickingProposalPreselection_PT.SetRange("Whs. Shipment created");
+        PickingProposalPreselection_PT.SetRange(Allocated);
+
+
+        PickingProposalPreselection_PT.SetFilter("Line Type", '<>%1', PickingProposalPreselection_PT."Line Type"::"Empty Line");
+        PickingProposalPreselection_PT.Find('-');
+        repeat
+
+            PickingProposalPreselection_LT.Reset();
+            PickingProposalPreselection_LT.SetCurrentKey("Document No.", "Outstanding Amount (LCY)");
+            PickingProposalPreselection_LT.Ascending(false);
+            PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+            PickingProposalPreselection_LT.SetRange("Line Type", PickingProposalPreselection_LT."Line Type"::"Sales Order");
+            PickingProposalPreselection_LT.SetRange(Allocated, true);
+            PickingProposalPreselection_LT.SetRange("Block Allocation", false);
+            PickingProposalPreselection_LT.SetRange("Whs. Shipment created", false);
+            case PickingProposalPreselection_PT."Line Type" of
+                PickingProposalPreselection_PT."Line Type"::Customer:
+                    begin
+                        PickingProposalPreselection_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_PT."Sell-to Customer No.");
+                        PickingProposalPreselection_LT.SetRange("Ship-to Code", PickingProposalPreselection_PT."Ship-to Code");
+                    end;
+                PickingProposalPreselection_PT."Line Type"::"Sales Order":
+                    PickingProposalPreselection_LT.SetRange("No.", PickingProposalPreselection_PT."No.");
+            end;
+            if PickingProposalPreselection_LT.Find('-') then
+                repeat
+
+                    StartAllocation_L := false;
+                    if (PickingProposalPreselection_LT."Shipping Advice" = PickingProposalPreselection_LT."Shipping Advice"::Complete) and
+                       (PickingProposalPreselection_LT."Not Allocable Amount (LCY)" <> 0)
+                    then
+                        StartAllocation_L := Confirm(StrSubstNo(CreateWhseShipmentsWithPartialQst, PickingProposalPreselection_LT."No."))
+                    else
+                        StartAllocation_L := true;
+
+                    // beterna MTH 26.09.18...
+                    if PercentValueToCreateWhseShipment_G > 0 then
+                        if PickingProposalPreselection_LT."Outstanding Quantity" <> 0 then begin
+                            AllocablePercent_L := Round((PickingProposalPreselection_LT."Allocable Quantity" * 100) / PickingProposalPreselection_LT."Outstanding Quantity", 1);
+                            if AllocablePercent_L < PercentValueToCreateWhseShipment_G then
+                                StartAllocation_L := false;
+                        end;
+                    // ...beterna MTH 26.09.18
+
+                    if StartAllocation_L then begin
+                        Clear(PickingProposalAggregation_LT);
+                        PickingProposalAggregation_LT."Source No." := PickingProposalPreselection_LT."No.";
+
+                        CreateWhseShipments(PickingProposalHeader_PT,
+                                            PickingProposalAggregation_LT,
+                                            true,
+                                            WhsShipHeaderCreated_LTT,
+                                            CustomerCreated_LTT,
+                                            false);
+
+                        PickingProposalPreselection_LT."Whs. Shipment created" := true;
+                        PickingProposalPreselection_LT.Modify();
+                    end;
+                until PickingProposalPreselection_LT.Next() = 0;
+        until PickingProposalPreselection_PT.Next() = 0;
+        PreselectionSetWhsShipCreated(PickingProposalHeader_PT);
+        if CheckIfToFinishPickingProposal(PickingProposalHeader_PT) then
+            FinishPickingProposal(PickingProposalHeader_PT, false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure PreselectionSetWhsShipCreated(PickingProposalHeader_PT: Record "Picking Proposal Header")
+    var
+        PickingProposalPresCust_LT: Record "Picking Proposal Preselection";
+        PickingProposalPresOrder_LT: Record "Picking Proposal Preselection";
+    begin
+        PickingProposalPresCust_LT.Reset();
+        PickingProposalPresCust_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPresCust_LT.SetRange("Line Type", PickingProposalPresCust_LT."Line Type"::Customer);
+        if PickingProposalPresCust_LT.FindSet(true, false) then
+            repeat
+                PickingProposalPresOrder_LT.Reset();
+                PickingProposalPresOrder_LT.SetRange("Document No.", PickingProposalPresCust_LT."Document No.");
+                PickingProposalPresOrder_LT.SetRange("Line Type", PickingProposalPresOrder_LT."Line Type"::"Sales Order");
+                PickingProposalPresOrder_LT.SetRange("Sell-to Customer No.", PickingProposalPresCust_LT."Sell-to Customer No.");
+                PickingProposalPresOrder_LT.SetRange("Ship-to Code", PickingProposalPresCust_LT."Ship-to Code");
+                PickingProposalPresOrder_LT.SetRange("Whs. Shipment created", false);
+
+                PickingProposalPresCust_LT."Whs. Shipment created" := PickingProposalPresOrder_LT.IsEmpty();
+                PickingProposalPresCust_LT.Modify();
+            until PickingProposalPresCust_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckIfToFinishPickingProposal(PickingProposalHeader_PT: Record "Picking Proposal Header"): Boolean
+    var
+        PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
+    begin
+        PickingProposalPreselection_LT.Reset();
+        PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
+        PickingProposalPreselection_LT.SetFilter("Line Type", '<>%1', PickingProposalPreselection_LT."Line Type"::"Empty Line");
+        PickingProposalPreselection_LT.SetRange("Whs. Shipment created", false);
+        exit(PickingProposalPreselection_LT.IsEmpty());
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowSalesLineFromPresel(var PickingProposalPreselection_PT: Record "Picking Proposal Preselection")
+    var
+        SalesLine_LT: Record "Sales Line";
+        SalesLines_LF: Page "Sales Lines";
+        WrongLineTypeErr: Label 'Wrong Line Type.';
+    begin
+        PickingProposalPreselection_PT.FindFirst();
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
+        SalesLine_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_PT."Sell-to Customer No.");
+        case PickingProposalPreselection_PT."Line Type" of
+            PickingProposalPreselection_PT."Line Type"::"Sales Order":
+                SalesLine_LT.SetRange("Document No.", PickingProposalPreselection_PT."No.");
+            PickingProposalPreselection_PT."Line Type"::"Empty Line":
+                Error(WrongLineTypeErr);
+        end;
+
+        Clear(SalesLines_LF);
+        SalesLines_LF.SetTableView(SalesLine_LT);
+        SalesLines_LF.RunModal();
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowPickPropLinesFromPresel(var PickingProposalPreselection_PT: Record "Picking Proposal Preselection"; ViewOption_P: Option OnlyAllocated,OnlyNotAllocated,All)
+    var
+        PickingProposalLine_LT: Record "Picking Proposal Line";
+        PickingProposalLines_LF: Page "Picking Proposal Lines";
+        WrongLineTypeErr: Label 'Wrong Line Type.';
+    begin
+        PickingProposalPreselection_PT.FindFirst();
+
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetRange("Document No.", PickingProposalPreselection_PT."Document No.");
+        PickingProposalLine_LT.SetRange("Source Document", PickingProposalLine_LT."Source Document"::"Sales Order");
+
+        PickingProposalLine_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_PT."Sell-to Customer No.");
+        PickingProposalLine_LT.SetRange("Ship-to Code", PickingProposalPreselection_PT."Ship-to Code");
+
+        case PickingProposalPreselection_PT."Line Type" of
+            PickingProposalPreselection_PT."Line Type"::"Sales Order":
+                PickingProposalLine_LT.SetRange("Source No.", PickingProposalPreselection_PT."No.");
+            PickingProposalPreselection_PT."Line Type"::"Empty Line":
+                Error(WrongLineTypeErr);
+        end;
+
+        case ViewOption_P of
+            ViewOption_P::OnlyAllocated:
+                PickingProposalLine_LT.SetFilter(Quantity, '<>%1', 0);
+            ViewOption_P::OnlyNotAllocated:
+                PickingProposalLine_LT.SetFilter("Qty. not allocated", '<>%1', 0);
+        end;
+
+        Clear(PickingProposalLines_LF);
+        PickingProposalLines_LF.SetTableView(PickingProposalLine_LT);
+        PickingProposalLines_LF.RunModal();
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowPickPropDetFromPresel(var PickingProposalPreselection_PT: Record "Picking Proposal Preselection")
+    var
+        PickingProposalPreselDet_LT: Record "Picking Proposal Presel. Det.";
+        PickingProposalPreselDet_LF: Page "Picking Proposal Presel. Det.";
+        WrongLineTypeErr: Label 'Wrong Line Type.';
+    begin
+        PickingProposalPreselection_PT.FindFirst();
+
+        PickingProposalPreselDet_LT.Reset();
+        PickingProposalPreselDet_LT.SetRange("Document No.", PickingProposalPreselection_PT."Document No.");
+        PickingProposalPreselDet_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_PT."Sell-to Customer No.");
+        PickingProposalPreselDet_LT.SetRange("Ship-to Code", PickingProposalPreselection_PT."Ship-to Code");
+
+        case PickingProposalPreselection_PT."Line Type" of
+            PickingProposalPreselection_PT."Line Type"::"Sales Order":
+                PickingProposalPreselDet_LT.SetRange("Source No.", PickingProposalPreselection_PT."No.");
+            PickingProposalPreselection_PT."Line Type"::"Empty Line":
+                Error(WrongLineTypeErr);
+        end;
+
+        PickingProposalPreselDet_LT.SetFilter("Shipment Quantity", '<>%1', 0);
+
+        Clear(PickingProposalPreselDet_LF);
+        PickingProposalPreselDet_LF.SetTableView(PickingProposalPreselDet_LT);
+        PickingProposalPreselDet_LF.RunModal();
+    end;
+
+    [Scope('OnPrem')]
+    procedure PickProposalFromSingleOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean)
+    var
+        PickingProposalHeader_LT: Record "Picking Proposal Header";
+        PickingProposalAggregation_LT: Record "Picking Proposal Aggregation";
+        SalesLine_LT: Record "Sales Line";
+        WhseShpmtHeaderTemp_LTT: Record "Warehouse Shipment Header" temporary;
+        CustomerTemp_LTT: Record Customer temporary;
+        WhsShipHeader_LT: Record "Warehouse Shipment Header";
+        PickingProposalPresFilter_LT: Record "Picking Proposal Pres. Filter";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        SalesHeader_LT: Record "Sales Header";
+        PickingProposalMgt_LC: Codeunit "Picking Proposal Mgt.";
+        WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
+        WarehouseShipment_LF: Page "Warehouse Shipment";
+        NextLineNo_L: Integer;
+        StartedFromOrderTxt: Label 'Direkt von Auftrag %1 gestartet.', Comment = '%1';
+        NoWHSShipmentCreatedErr: Label 'No Whs. Shipment created.';
+    begin
+        //von Auftragsmaske aufrufen
+        if SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order then
+            exit;
+
+        if SalesHeader_PT.Status = SalesHeader_PT.Status::Open then
+            SalesHeader_PT.TestField(Status, SalesHeader_PT.Status::Released);
+
+        PickingProposalHeader_LT.Init();
+        PickingProposalHeader_LT."No." := '';
+        PickingProposalHeader_LT.Status := PickingProposalHeader_LT.Status::Open;
+        PickingProposalHeader_LT.Insert(true);
+
+        PickingProposalHeader_LT.Description := StrSubstNo(StartedFromOrderTxt, SalesHeader_PT."No.");
+        PickingProposalHeader_LT.Modify();
+
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item); // beterna CLI 08.11.2018 #1236
+        SalesLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);  // beterna CLI 16.04.2019 #1295
+
+        NextLineNo_L := 0;
+        Clear(PickingProposalMgt_LC);
+        SalesHeader_LT.Reset();
+        SalesHeader_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        SalesHeader_LT.SetRange("No.", SalesHeader_PT."No.");
+
+        Clear(PickingProposalPresFilter_LT);
+        PickingProposalPresFilter_LT.SetFilter("Sales Document No.", SalesHeader_PT."No.");
+
+        PickingProposalMgt_LC.Preselection(PickingProposalPresFilter_LT, PickingProposalHeader_LT, true, '', '', '');
+        PickingProposalMgt_LC.AllocateSalesOrderLines(SalesLine_LT, PickingProposalHeader_LT, NextLineNo_L, SalesHeader_PT."Customer Block Reason Code"); // BEDAV FD 30.01.17
+        PickingProposalMgt_LC.CreateWhseShipments(PickingProposalHeader_LT, PickingProposalAggregation_LT, false,
+                                                  WhseShpmtHeaderTemp_LTT, CustomerTemp_LTT, true);
+
+        WhseShpmtHeaderTemp_LTT.Reset();
+        if WhseShpmtHeaderTemp_LTT.FindFirst() then begin
+            if ShowWhseShipments_P then begin
+                //BEDAV LT 29.02.16 wenn ShowWhseShipments_P dann WA´s ohne Rückfrage anzeigen, da sonst Sperren entstehen wenn Confirm nicht bestätigt wird
+                //IF Confirm(StrSubstNo(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) then begin
+                Clear(WhsShipHeader_LT);
+                WhsShipHeader_LT.SetRange("No.", WhseShpmtHeaderTemp_LTT."No.");
+                Clear(WarehouseShipment_LF);
+                WarehouseShipment_LF.SetTableView(WhsShipHeader_LT);
+                WarehouseShipment_LF.Run();
+                //end;
+            end;
+
+            PickingProposalHeader_LT.Get(PickingProposalHeader_LT."No.");
+            PickingProposalHeader_LT.Status := PickingProposalHeader_LT.Status::Finished;
+            PickingProposalHeader_LT.Modify();
+        end else begin
+            PickingProposalHeader_LT.Get(PickingProposalHeader_LT."No.");
+            PickingProposalHeader_LT.Delete(true);
+            if ShowWhseShipments_P then
+                Message(NoWHSShipmentCreatedErr);
+        end;
+
+        if ReleaseWhseShipments_P then begin
+            WhseShpmtHeaderTemp_LTT.Reset();
+            if WhseShpmtHeaderTemp_LTT.FindSet() then
+                repeat
+                    WarehouseShipmentHeader_LT.Get(WhseShpmtHeaderTemp_LTT."No.");
+                    Clear(WhseShipmentRelease_LC);
+                    WhseShipmentRelease_LC.Release(WarehouseShipmentHeader_LT);
+                until WhseShpmtHeaderTemp_LTT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdatePrePaymentOrder(var TmpWarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    var
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        SalesHeader_LTT: Record "Sales Header" temporary;
+        SalesHeader_LT: Record "Sales Header";
+    begin
+        TmpWarehouseShipmentHeader_PT.Reset();
+        if TmpWarehouseShipmentHeader_PT.FindSet() then begin
+            repeat
+                WarehouseShipmentLine_LT.SetRange("No.", TmpWarehouseShipmentHeader_PT."No.");
+                if WarehouseShipmentLine_LT.FindSet() then
+                    repeat
+                        if WarehouseShipmentLine_LT."Source Type" = Database::"Sales Line" then
+                            if not SalesHeader_LTT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then begin
+                                SalesHeader_LTT."Document Type" := "Sales Document Type".FromInteger(WarehouseShipmentLine_LT."Source Subtype");
+                                SalesHeader_LTT."No." := WarehouseShipmentLine_LT."Source No.";
+                                SalesHeader_LTT.Insert();
+                            end;
+                    until WarehouseShipmentLine_LT.Next() = 0;
+            until TmpWarehouseShipmentHeader_PT.Next() = 0;
+
+            SalesHeader_LTT.Reset();
+
+            if SalesHeader_LTT.FindSet() then
+                repeat
+                    SalesHeader_LT.Get(SalesHeader_LTT."Document Type", SalesHeader_LTT."No.");
+                until SalesHeader_LTT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowNotAllocatedFromWhsShip(WhsShipHeader_PT: Record "Warehouse Shipment Header")
+    var
+        WhsShipLine_LT: Record "Warehouse Shipment Line";
+        SalesHeader_LTT: Record "Sales Header" temporary;
+        SalesLine_LT: Record "Sales Line";
+        SalesLine_LTT: Record "Sales Line" temporary;
+    begin
+        WhsShipLine_LT.Reset();
+        WhsShipLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+        WhsShipLine_LT.SetRange("No.", WhsShipHeader_PT."No.");
+        WhsShipLine_LT.SetFilter("Source No.", '<>%1', '');
+        if not WhsShipLine_LT.Find('-') then
+            exit;
+
+        repeat
+            if not SalesHeader_LTT.Get(SalesHeader_LTT."Document Type"::Order, WhsShipLine_LT."Source No.") then begin
+                SalesHeader_LTT.Init();
+                SalesHeader_LTT."Document Type" := SalesHeader_LTT."Document Type"::Order;
+                SalesHeader_LTT."No." := WhsShipLine_LT."Source No.";
+                SalesHeader_LTT.Insert();
+            end;
+        until WhsShipLine_LT.Next() = 0;
+
+        SalesHeader_LTT.Reset();
+        SalesHeader_LTT.Find('-');
+        repeat
+            SalesLine_LT.Reset();
+            SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+            SalesLine_LT.SetRange("Document Type", SalesHeader_LTT."Document Type");
+            SalesLine_LT.SetRange("Document No.", SalesHeader_LTT."No.");
+            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+            SalesLine_LT.Find('-');
+            repeat
+                SalesLine_LT.CalcFields("Outst. Qty. in Whs. (Base)");
+                if SalesLine_LT."Outst. Qty. in Whs. (Base)" < SalesLine_LT."Outstanding Qty. (Base)" then begin
+                    SalesLine_LTT.Init();
+                    SalesLine_LTT.TransferFields(SalesLine_LT);
+                    SalesLine_LTT.Quantity := SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."Outst. Qty. in Whs. (Base)";
+                    SalesLine_LTT.Insert();
+                end;
+            until SalesLine_LT.Next() = 0;
+        until SalesHeader_LTT.Next() = 0;
+
+        SalesLine_LTT.Reset();
+        Page.RunModal(Page::"Sales Orders", SalesLine_LTT)
+    end;
+
+    [Scope('OnPrem')]
+    procedure ToShipAmountInPercent(WhsShipHeader_PT: Record "Warehouse Shipment Header"; var AmountLCY_P: Decimal; var AmountAllocatedLCY_P: Decimal)
+    var
+        WhsShipLine_LT: Record "Warehouse Shipment Line";
+        SalesHeader_LT: Record "Sales Header";
+        SalesHeader_LTT: Record "Sales Header" temporary;
+        SalesLine_LT: Record "Sales Line";
+        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
+        PrepaymentAmountLCY_L: Decimal;
+        DecimalBuffer_L: Decimal;
+    begin
+        WhsShipLine_LT.Reset();
+        WhsShipLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+        WhsShipLine_LT.SetRange("No.", WhsShipHeader_PT."No.");
+        WhsShipLine_LT.SetFilter("Source No.", '<>%1', '');
+        if not WhsShipLine_LT.Find('-') then
+            exit;
+
+        repeat
+            if not SalesHeader_LTT.Get(SalesHeader_LTT."Document Type"::Order, WhsShipLine_LT."Source No.") then begin
+                SalesHeader_LTT.Init();
+                SalesHeader_LTT."Document Type" := SalesHeader_LTT."Document Type"::Order;
+                SalesHeader_LTT."No." := WhsShipLine_LT."Source No.";
+                SalesHeader_LTT.Insert();
+            end;
+        until WhsShipLine_LT.Next() = 0;
+
+        SalesHeader_LTT.Reset();
+        SalesHeader_LTT.FindSet();
+        repeat
+            SalesLine_LT.Reset();
+            SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+            SalesLine_LT.SetRange("Document Type", SalesHeader_LTT."Document Type");
+            SalesLine_LT.SetRange("Document No.", SalesHeader_LTT."No.");
+            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+            SalesLine_LT.SetFilter(Quantity, '>%1', 0);
+            SalesLine_LT.Find('-');
+            repeat
+                SalesLine_LT.CalcFields("Outst. Qty. in Whs. (Base)");
+
+                PrepaymentAmountLCY_L := 0;
+                if SalesLine_LT."Prepmt. Line Amount" <> 0 then
+                    if SalesLine_LT."Currency Code" <> '' then begin
+                        SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
+                        PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
+                                                                                             SalesLine_LT."Currency Code",
+                                                                                             SalesLine_LT."Prepmt. Line Amount",
+                                                                                             SalesHeader_LT."Currency Factor");
+                    end else
+                        PrepaymentAmountLCY_L := SalesLine_LT."Prepmt. Line Amount";
+
+                //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
+                //DecimalBuffer_L := Round((SalesLine_LT."Amount (LCY)" + PrepaymentAmountLCY_L)  / SalesLine_LT.Quantity);
+                DecimalBuffer_L := Round(SalesLine_LT."Amount (LCY)" / SalesLine_LT.Quantity);
+                //...BEDAV LT 17.03.16
+
+                AmountLCY_P := AmountLCY_P + DecimalBuffer_L * SalesLine_LT."Outstanding Qty. (Base)";
+                AmountAllocatedLCY_P := AmountAllocatedLCY_P + DecimalBuffer_L * SalesLine_LT."Outst. Qty. in Whs. (Base)";
+            until SalesLine_LT.Next() = 0;
+        until SalesHeader_LTT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure PickPropItemPresGetPostedWhsRec(var PickingProposalItemPresel_PT: Record "Picking Proposal Item Presel.")
+    var
+        PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
+        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
+        PickingProposalItemPresel_LT: Record "Picking Proposal Item Presel.";
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        NextLineNo_L: Integer;
+        TakeWhseReceiptInPickingProposalInputQst: Label 'Do you want to take %1 whse. receipt in the picking proposal input?', Comment = '%1';
+        TransferPostedWhseReceiptLbl: Label 'Transfer posted whs. receipt';
+    begin
+        if Page.RunModal(0, PostedWhseReceiptHeader_LT) = Action::LookupOK then begin
+            if PostedWhseReceiptHeader_LT.IsEmpty() then
+                exit;
+            if Confirm(StrSubstNo(TakeWhseReceiptInPickingProposalInputQst, PostedWhseReceiptHeader_LT."No.")) then begin
+
+                PickingProposalItemPresel_LT.Reset();
+                PickingProposalItemPresel_LT.SetRange("Picking Proposal No.", PickingProposalItemPresel_PT."Picking Proposal No.");
+                if PickingProposalItemPresel_LT.FindLast() then
+                    NextLineNo_L := PickingProposalItemPresel_LT."Line No.";
+
+                PostedWhseReceiptLine_LT.Reset();
+                PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseReceiptHeader_LT."No.");
+                PostedWhseReceiptLine_LT.FindSet(false, false);
+                DialogMgt_LC.OpenDialog(PostedWhseReceiptLine_LT.Count(), TransferPostedWhseReceiptLbl);
+                repeat
+                    DialogMgt_LC.UpdateDialog(10);
+                    PickingProposalItemPresel_LT.Reset();
+                    PickingProposalItemPresel_LT.SetRange("Picking Proposal No.", PickingProposalItemPresel_PT."Picking Proposal No.");
+                    PickingProposalItemPresel_LT.SetRange("Item No.", PostedWhseReceiptLine_LT."Item No.");
+                    PickingProposalItemPresel_LT.SetRange("Variant Code", PostedWhseReceiptLine_LT."Variant Code");
+                    PickingProposalItemPresel_LT.SetRange("Location Code", PostedWhseReceiptLine_LT."Location Code");
+                    if PickingProposalItemPresel_LT.IsEmpty() then begin
+                        NextLineNo_L := NextLineNo_L + 10000;
+                        PickingProposalItemPresel_LT.Init();
+                        PickingProposalItemPresel_LT."Picking Proposal No." := PickingProposalItemPresel_PT."Picking Proposal No.";
+                        PickingProposalItemPresel_LT."Line No." := NextLineNo_L;
+                        PickingProposalItemPresel_LT.Validate("Item No.", PostedWhseReceiptLine_LT."Item No.");
+                        PickingProposalItemPresel_LT.Validate("Variant Code", PostedWhseReceiptLine_LT."Variant Code");
+                        PickingProposalItemPresel_LT.Validate("Location Code", PostedWhseReceiptLine_LT."Location Code");
+                        PickingProposalItemPresel_LT."Source Type" := 7319;
+                        PickingProposalItemPresel_LT."Source No." := PostedWhseReceiptLine_LT."No.";
+                        PickingProposalItemPresel_LT."Source Line No." := PostedWhseReceiptLine_LT."Line No.";
+                        PickingProposalItemPresel_LT.Insert(true);
+                    end;
+                until PostedWhseReceiptLine_LT.Next() = 0;
+                DialogMgt_LC.CloseDialog();
+            end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure InventoryQtyWhsEntry(ItemNo_P: Code[20]; Zone_P: Code[250]; Location_P: Code[10]; VariantCode_P: Code[10]): Decimal
+    var
+        WarehouseEntry_LT: Record "Warehouse Entry";
+    begin
+        // Fashion WHS...
+        WarehouseEntry_LT.Reset();
+        WarehouseEntry_LT.SetCurrentKey("Item No.", "Zone Code", "Location Code", "Variant Code", "Unit of Measure Code");
+        WarehouseEntry_LT.SetRange("Item No.", ItemNo_P);
+        WarehouseEntry_LT.SetFilter("Zone Code", Zone_P);
+        WarehouseEntry_LT.SetRange("Location Code", Location_P);
+        WarehouseEntry_LT.SetRange("Variant Code", VariantCode_P);
+        WarehouseEntry_LT.CalcSums("Remaining Quantity");
+        exit(WarehouseEntry_LT."Remaining Quantity");
+        // ...Fashion WHS
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePickingPropFromSalesOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean; AskConfirm_P: Boolean)
+    var
+        CreatePickingListForSalesOrderQst: Label 'Would you like to create a picking list for sales order %1?', Comment = '%1';
+    begin
+        // Fashion BE.Commerce...
+        if AskConfirm_P then
+            if not Confirm(StrSubstNo(CreatePickingListForSalesOrderQst, SalesHeader_PT."No.")) then
+                exit;
+
+        PickProposalFromSingleOrder(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P);
+        // ...Fashion BE.Commerce
+    end;
+
+    local procedure ExistsSourceNoInPickingProposal(SourceNo_P: Code[20]; SourceLineNo_P: Integer): Boolean
+    var
+        ExistsOpenAllocPerSource_LQ: Query "Exists Open Alloc.Per Source";
+    begin
+        //BEDAV  SF 17.11.16 FN Ticket 744
+        //Prüfen ob Auftragszeilen bereits in einer Zuteilung ist, die noch nicht abgeschlossen sind.
+        Clear(ExistsOpenAllocPerSource_LQ);
+        ExistsOpenAllocPerSource_LQ.SetRange(Filter_Source_No, SourceNo_P);
+        ExistsOpenAllocPerSource_LQ.SetRange(Filter_Source_Line_No, SourceLineNo_P);
+        if ExistsOpenAllocPerSource_LQ.Open() and ExistsOpenAllocPerSource_LQ.Read() then
+            exit(true);
+
+        exit(false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetSkipAskConfirm(SkipAskConfirm_P: Boolean)
+    begin
+        //beterna MTH 26.09.18
+        SkipAskConfirm_G := SkipAskConfirm_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetPercentValueToCreateWarehouseShipment(PercentValueToCreateWhseShipment_P: Decimal)
+    begin
+        // beterna MTH 26.09.18
+        //Prozentwert von aussen mitgeben, wieviel Prozent mind. zugeteilt werden müssen, damit Warenausgang erstellt wird.
+        PercentValueToCreateWhseShipment_G := PercentValueToCreateWhseShipment_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetPreselectionFilterFromTemplate(var PickingProposalPresFilter_PT: Record "Picking Proposal Pres. Filter"; PickPropBatchSetup_PT: Record "Picking Proposal Batch Setup")
+    begin
+        //beterna MTH 01.10.18
+        PickingProposalPresFilter_PT.Reset();
+        PickingProposalPresFilter_PT.SetFilter("Shipment Date", StrSubstNo('..%1', Format(CalcDate(PickPropBatchSetup_PT."Shipment Date Formula", WorkDate()))));
+        PickingProposalPresFilter_PT.SetFilter("Location Code", PickPropBatchSetup_PT."Location Filter");
+        PickingProposalPresFilter_PT.SetFilter("Order Type (variable)", PickPropBatchSetup_PT."Order Type (variable) Filter");
+        PickingProposalPresFilter_PT.SetFilter("Sell-to Customer No.", PickPropBatchSetup_PT."Sell-to Customer Filter");
+        PickingProposalPresFilter_PT.SetFilter("Shipping Agent Code", PickPropBatchSetup_PT."Shipping Agent Code Filter");
+        PickingProposalPresFilter_PT.SetFilter("Shipment Method Code", PickPropBatchSetup_PT."Shipment Method Filter");
+        PickingProposalPresFilter_PT.SetFilter("Currency Code", PickPropBatchSetup_PT."Currency Code Filter");
+        PickingProposalPresFilter_PT.SetFilter("Customer Group", PickPropBatchSetup_PT."Customer Group Filter");
+        PickingProposalPresFilter_PT.SetFilter(Priority, PickPropBatchSetup_PT."Order Priority Filter");
+        PickingProposalPresFilter_PT.SetFilter("Salesperson Code", PickPropBatchSetup_PT."Salesperson Code Filter");
+        PickingProposalPresFilter_PT.SetFilter("Ship-to Country/Region Code", PickPropBatchSetup_PT."Ship-to Country Code Filter");
+    end;
+}
+

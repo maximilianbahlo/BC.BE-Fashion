@@ -899,8 +899,12 @@ table 121 "Purch. Rcpt. Line"
             else
                 PurchLine."Drop Shipment" := true;
 
-            OnBeforeInsertInvLineFromRcptLine(Rec, PurchLine, PurchOrderLine);
-            PurchLine.Insert();
+            // Fashion beterna SKe 03.01.2020 ..
+            IsHandled := false;
+            OnBeforeInsertInvLineFromRcptLine(Rec, PurchLine, PurchOrderLine, IsHandled);
+            if not IsHandled then
+                PurchLine.Insert();
+            // .. beterna SKe 03.01.2020
             OnAfterInsertInvLineFromRcptLine(PurchLine, PurchOrderLine, NextLineNo, Rec);
 
             ItemTrackingMgt.CopyHandledItemTrkgToInvLine(PurchOrderLine, PurchLine);
@@ -1172,8 +1176,9 @@ table 121 "Purch. Rcpt. Line"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertInvLineFromRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line")
+    local procedure OnBeforeInsertInvLineFromRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
+        // beterna SKe 03.01.2020 FN param IsHandled
     end;
 
     [IntegrationEvent(false, false)]

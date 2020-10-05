@@ -1,0 +1,996 @@
+codeunit 5079327 "Replenishment Mgt."
+{
+    // Fashion USC 08.01.2014 - Fkt. CalcReplenishmentBuffer: LocationFilter_L auf 1024 erhöht
+    // BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell
+    // BE.Terna FN FL 20.03.17 - In Transfer Header, Feld 5232650 gelöscht und zugehörige Fkt. / Programmierungen auf FN Standard Feld 5407541f verschoben
+    // beterna MTH 15.02.17 Testfield verschoben
+
+
+    trigger OnRun()
+    var
+        ColoursAssigned_LT: Record "Colours Assigned";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        NOSSalesEntryToReplenish_LT: Record "NOS Sales Entry to Replenish";
+        ReplenishmentLineDummy_LT: Record "Replenishment Line";
+        Dialog_LC: Codeunit "Dialog Mgt.";
+        InitSalesLbl: Label 'Init Sales';
+    begin
+        //nachträgliche Initialisierung Abverkäufe in Tab. Abverkäufe nachzusortieren
+        ColoursAssigned_LT.Reset();
+        ColoursAssigned_LT.SetRange("Restocking by", ColoursAssigned_LT."Restocking by"::Sales);
+        if ColoursAssigned_LT.Find('-') then begin
+            Dialog_LC.OpenDialog(ColoursAssigned_LT.Count(), InitSalesLbl);
+            repeat
+                Dialog_LC.UpdateDialog(1);
+                ItemLedgerEntry_LT.Reset();
+                ItemLedgerEntry_LT.SetCurrentKey("Item No.", "Location Code", "Variant Code");
+                ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Sale);
+                ItemLedgerEntry_LT.SetRange("Item No.", ColoursAssigned_LT."Item No.");
+                ItemLedgerEntry_LT.SetRange(Colour, ColoursAssigned_LT."Colour Code");
+                if ItemLedgerEntry_LT.Find('-') then
+                    repeat
+                        NOSSalesEntryToReplenish_LT.Reset();
+                        NOSSalesEntryToReplenish_LT.SetRange("Item Ledger Entry No.", ItemLedgerEntry_LT."Entry No.");
+                        if NOSSalesEntryToReplenish_LT.IsEmpty() then
+                            InsertSalesQtyToReplenish(true, ItemLedgerEntry_LT, ReplenishmentLineDummy_LT);
+                    until ItemLedgerEntry_LT.Next() = 0;
+            until ColoursAssigned_LT.Next() = 0;
+            Dialog_LC.CloseDialog();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure InitProcessing(ReplenishmentHeader_PT: Record "Replenishment Header"; AskConfirm_P: Boolean)
+    var
+        TempReplenishmentLineBuffer_LTT: Record "Replenishment Line" temporary;
+        ReplenishmentLine_LT: Record "Replenishment Line";
+        ColoursAssigned_LT: Record "Colours Assigned";
+        TempInvQtyReplenishmentLocBuffer_LTT: Record "NOS Sales Entry to Replenish" temporary;
+        TransitLocation_LT: Record Location;
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        InventoryQty_L: Decimal;
+        QtyInTransit_L: Decimal;
+        QtyTransferOrder_L: Decimal;
+        PurchaseOrderQty_L: Decimal;
+        InventoryQtyReplFromLoc_L: Decimal;
+        QtyInReplacment_L: Decimal;
+        AvailQty_L: Decimal;
+        CorrFactor_L: Decimal;
+        KeepinStockQtySurcharge_L: Decimal;
+        QtyNotReplLastDoc_L: Decimal;
+        Qty_L: Decimal;
+        CalculateReplacementProposalQst: Label 'Would you like to calculate the replacement proposal?';
+        CalculateValuesLbl: Label 'Calculate Values';
+    begin
+        ReplenishmentHeader_PT.CheckIfLinesExists(ReplenishmentHeader_PT, true);
+
+        if AskConfirm_P then
+            if not Confirm(CalculateReplacementProposalQst) then
+                exit;
+
+        if ReplenishmentHeader_PT."Type of Replenishment" = ReplenishmentHeader_PT."Type of Replenishment"::"Create Purchase Order" then begin
+            ReplenishmentHeader_PT.TestField("Order Date");
+            ReplenishmentHeader_PT.TestField("Expected Receipt Date Order");
+            ReplenishmentHeader_PT.TestField("Create Type of Purchase Order");
+        end;
+
+        //ReplenishmentHeader_PT.TestField("Turnover Time Calc. Formula");    //beterna MTH 15.02.17 Nur relevant wenn Nachsortierung über Abverkauf
+
+        //temp. Tabelle füllen mit notwendigen Werten u. anschließend entsprechend des Rankings über Tabelle zu laufen u. die Werte zu berechnen
+        CalcReplenishmentBuffer(ReplenishmentHeader_PT, TempReplenishmentLineBuffer_LTT, ColoursAssigned_LT);
+
+        //Werte berechnen ->tmp. Buffer sortiert nach Ranking der Filialen -->notwendig bei Nachsortierung aus Lagerort u. wenn Bestand nicht ausreichend!
+        TempReplenishmentLineBuffer_LTT.Reset();
+        TempReplenishmentLineBuffer_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Size Sequence", Size, "Ranking Location", "Location Code");
+        if TempReplenishmentLineBuffer_LTT.Find('-') then begin
+            DialogMgt_LC.OpenDialog(TempReplenishmentLineBuffer_LTT.Count(), CalculateValuesLbl);
+            repeat
+                DialogMgt_LC.UpdateDialog(20);
+                Clear(InventoryQty_L);
+                Clear(QtyInTransit_L);
+                Clear(QtyTransferOrder_L);
+                Clear(PurchaseOrderQty_L);
+                Clear(InventoryQtyReplFromLoc_L);
+                Clear(QtyInReplacment_L);
+                Clear(AvailQty_L);
+                Clear(CorrFactor_L);
+                Clear(KeepinStockQtySurcharge_L);
+                Clear(QtyNotReplLastDoc_L);
+                Clear(Qty_L);
+
+
+                case TempReplenishmentLineBuffer_LTT."Restocking by" of
+                    TempReplenishmentLineBuffer_LTT."Restocking by"::"Keep on Stock Quantities":
+                        begin
+                            //Bestand für Lagerort der nachsortiert werden soll
+                            InventoryQty_L := GetInventoryQty(TempReplenishmentLineBuffer_LTT."Item No.",
+                                                              TempReplenishmentLineBuffer_LTT."Variant Code",
+                                                              TempReplenishmentLineBuffer_LTT."Location Code",
+                                                              CompanyName());
+                            TempReplenishmentLineBuffer_LTT."Inventory Quantity" := InventoryQty_L;
+                            if InventoryQty_L < 0 then
+                                InventoryQty_L := 0;
+
+                            //Bestand Transitlagerort für Lagerort der nachsortiert werden soll
+                            TransitLocation_LT.Get(TempReplenishmentLineBuffer_LTT."Location Code");
+                            if TransitLocation_LT."Allocated Transitlocation" <> '' then begin
+                                QtyInTransit_L := GetInventoryQty(TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                  TempReplenishmentLineBuffer_LTT."Variant Code",
+                                                                  TransitLocation_LT."Allocated Transitlocation",
+                                                                  CompanyName());
+                                TempReplenishmentLineBuffer_LTT."Quantity in Transit Location" := QtyInTransit_L;
+                                if QtyInTransit_L < 0 then
+                                    QtyInTransit_L := 0;
+                            end;
+
+                            //Umlagerungsaufträge für Lagerort der nachsortiert werden soll
+                            QtyTransferOrder_L := GetQtyTransferOrder(TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                      TempReplenishmentLineBuffer_LTT."Variant Code",
+                                                                      TempReplenishmentLineBuffer_LTT."Location Code");
+                            TempReplenishmentLineBuffer_LTT."Quantity in Transfer Order" := QtyTransferOrder_L;
+
+
+                            //Bestellmengen für Lagerort der nachsortiert werden soll
+                            PurchaseOrderQty_L := GetPurchOrderQty(ReplenishmentHeader_PT,
+                                                                   TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                   TempReplenishmentLineBuffer_LTT."Variant Code",
+                                                                   TempReplenishmentLineBuffer_LTT."Location Code");
+                            TempReplenishmentLineBuffer_LTT."Purchase Order Quantity" := PurchaseOrderQty_L;
+
+
+                            //Korrekturfaktor
+                            CorrFactor_L := GetCorrectionFactor(TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                TempReplenishmentLineBuffer_LTT.Colour,
+                                                                TempReplenishmentLineBuffer_LTT."Location Code");
+                            if (CorrFactor_L <> 1) and (CorrFactor_L <> 0) then  // BEDAV USC 25.13 CORRfACTOR <> 0 ergänzt
+                                KeepinStockQtySurcharge_L := Round((TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" * CorrFactor_L) -
+                                                                    TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity", 1);
+                            TempReplenishmentLineBuffer_LTT."Correction Factor" := CorrFactor_L;
+                        end;
+
+                    TempReplenishmentLineBuffer_LTT."Restocking by"::Sales:
+                        begin
+                            //nicht nachsortierbare Mengen aus letzter Verarbeitungen holen
+                            QtyNotReplLastDoc_L := GetQtyNotReplLastDoc(TempReplenishmentLineBuffer_LTT,
+                                                                        TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                        TempReplenishmentLineBuffer_LTT."Variant Code",
+                                                                        TempReplenishmentLineBuffer_LTT."Location Code");
+
+                            TempReplenishmentLineBuffer_LTT."Qty. Not repl. from Last Doc." := QtyNotReplLastDoc_L;
+                            TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" := TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" +
+                                                                                            TempReplenishmentLineBuffer_LTT."Qty. Not repl. from Last Doc.";
+                        end;
+                end;
+
+                case ReplenishmentHeader_PT."Type of Replenishment" of
+                    ReplenishmentHeader_PT."Type of Replenishment"::"From Location":
+                        begin
+                            //Bestand von Lagerort aus dem nachsortiert werden soll
+                            InventoryQtyReplFromLoc_L := GetInvQtyReplenishmentLocation(TempInvQtyReplenishmentLocBuffer_LTT,
+                                                                                        TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                                        TempReplenishmentLineBuffer_LTT."Variant Code",
+                                                                                        TempReplenishmentLineBuffer_LTT."Replenishment from Location",
+                                                                                        TempReplenishmentLineBuffer_LTT."Line No.");
+                            TempReplenishmentLineBuffer_LTT."Intentory Qty. Repl. Loc." := InventoryQtyReplFromLoc_L;
+
+                            //Mengen in Odervorschlägen beachten !
+                            QtyInReplacment_L := GetQtyInReplenishmentDocument(ReplenishmentHeader_PT,
+                                                                               TempReplenishmentLineBuffer_LTT."Item No.",
+                                                                               TempReplenishmentLineBuffer_LTT."Variant Code",
+                                                                               TempReplenishmentLineBuffer_LTT."Replenishment from Location");
+
+                            //noch freie Menge berechnen
+                            AvailQty_L := InventoryQtyReplFromLoc_L - QtyInReplacment_L;
+                        end;
+                end;
+
+
+                //tatsächliche Bedarsmenge berechnen
+                case TempReplenishmentLineBuffer_LTT."Restocking by" of
+                    TempReplenishmentLineBuffer_LTT."Restocking by"::"Keep on Stock Quantities":
+                        Qty_L := TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" + KeepinStockQtySurcharge_L - InventoryQty_L - QtyInTransit_L
+                                    - QtyTransferOrder_L - PurchaseOrderQty_L;
+                    TempReplenishmentLineBuffer_LTT."Restocking by"::Sales:
+                        Qty_L := TempReplenishmentLineBuffer_LTT."Keep in Stock / Sales Quantity" + KeepinStockQtySurcharge_L;
+                end;
+
+                //Griffeinheit
+                if TempReplenishmentLineBuffer_LTT."NOS Pick Quantity" > 0 then
+                    Qty_L := Round(Qty_L / TempReplenishmentLineBuffer_LTT."NOS Pick Quantity", 1, '>') * TempReplenishmentLineBuffer_LTT."NOS Pick Quantity";
+
+                case ReplenishmentHeader_PT."Type of Replenishment" of
+                    ReplenishmentHeader_PT."Type of Replenishment"::"Create Purchase Order":
+                        AvailQty_L := Qty_L;
+                end;
+
+                if Qty_L > 0 then begin
+                    if AvailQty_L >= 0 then
+                        if Qty_L > AvailQty_L then begin
+                            TempReplenishmentLineBuffer_LTT."Quantity not possible to repl." := Qty_L - AvailQty_L;
+                            Qty_L := AvailQty_L;
+                        end
+                        else begin
+                            TempReplenishmentLineBuffer_LTT."Quantity not possible to repl." := Qty_L;
+                            Qty_L := 0;
+                        end;
+
+                    //Bestellpunkt beachten
+                    if ((TempReplenishmentLineBuffer_LTT."NOS Order Limit Quantity" > 0) and (Qty_L >= TempReplenishmentLineBuffer_LTT."NOS Order Limit Quantity")) or
+                       (TempReplenishmentLineBuffer_LTT."NOS Order Limit Quantity" = 0)
+                    then begin
+                        TempReplenishmentLineBuffer_LTT.Quantity := Qty_L;
+                        TempReplenishmentLineBuffer_LTT."Source Quantity" := TempReplenishmentLineBuffer_LTT.Quantity;
+                        TempReplenishmentLineBuffer_LTT."Qty. Surcharge Corr.Fact." := KeepinStockQtySurcharge_L;
+
+                        ReplenishmentLine_LT.Init();
+                        ReplenishmentLine_LT.TransferFields(TempReplenishmentLineBuffer_LTT);
+                        ReplenishmentLine_LT.Insert();
+                    end else
+                        TempReplenishmentLineBuffer_LTT.Delete(true);
+                end;
+            until TempReplenishmentLineBuffer_LTT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CalcReplenishmentBuffer(ReplenishmentHeader_PT: Record "Replenishment Header"; var ReplenishmentLineBuffer_PT: Record "Replenishment Line"; var ColoursAssigned_PT: Record "Colours Assigned")
+    var
+        LocationGroup_LT: Record "Location Group";
+        NOSSalesEntryToReplenish_LT: Record "NOS Sales Entry to Replenish";
+        ReplenishmentLocations_LT: Record "Replenishment Locations";
+        KeepInStockQuantities_LT: Record "Keep in Stock Quantities";
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        LocationFilter_L: Code[1024];
+        NextLineNo_L: Integer;
+        GetItemColoursAndLocationsLbl: Label 'Get item colours and locations';
+    begin
+        // Fashion USC 08.01.2014 - LocationFilter_L auf 1024 erhöht
+        LocationFilter_L := '';
+
+        if ReplenishmentHeader_PT."Location Group Filter" <> '' then
+            LocationFilter_L := LocationGroup_LT.GetLocationFilter(ReplenishmentHeader_PT."Location Group Filter", '');
+
+        if ReplenishmentHeader_PT."Location Filter" <> '' then
+            LocationFilter_L := ReplenishmentHeader_PT."Location Filter";
+
+        ReplenishmentLocations_LT.Reset();
+        ReplenishmentLocations_LT.SetCurrentKey("Starting Date");
+        ReplenishmentLocations_LT.SetFilter("Starting Date", '..%1|%2', WorkDate(), 0D);
+        ReplenishmentLocations_LT.SetFilter("Ending Date", '%1..|%2', WorkDate(), 0D);
+        ReplenishmentLocations_LT.SetFilter("Location Code", LocationFilter_L);
+
+        ColoursAssigned_PT.SetRange(NOS, true);
+        ColoursAssigned_PT.SetFilter("Restocking by", '<>%1', ColoursAssigned_PT."Restocking by"::" ");
+        ColoursAssigned_PT.SetFilter("NOS Starting Date", '..%1|%2', WorkDate(), 0D);
+        ColoursAssigned_PT.SetFilter("NOS Ending Date", '%1..|%2', WorkDate(), 0D);
+        if ColoursAssigned_PT.Find('-') then begin
+            DialogMgt_LC.OpenDialog(ColoursAssigned_PT.Count(), GetItemColoursAndLocationsLbl);
+            repeat
+                DialogMgt_LC.UpdateDialog(10);
+                if ReplenishmentLocations_LT.Find('-') then
+                    repeat
+                        case ColoursAssigned_PT."Restocking by" of
+
+                            //Sollmengen
+                            ColoursAssigned_PT."Restocking by"::"Keep on Stock Quantities":
+                                begin
+                                    KeepInStockQuantities_LT.Reset();
+                                    KeepInStockQuantities_LT.SetCurrentKey("Item No.", Colour, "Location Code");
+                                    KeepInStockQuantities_LT.SetRange("Item No.", ColoursAssigned_PT."Item No.");
+                                    KeepInStockQuantities_LT.SetRange(Colour, ColoursAssigned_PT."Colour Code");
+                                    KeepInStockQuantities_LT.SetRange("Location Code", ReplenishmentLocations_LT."Location Code");
+                                    KeepInStockQuantities_LT.SetFilter("Keep in Stock Quantity", '>%1', 0);
+                                    KeepInStockQuantities_LT.SetFilter("Starting Date", '..%1|%2', WorkDate(), 0D);
+                                    KeepInStockQuantities_LT.SetFilter("Ending Date", '%1..|%2', WorkDate(), 0D);
+                                    if not KeepInStockQuantities_LT.IsEmpty() then begin
+                                        KeepInStockQuantities_LT.Find('-');
+                                        repeat
+                                            NextLineNo_L := NextLineNo_L + 10000;
+                                            CreateReplenishmentBufferLine(ReplenishmentHeader_PT,
+                                                                          ReplenishmentLineBuffer_PT,
+                                                                          KeepInStockQuantities_LT."Item No.",
+                                                                          KeepInStockQuantities_LT."Variant Code",
+                                                                          ReplenishmentLocations_LT."Location Code",
+                                                                          KeepInStockQuantities_LT."Keep in Stock Quantity",
+                                                                          1,
+                                                                          NextLineNo_L);
+
+                                        until KeepInStockQuantities_LT.Next() = 0;
+                                    end;
+                                end;
+                            //Abverkauf
+                            ColoursAssigned_PT."Restocking by"::Sales:
+                                begin
+                                    ReplenishmentHeader_PT.TestField("Turnover Time Calc. Formula"); //beterna MTH 15.02.17
+
+                                    NOSSalesEntryToReplenish_LT.Reset();
+                                    NOSSalesEntryToReplenish_LT.SetCurrentKey("Posting Date", "Location Code", "Item No.", Colour);
+                                    NOSSalesEntryToReplenish_LT.SetFilter("Posting Date", '%1..%2',
+                                                              CalcDate(ReplenishmentHeader_PT."Turnover Time Calc. Formula", WorkDate()), WorkDate());
+                                    NOSSalesEntryToReplenish_LT.SetRange("Entry Type", NOSSalesEntryToReplenish_LT."Entry Type"::Sale);
+                                    NOSSalesEntryToReplenish_LT.SetRange("Item No.", ColoursAssigned_PT."Item No.");
+                                    NOSSalesEntryToReplenish_LT.SetRange(Colour, ColoursAssigned_PT."Colour Code");
+                                    NOSSalesEntryToReplenish_LT.SetRange("Location Code", ReplenishmentLocations_LT."Location Code");
+                                    NOSSalesEntryToReplenish_LT.SetRange("In Replenishment No.", '');
+                                    if not NOSSalesEntryToReplenish_LT.IsEmpty() then begin
+                                        NOSSalesEntryToReplenish_LT.LockTable();
+                                        NOSSalesEntryToReplenish_LT.FindSet(true, false);
+                                        repeat
+                                            NextLineNo_L := NextLineNo_L + 10000;
+                                            CreateReplenishmentBufferLine(ReplenishmentHeader_PT,
+                                                                          ReplenishmentLineBuffer_PT,
+                                                                          NOSSalesEntryToReplenish_LT."Item No.",
+                                                                          NOSSalesEntryToReplenish_LT."Variant Code",
+                                                                          ReplenishmentLocations_LT."Location Code",
+                                                                          NOSSalesEntryToReplenish_LT.Quantity,
+                                                                          2,
+                                                                          NextLineNo_L);
+
+                                            NOSSalesEntryToReplenish_LT."In Replenishment No." := ReplenishmentLineBuffer_PT."Document No.";
+                                            NOSSalesEntryToReplenish_LT."In Replenishment Line No." := ReplenishmentLineBuffer_PT."Line No.";
+                                            NOSSalesEntryToReplenish_LT.Modify();
+                                        until NOSSalesEntryToReplenish_LT.Next() = 0;
+                                    end;
+                                end;
+                        end;
+                    until ReplenishmentLocations_LT.Next() = 0;
+            until ColoursAssigned_PT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateReplenishmentBufferLine(ReplenishmentHeader_PT: Record "Replenishment Header"; var ReplenishmentLineBuffer_PT: Record "Replenishment Line"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; Qty_P: Decimal; ReplenishBy_P: Option " ",KeepInStockQty,Sales; var NextLineNo_P: Integer)
+    var
+        Location_LT: Record Location;
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        SizesAssigned_LT: Record "Sizes Assigned";
+        CreateNewLine_L: Boolean;
+    begin
+        if ReplenishBy_P = ReplenishBy_P::Sales then begin
+            ReplenishmentLineBuffer_PT.Reset();
+            ReplenishmentLineBuffer_PT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
+            ReplenishmentLineBuffer_PT.SetRange("Item No.", ItemNo_P);
+            ReplenishmentLineBuffer_PT.SetRange("Variant Code", VariantCode_P);
+            ReplenishmentLineBuffer_PT.SetRange("Location Code", Location_P);
+            if ReplenishmentLineBuffer_PT.Find('-') then begin
+                ReplenishmentLineBuffer_PT."Keep in Stock / Sales Quantity" := ReplenishmentLineBuffer_PT."Keep in Stock / Sales Quantity" + Qty_P;
+                ReplenishmentLineBuffer_PT.Modify();
+            end else
+                CreateNewLine_L := true;
+        end else
+            CreateNewLine_L := true;
+
+        if CreateNewLine_L then begin
+            ItemVariant_LT.Get(ItemNo_P, VariantCode_P);
+            SizesAssigned_LT.Get(ItemVariant_LT."Size Run", ItemVariant_LT.Size);
+            Location_LT.Get(Location_P);
+            if ReplenishmentHeader_PT."Type of Replenishment" = ReplenishmentHeader_PT."Type of Replenishment"::"From Location" then
+                Location_LT.TestField("Replenishment from Location");
+
+            Item_LT.Get(ItemNo_P);
+
+            ReplenishmentLineBuffer_PT.Init();
+            ReplenishmentLineBuffer_PT."Document No." := ReplenishmentHeader_PT."No.";
+            ReplenishmentLineBuffer_PT."Line No." := NextLineNo_P;
+            ReplenishmentLineBuffer_PT."Item No." := ItemNo_P;
+            ReplenishmentLineBuffer_PT."Size Run" := ItemVariant_LT."Size Run";
+            ReplenishmentLineBuffer_PT.Size := ItemVariant_LT.Size;
+            ReplenishmentLineBuffer_PT.Colour := ItemVariant_LT.Colour;
+            ReplenishmentLineBuffer_PT."Item Description" := Item_LT.Description;
+            ReplenishmentLineBuffer_PT."NOS Order Limit Quantity" := Item_LT."NOS Order Limit Quantity";
+            ReplenishmentLineBuffer_PT."NOS Pick Quantity" := Item_LT."NOS Pick Quantity";
+            ReplenishmentLineBuffer_PT."Location Code" := Location_P;
+            ReplenishmentLineBuffer_PT."Variant Code" := VariantCode_P;
+            ReplenishmentLineBuffer_PT."Size Sequence" := SizesAssigned_LT.Sequence;
+            ReplenishmentLineBuffer_PT."Replenishment from Location" := Location_LT."Replenishment from Location";
+            ReplenishmentLineBuffer_PT."Ranking Location" := Location_LT."Sequence for distribution";
+            ReplenishmentLineBuffer_PT."Restocking by" := ReplenishBy_P;
+            ReplenishmentLineBuffer_PT."Keep in Stock / Sales Quantity" := Qty_P;
+            ReplenishmentLineBuffer_PT.Insert(true);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetInventoryQty(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text[30]): Decimal
+    var
+        ValueEntry_LT: Record "Value Entry";
+    begin
+        ValueEntry_LT.Reset();
+        ValueEntry_LT.ChangeCompany(Company_P);
+        ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", Colour, "Size Run", Size, "Item Ledger Entry Type", "Location Code");
+        ValueEntry_LT.SetRange("Item No.", ItemNo_P);
+        ValueEntry_LT.SetRange("Variant Code", VariantCode_P);
+        ValueEntry_LT.SetRange("Location Code", LocationCode_P);
+        ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+        exit(ValueEntry_LT."Item Ledger Entry Quantity");
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetQtyTransferOrder(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
+    var
+        TransferLine_LT: Record "Transfer Line";
+    begin
+        TransferLine_LT.Reset();
+        TransferLine_LT.SetCurrentKey("Item No.", "Variant Code", "Transfer-to Code", "Derived From Line No.", "Shipment Date");
+        TransferLine_LT.SetRange("Item No.", ItemNo_P);
+        TransferLine_LT.SetRange("Variant Code", VariantCode_P);
+        TransferLine_LT.SetFilter("Transfer-to Code", LocationCode_P);
+        TransferLine_LT.SetRange("Derived From Line No.", 0);
+        TransferLine_LT.CalcSums("Outstanding Quantity");
+        exit(TransferLine_LT."Outstanding Quantity");
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetPurchOrderQty(ReplenishmentHeader_PT: Record "Replenishment Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
+    var
+        PurchLine_LT: Record "Purchase Line";
+    begin
+        if (ReplenishmentHeader_PT."Order Time Calc. Formula" = '') then
+            exit(0);
+
+        PurchLine_LT.Reset();
+        PurchLine_LT.SetCurrentKey("No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date");
+        PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
+        PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
+        PurchLine_LT.SetRange("No.", ItemNo_P);
+        PurchLine_LT.SetRange("Variant Code", VariantCode_P);
+        PurchLine_LT.SetFilter("Expected Receipt Date", '..%1', CalcDate(ReplenishmentHeader_PT."Order Time Calc. Formula", WorkDate()));
+        PurchLine_LT.SetRange("Location Code", LocationCode_P);
+        PurchLine_LT.CalcSums("Outstanding Quantity");
+        exit(PurchLine_LT."Outstanding Quantity");
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetInvQtyReplenishmentLocation(var InvQtyReplacmentLocBuffer_PT: Record "NOS Sales Entry to Replenish"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; EntryNo_P: Integer): Decimal
+    begin
+        InvQtyReplacmentLocBuffer_PT.Reset();
+        InvQtyReplacmentLocBuffer_PT.SetRange("Item No.", ItemNo_P);
+        InvQtyReplacmentLocBuffer_PT.SetRange("Variant Code", VariantCode_P);
+        InvQtyReplacmentLocBuffer_PT.SetRange("Location Code", LocationCode_P);
+        if InvQtyReplacmentLocBuffer_PT.FindFirst() then
+            exit(InvQtyReplacmentLocBuffer_PT.Quantity);
+
+        InvQtyReplacmentLocBuffer_PT.Init();
+        InvQtyReplacmentLocBuffer_PT."Entry No." := EntryNo_P;
+        InvQtyReplacmentLocBuffer_PT."Item No." := ItemNo_P;
+        InvQtyReplacmentLocBuffer_PT."Variant Code" := VariantCode_P;
+        InvQtyReplacmentLocBuffer_PT."Location Code" := LocationCode_P;
+        InvQtyReplacmentLocBuffer_PT.Quantity := GetInventoryQty(ItemNo_P, VariantCode_P, LocationCode_P, CompanyName());
+        InvQtyReplacmentLocBuffer_PT.Insert();
+
+        exit(InvQtyReplacmentLocBuffer_PT.Quantity);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetQtyInReplenishmentDocument(ReplenishmentHeader_PT: Record "Replenishment Header"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]): Decimal
+    var
+        ReplenishmentLine_LT: Record "Replenishment Line";
+    begin
+        //Menge Artikelvariante die bereits im Beleg auf gleichen Nachsortierlagerort ist ermitteln (vom Bestand abziehen)
+        ReplenishmentLine_LT.Reset();
+        ReplenishmentLine_LT.SetCurrentKey("Document No.", "Item No.", "Variant Code", "Location Code", "Document Created", "Replenishment from Location");
+        ReplenishmentLine_LT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
+        ReplenishmentLine_LT.SetRange("Item No.", ItemNo_P);
+        ReplenishmentLine_LT.SetRange("Variant Code", VariantCode_P);
+        ReplenishmentLine_LT.SetRange("Document Created", false);
+        ReplenishmentLine_LT.SetRange("Replenishment from Location", Location_P);
+        ReplenishmentLine_LT.CalcSums(Quantity);
+
+        exit(ReplenishmentLine_LT.Quantity);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetCorrectionFactor(ItemNo_P: Code[20]; Colour_P: Code[35]; Location_P: Code[10]): Decimal
+    var
+        NOSCorrectionFactor_LT: Record "NOS Correction Factor";
+        Item_LT: Record Item;
+    begin
+        // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
+
+        //Suche MIT Lagerort
+        NOSCorrectionFactor_LT.Reset();
+        NOSCorrectionFactor_LT.SetRange("Item No.", ItemNo_P);
+        NOSCorrectionFactor_LT.SetRange("Colour Code", Colour_P);
+        NOSCorrectionFactor_LT.SetRange("Location Code", Location_P);
+        NOSCorrectionFactor_LT.SetFilter("Starting Date", '..%1|%2', WorkDate(), 0D);
+        NOSCorrectionFactor_LT.SetFilter("Ending Date", '%1..|%2', WorkDate(), 0D);
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+
+        NOSCorrectionFactor_LT.SetRange("Colour Code", '');
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+        Item_LT.Get(ItemNo_P);
+        NOSCorrectionFactor_LT.SetRange("Item No.", '');
+        NOSCorrectionFactor_LT.SetRange(Division, Item_LT.Division);
+        NOSCorrectionFactor_LT.SetRange("Main Waregroup", Item_LT."Main Waregroup");
+        NOSCorrectionFactor_LT.SetRange("Item Category Code", Item_LT."Item Category Code");
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+        NOSCorrectionFactor_LT.SetRange("Item Category Code", '');
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+        NOSCorrectionFactor_LT.SetRange("Main Waregroup", '');
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+        NOSCorrectionFactor_LT.SetRange(Division, '');
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+        //Suche OHNE Lagerort
+        NOSCorrectionFactor_LT.SetRange("Location Code", '');
+        NOSCorrectionFactor_LT.SetRange("Item No.", ItemNo_P);
+        NOSCorrectionFactor_LT.SetRange("Colour Code", Colour_P);
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+        NOSCorrectionFactor_LT.SetRange("Colour Code", '');
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+        NOSCorrectionFactor_LT.SetRange("Item No.", '');
+        NOSCorrectionFactor_LT.SetRange(Division, Item_LT.Division);
+        NOSCorrectionFactor_LT.SetRange("Main Waregroup", Item_LT."Main Waregroup");
+        NOSCorrectionFactor_LT.SetRange("Item Category Code", Item_LT."Item Category Code");
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+        NOSCorrectionFactor_LT.SetRange("Item Category Code", '');
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+        NOSCorrectionFactor_LT.SetRange("Main Waregroup", '');
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+
+        NOSCorrectionFactor_LT.SetRange(Division, '');
+        if NOSCorrectionFactor_LT.FindFirst() then
+            exit(NOSCorrectionFactor_LT."Correction Factor");
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteNOSCorrectionFactors(var ItemCategory_PT: Record "Item Category")
+    var
+        NOSCorrectionFactor_LT: Record "NOS Correction Factor";
+    begin
+        NOSCorrectionFactor_LT.Reset();
+        NOSCorrectionFactor_LT.SetRange("Item Category Code", ItemCategory_PT.Code);
+        if not NOSCorrectionFactor_LT.IsEmpty() then
+            NOSCorrectionFactor_LT.DeleteAll();
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetQtyNotReplLastDoc(var ReplenishmentLine_PT: Record "Replenishment Line" temporary; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
+    var
+        NOSSalesEntryToReplenish_LT: Record "NOS Sales Entry to Replenish";
+    begin
+        NOSSalesEntryToReplenish_LT.Reset();
+        NOSSalesEntryToReplenish_LT.SetCurrentKey("Source Type", "Item No.", "Variant Code", "Location Code");
+        NOSSalesEntryToReplenish_LT.SetRange("Source Type", NOSSalesEntryToReplenish_LT."Source Type"::Replenishment);
+        NOSSalesEntryToReplenish_LT.SetRange("Item No.", ItemNo_P);
+        NOSSalesEntryToReplenish_LT.SetRange("Variant Code", VariantCode_P);
+        NOSSalesEntryToReplenish_LT.SetRange("Location Code", LocationCode_P);
+        NOSSalesEntryToReplenish_LT.LockTable();
+        //nur wenn letzte Mengen nicht bereits in Beleg übernommen worden, diese Mengen berücksichtigen
+        if NOSSalesEntryToReplenish_LT.FindLast() then
+            if NOSSalesEntryToReplenish_LT."In Replenishment No." = '' then begin
+                NOSSalesEntryToReplenish_LT."In Replenishment No." := ReplenishmentLine_PT."Document No.";
+                NOSSalesEntryToReplenish_LT."In Replenishment Line No." := ReplenishmentLine_PT."Line No.";
+                NOSSalesEntryToReplenish_LT.Modify();
+                exit(NOSSalesEntryToReplenish_LT.Quantity);
+            end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateDocuments(var ReplenishmentHeader_PT: Record "Replenishment Header"; AskConfirm_P: Boolean)
+    var
+        ReplenishmentLine_LT: Record "Replenishment Line";
+        Location_LT: Record Location;
+        PurchHeader_LT: Record "Purchase Header";
+        TempPurchHeaderToRelease_LTT: Record "Purchase Header" temporary;
+        TransferHeader_LT: Record "Transfer Header";
+        TempTransferHeaderToRelease_LTT: Record "Transfer Header" temporary;
+        ItemLedgerEntryDummy_LT: Record "Item Ledger Entry";
+        ReleasePurchOrder_LC: Codeunit "Release Purchase Document";
+        ReleaseTransferDocument_LC: Codeunit "Release Transfer Document";
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        LocationIsDirectShipment_L: Boolean;
+        CreateDocumentsQst: Label 'Would you like to create the documents?';
+        CreateDocumentsLbl: Label 'Create Documents';
+    begin
+        if AskConfirm_P then
+            if not Confirm(CreateDocumentsQst) then
+                exit;
+
+        ReplenishmentHeader_PT.TestField("Documents Created", false);
+
+        case ReplenishmentHeader_PT."Type of Replenishment" of
+            ReplenishmentHeader_PT."Type of Replenishment"::"Create Purchase Order":
+                begin
+                    ReplenishmentHeader_PT.TestField("Create Type of Purchase Order");
+                    ReplenishmentHeader_PT.TestField("Expected Receipt Date Order");
+                    ReplenishmentHeader_PT.TestField("Order Date");
+                end;
+        end;
+
+        ReplenishmentLine_LT.Reset();
+        ReplenishmentLine_LT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
+        ReplenishmentLine_LT.SetRange("Document Created", false);
+        ReplenishmentLine_LT.SetRange("Not to Replenish", false);
+        if ReplenishmentLine_LT.FindSet(true, false) then begin
+            DialogMgt_LC.OpenDialog(ReplenishmentLine_LT.Count(), CreateDocumentsLbl);
+            repeat
+                DialogMgt_LC.UpdateDialog(20);
+
+                case ReplenishmentHeader_PT."Type of Replenishment" of
+                    ReplenishmentHeader_PT."Type of Replenishment"::"Create Purchase Order":
+                        begin
+                            //Bestellungen
+                            Location_LT.Get(ReplenishmentLine_LT."Location Code");
+                            LocationIsDirectShipment_L := Location_LT."Direct Shipment";
+                            if not LocationIsDirectShipment_L then
+                                ReplenishmentHeader_PT.TestField("Purch. Order to Location");
+
+                            CreatePurchHeader(ReplenishmentHeader_PT,
+                                              ReplenishmentLine_LT,
+                                              PurchHeader_LT,
+                                              LocationIsDirectShipment_L);
+
+
+                            if not TempPurchHeaderToRelease_LTT.Get(PurchHeader_LT."Document Type", PurchHeader_LT."No.") then begin
+                                TempPurchHeaderToRelease_LTT.Init();
+                                TempPurchHeaderToRelease_LTT."Document Type" := PurchHeader_LT."Document Type";
+                                TempPurchHeaderToRelease_LTT."No." := PurchHeader_LT."No.";
+                                TempPurchHeaderToRelease_LTT.Insert();
+                            end;
+                            CreatePurchLine(PurchHeader_LT, ReplenishmentLine_LT);
+
+                        end;
+                    ReplenishmentHeader_PT."Type of Replenishment"::"From Location":
+                        begin
+                            //Umlagerungsaufträge
+
+                            CreateTransferHeader(ReplenishmentLine_LT, ReplenishmentHeader_PT, TransferHeader_LT);
+                            if not TempTransferHeaderToRelease_LTT.Get(TransferHeader_LT."No.") then begin
+                                TempTransferHeaderToRelease_LTT.Init();
+                                TempTransferHeaderToRelease_LTT."No." := TransferHeader_LT."No.";
+                                TempTransferHeaderToRelease_LTT.Insert();
+                            end;
+                            CreateTransferLine(TransferHeader_LT, ReplenishmentLine_LT);
+                        end;
+                end;
+
+                ReplenishmentLine_LT."Document Created" := true;
+                ReplenishmentLine_LT.Modify();
+            until ReplenishmentLine_LT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
+
+        //nicht nachsortierte Mengen bei Art = Abverkauf speichern
+        ReplenishmentLine_LT.Reset();
+        ReplenishmentLine_LT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
+        ReplenishmentLine_LT.SetRange("Document Created", true);
+        ReplenishmentLine_LT.SetRange("Restocking by", ReplenishmentLine_LT."Restocking by"::Sales);
+        ReplenishmentLine_LT.SetFilter("Quantity not possible to repl.", '>%1', 0);
+        if ReplenishmentLine_LT.Find('-') then
+            repeat
+                InsertSalesQtyToReplenish(false, ItemLedgerEntryDummy_LT, ReplenishmentLine_LT);
+            until ReplenishmentLine_LT.Next() = 0;
+
+
+        //Bestellungen freigeben
+        TempPurchHeaderToRelease_LTT.Reset();
+        if TempPurchHeaderToRelease_LTT.Find('-') then
+            repeat
+                PurchHeader_LT.Reset();
+                PurchHeader_LT.Get(TempPurchHeaderToRelease_LTT."Document Type", TempPurchHeaderToRelease_LTT."No.");
+                Clear(ReleasePurchOrder_LC);
+                ReleasePurchOrder_LC.PerformManualRelease(PurchHeader_LT);
+            until TempPurchHeaderToRelease_LTT.Next() = 0;
+
+        //Umlagerungsaufträge freigeben
+        TempTransferHeaderToRelease_LTT.Reset();
+        if TempTransferHeaderToRelease_LTT.Find('-') then
+            repeat
+                TransferHeader_LT.Reset();
+                TransferHeader_LT.Get(TempTransferHeaderToRelease_LTT."No.");
+                Clear(ReleaseTransferDocument_LC);
+                ReleaseTransferDocument_LC.Run(TransferHeader_LT);
+            until TempTransferHeaderToRelease_LTT.Next() = 0;
+
+        if ReplenishmentHeader_PT."Delete after Processing" then begin
+            ReplenishmentLine_LT.Reset();
+            ReplenishmentLine_LT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
+            ReplenishmentLine_LT.DeleteAll();
+        end else begin
+            ReplenishmentHeader_PT.Validate("Documents Created", true);
+            ReplenishmentHeader_PT.Modify();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePurchHeader(ReplenishmentHeader_PT: Record "Replenishment Header"; ReplenishmentLine_PT: Record "Replenishment Line"; var PurchHeader_PT: Record "Purchase Header"; LocationIsDirectShipment_P: Boolean)
+    var
+        Item_LT: Record Item;
+    begin
+        Item_LT.Get(ReplenishmentLine_PT."Item No.");
+        Item_LT.TestField("Vendor No.");
+
+        PurchHeader_PT.Reset();
+        PurchHeader_PT.SetCurrentKey("Replenishment No.", "Buy-from Vendor No.", "Location Code", "Document Type");
+        PurchHeader_PT.SetRange("Document Type", PurchHeader_PT."Document Type"::Order);
+        PurchHeader_PT.SetRange("Replenishment No.", ReplenishmentLine_PT."Document No.");
+        PurchHeader_PT.SetRange("Buy-from Vendor No.", Item_LT."Vendor No.");
+        if LocationIsDirectShipment_P then
+            PurchHeader_PT.SetRange("Location Code", ReplenishmentLine_PT."Location Code")
+        else
+            PurchHeader_PT.SetRange("Location Code", ReplenishmentHeader_PT."Purch. Order to Location");
+        if PurchHeader_PT.FindFirst() then
+            exit;
+
+        PurchHeader_PT.Init();
+        PurchHeader_PT."Document Type" := PurchHeader_PT."Document Type"::Order;
+        PurchHeader_PT."No." := '';
+        PurchHeader_PT.Insert(true);
+
+        PurchHeader_PT.Validate("Order Type (variable)", ReplenishmentHeader_PT."Create Type of Purchase Order");
+        if ReplenishmentHeader_PT."Order Date" <> 0D then
+            PurchHeader_PT.Validate("Order Date", ReplenishmentHeader_PT."Order Date");
+
+        if ReplenishmentHeader_PT."Expected Receipt Date Order" <> 0D then
+            PurchHeader_PT.Validate("Expected Receipt Date", ReplenishmentHeader_PT."Expected Receipt Date Order");
+
+
+        PurchHeader_PT.Validate("Buy-from Vendor No.", Item_LT."Vendor No.");
+
+        if LocationIsDirectShipment_P then
+            PurchHeader_PT.Validate("Location Code", ReplenishmentLine_PT."Location Code")
+        else
+            PurchHeader_PT.Validate("Location Code", ReplenishmentHeader_PT."Purch. Order to Location");
+
+        if ReplenishmentHeader_PT."Purchaser Code" <> '' then
+            PurchHeader_PT."Purchaser Code" := ReplenishmentHeader_PT."Purchaser Code";
+
+        PurchHeader_PT."Replenishment No." := ReplenishmentLine_PT."Document No.";
+        PurchHeader_PT."NOS Order" := true;
+        PurchHeader_PT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePurchLine(PurchHeader_PT: Record "Purchase Header"; ReplenishmentLine_PT: Record "Replenishment Line")
+    var
+        PurchLine_LT: Record "Purchase Line";
+        NextLine_L: Integer;
+    begin
+        PurchLine_LT.Reset();
+        PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        PurchLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
+        PurchLine_LT.SetRange("Document No.", PurchHeader_PT."No.");
+        PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
+        PurchLine_LT.SetRange("No.", ReplenishmentLine_PT."Item No.");
+        PurchLine_LT.SetRange("Variant Code", ReplenishmentLine_PT."Variant Code");
+        if not PurchLine_LT.FindSet(true, false) then begin
+            PurchLine_LT.Reset();
+            PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
+            PurchLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
+            PurchLine_LT.SetRange("Document No.", PurchHeader_PT."No.");
+            if PurchLine_LT.FindLast() then
+                NextLine_L := PurchLine_LT."Line No." + 10000
+            else
+                NextLine_L := 10000;
+
+            PurchLine_LT.Init();
+            PurchLine_LT."Document Type" := PurchHeader_PT."Document Type";
+            PurchLine_LT."Document No." := PurchHeader_PT."No.";
+            PurchLine_LT."Line No." := NextLine_L;
+            PurchLine_LT.Insert(true);
+
+            PurchLine_LT.Validate(Type, PurchLine_LT.Type::Item);
+            PurchLine_LT.Validate("No.", ReplenishmentLine_PT."Item No.");
+            PurchLine_LT.Validate("Variant Code", ReplenishmentLine_PT."Variant Code");
+            PurchLine_LT.Modify();
+        end;
+        PurchLine_LT.Validate(Quantity, PurchLine_LT.Quantity + ReplenishmentLine_PT.Quantity);
+        PurchLine_LT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateTransferHeader(ReplenishmentLine_PT: Record "Replenishment Line"; ReplenishmentHeader_PT: Record "Replenishment Header"; var TransferHeader_PT: Record "Transfer Header")
+    begin
+        TransferHeader_PT.Reset();
+        // BE.Terna FN FL 20.03.17...
+        TransferHeader_PT.SetCurrentKey("Source No.", "Source Subtype", "Transfer-from Code", "Transfer-to Code", Status);
+        TransferHeader_PT.SetRange("Source Type", Database::"Replenishment Header");
+        TransferHeader_PT.SetRange("Source No.", ReplenishmentLine_PT."Document No.");
+        // ...BE.Terna FN FL 20.03.17
+        // statt:
+        //!!TransferHeader_PT.SetRange("From Replenishment Doc.-No.",ReplenishmentLine_PT."Document No.");
+
+        TransferHeader_PT.SetRange("Transfer-from Code", ReplenishmentLine_PT."Replenishment from Location");
+        TransferHeader_PT.SetRange("Transfer-to Code", ReplenishmentLine_PT."Location Code");
+        if TransferHeader_PT.FindFirst() then
+            exit;
+
+        TransferHeader_PT.Init();
+        TransferHeader_PT."No." := '';
+        TransferHeader_PT.Insert(true);
+
+        TransferHeader_PT.Validate("Transfer-from Code", ReplenishmentLine_PT."Replenishment from Location");
+        TransferHeader_PT.Validate("Transfer-to Code", ReplenishmentLine_PT."Location Code");
+        // BE.Terna FN FL 20.03.17...
+        TransferHeader_PT."Source Type" := Database::"Replenishment Header";
+        TransferHeader_PT."Source No." := ReplenishmentLine_PT."Document No.";
+        // ...BE.Terna FN FL 20.03.17
+        // statt:
+        //!!TransferHeader_PT."From Replenishment Doc.-No." := ReplenishmentLine_PT."Document No.";
+        TransferHeader_PT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateTransferLine(TransferHeader_PT: Record "Transfer Header"; OrderProposalLine_PT: Record "Replenishment Line")
+    var
+        TransferLine_LT: Record "Transfer Line";
+        NextLineNo_L: Integer;
+    begin
+        TransferLine_LT.Reset();
+        TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
+        if TransferLine_LT.FindLast() then
+            NextLineNo_L := TransferLine_LT."Line No." + 10000
+        else
+            NextLineNo_L := 10000;
+
+        TransferLine_LT.Init();
+        TransferLine_LT."Document No." := TransferHeader_PT."No.";
+        TransferLine_LT."Line No." := NextLineNo_L;
+        TransferLine_LT.Insert(true);
+
+        TransferLine_LT.Validate("Item No.", OrderProposalLine_PT."Item No.");
+        TransferLine_LT.Validate("Variant Code", OrderProposalLine_PT."Variant Code");
+        TransferLine_LT.Validate(Quantity, OrderProposalLine_PT.Quantity);
+        TransferLine_LT.Validate("Qty. to Ship", OrderProposalLine_PT.Quantity);
+        TransferLine_LT."From Replenishment Doc.-No." := OrderProposalLine_PT."Document No.";
+        TransferLine_LT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckStartEndDate(StartingDate_P: Date; EndingDate_P: Date)
+    var
+        EndingDateLessThanStartingDateErr: Label 'Ending Date is less than Starting Date.';
+    begin
+        if EndingDate_P = 0D then
+            exit;
+
+        if EndingDate_P < StartingDate_P then
+            Error(EndingDateLessThanStartingDateErr);
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateColourAssignedFromItem(Item_PT: Record Item; FieldNo_P: Integer)
+    var
+        ColoursAssigned_LT: Record "Colours Assigned";
+        UpdateColoursAssignedQst: Label 'Would you like to update the colours assigned?';
+    begin
+        if not Confirm(UpdateColoursAssignedQst) then
+            exit;
+
+        ColoursAssigned_LT.Reset();
+        ColoursAssigned_LT.SetRange("Item No.", Item_PT."No.");
+
+        case FieldNo_P of
+            Item_PT.FieldNo(NOS):
+                ColoursAssigned_LT.ModifyAll(NOS, Item_PT.NOS, true);
+
+            Item_PT.FieldNo("Replenishment by"):
+                ColoursAssigned_LT.ModifyAll("Restocking by", Item_PT."Replenishment by", true);
+
+            Item_PT.FieldNo("NOS Starting Date"):
+                ColoursAssigned_LT.ModifyAll("NOS Starting Date", Item_PT."NOS Starting Date", true);
+
+            Item_PT.FieldNo("NOS Ending Date"):
+                ColoursAssigned_LT.ModifyAll("NOS Ending Date", Item_PT."NOS Ending Date", true);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure InsertSalesQtyToReplenish(CallFromItemLedgerEntry_P: Boolean; ItemLedgerEntry_PT: Record "Item Ledger Entry"; ReplenishmentLine_PT: Record "Replenishment Line")
+    var
+        NOSSalesEntryToReplenish_LT: Record "NOS Sales Entry to Replenish";
+        ColoursAssigned_LT: Record "Colours Assigned";
+        NextEntryNo_L: Integer;
+    begin
+        if CallFromItemLedgerEntry_P then begin
+            if ItemLedgerEntry_PT."Entry Type" <> ItemLedgerEntry_PT."Entry Type"::Sale then
+                exit;
+
+            if ItemLedgerEntry_PT.Quantity > 0 then   //keine Retouren
+                exit;
+
+            if ItemLedgerEntry_PT.Colour = '' then // Buchung ohne FN Artikelvariante (Einrichtung in Fashion Setup)
+                exit;
+
+            ColoursAssigned_LT.Get(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT.Colour);
+            if not (ColoursAssigned_LT.NOS and (ColoursAssigned_LT."Restocking by" = ColoursAssigned_LT."Restocking by"::Sales)) then
+                exit;
+        end;
+
+        NOSSalesEntryToReplenish_LT.LockTable();
+        NOSSalesEntryToReplenish_LT.Reset();
+        if NOSSalesEntryToReplenish_LT.FindLast() then
+            NextEntryNo_L := NOSSalesEntryToReplenish_LT."Entry No." + 1
+        else
+            NextEntryNo_L := 1;
+
+        NOSSalesEntryToReplenish_LT.Init();
+        NOSSalesEntryToReplenish_LT."Entry No." := NextEntryNo_L;
+        NOSSalesEntryToReplenish_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+
+        if CallFromItemLedgerEntry_P then begin
+            NOSSalesEntryToReplenish_LT."Posting Date" := ItemLedgerEntry_PT."Posting Date";
+            NOSSalesEntryToReplenish_LT."Entry Type" := ItemLedgerEntry_PT."Entry Type";
+            NOSSalesEntryToReplenish_LT."Item No." := ItemLedgerEntry_PT."Item No.";
+            NOSSalesEntryToReplenish_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
+            NOSSalesEntryToReplenish_LT."Size Run" := ItemLedgerEntry_PT."Size Run";
+            NOSSalesEntryToReplenish_LT.Size := ItemLedgerEntry_PT.Size;
+            NOSSalesEntryToReplenish_LT.Colour := ItemLedgerEntry_PT.Colour;
+            NOSSalesEntryToReplenish_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
+            NOSSalesEntryToReplenish_LT.Quantity := ItemLedgerEntry_PT.Quantity * -1;
+            NOSSalesEntryToReplenish_LT."Source Type" := NOSSalesEntryToReplenish_LT."Source Type"::"Item Ledger Entry";
+        end else begin
+            NOSSalesEntryToReplenish_LT."Posting Date" := WorkDate();
+            NOSSalesEntryToReplenish_LT."Entry Type" := NOSSalesEntryToReplenish_LT."Entry Type"::" ";
+            NOSSalesEntryToReplenish_LT."Item No." := ReplenishmentLine_PT."Item No.";
+            NOSSalesEntryToReplenish_LT."Variant Code" := ReplenishmentLine_PT."Variant Code";
+            NOSSalesEntryToReplenish_LT."Size Run" := ReplenishmentLine_PT."Size Run";
+            NOSSalesEntryToReplenish_LT.Size := ReplenishmentLine_PT.Size;
+            NOSSalesEntryToReplenish_LT.Colour := ReplenishmentLine_PT.Colour;
+            NOSSalesEntryToReplenish_LT."Location Code" := ReplenishmentLine_PT."Location Code";
+            NOSSalesEntryToReplenish_LT.Quantity := ReplenishmentLine_PT."Quantity not possible to repl.";
+            NOSSalesEntryToReplenish_LT."Source Type" := NOSSalesEntryToReplenish_LT."Source Type"::Replenishment;
+        end;
+
+        NOSSalesEntryToReplenish_LT.Insert(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CalcReplenishmentStatistic(ReplenishmentHeader_PT: Record "Replenishment Header"; var QtyToReplenish_P: Decimal; var QtyNotToReplenish_P: Decimal)
+    var
+        ReplenishmentLine_LT: Record "Replenishment Line";
+    begin
+        ReplenishmentLine_LT.Reset();
+        ReplenishmentLine_LT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
+        ReplenishmentLine_LT.CalcSums(Quantity, "Quantity not possible to repl.");
+        QtyNotToReplenish_P := ReplenishmentLine_LT."Quantity not possible to repl.";
+        QtyToReplenish_P := ReplenishmentLine_LT.Quantity;
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteReplenishmentLocations(var Location_PT: Record Location)
+    var
+        ReplenishmentLocations_LT: Record "Replenishment Locations";
+    begin
+        // Delete Replenishment Locations
+        ReplenishmentLocations_LT.Reset();
+        ReplenishmentLocations_LT.SetRange("Location Code", Location_PT.Code);
+        ReplenishmentLocations_LT.DeleteAll(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure DeleteNOSCorrectionFactors(var Location_PT: Record Location)
+    var
+        NOSCorrectionFactor_LT: Record "NOS Correction Factor";
+    begin
+        // Delete NOS Correction Factors
+        NOSCorrectionFactor_LT.Reset();
+        NOSCorrectionFactor_LT.SetRange("Location Code", Location_PT.Code);
+        NOSCorrectionFactor_LT.DeleteAll();
+    end;
+}
+

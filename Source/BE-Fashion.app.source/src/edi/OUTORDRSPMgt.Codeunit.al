@@ -1,0 +1,428 @@
+codeunit 5079457 "OUT ORDRSP Mgt."
+{
+    // BEDAV CZ 14.03.16 FinishEventJournalEntry um Parameter erweitert
+    //                   GetFileName um Parameter erweitert
+    //                   AddBom hinzugefügt
+    //                   Use UTF-8 Files ergänzt
+    // BEDAV BL 27.05.2016 "EDI alternative Consignee" exisitert nicht mehr in Ship-to Address
+    // BEDAV BL 30.05.2016 seperater Funktionsaufruf CheckEDIInfoInSalesHeader und CheckEDIInfoInSalesLine in CheckEDIInfoInSalesOrder
+    // beterna DAN 05.09.17 Fehlerhebung bei Export mehrere ORDRSP an einen Empfänger ohne Zusammenfassen.
+    // beterna BL 30.07.2018 : An. Fehlermeldung CheckEDIInfoInSalesOrder
+
+
+    trigger OnRun()
+    var
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+    begin
+        EDIMgt_LC.StartEdiProcessMgt(Database::"OUT ORDRSP Header", '', 0, false, HideDialog_G);
+    end;
+
+    var
+        TempOUTORDRSPHeader_GTT: Record "OUT ORDRSP Header" temporary;
+        HideDialog_G: Boolean;
+
+    [Scope('OnPrem')]
+    procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
+    var
+        TempGLN_LTT: Record GLN temporary;
+        EDISetup_LT: Record "EDI Setup";
+        OUTORDRSPLine_LT: Record "OUT ORDRSP Line";
+        EDIEventJournal_LT: Record "EDI Event Journal";
+        OUTORDRSPHeader2_LT: Record "OUT ORDRSP Header";
+        OUTORDRSPHeader_LT: Record "OUT ORDRSP Header";
+        EDIExportHandler_LT: Record "EDI Export Handler";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        DialogMgt_LC: Codeunit "Dialog Mgt.";
+        EDIExportMgt_LC: Codeunit "EDI Export Mgt.";
+        RecRef_LTR: RecordRef;
+        File_L: File;
+        FileDate_L: Date;
+        FileTime_L: Time;
+        TempFileName_L: Text;
+        FileName_L: Text;
+        Line_L: Text;
+        ConstSeparator_L: Text;
+        LastFieldNo_L: Integer;
+        FileCreated_L: Boolean;
+        ExportingToFileTxt: Label 'Exporting to file';
+    begin
+        if TempOUTORDRSPHeader_GTT.IsEmpty() then
+            exit;
+
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField(Separator);
+        ConstSeparator_L := EDISetup_LT.Separator;
+
+        TempOUTORDRSPHeader_GTT.Reset();
+        TempOUTORDRSPHeader_GTT.SetCurrentKey("ID Receiver");
+        if TempOUTORDRSPHeader_GTT.FindSet(true, false) then
+            repeat
+                if (not TempGLN_LTT.Get(TempOUTORDRSPHeader_GTT."ID Receiver")) or
+                   (not SummarizedExport_P)
+                then begin
+                    EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT ORDERS", FileCreated_L);
+
+                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTORDRSPHeader_GTT."Message Name", TempOUTORDRSPHeader_GTT."ID Receiver", TempOUTORDRSPHeader_GTT."No.",
+                                                     EDIEventJournal_LT."Document Type"::"OUT ORDRSP", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
+                    then
+                        exit;
+
+                    // Datei Kopfsatz
+                    RecRef_LTR.GetTable(TempOUTORDRSPHeader_GTT);
+                    LastFieldNo_L := TempOUTORDRSPHeader_GTT.FieldNo("ID Sender");
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDRSPHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
+                        File_L.Write(Line_L);
+
+                    if SummarizedExport_P then begin   // beterna DAN 05.09.17
+                        TempGLN_LTT.Init();
+                        TempGLN_LTT.GLN := TempOUTORDRSPHeader_GTT."ID Receiver";
+                        TempGLN_LTT.Insert();
+                    end;                               // beterna DAN 05.09.17
+                end;
+
+                // Positionsdaten
+                OUTORDRSPLine_LT.Reset();
+                OUTORDRSPLine_LT.SetRange("Document No.", TempOUTORDRSPHeader_GTT."No.");
+                if OUTORDRSPLine_LT.FindSet() then begin
+                    LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTORDRSPLine_LT);
+                    if not HideDialog_G then
+                        DialogMgt_LC.OpenDialog(OUTORDRSPLine_LT.Count(), ExportingToFileTxt);
+                    repeat
+                        RecRef_LTR.GetTable(OUTORDRSPLine_LT);
+                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTORDRSPLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                            File_L.Write(Line_L);
+                        if not HideDialog_G then
+                            DialogMgt_LC.UpdateDialog(0);
+                    until OUTORDRSPLine_LT.Next() = 0;
+                    if not HideDialog_G then
+                        DialogMgt_LC.CloseDialog();
+                end;
+
+                OUTORDRSPHeader_LT.Get(TempOUTORDRSPHeader_GTT."No.");
+                OUTORDRSPHeader_LT."File created" := true;
+                OUTORDRSPHeader_LT."File Creation Date" := FileDate_L;
+                OUTORDRSPHeader_LT."File Creation Time" := FileTime_L;
+                OUTORDRSPHeader_LT."File Name" := FileName_L;
+                OUTORDRSPHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
+                OUTORDRSPHeader_LT.Modify();
+
+                OUTORDRSPHeader2_LT.Reset();
+                OUTORDRSPHeader2_LT.SetFilter("No.", '<>%1', OUTORDRSPHeader_LT."No.");
+                OUTORDRSPHeader2_LT.SetRange("Export Entry No.", OUTORDRSPHeader_LT."Export Entry No.");
+                OUTORDRSPHeader2_LT.SetRange("File created", false);
+                if OUTORDRSPHeader2_LT.IsEmpty() then
+                    EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+
+            until TempOUTORDRSPHeader_GTT.Next() = 0;
+
+        EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT ORDRSP", FileCreated_L);
+    end;
+
+    [Scope('OnPrem')]
+    procedure AddORDRSPToGlobalTempRec(OUTORDRSPHeader_PT: Record "OUT ORDRSP Header")
+    var
+        OUTORDRSPHeader_LT: Record "OUT ORDRSP Header";
+        EDIExportHandler_LT: Record "EDI Export Handler";
+    begin
+        if not OUTORDRSPHeader_LT.Get(OUTORDRSPHeader_PT."No.") then
+            exit;
+
+        OUTORDRSPHeader_LT.TestField("File created", false);
+
+        EDIExportHandler_LT.Get(OUTORDRSPHeader_LT."Export Entry No.");
+        EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Export);
+
+        TempOUTORDRSPHeader_GTT.Init();
+        TempOUTORDRSPHeader_GTT.TransferFields(OUTORDRSPHeader_LT);
+        TempOUTORDRSPHeader_GTT.Insert();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckEDIInfoInSalesOrder(var EDIExportHandler_PT: Record "EDI Export Handler"; SalesHeader_PT: Record "Sales Header"): Boolean
+    var
+        SalesLine_LT: Record "Sales Line";
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        ErrorText_L: Text;
+        PurchaseOrderStatusErr: Label 'Puchase Order %1 status is not %2.', Comment = '%1 %2';
+        NoOrderLineWithOutstandingQtyExistingErr: Label 'No Order Line with outstanding quantity existing.';
+    begin
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+        EDIErrorCodesSetup_LT.Get();
+
+        Clear(EDIMgt_LC);
+        EDIMgt_LC.SetSkipError(true);
+        EDIExportHandler_PT."Has Error" := false;
+
+        //Prüfung ob freigegeben
+        if SalesHeader_PT.Status <> SalesHeader_PT.Status::Released then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderStatusErr, SalesHeader_PT."No.", SalesHeader_PT.Status::Released), '');
+        end;
+
+        //Zeilen überprüfen
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey("Document No.", "Location Code", "No.", "Variant Code");
+        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        // !! SalesLine_LT.SetRange("Quantity Received",0);
+        SalesLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
+        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+
+        if SalesLine_LT.FindSet() then begin
+            //Header Prüfen, wenn Zeilen vorhanden
+            CheckEDIInfoInSalesHeader(EDIExportHandler_PT, SalesHeader_PT, EDIMgt_LC);
+            repeat
+                CheckEDIInfoInSalesLine(EDIExportHandler_PT, SalesHeader_PT, SalesLine_LT, EDIMgt_LC);
+            until SalesLine_LT.Next() = 0;
+        end else begin
+            //Keine Zeilen für Erstellung der OUT ORDRSP vorhanden
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := NoOrderLineWithOutstandingQtyExistingErr;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        end;
+
+        EDIExportHandler_PT.Modify();
+        exit(not EDIExportHandler_PT."Has Error");
+    end;
+
+    local procedure CheckEDIInfoInSalesHeader(var EDIExportHandler_PT: Record "EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "EDI Mgt.")
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        OUTORDRSPHeader_LT: Record "OUT ORDRSP Header";
+        EDIPartner_LT: Record "EDI Partner";
+        EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
+        ErrorText_L: Text;
+        Parameter_L: Code[10];
+    begin
+        EDIErrorCodesSetup_LT.Get();
+        Parameter_L := '';
+
+        EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_PT."Sell-to Customer No.", 0));
+
+        // Prüfen, ob eine GLN für ID des Senders ermittelt werden kann.... (an Hand des EDI Partner Codes ermitteln...)
+        EDIMgt_PC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPHeader_LT.FieldCaption("ID Sender"));
+        end;
+
+        // Prüfen, ob eine GLN für die Empfänger ID ermittelt werden kann ...
+        if EDIMgt_PC.GetReceiverFromEdiPartnerCode(EDIPartner_LT.Code, Parameter_L, ErrorText_L) = '' then
+            EDIMgt_PC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPHeader_LT.FieldCaption("ID Receiver"));
+        end;
+    end;
+
+    local procedure CheckEDIInfoInSalesLine(var EDIExportHandler_PT: Record "EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line"; var EDIMgt_PC: Codeunit "EDI Mgt.")
+    var
+        EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
+        OUTORDRSPLine_LT: Record "OUT ORDRSP Line";
+        ErrorText_L: Text;
+        Parameter_L: Code[10];
+        NotFoundErr: Label '%1 in %2 %3 not found.', Comment = '%1 %2 %3';
+        CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
+    begin
+        EDIErrorCodesSetup_LT.Get();
+        Parameter_L := '';
+
+        // Prüfen, ob eine GLN für die Debitor GLN ermittelt werden kann ...
+        EDIMgt_PC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPLine_LT.FieldCaption("GLN Customer"));
+        end;
+
+        // Prüfen, ob eine GLN für den Warenempfänger gefunden werden kann ...
+        if EDIMgt_PC.GetGLN(3, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Ship-to Code", Parameter_L, ErrorText_L) = '' then
+            EDIMgt_PC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPLine_LT.FieldCaption("GLN Consignee"));
+        end;
+
+        //Währung, codiert
+        if EDIMgt_PC.GetEDICurrency(SalesLine_PT."Currency Code") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTORDRSPLine_LT.FieldCaption("Currency Code"));
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPLine_LT.FieldCaption("Currency Code"));
+        end;
+
+        //EAN
+        if SalesLine_PT."EAN-Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(NotFoundErr, SalesLine_PT.FieldCaption("EAN-Code"), SalesLine_PT.TableCaption(), SalesLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPLine_LT.FieldCaption(EAN));
+        end;
+
+        //Masseinheit
+        if EDIMgt_PC.GetEDIUnitOfMeasure(SalesLine_PT."Unit of Measure Code") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTORDRSPLine_LT.FieldCaption("Unit of Measure"));
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDRSPLine_LT.FieldCaption("Unit of Measure"));
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateORDRSPFromSalesOrder(var SalesHeader_PT: Record "Sales Header"; var EDIExportHandler_PT: Record "EDI Export Handler")
+    var
+        SalesLine_LT: Record "Sales Line";
+        OUTORDRSPHeader_LT: Record "OUT ORDRSP Header";
+        NextLineNo_L: Integer;
+    begin
+        // BEDAV CZ 07.04.16
+        SalesHeader_PT.TestField("Document Type", SalesHeader_PT."Document Type"::Order);
+
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        if SalesLine_LT.Find('-') then begin
+            CreateORDRSPHeaderFromSalesHeader(OUTORDRSPHeader_LT, EDIExportHandler_PT, SalesHeader_PT);
+            NextLineNo_L := 1;
+            repeat
+                CreateORDRSPLineFromSalesLine(OUTORDRSPHeader_LT, NextLineNo_L, SalesLine_LT, SalesHeader_PT);
+                NextLineNo_L += 1;
+            until SalesLine_LT.Next() = 0;
+        end;
+    end;
+
+    local procedure CreateORDRSPHeaderFromSalesHeader(var OUTORDRSPHeader_PT: Record "OUT ORDRSP Header"; var EDIExportHandler_PT: Record "EDI Export Handler"; var SalesHeader_PT: Record "Sales Header")
+    var
+        EDISetup_LT: Record "EDI Setup";
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
+        ConstMessageName_L: Text[6];
+        ConstKeyInformation_L: Text[6];
+        ErrorText_L: Text;
+        Parameter_L: Code[10];
+    begin
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField(EDISetup_LT."ORDRSP Message name");
+        ConstMessageName_L := EDISetup_LT."ORDRSP Message name";
+        ConstKeyInformation_L := 'BTERSP';
+
+        OUTORDRSPHeader_PT.Init();
+        OUTORDRSPHeader_PT."No." := '';
+        OUTORDRSPHeader_PT.Insert(true);
+
+        OUTORDRSPHeader_PT.Description := '';
+        OUTORDRSPHeader_PT."Creation Date" := WorkDate();
+        OUTORDRSPHeader_PT."Creation Time" := Time();
+
+        OUTORDRSPHeader_PT."Record Key" := ConstKeyInformation_L;
+        OUTORDRSPHeader_PT."Message Name" := ConstMessageName_L;
+
+        OUTORDRSPHeader_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesHeader_PT."Sell-to Customer No.", 0);
+
+        Parameter_L := '';
+        // Empfänger ID
+        OUTORDRSPHeader_PT."ID Receiver" := EDIMgt_LC.GetReceiverFromEdiPartnerCode(OUTORDRSPHeader_PT."EDI Partner Code", Parameter_L, ErrorText_L);
+        if OUTORDRSPHeader_PT."ID Receiver" = '' then
+            OUTORDRSPHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        // Sender ID
+        OUTORDRSPHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+
+        OUTORDRSPHeader_PT."Source Type" := Database::"Sales Header";
+        OUTORDRSPHeader_PT."Source Subtype" := SalesHeader_PT."Document Type";
+        OUTORDRSPHeader_PT."Source No." := SalesHeader_PT."No.";
+
+        OUTORDRSPHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
+
+        OUTORDRSPHeader_PT.Modify();
+    end;
+
+    local procedure CreateORDRSPLineFromSalesLine(OUTORDRSPHeader_PT: Record "OUT ORDRSP Header"; NextLineNo_P: Integer; SalesLine_PT: Record "Sales Line"; var SalesHeader_PT: Record "Sales Header")
+    var
+        EDISetup_LT: Record "EDI Setup";
+        OUTORDRSPLine_LT: Record "OUT ORDRSP Line";
+        ShipToCode_LT: Record "Ship-to Address";
+        Item_LT: Record Item;
+        EDIMgt_LC: Codeunit "EDI Mgt.";
+        ConstMessageName_L: Text[6];
+        ErrorText_L: Text;
+        Parameter_L: Code[10];
+    begin
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField(EDISetup_LT."ORDRSP Message name");
+        ConstMessageName_L := EDISetup_LT."ORDRSP Message name";
+
+        Parameter_L := '';
+
+        Item_LT.Get(SalesLine_PT."No.");
+
+        OUTORDRSPLine_LT.Init();
+        OUTORDRSPLine_LT."Document No." := OUTORDRSPHeader_PT."No.";
+        OUTORDRSPLine_LT."Line No." := NextLineNo_P * 10000;
+        OUTORDRSPLine_LT.Insert();
+
+        OUTORDRSPLine_LT."Source Line No." := SalesLine_PT."Line No.";
+
+        OUTORDRSPLine_LT."Record Key" := ConstMessageName_L;
+        OUTORDRSPLine_LT."Order Response No." := OUTORDRSPHeader_PT."No.";
+        OUTORDRSPLine_LT."Message Function Code" := '';
+        OUTORDRSPLine_LT."Order Response Date" := EDIMgt_LC.ConvertInternalDate(WorkDate());
+        OUTORDRSPLine_LT."Vendor Order No." := SalesHeader_PT."No.";
+        OUTORDRSPLine_LT."Mobi Order No." := '';
+        OUTORDRSPLine_LT."Customer Order No." := SalesHeader_PT."External Document No.";
+        OUTORDRSPLine_LT."Shipment Date from" := EDIMgt_LC.ConvertInternalDate(SalesLine_PT."Shipment Date");
+        OUTORDRSPLine_LT."Shipment Date to" := EDIMgt_LC.ConvertInternalDate(SalesLine_PT."Shipment Date");
+
+        OUTORDRSPLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        OUTORDRSPLine_LT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+
+        if SalesHeader_PT."Ship-to Code" <> '' then begin
+            ShipToCode_LT.Get(SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Ship-to Code");
+            OUTORDRSPLine_LT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Ship-to Code", Parameter_L, ErrorText_L)
+        end;
+
+        if OUTORDRSPLine_LT."GLN Consignee" = '' then
+            OUTORDRSPLine_LT."GLN Consignee" := OUTORDRSPLine_LT."GLN Customer";
+
+        OUTORDRSPLine_LT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(1, SalesHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+        OUTORDRSPLine_LT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTORDRSPLine_LT."Currency Code" := EDIMgt_LC.GetEDICurrency(SalesLine_PT."Currency Code");
+        OUTORDRSPLine_LT."Sales Campaign Code" := '';
+        OUTORDRSPLine_LT."Price Catalog Code" := '';
+        OUTORDRSPLine_LT."Position No." := Format(NextLineNo_P);
+        OUTORDRSPLine_LT."Flag Main-/Sub Item" := '';
+        OUTORDRSPLine_LT."Activity Type" := '';
+        OUTORDRSPLine_LT.EAN := SalesLine_PT."EAN-Code";
+        OUTORDRSPLine_LT."Vendor Item No." := SalesLine_PT."No.";
+        OUTORDRSPLine_LT."Customer Item No." := EDIMgt_LC.GetItemCrossRefNo(SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code", SalesLine_PT."Sell-to Customer No.");
+        OUTORDRSPLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesLine_PT."Size Run", SalesLine_PT.Size);
+        OUTORDRSPLine_LT.Colour := SalesLine_PT.Colour;
+        OUTORDRSPLine_LT."Colour Description" := SalesLine_PT."Colour Description";
+        OUTORDRSPLine_LT."Item Description" := Item_LT.Description;
+        OUTORDRSPLine_LT."Order Quantity" := EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT.Quantity);
+        OUTORDRSPLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesLine_PT."Unit of Measure Code");
+        OUTORDRSPLine_LT."Quantity Difference" := EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT."Canceled Quantity");
+        OUTORDRSPLine_LT."Qty. Difference Reason Code" := SalesLine_PT."Cancel Reason Code";
+        OUTORDRSPLine_LT."Changing Reason Code" := '';
+        OUTORDRSPLine_LT."Net Price" := EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."Unit Price");
+        OUTORDRSPLine_LT."Suggested Retail Price" := EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."Gross Sales Price (LCY)");
+        OUTORDRSPLine_LT."Cancelling Reason Code" := '';
+        OUTORDRSPLine_LT."GLN Branch" := '';
+        OUTORDRSPLine_LT."Miscellaneous Text" := '';
+        OUTORDRSPLine_LT."Price Base" := '';
+        OUTORDRSPLine_LT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetHideDialog(HideDialog_P: Boolean)
+    begin
+        HideDialog_G := HideDialog_P;
+    end;
+}
+

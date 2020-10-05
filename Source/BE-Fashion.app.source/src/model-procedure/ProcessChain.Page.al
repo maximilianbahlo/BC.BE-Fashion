@@ -1,0 +1,75 @@
+page 5232647 "Process Chain"
+{
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Process Chain';
+    DataCaptionExpression = ProcessChainLbl;
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    PageType = Worksheet;
+    SourceTable = "Process Chain Header";
+
+    layout
+    {
+        area(content)
+        {
+            group(Allgemein)
+            {
+                group(Control1117300009)
+                {
+                    ShowCaption = false;
+                    field("No."; "No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
+                        Importance = Promoted;
+                    }
+                    field("Item No."; "Item No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
+                        Editable = false;
+                        Importance = Promoted;
+                    }
+                    field("Assigned Order No."; "Assigned Order No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Assigned Order No.';
+                        Editable = false;
+                        Importance = Promoted;
+                    }
+                }
+                group(Control1117300010)
+                {
+                    ShowCaption = false;
+                    field("Procedure Template PDM"; "Procedure Template PDM")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Procedure Template PDM.';
+                        Importance = Promoted;
+                    }
+                    field("Procedure Template Shipment"; "Procedure Template Shipment")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Procedure Template Shipment.';
+                        Importance = Promoted;
+                    }
+                }
+            }
+            part(Control1117300008; "Process Chain Subpage")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Process Chain No." = FIELD("No.");
+                SubPageView = SORTING("Process Chain No.", "Item No.", "Line No.");
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    var
+        ProcessChainLbl: Label 'Process Chain';
+}
+

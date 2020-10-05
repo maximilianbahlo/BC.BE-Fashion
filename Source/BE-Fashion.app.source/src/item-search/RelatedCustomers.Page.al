@@ -1,0 +1,89 @@
+page 5407524 "Related Customers"
+{
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Related Customers';
+    DeleteAllowed = false;
+    Editable = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = List;
+    SourceTable = "Related Customers Buffer";
+    SourceTableTemporary = true;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control5079204)
+            {
+                ShowCaption = false;
+                field("Item No."; "Item No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Item No.';
+                }
+                field("Customer No."; "Customer No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer No.';
+                }
+                field("Customer Name"; "Customer Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Customer Name.';
+                }
+                field("Outstanding Quantity"; "Outstanding Quantity")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Quantity.';
+                }
+                field("Outstanding Amount"; "Outstanding Amount")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Outstanding Amount.';
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group(Customer)
+            {
+                Caption = 'Customer';
+                action(OpenCard)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Card';
+                    Tooltip = 'Card';
+                    Image = View;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    RunObject = Page "Customer Card";
+                    RunPageLink = "No." = FIELD("Customer No.");
+                }
+            }
+        }
+    }
+
+    [Scope('OnPrem')]
+    procedure DeleteTempTable()
+    begin
+        Reset();
+        DeleteAll();
+        CurrPage.Update(false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CallTempTableCreation(var SearchTable_PT: Record "Item Search")
+    var
+        SearchMgt_LC: Codeunit "Search Mgt.";
+    begin
+        SearchMgt_LC.GetCustomers(SearchTable_PT, Rec);
+    end;
+}
+

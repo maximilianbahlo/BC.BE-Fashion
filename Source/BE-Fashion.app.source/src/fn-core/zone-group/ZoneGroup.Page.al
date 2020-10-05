@@ -1,0 +1,54 @@
+page 5232656 "Zone Group"
+{
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Zone Group';
+    PageType = List;
+    SourceTable = "Zone Group";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Code"; Code)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Code.';
+                }
+                field(Description; Description)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Description.';
+                }
+                field("No. of Zones assigned"; "No. of Zones assigned")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the No. of Zones assigned.';
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action(AllocatedZones)
+            {
+                ApplicationArea = All;
+                Caption = 'Allocated Zones';
+                Image = Line;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                RunObject = Page "Zone Assigned";
+                RunPageLink = "Zone Group" = FIELD(Code);
+                RunPageView = SORTING("Zone Group", "Location Code");
+                ToolTip = 'Allocated Zones';
+            }
+        }
+    }
+}
+

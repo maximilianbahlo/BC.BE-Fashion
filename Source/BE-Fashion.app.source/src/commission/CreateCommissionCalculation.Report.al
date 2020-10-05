@@ -1,0 +1,221 @@
+report 5079326 "Create Commission Calculation"
+{
+    // BEDAV TBL 05.11.2013 - aus NL übernommen, NL spezifische Felder weggelassen
+    // BEDAV SF 22.04.2015 - div. Anp. DeleteUnpaidCommissionLines
+    // BEDAV USC 03.02.2017 - Division durch Null verhindern (#848)
+    // beterna MTH 07.03.18 Berechnung der Zeilen am Ende
+    // beterna MTH 02.05.18 Währungsfaktor vom Beleg - nicht neu rechnen
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Create Commission Calculation';
+    ProcessingOnly = true;
+
+    dataset
+    {
+        dataitem("Commission Calculation Header"; "Commission Calculation Header")
+        {
+            DataItemTableView = SORTING("No.");
+            dataitem("Commission Entry"; "Commission Entry")
+            {
+                DataItemTableView = SORTING("Agent No.", "Commission captured", "Document Type", "Document No.", "Document Line No.");
+                RequestFilterFields = "Posting Date";
+
+                trigger OnAfterGetRecord()
+                var
+                    CommissionLine_LT: Record "Commission Calculation Line";
+                    CommissionEntry_LT: Record "Commission Entry";
+                    CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
+                begin
+
+                    if (DocNo_G <> "Document No.") or (DocType_G <> "Document Type") then begin
+                        DocNo_G := "Document No.";
+                        DocType_G := "Document Type";
+
+                        CommissionEntry_LT.Reset();
+                        CommissionEntry_LT.SetCurrentKey("Document Type", "Document No.");
+                        CommissionEntry_LT.SetRange("Document Type", DocType_G);
+                        CommissionEntry_LT.SetRange("Document No.", DocNo_G);
+                        CommissionEntry_LT.SetRange("Agent No.", "Agent No.");
+                        CommissionEntry_LT.SetRange("Commission captured", false);
+                        CommissionEntry_LT.CalcSums(Amount, "Amount (LCY)", "Amount Including VAT", "Amount Including VAT (LCY)", "Discount Amount", "Discount Amount (LCY)", "Discount Amount Including VAT", "Disc. Amount Incl. VAT (LCY)");
+
+                        Amt_G := CommissionEntry_LT.Amount;
+                        AmtLCY_G := CommissionEntry_LT."Amount (LCY)";
+                        AmtinclVAT_G := CommissionEntry_LT."Amount Including VAT";
+                        AmtinclVAT_LCY_G := CommissionEntry_LT."Amount Including VAT (LCY)";
+
+                        NewDoc_G := true;
+
+                        Clear(SumComLine_GT);
+                        SumComLine_GT.Init();
+                        SumComLine_GT."Document No." := "Commission Calculation Header"."No.";
+                        SumComLine_GT."Line No." := 0;
+                        SumComLine_GT.Insert(true);
+
+                        SumComLine_GT."Currency Code (Document)" := "Currency Code (Document)";
+                        SumComLine_GT.Amount := Amt_G;
+                        SumComLine_GT."Amount (LCY)" := AmtLCY_G;
+                        SumComLine_GT."Amount Including VAT" := AmtinclVAT_G;
+                        SumComLine_GT."Amount Including VAT (LCY)" := AmtinclVAT_LCY_G;
+                        SumComLine_GT."Discount Amount" := CommissionEntry_LT."Discount Amount";
+                        SumComLine_GT."Discount Amount (LCY)" := CommissionEntry_LT."Discount Amount (LCY)";
+                        SumComLine_GT."Discount Amount incl. VAT" := CommissionEntry_LT."Discount Amount Including VAT";
+                        SumComLine_GT."Disc. Amount incl. VAT (LCY)" := CommissionEntry_LT."Disc. Amount Incl. VAT (LCY)";
+                        SumComLine_GT."Sell-to Customer No." := "Sell-To Customer No.";
+                        SumComLine_GT."Bill-to Customer No." := "Bill-to Customer No.";
+                        SumComLine_GT."Source Document Type" := "Document Type";
+                        SumComLine_GT."Source Document No." := "Document No.";
+                        SumComLine_GT."Currency Factor (Agent)" := CurrencyExchangeRate_LT.ExchangeRate("Posting Date", "Commission Calculation Header"."Currency Code (Agent)");
+                        SumComLine_GT."Currency Factor (Document)" := "Currency Factor (Document)";
+                        SumComLine_GT."Source Doc. Posting Date" := "Posting Date";
+                        SumComLine_GT."Sales Person" := "Sales Person";
+                        SumComLine_GT."Order No." := "Source Document No.";
+                        SumComLine_GT."Order Date" := "Source Order Date";
+                        SumComLine_GT."Shipment Date" := "Shipment Date";
+                        SumComLine_GT."Agent No." := "Agent No.";
+                        SumComLine_GT.Indentation := 0;
+                        SumComLine_GT.Modify();
+                    end;
+
+                    Clear(CommissionLine_LT);
+                    CommissionLine_LT."Document No." := "Commission Calculation Header"."No.";
+                    CommissionLine_LT."Line No." := 0;
+                    CommissionLine_LT.Insert(true);
+
+                    CommissionLine_LT."Currency Code (Document)" := "Currency Code (Document)";
+                    CommissionLine_LT.Amount := Amount;
+                    CommissionLine_LT."Amount (LCY)" := "Amount (LCY)";
+                    CommissionLine_LT."Amount Including VAT" := "Amount Including VAT";
+                    CommissionLine_LT."Amount Including VAT (LCY)" := "Amount Including VAT (LCY)";
+                    CommissionLine_LT."Discount Amount" := "Discount Amount";
+                    CommissionLine_LT."Discount Amount (LCY)" := "Discount Amount (LCY)";
+                    CommissionLine_LT."Original Commission %" := "Original Commission %";
+                    CommissionLine_LT."Original Commission Code" := "Original Commission Code";
+                    CommissionLine_LT."Sell-to Customer No." := "Sell-To Customer No.";
+                    CommissionLine_LT."Bill-to Customer No." := "Bill-to Customer No.";
+                    CommissionLine_LT."Source Document Type" := "Document Type";
+                    CommissionLine_LT."Source Document No." := "Document No.";
+                    CommissionLine_LT."Source Document Line No." := "Document Line No.";
+                    CommissionLine_LT."Currency Factor (Agent)" := CurrencyExchangeRate_LT.ExchangeRate("Posting Date", "Commission Calculation Header"."Currency Code (Agent)");
+                    CommissionLine_LT."Currency Factor (Document)" := "Currency Factor (Document)";
+                    CommissionLine_LT."Source Doc. Posting Date" := "Posting Date";
+                    CommissionLine_LT."Sales Person" := "Sales Person";
+                    CommissionLine_LT."Order No." := "Source Document No.";
+                    CommissionLine_LT."Order Date" := "Source Order Date";
+                    CommissionLine_LT."Shipment Date" := "Shipment Date";
+                    CommissionLine_LT.Quantity := Quantity;
+                    CommissionLine_LT."Item No." := "Item No.";
+                    CommissionLine_LT."Variant Code" := "Variant Code";
+                    CommissionLine_LT."Size Run" := "Size Run";
+                    CommissionLine_LT.Size := Size;
+                    CommissionLine_LT.Colour := Colour;
+                    CommissionLine_LT."Order Season" := "Order Season";
+                    CommissionLine_LT."Agent No." := "Agent No.";
+                    CommissionLine_LT."Manual Commission" := "Manual Commission";
+                    CommissionLine_LT."Commission Code" := "Commission Code";
+                    CommissionLine_LT."Discount %" := "Discount %";
+                    CommissionLine_LT."Discount Amount incl. VAT" := "Discount Amount Including VAT";
+                    CommissionLine_LT."Disc. Amount incl. VAT (LCY)" := "Disc. Amount Incl. VAT (LCY)";
+                    CommissionLine_LT."Commission Entry No." := "Entry No.";
+                    CommissionLine_LT.Indentation := 1;
+                    CommissionLine_LT."Attached to Sum Line No." := SumComLine_GT."Line No.";
+                    CommissionLine_LT.Modify();
+
+                    CommissionEntry_LT.Get("Entry No.");
+                    CommissionEntry_LT."Commission captured" := true;
+                    CommissionEntry_LT."Commission Calculation No." := CommissionLine_LT."Document No.";
+                    CommissionEntry_LT."Com. Calculation Line No." := CommissionLine_LT."Line No.";
+                    CommissionEntry_LT.Modify();
+
+                    DialogManagement_GC.UpdateDialog(0);
+                end;
+
+                trigger OnPostDataItem()
+                var
+                    CommissionLine_LT: Record "Commission Calculation Line";
+                    CommissionMgt_LC: Codeunit "Commission Mgt.";
+                    NoDocumentFoundMsg: Label 'No document for commission calculation for agent "%1" found.', Comment = '%1';
+                begin
+                    // beterna MTH 07.03.18...
+                    CommissionLine_LT.Reset();
+                    CommissionLine_LT.SetRange("Document No.", "Commission Calculation Header"."No.");
+                    if not CommissionLine_LT.IsEmpty() then begin
+                        // ...beterna MTH 07.03.18
+
+                        Clear(CommissionMgt_LC);
+                        CommissionMgt_LC.RecalculationCommCalcLines("Commission Calculation Header");  // beterna MTH 07.03.18
+                        CommissionMgt_LC.TestPayments("Commission Calculation Header");
+                    end else
+                        Message(NoDocumentFoundMsg, "Commission Calculation Header"."Agent No.");
+
+                    DialogManagement_GC.CloseDialog();
+                end;
+
+                trigger OnPreDataItem()
+                var
+                    CommissionCalculationLbl: Label 'Commission calculation';
+                begin
+
+                    SetRange("Agent No.", "Commission Calculation Header"."Agent No.");
+                    SetRange("Commission captured", false);
+                    SetRange("Document Comm. Blocked", false);  // beterna MTH 07.03.18
+
+                    //BEDAV SF 22.04.15...
+                    if "Commission Calculation Header"."Calculation Period" <> '' then
+                        SetFilter("Posting Date", "Commission Calculation Header"."Calculation Period");
+                    //...BEDAV SF 22.04.15
+
+                    Clear(DialogManagement_GC);
+                    DialogManagement_GC.OpenDialog(Count(), CommissionCalculationLbl);
+                end;
+            }
+
+            trigger OnAfterGetRecord()
+            begin
+                TestField("Agent No.");
+                TestField(Status, Status::open);
+            end;
+
+            trigger OnPostDataItem()
+            var
+                CommissionMgt_LC: Codeunit "Commission Mgt.";
+            begin
+                //BEDAV SF 22.04.15...
+                if "Only Paid Documents" then begin
+                    Clear(CommissionMgt_LC);
+                    CommissionMgt_LC.DeleteUnpaidCommissionLines("Commission Calculation Header");
+                end;
+                //...BEDAV SF 22.04.15
+            end;
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+        }
+
+        actions
+        {
+        }
+    }
+
+    labels
+    {
+    }
+
+    var
+        SumComLine_GT: Record "Commission Calculation Line";
+        DialogManagement_GC: Codeunit "Dialog Mgt.";
+        DocNo_G: Code[10];
+        DocType_G: Option "Sales Invoice","Sales Credit Memo","Purchas Invoice","Purchase Credit Memo";
+        Amt_G: Decimal;
+        AmtLCY_G: Decimal;
+        AmtinclVAT_G: Decimal;
+        AmtinclVAT_LCY_G: Decimal;
+        NewDoc_G: Boolean;
+}
+

@@ -1,0 +1,100 @@
+pageextension 5407882 "Purchase Return Order Ext" extends "Purchase Return Order"
+{
+    layout
+    {
+        addafter("Foreign Trade")
+        {
+            group(Item)
+            {
+                Caption = 'Item';
+                field(ScanField; Barcode_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Scanfield.';
+                    Caption = 'Scan';
+
+                    trigger OnValidate()
+                    var
+                        PurchLine_LT: Record "Purchase Line";
+                        BarcodeScanMgt_LC: Codeunit "Barcode Scan Mgt.";
+                    begin
+                        Clear(PurchLine_LT);
+                        Modify(true);
+                        BarcodeScanMgt_LC.InsertPurchLineFromScanfield(Barcode_G, Rec, Cancel_G, ReturnReason_G);
+                        Clear(Barcode_G);
+                        Cancel_G := false;
+
+                        CurrPage.Update(false);
+                    end;
+                }
+                field(Cancel_G; Cancel_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item will be cancelled.';
+                    Caption = 'Cancel';
+                }
+                field(ReturnReason_G; ReturnReason_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Return Reason.';
+                    Caption = 'Returnreason';
+
+                    trigger OnLookup(var Text: Text): Boolean
+                    var
+                        ReturnReason_LT: Record "Return Reason";
+                    begin
+                        ReturnReason_G := '';
+                        ReturnReasonText_G := '';
+                        ReturnReason_LT.Reset();
+                        if Page.RunModal(0, ReturnReason_LT) = Action::LookupOK then begin
+                            ReturnReason_G := ReturnReason_LT.Code;
+                            ReturnReasonText_G := ReturnReason_LT.Description;
+                        end;
+                    end;
+
+                    trigger OnValidate()
+                    var
+                        ReturnReason_LT: Record "Return Reason";
+                    begin
+                        ReturnReasonText_G := '';
+                        if ReturnReason_G <> '' then begin
+                            ReturnReason_LT.Get(ReturnReason_G);
+                            ReturnReasonText_G := ReturnReason_LT.Description;
+                        end;
+                    end;
+                }
+                field(ReturnReasonText_G; ReturnReasonText_G)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Return Reason Description';
+                    Tooltip = 'Specifies the Return ReasonText.';
+                    Editable = false;
+                }
+            }
+        }
+        addfirst(factboxes)
+        {
+            part(Control5079207; "Item Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = PurchLines;
+                SubPageLink = "No." = FIELD("No.");
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        if "No." <> xRec."No." then begin
+            ReturnReason_G := '';
+            ReturnReasonText_G := '';
+            Cancel_G := false;
+        end;
+    end;
+
+    var
+        Barcode_G: Code[20];
+        Cancel_G: Boolean;
+        ReturnReason_G: Code[10];
+        ReturnReasonText_G: Text[30];
+}

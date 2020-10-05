@@ -1,0 +1,407 @@
+page 5079467 "IN SLSRPT"
+{
+    // BEDAV BL 01.02.2017 : Page Layout angeglichen
+    // beterna BL 30.07.2018 : Layout
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'IN SLSRPT';
+    DeleteAllowed = false;
+    Editable = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = Document;
+    SourceTable = "IN SLSRPT Header";
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                Editable = false;
+                group(Control5079230)
+                {
+                    ShowCaption = false;
+                    field("No."; "No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
+                    }
+                    field(Description; Description)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
+                    }
+                    field("Has Error"; "Has Error")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the document has an error.';
+                    }
+                    field("Error Text"; "Error Text")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Error Text.';
+                    }
+                }
+                group(Control5079229)
+                {
+                    ShowCaption = false;
+                    field("Document created"; "Document created")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Document has been created.';
+                    }
+                    field("Document Creation Date"; "Document Creation Date")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Creation Date.';
+                    }
+                    field("Document Creation Time"; "Document Creation Time")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Creation Time.';
+                    }
+                    field("Document Type"; "Document Type")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document Type.';
+                    }
+                    field("Document No."; "Document No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Document No.';
+                    }
+                }
+                group(Control5079231)
+                {
+                    ShowCaption = false;
+                    field("Record Key"; "Record Key")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Record Key.';
+                        Editable = false;
+                    }
+                    field("Message Name"; "Message Name")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Name.';
+                        Editable = false;
+                    }
+                    field("Message Version"; "Message Version")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Version.';
+                    }
+                    field("Message Release"; "Message Release")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Message Release.';
+                    }
+                    field("ID Receiver"; "ID Receiver")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Receiver ID.';
+                    }
+                    field("ID Sender"; "ID Sender")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sender ID.';
+                    }
+                }
+            }
+            part(Control31; "IN SLSRPT Subform")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Document No." = FIELD("No.");
+            }
+            group("Header Data")
+            {
+                Caption = 'Header Data';
+                Editable = false;
+                field("Record Key 2"; "Record Key 2")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Record Key 2.';
+                }
+                field("Salesreport No."; "Salesreport No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Salesreport No.';
+                }
+                field("Document Date"; "Document Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Date.';
+                }
+                field("Sales Period Beginning"; "Sales Period Beginning")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Period Beginning.';
+                }
+                field("Sales Period End"; "Sales Period End")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Period End.';
+                }
+                field("GLN Sender/Seller"; "GLN Sender/Seller")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Sender/Seller.';
+                }
+                field("GLN Receiver/Supplier"; "GLN Receiver/Supplier")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Receiver/Supplier.';
+                    Visible = false;
+                }
+                field("Currency Code"; "Currency Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code.';
+                }
+                field("Purchasing Department"; "Purchasing Department")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchasing Department.';
+                    Visible = false;
+                }
+            }
+            group("Internal Fields")
+            {
+                Caption = 'Internal Fields';
+                field("EDI Partner Code"; "EDI Partner Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the EDI Partner Code.';
+                }
+                field("Document Date (internal)"; "Document Date (internal)")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Date (internal).';
+                }
+                field("Sales Period Beginning (int.)"; "Sales Period Beginning (int.)")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Period Beginning (internal).';
+                }
+                field("Sales Period End (internal)"; "Sales Period End (internal)")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sales Period End (internal).';
+                }
+                field("Bill-to Customer No."; "Bill-to Customer No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bill-to Customer No.';
+                }
+                field("Currency Code (internal)"; "Currency Code (internal)")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Currency Code (internal).';
+                }
+                field("New Posting Date"; "New Posting Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the New Posting Date.';
+                }
+            }
+            group(Processing)
+            {
+                Caption = 'Processing';
+                field("SLSRPT Proccesing Type"; "SLSRPT Proccesing Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the SLSRPT Proccesing Type.';
+                }
+                field("Create Inv. per Sell-to Cust."; "Create Inv. per Sell-to Cust.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if invoices are created per Sell-to Customer.';
+                }
+                field("SLSRPT Invoice Posting Date"; "SLSRPT Invoice Posting Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the SLSRPT Invoice Posting Date.';
+                }
+                field("Return Order Mandatory"; "Return Order Mandatory")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a return order is mandatory.';
+                }
+            }
+            group("Datei Informationen")
+            {
+                Caption = 'Datei Informationen';
+                Editable = false;
+                field("Import Date"; "Import Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Date.';
+                    Editable = false;
+                }
+                field("Import Time"; "Import Time")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Time.';
+                    Editable = false;
+                }
+                field("File Name"; "File Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
+                    Editable = false;
+                }
+                field("Event No."; "Event No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
+                    Editable = false;
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            action("Sales Orders / Return Orders")
+            {
+                ApplicationArea = All;
+                Caption = 'Sales Orders / Return Orders';
+                Tooltip = 'Sales Orders / Return Orders';
+                Image = "Order";
+                Promoted = true;
+                PromotedCategory = Process;
+                RunObject = Page "Sales List";
+                RunPageLink = "Source Type" = CONST(5079460),
+                              "Source No." = FIELD("No.");
+            }
+            action("Posted Shipments")
+            {
+                ApplicationArea = All;
+                Caption = 'Posted Shipments';
+                Tooltip = 'Posted Shipments';
+                Image = SalesShipment;
+                Promoted = true;
+                PromotedCategory = Process;
+                RunObject = Page "Posted Sales Shipments";
+                RunPageLink = "Source Type" = CONST(5079460),
+                              "Source No." = FIELD("No.");
+            }
+            action("Posted Sales Invoice")
+            {
+                ApplicationArea = All;
+                Caption = 'Posted Sales Invoice';
+                Tooltip = 'Posted Sales Invoice';
+                Image = Invoice;
+                Promoted = true;
+                PromotedCategory = Process;
+                RunObject = Page "Posted Sales Invoices";
+                RunPageLink = "Source Type" = CONST(5079460),
+                              "Source No." = FIELD("No.");
+            }
+            action("Posted Return Receipts")
+            {
+                ApplicationArea = All;
+                Caption = 'Posted Return Receipts';
+                Tooltip = 'Posted Return Receipts';
+                Image = ReturnReceipt;
+                Promoted = true;
+                PromotedCategory = Process;
+                RunObject = Page "Posted Return Receipts";
+                RunPageLink = "Source Type" = CONST(5079460),
+                              "Source No." = FIELD("No.");
+            }
+            action("Posted Credit Memos")
+            {
+                ApplicationArea = All;
+                Caption = 'Posted Credit Memos';
+                Tooltip = 'Posted Credit Memos';
+                Image = CreditMemo;
+                Promoted = true;
+                PromotedCategory = Process;
+                RunObject = Page "Posted Sales Credit Memos";
+                RunPageLink = "Source Type" = CONST(5079460),
+                              "Source No." = FIELD("No.");
+            }
+        }
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'F&unctions';
+                action("Check &IN SLSRPT")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Check &IN SLSRPT';
+                    Tooltip = 'Check &IN SLSRPT';
+                    Image = Approve;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    ShortCutKey = 'Ctrl+1';
+
+                    trigger OnAction()
+                    var
+                        INSLSRPTMgt_LC: Codeunit "IN SLSRPT Mgt.";
+                        CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
+                    begin
+                        if Confirm(CreateConversionsQst, false, TableCaption(), "No.") then
+                            INSLSRPTMgt_LC.CheckINSLSRPT(Rec);
+                    end;
+                }
+                action("&Verarbeite IN SLSRPT")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Verarbeite IN SLSRPT';
+                    Tooltip = '&Verarbeite IN SLSRPT';
+                    Image = New;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    ShortCutKey = 'Ctrl+2';
+
+                    trigger OnAction()
+                    var
+                        INSLSRPTMgt_LC: Codeunit "IN SLSRPT Mgt.";
+                    begin
+                        INSLSRPTMgt_LC.StartProcessInSLSRPT(Rec, false);
+                    end;
+                }
+                action("Archie Document manually")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Archie Document manually';
+                    Tooltip = 'Archie Document manually';
+                    Image = DeleteAllBreakpoints;
+
+                    trigger OnAction()
+                    var
+                        INSLSRPTHeader_LT: Record "IN SLSRPT Header";
+                        EDIMgt_LC: Codeunit "EDI Mgt.";
+                        RecRef_LTR: RecordRef;
+                    begin
+                        CurrPage.SetSelectionFilter(INSLSRPTHeader_LT);
+                        RecRef_LTR.GetTable(INSLSRPTHeader_LT);
+                        EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                    end;
+                }
+            }
+        }
+    }
+}
+

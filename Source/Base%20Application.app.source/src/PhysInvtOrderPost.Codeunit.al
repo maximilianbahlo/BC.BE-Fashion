@@ -86,7 +86,7 @@ codeunit 5884 "Phys. Invt. Order-Post"
 
             if ModifyHeader then begin
                 Modify;
-                Commit();
+                // Commit();  // Fashion BEDAV CLI 12.10.15
             end;
 
             CheckDim;

@@ -1,0 +1,62 @@
+page 5138710 "Property Text Line"
+{
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    AutoSplitKey = true;
+    Caption = 'Property Text Line';
+    DataCaptionFields = "Text Code";
+    PageType = List;
+    PopulateAllFields = true;
+    SourceTable = "Property Text Line";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1117300000)
+            {
+                ShowCaption = false;
+                field("Text Code"; "Text Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text Code.';
+                    Visible = false;
+                }
+                field("Line No."; "Line No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Line No.';
+                    Visible = false;
+                }
+                field(Text; Text)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Text.';
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnOpenPage()
+    begin
+        CurrPage.Editable(not CurrPage.LookupMode());
+    end;
+}
+

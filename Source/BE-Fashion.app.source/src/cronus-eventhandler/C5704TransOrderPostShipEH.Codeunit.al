@@ -1,0 +1,56 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5704 "TransferOrder-Post Shipment".
+/// Modules: [cronus-object-functions] [innercompany]
+/// </summary>
+codeunit 5407870 C_5704_TransOrderPostShip_EH
+{
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnBeforePostItemJournalLine', '', false, false)]
+    local procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line"; CommitIsSuppressed: Boolean)
+    var
+        ItemJnlLineFunctions_LC: Codeunit "Item Jnl. Line Functions";
+    begin
+        // [cronus-object-functions] FN Felder auf Item Jnl Line übertragen.
+        ItemJnlLineFunctions_LC.OnBeforePostItemJournalLine_FN(ItemJournalLine, TransferLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnAfterCreateItemJnlLine', '', false, false)]
+    local procedure OnAfterCreateItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line")
+    var
+        ItemJnlLineFunctions_LC: Codeunit "Item Jnl. Line Functions";
+    begin
+        // [cronus-object-functions] FN Felder auf Item Jnl Line übertragen.
+        ItemJnlLineFunctions_LC.OnAfterCreateItemJnlLine_FN(ItemJournalLine, TransferLine, TransferShipmentLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnBeforeCheckDimValuePosting', '', false, false)]
+    local procedure OnBeforeCheckDimValuePosting_FN(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
+    var
+        DimensionMgtFunctions_LC: Codeunit "Dimension Mgt. Functions";
+    begin
+        // [cronus-object-functions] FN Dimensionsbehandlung.
+        DimensionMgtFunctions_LC.CheckDimValuePostingForTransferOrderPost_FN(TransferHeader, TransferLine, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnBeforeTransferOrderPostShipment', '', false, false)]
+    local procedure OnBeforeTransferOrderPostShipment_FN(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean)
+    var
+        TransferHeaderFunctions_LC: Codeunit "Transfer Header Functions";
+        InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
+    begin
+        // [innercompany] Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten
+        InnercompanyPostingMgt_LC.CheckAndPostAsSalesShipment(TransferHeader);
+
+        // [cronus-object-functions] Direkte Umlagerung darf nicht über COD 5704/5705 gebucht werden, wenn über FN-Funktionalität gebucht werden soll
+        TransferHeaderFunctions_LC.CheckDirectTransferWithFN(TransferHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", 'OnBeforePostItem', '', false, false)]
+    local procedure OnBeforePostItem_FN(var TransferShipmentHeader: Record "Transfer Shipment Header"; var IsHandled: Boolean)
+    var
+        InnercompanyPostingMgt_LC: Codeunit "Innercompany Posting Mgt.";
+    begin
+        // [innercompany] Bei Umlagerung mit Rechnung/Gutschrift darf keine Artikelbuchung erfolgen
+        InnercompanyPostingMgt_LC.CheckPostItemShipment(TransferShipmentHeader, IsHandled);
+    end;
+}
+

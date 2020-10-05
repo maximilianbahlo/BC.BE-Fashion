@@ -1,0 +1,56 @@
+page 5079326 "Commission Lines"
+{
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Commission Lines';
+    PageType = List;
+    SourceTable = "Commission Line";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Commission Code"; "Commission Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Commission Code.';
+                    Editable = false;
+                }
+                field("Minimum Amount (Document)"; "Minimum Amount (Document)")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Minimum Amount.';
+                }
+                field("Maximum Line Discount %"; "Maximum Line Discount %")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Maximum Line Discount.';
+                }
+                field("Commission %"; "Commission %")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Commission.';
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control5079207; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control5079206; Notes)
+            {
+                ApplicationArea = All;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

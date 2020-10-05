@@ -1,0 +1,52 @@
+page 5138705 "Attachment Type"
+{
+    ApplicationArea = All;
+    Caption = 'Attachment Type';
+    PageType = List;
+    SourceTable = "Attachment Type";
+    UsageCategory = Administration;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1140000)
+            {
+                ShowCaption = false;
+                field("Code"; Code)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies a code for the attachment type.';
+                }
+                field(Description; Description)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies a description for the attachment type.';
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+
+    trigger OnOpenPage()
+    begin
+        CurrPage.Editable(not CurrPage.LookupMode());
+    end;
+}
+

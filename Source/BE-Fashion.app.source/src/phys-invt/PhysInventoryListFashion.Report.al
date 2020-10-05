@@ -1,0 +1,335 @@
+report 5079376 "Phys. Inventory List Fashion"
+{
+    // BEDAV DAN 07.10.16 Anpassung für Identnummern - PostingDate_G statt IdentCard."Posting Date"
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    DefaultLayout = RDLC;
+    RDLCLayout = 'layout/PhysInventoryListFashion.rdlc';
+
+    Caption = 'Phys. Inventory List Fashion';
+
+    dataset
+    {
+        dataitem("Item Journal Batch"; "Item Journal Batch")
+        {
+            DataItemTableView = SORTING("Journal Template Name", Name);
+            column(COMPANYNAME; CompanyName())
+            {
+            }
+            column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
+            {
+            }
+            column(USERID; UserId())
+            {
+            }
+            column(Item_Journal_Batch__TABLENAME_______Item_Journal_Batch__GETFILTERS____; '(' + "Item Journal Batch".TableName() + ': ' + "Item Journal Batch".GetFilters() + ')')
+            {
+            }
+            column(Alternatively_with_or_without_Calculated_QuantityCaption; Alternatively_with_or_without_Calculated_QuantityCaptionLbl)
+            {
+            }
+            column(List_of_the_calculated_Inventory_Items_with_Ident_Numbers_EANCaption; List_of_the_calculated_Inventory_Items_with_Ident_Numbers_EANCaptionLbl)
+            {
+            }
+            column(Physical_Inventory_List_with_Ident_No__EANCaption; Physical_Inventory_List_with_Ident_No__EANCaptionLbl)
+            {
+            }
+            column(BEDAV_Microsoft_Dynamics_NAV_FashionCaption; BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl)
+            {
+            }
+            column(Example_EvaluationCaption; Example_EvaluationCaptionLbl)
+            {
+            }
+            column(Physical_Inventory_ListCaption; Physical_Inventory_ListCaptionLbl)
+            {
+            }
+            column(PageCaption; PageCaptionLbl)
+            {
+            }
+            column(Item_Journal_Batch_Journal_Template_Name; "Journal Template Name")
+            {
+            }
+            column(Item_Journal_Batch_Name; Name)
+            {
+            }
+            dataitem("Item Journal Line"; "Item Journal Line")
+            {
+                DataItemLink = "Journal Template Name" = FIELD("Journal Template Name"), "Journal Batch Name" = FIELD(Name);
+                DataItemTableView = SORTING("Journal Template Name", "Journal Batch Name", "Line No.");
+                RequestFilterFields = "Location Code";
+                column(Item_Journal_Batch__GETFILTERS____; '(' + "Item Journal Batch".GetFilters() + ')')
+                {
+                }
+                column(Item_Journal_Line__GETFILTERS____; '(' + "Item Journal Line".GetFilters() + ')')
+                {
+                }
+                column(Item_Journal_Line__Item_No__; "Item No.")
+                {
+                }
+                column(Item_Journal_Line_Description; Description)
+                {
+                }
+                column(Item_Journal_Line__Qty___Calculated__; "Qty. (Calculated)")
+                {
+                }
+                column(Size_Run_________Size; "Size Run" + ' ' + Size)
+                {
+                }
+                column(Item_Journal_Line__Vendor_Item_No__; "Vendor Item No.")
+                {
+                }
+                column(IdentCard_GT__Posting_Date_; PostingDate_G)
+                {
+                }
+                column(Item_Journal_Line_Division; Division)
+                {
+                }
+                column(CalcPurchAmount_G; CalcPurchAmount_G)
+                {
+                }
+                column(CalcSalesAmount_G; CalcSalesAmount_G)
+                {
+                }
+                column(IdentNo_G; IdentNo_G)
+                {
+                }
+                column(Item_Journal_Line_Colour; Colour)
+                {
+                }
+                column(Item_Journal_Line_Description_Control29; Description)
+                {
+                }
+                column(Item_Journal_Line__Item_No___Control30; "Item No.")
+                {
+                }
+                column(Size_Run__________Size; "Size Run" + ' ' + Size)
+                {
+                }
+                column(Item_Journal_Line__Vendor_Item_No___Control1117300002; "Vendor Item No.")
+                {
+                }
+                column(IdentCard_GT__Posting_Date__Control1117300008; PostingDate_G)
+                {
+                }
+                column(Item_Journal_Line_Division_Control1117300011; Division)
+                {
+                }
+                column(CalcPurchAmount_G_Control1117300015; CalcPurchAmount_G)
+                {
+                }
+                column(CalcSalesAmount_G_Control1117300018; CalcSalesAmount_G)
+                {
+                }
+                column(IdentNo_G_Control1117300000; IdentNo_G)
+                {
+                }
+                column(Item_Journal_Line_Colour_Control1117300029; Colour)
+                {
+                }
+                column(CalcSalesAmount_G_Control1117300019; CalcSalesAmount_G)
+                {
+                    DecimalPlaces = 0 : 0;
+                }
+                column(Item_Journal_Line__Qty___Calculated___Control1117300020; "Qty. (Calculated)")
+                {
+                }
+                column(CalcPurchAmount_G_Control1117300012; CalcPurchAmount_G)
+                {
+                }
+                column(CalcPurchAmount_G_Control1117300023; CalcPurchAmount_G)
+                {
+                }
+                column(CalcSalesAmount_G_Control1117300024; CalcSalesAmount_G)
+                {
+                    DecimalPlaces = 0 : 0;
+                }
+                column(Vendor_Item_No_Caption; Vendor_Item_No_CaptionLbl)
+                {
+                }
+                column(Item_No_Caption; Item_No_CaptionLbl)
+                {
+                }
+                column(DescriptionCaption; DescriptionCaptionLbl)
+                {
+                }
+                column(Ident_No__EANCaption; Ident_No__EANCaptionLbl)
+                {
+                }
+                column(Rec__DateCaption; Rec__DateCaptionLbl)
+                {
+                }
+                column(SizeCaption; SizeCaptionLbl)
+                {
+                }
+                column(Div_Caption; Div_CaptionLbl)
+                {
+                }
+                column(Qty__Calc__Caption; Qty__Calc__CaptionLbl)
+                {
+                }
+                column(Purch__AmountCaption; Purch__AmountCaptionLbl)
+                {
+                }
+                column(Whole_Sales_AmountCaption; Whole_Sales_AmountCaptionLbl)
+                {
+                }
+                column(Qty___Inv__Caption; Qty___Inv__CaptionLbl)
+                {
+                }
+                column(ColourCaption; ColourCaptionLbl)
+                {
+                }
+                column(TotalCaption; TotalCaptionLbl)
+                {
+                }
+                column(TotalCaption_Control1117300026; TotalCaption_Control1117300026Lbl)
+                {
+                }
+                column(Item_Journal_Line_Journal_Template_Name; "Journal Template Name")
+                {
+                }
+                column(Item_Journal_Line_Journal_Batch_Name; "Journal Batch Name")
+                {
+                }
+                column(Item_Journal_Line_Line_No_; "Line No.")
+                {
+                }
+
+                trigger OnAfterGetRecord()
+                var
+                    ItemLedgerEntry_LT: Record "Item Ledger Entry";
+                begin
+                    PostingDate_G := 0D;  //BEDAV DAN 07.10.16
+                    case "Ident Numbers Type" of
+                        "Ident Numbers Type"::Default:
+                            IdentNo_G := '';
+
+                        "Ident Numbers Type"::"Single Ident":
+                            begin
+                                IdentNo_G := "Serial No.";
+                                //BEDAV DAN 07.10.16...
+                                ItemLedgerEntry_LT.Reset();
+                                ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.");
+                                ItemLedgerEntry_LT.SetRange("Item No.", "Item No.");
+                                ItemLedgerEntry_LT.SetRange("Variant Code", "Variant Code");
+                                ItemLedgerEntry_LT.SetRange("Serial No.", "Serial No.");
+                                if ItemLedgerEntry_LT.FindFirst() then
+                                    PostingDate_G := ItemLedgerEntry_LT."Posting Date";
+                                //..BEDAV DAN 07.10.16
+                            end;
+
+                        "Ident Numbers Type"::"Group Ident":
+                            begin
+                                IdentNo_G := "Lot No.";
+                                //BEDAV DAN 07.10.16...
+                                ItemLedgerEntry_LT.Reset();
+                                ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.");
+                                ItemLedgerEntry_LT.SetRange("Item No.", "Item No.");
+                                ItemLedgerEntry_LT.SetRange("Variant Code", "Variant Code");
+                                ItemLedgerEntry_LT.SetRange("Lot No.", "Lot No.");
+                                if ItemLedgerEntry_LT.FindFirst() then
+                                    PostingDate_G := ItemLedgerEntry_LT."Posting Date";
+                                //..BEDAV DAN 0710.16
+                            end;
+
+                        "Ident Numbers Type"::EAN:
+                            begin
+                                EAN_GT.Init();
+                                if "EAN-Code" <> '' then
+                                    IdentNo_G := "EAN-Code"
+                                else begin
+                                    EAN_GT.Reset();
+                                    EAN_GT.SetFilter("Item No.", "Item No.");
+                                    EAN_GT.SetFilter("Variant Code", "Variant Code");
+                                    if EAN_GT.Count() = 1 then begin
+                                        EAN_GT.Find('-');
+                                        IdentNo_G := EAN_GT.Code;
+                                    end;
+                                end;
+                            end;
+                    end;
+
+                    CalcPurchAmount_G := ("Unit Cost" * "Qty. (Calculated)");
+                    CalcSalesAmount_G := ("Gross Sales Price (LCY)" * "Qty. (Calculated)");
+                end;
+
+                trigger OnPreDataItem()
+                begin
+                    // CurrReport.CreateTotals("Qty. (Calculated)", CalcPurchAmount_G, CalcSalesAmount_G);  use rdlc instead
+                end;
+            }
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+            area(content)
+            {
+                group(Options)
+                {
+                    Caption = 'Options';
+                    field("Show Calculate Quantity"; ShowCalculateQuantity_G)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Print Quantity (Calculated)';
+                    }
+                }
+            }
+        }
+
+        actions
+        {
+        }
+    }
+
+    labels
+    {
+    }
+
+    trigger OnInitReport()
+    begin
+        ShowCalculateQuantity_G := true;
+    end;
+
+    var
+        MBLZ_GT: Record "Item Journal Line";
+        EAN_GT: Record EAN;
+        ShowCalculateQuantity_G: Boolean;
+        CalcPurchAmount_G: Decimal;
+        CalcSalesAmount_G: Decimal;
+        IdentNo_G: Code[20];
+        Alternatively_with_or_without_Calculated_QuantityCaptionLbl: Label 'Alternatively with or without Calculated Quantity';
+        List_of_the_calculated_Inventory_Items_with_Ident_Numbers_EANCaptionLbl: Label 'List of the calculated Inventory Items with Ident Numbers/EAN';
+        Physical_Inventory_List_with_Ident_No__EANCaptionLbl: Label 'Physical Inventory List with Ident No./EAN';
+        BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl: Label 'BEDAV Microsoft Dynamics NAV Fashion';
+        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
+        Physical_Inventory_ListCaptionLbl: Label 'Physical Inventory List';
+        PageCaptionLbl: Label 'Page';
+        Vendor_Item_No_CaptionLbl: Label 'Vendor Item No.';
+        Item_No_CaptionLbl: Label 'Item No.';
+        DescriptionCaptionLbl: Label 'Description';
+        Ident_No__EANCaptionLbl: Label 'Ident No./EAN';
+        Rec__DateCaptionLbl: Label 'Rec. Date';
+        SizeCaptionLbl: Label 'Size';
+        Div_CaptionLbl: Label 'Div.';
+        Qty__Calc__CaptionLbl: Label 'Qty.(Calc.)';
+        Purch__AmountCaptionLbl: Label 'Purch. Amount';
+        Whole_Sales_AmountCaptionLbl: Label 'Whole Sales Amount';
+        Qty___Inv__CaptionLbl: Label 'Qty. (Inv.)';
+        ColourCaptionLbl: Label 'Colour';
+        TotalCaptionLbl: Label 'Total';
+        TotalCaption_Control1117300026Lbl: Label 'Total';
+        PostingDate_G: Date;
+
+    [Scope('OnPrem')]
+    procedure SetRec(var MBLZ_PT: Record "Item Journal Line")
+    begin
+        MBLZ_GT.SetRange("Journal Template Name", MBLZ_PT."Journal Template Name");
+        MBLZ_GT.SetRange("Journal Batch Name", MBLZ_PT."Journal Batch Name");
+    end;
+}
+
