@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -8,8 +8,117 @@
         <ConnectString />
       </ConnectionProperties>
       <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>9877c241-413f-4119-b7fd-d2827bb41fce</rd:DataSourceID>
     </DataSource>
   </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="Customer_GT_Name">
+          <DataField>Customer_GT_Name</DataField>
+        </Field>
+        <Field Name="WhseShipmentHeader_GT__Shipment_Date_">
+          <DataField>WhseShipmentHeader_GT__Shipment_Date_</DataField>
+        </Field>
+        <Field Name="BarcodePackageNo_G">
+          <DataField>BarcodePackageNo_G</DataField>
+        </Field>
+        <Field Name="Package_Header__Package_Header___No__">
+          <DataField>Package_Header__Package_Header___No__</DataField>
+        </Field>
+        <Field Name="WhsNo_G">
+          <DataField>WhsNo_G</DataField>
+        </Field>
+        <Field Name="Package_Header__Package_Header___Shipment_No__">
+          <DataField>Package_Header__Package_Header___Shipment_No__</DataField>
+        </Field>
+        <Field Name="ShipToAddr_1_">
+          <DataField>ShipToAddr_1_</DataField>
+        </Field>
+        <Field Name="ShipToAddr_2_">
+          <DataField>ShipToAddr_2_</DataField>
+        </Field>
+        <Field Name="ShipToAddr_3_">
+          <DataField>ShipToAddr_3_</DataField>
+        </Field>
+        <Field Name="ShipToAddr_4_">
+          <DataField>ShipToAddr_4_</DataField>
+        </Field>
+        <Field Name="ShipToAddr_5_">
+          <DataField>ShipToAddr_5_</DataField>
+        </Field>
+        <Field Name="CustomerNo_G">
+          <DataField>CustomerNo_G</DataField>
+        </Field>
+        <Field Name="CompanyAddr_G_1_">
+          <DataField>CompanyAddr_G_1_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_G_2_">
+          <DataField>CompanyAddr_G_2_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_G_4_">
+          <DataField>CompanyAddr_G_4_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_G_5_">
+          <DataField>CompanyAddr_G_5_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_G_6_">
+          <DataField>CompanyAddr_G_6_</DataField>
+        </Field>
+        <Field Name="CompTextArr_G_1_">
+          <DataField>CompTextArr_G_1_</DataField>
+        </Field>
+        <Field Name="CompTextArr_G_2_">
+          <DataField>CompTextArr_G_2_</DataField>
+        </Field>
+        <Field Name="ShipToAddr_6_">
+          <DataField>ShipToAddr_6_</DataField>
+        </Field>
+        <Field Name="CustomerTextArr_G_1_">
+          <DataField>CustomerTextArr_G_1_</DataField>
+        </Field>
+        <Field Name="CustomerTextArr_G_2_">
+          <DataField>CustomerTextArr_G_2_</DataField>
+        </Field>
+        <Field Name="PackageNoText_G">
+          <DataField>PackageNoText_G</DataField>
+        </Field>
+        <Field Name="Kunde_Caption">
+          <DataField>Kunde_Caption</DataField>
+        </Field>
+        <Field Name="Lieferdatum_Caption">
+          <DataField>Lieferdatum_Caption</DataField>
+        </Field>
+        <Field Name="Paketnr__Caption">
+          <DataField>Paketnr__Caption</DataField>
+        </Field>
+        <Field Name="WA_Nr_Caption">
+          <DataField>WA_Nr_Caption</DataField>
+        </Field>
+        <Field Name="Lieferung_an_Caption">
+          <DataField>Lieferung_an_Caption</DataField>
+        </Field>
+        <Field Name="Absender_Caption">
+          <DataField>Absender_Caption</DataField>
+        </Field>
+        <Field Name="WarehouseShipmentBarcodeTempBlob_PackageHeader">
+          <DataField>WarehouseShipmentBarcodeTempBlob_PackageHeader</DataField>
+        </Field>
+        <Field Name="PackageNoBarcodeTempBlob_PackageHeader">
+          <DataField>PackageNoBarcodeTempBlob_PackageHeader</DataField>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>DataSet</rd:DataSetName>
+        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
+        <rd:TableName>Result</rd:TableName>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -36,7 +145,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Absender_Caption.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!Absender_Caption.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -64,7 +173,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Lieferung_an_Caption.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!Lieferung_an_Caption.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -97,7 +206,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CompanyAddr_G_1_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!CompanyAddr_G_1_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -124,7 +233,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ShipToAddr_1_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!ShipToAddr_1_.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -156,7 +265,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CompanyAddr_G_2_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!CompanyAddr_G_2_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -183,7 +292,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ShipToAddr_2_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!ShipToAddr_2_.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -215,7 +324,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CompanyAddr_G_4_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!CompanyAddr_G_4_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -242,7 +351,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ShipToAddr_3_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!ShipToAddr_3_.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -274,7 +383,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CompanyAddr_G_5_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!CompanyAddr_G_5_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -301,7 +410,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ShipToAddr_4_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!ShipToAddr_4_.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -333,7 +442,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CompanyAddr_G_6_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!CompanyAddr_G_6_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -360,7 +469,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ShipToAddr_5_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!ShipToAddr_5_.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -392,7 +501,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value />
+                                  <Value EvaluationMode="Auto" />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -417,7 +526,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ShipToAddr_6_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!ShipToAddr_6_.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -450,7 +559,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CompTextArr_G_1_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!CompTextArr_G_1_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -479,7 +588,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CustomerTextArr_G_1_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!CustomerTextArr_G_1_.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -497,7 +606,6 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>
@@ -513,7 +621,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CompTextArr_G_2_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!CompTextArr_G_2_.Value</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                   </Style>
@@ -541,7 +649,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CustomerTextArr_G_2_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!CustomerTextArr_G_2_.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -574,7 +682,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Kunde_Caption.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!Kunde_Caption.Value</Value>
                                   <Style>
                                     <FontSize>16pt</FontSize>
                                   </Style>
@@ -601,7 +709,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!CustomerNo_G.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!CustomerNo_G.Value</Value>
                                   <Style>
                                     <FontSize>18pt</FontSize>
                                   </Style>
@@ -635,7 +743,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value />
+                                  <Value EvaluationMode="Auto" />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -660,7 +768,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Customer_GT_Name.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!Customer_GT_Name.Value</Value>
                                   <Style>
                                     <FontSize>14pt</FontSize>
                                   </Style>
@@ -694,7 +802,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Lieferdatum_Caption.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!Lieferdatum_Caption.Value</Value>
                                   <Style>
                                     <FontSize>12pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -722,7 +830,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!WhseShipmentHeader_GT__Shipment_Date_.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!WhseShipmentHeader_GT__Shipment_Date_.Value</Value>
                                   <Style>
                                     <FontSize>12pt</FontSize>
                                     <Format>d</Format>
@@ -757,7 +865,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!WA_Nr_Caption.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!WA_Nr_Caption.Value</Value>
                                   <Style>
                                     <FontSize>20pt</FontSize>
                                   </Style>
@@ -778,32 +886,18 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox2">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!WhsNo_G.Value</Value>
-                                  <Style>
-                                    <FontFamily>Code-39-25</FontFamily>
-                                    <FontSize>30pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox2</rd:DefaultName>
+                        <Image Name="WarehouseShipmentNoBarcode">
+                          <Source>Database</Source>
+                          <Value>=Fields!WarehouseShipmentBarcodeTempBlob_PackageHeader.Value</Value>
+                          <MIMEType>image/jpeg</MIMEType>
+                          <Sizing>FitProportional</Sizing>
+                          <ZIndex>30</ZIndex>
                           <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                           </Style>
-                        </Textbox>
+                        </Image>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>
@@ -819,7 +913,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value />
+                                  <Value EvaluationMode="Auto" />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -844,7 +938,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Package_Header__Package_Header___Shipment_No__.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!Package_Header__Package_Header___Shipment_No__.Value</Value>
                                   <Style>
                                     <FontSize>16pt</FontSize>
                                   </Style>
@@ -876,7 +970,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Paketnr__Caption.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!Paketnr__Caption.Value</Value>
                                   <Style>
                                     <FontSize>20pt</FontSize>
                                   </Style>
@@ -897,30 +991,18 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="BarcodePackageNo_G">
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>=Fields!BarcodePackageNo_G.Value</Value>
-                                  <Style>
-                                    <FontFamily>Code-39-25</FontFamily>
-                                    <FontSize>28pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
+                        <Image Name="PackageNoBarcode">
+                          <Source>Database</Source>
+                          <Value>=Fields!PackageNoBarcodeTempBlob_PackageHeader.Value</Value>
+                          <MIMEType>image/jpeg</MIMEType>
+                          <Sizing>FitProportional</Sizing>
+                          <ZIndex>30</ZIndex>
                           <Style>
-                            <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
                           </Style>
-                        </Textbox>
+                        </Image>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>
@@ -936,7 +1018,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value />
+                                  <Value EvaluationMode="Auto" />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -961,7 +1043,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!Package_Header__Package_Header___No__.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!Package_Header__Package_Header___No__.Value</Value>
                                   <Style>
                                     <FontSize>22pt</FontSize>
                                   </Style>
@@ -993,7 +1075,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value />
+                                  <Value EvaluationMode="Auto" />
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -1018,7 +1100,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!PackageNoText_G.Value</Value>
+                                  <Value EvaluationMode="Auto">=Fields!PackageNoText_G.Value</Value>
                                   <Style>
                                     <FontSize>14pt</FontSize>
                                   </Style>
@@ -1133,101 +1215,5 @@ End Function
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Fields>
-        <Field Name="Customer_GT_Name">
-          <DataField>Customer_GT_Name</DataField>
-        </Field>
-        <Field Name="WhseShipmentHeader_GT__Shipment_Date_">
-          <DataField>WhseShipmentHeader_GT__Shipment_Date_</DataField>
-        </Field>
-        <Field Name="BarcodePackageNo_G">
-          <DataField>BarcodePackageNo_G</DataField>
-        </Field>
-        <Field Name="Package_Header__Package_Header___No__">
-          <DataField>Package_Header__Package_Header___No__</DataField>
-        </Field>
-        <Field Name="WhsNo_G">
-          <DataField>WhsNo_G</DataField>
-        </Field>
-        <Field Name="Package_Header__Package_Header___Shipment_No__">
-          <DataField>Package_Header__Package_Header___Shipment_No__</DataField>
-        </Field>
-        <Field Name="ShipToAddr_1_">
-          <DataField>ShipToAddr_1_</DataField>
-        </Field>
-        <Field Name="ShipToAddr_2_">
-          <DataField>ShipToAddr_2_</DataField>
-        </Field>
-        <Field Name="ShipToAddr_3_">
-          <DataField>ShipToAddr_3_</DataField>
-        </Field>
-        <Field Name="ShipToAddr_4_">
-          <DataField>ShipToAddr_4_</DataField>
-        </Field>
-        <Field Name="ShipToAddr_5_">
-          <DataField>ShipToAddr_5_</DataField>
-        </Field>
-        <Field Name="CustomerNo_G">
-          <DataField>CustomerNo_G</DataField>
-        </Field>
-        <Field Name="CompanyAddr_G_1_">
-          <DataField>CompanyAddr_G_1_</DataField>
-        </Field>
-        <Field Name="CompanyAddr_G_2_">
-          <DataField>CompanyAddr_G_2_</DataField>
-        </Field>
-        <Field Name="CompanyAddr_G_4_">
-          <DataField>CompanyAddr_G_4_</DataField>
-        </Field>
-        <Field Name="CompanyAddr_G_5_">
-          <DataField>CompanyAddr_G_5_</DataField>
-        </Field>
-        <Field Name="CompanyAddr_G_6_">
-          <DataField>CompanyAddr_G_6_</DataField>
-        </Field>
-        <Field Name="CompTextArr_G_1_">
-          <DataField>CompTextArr_G_1_</DataField>
-        </Field>
-        <Field Name="CompTextArr_G_2_">
-          <DataField>CompTextArr_G_2_</DataField>
-        </Field>
-        <Field Name="ShipToAddr_6_">
-          <DataField>ShipToAddr_6_</DataField>
-        </Field>
-        <Field Name="CustomerTextArr_G_1_">
-          <DataField>CustomerTextArr_G_1_</DataField>
-        </Field>
-        <Field Name="CustomerTextArr_G_2_">
-          <DataField>CustomerTextArr_G_2_</DataField>
-        </Field>
-        <Field Name="PackageNoText_G">
-          <DataField>PackageNoText_G</DataField>
-        </Field>
-        <Field Name="Kunde_Caption">
-          <DataField>Kunde_Caption</DataField>
-        </Field>
-        <Field Name="Lieferdatum_Caption">
-          <DataField>Lieferdatum_Caption</DataField>
-        </Field>
-        <Field Name="Paketnr__Caption">
-          <DataField>Paketnr__Caption</DataField>
-        </Field>
-        <Field Name="WA_Nr_Caption">
-          <DataField>WA_Nr_Caption</DataField>
-        </Field>
-        <Field Name="Lieferung_an_Caption">
-          <DataField>Lieferung_an_Caption</DataField>
-        </Field>
-        <Field Name="Absender_Caption">
-          <DataField>Absender_Caption</DataField>
-        </Field>
-      </Fields>
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-    </DataSet>
-  </DataSets>
+  <rd:ReportID>d697472e-f9ce-4d43-974e-4279ab40aee9</rd:ReportID>
 </Report>

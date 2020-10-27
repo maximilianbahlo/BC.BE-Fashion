@@ -232,6 +232,7 @@ page 5407530 "Get Purch. Return Shipments"
                 Tooltip = '&Navigate';
                 Image = Navigate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

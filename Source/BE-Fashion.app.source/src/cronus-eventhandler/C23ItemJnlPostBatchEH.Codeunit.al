@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 23 "Item Jnl.-Post Batch".
-/// Modules: [general-whs]
+/// Modules: [general-whs] [pmde]
 /// </summary>
 codeunit 5407757 C_23_ItemJnlPostBatch_EH
 {
@@ -11,6 +11,15 @@ codeunit 5407757 C_23_ItemJnlPostBatch_EH
     begin
         // [general-whs] FN Prüfung auf Lagerplatzpflicht
         WHSGoodDataMgt_LC.CheckBinForItemJnlLine(ItemJnlLine, true);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 23, 'OnBeforeWhseJnlPostLineRun', '', false, false)]
+    local procedure OnBeforeWhseJnlPostLineRun(ItemJournalLine: Record "Item Journal Line"; var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; var IsHandled: Boolean)
+    var
+        WHSGoodDataMgt_LC: Codeunit "WHS Good Data Mgt.";
+    begin
+        // [pmde] beterna THK 07.05.20
+        WHSGoodDataMgt_LC.RegWhseJnlLineAfterPostItemJnlLine(ItemJournalLine, TempWarehouseJournalLine, IsHandled);
     end;
 }
 

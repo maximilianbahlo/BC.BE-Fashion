@@ -335,6 +335,7 @@ page 5079467 "IN SLSRPT"
                 Tooltip = 'Posted Credit Memos';
                 Image = CreditMemo;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 RunObject = Page "Posted Sales Credit Memos";
                 RunPageLink = "Source Type" = CONST(5079460),

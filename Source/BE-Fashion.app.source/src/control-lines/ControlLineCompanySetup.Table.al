@@ -49,6 +49,14 @@ table 5232608 "Control Line Company Setup"
             Description = 'BE.Terna FL 20.03.17 - Ticket 807';
             InitValue = true;
         }
+        #region [pmde]
+        field(16; "Show in MDE Log.Control Center"; Boolean)
+        {
+            Caption = 'Show in MDE Log.Control Center';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 05.05.20@PMDE';
+        }
+        #endregion [pmde]
     }
 
     keys

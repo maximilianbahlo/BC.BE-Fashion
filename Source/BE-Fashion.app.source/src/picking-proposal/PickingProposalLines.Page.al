@@ -283,6 +283,7 @@ page 5232714 "Picking Proposal Lines"
                     Tooltip = 'Show Document';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Picking Proposal";

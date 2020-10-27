@@ -509,6 +509,7 @@ page 5079456 "IN PRICAT New Vendor Item No."
                     ApplicationArea = All;
                     Caption = 'Move filtered EAN';
                     Tooltip = 'Move filtered EAN';
+                    Image = MovementWorksheet;
 
                     trigger OnAction()
                     var

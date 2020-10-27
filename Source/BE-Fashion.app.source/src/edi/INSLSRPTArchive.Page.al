@@ -356,6 +356,7 @@ page 5407777 "IN SLSRPT Archive"
                 Tooltip = 'Posted Return Receipts';
                 Image = ReturnReceipt;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 RunObject = Page "Posted Return Receipts";
                 RunPageLink = "Source Type" = CONST(5079460),

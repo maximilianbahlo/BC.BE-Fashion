@@ -97,6 +97,7 @@ page 5407750 "EDI Partner List"
                     Tooltip = 'Order Types';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category4;
                     PromotedIsBig = true;
                     RunObject = Page "EDI Partner Order Type";
@@ -113,6 +114,7 @@ page 5407750 "EDI Partner List"
                     Tooltip = 'Item Hierarchy Conversion';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category6;
                     RunObject = Page "EDI Partner ItemHirarchy Convs";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
@@ -124,6 +126,7 @@ page 5407750 "EDI Partner List"
                     Tooltip = 'Product Group';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category6;
                     RunObject = Page "EDI Partner Product Grp Convs";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
@@ -135,6 +138,7 @@ page 5407750 "EDI Partner List"
                     Tooltip = 'Season';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category6;
                     RunObject = Page "EDI Partner Season Conversions";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
@@ -150,6 +154,7 @@ page 5407750 "EDI Partner List"
                     Tooltip = 'Process Types (IN ORDERS)';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category5;
                     PromotedIsBig = true;
                     RunObject = Page "EDI Partner IN ORDERS Types";
@@ -162,6 +167,7 @@ page 5407750 "EDI Partner List"
                     Tooltip = 'Document Types (IN INVRPT)';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category5;
                     PromotedIsBig = true;
                     RunObject = Page "EDI Partner INVRPT Doc. Types";

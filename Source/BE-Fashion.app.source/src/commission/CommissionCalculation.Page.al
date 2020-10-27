@@ -147,6 +147,7 @@ page 5079328 "Commission Calculation"
                     Tooltip = 'Close';
                     Image = ReleaseDoc;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category4;
                     ShortCutKey = 'Ctrl+F9';
 

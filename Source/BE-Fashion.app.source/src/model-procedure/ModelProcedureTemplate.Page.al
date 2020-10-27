@@ -59,6 +59,7 @@ page 5138683 "Model Procedure Template"
                     Tooltip = 'Tasks';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Model Procedure Template Line";

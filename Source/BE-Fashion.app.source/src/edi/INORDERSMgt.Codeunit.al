@@ -38,7 +38,7 @@ codeunit 5079458 "IN ORDERS Mgt."
         INORDERSLine_LT: Record "IN ORDERS Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
         EDISetup_LT: Record "EDI Setup";
-        INORDERSHeaderTemp_LT: Record "IN ORDERS Header" temporary;
+        TempINORDERSHeader_LTT: Record "IN ORDERS Header" temporary;
         EDIMgt_LC: Codeunit "EDI Mgt.";
         DialogMgt_L: Codeunit "Dialog Mgt.";
         FileManagement_LC: Codeunit "File Management";
@@ -140,9 +140,9 @@ codeunit 5079458 "IN ORDERS Mgt."
                             INORDERSHeader_LT."No." := '';
                             INORDERSHeader_LT.Insert(true);
 
-                            INORDERSHeaderTemp_LT.Init();
-                            INORDERSHeaderTemp_LT.TransferFields(INORDERSHeader_LT);
-                            INORDERSHeaderTemp_LT.Insert();
+                            TempINORDERSHeader_LTT.Init();
+                            TempINORDERSHeader_LTT.TransferFields(INORDERSHeader_LT);
+                            TempINORDERSHeader_LTT.Insert();
 
                             NextLineNo_L := 10000;
 
@@ -242,7 +242,7 @@ codeunit 5079458 "IN ORDERS Mgt."
 
         Commit();
 
-        BatchProcessInORDERS(INORDERSHeaderTemp_LT, true); // BEDAV BL 07.04.2016
+        BatchProcessInORDERS(TempINORDERSHeader_LTT, true); // BEDAV BL 07.04.2016
     end;
 
     [Scope('OnPrem')]

@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7310 "Whse.-Shipment Release".
-/// Modules: [cronus-object-functions] [customer-block] [prepayment] [edi]
+/// Modules: [cronus-object-functions] [customer-block] [prepayment] [edi] [pmde]
 /// </summary>
 codeunit 5407806 C_7310_WhseShptRelease_EH
 {
@@ -35,6 +35,9 @@ codeunit 5407806 C_7310_WhseShptRelease_EH
 
         // [edi] OUT ORDRSP Erstellung.
         EDIExportMgt_LC.SendWhseShipHeaderAsEDI(WarehouseShipmentHeader);
+
+        // [pmde] Multi Order ermitteln.
+        WhseShipmentReleFunctions_LC.CheckAndCalculatePickingTypInWhseShipment(WarehouseShipmentHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Shipment Release", 'OnBeforeReopen', '', false, false)]

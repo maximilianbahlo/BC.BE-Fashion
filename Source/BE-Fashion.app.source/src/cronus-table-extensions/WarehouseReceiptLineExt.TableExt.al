@@ -241,10 +241,10 @@ tableextension 5079437 "Warehouse Receipt Line Ext" extends "Warehouse Receipt L
                         // PurchaseLine_LT.SetCallFromWhsReceipt_FN(true);
                         // PurchaseLine_LT.Get("Source Subtype","Source No.","Source Line No.");
                         // PurchaseLine_LT.WareHouseAllowChangeQty_FN(true);
-                        PurchaseHeader_LT.Get("Source Type", "Source No.");
-                        PurchaseHeader_LT.SuspendStatusCheck(true);
-                        //PurchaseHeader_LT."Whse. Allow Change Qty." := true;
+                        // PurchaseHeader_LT.Get("Source Subtype", "Source No.");                        
+                        // PurchaseHeader_LT."Whse. Allow Change Qty." := true;
                         // PurchaseHeader_LT.Modify();
+                        PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
                         PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
                         // ...beterna CLI 09.08.19
                         if Abs(Quantity) < Abs(PurchaseLine_LT.Quantity) then

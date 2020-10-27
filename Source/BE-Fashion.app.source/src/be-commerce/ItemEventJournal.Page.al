@@ -162,6 +162,7 @@ page 5407562 "Item Event Journal"
                 Tooltip = 'Set checked selected lines';
                 Image = Start;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

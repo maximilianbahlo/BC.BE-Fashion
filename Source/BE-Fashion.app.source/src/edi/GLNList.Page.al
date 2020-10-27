@@ -54,6 +54,7 @@ page 5407752 "GLN List"
                 Tooltip = 'GLN Participants';
                 Image = Allocate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = "Report";
                 RunObject = Page "GLN Participants";
                 RunPageLink = GLN = FIELD(GLN);

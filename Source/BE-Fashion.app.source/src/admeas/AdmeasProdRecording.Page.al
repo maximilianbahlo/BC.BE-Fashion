@@ -199,6 +199,7 @@ page 5407795 "Admeas. Prod. Recording"
                     Tooltip = 'Release';
                     Image = ReleaseDoc;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+F9';
 

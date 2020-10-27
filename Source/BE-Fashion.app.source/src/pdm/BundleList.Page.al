@@ -582,6 +582,7 @@ page 5079318 "Bundle List"
                         ApplicationArea = All;
                         Caption = 'Retail Actions';
                         Tooltip = 'Retail Actions';
+                        Image = Action;
                         RunObject = Page "Retail Actions";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", Action);
@@ -846,6 +847,7 @@ page 5079318 "Bundle List"
                         ApplicationArea = All;
                         Caption = 'Whs. Shipments';
                         Tooltip = 'Whs. Shipments';
+                        Image = NewWarehouseShipment;
                         Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                         //PromotedCategory = Process;
@@ -863,6 +865,7 @@ page 5079318 "Bundle List"
                         ApplicationArea = All;
                         Caption = 'Posted Whs. Shipments';
                         Tooltip = 'Posted Whs. Shipments';
+                        Image = PostedShipment;
                         Promoted = false;
                         RunObject = Page "Posted Whse. Shipment Lines";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -872,6 +875,7 @@ page 5079318 "Bundle List"
                         ApplicationArea = All;
                         Caption = 'Sales Shipments';
                         Tooltip = 'Sales Shipments';
+                        Image = SalesShipment;
                         Promoted = false;
                         RunObject = Page "Posted Sales Shipment Lines";
                         RunPageLink = Type = CONST(Item),
@@ -882,6 +886,7 @@ page 5079318 "Bundle List"
                         ApplicationArea = All;
                         Caption = 'Posted Invoices';
                         Tooltip = 'Posted Invoices';
+                        Image = PostedTaxInvoice;
                         Promoted = false;
                         RunObject = Page "Posted Sales Invoice Lines";
                         RunPageLink = Type = CONST(Item),
@@ -892,6 +897,7 @@ page 5079318 "Bundle List"
                         ApplicationArea = All;
                         Caption = 'Posted Credit Memos';
                         Tooltip = 'Posted Credit Memos';
+                        Image = PostedCreditMemo;
                         Promoted = false;
                         RunObject = Page "Posted Sales Credit Memo Lines";
                         RunPageLink = Type = CONST(Item),
@@ -991,6 +997,7 @@ page 5079318 "Bundle List"
                         ApplicationArea = All;
                         Caption = 'Purchase Receipts';
                         Tooltip = 'Purchase Receipts';
+                        Image = Receipt;
                         RunObject = Page "Posted Purchase Receipt Lines";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -1031,6 +1038,7 @@ page 5079318 "Bundle List"
                     Tooltip = 'Create &Bundles';
                     Image = New;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Bundle Line";
                     RunPageLink = "Bundle No." = FIELD("No.");

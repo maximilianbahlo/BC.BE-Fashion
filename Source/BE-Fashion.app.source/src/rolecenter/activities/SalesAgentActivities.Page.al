@@ -42,26 +42,6 @@ page 5232608 "Sales Agent Activities"
                     LookupPageID = "Warehouse Shipment List";
                     ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field';
                 }
-
-                actions
-                {
-                    action("New Sales Order")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Sales Order';
-                        Tooltip = 'New Sales Order';
-                        RunObject = Page "Sales Order";
-                        RunPageMode = Create;
-                    }
-                    action("New Customer")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Customer';
-                        Tooltip = 'New Customer';
-                        RunObject = Page "Customer Card";
-                        RunPageMode = Create;
-                    }
-                }
             }
             cuegroup(Invoices)
             {
@@ -96,34 +76,6 @@ page 5232608 "Sales Agent Activities"
                     DrillDownPageID = "Posted Sales Shipments";
                     ToolTip = 'Specifies the value of the Shipped Not Invoiced field';
                 }
-
-                actions
-                {
-                    action("New Sales Invoices")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Sales Invoices';
-                        Tooltip = 'New Sales Invoices';
-                        RunObject = Page "Sales Invoice";
-                        RunPageMode = Create;
-                    }
-                    action("New Return Order")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Return Order';
-                        Tooltip = 'New Return Order';
-                        RunObject = Page "Sales Return Order";
-                        RunPageMode = Create;
-                    }
-                    action("New Sales Credit Memo")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Sales Credit Memo';
-                        Tooltip = 'New Sales Credit Memo';
-                        RunObject = Page "Sales Credit Memo";
-                        RunPageMode = Create;
-                    }
-                }
             }
             cuegroup(Print)
             {
@@ -141,34 +93,6 @@ page 5232608 "Sales Agent Activities"
                     DrillDownPageID = "Posted Sales Credit Memos";
                     LookupPageID = "Posted Sales Credit Memos";
                     ToolTip = 'Specifies the value of the Posted Cr.Memos to Print field';
-                }
-
-                actions
-                {
-                    action(Action5079205)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Sales Invoices';
-                        Tooltip = 'New Sales Invoices';
-                        RunObject = Page "Sales Invoice";
-                        RunPageMode = Create;
-                    }
-                    action(Action5079206)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Return Order';
-                        Tooltip = 'New Return Order';
-                        RunObject = Page "Sales Return Order";
-                        RunPageMode = Create;
-                    }
-                    action(Action5079207)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Sales Credit Memo';
-                        Tooltip = 'New Sales Credit Memo';
-                        RunObject = Page "Sales Credit Memo";
-                        RunPageMode = Create;
-                    }
                 }
             }
             cuegroup("Quality Checks")
@@ -211,6 +135,51 @@ page 5232608 "Sales Agent Activities"
                     CueRecordRef_L.GetTable(Rec);
                     CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
                 end;
+            }
+            action("New Sales Order")
+            {
+                ApplicationArea = All;
+                Caption = 'New Sales Order';
+                Tooltip = 'New Sales Order';
+                Image = NewOrder;
+                RunObject = Page "Sales Order";
+                RunPageMode = Create;
+            }
+            action("New Customer")
+            {
+                ApplicationArea = All;
+                Caption = 'New Customer';
+                Tooltip = 'New Customer';
+                Image = NewCustomer;
+                RunObject = Page "Customer Card";
+                RunPageMode = Create;
+            }
+            action("New Sales Invoices")
+            {
+                ApplicationArea = All;
+                Caption = 'New Sales Invoices';
+                Tooltip = 'New Sales Invoices';
+                Image = NewSalesInvoice;
+                RunObject = Page "Sales Invoice";
+                RunPageMode = Create;
+            }
+            action("New Return Order")
+            {
+                ApplicationArea = All;
+                Caption = 'New Return Order';
+                Tooltip = 'New Return Order';
+                Image = ReturnOrder;
+                RunObject = Page "Sales Return Order";
+                RunPageMode = Create;
+            }
+            action("New Sales Credit Memo")
+            {
+                ApplicationArea = All;
+                Caption = 'New Sales Credit Memo';
+                Tooltip = 'New Sales Credit Memo';
+                Image = SalesCreditMemo;
+                RunObject = Page "Sales Credit Memo";
+                RunPageMode = Create;
             }
         }
     }

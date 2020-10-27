@@ -82,7 +82,7 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
         TempWebshopDailySalesPrice_LTT: Record "Webshop Daily Sales Price" temporary;
         CustomerPriceGroup_LT: Record "Customer Price Group";
         ItemVariant_LT: Record "Item Variant";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         UpdatePrize_L: Boolean;
     begin
@@ -117,7 +117,7 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
                     Clear(SalesPriceCalcFunctions_LC);
                     CustomerPriceGroup_LT.Get(WebshopPropertiesAssigned_LT."Customer Price Group");   // WebshopPropertiesAssigned_LT."Destination Code 1");
                     ItemVariant_LT.Get(WebshopItemSelection_LT."Item No.", WebshopItemSelection_LT."Variant Code");
-                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT,
+                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
                                                           '',
                                                           ItemVariant_LT."Item No.",
                                                           ItemVariant_LT,
@@ -134,8 +134,8 @@ codeunit 5407548 "Webshop Daily Sales Price Mgt."
                     TempWebshopDailySalesPrice_LTT."Sales Code" := WebshopPropertiesAssigned_LT."Customer Price Group";   // WebshopPropertiesAssigned_LT."Destination Code 1";
                     TempWebshopDailySalesPrice_LTT.Currency := CustomerPriceGroup_LT."Currency Code";
                     TempWebshopDailySalesPrice_LTT."Price Includes VAT" := CustomerPriceGroup_LT."Price Includes VAT"; //BEDAV SF 16.02.16
-                    TempWebshopDailySalesPrice_LTT."Current Unit Price" := SalesLine_LTT."Unit Price";
-                    TempWebshopDailySalesPrice_LTT."Current Label Price" := SalesLine_LTT."Label Price (LCY)";
+                    TempWebshopDailySalesPrice_LTT."Current Unit Price" := TempSalesLine_LTT."Unit Price";
+                    TempWebshopDailySalesPrice_LTT."Current Label Price" := TempSalesLine_LTT."Label Price (LCY)";
                     TempWebshopDailySalesPrice_LTT.Insert();
                 end;
 

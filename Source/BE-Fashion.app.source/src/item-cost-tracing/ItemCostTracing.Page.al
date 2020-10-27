@@ -232,6 +232,7 @@ page 5407749 "Item Cost Tracing"
                 Tooltip = '&Navigate';
                 Image = Navigate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

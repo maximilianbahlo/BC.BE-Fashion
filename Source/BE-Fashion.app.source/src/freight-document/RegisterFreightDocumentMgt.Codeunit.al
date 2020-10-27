@@ -149,7 +149,7 @@ codeunit 5407717 "Register Freight Document Mgt."
         FreightDocumentLineArchive_LT: Record "Freight Document Line Archive";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         ModFreightDocumentLineArchive_LT: Record "Freight Document Line Archive";
-        WarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
+        TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
         PostLogisticDocumentsQst: Label 'Do you want to post logistic documents?\Continue?';
         CancelledByUserErr: Label 'Canceled by User. ';
         NoLinesToPostErr: Label 'No Lines to post.';
@@ -173,9 +173,9 @@ codeunit 5407717 "Register Freight Document Mgt."
                 Error(NoLinesToPostErr);
 
         //Zeilen Zusammensammeln, und WA Buchen
-        WarehouseShipmentHeader_LTT.Reset();
-        WarehouseShipmentHeader_LTT.DeleteAll();
-        if not WarehouseShipmentHeader_LTT.IsTemporary() then
+        TempWarehouseShipmentHeader_LTT.Reset();
+        TempWarehouseShipmentHeader_LTT.DeleteAll();
+        if not TempWarehouseShipmentHeader_LTT.IsTemporary() then
             Error('Programmierfehler');
 
         if FreightDocumentLineArchive_LT.FindSet(false, false) then
@@ -184,27 +184,27 @@ codeunit 5407717 "Register Freight Document Mgt."
                 case FreightDocumentLineArchive_LT.Type of
                     //Pakete
                     FreightDocumentLineArchive_LT.Type::Package:
-                        if not WarehouseShipmentHeader_LTT.Get(FreightDocumentLineArchive_LT."Logistic Document") then begin
-                            WarehouseShipmentHeader_LTT.Init();
-                            WarehouseShipmentHeader_LTT."No." := FreightDocumentLineArchive_LT."Logistic Document";
-                            WarehouseShipmentHeader_LTT.Insert();
+                        if not TempWarehouseShipmentHeader_LTT.Get(FreightDocumentLineArchive_LT."Logistic Document") then begin
+                            TempWarehouseShipmentHeader_LTT.Init();
+                            TempWarehouseShipmentHeader_LTT."No." := FreightDocumentLineArchive_LT."Logistic Document";
+                            TempWarehouseShipmentHeader_LTT.Insert();
 
                             //Zu einem WA / geb. WA alle Pakete vorhanden im Beleg
-                            WarehouseShipmentHeader_LTT.Reset();
-                            WarehouseShipmentHeader_LTT.FindSet();
+                            TempWarehouseShipmentHeader_LTT.Reset();
+                            TempWarehouseShipmentHeader_LTT.FindSet();
                             repeat
                                 WarehouseShipmentLine_LT.Reset();
-                                WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_LTT."No.");
+                                WarehouseShipmentLine_LT.SetRange("No.", TempWarehouseShipmentHeader_LTT."No.");
                                 WarehouseShipmentLine_LT.FindSet(true, false);
 
                                 //Alle Paketzeilen zu einem WA
                                 ModFreightDocumentLineArchive_LT.Reset();
                                 ModFreightDocumentLineArchive_LT.SetRange("Document No.", FreightDocumentHeaderArchive_PT."No.");
                                 ModFreightDocumentLineArchive_LT.SetRange(Type, ModFreightDocumentLineArchive_LT.Type::Package);
-                                ModFreightDocumentLineArchive_LT.SetRange("Logistic Document", WarehouseShipmentHeader_LTT."No.");
+                                ModFreightDocumentLineArchive_LT.SetRange("Logistic Document", TempWarehouseShipmentHeader_LTT."No.");
 
                                 PostWhseShipment(ModFreightDocumentLineArchive_LT, WarehouseShipmentLine_LT); //enhtält Commit
-                            until WarehouseShipmentHeader_LTT.Next() = 0;
+                            until TempWarehouseShipmentHeader_LTT.Next() = 0;
                         end;
                     //Warehouse
                     FreightDocumentLineArchive_LT.Type::Warehouse:

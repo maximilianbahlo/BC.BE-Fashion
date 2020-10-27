@@ -77,6 +77,7 @@ page 5079319 "Sales Orders by Date"
                 Caption = 'Next Set';
                 Image = NextSet;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ToolTip = 'Next Set';

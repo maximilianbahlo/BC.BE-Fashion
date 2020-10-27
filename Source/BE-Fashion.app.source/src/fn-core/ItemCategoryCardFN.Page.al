@@ -257,6 +257,7 @@ page 5079410 "Item Category Card FN"
                         Tooltip = 'NOS Correction Factor';
                         Image = ViewDetails;
                         Promoted = true;
+                        PromotedOnly = true;
                         PromotedCategory = Process;
                         RunObject = Page "NOS Correction Factor";
                         RunPageLink = Division = FIELD(Code);

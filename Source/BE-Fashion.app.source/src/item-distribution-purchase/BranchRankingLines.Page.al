@@ -99,7 +99,9 @@ page 5079278 "Branch Ranking Lines"
                     ApplicationArea = All;
                     Caption = 'Set Sequence in Order to &Ranking';
                     Tooltip = 'Set Sequence in Order to Ranking';
+                    Image = Setup;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -126,6 +128,7 @@ page 5079278 "Branch Ranking Lines"
                     ApplicationArea = All;
                     Caption = 'Set Sequence in Order to &Standard';
                     Tooltip = 'Set Sequence in Order to Standard';
+                    Image = Restore;
                     Promoted = true;
                     PromotedCategory = Process;
 

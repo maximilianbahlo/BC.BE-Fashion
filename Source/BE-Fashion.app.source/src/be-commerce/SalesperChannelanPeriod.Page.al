@@ -370,6 +370,7 @@ page 5407655 "Sales per Channel an Period"
                 Tooltip = 'Next Column';
                 Image = NextRecord;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

@@ -143,6 +143,7 @@ page 5079244 "Gratification Document"
                     Tooltip = 'Gratification Steps';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page Gratification;
                     RunPageLink = Type = CONST(Contact),
@@ -187,6 +188,7 @@ page 5079244 "Gratification Document"
                 Tooltip = 'Reopen';
                 Image = ReOpen;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()
@@ -205,6 +207,7 @@ page 5079244 "Gratification Document"
                     Tooltip = 'Create Gratification Detail Lines';
                     Image = GetEntries;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -230,6 +233,7 @@ page 5079244 "Gratification Document"
                     Tooltip = 'Post Gratification Document';
                     Image = Post;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'F9';

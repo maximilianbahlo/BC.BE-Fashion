@@ -578,6 +578,7 @@ page 5079470 "IN INVOIC Archive"
                     Tooltip = 'Pre-Assigned Document';
                     Image = PostDocument;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

@@ -1466,7 +1466,7 @@ codeunit 5079201 "Availability Calc. Mgt."
     var
         TempAMLineAvail_LTT: Record "Availability Matrix Line" temporary;
         TempAMLinePrev_LTT: Record "Availability Matrix Line" temporary;
-        AMLineTempNext_LTT: Record "Availability Matrix Line" temporary;
+        TempAMLineNext_LTT: Record "Availability Matrix Line" temporary;
         RecRefAvail_LTR: RecordRef;
         RecRefPrev_LTR: RecordRef;
         RecRefNext_LTR: RecordRef;
@@ -1484,14 +1484,14 @@ codeunit 5079201 "Availability Calc. Mgt."
     begin
         CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT, TempAMLineAvail_LTT);
         CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT, TempAMLinePrev_LTT);
-        CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT, AMLineTempNext_LTT);
+        CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT, TempAMLineNext_LTT);
 
         TempAMLineAvail_LTT.Reset();
         TempAMLineAvail_LTT.SetRange("Line Type", TempAMLineAvail_LTT."Line Type"::Available);
         TempAMLinePrev_LTT.Reset();
         TempAMLinePrev_LTT.SetRange("Line Type", TempAMLineAvail_LTT."Line Type"::Available);
-        AMLineTempNext_LTT.Reset();
-        AMLineTempNext_LTT.SetRange("Line Type", TempAMLineAvail_LTT."Line Type"::Available);
+        TempAMLineNext_LTT.Reset();
+        TempAMLineNext_LTT.SetRange("Line Type", TempAMLineAvail_LTT."Line Type"::Available);
 
         if SizeCode_P <> '' then
             LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 1")
@@ -1539,11 +1539,11 @@ codeunit 5079201 "Availability Calc. Mgt."
                                     TempAMLineAvail_LTT := AvailabilityMatrixLine_PT;
                                     TempAMLineAvail_LTT.Modify();
 
-                                    AMLineTempNext_LTT.Get(TempAMLineAvail_LTT."Source Type", TempAMLineAvail_LTT."Source Document Type",
+                                    TempAMLineNext_LTT.Get(TempAMLineAvail_LTT."Source Type", TempAMLineAvail_LTT."Source Document Type",
                                       TempAMLineAvail_LTT."Source Document No.", TempAMLineAvail_LTT."Item No.", TempAMLineAvail_LTT."Size Run",
                                       TempAMLineAvail_LTT.Colour, TempAMLineAvail_LTT."Line No.");
-                                    AMLineTempNext_LTT := AvailabilityMatrixLine_PT;
-                                    AMLineTempNext_LTT.Modify();
+                                    TempAMLineNext_LTT := AvailabilityMatrixLine_PT;
+                                    TempAMLineNext_LTT.Modify();
 
                                     AvailabilityMatrixLine_PT.Get(TempAMLinePrev_LTT."Source Type", TempAMLinePrev_LTT."Source Document Type",
                                       TempAMLinePrev_LTT."Source Document No.", TempAMLinePrev_LTT."Item No.", TempAMLinePrev_LTT."Size Run",
@@ -1558,18 +1558,18 @@ codeunit 5079201 "Availability Calc. Mgt."
                                     TempAMLinePrev_LTT := AvailabilityMatrixLine_PT;
                                     TempAMLinePrev_LTT.Modify();
 
-                                    AMLineTempNext_LTT.Get(TempAMLinePrev_LTT."Source Type", TempAMLinePrev_LTT."Source Document Type",
+                                    TempAMLineNext_LTT.Get(TempAMLinePrev_LTT."Source Type", TempAMLinePrev_LTT."Source Document Type",
                                       TempAMLinePrev_LTT."Source Document No.", TempAMLinePrev_LTT."Item No.", TempAMLinePrev_LTT."Size Run",
                                       TempAMLinePrev_LTT.Colour, TempAMLinePrev_LTT."Line No.");
-                                    AMLineTempNext_LTT := AvailabilityMatrixLine_PT;
-                                    AMLineTempNext_LTT.Modify();
+                                    TempAMLineNext_LTT := AvailabilityMatrixLine_PT;
+                                    TempAMLineNext_LTT.Modify();
                                 end;
                             until (RemainingAmount_L = 0) or (TempAMLinePrev_LTT.Next(-1) = 0);
                         if RemainingAmount_L < 0 then begin
-                            AMLineTempNext_LTT.SetFilter(Date, '>%1', TempAMLineAvail_LTT.Date);
-                            if AMLineTempNext_LTT.Find('-') then
+                            TempAMLineNext_LTT.SetFilter(Date, '>%1', TempAMLineAvail_LTT.Date);
+                            if TempAMLineNext_LTT.Find('-') then
                                 repeat
-                                    RecRefNext_LTR.GetTable(AMLineTempNext_LTT);
+                                    RecRefNext_LTR.GetTable(TempAMLineNext_LTT);
                                     FieldRefNext_LFR := RecRefNext_LTR.Field(Index_L);
                                     if not Evaluate(NextAmount_L, Format(FieldRefNext_LFR.Value())) then
                                         NextAmount_L := 0;
@@ -1601,9 +1601,9 @@ codeunit 5079201 "Availability Calc. Mgt."
                                         TempAMLinePrev_LTT := AvailabilityMatrixLine_PT;
                                         TempAMLinePrev_LTT.Modify();
 
-                                        AvailabilityMatrixLine_PT.Get(AMLineTempNext_LTT."Source Type", AMLineTempNext_LTT."Source Document Type",
-                                          AMLineTempNext_LTT."Source Document No.", AMLineTempNext_LTT."Item No.", AMLineTempNext_LTT."Size Run",
-                                          AMLineTempNext_LTT.Colour, AMLineTempNext_LTT."Line No.");
+                                        AvailabilityMatrixLine_PT.Get(TempAMLineNext_LTT."Source Type", TempAMLineNext_LTT."Source Document Type",
+                                          TempAMLineNext_LTT."Source Document No.", TempAMLineNext_LTT."Item No.", TempAMLineNext_LTT."Size Run",
+                                          TempAMLineNext_LTT.Colour, TempAMLineNext_LTT."Line No.");
                                         RecRefWrite_LTR.GetTable(AvailabilityMatrixLine_PT);
                                         FieldRefWrite_LFR := RecRefWrite_LTR.Field(Index_L);
                                         FieldRefWrite_LFR.Value := Format(NextAmount_L);
@@ -1611,16 +1611,16 @@ codeunit 5079201 "Availability Calc. Mgt."
 
                                         ModifyTempRecord(AvailabilityMatrixLine_PT, FieldRefWrite_LFR);
 
-                                        AMLineTempNext_LTT := AvailabilityMatrixLine_PT;
-                                        AMLineTempNext_LTT.Modify();
+                                        TempAMLineNext_LTT := AvailabilityMatrixLine_PT;
+                                        TempAMLineNext_LTT.Modify();
 
-                                        TempAMLinePrev_LTT.Get(AMLineTempNext_LTT."Source Type", AMLineTempNext_LTT."Source Document Type",
-                                          AMLineTempNext_LTT."Source Document No.", AMLineTempNext_LTT."Item No.", AMLineTempNext_LTT."Size Run",
-                                          AMLineTempNext_LTT.Colour, AMLineTempNext_LTT."Line No.");
+                                        TempAMLinePrev_LTT.Get(TempAMLineNext_LTT."Source Type", TempAMLineNext_LTT."Source Document Type",
+                                          TempAMLineNext_LTT."Source Document No.", TempAMLineNext_LTT."Item No.", TempAMLineNext_LTT."Size Run",
+                                          TempAMLineNext_LTT.Colour, TempAMLineNext_LTT."Line No.");
                                         TempAMLinePrev_LTT := AvailabilityMatrixLine_PT;
                                         TempAMLinePrev_LTT.Modify();
                                     end;
-                                until (RemainingAmount_L = 0) or (AMLineTempNext_LTT.Next() = 0);
+                                until (RemainingAmount_L = 0) or (TempAMLineNext_LTT.Next() = 0);
                         end;
                     end;
                 end;
@@ -1630,37 +1630,37 @@ codeunit 5079201 "Availability Calc. Mgt."
         TempAMLineAvail_LTT.DeleteAll();
         TempAMLinePrev_LTT.Reset();
         TempAMLinePrev_LTT.DeleteAll();
-        AMLineTempNext_LTT.Reset();
-        AMLineTempNext_LTT.DeleteAll();
+        TempAMLineNext_LTT.Reset();
+        TempAMLineNext_LTT.DeleteAll();
     end;
 
     [Scope('OnPrem')]
     procedure DeleteEmptyAvailLine(var AvailabilityMatrixLine_PT: Record "Availability Matrix Line"; IsEditable_P: Boolean)
     var
         TempAMLineAvail_LTT: Record "Availability Matrix Line" temporary;
-        AMLineTempShip_LTT: Record "Availability Matrix Line" temporary;
+        TempAMLineShip_LTT: Record "Availability Matrix Line" temporary;
     begin
         CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT, TempAMLineAvail_LTT);
-        CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT, AMLineTempShip_LTT);
+        CopyAvailabilityMatrixLineTemp(AvailabilityMatrixLine_PT, TempAMLineShip_LTT);
 
         TempAMLineAvail_LTT.Reset();
         TempAMLineAvail_LTT.SetRange("Line Type", TempAMLineAvail_LTT."Line Type"::Available);
         if TempAMLineAvail_LTT.Find('-') then
             repeat
                 if TempAMLineAvail_LTT."No Values" then begin
-                    AMLineTempShip_LTT.Reset();
-                    AMLineTempShip_LTT.SetRange("Line Type", AMLineTempShip_LTT."Line Type"::"To ship");
-                    AMLineTempShip_LTT.SetRange("Start Date", TempAMLineAvail_LTT."Start Date");
-                    AMLineTempShip_LTT.SetRange("End Date", TempAMLineAvail_LTT."End Date");
-                    if AMLineTempShip_LTT.Find('-') then begin
+                    TempAMLineShip_LTT.Reset();
+                    TempAMLineShip_LTT.SetRange("Line Type", TempAMLineShip_LTT."Line Type"::"To ship");
+                    TempAMLineShip_LTT.SetRange("Start Date", TempAMLineAvail_LTT."Start Date");
+                    TempAMLineShip_LTT.SetRange("End Date", TempAMLineAvail_LTT."End Date");
+                    if TempAMLineShip_LTT.Find('-') then begin
                         AvailabilityMatrixLine_PT.Get(TempAMLineAvail_LTT."Source Type", TempAMLineAvail_LTT."Source Document Type",
                           TempAMLineAvail_LTT."Source Document No.", TempAMLineAvail_LTT."Item No.", TempAMLineAvail_LTT."Size Run",
                           TempAMLineAvail_LTT.Colour, TempAMLineAvail_LTT."Line No.");
                         AvailabilityMatrixLine_PT.Delete();
 
-                        AvailabilityMatrixLine_PT.Get(AMLineTempShip_LTT."Source Type", AMLineTempShip_LTT."Source Document Type",
-                          AMLineTempShip_LTT."Source Document No.", AMLineTempShip_LTT."Item No.", AMLineTempShip_LTT."Size Run",
-                          AMLineTempShip_LTT.Colour, AMLineTempShip_LTT."Line No.");
+                        AvailabilityMatrixLine_PT.Get(TempAMLineShip_LTT."Source Type", TempAMLineShip_LTT."Source Document Type",
+                          TempAMLineShip_LTT."Source Document No.", TempAMLineShip_LTT."Item No.", TempAMLineShip_LTT."Size Run",
+                          TempAMLineShip_LTT.Colour, TempAMLineShip_LTT."Line No.");
                         AvailabilityMatrixLine_PT.Delete();
                     end;
                 end;
@@ -1877,7 +1877,7 @@ codeunit 5079201 "Availability Calc. Mgt."
     [Scope('OnPrem')]
     procedure ShowSalesInvoicesFromOrder(SalesOrderNo_P: Code[20])
     var
-        SalesInvoiceHeaderTemp_LTT: Record "Sales Invoice Header" temporary;
+        TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
     begin
@@ -1887,21 +1887,21 @@ codeunit 5079201 "Availability Calc. Mgt."
         if SalesInvoiceLine_LT.Find('-') then
             repeat
                 SalesInvoiceHeader_LT.Get(SalesInvoiceLine_LT."Document No.");
-                if not SalesInvoiceHeaderTemp_LTT.Get(SalesInvoiceHeader_LT."No.") then begin
-                    SalesInvoiceHeaderTemp_LTT.Init();
-                    SalesInvoiceHeaderTemp_LTT.TransferFields(SalesInvoiceHeader_LT);
-                    SalesInvoiceHeaderTemp_LTT.Insert();
+                if not TempSalesInvoiceHeader_LTT.Get(SalesInvoiceHeader_LT."No.") then begin
+                    TempSalesInvoiceHeader_LTT.Init();
+                    TempSalesInvoiceHeader_LTT.TransferFields(SalesInvoiceHeader_LT);
+                    TempSalesInvoiceHeader_LTT.Insert();
                 end;
             until SalesInvoiceLine_LT.Next() = 0;
 
-        Page.Run(Page::"Posted Sales Invoices", SalesInvoiceHeaderTemp_LTT);
+        Page.Run(Page::"Posted Sales Invoices", TempSalesInvoiceHeader_LTT);
     end;
 
     [Scope('OnPrem')]
     procedure ShowPostWhsShipFromOrder(SalesOrderNo_P: Code[20])
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        PostedWhseShipmentHeader_LTT: Record "Posted Whse. Shipment Header" temporary;
+        TempPostedWhseShipmentHeader_LTT: Record "Posted Whse. Shipment Header" temporary;
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
     begin
         PostedWhseShipmentLine_LT.Reset();
@@ -1912,20 +1912,20 @@ codeunit 5079201 "Availability Calc. Mgt."
         if PostedWhseShipmentLine_LT.Find('-') then
             repeat
                 PostedWhseShipmentHeader_LT.Get(PostedWhseShipmentLine_LT."No.");
-                if not PostedWhseShipmentHeader_LTT.Get(PostedWhseShipmentHeader_LT."No.") then begin
-                    PostedWhseShipmentHeader_LTT.Init();
-                    PostedWhseShipmentHeader_LTT.TransferFields(PostedWhseShipmentHeader_LT);
-                    PostedWhseShipmentHeader_LTT.Insert();
+                if not TempPostedWhseShipmentHeader_LTT.Get(PostedWhseShipmentHeader_LT."No.") then begin
+                    TempPostedWhseShipmentHeader_LTT.Init();
+                    TempPostedWhseShipmentHeader_LTT.TransferFields(PostedWhseShipmentHeader_LT);
+                    TempPostedWhseShipmentHeader_LTT.Insert();
                 end;
             until PostedWhseShipmentLine_LT.Next() = 0;
 
-        Page.Run(Page::"Posted Whse. Shipment List", PostedWhseShipmentHeader_LTT);
+        Page.Run(Page::"Posted Whse. Shipment List", TempPostedWhseShipmentHeader_LTT);
     end;
 
     [Scope('OnPrem')]
     procedure ShowSalesOrdersFromInvoice(InvoiceNo_P: Code[20])
     var
-        SalesHeaderTemp_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesHeader_LT: Record "Sales Header";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
     begin
@@ -1934,20 +1934,20 @@ codeunit 5079201 "Availability Calc. Mgt."
         if SalesInvoiceLine_LT.Find('-') then
             repeat
                 if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesInvoiceLine_LT."Order No.") then
-                    if not SalesHeaderTemp_LTT.Get(SalesHeaderTemp_LTT."Document Type"::Order, SalesHeader_LT."No.") then begin
-                        SalesHeaderTemp_LTT.Init();
-                        SalesHeaderTemp_LTT.TransferFields(SalesHeader_LT);
-                        SalesHeaderTemp_LTT.Insert();
+                    if not TempSalesHeader_LTT.Get(TempSalesHeader_LTT."Document Type"::Order, SalesHeader_LT."No.") then begin
+                        TempSalesHeader_LTT.Init();
+                        TempSalesHeader_LTT.TransferFields(SalesHeader_LT);
+                        TempSalesHeader_LTT.Insert();
                     end;
             until SalesInvoiceLine_LT.Next() = 0;
 
-        Page.Run(Page::"Sales List", SalesHeaderTemp_LTT);
+        Page.Run(Page::"Sales List", TempSalesHeader_LTT);
     end;
 
     [Scope('OnPrem')]
     procedure ShowArchSalesOrdersFromInvoice(InvoiceNo_P: Code[20])
     var
-        SalesHeaderArchiveTemp_LTT: Record "Sales Header Archive" temporary;
+        TempSalesHeaderArchive_LTT: Record "Sales Header Archive" temporary;
         SalesHeaderArchive_LT: Record "Sales Header Archive";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
     begin
@@ -1960,23 +1960,23 @@ codeunit 5079201 "Availability Calc. Mgt."
                 SalesHeaderArchive_LT.SetRange("No.", SalesInvoiceLine_LT."Order No.");
                 if SalesHeaderArchive_LT.Find('-') then
                     repeat
-                        if not SalesHeaderArchiveTemp_LTT.Get(SalesHeaderArchiveTemp_LTT."Document Type"::Order,
+                        if not TempSalesHeaderArchive_LTT.Get(TempSalesHeaderArchive_LTT."Document Type"::Order,
                            SalesHeaderArchive_LT."No.", SalesHeaderArchive_LT."Doc. No. Occurrence", SalesHeaderArchive_LT."Version No.")
                         then begin
-                            SalesHeaderArchiveTemp_LTT.Init();
-                            SalesHeaderArchiveTemp_LTT.TransferFields(SalesHeaderArchive_LT);
-                            SalesHeaderArchiveTemp_LTT.Insert();
+                            TempSalesHeaderArchive_LTT.Init();
+                            TempSalesHeaderArchive_LTT.TransferFields(SalesHeaderArchive_LT);
+                            TempSalesHeaderArchive_LTT.Insert();
                         end;
                     until SalesHeaderArchive_LT.Next() = 0;
             until SalesInvoiceLine_LT.Next() = 0;
 
-        Page.Run(Page::"Sales List Archive", SalesHeaderArchiveTemp_LTT);
+        Page.Run(Page::"Sales List Archive", TempSalesHeaderArchive_LTT);
     end;
 
     [Scope('OnPrem')]
     procedure ShowPurchInvoicesFromOrder(PurchOrderNo_P: Code[20])
     var
-        PurchInvoiceHeaderTemp_LTT: Record "Purch. Inv. Header" temporary;
+        TempPurchInvoiceHeader_LTT: Record "Purch. Inv. Header" temporary;
         PurchInvoiceHeader_LT: Record "Purch. Inv. Header";
         PurchInvoiceLine_LT: Record "Purch. Inv. Line";
     begin
@@ -1986,20 +1986,20 @@ codeunit 5079201 "Availability Calc. Mgt."
         if PurchInvoiceLine_LT.Find('-') then
             repeat
                 PurchInvoiceHeader_LT.Get(PurchInvoiceLine_LT."Document No.");
-                if not PurchInvoiceHeaderTemp_LTT.Get(PurchInvoiceHeader_LT."No.") then begin
-                    PurchInvoiceHeaderTemp_LTT.Init();
-                    PurchInvoiceHeaderTemp_LTT.TransferFields(PurchInvoiceHeader_LT);
-                    PurchInvoiceHeaderTemp_LTT.Insert();
+                if not TempPurchInvoiceHeader_LTT.Get(PurchInvoiceHeader_LT."No.") then begin
+                    TempPurchInvoiceHeader_LTT.Init();
+                    TempPurchInvoiceHeader_LTT.TransferFields(PurchInvoiceHeader_LT);
+                    TempPurchInvoiceHeader_LTT.Insert();
                 end;
             until PurchInvoiceLine_LT.Next() = 0;
 
-        Page.Run(Page::"Posted Purchase Invoices", PurchInvoiceHeaderTemp_LTT);
+        Page.Run(Page::"Posted Purchase Invoices", TempPurchInvoiceHeader_LTT);
     end;
 
     [Scope('OnPrem')]
     procedure ShowPurchOrdersFromInvoice(InvoiceNo_P: Code[20])
     var
-        PurchHeaderTemp_LTT: Record "Purchase Header" temporary;
+        TempPurchHeader_LTT: Record "Purchase Header" temporary;
         PurchHeader_LT: Record "Purchase Header";
         PurchInvoiceLine_LT: Record "Purch. Inv. Line";
     begin
@@ -2008,20 +2008,20 @@ codeunit 5079201 "Availability Calc. Mgt."
         if PurchInvoiceLine_LT.Find('-') then
             repeat
                 if PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, PurchInvoiceLine_LT."Order No.") then
-                    if not PurchHeaderTemp_LTT.Get(PurchHeaderTemp_LTT."Document Type"::Order, PurchHeader_LT."No.") then begin
-                        PurchHeaderTemp_LTT.Init();
-                        PurchHeaderTemp_LTT.TransferFields(PurchHeader_LT);
-                        PurchHeaderTemp_LTT.Insert();
+                    if not TempPurchHeader_LTT.Get(TempPurchHeader_LTT."Document Type"::Order, PurchHeader_LT."No.") then begin
+                        TempPurchHeader_LTT.Init();
+                        TempPurchHeader_LTT.TransferFields(PurchHeader_LT);
+                        TempPurchHeader_LTT.Insert();
                     end;
             until PurchInvoiceLine_LT.Next() = 0;
 
-        Page.Run(Page::"Purchase List", PurchHeaderTemp_LTT);
+        Page.Run(Page::"Purchase List", TempPurchHeader_LTT);
     end;
 
     [Scope('OnPrem')]
     procedure ShowArchPurchOrdersFromInvoice(InvoiceNo_P: Code[20])
     var
-        PurchHeaderArchiveTemp_LTT: Record "Purchase Header Archive" temporary;
+        TempPurchHeaderArchive_LTT: Record "Purchase Header Archive" temporary;
         PurchHeaderArchive_LT: Record "Purchase Header Archive";
         PurchInvoiceLine_LT: Record "Purch. Inv. Line";
     begin
@@ -2034,24 +2034,24 @@ codeunit 5079201 "Availability Calc. Mgt."
                 PurchHeaderArchive_LT.SetRange("No.", PurchInvoiceLine_LT."Order No.");
                 if PurchHeaderArchive_LT.Find('-') then
                     repeat
-                        if not PurchHeaderArchiveTemp_LTT.Get(PurchHeaderArchiveTemp_LTT."Document Type"::Order,
+                        if not TempPurchHeaderArchive_LTT.Get(TempPurchHeaderArchive_LTT."Document Type"::Order,
                            PurchHeaderArchive_LT."No.", PurchHeaderArchive_LT."Doc. No. Occurrence", PurchHeaderArchive_LT."Version No.")
                         then begin
-                            PurchHeaderArchiveTemp_LTT.Init();
-                            PurchHeaderArchiveTemp_LTT.TransferFields(PurchHeaderArchive_LT);
-                            PurchHeaderArchiveTemp_LTT.Insert();
+                            TempPurchHeaderArchive_LTT.Init();
+                            TempPurchHeaderArchive_LTT.TransferFields(PurchHeaderArchive_LT);
+                            TempPurchHeaderArchive_LTT.Insert();
                         end;
                     until PurchHeaderArchive_LT.Next() = 0;
             until PurchInvoiceLine_LT.Next() = 0;
 
-        Page.Run(Page::"Purchase List Archive", PurchHeaderArchiveTemp_LTT);
+        Page.Run(Page::"Purchase List Archive", TempPurchHeaderArchive_LTT);
     end;
 
     [Scope('OnPrem')]
     procedure GetVariantAvailability(ItemVariant_PT: Record "Item Variant"; ShipmentDate_P: Date; LocationCode_P: Code[10]): Decimal
     var
         SalesLine_LT: Record "Sales Line";
-        AvailabilityMatrixLineTemp_LTT: Record "Availability Matrix Line" temporary;
+        TempAvailabilityMatrixLine_LTT: Record "Availability Matrix Line" temporary;
         FashionSetup_LT: Record "Fashion Setup";
         QtyAvailable_L: Decimal;
         DecimalBuffer_L: Decimal;
@@ -2068,17 +2068,17 @@ codeunit 5079201 "Availability Calc. Mgt."
 
         ToSkipSkipCalculation_G := true;
 
-        InitCalculation(SalesLine_LT, AvailabilityMatrixLineTemp_LTT, false, ItemVariant_PT.Size);
+        InitCalculation(SalesLine_LT, TempAvailabilityMatrixLine_LTT, false, ItemVariant_PT.Size);
 
-        AvailabilityMatrixLineTemp_LTT.Reset();
-        AvailabilityMatrixLineTemp_LTT.SetRange("Line Type", AvailabilityMatrixLineTemp_LTT."Line Type"::Available);
-        AvailabilityMatrixLineTemp_LTT.SetFilter("Start Date", '..%1', ShipmentDate_P);
-        if AvailabilityMatrixLineTemp_LTT.Find('-') then
+        TempAvailabilityMatrixLine_LTT.Reset();
+        TempAvailabilityMatrixLine_LTT.SetRange("Line Type", TempAvailabilityMatrixLine_LTT."Line Type"::Available);
+        TempAvailabilityMatrixLine_LTT.SetFilter("Start Date", '..%1', ShipmentDate_P);
+        if TempAvailabilityMatrixLine_LTT.Find('-') then
             repeat
-                if not Evaluate(DecimalBuffer_L, AvailabilityMatrixLineTemp_LTT."Field 1") then
+                if not Evaluate(DecimalBuffer_L, TempAvailabilityMatrixLine_LTT."Field 1") then
                     DecimalBuffer_L := 0;
                 QtyAvailable_L := QtyAvailable_L + DecimalBuffer_L;
-            until AvailabilityMatrixLineTemp_LTT.Next() = 0;
+            until TempAvailabilityMatrixLine_LTT.Next() = 0;
 
         exit(QtyAvailable_L);
     end;
@@ -2377,11 +2377,11 @@ codeunit 5079201 "Availability Calc. Mgt."
         SizeRunsAssigned_LT: Record "Size Runs Assigned";
         SeasonColour_LT: Record "Season Colour";
         FashionSetup_LT: Record "Fashion Setup";
-        ColoursAssignedTemp_LTT: Record "Colours Assigned" temporary;
+        TempColoursAssigned_LTT: Record "Colours Assigned" temporary;
         SalesLine_LT: Record "Sales Line";
-        AvailMatrixLineTemp_LTT: Record "Availability Matrix Line" temporary;
+        TempAvailMatrixLine_LTT: Record "Availability Matrix Line" temporary;
         AvailMatrixLine_LT: Record "Availability Matrix Line";
-        AvailMatrixLineShowTemp_LTT: Record "Availability Matrix Line" temporary;
+        TempAvailMatrixLineShow_LTT: Record "Availability Matrix Line" temporary;
         SalesLineBuffer_LT: Record "Sales Line";
         ItemVariant_LT: Record "Item Variant";
         SizeMatrixLine_LT: Record "Availability Matrix Line";
@@ -2434,24 +2434,24 @@ codeunit 5079201 "Availability Calc. Mgt."
                 ColoursAssigned_LT.SetFilter("Colour Code", WholeSaleAvailabilityFilter_PT.GetFilter("Colour Filter"));
 
             if ColoursAssigned_LT.Find('-') or IsDefaultItem_L then begin
-                ColoursAssignedTemp_LTT.Reset();
-                ColoursAssignedTemp_LTT.DeleteAll();
+                TempColoursAssigned_LTT.Reset();
+                TempColoursAssigned_LTT.DeleteAll();
 
                 repeat
                     if ShowAllColours_P then begin
-                        ColoursAssignedTemp_LTT.Init();
-                        ColoursAssignedTemp_LTT.TransferFields(ColoursAssigned_LT);
-                        ColoursAssignedTemp_LTT.Insert();
+                        TempColoursAssigned_LTT.Init();
+                        TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
+                        TempColoursAssigned_LTT.Insert();
                     end else
                         if SeasonColour_LT.Get(Item_LT."No.", ColoursAssigned_LT."Colour Code", FashionSetup_LT."Current Sales Season") then begin
-                            ColoursAssignedTemp_LTT.Init();
-                            ColoursAssignedTemp_LTT.TransferFields(ColoursAssigned_LT);
-                            ColoursAssignedTemp_LTT.Insert();
+                            TempColoursAssigned_LTT.Init();
+                            TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
+                            TempColoursAssigned_LTT.Insert();
                         end;
                 until ColoursAssigned_LT.Next() = 0;
 
 
-                if ColoursAssignedTemp_LTT.Find('-') or IsDefaultItem_L then
+                if TempColoursAssigned_LTT.Find('-') or IsDefaultItem_L then
                     repeat
                         SizeRunsAssigned_LT.Reset();
                         SizeRunsAssigned_LT.SetCurrentKey("Item No.");
@@ -2470,7 +2470,7 @@ codeunit 5079201 "Availability Calc. Mgt."
                                 SalesLine_LT."No." := Item_LT."No.";
                                 SalesLine_LT."No. 2" := Item_LT."No. 2"; //BEDAV LT 20.04.15
 
-                                SalesLine_LT.Colour := ColoursAssignedTemp_LTT."Colour Code";
+                                SalesLine_LT.Colour := TempColoursAssigned_LTT."Colour Code";
                                 SalesLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
 
                                 if IsCalledFromTempAvailMatrix_P and (WholeSaleAvailabilityFilter_PT."Location Code" <> '') then
@@ -2482,50 +2482,50 @@ codeunit 5079201 "Availability Calc. Mgt."
                                 SalesLine_LT."Order Season" := FashionSetup_LT."Current Sales Season";
                                 SalesLine_LT."Shipment Date" := WorkDate();
 
-                                AvailMatrixLineTemp_LTT.Reset();
-                                AvailMatrixLineTemp_LTT.DeleteAll();
+                                TempAvailMatrixLine_LTT.Reset();
+                                TempAvailMatrixLine_LTT.DeleteAll();
 
-                                InitCalculation(SalesLine_LT, AvailMatrixLineTemp_LTT, false, '');
+                                InitCalculation(SalesLine_LT, TempAvailMatrixLine_LTT, false, '');
 
-                                AvailMatrixLineTemp_LTT.Reset();
-                                AvailMatrixLineTemp_LTT.SetFilter(Text, '<>%1', PlanTxt);
-                                AvailMatrixLineTemp_LTT.SetRange("Line Type", AvailMatrixLineTemp_LTT."Line Type"::Available);
-                                if not AvailMatrixLineTemp_LTT.IsEmpty() then begin
-                                    AvailMatrixLineShowTemp_LTT.Reset();
-                                    AvailMatrixLineShowTemp_LTT.DeleteAll();
+                                TempAvailMatrixLine_LTT.Reset();
+                                TempAvailMatrixLine_LTT.SetFilter(Text, '<>%1', PlanTxt);
+                                TempAvailMatrixLine_LTT.SetRange("Line Type", TempAvailMatrixLine_LTT."Line Type"::Available);
+                                if not TempAvailMatrixLine_LTT.IsEmpty() then begin
+                                    TempAvailMatrixLineShow_LTT.Reset();
+                                    TempAvailMatrixLineShow_LTT.DeleteAll();
 
-                                    AvailMatrixLineTemp_LTT.Reset();
-                                    if AvailMatrixLineTemp_LTT.Find('-') then
+                                    TempAvailMatrixLine_LTT.Reset();
+                                    if TempAvailMatrixLine_LTT.Find('-') then
                                         repeat
-                                            AvailMatrixLineShowTemp_LTT.Init();
-                                            AvailMatrixLineShowTemp_LTT.TransferFields(AvailMatrixLineTemp_LTT);
+                                            TempAvailMatrixLineShow_LTT.Init();
+                                            TempAvailMatrixLineShow_LTT.TransferFields(TempAvailMatrixLine_LTT);
 
-                                            if AvailMatrixLineShowTemp_LTT."Line Type" = AvailMatrixLineShowTemp_LTT."Line Type"::Available then begin
-                                                AvailMatrixLineShowTemp_LTT."Item Category Code" := Item_LT."Item Category Code";
-                                                AvailMatrixLineShowTemp_LTT."Main Waregroup" := Item_LT."Main Waregroup";
-                                                AvailMatrixLineShowTemp_LTT.Location := SalesLine_LT."Location Code";  //BEDAV LT 20.04.15
+                                            if TempAvailMatrixLineShow_LTT."Line Type" = TempAvailMatrixLineShow_LTT."Line Type"::Available then begin
+                                                TempAvailMatrixLineShow_LTT."Item Category Code" := Item_LT."Item Category Code";
+                                                TempAvailMatrixLineShow_LTT."Main Waregroup" := Item_LT."Main Waregroup";
+                                                TempAvailMatrixLineShow_LTT.Location := SalesLine_LT."Location Code";  //BEDAV LT 20.04.15
                                             end;
 
-                                            AvailMatrixLineShowTemp_LTT.Insert();
-                                        until AvailMatrixLineTemp_LTT.Next() = 0;
+                                            TempAvailMatrixLineShow_LTT.Insert();
+                                        until TempAvailMatrixLine_LTT.Next() = 0;
 
                                     if FashionSetup_LT."Cumulative Availability" then begin
-                                        AvailMatrixLineShowTemp_LTT.Reset();
-                                        AvailMatrixLineShowTemp_LTT.SetRange("Line Type", AvailMatrixLineShowTemp_LTT."Line Type"::Available);
-                                        if AvailMatrixLineShowTemp_LTT.Find('+') then
+                                        TempAvailMatrixLineShow_LTT.Reset();
+                                        TempAvailMatrixLineShow_LTT.SetRange("Line Type", TempAvailMatrixLineShow_LTT."Line Type"::Available);
+                                        if TempAvailMatrixLineShow_LTT.Find('+') then
                                             repeat
-                                                RecRefShow_LTR.GetTable(AvailMatrixLineShowTemp_LTT);
+                                                RecRefShow_LTR.GetTable(TempAvailMatrixLineShow_LTT);
 
-                                                AvailMatrixLineTemp_LTT.Reset();
-                                                AvailMatrixLineTemp_LTT.SetRange("Line Type", AvailMatrixLineTemp_LTT."Line Type"::Available);
-                                                AvailMatrixLineTemp_LTT.SetFilter(Date, '<%1', AvailMatrixLineShowTemp_LTT.Date);
-                                                if AvailMatrixLineTemp_LTT.Find('-') then begin
+                                                TempAvailMatrixLine_LTT.Reset();
+                                                TempAvailMatrixLine_LTT.SetRange("Line Type", TempAvailMatrixLine_LTT."Line Type"::Available);
+                                                TempAvailMatrixLine_LTT.SetFilter(Date, '<%1', TempAvailMatrixLineShow_LTT.Date);
+                                                if TempAvailMatrixLine_LTT.Find('-') then begin
                                                     repeat
-                                                        RecRef_LTR.GetTable(AvailMatrixLineTemp_LTT);
+                                                        RecRef_LTR.GetTable(TempAvailMatrixLine_LTT);
 
-                                                        for Index_L := AvailMatrixLineShowTemp_LTT.FieldNo("Field 1") to
+                                                        for Index_L := TempAvailMatrixLineShow_LTT.FieldNo("Field 1") to
                                                             //FN ROP 12.06.18...
-                                                            AvailMatrixLineShowTemp_LTT.FieldNo("Field 40") do begin
+                                                            TempAvailMatrixLineShow_LTT.FieldNo("Field 40") do begin
                                                             //statt:AvailMatrixLineShowTemp_LTT.FieldNo("Field 20") do begin
                                                             // ...FN ROP 12.06.18
                                                             if not Evaluate(DecimalBuffer_L, Format(RecRef_LTR.Field(Index_L))) then
@@ -2539,34 +2539,34 @@ codeunit 5079201 "Availability Calc. Mgt."
                                                             end;
                                                         end;
 
-                                                        FieldRef_LFR := RecRefShow_LTR.Field(AvailMatrixLineShowTemp_LTT.FieldNo("Total Quantity"));
+                                                        FieldRef_LFR := RecRefShow_LTR.Field(TempAvailMatrixLineShow_LTT.FieldNo("Total Quantity"));
                                                         if not Evaluate(DecimalBufferShow_L, Format(FieldRef_LFR.Value())) then
                                                             DecimalBufferShow_L := 0;
 
-                                                        FieldRef_LFR.Value(DecimalBufferShow_L + AvailMatrixLineTemp_LTT."Total Quantity");
-                                                    until AvailMatrixLineTemp_LTT.Next() = 0;
+                                                        FieldRef_LFR.Value(DecimalBufferShow_L + TempAvailMatrixLine_LTT."Total Quantity");
+                                                    until TempAvailMatrixLine_LTT.Next() = 0;
                                                     RecRefShow_LTR.Modify();
                                                 end;
-                                            until AvailMatrixLineShowTemp_LTT.Next(-1) = 0;
+                                            until TempAvailMatrixLineShow_LTT.Next(-1) = 0;
                                     end;
 
                                     if IsCalledFromTempAvailMatrix_P then begin
-                                        AvailMatrixLineShowTemp_LTT.Reset();
-                                        if AvailMatrixLineShowTemp_LTT.Find('-') then
+                                        TempAvailMatrixLineShow_LTT.Reset();
+                                        if TempAvailMatrixLineShow_LTT.Find('-') then
                                             repeat
                                                 WholeSaleAvailabilityTemp_PT.Init();
-                                                WholeSaleAvailabilityTemp_PT.TransferFields(AvailMatrixLineShowTemp_LTT);
+                                                WholeSaleAvailabilityTemp_PT.TransferFields(TempAvailMatrixLineShow_LTT);
                                                 WholeSaleAvailabilityTemp_PT."Line No." := NextLineNo_L;
-                                                WholeSaleAvailabilityTemp_PT."Item Description" := AvailMatrixLineShowTemp_LTT.Description;
+                                                WholeSaleAvailabilityTemp_PT."Item Description" := TempAvailMatrixLineShow_LTT.Description;
                                                 WholeSaleAvailabilityTemp_PT."Location Code" := SalesLine_LT."Location Code";
                                                 NextLineNo_L := NextLineNo_L + 1;
                                                 WholeSaleAvailabilityTemp_PT.Insert();
-                                            until AvailMatrixLineShowTemp_LTT.Next() = 0;
+                                            until TempAvailMatrixLineShow_LTT.Next() = 0;
 
                                         WholeSaleAvailabilityTemp_PT.Init();
-                                        WholeSaleAvailabilityTemp_PT."Source Type" := AvailMatrixLineShowTemp_LTT."Source Type";
-                                        WholeSaleAvailabilityTemp_PT."Source Document Type" := AvailMatrixLineShowTemp_LTT."Source Document Type";
-                                        WholeSaleAvailabilityTemp_PT."Source Document No." := AvailMatrixLineShowTemp_LTT."Source Document No.";
+                                        WholeSaleAvailabilityTemp_PT."Source Type" := TempAvailMatrixLineShow_LTT."Source Type";
+                                        WholeSaleAvailabilityTemp_PT."Source Document Type" := TempAvailMatrixLineShow_LTT."Source Document Type";
+                                        WholeSaleAvailabilityTemp_PT."Source Document No." := TempAvailMatrixLineShow_LTT."Source Document No.";
                                         WholeSaleAvailabilityTemp_PT."Item No." := '';
                                         WholeSaleAvailabilityTemp_PT."Size Run" := '';
                                         WholeSaleAvailabilityTemp_PT.Colour := '';
@@ -2576,11 +2576,11 @@ codeunit 5079201 "Availability Calc. Mgt."
                                         WholeSaleAvailabilityTemp_PT.Text := HyphenTxt;
                                         WholeSaleAvailabilityTemp_PT.Insert();
                                     end else begin
-                                        AvailMatrixLineShowTemp_LTT.Reset();
-                                        if AvailMatrixLineShowTemp_LTT.Find('-') then
+                                        TempAvailMatrixLineShow_LTT.Reset();
+                                        if TempAvailMatrixLineShow_LTT.Find('-') then
                                             repeat
                                                 AvailMatrixLine_LT.Init();
-                                                AvailMatrixLine_LT.TransferFields(AvailMatrixLineShowTemp_LTT);
+                                                AvailMatrixLine_LT.TransferFields(TempAvailMatrixLineShow_LTT);
                                                 AvailMatrixLine_LT."Line No." := NextLineNo_L;
                                                 NextLineNo_L := NextLineNo_L + 1;
                                                 AvailMatrixLine_LT."Creation Date" := WorkDate();
@@ -2611,12 +2611,12 @@ codeunit 5079201 "Availability Calc. Mgt."
                                                     SizeMatrixLine_LT.Negative := true;
                                                     SizeMatrixLine_LT.Modify();
                                                 end;
-                                            until AvailMatrixLineShowTemp_LTT.Next() = 0;
+                                            until TempAvailMatrixLineShow_LTT.Next() = 0;
 
                                         AvailMatrixLine_LT.Init();
-                                        AvailMatrixLine_LT."Source Type" := AvailMatrixLineShowTemp_LTT."Source Type";
-                                        AvailMatrixLine_LT."Source Document Type" := AvailMatrixLineShowTemp_LTT."Source Document Type";
-                                        AvailMatrixLine_LT."Source Document No." := AvailMatrixLineShowTemp_LTT."Source Document No.";
+                                        AvailMatrixLine_LT."Source Type" := TempAvailMatrixLineShow_LTT."Source Type";
+                                        AvailMatrixLine_LT."Source Document Type" := TempAvailMatrixLineShow_LTT."Source Document Type";
+                                        AvailMatrixLine_LT."Source Document No." := TempAvailMatrixLineShow_LTT."Source Document No.";
                                         AvailMatrixLine_LT."Item No." := HyphenTxt;
                                         AvailMatrixLine_LT."Size Run" := '';
                                         AvailMatrixLine_LT.Colour := '';
@@ -2629,7 +2629,7 @@ codeunit 5079201 "Availability Calc. Mgt."
                                     end;
                                 end;
                             until SizeRunsAssigned_LT.Next() = 0;
-                    until ColoursAssignedTemp_LTT.Next() = 0;
+                    until TempColoursAssigned_LTT.Next() = 0;
             end;
 
             ItemIndex_L := ItemIndex_L + 1;
@@ -2797,7 +2797,7 @@ codeunit 5079201 "Availability Calc. Mgt."
     [Scope('OnPrem')]
     procedure ShowSalesCrMemoFromReturnOrder(SalesReturnOrderNo_P: Code[20])
     var
-        SalesCrMemoHeader_LTT: Record "Sales Cr.Memo Header" temporary;
+        TempSalesCrMemoHeader_LTT: Record "Sales Cr.Memo Header" temporary;
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         ReturnReceiptHeader_LT: Record "Return Receipt Header";
@@ -2814,15 +2814,15 @@ codeunit 5079201 "Availability Calc. Mgt."
                 if SalesCrMemoLine_LT.FindSet() then
                     repeat
                         SalesCrMemoHeader_LT.Get(SalesCrMemoLine_LT."Document No.");
-                        if not SalesCrMemoHeader_LTT.Get(SalesCrMemoHeader_LT."No.") then begin
-                            SalesCrMemoHeader_LTT.Init();
-                            SalesCrMemoHeader_LTT.TransferFields(SalesCrMemoHeader_LT);
-                            SalesCrMemoHeader_LTT.Insert();
+                        if not TempSalesCrMemoHeader_LTT.Get(SalesCrMemoHeader_LT."No.") then begin
+                            TempSalesCrMemoHeader_LTT.Init();
+                            TempSalesCrMemoHeader_LTT.TransferFields(SalesCrMemoHeader_LT);
+                            TempSalesCrMemoHeader_LTT.Insert();
                         end;
                     until SalesCrMemoLine_LT.Next() = 0;
             until ReturnReceiptHeader_LT.Next() = 0;
 
-        Page.Run(Page::"Posted Sales Credit Memos", SalesCrMemoHeader_LTT);
+        Page.Run(Page::"Posted Sales Credit Memos", TempSalesCrMemoHeader_LTT);
     end;
 }
 

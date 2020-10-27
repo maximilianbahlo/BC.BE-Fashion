@@ -194,6 +194,7 @@ page 5232626 "Pstd. Price Mgt. Detail Lines"
                 Tooltip = 'Price Management Entries';
                 Image = EntriesList;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 RunObject = Page "Price Management Entries";
                 RunPageLink = "Document No." = FIELD("Document No."),

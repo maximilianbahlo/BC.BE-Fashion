@@ -330,6 +330,7 @@ page 5079332 "Freight Document"
                     Tooltip = 'Get Source Documents';
                     Image = GetSourceDoc;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -368,6 +369,7 @@ page 5079332 "Freight Document"
                     Tooltip = 'Re&open';
                     Image = ReOpen;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -406,6 +408,7 @@ page 5079332 "Freight Document"
                     Tooltip = '&Register and Print';
                     Image = RegisteredDocs;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     ShortCutKey = 'F9';
 

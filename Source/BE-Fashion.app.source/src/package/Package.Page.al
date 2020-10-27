@@ -105,22 +105,6 @@ page 5232550 Package
                     Importance = Additional;
                 }
             }
-            group("1 Step Multipicking")
-            {
-                Caption = '1 Step Multipicking';
-                field("1 Step Multip. Colour assigned"; "1 Step Multip. Colour assigned")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies "1 Step Multip. Colour assigned".';
-                }
-                field("1 Step Multip. Colour Picture"; "1 Step Multip. Colour Picture")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies "1 Step Multip. Colour Picture".';
-                    ColumnSpan = 1;
-                    RowSpan = 1;
-                }
-            }
             part(Control5079223; "Package Lines Subform")
             {
                 ApplicationArea = All;
@@ -129,12 +113,6 @@ page 5232550 Package
             group(Shipmentaddress)
             {
                 Caption = 'Shipmentaddress';
-                field("Ship. Consolidation No."; "Ship. Consolidation No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Consolidation No.';
-                    Editable = false;
-                }
                 field("Ship-to Name"; "Ship-to Name")
                 {
                     ApplicationArea = All;
@@ -295,6 +273,7 @@ page 5232550 Package
                     Tooltip = 'Delete manual package';
                     Image = Delete;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 
@@ -353,6 +332,7 @@ page 5232550 Package
                     Tooltip = 'Print Shipping Label again';
                     Image = BarCode;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

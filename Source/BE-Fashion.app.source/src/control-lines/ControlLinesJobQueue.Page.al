@@ -98,6 +98,7 @@ page 5232705 "Control Lines Job Queue"
                 Tooltip = 'Job Queue Entries Cockpit';
                 Image = CollapseDepositLines;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Job Queue Entry Cockpit";

@@ -261,6 +261,7 @@ page 5232573 "Create Item Prices"
                 Caption = 'Create Prices';
                 Image = PriceAdjustment;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

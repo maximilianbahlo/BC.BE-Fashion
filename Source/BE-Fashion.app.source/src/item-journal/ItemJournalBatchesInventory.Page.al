@@ -93,6 +93,7 @@ page 5232658 "Item Journal Batches Inventory"
                 Tooltip = 'Edit Journal';
                 Image = OpenJournal;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ShortCutKey = 'Return';

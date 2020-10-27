@@ -90,6 +90,7 @@ page 5079374 "NOS Proposal"
                     Tooltip = '&Get Items';
                     Image = EditLines;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Report "NOS Proposal Fillment";

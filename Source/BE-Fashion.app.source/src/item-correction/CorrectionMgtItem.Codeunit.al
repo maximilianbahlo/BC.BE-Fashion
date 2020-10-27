@@ -115,7 +115,6 @@ codeunit 5079311 "Correction Mgt. Item"
         CorrectionEntry_LT.Insert(true);
 
         Item_PT."To Correct" := true;
-        Item_PT.Modify(true);
     end;
 
     [Scope('OnPrem')]
@@ -1050,8 +1049,6 @@ codeunit 5079311 "Correction Mgt. Item"
 
     [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForDescription(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Description - OnValidate().
@@ -1059,16 +1056,14 @@ codeunit 5079311 "Correction Mgt. Item"
         // Fashion Correction..
         if CurrFieldNo_P <> 0 then
             if Item_PT.Description <> xItem_PT.Description then
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description)
+                CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description)
             else
                 if (Item_PT.Description <> xItem_PT.Description) and (xItem_PT.Description <> '') then
-                    CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description);
+                    CreateEntryLine(Item_PT, Item_PT.FieldNo(Description), xItem_PT.Description, Item_PT.Description);
     end;
 
     [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForVendorItemNo(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Vendor Item No. - OnValidate().
@@ -1077,29 +1072,25 @@ codeunit 5079311 "Correction Mgt. Item"
         Item_PT."Vendor Item No." := UpperCase(Item_PT."Vendor Item No.");
         if CurrFieldNo_P <> 0 then
             if Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No." then
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.")
+                CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.")
             else
                 if (Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No.") and (xItem_PT."Vendor Item No." <> '') then
-                    CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.");
+                    CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.");
     end;
 
     [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForSeason(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Season - OnValidate().
 
         // Fashion Correction..
         if Item_PT.Season <> xItem_PT.Season then
-            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Season), xItem_PT.Season, Item_PT.Season);
+            CreateEntryLine(Item_PT, Item_PT.FieldNo(Season), xItem_PT.Season, Item_PT.Season);
     end;
 
     [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForBrand(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Brand - OnValidate().
@@ -1107,28 +1098,24 @@ codeunit 5079311 "Correction Mgt. Item"
         // Fashion Correction..
         if CurrFieldNo_P <> 0 then
             if Item_PT.Brand <> xItem_PT.Brand then
-                CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Brand), xItem_PT.Brand, Item_PT.Brand)
+                CreateEntryLine(Item_PT, Item_PT.FieldNo(Brand), xItem_PT.Brand, Item_PT.Brand)
             else
                 if (Item_PT.Brand <> xItem_PT.Brand) and (xItem_PT.Brand <> '') then
-                    CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Brand), xItem_PT.Brand, Item_PT.Brand);
+                    CreateEntryLine(Item_PT, Item_PT.FieldNo(Brand), xItem_PT.Brand, Item_PT.Brand);
     end;
 
     [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForDivision(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
     begin
         if (Item_PT.Division <> xItem_PT.Division) and (xItem_PT.Division <> '') then
-            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo(Division), xItem_PT.Division, Item_PT.Division);
+            CreateEntryLine(Item_PT, Item_PT.FieldNo(Division), xItem_PT.Division, Item_PT.Division);
     end;
 
     [Scope('OnPrem')]
     procedure CreateCorrectionEntryLineForMainWaregroup(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
-    var
-        CorrectionMgtItem_LC: Codeunit "Correction Mgt. Item";
     begin
         if (Item_PT."Main Waregroup" <> xItem_PT."Main Waregroup") and (xItem_PT."Main Waregroup" <> '') then
-            CorrectionMgtItem_LC.CreateEntryLine(Item_PT, Item_PT.FieldNo("Main Waregroup"), xItem_PT."Main Waregroup", Item_PT."Main Waregroup");
+            CreateEntryLine(Item_PT, Item_PT.FieldNo("Main Waregroup"), xItem_PT."Main Waregroup", Item_PT."Main Waregroup");
     end;
 }
 

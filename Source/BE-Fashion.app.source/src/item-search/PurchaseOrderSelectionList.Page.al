@@ -1,4 +1,4 @@
-page 5407702 "Purchase Order Selection List"
+page 5079391 "Purchase Order Selection List"
 {
     // Fashion NOS Felder: Replenishment No.; NOS Order
     // BEDAV LT 17.04.15 Rechnungen öffnen über FN-Funktion analog Bestellkarte
@@ -403,6 +403,7 @@ page 5407702 "Purchase Order Selection List"
                     Caption = 'Dimensions';
                     Image = Dimensions;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category6;
                     PromotedIsBig = true;
                     ShortCutKey = 'Alt+D';
@@ -561,6 +562,7 @@ page 5407702 "Purchase Order Selection List"
                     Ellipsis = true;
                     Image = Print;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category5;
                     ToolTip = 'Prepare to print the document. The report request window for the document opens where you can specify what to include on the print-out.';
 

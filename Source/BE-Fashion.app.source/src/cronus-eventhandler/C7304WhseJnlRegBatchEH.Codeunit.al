@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7304 "Whse. Jnl.-Register Batch".
-/// Modules: [cronus-object-functions]
+/// Modules: [cronus-object-functions] [pmde]
 /// </summary>
 codeunit 5407624 C_7304_WhseJnlRegBatch_EH
 {
@@ -12,6 +12,19 @@ codeunit 5407624 C_7304_WhseJnlRegBatch_EH
     begin
         // [cronus-object-functions] Lagerplatzprüfung.
         WHSGoodDataMgt_LC.CheckBinForWhseJnlLine(WarehouseJournalLine, true);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 7304, 'OnBeforeCode', '', false, false)]
+    local procedure OnBeforeCode_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; var HideDialog: Boolean; var SuppressCommit: Boolean; var IsHandled: Boolean)
+    var
+        MDEPhysInventoryMgt_LC: Codeunit "MDE Phys. Inventory Mgt.";
+        WhseJnlRegFunctions_LC: Codeunit "Whse. Jnl.-Reg. Functions";
+    begin
+        // [cronus-object-functions] Suppress commit in Codeunit 7304 "Whse. Jnl.-Register Batch".
+        WhseJnlRegFunctions_LC.SetSuppressCommit(SuppressCommit, IsHandled);
+
+        // [pmde] Hide dialog for MDE Phys. Inventory.
+        MDEPhysInventoryMgt_LC.SetParametersBeforeRegister(WarehouseJournalLine, HideDialog);
     end;
 }
 

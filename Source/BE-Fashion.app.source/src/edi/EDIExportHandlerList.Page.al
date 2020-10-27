@@ -149,6 +149,7 @@ page 5407768 "EDI Export Handler List"
                 Tooltip = 'Open Assigned Documents';
                 Image = OpenJournal;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

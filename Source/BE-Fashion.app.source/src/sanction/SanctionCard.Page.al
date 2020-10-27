@@ -134,6 +134,7 @@ page 5407665 "Sanction Card"
                     Tooltip = 'Release';
                     Image = ReleaseDoc;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+F9';
 

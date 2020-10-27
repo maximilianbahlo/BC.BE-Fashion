@@ -167,6 +167,7 @@ page 5079393 "Receipt Book Card"
                     Tooltip = '&Wareneingang errichten';
                     Image = NewReceipt;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -206,6 +207,7 @@ page 5079393 "Receipt Book Card"
                     Tooltip = '&Receipt Book';
                     Image = Print;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

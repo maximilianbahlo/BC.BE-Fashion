@@ -68,6 +68,7 @@ pageextension 5407722 "Phys. Inventory Journal Ext" extends "Phys. Inventory Jou
                 ApplicationArea = All;
                 Caption = 'Record Phys. Inventory';
                 Tooltip = 'Record Phys. Inventory';
+                Image = PhysicalInventoryLedger;
                 Visible = false;
 
                 trigger OnAction()

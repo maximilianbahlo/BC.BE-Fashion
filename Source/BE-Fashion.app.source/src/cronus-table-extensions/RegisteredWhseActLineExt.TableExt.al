@@ -37,7 +37,7 @@ tableextension 5232690 "Registered Whse. Act. Line Ext" extends "Registered Whse
         field(5232654; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
             Description = 'FN WHS BEDAV USC 15.10.15 Text30 => Text50';
@@ -66,5 +66,21 @@ tableextension 5232690 "Registered Whse. Act. Line Ext" extends "Registered Whse
             Caption = 'Container No.';
             Description = 'FN WHS FL 19.02.16';
         }
+        #region [pmde]
+        field(5232661; "Picking Carriage No."; Code[10])
+        {
+            Caption = 'Picking Carriage Code';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 21.04.20 PMDE';
+            TableRelation = "Picking Carriage Header"."No.";
+        }
+        field(5232662; "Picking Container No."; Code[10])
+        {
+            Caption = 'Picking Container No.';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 21.04.20 PMDE';
+            TableRelation = "Picking Carriage Line"."Container No." WHERE("Document No." = FIELD("Picking Carriage No."));
+        }
+        #endregion [pmde]
     }
 }

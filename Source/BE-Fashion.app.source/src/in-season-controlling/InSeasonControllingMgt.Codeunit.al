@@ -2224,7 +2224,7 @@ codeunit 5079237 "In-Season Controlling Mgt."
     procedure GetAverageGrSalesPriceAllColours(ItemNo_P: Code[20]): Decimal
     var
         FashionSetup_LT: Record "Fashion Setup";
-        TempSalesLine_LTT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
         ColoursAssigned_LT: Record "Colours Assigned";
         ItemVariant_LT: Record "Item Variant";
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
@@ -2241,15 +2241,15 @@ codeunit 5079237 "In-Season Controlling Mgt."
         ColoursAssigned_LT.SetRange("Item No.", ItemNo_P);
         if ColoursAssigned_LT.FindSet() then
             repeat
-                Clear(TempSalesLine_LTT);
+                Clear(SalesLine_LT);
                 Clear(SalesPriceCalcFunctions_LC);
                 ItemVariant_LT.Reset();
                 ItemVariant_LT.SetCurrentKey("Item No.", Colour, "Size Run", "Sequence Size");
                 ItemVariant_LT.SetRange("Item No.", ItemNo_P);
                 ItemVariant_LT.SetRange(Colour, ColoursAssigned_LT."Colour Code");
                 if ItemVariant_LT.FindFirst() then begin
-                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemNo_P, ItemVariant_LT, '', '', PriceGroup_G, WorkDate());
-                    AverageGrSalesPrice_L := AverageGrSalesPrice_L + TempSalesLine_LTT."Unit Price";
+                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LT, '', ItemNo_P, ItemVariant_LT, '', '', PriceGroup_G, WorkDate());
+                    AverageGrSalesPrice_L := AverageGrSalesPrice_L + SalesLine_LT."Unit Price";
                 end;
             until ColoursAssigned_LT.Next() = 0;
 
@@ -2458,21 +2458,21 @@ codeunit 5079237 "In-Season Controlling Mgt."
     [Scope('OnPrem')]
     procedure CalcCumulRealizedCalculation(var ControllingMatrix_PT: Record "In-Season Controlling Matrix"): Decimal
     var
-        ControllingMatrix2_LTT: Record "In-Season Controlling Matrix" temporary;
+        TempControllingMatrix2_LTT: Record "In-Season Controlling Matrix" temporary;
         CumulCostAmount_L: Decimal;
         CumulSalesAmount_L: Decimal;
         CostValueCW_L: Decimal;
         SalesValueCW_L: Decimal;
     begin
-        ControllingMatrix2_LTT.Copy(ControllingMatrix_PT, true);
-        ControllingMatrix2_LTT.Reset();
-        ControllingMatrix2_LTT.SetRange("Item No.", ControllingMatrix_PT."Item No.");
-        ControllingMatrix2_LTT.SetRange("Colour Code", ControllingMatrix_PT."Colour Code");
-        ControllingMatrix2_LTT.SetFilter("Entry No.", '<%1', ControllingMatrix_PT."Entry No.");
-        if not ControllingMatrix2_LTT.IsEmpty() then begin
-            ControllingMatrix2_LTT.CalcSums("Purchase Amount Sales (LCY)", "Sales Amount (LCY)");
-            CumulCostAmount_L := ControllingMatrix2_LTT."Purchase Amount Sales (LCY)";
-            CumulSalesAmount_L := ControllingMatrix2_LTT."Sales Amount (LCY)";
+        TempControllingMatrix2_LTT.Copy(ControllingMatrix_PT, true);
+        TempControllingMatrix2_LTT.Reset();
+        TempControllingMatrix2_LTT.SetRange("Item No.", ControllingMatrix_PT."Item No.");
+        TempControllingMatrix2_LTT.SetRange("Colour Code", ControllingMatrix_PT."Colour Code");
+        TempControllingMatrix2_LTT.SetFilter("Entry No.", '<%1', ControllingMatrix_PT."Entry No.");
+        if not TempControllingMatrix2_LTT.IsEmpty() then begin
+            TempControllingMatrix2_LTT.CalcSums("Purchase Amount Sales (LCY)", "Sales Amount (LCY)");
+            CumulCostAmount_L := TempControllingMatrix2_LTT."Purchase Amount Sales (LCY)";
+            CumulSalesAmount_L := TempControllingMatrix2_LTT."Sales Amount (LCY)";
         end;
 
         CostValueCW_L := ControllingMatrix_PT."Total Sales Quantity" * ControllingMatrix_PT."Reference Price";

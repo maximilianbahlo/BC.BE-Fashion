@@ -1173,6 +1173,7 @@ page 5407558 "Webshop Item Card"
                         ApplicationArea = All;
                         Caption = 'Whs. Shipments';
                         Tooltip = 'Whs. Shipments';
+                        Image = NewWarehouseShipment;
                         Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                         //PromotedCategory = Process;
@@ -1190,6 +1191,7 @@ page 5407558 "Webshop Item Card"
                         ApplicationArea = All;
                         Caption = 'Posted Whs. Shipments';
                         Tooltip = 'Posted Whs. Shipments';
+                        Image = PostedShipment;
                         Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                         //PromotedCategory = Process;
@@ -1213,6 +1215,7 @@ page 5407558 "Webshop Item Card"
                         ApplicationArea = All;
                         Caption = 'Posted Invoices';
                         Tooltip = 'Posted Invoices';
+                        Image = Invoice;
                         Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                         //PromotedCategory = Process;
@@ -1224,6 +1227,7 @@ page 5407558 "Webshop Item Card"
                         ApplicationArea = All;
                         Caption = 'Posted Credit Memos';
                         Tooltip = 'Posted Credit Memos';
+                        Image = PostedCreditMemo;
                         Promoted = false;
                         //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                         //PromotedCategory = Process;
@@ -1601,6 +1605,7 @@ page 5407558 "Webshop Item Card"
                 Tooltip = 'Item Reclassification Journal';
                 Image = Journals;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 RunObject = Page "Item Reclass. Journal";
             }

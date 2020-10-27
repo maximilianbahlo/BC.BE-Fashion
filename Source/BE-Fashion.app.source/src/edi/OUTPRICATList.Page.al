@@ -114,6 +114,7 @@ page 5079455 "OUT PRICAT List"
                     Tooltip = 'Selected Lines &Export to file';
                     Image = Export;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

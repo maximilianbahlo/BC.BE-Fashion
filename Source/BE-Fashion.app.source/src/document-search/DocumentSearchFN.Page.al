@@ -40,7 +40,7 @@ page 5407525 "Document Search FN"
                         Editable = SearchArea_G = SearchArea_G::Sales;
                         OptionCaption = ' ,Order,Whse. Shipment,Posted W. Shipment,Invoice,Posted Invoice,Return Order,Posted Return Order,Cr. Memo,Posted Cr. Memo';
                     }
-                    field("Document No. Filter"; DocumentSearch_GTT."Document No. Filter")
+                    field("Document No. Filter"; TempDocumentSearch_GTT."Document No. Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Document No. Filter.';
@@ -48,11 +48,11 @@ page 5407525 "Document Search FN"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Document No. Filter"), DocumentSearch_GTT."Document No. Filter");
+                            SetFlowFilters(FieldNo("Document No. Filter"), TempDocumentSearch_GTT."Document No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Item No. Filter"; DocumentSearch_GTT."Item No. Filter")
+                    field("Item No. Filter"; TempDocumentSearch_GTT."Item No. Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No. Filter.';
@@ -69,17 +69,17 @@ page 5407525 "Document Search FN"
                             Clear(ItemSearch_LP);
                             //TODO ItemSearch_LP.SetCalledFromExternal();
                             ItemSearch_LP.RunModal();
-                            DocumentSearch_GTT."Item No. Filter" := ItemSearch_LP.GetSelectedItemNo();
-                            SetFlowFilters(FieldNo("Item No. Filter"), DocumentSearch_GTT."Item No. Filter");
+                            TempDocumentSearch_GTT."Item No. Filter" := ItemSearch_LP.GetSelectedItemNo();
+                            SetFlowFilters(FieldNo("Item No. Filter"), TempDocumentSearch_GTT."Item No. Filter");
                         end;
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Item No. Filter"), DocumentSearch_GTT."Item No. Filter");
+                            SetFlowFilters(FieldNo("Item No. Filter"), TempDocumentSearch_GTT."Item No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Document Date Filter"; DocumentSearch_GTT."Document Date Filter")
+                    field("Document Date Filter"; TempDocumentSearch_GTT."Document Date Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Document Date Filter.';
@@ -89,13 +89,13 @@ page 5407525 "Document Search FN"
                         var
                             FilterTokens_LC: Codeunit "Filter Tokens";
                         begin
-                            FilterTokens_LC.MakeDateFilter(DocumentSearch_GTT."Document Date Filter"); //HB AxS 09.01.14  // beterna CLI 07.12.18
+                            FilterTokens_LC.MakeDateFilter(TempDocumentSearch_GTT."Document Date Filter"); //HB AxS 09.01.14  // beterna CLI 07.12.18
 
-                            SetFlowFilters(FieldNo("Document Date Filter"), Format(DocumentSearch_GTT."Document Date Filter"));
+                            SetFlowFilters(FieldNo("Document Date Filter"), Format(TempDocumentSearch_GTT."Document Date Filter"));
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Season Filter"; DocumentSearch_GTT."Season Filter")
+                    field("Season Filter"; TempDocumentSearch_GTT."Season Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Season Filter.';
@@ -106,11 +106,11 @@ page 5407525 "Document Search FN"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Season Filter"), DocumentSearch_GTT."Season Filter");
+                            SetFlowFilters(FieldNo("Season Filter"), TempDocumentSearch_GTT."Season Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Location Filter"; DocumentSearch_GTT."Location Filter")
+                    field("Location Filter"; TempDocumentSearch_GTT."Location Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Location Filter.';
@@ -121,7 +121,7 @@ page 5407525 "Document Search FN"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Location Filter"), DocumentSearch_GTT."Location Filter");
+                            SetFlowFilters(FieldNo("Location Filter"), TempDocumentSearch_GTT."Location Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -129,7 +129,7 @@ page 5407525 "Document Search FN"
                 group(Control5079218)
                 {
                     ShowCaption = false;
-                    field("Customer No. Filter"; DocumentSearch_GTT."Customer No. Filter")
+                    field("Customer No. Filter"; TempDocumentSearch_GTT."Customer No. Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Customer No. Filter.';
@@ -144,17 +144,17 @@ page 5407525 "Document Search FN"
                         begin
                             Clear(CustomerSearch_LP);
                             CustomerSearch_LP.RunModal();
-                            DocumentSearch_GTT."Customer No. Filter" := CustomerSearch_LP.GetSelectedCustomerNo();
+                            TempDocumentSearch_GTT."Customer No. Filter" := CustomerSearch_LP.GetSelectedCustomerNo();
                             CurrPage.Update(false);
                         end;
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Customer No. Filter"), DocumentSearch_GTT."Customer No. Filter");
+                            SetFlowFilters(FieldNo("Customer No. Filter"), TempDocumentSearch_GTT."Customer No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Vendor No. Filter"; DocumentSearch_GTT."Vendor No. Filter")
+                    field("Vendor No. Filter"; TempDocumentSearch_GTT."Vendor No. Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor No. Filter.';
@@ -165,11 +165,11 @@ page 5407525 "Document Search FN"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Vendor No. Filter"), DocumentSearch_GTT."Vendor No. Filter");
+                            SetFlowFilters(FieldNo("Vendor No. Filter"), TempDocumentSearch_GTT."Vendor No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Vendor Shipment No. Filter"; DocumentSearch_GTT."Vendor Shipment No. Filter")
+                    field("Vendor Shipment No. Filter"; TempDocumentSearch_GTT."Vendor Shipment No. Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Shipment No. Filter.';
@@ -178,11 +178,11 @@ page 5407525 "Document Search FN"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Vendor Shipment No. Filter"), DocumentSearch_GTT."Vendor Shipment No. Filter");
+                            SetFlowFilters(FieldNo("Vendor Shipment No. Filter"), TempDocumentSearch_GTT."Vendor Shipment No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("Vendor Invoice No. Filter"; DocumentSearch_GTT."Vendor Invoice No. Filter")
+                    field("Vendor Invoice No. Filter"; TempDocumentSearch_GTT."Vendor Invoice No. Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Vendor Invoice No. Filter.';
@@ -191,11 +191,11 @@ page 5407525 "Document Search FN"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("Vendor Invoice No. Filter"), DocumentSearch_GTT."Vendor Invoice No. Filter");
+                            SetFlowFilters(FieldNo("Vendor Invoice No. Filter"), TempDocumentSearch_GTT."Vendor Invoice No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
-                    field("External Document No. Filter"; DocumentSearch_GTT."External Document No. Filter")
+                    field("External Document No. Filter"; TempDocumentSearch_GTT."External Document No. Filter")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the External Document No. Filter.';
@@ -203,7 +203,7 @@ page 5407525 "Document Search FN"
 
                         trigger OnValidate()
                         begin
-                            SetFlowFilters(FieldNo("External Document No. Filter"), DocumentSearch_GTT."External Document No. Filter");
+                            SetFlowFilters(FieldNo("External Document No. Filter"), TempDocumentSearch_GTT."External Document No. Filter");
                             FilterOnAfterValidate();
                         end;
                     }
@@ -331,6 +331,7 @@ page 5407525 "Document Search FN"
                     Tooltip = 'Open Document';
                     Image = ViewOrder;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category5;
                     ShortCutKey = 'Shift+F7';
 
@@ -353,6 +354,7 @@ page 5407525 "Document Search FN"
                     Tooltip = '&Search';
                     Image = Find;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category4;
                     PromotedIsBig = true;
                     ShortCutKey = 'F7';
@@ -384,7 +386,7 @@ page 5407525 "Document Search FN"
     trigger OnAfterGetRecord()
     begin
         DescriptionIndent := 0;
-        DocumentSearchBuffer_GTT.Reset();
+        TempDocumentSearchBuffer_GTT.Reset();
 
         CurrPage.Caption(DocumentSearchLbl);
 
@@ -426,8 +428,8 @@ page 5407525 "Document Search FN"
     end;
 
     var
-        DocumentSearchBuffer_GTT: Record "Document Search" temporary;
-        DocumentSearch_GTT: Record "Document Search" temporary;
+        TempDocumentSearchBuffer_GTT: Record "Document Search" temporary;
+        TempDocumentSearch_GTT: Record "Document Search" temporary;
         SearchMgt_GC: Codeunit "Search Mgt.";
         SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
         ParaTallSmall_G: Code[10];
@@ -453,9 +455,9 @@ page 5407525 "Document Search FN"
 
     local procedure ReleaseFilters()
     begin
-        DocumentSearch_GTT.Reset();
-        DocumentSearch_GTT.DeleteAll();
-        DocumentSearch_GTT.Init();
+        TempDocumentSearch_GTT.Reset();
+        TempDocumentSearch_GTT.DeleteAll();
+        TempDocumentSearch_GTT.Init();
         Reset();
         CurrPage.Update();
     end;
@@ -726,14 +728,14 @@ page 5407525 "Document Search FN"
     [Scope('OnPrem')]
     procedure FillTempTable()
     begin
-        DocumentSearchBuffer_GTT.Reset();
-        DocumentSearchBuffer_GTT.DeleteAll();
+        TempDocumentSearchBuffer_GTT.Reset();
+        TempDocumentSearchBuffer_GTT.DeleteAll();
 
         if FindSet() then
             repeat
-                DocumentSearchBuffer_GTT.Init();
-                DocumentSearchBuffer_GTT := Rec;
-                DocumentSearchBuffer_GTT.Insert();
+                TempDocumentSearchBuffer_GTT.Init();
+                TempDocumentSearchBuffer_GTT := Rec;
+                TempDocumentSearchBuffer_GTT.Insert();
             until Next() = 0;
 
         if FindFirst() then;

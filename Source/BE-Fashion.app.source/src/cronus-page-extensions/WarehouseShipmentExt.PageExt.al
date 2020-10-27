@@ -285,37 +285,26 @@ pageextension 5079235 "Warehouse Shipment Ext" extends "Warehouse Shipment"
                     Tooltip = 'Specifies if the warehouse shipment is blocked.';
                 }
             }
+            #region [pmde]
             group(MDE)
             {
                 Caption = 'MDE';
+                field("Picking Type"; "Picking Type")
+                {
+                }
                 field("Shipping No. Series"; "Shipping No. Series")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping No. Series.';
                     Importance = Additional;
                 }
                 field("Shipping No."; "Shipping No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping No.';
                     Editable = false;
                 }
                 field("Zone for Picking"; "Zone for Picking")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Zone for Picking.';
-                }
-                field("Scan Started"; "Scan Started")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the scan is started.';
-                }
-                field("Scan Complete"; "Scan Complete")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the scan is finished.';
                 }
             }
+            #endregion [pmde]
         }
 
         addfirst(factboxes)

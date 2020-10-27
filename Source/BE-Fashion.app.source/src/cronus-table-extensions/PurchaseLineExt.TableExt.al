@@ -358,17 +358,7 @@ tableextension 5232571 "Purchase Line Ext" extends "Purchase Line"
                 xVarCode_L: Code[10];
             begin
                 // BEDAV CLI 14.08.15, USC 08.11.15 ..
-                // #todo Abbilden über global var
                 GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
-                Vendor_LT.Get("Buy-from Vendor No.");
-                if Vendor_LT."Purchase only allowed Variants" then
-                    // beterna CLI 08.08.19...
-                    // MatrixStopedCreateVariants_G := TRUE;
-                    PurchaseHeader_LT."Stop Create Variants" := true;
-                PurchaseHeader_LT.Modify();
-                // ...beterna CLI 08.08.19
-
-                //.. BEDAV CLI 14.08.15, USC 08.11.15
 
                 xVarCode_L := "Variant Code";
                 PurchaseLineFunctions_LC.VerifyFashionAttributes_FN(Rec, PurchaseHeader_LT, FieldNo(Size));

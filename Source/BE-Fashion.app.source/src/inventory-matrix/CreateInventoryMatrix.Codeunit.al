@@ -1002,7 +1002,7 @@ codeunit 5079330 "Create Inventory Matrix"
         KeepinStockQuantities_LT: Record "Keep in Stock Quantities";
         ItemVariant_LT: Record "Item Variant";
         Item_LT: Record Item;
-        InventoryMatrix_LTT: Record "Inventory Matrix" temporary;
+        TempInventoryMatrix_LTT: Record "Inventory Matrix" temporary;
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         Sizes_L: array[40] of Code[10];
@@ -1020,14 +1020,14 @@ codeunit 5079330 "Create Inventory Matrix"
             if not Confirm(SaveKeepInStockQtyQst) then
                 exit;
         // BEDAV TK 06.05.13..
-        InventoryMatrix_LTT.Reset();
-        InventoryMatrix_LTT.DeleteAll();
+        TempInventoryMatrix_LTT.Reset();
+        TempInventoryMatrix_LTT.DeleteAll();
         InventoryMatrix_PT.Reset();
         if InventoryMatrix_PT.Find('-') then
             repeat
-                InventoryMatrix_LTT.Init();
-                InventoryMatrix_LTT := InventoryMatrix_PT;
-                InventoryMatrix_LTT.Insert();
+                TempInventoryMatrix_LTT.Init();
+                TempInventoryMatrix_LTT := InventoryMatrix_PT;
+                TempInventoryMatrix_LTT.Insert();
             until InventoryMatrix_PT.Next() = 0;
         // ..BEDAV TK 06.05.13
 
@@ -1043,8 +1043,8 @@ codeunit 5079330 "Create Inventory Matrix"
 
                 // BEDAV TK 06.05.13..
                 //GetSizes(InventoryMatrix_PT,InventoryMatrix_PT."Item No.",InventoryMatrix_PT."Size Run",Sizes_L); statt dessen
-                InventoryMatrix_LTT.Get(InventoryMatrix_PT."Line No.");
-                GetSizes(InventoryMatrix_LTT, InventoryMatrix_LTT."Item No.", InventoryMatrix_LTT."Size Run", Sizes_L);
+                TempInventoryMatrix_LTT.Get(InventoryMatrix_PT."Line No.");
+                GetSizes(TempInventoryMatrix_LTT, TempInventoryMatrix_LTT."Item No.", TempInventoryMatrix_LTT."Size Run", Sizes_L);
                 // ..BEDAV TK 06.05.13
                 RecRef_L.GetTable(InventoryMatrix_PT);
 
@@ -1203,7 +1203,7 @@ codeunit 5079330 "Create Inventory Matrix"
     procedure CopyKeepInStockQty(var InventoryMatrixRec_PT: Record "Inventory Matrix"; var InventoryMatrix_PT: Record "Inventory Matrix"; var Item_PT: Record Item; IgnoreColours_P: Boolean; DeleteExistingQuantities_P: Boolean; LocationFilter_P: Code[50])
     var
         KeepInStockQty_LT: Record "Keep in Stock Quantities";
-        InventoryMatrix_LTT: Record "Inventory Matrix" temporary;
+        TempInventoryMatrix_LTT: Record "Inventory Matrix" temporary;
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
         Item2_LT: Record Item;
@@ -1250,14 +1250,14 @@ codeunit 5079330 "Create Inventory Matrix"
             repeat
                 // bei "Farbfilter ignorieren" prüfen ob, Artikel Länge Lagerort schon verarbeitet
                 if IgnoreColours_P then begin
-                    InventoryMatrix_LTT.Reset();
-                    InventoryMatrix_LTT.SetRange("Item No.", InventoryMatrix_PT."Item No.");
-                    InventoryMatrix_LTT.SetRange("Size Run", InventoryMatrix_PT."Size Run");
-                    InventoryMatrix_LTT.SetRange("Location Code", InventoryMatrix_PT."Location Code");
-                    if not InventoryMatrix_LTT.FindFirst() then begin
-                        InventoryMatrix_LTT.Init();
-                        InventoryMatrix_LTT.TransferFields(InventoryMatrix_PT);
-                        InventoryMatrix_LTT.Insert();
+                    TempInventoryMatrix_LTT.Reset();
+                    TempInventoryMatrix_LTT.SetRange("Item No.", InventoryMatrix_PT."Item No.");
+                    TempInventoryMatrix_LTT.SetRange("Size Run", InventoryMatrix_PT."Size Run");
+                    TempInventoryMatrix_LTT.SetRange("Location Code", InventoryMatrix_PT."Location Code");
+                    if not TempInventoryMatrix_LTT.FindFirst() then begin
+                        TempInventoryMatrix_LTT.Init();
+                        TempInventoryMatrix_LTT.TransferFields(InventoryMatrix_PT);
+                        TempInventoryMatrix_LTT.Insert();
                         UseLine_L := true;
                     end else
                         UseLine_L := false;

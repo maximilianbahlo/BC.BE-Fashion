@@ -46,6 +46,7 @@ pageextension 5407748 "Pstd. Purch. Cr. Memo Sub. Ext" extends "Posted Purch. Cr
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 Tooltip = 'Commission Lines';
+                Image = LineDiscount;
                 RunObject = Page "Posted Doc. Commission Lines";
                 RunPageLink = Type = CONST(Purchase),
                                   "Posted Document No." = FIELD("Document No."),

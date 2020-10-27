@@ -22,40 +22,16 @@ page 5232607 "Store Manager Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "Campaign List";
                 }
-
-                actions
-                {
-                    action("New Campaign")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Campaign';
-                        Tooltip = 'New Campaign';
-                        RunObject = Page "Campaign Card";
-                        RunPageMode = Create;
-                    }
-                }
             }
             cuegroup(Salesperson)
             {
                 Caption = 'Salesperson';
                 field(Control5079202; Salesperson)
                 {
+                    ApplicationArea = All;
                     Tooltip = 'Salespersons/Purchasers.';
                     Caption = 'Salespersons/Purchasers.';
-                    ApplicationArea = All;
                     DrillDownPageID = "Salespersons/Purchasers";
-                }
-
-                actions
-                {
-                    action("New Salesperson")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Salesperson';
-                        Tooltip = 'New Salesperson';
-                        RunObject = Page "Salesperson/Purchaser Card";
-                        RunPageMode = Create;
-                    }
                 }
             }
         }
@@ -80,6 +56,24 @@ page 5232607 "Store Manager Activities"
                     CueRecordRef_L.GetTable(Rec);
                     CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
                 end;
+            }
+            action("New Campaign")
+            {
+                ApplicationArea = All;
+                Caption = 'New Campaign';
+                Tooltip = 'New Campaign';
+                Image = Campaign;
+                RunObject = Page "Campaign Card";
+                RunPageMode = Create;
+            }
+            action("New Salesperson")
+            {
+                ApplicationArea = All;
+                Caption = 'New Salesperson';
+                Tooltip = 'New Salesperson';
+                Image = SalesPerson;
+                RunObject = Page "Salesperson/Purchaser Card";
+                RunPageMode = Create;
             }
         }
     }

@@ -1,5 +1,6 @@
 codeunit 5138677 "Whse.-Shipment Rele. Functions"
 {
+    // [pmde]    
 
     trigger OnRun()
     begin
@@ -227,5 +228,22 @@ codeunit 5138677 "Whse.-Shipment Rele. Functions"
         until WarehouseShipmentHeader_PT.Next() = 0;
         DialogMgt_LC.CloseDialog();
     end;
+
+    #region [pmde]
+
+    procedure CheckAndCalculatePickingTypInWhseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    var
+        MDEMulitPickWhseMgt_LC: Codeunit "MDE Multi Pick Whse. Mgt.";
+        MDEOneItemPickWhseMgt_LC: Codeunit "MDE One Item Pick Whse. Mgt.";
+    begin
+        // beterna SFI 23.04.20
+        //ein artikel
+        MDEOneItemPickWhseMgt_LC.CheckAndCalculatePickingTypInWhseShipment(WarehouseShipmentHeader_PT);
+
+        //Multi
+        MDEMulitPickWhseMgt_LC.CheckAndCalculatePickingTypInWhseShipment(WarehouseShipmentHeader_PT);
+    end;
+
+    #endregion [pmde]
 }
 

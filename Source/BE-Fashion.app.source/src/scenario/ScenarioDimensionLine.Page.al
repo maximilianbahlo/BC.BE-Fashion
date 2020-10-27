@@ -104,6 +104,7 @@ page 5138656 "Scenario Dimension Line"
                 Tooltip = 'Melect marked lines';
                 Image = Allocations;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

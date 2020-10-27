@@ -634,21 +634,21 @@ page 5079316 "Inventory Matrix"
 
                 trigger OnAction()
                 var
-                    InventoryMatrixTmp_LT: Record "Inventory Matrix" temporary;
-                    InventoryMatrixRecTmp_LT: Record "Inventory Matrix" temporary;
+                    TempInventoryMatrix_LTT: Record "Inventory Matrix" temporary;
+                    TempInventoryMatrixRec_LTT: Record "Inventory Matrix" temporary;
                     CopyKeepInStockQty_LR: Report "Copy Keep in Stock Quantity";
                     CreateInventoryMatrix_LC: Codeunit "Create Inventory Matrix";
                 begin
                     Clear(CreateInventoryMatrix_LC);
-                    CurrPage.SubForm.Page.GetTmpRec(InventoryMatrixTmp_LT);
-                    CreateInventoryMatrix_LC.WriteKeepInStockQty(InventoryMatrixTmp_LT, false);
+                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
+                    CreateInventoryMatrix_LC.WriteKeepInStockQty(TempInventoryMatrix_LTT, false);
                     Commit();
 
                     Clear(CreateInventoryMatrix_LC);
-                    CurrPage.SubForm.Page.GetTmpRec(InventoryMatrixTmp_LT);
-                    CurrPage.SubForm.Page.GetTmpRecSingle(InventoryMatrixRecTmp_LT);
+                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
+                    CurrPage.SubForm.Page.GetTmpRecSingle(TempInventoryMatrixRec_LTT);
 
-                    CopyKeepInStockQty_LR.SetMatrix(InventoryMatrixRecTmp_LT, InventoryMatrixTmp_LT);
+                    CopyKeepInStockQty_LR.SetMatrix(TempInventoryMatrixRec_LTT, TempInventoryMatrix_LTT);
                     CopyKeepInStockQty_LR.RunModal();
                 end;
             }
@@ -664,12 +664,12 @@ page 5079316 "Inventory Matrix"
 
                 trigger OnAction()
                 var
-                    InventoryMatrixTmp_LT: Record "Inventory Matrix" temporary;
+                    TempInventoryMatrix_LTT: Record "Inventory Matrix" temporary;
                     CreateInventoryMatrix_LC: Codeunit "Create Inventory Matrix";
                 begin
                     Clear(CreateInventoryMatrix_LC);
-                    CurrPage.SubForm.Page.GetTmpRec(InventoryMatrixTmp_LT);
-                    CreateInventoryMatrix_LC.WriteKeepInStockQty(InventoryMatrixTmp_LT, true);
+                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
+                    CreateInventoryMatrix_LC.WriteKeepInStockQty(TempInventoryMatrix_LTT, true);
                 end;
             }
             action("&Print")
@@ -679,6 +679,7 @@ page 5079316 "Inventory Matrix"
                 Tooltip = '&Print';
                 Image = Print;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 Visible = false;
 

@@ -277,6 +277,7 @@ page 5232538 "Purchase Order Statistic Filt."
                     Tooltip = 'Calucalate Values';
                     Image = Refresh;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'F7';

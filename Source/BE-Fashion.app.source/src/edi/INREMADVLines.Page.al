@@ -108,6 +108,7 @@ page 5232595 "IN REMADV Lines"
                     Tooltip = 'Show Document';
                     Image = Document;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "IN REMADV";
                     RunPageLink = "No." = FIELD("Document No.");

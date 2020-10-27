@@ -879,6 +879,7 @@ page 5138690 "Model Status Matrix"
                     Tooltip = 'Employees &Calendar';
                     Image = ProfileCalender;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category4;
                     RunObject = Page Calender;
                 }
@@ -947,6 +948,7 @@ page 5138690 "Model Status Matrix"
                 Caption = 'Next Set';
                 Image = NextSet;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ToolTip = 'Next Set';

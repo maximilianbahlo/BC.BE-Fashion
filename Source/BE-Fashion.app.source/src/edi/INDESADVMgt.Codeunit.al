@@ -746,7 +746,7 @@ codeunit 5079467 "IN DESADV Mgt."
         EDIPartner_LT: Record "EDI Partner";
         EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
         PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeaderForRelease_LTT: Record "Purchase Header" temporary;
+        TempPurchaseHeaderForRelease_LTT: Record "Purchase Header" temporary;
         EDIMgt_LC: Codeunit "EDI Mgt.";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         PurchaseOrdersCannotBeCreatedErr: Label 'Purchase Orders can not be created by processing DESADVs.';
@@ -775,8 +775,8 @@ codeunit 5079467 "IN DESADV Mgt."
                 exit(false);
             end;
 
-        PurchaseHeaderForRelease_LTT.Reset();
-        PurchaseHeaderForRelease_LTT.DeleteAll();
+        TempPurchaseHeaderForRelease_LTT.Reset();
+        TempPurchaseHeaderForRelease_LTT.DeleteAll();
 
         INDESADVLine_PT.Reset();
         INDESADVLine_PT.SetRange("Document No.", INDESADVHeader_PT."No.");
@@ -787,16 +787,16 @@ codeunit 5079467 "IN DESADV Mgt."
                 if not GetPurchaseLine(INDESADVHeader_PT, INDESADVLine_PT, true) then
 
                     //Wenn keine EK-Bestellzeile existiert, Erstellung einer EK-Bestellzeile
-                    ProcessInDESADVForPurchLine(INDESADVHeader_PT, INDESADVLine_PT, PurchaseHeaderForRelease_LTT)
+                    ProcessInDESADVForPurchLine(INDESADVHeader_PT, INDESADVLine_PT, TempPurchaseHeaderForRelease_LTT)
 
                 else
 
                     //EK-Köpfe in Temp. Tabelle schreiben, damit diese später freigegeben werden können
-                    if not PurchaseHeaderForRelease_LTT.Get(PurchaseHeaderForRelease_LTT."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)") then begin
+                    if not TempPurchaseHeaderForRelease_LTT.Get(TempPurchaseHeaderForRelease_LTT."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)") then begin
                         PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)");
-                        PurchaseHeaderForRelease_LTT.Init();
-                        PurchaseHeaderForRelease_LTT.TransferFields(PurchaseHeader_LT);
-                        PurchaseHeaderForRelease_LTT.Insert();
+                        TempPurchaseHeaderForRelease_LTT.Init();
+                        TempPurchaseHeaderForRelease_LTT.TransferFields(PurchaseHeader_LT);
+                        TempPurchaseHeaderForRelease_LTT.Insert();
                     end;
 
                 INDESADVLine_PT."Check Purchase Order" := false;
@@ -804,16 +804,16 @@ codeunit 5079467 "IN DESADV Mgt."
             until INDESADVLine_PT.Next() = 0;
 
         //EK-Köpfe freigeben notfalls
-        PurchaseHeaderForRelease_LTT.Reset();
-        if PurchaseHeaderForRelease_LTT.FindSet() then
+        TempPurchaseHeaderForRelease_LTT.Reset();
+        if TempPurchaseHeaderForRelease_LTT.FindSet() then
             repeat
-                PurchaseHeader_LT.Get(PurchaseHeaderForRelease_LTT."Document Type", PurchaseHeaderForRelease_LTT."No.");
+                PurchaseHeader_LT.Get(TempPurchaseHeaderForRelease_LTT."Document Type", TempPurchaseHeaderForRelease_LTT."No.");
                 if PurchaseHeader_LT.Status = PurchaseHeader_LT.Status::Open then begin
                     PurchaseHeader_LT."Send as EDI" := false;
                     PurchaseHeader_LT.Modify();
                     ReleasePurchaseDocument_LC.PerformManualRelease(PurchaseHeader_LT);
                 end;
-            until PurchaseHeaderForRelease_LTT.Next() = 0;
+            until TempPurchaseHeaderForRelease_LTT.Next() = 0;
 
         exit(true);
     end;

@@ -30,18 +30,6 @@ page 5232610 "Logistician Activities"
                     DrillDownPageID = "Warehouse Receipts";
                     ToolTip = 'Specifies the value of the Warehouse Receipts - All field';
                 }
-
-                actions
-                {
-                    action("New Warehouse Receipt")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Warehouse Receipt';
-                        Tooltip = 'New Warehouse Receipt';
-                        RunObject = Page "Warehouse Receipt";
-                        RunPageMode = Create;
-                    }
-                }
             }
             cuegroup(Outbound)
             {
@@ -73,25 +61,6 @@ page 5232610 "Logistician Activities"
                     ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field';
 
                 }
-
-                actions
-                {
-                    action("New Picking Proposal")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Picking Proposal';
-                        Tooltip = 'New Picking Proposal';
-                        RunObject = Page "Picking Proposal";
-                        RunPageMode = Create;
-                    }
-                    action(Picking)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Picking';
-                        Tooltip = 'Picking';
-                        RunObject = Page Scanpage;
-                    }
-                }
             }
             cuegroup("Label Print Jobs")
             {
@@ -104,18 +73,6 @@ page 5232610 "Logistician Activities"
                     DrillDownPageID = "Label Print Jobs";
                     ToolTip = 'Specifies the value of the All field';
 
-                }
-
-                actions
-                {
-                    action("New Label Print Job")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Label Print Job';
-                        Tooltip = 'New Label Print Job';
-                        RunObject = Page "Label Print Job";
-                        RunPageMode = Create;
-                    }
                 }
             }
             cuegroup("Quality Checks")
@@ -163,6 +120,41 @@ page 5232610 "Logistician Activities"
                     CueRecordRef_L.GetTable(Rec);
                     CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
                 end;
+            }
+            action("New Warehouse Receipt")
+            {
+                ApplicationArea = All;
+                Caption = 'New Warehouse Receipt';
+                Tooltip = 'New Warehouse Receipt';
+                Image = NewWarehouseReceipt;
+                RunObject = Page "Warehouse Receipt";
+                RunPageMode = Create;
+            }
+            action("New Picking Proposal")
+            {
+                ApplicationArea = All;
+                Caption = 'New Picking Proposal';
+                Tooltip = 'New Picking Proposal';
+                Image = PickLines;
+                RunObject = Page "Picking Proposal";
+                RunPageMode = Create;
+            }
+            action(Picking)
+            {
+                ApplicationArea = All;
+                Caption = 'Picking';
+                Tooltip = 'Picking';
+                Image = InventoryPick;
+                RunObject = Page Scanpage;
+            }
+            action("New Label Print Job")
+            {
+                ApplicationArea = All;
+                Caption = 'New Label Print Job';
+                Tooltip = 'New Label Print Job';
+                Image = New;
+                RunObject = Page "Label Print Job";
+                RunPageMode = Create;
             }
         }
     }

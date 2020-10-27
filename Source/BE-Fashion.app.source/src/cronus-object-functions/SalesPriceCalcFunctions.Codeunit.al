@@ -13,7 +13,7 @@ codeunit 5138715 "Sales Price Calc. Functions"
         ColAss_LT: Record "Colours Assigned";
         CustomerPriceGroup_LT: Record "Customer Price Group";
         Customer_LT: Record Customer;
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesPriceCalcMgt_LC: Codeunit "Sales Price Calc. Mgt.";
     begin
         // beterna SKe 31.07.2019
@@ -37,34 +37,34 @@ codeunit 5138715 "Sales Price Calc. Functions"
             if ColAss_LT.Get(ItemVariant_PT."Item No.", ItemVariant_PT.Colour) then
                 SalesLine_PT."Statistic Colour Code" := ColAss_LT."Statistic Colour Code";  // BEDAV USC 16.10.15
 
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT."No." := '0'; // skip no. series finding fn ticket #447.
-        SalesHeader_LTT."Document Type" := SalesHeader_LTT."Document Type"::Order;
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT."No." := '0'; // skip no. series finding fn ticket #447.
+        TempSalesHeader_LTT."Document Type" := TempSalesHeader_LTT."Document Type"::Order;
 
-        SalesHeader_LTT."Posting Date" := Date_P;
-        SalesHeader_LTT."Shipment Date" := Date_P;
-        SalesHeader_LTT."Order Date" := Date_P;
-        SalesHeader_LTT."Document Date" := Date_P;
+        TempSalesHeader_LTT."Posting Date" := Date_P;
+        TempSalesHeader_LTT."Shipment Date" := Date_P;
+        TempSalesHeader_LTT."Order Date" := Date_P;
+        TempSalesHeader_LTT."Document Date" := Date_P;
 
         //BEDAV TK 07.08.2015 Ticket 28
         if (CustomerCode_P <> '') and
            (Customer_LT.Get(CustomerCode_P)) then begin
-            SalesHeader_LTT."Prices Including VAT" := Customer_LT."Prices Including VAT";
+            TempSalesHeader_LTT."Prices Including VAT" := Customer_LT."Prices Including VAT";
             SalesLine_PT."VAT Bus. Posting Group" := Customer_LT."VAT Bus. Posting Group";
         end else
             //ENDE
             if PriceGroup_P <> '' then begin
                 CustomerPriceGroup_LT.Get(PriceGroup_P);
-                SalesHeader_LTT."Prices Including VAT" := CustomerPriceGroup_LT."Price Includes VAT";
+                TempSalesHeader_LTT."Prices Including VAT" := CustomerPriceGroup_LT."Price Includes VAT";
                 SalesLine_PT."VAT Bus. Posting Group" := CustomerPriceGroup_LT."VAT Bus. Posting Gr. (Price)";
             end;
 
         if CustomerCode_P <> '' then
-            SalesHeader_LTT.Validate("Sell-to Customer No.", CustomerCode_P);
+            TempSalesHeader_LTT.Validate("Sell-to Customer No.", CustomerCode_P);
 
-        SalesHeader_LTT.Validate("Currency Code", CurrencyCode_P);
+        TempSalesHeader_LTT.Validate("Currency Code", CurrencyCode_P);
 
-        SalesPriceCalcMgt_LC.FindSalesLinePrice(SalesHeader_LTT, SalesLine_PT, 0);
+        SalesPriceCalcMgt_LC.FindSalesLinePrice(TempSalesHeader_LTT, SalesLine_PT, 0);
     end;
 
     [Scope('OnPrem')]

@@ -137,6 +137,7 @@ page 5079453 "OUT PRICAT"
                     Tooltip = '&Export to file';
                     Image = Export;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

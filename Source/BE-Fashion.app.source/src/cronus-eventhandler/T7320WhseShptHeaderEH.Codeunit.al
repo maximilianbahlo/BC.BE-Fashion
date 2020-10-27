@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7320 "Warehouse Shipment Header".
-/// Modules: [cronus-object-functions] [customer-block] [prepayment]
+/// Modules: [cronus-object-functions] [customer-block] [prepayment] [pmde]
 /// </summary>
 codeunit 5407807 T_7320_WhseShptHeader_EH
 {
@@ -65,7 +65,7 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
         WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
         PrepaymentFNMgt_LC: Codeunit "Prepayment FN Mgt.";
     begin
-        if RunTrigger then begin
+        if RunTrigger and (not Rec.IsTemporary) then begin
             // [prepayment]
             PrepaymentFNMgt_LC.CallCheckAllowDeleteWhseShipment(Rec);
 
@@ -73,7 +73,7 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
             WhseShpmtHeaderFunctions_LC.DeletePackages_FN(Rec);
             WhseShpmtHeaderFunctions_LC.DeleteWhseShipFreightCost_FN(Rec);
 
-            // [cronus-object-functions] Delete warehouse activity headers.
+            // [pmde] Delete warehouse activity headers.
             WhseShpmtHeaderFunctions_LC.DeleteWarehouseActivityHeaders(Rec);
         end;
     end;
@@ -85,6 +85,15 @@ codeunit 5407807 T_7320_WhseShptHeader_EH
     begin
         // [cronus-object-functions]
         WhseShpmtHeaderFunctions_LC.GetPickingZone_FN(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, 7320, 'OnAfterValidateEvent', 'Picking Type', false, false)]
+    local procedure OnAfterValidatePickingType(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    var
+        WhseShpmtHeaderFunctions_LC: Codeunit "Whse. Shpmt. Header Functions";
+    begin
+        // [pmde] beterna SFI 09.04.20
+        WhseShpmtHeaderFunctions_LC.OnAfterValidatePickingType_FN(Rec, xRec, CurrFieldNo);
     end;
 }
 

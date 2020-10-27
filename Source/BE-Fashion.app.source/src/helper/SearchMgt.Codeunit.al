@@ -2071,14 +2071,14 @@ codeunit 5407520 "Search Mgt."
     [Scope('OnPrem')]
     procedure GetAssignedSalesDocuments(var SalesHeader_PT: Record "Sales Header" temporary; LastEntry_P: Integer; var DocumentSearch_PT: Record "Document Search"; RootDocNo_P: Code[20]; Indentation_P: Integer)
     var
-        WhseShptHeaderTemp_LTT: Record "Warehouse Shipment Header" temporary;
+        TempWhseShptHeader_LTT: Record "Warehouse Shipment Header" temporary;
         WhseShptHeader_LT: Record "Warehouse Shipment Header";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
         PostedWhseShptLine_LT: Record "Posted Whse. Shipment Line";
-        SalesInvoiceHeaderTemp_LTT: Record "Sales Invoice Header" temporary;
+        TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        SalesShptHeaderTemp_LTT: Record "Sales Shipment Header" temporary;
+        TempSalesShptHeader_LTT: Record "Sales Shipment Header" temporary;
         SalesShptHeader_LT: Record "Sales Shipment Header";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesLine_LT: Record "Sales Line";
@@ -2205,8 +2205,8 @@ codeunit 5407520 "Search Mgt."
             until PurchaseLine_LT.Next() = 0;
 
         //Lieferscheine pro Auftrag
-        WhseShptHeaderTemp_LTT.Reset();
-        WhseShptHeaderTemp_LTT.DeleteAll();
+        TempWhseShptHeader_LTT.Reset();
+        TempWhseShptHeader_LTT.DeleteAll();
 
         WhseShptLine_LT.Reset();
         WhseShptLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.");
@@ -2215,11 +2215,11 @@ codeunit 5407520 "Search Mgt."
         WhseShptLine_LT.SetRange("Source No.", SalesHeader_PT."No.");
         if WhseShptLine_LT.Find('-') then
             repeat
-                if not WhseShptHeaderTemp_LTT.Get(WhseShptLine_LT."No.") then begin
+                if not TempWhseShptHeader_LTT.Get(WhseShptLine_LT."No.") then begin
                     WhseShptHeader_LT.Get(WhseShptLine_LT."No.");
-                    WhseShptHeaderTemp_LTT.Init();
-                    WhseShptHeaderTemp_LTT."No." := WhseShptLine_LT."No.";
-                    WhseShptHeaderTemp_LTT.Insert();
+                    TempWhseShptHeader_LTT.Init();
+                    TempWhseShptHeader_LTT."No." := WhseShptLine_LT."No.";
+                    TempWhseShptHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
 
@@ -2258,10 +2258,10 @@ codeunit 5407520 "Search Mgt."
             repeat
                 BelongsToRoot_L := false;
 
-                SalesInvoiceHeaderTemp_LTT.Reset();
-                SalesInvoiceHeaderTemp_LTT.DeleteAll();
-                SalesShptHeaderTemp_LTT.Reset();
-                SalesShptHeaderTemp_LTT.DeleteAll();
+                TempSalesInvoiceHeader_LTT.Reset();
+                TempSalesInvoiceHeader_LTT.DeleteAll();
+                TempSalesShptHeader_LTT.Reset();
+                TempSalesShptHeader_LTT.DeleteAll();
                 TempSalesHeader_LTT.Reset();
                 TempSalesHeader_LTT.DeleteAll();
                 TempSalesCrMemoHeader_LTT.Reset();
@@ -2269,10 +2269,10 @@ codeunit 5407520 "Search Mgt."
                 TempReturnReceiptHeader_LTT.Reset();
                 TempReturnReceiptHeader_LTT.DeleteAll();
 
-                if not WhseShptHeaderTemp_LTT.Get(PostedWhseShptLine_LT."No.") then begin
-                    WhseShptHeaderTemp_LTT.Init();
-                    WhseShptHeaderTemp_LTT."No." := PostedWhseShptLine_LT."No.";
-                    WhseShptHeaderTemp_LTT.Insert();
+                if not TempWhseShptHeader_LTT.Get(PostedWhseShptLine_LT."No.") then begin
+                    TempWhseShptHeader_LTT.Init();
+                    TempWhseShptHeader_LTT."No." := PostedWhseShptLine_LT."No.";
+                    TempWhseShptHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
 
@@ -2334,10 +2334,10 @@ codeunit 5407520 "Search Mgt."
 
                     //Lieferung
                     if SalesShptHeader_LT.Get(PostedWhseShptLine_LT."Posted Source No.") then
-                        if not SalesShptHeaderTemp_LTT.Get(SalesShptHeader_LT."No.") then begin
-                            SalesShptHeaderTemp_LTT.Init();
-                            SalesShptHeaderTemp_LTT."No." := SalesShptHeader_LT."No.";
-                            SalesShptHeaderTemp_LTT.Insert();
+                        if not TempSalesShptHeader_LTT.Get(SalesShptHeader_LT."No.") then begin
+                            TempSalesShptHeader_LTT.Init();
+                            TempSalesShptHeader_LTT."No." := SalesShptHeader_LT."No.";
+                            TempSalesShptHeader_LTT.Insert();
 
                             NextEntryNo_L += 1;
                             InsertDocumentSearch(RootDocNo_P,
@@ -2367,10 +2367,10 @@ codeunit 5407520 "Search Mgt."
                             if SalesLine_LT.FindSet() then
                                 repeat
 
-                                    if not SalesInvoiceHeaderTemp_LTT.Get(SalesLine_LT."Document No.") then begin
-                                        SalesInvoiceHeaderTemp_LTT.Init();
-                                        SalesInvoiceHeaderTemp_LTT."No." := SalesLine_LT."Document No.";
-                                        SalesInvoiceHeaderTemp_LTT.Insert();
+                                    if not TempSalesInvoiceHeader_LTT.Get(SalesLine_LT."Document No.") then begin
+                                        TempSalesInvoiceHeader_LTT.Init();
+                                        TempSalesInvoiceHeader_LTT."No." := SalesLine_LT."Document No.";
+                                        TempSalesInvoiceHeader_LTT.Insert();
 
                                         NextEntryNo_L += 1;
                                         OriginalSearched_L := BelongsToRoot_L or
@@ -2405,10 +2405,10 @@ codeunit 5407520 "Search Mgt."
                     SalesInvoiceLine_LT.SetRange("Shipment No.", SalesShptHeader_LT."No.");
                     if SalesInvoiceLine_LT.FindSet() then
                         repeat
-                            if not SalesInvoiceHeaderTemp_LTT.Get(SalesInvoiceLine_LT."Document No.") then begin
-                                SalesInvoiceHeaderTemp_LTT.Init();
-                                SalesInvoiceHeaderTemp_LTT."No." := SalesInvoiceLine_LT."Document No.";
-                                SalesInvoiceHeaderTemp_LTT.Insert();
+                            if not TempSalesInvoiceHeader_LTT.Get(SalesInvoiceLine_LT."Document No.") then begin
+                                TempSalesInvoiceHeader_LTT.Init();
+                                TempSalesInvoiceHeader_LTT."No." := SalesInvoiceLine_LT."Document No.";
+                                TempSalesInvoiceHeader_LTT.Insert();
 
                                 NextEntryNo_L += 1;
                                 OriginalSearched_L := BelongsToRoot_L or
@@ -4946,7 +4946,7 @@ codeunit 5407520 "Search Mgt."
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
         PurchInvoiceLine_LT: Record "Purch. Inv. Line";
         PurchaseLine_LT: Record "Purchase Line";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesLine_LT: Record "Sales Line";
         NextEntryNo_L: Integer;
         LastAttachedToEntryNo_L: Integer;
@@ -4967,8 +4967,8 @@ codeunit 5407520 "Search Mgt."
         NextEntryNo_L := LastEntry_P;
 
         //zugehörige Aufträge (Special)
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.DeleteAll();
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.DeleteAll();
 
         SalesLine_LT.Reset();
         SalesLine_LT.SetCurrentKey("Document Type", "Document No.", "Line No.");
@@ -4977,11 +4977,11 @@ codeunit 5407520 "Search Mgt."
         SalesLine_LT.SetRange("Special Order Purchase No.", PurchHeader_PT."No.");
         if SalesLine_LT.FindSet() then
             repeat
-                if not SalesHeader_LTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
-                    SalesHeader_LTT.Init();
-                    SalesHeader_LTT."Document Type" := SalesLine_LT."Document Type";
-                    SalesHeader_LTT."No." := SalesLine_LT."Document No.";
-                    SalesHeader_LTT.Insert();
+                if not TempSalesHeader_LTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
+                    TempSalesHeader_LTT.Init();
+                    TempSalesHeader_LTT."Document Type" := SalesLine_LT."Document Type";
+                    TempSalesHeader_LTT."No." := SalesLine_LT."Document No.";
+                    TempSalesHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
                     OriginalSearched_L := (RootDocNo_P = DocumentSearch_PT."Source No.") or
@@ -5017,11 +5017,11 @@ codeunit 5407520 "Search Mgt."
         SalesLine_LT.SetRange("Purchase Order No.", PurchHeader_PT."No.");
         if SalesLine_LT.FindSet() then
             repeat
-                if not SalesHeader_LTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
-                    SalesHeader_LTT.Init();
-                    SalesHeader_LTT."Document Type" := SalesLine_LT."Document Type";
-                    SalesHeader_LTT."No." := SalesLine_LT."Document No.";
-                    SalesHeader_LTT.Insert();
+                if not TempSalesHeader_LTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
+                    TempSalesHeader_LTT.Init();
+                    TempSalesHeader_LTT."Document Type" := SalesLine_LT."Document Type";
+                    TempSalesHeader_LTT."No." := SalesLine_LT."Document No.";
+                    TempSalesHeader_LTT.Insert();
 
                     NextEntryNo_L += 1;
                     OriginalSearched_L := (RootDocNo_P = DocumentSearch_PT."Source No.") or

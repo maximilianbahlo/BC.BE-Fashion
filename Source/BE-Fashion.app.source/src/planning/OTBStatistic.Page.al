@@ -271,7 +271,7 @@ page 5138634 "OTB Statistic"
     end;
 
     var
-        OTBStatLine_GTT: Record "OTB Statistic Line" temporary;
+        TempOTBStatLine_GTT: Record "OTB Statistic Line" temporary;
         Season_GT: Record Season;
         PrevNo_G: Code[20];
         LevelCodeArray_G: array[10] of Code[20];
@@ -282,11 +282,11 @@ page 5138634 "OTB Statistic"
     procedure UpdateStatisticLines()
     begin
         CreateStatisticLines(Rec);
-        OTBStatLine_GTT.Reset();
-        if OTBStatLine_GTT.Find('-') then
+        TempOTBStatLine_GTT.Reset();
+        if TempOTBStatLine_GTT.Find('-') then
             repeat
-                CurrPage.SubPage.Page.TransferLines(OTBStatLine_GTT);
-            until OTBStatLine_GTT.Next() = 0;
+                CurrPage.SubPage.Page.TransferLines(TempOTBStatLine_GTT);
+            until TempOTBStatLine_GTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -305,9 +305,9 @@ page 5138634 "OTB Statistic"
         CalcLimitLbl: Label 'Calculate limit\@1@@@@@@@@@@@@';
     begin
         Season_LT.Get(PurchHeader_PT."Order Season");
-        OTBStatLine_GTT.LockTable();
-        OTBStatLine_GTT.Reset();
-        OTBStatLine_GTT.DeleteAll();
+        TempOTBStatLine_GTT.LockTable();
+        TempOTBStatLine_GTT.Reset();
+        TempOTBStatLine_GTT.DeleteAll();
 
         //### temp. Tabelle für Filter erstellen:
         PurchLine_LT.Reset();
@@ -342,41 +342,41 @@ page 5138634 "OTB Statistic"
                                         FiltertextArray_G[i_L] := Format(Season_LT."Season Type");
                             end;
 
-                OTBStatLine_GTT.Reset();
-                OTBStatLine_GTT.SetRange(Level1, FiltertextArray_G[1]);
-                OTBStatLine_GTT.SetRange(Level2, FiltertextArray_G[2]);
-                OTBStatLine_GTT.SetRange(Level3, FiltertextArray_G[3]);
-                OTBStatLine_GTT.SetRange(Level4, FiltertextArray_G[4]);
+                TempOTBStatLine_GTT.Reset();
+                TempOTBStatLine_GTT.SetRange(Level1, FiltertextArray_G[1]);
+                TempOTBStatLine_GTT.SetRange(Level2, FiltertextArray_G[2]);
+                TempOTBStatLine_GTT.SetRange(Level3, FiltertextArray_G[3]);
+                TempOTBStatLine_GTT.SetRange(Level4, FiltertextArray_G[4]);
 
-                if not OTBStatLine_GTT.FindFirst() then begin
-                    OTBStatLine_GTT.Init();
-                    OTBStatLine_GTT.Level1 := FiltertextArray_G[1];
-                    OTBStatLine_GTT.Level2 := FiltertextArray_G[2];
-                    OTBStatLine_GTT.Level3 := FiltertextArray_G[3];
-                    OTBStatLine_GTT.Level4 := FiltertextArray_G[4];
-                    OTBStatLine_GTT.Insert();
+                if not TempOTBStatLine_GTT.FindFirst() then begin
+                    TempOTBStatLine_GTT.Init();
+                    TempOTBStatLine_GTT.Level1 := FiltertextArray_G[1];
+                    TempOTBStatLine_GTT.Level2 := FiltertextArray_G[2];
+                    TempOTBStatLine_GTT.Level3 := FiltertextArray_G[3];
+                    TempOTBStatLine_GTT.Level4 := FiltertextArray_G[4];
+                    TempOTBStatLine_GTT.Insert();
                 end;
 
-                OTBStatLine_GTT."This Order Quantity" := OTBStatLine_GTT."This Order Quantity" + PurchLine_LT."Outstanding Quantity";
-                OTBStatLine_GTT."This Order Purchase" := OTBStatLine_GTT."This Order Purchase" + PurchLine_LT."Net Outstanding Amount (LCY)";
+                TempOTBStatLine_GTT."This Order Quantity" := TempOTBStatLine_GTT."This Order Quantity" + PurchLine_LT."Outstanding Quantity";
+                TempOTBStatLine_GTT."This Order Purchase" := TempOTBStatLine_GTT."This Order Purchase" + PurchLine_LT."Net Outstanding Amount (LCY)";
 
                 //### VK-Wert:
-                OTBStatLine_GTT."This Order Sale" := OTBStatLine_GTT."This Order Sale" + PurchLine_LT."Outst. Gross Sales Amt. (LCY)";
+                TempOTBStatLine_GTT."This Order Sale" := TempOTBStatLine_GTT."This Order Sale" + PurchLine_LT."Outst. Gross Sales Amt. (LCY)";
 
-                if OTBStatLine_GTT."This Order Purchase" <> 0 then
-                    OTBStatLine_GTT."This Order Calc." := (OTBStatLine_GTT."This Order Sale" - OTBStatLine_GTT."This Order Purchase") /
-                                                       OTBStatLine_GTT."This Order Purchase" * 100
+                if TempOTBStatLine_GTT."This Order Purchase" <> 0 then
+                    TempOTBStatLine_GTT."This Order Calc." := (TempOTBStatLine_GTT."This Order Sale" - TempOTBStatLine_GTT."This Order Purchase") /
+                                                       TempOTBStatLine_GTT."This Order Purchase" * 100
                 else
-                    OTBStatLine_GTT."This Order Calc." := 0;
-                OTBStatLine_GTT.Modify();
+                    TempOTBStatLine_GTT."This Order Calc." := 0;
+                TempOTBStatLine_GTT.Modify();
             until PurchLine_LT.Next() = 0;
 
 
         //### Berechnung der Zeilen:
-        OTBStatLine_GTT.Reset();
+        TempOTBStatLine_GTT.Reset();
 
         Window_L.Open(CalcLimitLbl);
-        Total_L := OTBStatLine_GTT.Count();
+        Total_L := TempOTBStatLine_GTT.Count();
         Counter_L := 0;
 
         PlanStat_LT.Reset();
@@ -386,7 +386,7 @@ page 5138634 "OTB Statistic"
             PlanStat_LT.Insert();
         end;
 
-        if OTBStatLine_GTT.Find('-') then
+        if TempOTBStatLine_GTT.Find('-') then
             repeat
                 Counter_L := Counter_L + 1;
                 Window_L.Update(1, Round(Counter_L / Total_L * 9999, 1));
@@ -396,13 +396,13 @@ page 5138634 "OTB Statistic"
                     // ### Filter aus temp. Tabelle nehmen:
                     case i_L of
                         1:
-                            FiltertextArray_G[i_L] := OTBStatLine_GTT.Level1;
+                            FiltertextArray_G[i_L] := TempOTBStatLine_GTT.Level1;
                         2:
-                            FiltertextArray_G[i_L] := OTBStatLine_GTT.Level2;
+                            FiltertextArray_G[i_L] := TempOTBStatLine_GTT.Level2;
                         3:
-                            FiltertextArray_G[i_L] := OTBStatLine_GTT.Level3;
+                            FiltertextArray_G[i_L] := TempOTBStatLine_GTT.Level3;
                         4:
-                            FiltertextArray_G[i_L] := OTBStatLine_GTT.Level4;
+                            FiltertextArray_G[i_L] := TempOTBStatLine_GTT.Level4;
                     end;
 
                     if LevelCodeArray_G[i_L] <> '' then
@@ -433,14 +433,14 @@ page 5138634 "OTB Statistic"
                                       , "OTB Cost Am. Purchase"
                                       , "OTB Sales Am. Purchase"
                                       );
-                OTBStatLine_GTT."Limit Plan Purchase" := PlanStat_LT."OTB Cost Am. Purchase";
-                OTBStatLine_GTT."Limit Plan Quantity" := PlanStat_LT."OTB Qty. Purchase";
-                OTBStatLine_GTT."Limit Plan Sale" := PlanStat_LT."OTB Sales Am. Purchase";
-                if OTBStatLine_GTT."Limit Plan Purchase" <> 0 then
-                    OTBStatLine_GTT."Limit Plan Calc." := (OTBStatLine_GTT."Limit Plan Sale" - OTBStatLine_GTT."Limit Plan Purchase") /
-                                                              OTBStatLine_GTT."Limit Plan Purchase" * 100
+                TempOTBStatLine_GTT."Limit Plan Purchase" := PlanStat_LT."OTB Cost Am. Purchase";
+                TempOTBStatLine_GTT."Limit Plan Quantity" := PlanStat_LT."OTB Qty. Purchase";
+                TempOTBStatLine_GTT."Limit Plan Sale" := PlanStat_LT."OTB Sales Am. Purchase";
+                if TempOTBStatLine_GTT."Limit Plan Purchase" <> 0 then
+                    TempOTBStatLine_GTT."Limit Plan Calc." := (TempOTBStatLine_GTT."Limit Plan Sale" - TempOTBStatLine_GTT."Limit Plan Purchase") /
+                                                              TempOTBStatLine_GTT."Limit Plan Purchase" * 100
                 else
-                    OTBStatLine_GTT."Limit Plan Calc." := 0;
+                    TempOTBStatLine_GTT."Limit Plan Calc." := 0;
 
                 //### Standardmäßig die Einkaufszeilen verwenden:
                 PlanStat_LT.CalcFields("FSE Purchase Quantity"
@@ -451,9 +451,9 @@ page 5138634 "OTB Statistic"
                                        , "Outst. Gross Sales Amt. (LCY)"
                                        );
 
-                OTBStatLine_GTT."Limit Act. Purchase" := PlanStat_LT."FSE Purchase Value (Cost)" + PlanStat_LT."Outst. Amount Net Purch. Order";
-                OTBStatLine_GTT."Limit Act. Quantity" := PlanStat_LT."FSE Purchase Quantity" + PlanStat_LT."Outst. Qty. in Purch. Order";
-                OTBStatLine_GTT."Limit Act. Sale" := PlanStat_LT."FSE Purchase Value" + PlanStat_LT."Outst. Gross Sales Amt. (LCY)";
+                TempOTBStatLine_GTT."Limit Act. Purchase" := PlanStat_LT."FSE Purchase Value (Cost)" + PlanStat_LT."Outst. Amount Net Purch. Order";
+                TempOTBStatLine_GTT."Limit Act. Quantity" := PlanStat_LT."FSE Purchase Quantity" + PlanStat_LT."Outst. Qty. in Purch. Order";
+                TempOTBStatLine_GTT."Limit Act. Sale" := PlanStat_LT."FSE Purchase Value" + PlanStat_LT."Outst. Gross Sales Amt. (LCY)";
 
                 //### BEDAV ASH 160127 : deaktiviert
                 /*
@@ -469,35 +469,35 @@ page 5138634 "OTB Statistic"
                 end;
                 */
 
-                if OTBStatLine_GTT."Limit Act. Purchase" <> 0 then
-                    OTBStatLine_GTT."Limit Act. Calc." := (OTBStatLine_GTT."Limit Act. Sale" - OTBStatLine_GTT."Limit Act. Purchase") /
-                                                             OTBStatLine_GTT."Limit Act. Purchase" * 100
+                if TempOTBStatLine_GTT."Limit Act. Purchase" <> 0 then
+                    TempOTBStatLine_GTT."Limit Act. Calc." := (TempOTBStatLine_GTT."Limit Act. Sale" - TempOTBStatLine_GTT."Limit Act. Purchase") /
+                                                             TempOTBStatLine_GTT."Limit Act. Purchase" * 100
                 else
-                    OTBStatLine_GTT."Limit Act. Calc." := 0;
+                    TempOTBStatLine_GTT."Limit Act. Calc." := 0;
 
 
                 //### BEDAV ASH 160127... :
                 if PurchHeader_PT.Status = PurchHeader_PT.Status::Open then begin
-                    OTBStatLine_GTT."Limit Rest Purchase" := OTBStatLine_GTT."Limit Plan Purchase" - OTBStatLine_GTT."Limit Act. Purchase" - OTBStatLine_GTT."This Order Purchase";
-                    OTBStatLine_GTT."Limit Rest Quantity" := OTBStatLine_GTT."Limit Plan Quantity" - OTBStatLine_GTT."Limit Act. Quantity" - OTBStatLine_GTT."This Order Quantity";
-                    OTBStatLine_GTT."Limit Rest Sale" := OTBStatLine_GTT."Limit Plan Sale" - OTBStatLine_GTT."Limit Act. Sale" - OTBStatLine_GTT."This Order Sale";
+                    TempOTBStatLine_GTT."Limit Rest Purchase" := TempOTBStatLine_GTT."Limit Plan Purchase" - TempOTBStatLine_GTT."Limit Act. Purchase" - TempOTBStatLine_GTT."This Order Purchase";
+                    TempOTBStatLine_GTT."Limit Rest Quantity" := TempOTBStatLine_GTT."Limit Plan Quantity" - TempOTBStatLine_GTT."Limit Act. Quantity" - TempOTBStatLine_GTT."This Order Quantity";
+                    TempOTBStatLine_GTT."Limit Rest Sale" := TempOTBStatLine_GTT."Limit Plan Sale" - TempOTBStatLine_GTT."Limit Act. Sale" - TempOTBStatLine_GTT."This Order Sale";
                 end else begin
-                    OTBStatLine_GTT."Limit Rest Purchase" := OTBStatLine_GTT."Limit Plan Purchase" - OTBStatLine_GTT."Limit Act. Purchase";
-                    OTBStatLine_GTT."Limit Rest Quantity" := OTBStatLine_GTT."Limit Plan Quantity" - OTBStatLine_GTT."Limit Act. Quantity";
-                    OTBStatLine_GTT."Limit Rest Sale" := OTBStatLine_GTT."Limit Plan Sale" - OTBStatLine_GTT."Limit Act. Sale";
+                    TempOTBStatLine_GTT."Limit Rest Purchase" := TempOTBStatLine_GTT."Limit Plan Purchase" - TempOTBStatLine_GTT."Limit Act. Purchase";
+                    TempOTBStatLine_GTT."Limit Rest Quantity" := TempOTBStatLine_GTT."Limit Plan Quantity" - TempOTBStatLine_GTT."Limit Act. Quantity";
+                    TempOTBStatLine_GTT."Limit Rest Sale" := TempOTBStatLine_GTT."Limit Plan Sale" - TempOTBStatLine_GTT."Limit Act. Sale";
                 end;
                 //### ...BEDAV ASH 160127
 
 
 
-                if OTBStatLine_GTT."Limit Rest Purchase" <> 0 then
-                    OTBStatLine_GTT."Limit Rest Calc." := (OTBStatLine_GTT."Limit Rest Sale" - OTBStatLine_GTT."Limit Rest Purchase") /
-                                                      OTBStatLine_GTT."Limit Rest Purchase" * 100
+                if TempOTBStatLine_GTT."Limit Rest Purchase" <> 0 then
+                    TempOTBStatLine_GTT."Limit Rest Calc." := (TempOTBStatLine_GTT."Limit Rest Sale" - TempOTBStatLine_GTT."Limit Rest Purchase") /
+                                                      TempOTBStatLine_GTT."Limit Rest Purchase" * 100
                 else
-                    OTBStatLine_GTT."Limit Rest Calc." := 0;
-                OTBStatLine_GTT.Modify();
+                    TempOTBStatLine_GTT."Limit Rest Calc." := 0;
+                TempOTBStatLine_GTT.Modify();
 
-            until OTBStatLine_GTT.Next() = 0;
+            until TempOTBStatLine_GTT.Next() = 0;
         Window_L.Close();
 
     end;

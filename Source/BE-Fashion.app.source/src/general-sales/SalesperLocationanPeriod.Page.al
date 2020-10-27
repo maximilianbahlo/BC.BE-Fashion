@@ -396,6 +396,7 @@ page 5079412 "Sales per Location an Period"
                 Caption = 'Next Set';
                 Image = NextSet;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ToolTip = 'Next Set';

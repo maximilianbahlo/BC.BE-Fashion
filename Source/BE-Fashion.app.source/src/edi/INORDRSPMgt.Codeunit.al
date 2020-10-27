@@ -27,7 +27,7 @@ codeunit 5079466 "IN ORDRSP Mgt."
         INORDRSPLineSearch_LT: Record "IN ORDRSP Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
         EDISetup_LT: Record "EDI Setup";
-        INORDRSPHeaderTemp_LT: Record "IN ORDRSP Header" temporary;
+        TempINORDRSPHeaderTemp_LTT: Record "IN ORDRSP Header" temporary;
         DialogMgt_L: Codeunit "Dialog Mgt.";
         EDIMgt_LC: Codeunit "EDI Mgt.";
         FileManagement_LC: Codeunit "File Management";
@@ -154,28 +154,28 @@ codeunit 5079466 "IN ORDRSP Mgt."
                             INORDRSPLine_LT."Miscellaneous Text" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
                             INORDRSPLine_LT."Price Base" := EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L);
 
-                            INORDRSPHeaderTemp_LT.Reset();
-                            INORDRSPHeaderTemp_LT.SetCurrentKey("GLN Vendor (internal)", "Order Response No. (internal)", "Vendor Order No. (internal)");
-                            INORDRSPHeaderTemp_LT.SetRange("GLN Vendor (internal)", INORDRSPLine_LT."GLN Vendor");
-                            INORDRSPHeaderTemp_LT.SetRange("Vendor Order No. (internal)", INORDRSPLine_LT."Vendor Order No.");
-                            INORDRSPHeaderTemp_LT.SetRange("Customer Order No. (internal)", INORDRSPLine_LT."Customer Order No.");
-                            if not INORDRSPHeaderTemp_LT.FindFirst() then begin
+                            TempINORDRSPHeaderTemp_LTT.Reset();
+                            TempINORDRSPHeaderTemp_LTT.SetCurrentKey("GLN Vendor (internal)", "Order Response No. (internal)", "Vendor Order No. (internal)");
+                            TempINORDRSPHeaderTemp_LTT.SetRange("GLN Vendor (internal)", INORDRSPLine_LT."GLN Vendor");
+                            TempINORDRSPHeaderTemp_LTT.SetRange("Vendor Order No. (internal)", INORDRSPLine_LT."Vendor Order No.");
+                            TempINORDRSPHeaderTemp_LTT.SetRange("Customer Order No. (internal)", INORDRSPLine_LT."Customer Order No.");
+                            if not TempINORDRSPHeaderTemp_LTT.FindFirst() then begin
                                 INORDRSPHeader_LT.Init();
                                 INORDRSPHeader_LT.TransferFields(INORDRSPHeaderBuffer_LT);
-                                INORDRSPHeaderTemp_LT."No." := '';
+                                TempINORDRSPHeaderTemp_LTT."No." := '';
                                 INORDRSPHeader_LT."GLN Vendor (internal)" := INORDRSPLine_LT."GLN Vendor";
                                 INORDRSPHeader_LT."Order Response No. (internal)" := INORDRSPLine_LT."Order Response No.";
                                 INORDRSPHeader_LT."Vendor Order No. (internal)" := INORDRSPLine_LT."Vendor Order No.";
                                 INORDRSPHeader_LT."Customer Order No. (internal)" := INORDRSPLine_LT."Customer Order No.";
                                 INORDRSPHeader_LT.Insert(true);
 
-                                INORDRSPHeaderTemp_LT.Init();
-                                INORDRSPHeaderTemp_LT.TransferFields(INORDRSPHeader_LT);
-                                INORDRSPHeaderTemp_LT.Insert();
+                                TempINORDRSPHeaderTemp_LTT.Init();
+                                TempINORDRSPHeaderTemp_LTT.TransferFields(INORDRSPHeader_LT);
+                                TempINORDRSPHeaderTemp_LTT.Insert();
 
                                 NextLineNo_L := 10000;
                             end else begin
-                                INORDRSPHeader_LT.Get(INORDRSPHeaderTemp_LT."No.");
+                                INORDRSPHeader_LT.Get(TempINORDRSPHeaderTemp_LTT."No.");
                                 INORDRSPLineSearch_LT.Reset();
                                 INORDRSPLineSearch_LT.SetRange("Document No.", INORDRSPHeader_LT."No.");
                                 INORDRSPLineSearch_LT.LockTable();
@@ -226,7 +226,7 @@ codeunit 5079466 "IN ORDRSP Mgt."
 
         Commit();
 
-        BatchProcessInORDRSP(INORDRSPHeaderTemp_LT, true);
+        BatchProcessInORDRSP(TempINORDRSPHeaderTemp_LTT, true);
     end;
 
     [Scope('OnPrem')]
@@ -691,7 +691,7 @@ codeunit 5079466 "IN ORDRSP Mgt."
     [Scope('OnPrem')]
     procedure ProcessInORDRSP(var INORDRSPHeader_PT: Record "IN ORDRSP Header"; FileImport_P: Boolean): Boolean
     var
-        INORDRSPLine_LTT: Record "IN ORDRSP Line" temporary;
+        TempINORDRSPLine_LTT: Record "IN ORDRSP Line" temporary;
         EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
         ErrorInCheckingProcessMsg: Label 'IN ORDRSP Document %1 could not be processed, because there are error in checking process.', Comment = '%1';
         NoProcessOnFileImportMsg: Label 'No Process on File Import.';
@@ -721,12 +721,12 @@ codeunit 5079466 "IN ORDRSP Mgt."
         end;
 
         //ggf. IN ORDRSP Line komprimieren
-        INORDRSPLine_LTT.Reset();
-        INORDRSPLine_LTT.DeleteAll();
-        CompressInORDRSPLine(INORDRSPHeader_PT, INORDRSPLine_LTT);
+        TempINORDRSPLine_LTT.Reset();
+        TempINORDRSPLine_LTT.DeleteAll();
+        CompressInORDRSPLine(INORDRSPHeader_PT, TempINORDRSPLine_LTT);
 
         //IN ORDRSP verarbeiten
-        exit(CreatePurchOrderFromINORDRSP(INORDRSPHeader_PT, INORDRSPLine_LTT));
+        exit(CreatePurchOrderFromINORDRSP(INORDRSPHeader_PT, TempINORDRSPLine_LTT));
     end;
 
     [Scope('OnPrem')]
@@ -775,7 +775,7 @@ codeunit 5079466 "IN ORDRSP Mgt."
     procedure CreatePurchOrderFromINORDRSP(var INORDRSPHeader_PT: Record "IN ORDRSP Header"; var INORDRSPLine_PT: Record "IN ORDRSP Line"): Boolean
     var
         PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeader_LTT: Record "Purchase Header" temporary;
+        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         PurchaseLine_LT: Record "Purchase Line";
         INORDRSPLine2_LT: Record "IN ORDRSP Line";
         ReleasePurchaseDocument_LT: Codeunit "Release Purchase Document";
@@ -787,8 +787,8 @@ codeunit 5079466 "IN ORDRSP Mgt."
         //neue Funktion zur Verarbeitung der ORDRSP
         INORDRSPHeader_PT.TestField("Document created", false);
 
-        PurchaseHeader_LTT.Reset();
-        PurchaseHeader_LTT.DeleteAll();
+        TempPurchaseHeader_LTT.Reset();
+        TempPurchaseHeader_LTT.DeleteAll();
 
         INORDRSPLine_PT.Reset();
         INORDRSPLine_PT.SetRange("Document No.", INORDRSPHeader_PT."No.");
@@ -796,7 +796,7 @@ codeunit 5079466 "IN ORDRSP Mgt."
         if INORDRSPLine_PT.FindSet(true, false) then begin
 
             //Verarbeitung Für EK-Kopf finden + löschen
-            if not CreatePurchOrder(INORDRSPHeader_PT, INORDRSPLine_PT, PurchaseHeader_LTT) then
+            if not CreatePurchOrder(INORDRSPHeader_PT, INORDRSPLine_PT, TempPurchaseHeader_LTT) then
                 exit(false);
 
             DialogMgt_LC.OpenDialog(INORDRSPLine_PT.Count(), CreatingDocumentTxt);
@@ -808,8 +808,8 @@ codeunit 5079466 "IN ORDRSP Mgt."
                 PurchaseLineFind_L := false;
 
                 PurchaseLine_LT.Reset();
-                PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LTT."Document Type");
-                PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LTT."No.");
+                PurchaseLine_LT.SetRange("Document Type", TempPurchaseHeader_LTT."Document Type");
+                PurchaseLine_LT.SetRange("Document No.", TempPurchaseHeader_LTT."No.");
                 PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
                 PurchaseLine_LT.SetRange("No.", INORDRSPLine_PT."Item No. (internal)");
                 PurchaseLine_LT.SetRange("Variant Code", INORDRSPLine_PT."Variant Code (internal)");
@@ -818,16 +818,16 @@ codeunit 5079466 "IN ORDRSP Mgt."
                     PurchaseLine_LT.SetRange("Direct Unit Cost", INORDRSPLine_PT."Net Price (internal)");
                 if not PurchaseLine_LT.FindSet(true, false) then begin
                     PurchaseLine_LT.Reset();
-                    PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LTT."Document Type");
-                    PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LTT."No.");
+                    PurchaseLine_LT.SetRange("Document Type", TempPurchaseHeader_LTT."Document Type");
+                    PurchaseLine_LT.SetRange("Document No.", TempPurchaseHeader_LTT."No.");
                     if PurchaseLine_LT.FindLast() then
                         NextLineNo_L := PurchaseLine_LT."Line No." + 10000
                     else
                         NextLineNo_L := 10000;
 
                     PurchaseLine_LT.Init();
-                    PurchaseLine_LT."Document Type" := PurchaseHeader_LTT."Document Type";
-                    PurchaseLine_LT."Document No." := PurchaseHeader_LTT."No.";
+                    PurchaseLine_LT."Document Type" := TempPurchaseHeader_LTT."Document Type";
+                    PurchaseLine_LT."Document No." := TempPurchaseHeader_LTT."No.";
                     PurchaseLine_LT."Line No." := NextLineNo_L;
                     PurchaseLine_LT.Insert();
 
@@ -887,11 +887,11 @@ codeunit 5079466 "IN ORDRSP Mgt."
         //Speichern der EK-Bestellnr auf IN ORDRSP Kopf
         INORDRSPHeader_PT."Document created" := true;
         INORDRSPHeader_PT."Document Type" := INORDRSPHeader_PT."Document Type"::Order;
-        INORDRSPHeader_PT."Document No." := PurchaseHeader_LTT."No.";
+        INORDRSPHeader_PT."Document No." := TempPurchaseHeader_LTT."No.";
         INORDRSPHeader_PT."Document Creation Date" := WorkDate();
         INORDRSPHeader_PT.Modify();
 
-        PurchaseHeader_LT.Get(PurchaseHeader_LTT."Document Type", PurchaseHeader_LTT."No.");
+        PurchaseHeader_LT.Get(TempPurchaseHeader_LTT."Document Type", TempPurchaseHeader_LTT."No.");
         PurchaseHeader_LT.SetRecFilter();
 
         //EK-Bestellung freigeben!!!
@@ -907,7 +907,7 @@ codeunit 5079466 "IN ORDRSP Mgt."
     var
         FashionSetup_LT: Record "Fashion Setup";
         PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeader_LTT: Record "Purchase Header" temporary;
+        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         EDIErrorCodesSetup_LT: Record "EDI Error Codes Setup";
         ICPartner_LT: Record "IC Partner";
         ICSetup_LT: Record "IC Setup";
@@ -948,7 +948,7 @@ codeunit 5079466 "IN ORDRSP Mgt."
 
             ArchiveManagement_LT.ArchPurchDocumentNoConfirm(PurchaseHeader_LT);
 
-            PurchaseHeader_LTT.TransferFields(PurchaseHeader_LT);
+            TempPurchaseHeader_LTT.TransferFields(PurchaseHeader_LT);
 
             PurchaseHeader_LT.Delete(true);
             Commit();
@@ -957,25 +957,25 @@ codeunit 5079466 "IN ORDRSP Mgt."
             Clear(ICPostingMgt_LC);
             ICSetup_LT.Get();
 
-            if PurchaseHeader_LTT."Buy-from IC Partner Code" <> '' then begin
+            if TempPurchaseHeader_LTT."Buy-from IC Partner Code" <> '' then begin
                 MaxI_L := 500;
                 for i := 1 to MaxI_L do begin
 
                     InboxTransaction_LT.Reset();
                     InboxTransaction_LT.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
 
-                    ICPostingMgt_LC.GetICPartner(PurchaseHeader_LTT."Buy-from IC Partner Code", ICPartner_LT);
+                    ICPostingMgt_LC.GetICPartner(TempPurchaseHeader_LTT."Buy-from IC Partner Code", ICPartner_LT);
                     InboxTransaction_LT.ChangeCompany(ICPartner_LT."Inbox Details");
 
                     CompanyInfo_LT.Get();
                     InboxTransaction_LT.SetRange("IC Partner Code", CompanyInfo_LT."IC Partner Code");
 
-                    case PurchaseHeader_LTT."Document Type" of
-                        PurchaseHeader_LTT."Document Type"::Order:
+                    case TempPurchaseHeader_LTT."Document Type" of
+                        TempPurchaseHeader_LTT."Document Type"::Order:
                             InboxTransaction_LT.SetRange("Document Type", InboxTransaction_LT."Document Type"::Order);
                     end;
 
-                    InboxTransaction_LT.SetRange("Document No.", PurchaseHeader_LTT."No.");
+                    InboxTransaction_LT.SetRange("Document No.", TempPurchaseHeader_LTT."No.");
                     InboxTransaction_LT.LockTable();
                     if not InboxTransaction_LT.IsEmpty() then begin
                         Commit();

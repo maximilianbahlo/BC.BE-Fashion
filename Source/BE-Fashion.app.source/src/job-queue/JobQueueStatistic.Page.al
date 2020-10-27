@@ -700,6 +700,7 @@ page 5407553 "Job Queue Statistic"
                 Tooltip = 'Update statistics';
                 Image = UpdateXML;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 
@@ -723,7 +724,7 @@ page 5407553 "Job Queue Statistic"
     end;
 
     var
-        JobQueueStatisticFieldNo_GTT: Record "Job Queue Statistic Field No." temporary;
+        TempJobQueueStatisticFieldNo_GTT: Record "Job Queue Statistic Field No." temporary;
         Initialised_G: Boolean;
         Vis1_G: Boolean;
         Vis2_G: Boolean;
@@ -752,19 +753,19 @@ page 5407553 "Job Queue Statistic"
         ErrorTxt: Label 'Error';
         StartedTxt: Label 'Started';
     begin
-        JobQueueStatisticFieldNo_GTT.Reset();
-        JobQueueStatisticFieldNo_GTT.SetCurrentKey("Field No.");
-        JobQueueStatisticFieldNo_GTT.SetRange("Field No.", FieldNo_P);
-        if JobQueueStatisticFieldNo_GTT.IsEmpty() then
+        TempJobQueueStatisticFieldNo_GTT.Reset();
+        TempJobQueueStatisticFieldNo_GTT.SetCurrentKey("Field No.");
+        TempJobQueueStatisticFieldNo_GTT.SetRange("Field No.", FieldNo_P);
+        if TempJobQueueStatisticFieldNo_GTT.IsEmpty() then
             exit;
-        JobQueueStatisticFieldNo_GTT.FindFirst();
+        TempJobQueueStatisticFieldNo_GTT.FindFirst();
         case Dimension_P of
             1:
-                return := JobQueueStatisticFieldNo_GTT."Queue Code" + ' - ' + ReadyTxt;
+                return := TempJobQueueStatisticFieldNo_GTT."Queue Code" + ' - ' + ReadyTxt;
             2:
-                return := JobQueueStatisticFieldNo_GTT."Queue Code" + ' - ' + ErrorTxt;
+                return := TempJobQueueStatisticFieldNo_GTT."Queue Code" + ' - ' + ErrorTxt;
             3:
-                return := JobQueueStatisticFieldNo_GTT."Queue Code" + ' - ' + StartedTxt;
+                return := TempJobQueueStatisticFieldNo_GTT."Queue Code" + ' - ' + StartedTxt;
         end;
     end;
 
@@ -794,21 +795,21 @@ page 5407553 "Job Queue Statistic"
 
     local procedure FieldNoUsed(FieldNo_P: Integer): Boolean
     begin
-        JobQueueStatisticFieldNo_GTT.Reset();
-        JobQueueStatisticFieldNo_GTT.SetCurrentKey("Field No.");
-        JobQueueStatisticFieldNo_GTT.SetRange("Field No.", FieldNo_P);
-        exit(not JobQueueStatisticFieldNo_GTT.IsEmpty());
+        TempJobQueueStatisticFieldNo_GTT.Reset();
+        TempJobQueueStatisticFieldNo_GTT.SetCurrentKey("Field No.");
+        TempJobQueueStatisticFieldNo_GTT.SetRange("Field No.", FieldNo_P);
+        exit(not TempJobQueueStatisticFieldNo_GTT.IsEmpty());
     end;
 
     [Scope('OnPrem')]
     procedure SetRec(var JobQueueStatistic_PTT: Record "Job Queue Statistic" temporary; var JobQueueStatisticFieldNo_PTT: Record "Job Queue Statistic Field No." temporary)
     begin
-        JobQueueStatisticFieldNo_GTT.DeleteAll();
+        TempJobQueueStatisticFieldNo_GTT.DeleteAll();
         if JobQueueStatisticFieldNo_PTT.FindSet() then
             repeat
-                JobQueueStatisticFieldNo_GTT.Init();
-                JobQueueStatisticFieldNo_GTT := JobQueueStatisticFieldNo_PTT;
-                JobQueueStatisticFieldNo_GTT.Insert();
+                TempJobQueueStatisticFieldNo_GTT.Init();
+                TempJobQueueStatisticFieldNo_GTT := JobQueueStatisticFieldNo_PTT;
+                TempJobQueueStatisticFieldNo_GTT.Insert();
             until JobQueueStatisticFieldNo_PTT.Next() = 0;
 
         DeleteAll();
@@ -826,7 +827,7 @@ page 5407553 "Job Queue Statistic"
     var
         JobQueueStatistic_LT: Record "Job Queue Statistic";
     begin
-        JobQueueStatistic_LT.GetJobQueueStatistic(Rec, JobQueueStatisticFieldNo_GTT);
+        JobQueueStatistic_LT.GetJobQueueStatistic(Rec, TempJobQueueStatisticFieldNo_GTT);
         Initialised_G := true;
     end;
 

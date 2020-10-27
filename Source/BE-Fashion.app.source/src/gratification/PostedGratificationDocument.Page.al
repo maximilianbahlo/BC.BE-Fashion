@@ -141,6 +141,7 @@ page 5232700 "Posted Gratification Document"
                     Tooltip = 'Gratification Entries';
                     Image = Entries;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Gratification Entries";
                     RunPageLink = "Document No." = FIELD("No.");

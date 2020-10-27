@@ -91,6 +91,7 @@ page 5079362 Sets
                     ApplicationArea = All;
                     Caption = 'Set Variants';
                     Tooltip = 'Set Variants';
+                    Image = ItemVariant;
                     RunObject = Page "Item Variants";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
@@ -106,6 +107,7 @@ page 5079362 Sets
                     ApplicationArea = All;
                     Caption = 'Calculate Set Unit Cost';
                     Tooltip = 'Calculate Set Unit Cost';
+                    Image = CalculateCost;
 
                     trigger OnAction()
                     var

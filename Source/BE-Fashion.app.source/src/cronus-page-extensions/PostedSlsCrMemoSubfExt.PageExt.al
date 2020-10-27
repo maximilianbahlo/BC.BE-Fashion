@@ -45,6 +45,7 @@ pageextension 5407814 "Posted Sls. Cr. Memo Subf. Ext" extends "Posted Sales Cr.
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 Tooltip = 'Commission Lines';
+                Image = LineDiscount;
                 RunObject = Page "Posted Doc. Commission Lines";
                 RunPageLink = Type = CONST(Sale),
                                   "Posted Document No." = FIELD("Document No."),

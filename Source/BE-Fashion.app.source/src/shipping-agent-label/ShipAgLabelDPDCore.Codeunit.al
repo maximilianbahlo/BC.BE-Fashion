@@ -80,8 +80,8 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
     var
         SalSetup_LT: Record "Ship. Ag. Label Setup";
         EDIEventJournal_LT: Record "EDI Event Journal";
-        XmlBuffer_LTT: Record "Ship. Ag. Label XML Buffer" temporary;
-        HeaderValue_LTT: Record "Name/Value Buffer" temporary;
+        TempXmlBuffer_LTT: Record "Ship. Ag. Label XML Buffer" temporary;
+        TempHeaderValue_LTT: Record "Name/Value Buffer" temporary;
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         RequestText_L: BigText;
         ResponseText_L: BigText;
@@ -108,9 +108,9 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
 
         if MsgType_P = 'getAuth' then begin
             SalMgt_LC.EventJnlStart(EDIEventJournal_LT, SalSetup_LT);
-            BuildRequestBuffer(SalSetup_LT, MsgType_P, XmlBuffer_LTT);
+            BuildRequestBuffer(SalSetup_LT, MsgType_P, TempXmlBuffer_LTT);
 
-            RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+            RequestFileName_L := SalMgt_LC.SaveRequestToFile(TempXmlBuffer_LTT,
                                                               SalSetup_LT,
                                                               'REQUEST_' + MsgType_P,
                                                               RequestText_L,
@@ -120,7 +120,7 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
                                                         RequestText_L,
                                                         ResponseText_L,
                                                         HttpMethod_L::POST,
-                                                        HeaderValue_LTT,
+                                                        TempHeaderValue_LTT,
                                                         'application/soap+xml;charset=UTF-8',
                                                         false,                 // Show Error
                                                         false) then begin      // Convert CodePage
@@ -146,9 +146,9 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
                     if SalSetup_LT."DPD Core Test Mode" and (SalSetup_LT."Mail for Test Mode" <> '') then
                         TempSalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
 
-                    BuildRequestBuffer(SalSetup_LT, MsgType_P, XmlBuffer_LTT);
+                    BuildRequestBuffer(SalSetup_LT, MsgType_P, TempXmlBuffer_LTT);
 
-                    RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+                    RequestFileName_L := SalMgt_LC.SaveRequestToFile(TempXmlBuffer_LTT,
                                                                      SalSetup_LT,
                                                                      'REQUEST_' + MsgType_P,
                                                                      RequestText_L,
@@ -159,7 +159,7 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
                                                                 RequestText_L,
                                                                 ResponseText_L,
                                                                 HttpMethod_L::POST,
-                                                                HeaderValue_LTT,
+                                                                TempHeaderValue_LTT,
                                                                 'application/soap+xml;charset=UTF-8',
                                                                 false,                 // Show Error
                                                                 false) then begin      // Convert CodePage
@@ -728,7 +728,7 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
 
     local procedure GetRespValues_storeOrders(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; SalSetup_PT: Record "Ship. Ag. Label Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
-        SalLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         DotNet_XmlNode_LC: Codeunit DotNet_XmlNode_FN;
         DotNet_XmlNodeList_LC: Codeunit DotNet_XmlNodeList_FN;
@@ -753,17 +753,17 @@ codeunit 5232720 "Ship. Ag. Label DPD Core"
         end else begin
 
             xPath_L := '//parcelLabelNumber';
-            if SalLine_LTT.Count() > 1 then begin
+            if TempSalLine_LTT.Count() > 1 then begin
                 SalMgt_LC.FindNodeList(DotNet_XmlDocument_PC, DotNet_XmlNodeList_LC, xPath_L);
                 if not DotNet_XmlNodeList_LC.IsDotNetNull() then
                     for Loop_L := 1 to DotNet_XmlNodeList_LC.Count() do begin
                         DotNet_XmlNodeList_LC.Item(Loop_L - 1, DotNet_XmlNode_LC);
                         if Loop_L > 1 then begin
-                            SalLine_LTT.Copy(TempSalLine_GTT, true);
-                            SalLine_LTT.Next(Loop_L - 1);
-                            SalLine_LTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
-                            SalLine_LTT."Response - Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
-                            SalLine_LTT.Modify();
+                            TempSalLine_LTT.Copy(TempSalLine_GTT, true);
+                            TempSalLine_LTT.Next(Loop_L - 1);
+                            TempSalLine_LTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
+                            TempSalLine_LTT."Response - Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
+                            TempSalLine_LTT.Modify();
                         end else
                             TempSalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
                     end

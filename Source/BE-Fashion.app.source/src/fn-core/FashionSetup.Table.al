@@ -1,3 +1,7 @@
+/// <summary>
+/// 
+/// Modules: [scancheck]
+/// </summary>
 table 5079200 "Fashion Setup"
 {
     // Fashion DISTR, EMail, INV, NOS, OV, PK, PROV, SM, WHS
@@ -1107,6 +1111,15 @@ table 5079200 "Fashion Setup"
             DataClassification = CustomerContent;
             TableRelation = "Rounded Prices Header".Code;
         }
+        #region [scancheck]
+        field(5407861; "Scan Check Nos."; Code[10])
+        {
+            Caption = 'Scan Check Nos.';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 06.04.20';
+            TableRelation = "No. Series";
+        }
+        #endregion [scancheck]
     }
 
     keys

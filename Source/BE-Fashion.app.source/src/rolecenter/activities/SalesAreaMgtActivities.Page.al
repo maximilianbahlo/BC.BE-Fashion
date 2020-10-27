@@ -25,18 +25,6 @@ page 5232729 "Sales Area Mgt. Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "Item Distribution List";
                 }
-
-                actions
-                {
-                    action("New Item Distribution")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Item Distribution';
-                        Tooltip = 'New Item Distribution';
-                        RunObject = Page "Item Distribution";
-                        RunPageMode = Create;
-                    }
-                }
             }
             cuegroup(Replenishment)
             {
@@ -71,18 +59,6 @@ page 5232729 "Sales Area Mgt. Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "Location List";
                 }
-
-                actions
-                {
-                    action("New Replenishment Document")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Replenishment Document';
-                        Tooltip = 'New Replenishment Document';
-                        RunObject = Page Replenishment;
-                        RunPageMode = Create;
-                    }
-                }
             }
             cuegroup("Price Management")
             {
@@ -104,18 +80,6 @@ page 5232729 "Sales Area Mgt. Activities"
                     Tooltip = 'Specifies the value of the Price Management - Posted field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Posted Price Management List";
-                }
-
-                actions
-                {
-                    action("New Price Managment Document")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Price Managment Document';
-                        Tooltip = 'New Price Managment Document';
-                        RunObject = Page "Price Management";
-                        RunPageMode = Create;
-                    }
                 }
             }
             cuegroup("Label Print Jobs")
@@ -157,6 +121,33 @@ page 5232729 "Sales Area Mgt. Activities"
                     CueRecordRef.GetTable(Rec);
                     CuesAndKPIs_GC.OpenCustomizePageForCurrentUser(CueRecordRef.Number());
                 end;
+            }
+            action("New Item Distribution")
+            {
+                ApplicationArea = All;
+                Caption = 'New Item Distribution';
+                Tooltip = 'New Item Distribution';
+                Image = NewItem;
+                RunObject = Page "Item Distribution";
+                RunPageMode = Create;
+            }
+            action("New Replenishment Document")
+            {
+                ApplicationArea = All;
+                Caption = 'New Replenishment Document';
+                Tooltip = 'New Replenishment Document';
+                Image = CalculateBinReplenishment;
+                RunObject = Page Replenishment;
+                RunPageMode = Create;
+            }
+            action("New Price Managment Document")
+            {
+                ApplicationArea = All;
+                Caption = 'New Price Managment Document';
+                Tooltip = 'New Price Managment Document';
+                Image = Price;
+                RunObject = Page "Price Management";
+                RunPageMode = Create;
             }
         }
     }

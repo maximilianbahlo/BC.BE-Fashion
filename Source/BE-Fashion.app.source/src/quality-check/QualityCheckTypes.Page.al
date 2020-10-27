@@ -54,6 +54,7 @@ page 5232674 "Quality Check Types"
                 Tooltip = 'Quality Check Criterias';
                 Image = Approvals;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

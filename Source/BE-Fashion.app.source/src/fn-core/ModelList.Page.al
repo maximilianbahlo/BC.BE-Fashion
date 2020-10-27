@@ -387,6 +387,7 @@ page 5138689 "Model List"
                         Tooltip = 'Colour Positions';
                         Image = NewSparkle;
                         Promoted = true;
+                        PromotedOnly = true;
                         PromotedCategory = Category4;
                         RunObject = Page "Colour Position";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -470,6 +471,7 @@ page 5138689 "Model List"
                         Tooltip = 'Design';
                         Image = Approve;
                         Promoted = true;
+                        PromotedOnly = true;
                         PromotedCategory = Category4;
                         RunObject = Page "Admeasurement Scale List";
                         RunPageLink = "Item No." = FIELD("No.");
@@ -482,6 +484,7 @@ page 5138689 "Model List"
                         Tooltip = 'Monitoring';
                         Image = NewSparkle;
                         Promoted = true;
+                        PromotedOnly = true;
                         PromotedCategory = Category4;
                         Visible = AdmScaleMonitoringNewVisible_G;
 
@@ -539,6 +542,7 @@ page 5138689 "Model List"
                     Tooltip = '&Calculation';
                     Image = Approve;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category4;
                     RunObject = Page "Calculation List";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -845,6 +849,7 @@ page 5138689 "Model List"
                         ApplicationArea = All;
                         Caption = 'Timeline';
                         Tooltip = 'Timeline';
+                        Image = Timeline;
 
                         trigger OnAction()
                         begin
@@ -920,6 +925,7 @@ page 5138689 "Model List"
                     ApplicationArea = All;
                     Caption = '&Picture';
                     Tooltip = 'Picture';
+                    Image = Picture;
                     RunObject = Page "Item Picture Part";
                     RunPageLink = "No." = FIELD("No."),
                                   "Date Filter" = FIELD("Date Filter"),
@@ -957,6 +963,7 @@ page 5138689 "Model List"
                         ApplicationArea = All;
                         Caption = 'Lots';
                         Tooltip = 'Lots';
+                        Image = Lot;
                         RunObject = Page "Lot List";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", "Lot Code");
@@ -996,6 +1003,7 @@ page 5138689 "Model List"
                         ApplicationArea = All;
                         Caption = 'Retail Actions';
                         Tooltip = 'Retail Actions';
+                        Image = Action;
                         RunObject = Page "Retail Actions";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", Action);
@@ -1092,6 +1100,7 @@ page 5138689 "Model List"
                         ApplicationArea = All;
                         Caption = 'Where-Used List';
                         Tooltip = 'Where-Used List';
+                        Image = "Where-Used";
                         RunObject = Page "Where-Used List";
                         RunPageLink = Type = CONST(Item),
                                       "No." = FIELD("No.");
@@ -1283,6 +1292,7 @@ page 5138689 "Model List"
                         ApplicationArea = All;
                         Caption = 'Shipments';
                         Tooltip = 'Shipments';
+                        Image = Shipment;
                         RunObject = Page "Posted Purchase Receipt Lines";
                         RunPageLink = "No." = FIELD("No.");
                     }
@@ -1291,6 +1301,7 @@ page 5138689 "Model List"
                         ApplicationArea = All;
                         Caption = 'Posted Invoices';
                         Tooltip = 'Posted Invoices';
+                        Image = PostedTaxInvoice;
                         RunObject = Page "Posted Purchase Invoice Lines";
                         RunPageLink = "No." = FIELD("No.");
                         RunPageView = SORTING(Type, "No.", "Variant Code");
@@ -1300,6 +1311,7 @@ page 5138689 "Model List"
                         ApplicationArea = All;
                         Caption = 'Posted Credit Memos';
                         Tooltip = 'Posted Credit Memos';
+                        Image = PostedCreditMemo;
                         RunObject = Page "Posted Purchase Cr. Memo Lines";
                         RunPageLink = "No." = FIELD("No.");
                     }

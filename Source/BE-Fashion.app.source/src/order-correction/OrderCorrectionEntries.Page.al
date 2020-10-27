@@ -110,6 +110,7 @@ page 5079264 "Order Correction Entries"
                 Tooltip = 'Show Document';
                 Image = Document;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

@@ -11,15 +11,15 @@ codeunit 5407641 "Doc. Commission Line Buffer"
     end;
 
     var
-        DocumentCommissionLine_GTT: Record "Document Commission Line" temporary;
+        TempDocumentCommissionLine_GTT: Record "Document Commission Line" temporary;
 
     [Scope('OnPrem')]
     procedure ClearBuffer()
     begin
         // beterna SKe 05.09.2019
         // clear global buffer
-        DocumentCommissionLine_GTT.Reset();
-        DocumentCommissionLine_GTT.DeleteAll();
+        TempDocumentCommissionLine_GTT.Reset();
+        TempDocumentCommissionLine_GTT.DeleteAll();
     end;
 
     [Scope('OnPrem')]
@@ -27,13 +27,13 @@ codeunit 5407641 "Doc. Commission Line Buffer"
     begin
         // beterna SKe 05.09.2019
         // get lines from buffer
-        DocumentCommissionLine_GTT.Reset();
-        DocumentCommissionLine_GTT.SetRange("Document Line No.", OldSalesLine_PT."Line No.");
-        if DocumentCommissionLine_GTT.FindSet() then
+        TempDocumentCommissionLine_GTT.Reset();
+        TempDocumentCommissionLine_GTT.SetRange("Document Line No.", OldSalesLine_PT."Line No.");
+        if TempDocumentCommissionLine_GTT.FindSet() then
             repeat
-                DocumentCommissionLine_PTT := DocumentCommissionLine_GTT;
+                DocumentCommissionLine_PTT := TempDocumentCommissionLine_GTT;
                 DocumentCommissionLine_PTT.Insert()
-            until DocumentCommissionLine_GTT.Next() = 0;
+            until TempDocumentCommissionLine_GTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -41,13 +41,13 @@ codeunit 5407641 "Doc. Commission Line Buffer"
     begin
         // beterna SKe 05.09.2019
         // get lines from buffer
-        DocumentCommissionLine_GTT.Reset();
-        DocumentCommissionLine_GTT.SetRange("Document Line No.", OldPurchaseLine_PT."Line No.");
-        if DocumentCommissionLine_GTT.FindSet() then
+        TempDocumentCommissionLine_GTT.Reset();
+        TempDocumentCommissionLine_GTT.SetRange("Document Line No.", OldPurchaseLine_PT."Line No.");
+        if TempDocumentCommissionLine_GTT.FindSet() then
             repeat
-                DocumentCommissionLine_PTT := DocumentCommissionLine_GTT;
+                DocumentCommissionLine_PTT := TempDocumentCommissionLine_GTT;
                 DocumentCommissionLine_PTT.Insert()
-            until DocumentCommissionLine_GTT.Next() = 0;
+            until TempDocumentCommissionLine_GTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -57,9 +57,9 @@ codeunit 5407641 "Doc. Commission Line Buffer"
         // set lines to buffer
         if DocumentCommissionLine_PTT.FindSet() then
             repeat
-                DocumentCommissionLine_GTT.Init();
-                DocumentCommissionLine_GTT := DocumentCommissionLine_PTT;
-                DocumentCommissionLine_GTT.Insert();
+                TempDocumentCommissionLine_GTT.Init();
+                TempDocumentCommissionLine_GTT := DocumentCommissionLine_PTT;
+                TempDocumentCommissionLine_GTT.Insert();
             until DocumentCommissionLine_PTT.Next() = 0;
     end;
 }

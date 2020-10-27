@@ -52,6 +52,7 @@ page 5079317 "Shop Classes Assigned"
                 Tooltip = 'Recalculate Shop Classes';
                 Image = CalculateHierarchy;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

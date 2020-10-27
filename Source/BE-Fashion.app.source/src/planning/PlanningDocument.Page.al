@@ -361,6 +361,7 @@ page 5138640 "Planning Document"
                     Tooltip = '&Get Reference Values';
                     Image = Statistics;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedIsBig = true;
 
                     trigger OnAction()
@@ -495,6 +496,7 @@ page 5138640 "Planning Document"
                     ApplicationArea = All;
                     Caption = 'Import Planning Data...';
                     Tooltip = 'Import Planning Data...';
+                    Image = ImportLog;
                     Visible = ControlDocVisible_G;
 
                     trigger OnAction()
@@ -515,6 +517,7 @@ page 5138640 "Planning Document"
                     ApplicationArea = All;
                     Caption = 'Delete invalid Records';
                     Tooltip = 'Delete invalid Records';
+                    Image = DeleteRow;
 
                     trigger OnAction()
                     var
@@ -528,6 +531,7 @@ page 5138640 "Planning Document"
                     ApplicationArea = All;
                     Caption = 'Find not saved views';
                     Tooltip = 'Find not saved views';
+                    Image = Find;
                     Visible = false;
 
                     trigger OnAction()

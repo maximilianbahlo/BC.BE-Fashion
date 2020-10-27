@@ -215,6 +215,7 @@ page 5407618 "BI Test Tool"
                 Caption = 'Start Comparison';
                 Image = Start;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

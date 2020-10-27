@@ -85,6 +85,16 @@ page 5407659 "Logistic Correction Subpage"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Location Code.';
                 }
+                field("Zone Code"; "Zone Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Zone Code.';
+                }
+                field("Bin Code"; "Bin Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Bin Code.';
+                }
                 field("Reason Code"; "Reason Code")
                 {
                     ApplicationArea = All;

@@ -70,6 +70,7 @@ page 5079388 "Sales Zone"
                     Tooltip = 'Area';
                     Image = WorkCenter;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Sales Area";
                     RunPageLink = "Area Code" = FIELD(Code);
@@ -167,6 +168,7 @@ page 5079388 "Sales Zone"
                         Tooltip = 'Initialize &Main Waregroup level';
                         Image = CreateDocument;
                         Promoted = true;
+                        PromotedOnly = true;
                         PromotedCategory = Process;
 
                         trigger OnAction()

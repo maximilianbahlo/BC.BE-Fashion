@@ -41,6 +41,7 @@ page 5232656 "Zone Group"
                 Caption = 'Allocated Zones';
                 Image = Line;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Zone Assigned";

@@ -255,6 +255,7 @@ pageextension 5079222 "Vendor Card Ext" extends "Vendor Card"
                     ApplicationArea = All;
                     Caption = 'Posted Invoice';
                     Tooltip = 'Posted Invoice';
+                    Image = PostedTaxInvoice;
                     RunObject = Page "Posted Purchase Invoices";
                     RunPageLink = "Buy-from Vendor No." = FIELD("No.");
                     RunPageView = SORTING("Buy-from Vendor No.");
@@ -264,6 +265,7 @@ pageextension 5079222 "Vendor Card Ext" extends "Vendor Card"
                     ApplicationArea = All;
                     Caption = 'Posted Receipts';
                     Tooltip = 'Posted Receipts';
+                    Image = PostedReceipts;
                     RunObject = Page "Posted Purchase Receipts";
                     RunPageLink = "Buy-from Vendor No." = FIELD("No.");
                     RunPageView = SORTING("Buy-from Vendor No.");
@@ -273,6 +275,7 @@ pageextension 5079222 "Vendor Card Ext" extends "Vendor Card"
                     ApplicationArea = All;
                     Caption = 'Posted Credit Memos';
                     Tooltip = 'Posted Credit Memos';
+                    Image = PostedCreditMemo;
                     RunObject = Page "Posted Purchase Credit Memos";
                     RunPageLink = "Buy-from Vendor No." = FIELD("No.");
                     RunPageView = SORTING("Buy-from Vendor No.");
@@ -282,6 +285,7 @@ pageextension 5079222 "Vendor Card Ext" extends "Vendor Card"
                     ApplicationArea = All;
                     Caption = 'Posted Return Shipment';
                     Tooltip = 'Posted Return Shipment';
+                    Image = PostedReturnReceipt;
                     RunObject = Page "Posted Return Shipments";
                     RunPageLink = "Buy-from Vendor No." = FIELD("No.");
                     RunPageView = SORTING("Buy-from Vendor No.");

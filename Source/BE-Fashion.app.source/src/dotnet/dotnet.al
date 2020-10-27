@@ -400,4 +400,17 @@ dotnet
         }
     }
 
+    assembly("Beterna.NavAddins.Xpansion")
+    {
+
+        Version = '2.0.0.1';
+        Culture = 'neutral';
+        PublicKeyToken = 'b43dcd1e9b11a8fc';
+
+        type("Beterna.NavAddins.Xpansion.IXpansion"; "Beterna.NavAddins.Xpansion")
+        {
+            IsControlAddIn = true;
+        }
+    }
+
 }

@@ -86,6 +86,7 @@ page 5079335 "Reorganize statistic tables"
                 Tooltip = '&Start';
                 Image = Start;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

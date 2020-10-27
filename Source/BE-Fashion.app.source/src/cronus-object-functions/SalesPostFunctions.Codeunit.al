@@ -527,7 +527,7 @@ codeunit 5079437 "Sales-Post Functions"
     var
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        SalesShipmentHeader_LTT: Record "Sales Shipment Header" temporary;
+        TempSalesShipmentHeader_LTT: Record "Sales Shipment Header" temporary;
     begin
         // beterna SKe 07.05.2019
         // "Shipped Not Invoiced" auf Verkaufslieferung setzen
@@ -541,13 +541,13 @@ codeunit 5079437 "Sales-Post Functions"
         SalesInvoiceLine_LT.SetFilter("Shipment No.", '<>%1', '');
         if SalesInvoiceLine_LT.FindSet() then begin
             repeat
-                if not SalesShipmentHeader_LTT.Get(SalesInvoiceLine_LT."Shipment No.") then begin
-                    SalesShipmentHeader_LTT.Init();
-                    SalesShipmentHeader_LTT."No." := SalesInvoiceLine_LT."Shipment No.";
-                    SalesShipmentHeader_LTT.Insert();
+                if not TempSalesShipmentHeader_LTT.Get(SalesInvoiceLine_LT."Shipment No.") then begin
+                    TempSalesShipmentHeader_LTT.Init();
+                    TempSalesShipmentHeader_LTT."No." := SalesInvoiceLine_LT."Shipment No.";
+                    TempSalesShipmentHeader_LTT.Insert();
                 end;
             until SalesInvoiceLine_LT.Next() = 0;
-            ModifySalesShpmtHeaders_FN(SalesShipmentHeader_LTT);
+            ModifySalesShpmtHeaders_FN(TempSalesShipmentHeader_LTT);
         end;
     end;
 

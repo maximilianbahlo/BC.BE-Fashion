@@ -97,6 +97,7 @@ page 5079297 "Distrib. Assigned Sales Subf."
                 Tooltip = 'Sales Order';
                 Image = View;
                 Promoted = true;
+                PromotedOnly = true;
 
                 trigger OnAction()
                 begin

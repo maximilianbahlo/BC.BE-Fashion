@@ -190,6 +190,8 @@ page 5138707 "Fashion Documents"
                 ApplicationArea = All;
                 Caption = 'Move Pictures';
                 Tooltip = 'Move Pictures';
+                Image = Picture;
+
                 trigger OnAction()
                 var
                     FashionDocumentMgt: Codeunit "Fashion Document Mgt.";

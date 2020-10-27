@@ -234,7 +234,8 @@ page 5232548 "Sales Orders To Ship StatLines"
                         field("TempSOToShipStat_GTT.COUNT"; TempSOToShipStat_GTT.Count())
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the TempSOToShipStat_GTT.COUNT.';
+                            Caption = 'Selected Documents';
+                            Tooltip = 'Specifies the number of selected documents.';
                             Editable = false;
                         }
                     }
@@ -277,6 +278,7 @@ page 5232548 "Sales Orders To Ship StatLines"
                     Tooltip = 'Details';
                     Image = ViewPage;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 
@@ -300,6 +302,7 @@ page 5232548 "Sales Orders To Ship StatLines"
                     Tooltip = 'Print';
                     Image = Print;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

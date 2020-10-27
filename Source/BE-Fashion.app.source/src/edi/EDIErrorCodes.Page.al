@@ -51,6 +51,7 @@ page 5407754 "EDI Error Codes"
                 ApplicationArea = All;
                 Image = Setup;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "EDI Error Codes Setup";
@@ -64,6 +65,7 @@ page 5407754 "EDI Error Codes"
                 ApplicationArea = All;
                 Image = Default;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ToolTip = 'EDI Fehlercodes initialisieren';

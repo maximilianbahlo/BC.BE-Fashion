@@ -123,6 +123,7 @@ page 5407573 "Webshop Change Queue"
                 ApplicationArea = All;
                 Caption = 'Send Request';
                 Tooltip = 'Send Request';
+                Image = SendElectronicDocument;
 
                 trigger OnAction()
                 var
@@ -142,6 +143,7 @@ page 5407573 "Webshop Change Queue"
                 ApplicationArea = All;
                 Caption = 'Send marked Requests';
                 Tooltip = 'Send marked Requests';
+                Image = SendElectronicDocument;
 
                 trigger OnAction()
                 var
@@ -169,6 +171,7 @@ page 5407573 "Webshop Change Queue"
                 ApplicationArea = All;
                 Caption = 'Alle Senden';
                 Tooltip = 'Alle Senden';
+                Image = SendElectronicDocument;
 
                 trigger OnAction()
                 var
@@ -182,6 +185,7 @@ page 5407573 "Webshop Change Queue"
                 ApplicationArea = All;
                 Caption = 'Ignore Request';
                 Tooltip = 'Ignore Request';
+                Image = CancelledEntries;
 
                 trigger OnAction()
                 var

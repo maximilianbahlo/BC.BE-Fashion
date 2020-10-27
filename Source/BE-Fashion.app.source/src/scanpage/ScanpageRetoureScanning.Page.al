@@ -258,6 +258,7 @@ page 5407510 "Scanpage Retoure Scanning"
                     Tooltip = 'Choose Package manually';
                     Image = CopyItem;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 
@@ -350,6 +351,7 @@ page 5407510 "Scanpage Retoure Scanning"
                     Tooltip = '&Details';
                     Image = Statistics;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
                     ShortCutKey = 'F6';

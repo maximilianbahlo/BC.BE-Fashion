@@ -242,6 +242,7 @@ page 5407779 "IN SLSRPT Archive List"
                 Tooltip = 'Open Sales Invoice Documents';
                 Image = OpenJournal;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

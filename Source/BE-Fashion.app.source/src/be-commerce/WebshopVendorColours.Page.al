@@ -79,6 +79,7 @@ page 5407576 "Webshop Vendor Colours"
                     Tooltip = 'Translations';
                     Image = Translations;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

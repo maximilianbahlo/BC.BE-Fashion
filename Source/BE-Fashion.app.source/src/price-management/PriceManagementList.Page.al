@@ -85,6 +85,7 @@ page 5079251 "Price Management List"
                     Tooltip = 'Detail Lines';
                     Image = AllLines;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Price Management Detail Lines";
                     RunPageLink = "Document No." = FIELD("No.");

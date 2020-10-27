@@ -52,6 +52,7 @@ page 5138693 "Admeasurement Scale Text"
                 Tooltip = 'Edit &Text';
                 Image = EditLines;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+E';

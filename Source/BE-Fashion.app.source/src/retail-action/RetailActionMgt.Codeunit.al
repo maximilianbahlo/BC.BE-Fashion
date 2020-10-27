@@ -302,15 +302,15 @@ codeunit 5407719 "Retail Action Mgt."
     [Scope('OnPrem')]
     procedure GetRetailActionFromItem(ItemNo_P: Code[20]; Colour_P: Code[10]; Date_P: Date; var CampaignNo_P: Code[20]; var CampaignText_P: Text): Boolean
     var
-        Campaign_LTT: Record Campaign temporary;
+        TempCampaign_LTT: Record Campaign temporary;
         Campaign_LT: Record Campaign;
         RetailActionAssigned_LT: Record "Retail Action Assigned";
     begin
         CampaignNo_P := '';
         CampaignText_P := '';
 
-        Campaign_LTT.Reset();
-        Campaign_LTT.DeleteAll();
+        TempCampaign_LTT.Reset();
+        TempCampaign_LTT.DeleteAll();
 
         RetailActionAssigned_LT.Reset();
         RetailActionAssigned_LT.SetCurrentKey("Item No.", "Campaign Starting Date");
@@ -321,31 +321,31 @@ codeunit 5407719 "Retail Action Mgt."
         RetailActionAssigned_LT.SetRange(Canceled, false);
         if RetailActionAssigned_LT.FindSet(false, false) then begin
             repeat
-                if not Campaign_LTT.Get(RetailActionAssigned_LT.Action) and Campaign_LT.Get(RetailActionAssigned_LT.Action) then begin
-                    Campaign_LTT.Init();
-                    Campaign_LTT.TransferFields(Campaign_LT);
+                if not TempCampaign_LTT.Get(RetailActionAssigned_LT.Action) and Campaign_LT.Get(RetailActionAssigned_LT.Action) then begin
+                    TempCampaign_LTT.Init();
+                    TempCampaign_LTT.TransferFields(Campaign_LT);
 
-                    if Campaign_LTT.Description = '' then
-                        Campaign_LTT.Description := Format(Campaign_LTT."Action Type");
+                    if TempCampaign_LTT.Description = '' then
+                        TempCampaign_LTT.Description := Format(TempCampaign_LTT."Action Type");
 
-                    Campaign_LTT.Insert();
+                    TempCampaign_LTT.Insert();
                 end;
             until RetailActionAssigned_LT.Next() = 0;
 
-            Campaign_LTT.Reset();
-            if Campaign_LTT.FindSet(false, false) then
+            TempCampaign_LTT.Reset();
+            if TempCampaign_LTT.FindSet(false, false) then
                 repeat
                     if CampaignText_P = '' then
-                        CampaignText_P := Campaign_LTT.Description
+                        CampaignText_P := TempCampaign_LTT.Description
                     else
-                        CampaignText_P := CampaignText_P + ' / ' + Campaign_LTT.Description;
-                until Campaign_LTT.Next() = 0;
+                        CampaignText_P := CampaignText_P + ' / ' + TempCampaign_LTT.Description;
+                until TempCampaign_LTT.Next() = 0;
 
-            if Campaign_LTT.Find('-') and (Campaign_LTT.Next() = 0) then
-                CampaignNo_P := Campaign_LTT."No.";
+            if TempCampaign_LTT.Find('-') and (TempCampaign_LTT.Next() = 0) then
+                CampaignNo_P := TempCampaign_LTT."No.";
         end;
 
-        exit(not Campaign_LTT.IsEmpty());
+        exit(not TempCampaign_LTT.IsEmpty());
     end;
 
     [Scope('OnPrem')]

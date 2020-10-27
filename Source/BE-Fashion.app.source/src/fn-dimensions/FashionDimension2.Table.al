@@ -6,7 +6,7 @@ table 5079358 "Fashion Dimension 2"
 
     fields
     {
-        field(1; "Code"; Code[10])
+        field(1; "Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Code';

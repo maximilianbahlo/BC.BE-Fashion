@@ -1256,7 +1256,7 @@ codeunit 5079464 "IN PRICAT Mgt."
     procedure ProcessINPricatLineForItem(var INPRICATLine_PT: Record "IN PRICAT Line")
     var
         Item_LT: Record Item;
-        PurchaseLineTemp_LT: Record "Purchase Line" temporary;
+        TempPurchaseLine_LTT: Record "Purchase Line" temporary;
         ItemCategory_LT: Record "Item Category";
         GLSetup_LT: Record "General Ledger Setup";
         CurrExchangeRate_LT: Record "Currency Exchange Rate";
@@ -1291,16 +1291,16 @@ codeunit 5079464 "IN PRICAT Mgt."
                     Error(MultipleItemsErr, INPRICATLine_PT.FieldCaption("Vendor No."), INPRICATLine_PT."Vendor No.",
                       INPRICATLine_PT.FieldCaption("Vendor Item No."), INPRICATLine_PT."Vendor Item No.")
                 else begin
-                    PurchaseLineTemp_LT.Init();
-                    PurchaseLineTemp_LT.Type := PurchaseLineTemp_LT.Type::Item;
-                    PurchaseLineTemp_LT."Document Type" := PurchaseLineTemp_LT."Document Type"::Order;
+                    TempPurchaseLine_LTT.Init();
+                    TempPurchaseLine_LTT.Type := TempPurchaseLine_LTT.Type::Item;
+                    TempPurchaseLine_LTT."Document Type" := TempPurchaseLine_LTT."Document Type"::Order;
 
-                    PurchaseLineTemp_LT."Vendor Item No." := INPRICATLine_PT."Vendor Item No.";
-                    PurchaseLineTemp_LT.Description := CopyStr(INPRICATLine_PT."Vendor Item Description", 1, 50);
-                    PurchaseLineTemp_LT."Buy-from Vendor No." := INPRICATLine_PT."Vendor No.";
+                    TempPurchaseLine_LTT."Vendor Item No." := INPRICATLine_PT."Vendor Item No.";
+                    TempPurchaseLine_LTT.Description := CopyStr(INPRICATLine_PT."Vendor Item Description", 1, 50);
+                    TempPurchaseLine_LTT."Buy-from Vendor No." := INPRICATLine_PT."Vendor No.";
 
-                    PurchaseLineTemp_LT.Season := INPRICATLine_PT.Season;
-                    PurchaseLineTemp_LT."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
+                    TempPurchaseLine_LTT.Season := INPRICATLine_PT.Season;
+                    TempPurchaseLine_LTT."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
 
                     CodeBuffer_L := EDIMgt_LC.GetCurrency(INPRICATLine_PT."Currency Code (Purch.)");
                     if CodeBuffer_L = '' then
@@ -1308,36 +1308,36 @@ codeunit 5079464 "IN PRICAT Mgt."
 
                     GLSetup_LT.Get();
                     if CodeBuffer_L <> GLSetup_LT."LCY Code" then
-                        PurchaseLineTemp_LT."Unit Cost (LCY)" := CurrExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(), CodeBuffer_L,
+                        TempPurchaseLine_LTT."Unit Cost (LCY)" := CurrExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(), CodeBuffer_L,
                           INPRICATLine_PT."Catalog Price Purchase (int.)", CurrExchangeRate_LT.ExchangeRate(WorkDate(), CodeBuffer_L))
                     else
-                        PurchaseLineTemp_LT."Unit Cost (LCY)" := INPRICATLine_PT."Catalog Price Purchase (int.)";
+                        TempPurchaseLine_LTT."Unit Cost (LCY)" := INPRICATLine_PT."Catalog Price Purchase (int.)";
 
-                    PurchaseLineTemp_LT."Gross Sales Price (LCY)" := INPRICATLine_PT."Suggested Retail Price (int.)";
-                    PurchaseLineTemp_LT."Label Price (LCY)" := INPRICATLine_PT."Suggested Retail Price (int.)";
+                    TempPurchaseLine_LTT."Gross Sales Price (LCY)" := INPRICATLine_PT."Suggested Retail Price (int.)";
+                    TempPurchaseLine_LTT."Label Price (LCY)" := INPRICATLine_PT."Suggested Retail Price (int.)";
 
                     ItemCategory_LT.Get(INPRICATLine_PT."Item Category (internal)");
-                    PurchaseLineTemp_LT."Ident Numbers Type" := ItemCategory_LT."Def. Ident No. Type";
-                    PurchaseLineTemp_LT."Item Category Code" := INPRICATLine_PT."Item Category (internal)";
-                    PurchaseLineTemp_LT.Brand := INPRICATLine_PT."Brand (internal)";
-                    PurchaseLineTemp_LT.Division := ItemCategory_LT.Division;
-                    PurchaseLineTemp_LT."Main Waregroup" := ItemCategory_LT."Main Waregroup";
+                    TempPurchaseLine_LTT."Ident Numbers Type" := ItemCategory_LT."Def. Ident No. Type";
+                    TempPurchaseLine_LTT."Item Category Code" := INPRICATLine_PT."Item Category (internal)";
+                    TempPurchaseLine_LTT.Brand := INPRICATLine_PT."Brand (internal)";
+                    TempPurchaseLine_LTT.Division := ItemCategory_LT.Division;
+                    TempPurchaseLine_LTT."Main Waregroup" := ItemCategory_LT."Main Waregroup";
                     //PurchaseLineTemp_LT."Product Group Code" := INPRICATLine_PT."Product Group Code (internal)";  // beterna CLI 09.12.2018
 
-                    PurchaseLineTemp_LT."Vendor Colour Code" := INPRICATLine_PT."Vendor Colour (int.)";
-                    PurchaseLineTemp_LT."Vendor Colour Description" := INPRICATLine_PT."Colour Description (int.)";
+                    TempPurchaseLine_LTT."Vendor Colour Code" := INPRICATLine_PT."Vendor Colour (int.)";
+                    TempPurchaseLine_LTT."Vendor Colour Description" := INPRICATLine_PT."Colour Description (int.)";
 
-                    PurchaseLineTemp_LT.Colour := INPRICATLine_PT."Colour (internal)";
-                    PurchaseLineTemp_LT."Colour Description" := INPRICATLine_PT."Colour Description (int.)";
-                    PurchaseLineTemp_LT."Size Run" := INPRICATLine_PT."Size Run (internal)";
+                    TempPurchaseLine_LTT.Colour := INPRICATLine_PT."Colour (internal)";
+                    TempPurchaseLine_LTT."Colour Description" := INPRICATLine_PT."Colour Description (int.)";
+                    TempPurchaseLine_LTT."Size Run" := INPRICATLine_PT."Size Run (internal)";
 
                     Vendor_LT.Get(INPRICATLine_PT."Vendor No.");
-                    PurchaseLineTemp_LT."Retail Consigment Type" := Vendor_LT."Retail Consigment Type";
+                    TempPurchaseLine_LTT."Retail Consigment Type" := Vendor_LT."Retail Consigment Type";
 
                     CreateItemsFromOrder_LC.SetCalledFromEDI(true);
-                    CreateItemsFromOrder_LC.CreateItemFromOrderLine(PurchaseLineTemp_LT);
+                    CreateItemsFromOrder_LC.CreateItemFromOrderLine(TempPurchaseLine_LTT);
 
-                    Item_LT.Get(PurchaseLineTemp_LT."No.");
+                    Item_LT.Get(TempPurchaseLine_LTT."No.");
                     Item_LT."Created from IN PRICAT" := true;
                     Item_LT."Creation Date" := WorkDate();
 

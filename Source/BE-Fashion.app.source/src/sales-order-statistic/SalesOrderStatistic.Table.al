@@ -421,7 +421,7 @@ table 5079411 "Sales Order Statistic"
     procedure OpenSalesOrderStatistik(DocumentNoFilter_P: Text; SelltoCustomerNoFilter_P: Text; LocationCodeFilter_P: Text; OrderTypeFilter_P: Text; StatusFilter_P: Text; OrderSeasonFilter_P: Text; ShipmentDateFilter_P: Text; ItemNoFilter_P: Text; ItemNo2Filter_P: Text; BrandFilter_P: Text; ColourFilter_P: Text; SizeRunFilter_P: Text; AgentFilter_P: Text; LatestWhsShipmentDateFilter_P: Text; CancelReasonFilter_P: Text)
     var
         SalesOrderStatistic_LT: Record "Sales Order Statistic";
-        SalesOrderStatistic_LTT: Record "Sales Order Statistic" temporary;
+        TempSalesOrderStatistic_LTT: Record "Sales Order Statistic" temporary;
         SalesOrderStatistic_LP: Page "Sales Order Statistic";
     begin
         SalesOrderStatistic_LT.Reset();
@@ -442,12 +442,12 @@ table 5079411 "Sales Order Statistic"
         SalesOrderStatistic_LT.SetFilter("Cancel Reason Filter", CancelReasonFilter_P);
 
         // Temp. Rec erzeugen....
-        SalesOrderStatistic_LTT.DeleteAll();
-        SalesOrderStatistic_LTT.CreateLinesWithQuery(SalesOrderStatistic_LT, SalesOrderStatistic_LTT);
+        TempSalesOrderStatistic_LTT.DeleteAll();
+        TempSalesOrderStatistic_LTT.CreateLinesWithQuery(SalesOrderStatistic_LT, TempSalesOrderStatistic_LTT);
 
         // Temp. Rec anzeigen....
         Clear(SalesOrderStatistic_LP);
-        SalesOrderStatistic_LP.CopyTempRec(SalesOrderStatistic_LTT);
+        SalesOrderStatistic_LP.CopyTempRec(TempSalesOrderStatistic_LTT);
         SalesOrderStatistic_LP.RunModal();
     end;
 

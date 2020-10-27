@@ -203,7 +203,14 @@ codeunit 5138701 "Whse. Shpt. Line Functions"
         WhseShipmentCreatePick: Report "Whse.-Shipment - Create Pick";
     begin
         // Call report with additional commit
+
+        // [pmde]
+        // AM WA gibt es die Funktion KommBeleg erstellen
+        // Darf nur ausgeführt werden, wenn der WA auf EInzelauftrag steht, wenn nicht, dann führt MDE die Aufträge zusammen!
+        WarehouseShipmentHeader.TestField("Picking Type", WarehouseShipmentHeader."Picking Type"::"Single Order");
+
         IsHandled := true;
+        WhseShipmentCreatePick.Initialize('', Enum::"Whse. Activity Sorting Method"::"Bin Ranking", false, false, false);
         WhseShipmentCreatePick.SetWhseShipmentLine(WarehouseShipmentLine, WarehouseShipmentHeader);
         WhseShipmentCreatePick.SetHideValidationDialog(HideValidationDialog);
         WhseShipmentCreatePick.UseRequestPage(not HideValidationDialog);

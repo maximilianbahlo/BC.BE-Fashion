@@ -50,7 +50,7 @@ pageextension 5407899 "Sales Invoice Subform Ext" extends "Sales Invoice Subform
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 Tooltip = 'Commission Lines';
-                Description = 'FN';
+                Image = LineDiscount;
                 RunObject = Page "Document Commission Lines";
                 RunPageLink = Type = CONST(Sale),
                                       "Document Type" = FIELD("Document Type"),

@@ -60,6 +60,7 @@ page 5138706 "Property Text Header"
                     Tooltip = '&Lines';
                     Image = GetLines;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Property Text Line";

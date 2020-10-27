@@ -557,6 +557,7 @@ page 5407751 "EDI Partner Card"
                 Tooltip = 'Kopiere von EDI Partner';
                 Image = Copy;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 
@@ -580,6 +581,7 @@ page 5407751 "EDI Partner Card"
                     Tooltip = 'Order Types';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category4;
                     PromotedIsBig = true;
                     RunObject = Page "EDI Partner Order Type";
@@ -596,6 +598,7 @@ page 5407751 "EDI Partner Card"
                     Tooltip = 'Item Hierarchy Conversion';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category6;
                     RunObject = Page "EDI Partner ItemHirarchy Convs";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
@@ -607,6 +610,7 @@ page 5407751 "EDI Partner Card"
                     Tooltip = 'Product Group';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category6;
                     RunObject = Page "EDI Partner Product Grp Convs";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
@@ -618,6 +622,7 @@ page 5407751 "EDI Partner Card"
                     Tooltip = 'Season';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category6;
                     RunObject = Page "EDI Partner Season Conversions";
                     RunPageLink = "EDI Partner Code" = FIELD(Code);
@@ -633,6 +638,7 @@ page 5407751 "EDI Partner Card"
                     Tooltip = 'Auftragsarten (IN ORDERS)';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category5;
                     PromotedIsBig = true;
                     RunObject = Page "EDI Partner IN ORDERS Types";
@@ -645,6 +651,7 @@ page 5407751 "EDI Partner Card"
                     Tooltip = 'Dokumentenarten (IN INVRPT)';
                     Image = Category;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category5;
                     PromotedIsBig = true;
                     RunObject = Page "EDI Partner INVRPT Doc. Types";

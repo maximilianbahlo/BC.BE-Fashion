@@ -1,0 +1,939 @@
+/// <summary>
+/// 
+/// Modules: [scancheck] [pmde]
+/// </summary>
+page 5407685 "Scan Check Brick"
+{
+    Caption = 'Scan Document Check';
+    DeleteAllowed = false;
+    InsertAllowed = false;
+    PageType = List;
+    SourceTable = "Scan Check Line";
+
+    layout
+    {
+        area(content)
+        {
+            group(Item)
+            {
+                Caption = 'Item';
+                field(NewItemInput_G; NewItemInput_G)
+                {
+                    Tooltip = 'Specifies the add item field.';
+                    ApplicationArea = All;
+                    Caption = 'Add Item';
+                    Visible = NewItemVisible_G;
+
+                    trigger OnValidate()
+                    begin
+                        // IF NewItemInput_G <> '' THEN BEGIN
+                        //  ScanCheckMgt_GC.AddNewItem(ScanCheckHeader_GT,NewItemInput_G);
+                        //  NewItemInput_G := '';
+                        // END;
+                    end;
+                }
+                field(Scan_G; Scan_G)
+                {
+                    Tooltip = 'Specifies the value of the scan field.';
+                    ApplicationArea = All;
+                    CaptionClass = BarcodeScanCap_G;
+
+                    trigger OnValidate()
+                    var
+                        ScanCheckLine_LT: Record "Scan Check Line";
+                        Barcode_L: Code[20];
+                        ScanCheckMgt_LC: Codeunit "Scan Check Mgt.";
+                        Line_L: Integer;
+                    begin
+                        Barcode_L := Scan_G;
+
+                        Clear(ScanCheckMgt_LC);
+                        Line_L := ScanCheckMgt_LC.ControlScan(Barcode_L, Cancel_G, Qty_G, ScanCheckHeader_GT);
+                        if LineView_G = LineView_G::SKU then begin
+                            if ScanCheckLine_LT.Get("Document No.", Line_L) then
+                                Rec := ScanCheckLine_LT;
+                            /*
+                            SETRANGE("Line No.",Line_L);
+                            IF FINDLAST THEN;
+                            SETRANGE("Line No.");
+                            */
+                        end;
+
+                        Clear(Scan_G);
+                        Cancel_G := false;
+                        CurrPage.Update(false);
+                        CurrPage.Xpansion.Focus(BarcodeScanCap_G);
+
+                    end;
+                }
+                field(Cancel_G; Cancel_G)
+                {
+                    Tooltip = 'Specifies the value of the cancel field.';
+                    ApplicationArea = All;
+                    Caption = 'Cancel';
+                }
+                field("ScanCheckHeader_GT.""Add new Lines allowed"""; ScanCheckHeader_GT."Add new Lines allowed")
+                {
+                    Tooltip = 'Specifies if adding of new lines is allowed.';
+                    ApplicationArea = All;
+                    QuickEntry = false;
+                    Visible = AddNewLineVis_G;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.SaveRecord;
+                    end;
+                }
+            }
+            group(Allgemein)
+            {
+                Editable = false;
+                group(Control50034)
+                {
+                    ShowCaption = false;
+                    field("ScanCheckHeader_GT.""Document No."""; ScanCheckHeader_GT."Document No.")
+                    {
+                        Tooltip = 'Specifies the the scan check header document no.';
+                        ApplicationArea = All;
+                        Caption = 'Scan-Dokumentnr.';
+                        Visible = false;
+                    }
+                    field(SourceTable_G; SourceTable_G)
+                    {
+                        Tooltip = 'Specifies the value of the source table field.';
+                        ApplicationArea = All;
+                        Caption = 'Source Document';
+                        Importance = Promoted;
+                    }
+                    field("ScanCheckHeader_GT.""Source No."""; ScanCheckHeader_GT."Source No.")
+                    {
+                        Tooltip = 'Specifies the the scan check header source no.';
+                        ApplicationArea = All;
+                        Caption = 'Belegnr.';
+                        Importance = Promoted;
+                    }
+                    field("InfoField_G[1]"; InfoField_G[1])
+                    {
+                        Tooltip = 'Specifies the value of the information field.';
+                        ApplicationArea = All;
+                        CaptionClass = InfoCaption_G[1];
+                        Importance = Promoted;
+                        Visible = InfoField1Vis_G;
+                    }
+                    field("InfoField_G[2]"; InfoField_G[2])
+                    {
+                        Tooltip = 'Specifies the value of the information field.';
+                        ApplicationArea = All;
+                        CaptionClass = InfoCaption_G[2];
+                        Importance = Promoted;
+                        Visible = InfoField2Vis_G;
+                    }
+                    field("InfoField_G[3]"; InfoField_G[3])
+                    {
+                        Tooltip = 'Specifies the value of the information field.';
+                        ApplicationArea = All;
+                        CaptionClass = InfoCaption_G[3];
+                        Importance = Promoted;
+                        Visible = InfoField3Vis_G;
+                    }
+                    field("InfoField_G[4]"; InfoField_G[4])
+                    {
+                        Tooltip = 'Specifies the value of the information field.';
+                        ApplicationArea = All;
+                        CaptionClass = InfoCaption_G[4];
+                        Importance = Promoted;
+                        Visible = InfoField4Vis_G;
+                    }
+                }
+                group(Status)
+                {
+                    Caption = 'Status';
+                    field("ScanCheckHeader_GT.""Scan Finished"""; ScanCheckHeader_GT."Scan Finished")
+                    {
+                        Tooltip = 'Specifies the value of the Scan Finished field.';
+                        ApplicationArea = All;
+                        Caption = 'Scan Finished';
+                        Editable = false;
+                    }
+                    field("ScanCheckHeader_GT.""Approval needed"""; ScanCheckHeader_GT."Approval needed")
+                    {
+                        Tooltip = 'Specifies the value of the Approval needed field.';
+                        ApplicationArea = All;
+                        Caption = 'Approval needed';
+                        Editable = false;
+                    }
+                    field("ScanCheckHeader_GT.""Document is approved"""; ScanCheckHeader_GT."Document is approved")
+                    {
+                        Tooltip = 'Specifies the value of the Document is approved field.';
+                        ApplicationArea = All;
+                        Caption = 'Document is approved';
+                        Editable = false;
+                    }
+                    field("ScanCheckHeader_GT.""Document Posted"""; ScanCheckHeader_GT."Document Posted")
+                    {
+                        Tooltip = 'Specifies the value of the Document Posted field.';
+                        ApplicationArea = All;
+                        Caption = 'Document Posted';
+                        Editable = false;
+                    }
+                }
+                group(Control50023)
+                {
+                    ShowCaption = false;
+                    field("ScanCheckHeader_GT.""Creation Date"""; ScanCheckHeader_GT."Creation Date")
+                    {
+                        Tooltip = 'Specifies the value of the Creation Date field.';
+                        ApplicationArea = All;
+                        Caption = 'Erstellt am';
+                    }
+                    field("ScanCheckHeader_GT.""No. of Difference Lines"""; ScanCheckHeader_GT."No. of Difference Lines")
+                    {
+                        Tooltip = 'Specifies the value of the No. of Difference Lines field.';
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        Caption = 'Anzahl Zeilen mit Abweichung';
+                    }
+                    field("ScanCheckHeader_GT.""Qty. Recorded"""; ScanCheckHeader_GT."Qty. Recorded")
+                    {
+                        Tooltip = 'Specifies the value of the Qty. Recorded field.';
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        Caption = 'Gescannte Menge';
+                        Importance = Promoted;
+                    }
+                    field("ScanCheckHeader_GT.""Qty. Expected"""; ScanCheckHeader_GT."Qty. Expected")
+                    {
+                        Tooltip = 'Specifies the value of the Qty. Expected field.';
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        Caption = 'Erwartete Menge';
+                        Importance = Promoted;
+                    }
+                    field("ScanCheckHeader_GT.""Qty. Difference"""; ScanCheckHeader_GT."Qty. Difference")
+                    {
+                        Tooltip = 'Specifies the value of the Qty. Difference field.';
+                        ApplicationArea = All;
+                        BlankZero = true;
+                        Caption = 'Differenzmenge';
+                    }
+                    usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+                    {
+
+                        trigger ControlAddInReady()
+                        begin
+                            CurrPage.Xpansion.Focus(BarcodeScanCap_G);
+                        end;
+
+                        trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
+                        begin
+                        end;
+
+                        trigger CloseRequested()
+                        begin
+                        end;
+                    }
+                }
+            }
+            repeater(Group)
+            {
+                field("Item No."; "Item No.")
+                {
+                    Tooltip = 'Specifies the value of the Item No. field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                }
+                field("Item Description"; "Item Description")
+                {
+                    Tooltip = 'Specifies the value of the Item Description field.';
+                    ApplicationArea = All;
+                    StyleExpr = StyleItemDescField_G;
+                }
+                field("Variant Code"; "Variant Code")
+                {
+                    Tooltip = 'Specifies the value of the Variant Code field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                    Visible = false;
+                }
+                field(Colour; Colour)
+                {
+                    Tooltip = 'Specifies the value of the Colour field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                }
+                field("Size Run"; "Size Run")
+                {
+                    Tooltip = 'Specifies the value of the Size Run field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                }
+                field(Size; Size)
+                {
+                    Tooltip = 'Specifies the value of the Size field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                }
+                field("Qty. Recorded"; "Qty. Recorded")
+                {
+                    Tooltip = 'Specifies the value of the Qty. Recorded field.';
+                    ApplicationArea = All;
+                    Editable = QtyRecEditable_G;
+                    StyleExpr = StyleQtyField_G;
+                }
+                field("Qty. Expected"; "Qty. Expected")
+                {
+                    Tooltip = 'Specifies the value of the Qty. Expected field.';
+                    ApplicationArea = All;
+                    BlankZero = true;
+                    Editable = false;
+                    StyleExpr = StyleQtyField_G;
+                    Visible = ShowExp_G;
+                }
+                field("Qty. Difference"; "Qty. Difference")
+                {
+                    Tooltip = 'Specifies the value of the Qty. Difference field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleQtyField_G;
+                    Visible = ShowExp_G;
+                }
+                field("Has Difference"; "Has Difference")
+                {
+                    Tooltip = 'Specifies the value of the Has Difference field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleQtyField_G;
+                    Visible = ShowExp_G;
+                }
+                field("Serial No."; "Serial No.")
+                {
+                    Tooltip = 'Specifies the value of the Serial No. field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                    Visible = false;
+                }
+                field("Lot No."; "Lot No.")
+                {
+                    Tooltip = 'Specifies the value of the Lot No. field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                    Visible = false;
+                }
+                field("EAN-Code"; "EAN-Code")
+                {
+                    Tooltip = 'Specifies the value of the EAN-Code field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                }
+                field(Comment; Comment)
+                {
+                    Tooltip = 'Specifies the value of the Comment field.';
+                    ApplicationArea = All;
+                    StyleExpr = StyleNormalField_G;
+                    Visible = false;
+                }
+                field("Line Type"; "Line Type")
+                {
+                    Tooltip = 'Specifies the value of the Line Type field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                }
+                field("Location Code"; "Location Code")
+                {
+                    Tooltip = 'Specifies the value of the Location Code field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                    Visible = false;
+                }
+                field("New Location Code"; "New Location Code")
+                {
+                    Tooltip = 'Specifies the value of the New Location Code field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                    Visible = false;
+                }
+                field(Picture; Picture)
+                {
+                    Tooltip = 'Specifies the value of the Picture field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field("Variant Text"; "Variant Text")
+                {
+                    Tooltip = 'Specifies the value of the Variant Text field.';
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action(FilterItem)
+            {
+                ApplicationArea = All;
+                Caption = 'Artikelsummen';
+                Tooltip = 'Artikelsummen';
+                Image = FilterLines;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Visible = SumItem_G;
+
+                trigger OnAction()
+                begin
+                    FilterLines(1, true);
+                end;
+            }
+            action(FilterColour)
+            {
+                ApplicationArea = All;
+                Caption = 'Farbsummen';
+                Tooltip = 'Farbsummen';
+                Image = FilterLines;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Visible = SumColour_G;
+
+                trigger OnAction()
+                begin
+                    FilterLines(2, true);
+                end;
+            }
+            action(FilterVariant)
+            {
+                ApplicationArea = All;
+                Caption = 'Variantensumme';
+                Tooltip = 'Variantensumme';
+                Image = FilterLines;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Visible = SumVariant_G;
+
+                trigger OnAction()
+                begin
+                    FilterLines(3, true);
+                end;
+            }
+            action(FilterIdent)
+            {
+                ApplicationArea = All;
+                Caption = 'SKU';
+                Tooltip = 'SKU';
+                Image = FilterLines;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Visible = ShowTree_G;
+
+                trigger OnAction()
+                begin
+                    FilterLines(4, true);
+                end;
+            }
+            action(FilterTree)
+            {
+                ApplicationArea = All;
+                Caption = 'Baumansicht';
+                Tooltip = 'Baumansicht';
+                Image = FilterLines;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Visible = ShowTree_G;
+
+                trigger OnAction()
+                begin
+                    FilterLines(0, true);
+                end;
+            }
+            action(ShowOnlyDifference)
+            {
+                ApplicationArea = All;
+                Caption = 'Show only differences';
+                Tooltip = 'Show only differences';
+                Image = FilterLines;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Visible = ShowDifferenceFct_G;
+
+                trigger OnAction()
+                begin
+                    FilterDifferences(true);
+                end;
+            }
+            action(ShowAll)
+            {
+                ApplicationArea = All;
+                Caption = 'Show all';
+                Tooltip = 'Show all';
+                Image = FilterLines;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Visible = ShowAllFct_G;
+
+                trigger OnAction()
+                begin
+                    FilterDifferences(false);
+                end;
+            }
+            action(ShowCard)
+            {
+                ApplicationArea = All;
+                Caption = 'Card';
+                Image = View;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Scope = Repeater;
+                ToolTip = 'Opens card page for selected line to edit';
+                Visible = false;
+
+                trigger OnAction()
+                begin
+                    //BEStoreManagement_GC.OpenItemPage("Item No.");
+                end;
+            }
+            action(ChooseColour)
+            {
+                ApplicationArea = All;
+                Caption = 'Choose Colour';
+                Tooltip = 'Choose Colour';
+                Image = SelectField;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Scope = Repeater;
+                Visible = false;
+
+                trigger OnAction()
+                var
+                    Colour_L: Code[10];
+                begin
+                    // Colour_L := Colour;
+                    // BEStoreManagement_GC.GetItemColour("Item No.",Colour_L);
+                    // IF Colour_L <> Colour THEN BEGIN
+                    //  VALIDATE(Colour,Colour_L);
+                    //  MODIFY;
+                    //  //CurrPage.UPDATE;
+                    // END;
+                end;
+            }
+            action(ChooseSize)
+            {
+                ApplicationArea = All;
+                Caption = 'Choose Size';
+                Tooltip = 'Choose Size';
+                Image = SelectField;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Scope = Repeater;
+                Visible = false;
+
+                trigger OnAction()
+                var
+                    Variant_L: Code[10];
+                begin
+                    Variant_L := "Variant Code";
+                    // BEStoreManagement_GC.GetItemSize("Item No.",Colour,Variant_L);
+                    // IF Variant_L <> "Variant Code" THEN BEGIN
+                    //  VALIDATE("Variant Code",Variant_L);
+                    //  MODIFY;
+                    //  //CurrPage.UPDATE;
+                    // END;
+                end;
+            }
+            action(ChooseQty)
+            {
+                ApplicationArea = All;
+                Caption = 'Choose Quantity';
+                Tooltip = 'Choose Quantity';
+                Image = SelectField;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Scope = Repeater;
+                Visible = false;
+
+                trigger OnAction()
+                var
+                    Qty_L: Decimal;
+                begin
+                    // IF BEStoreManagement_GC.GetQtyNumPad(0,Qty_L) THEN BEGIN
+                    //  VALIDATE("Qty. Recorded",Qty_L);
+                    //  MODIFY;
+                    // END;
+                end;
+            }
+            action(CompleteConfirm)
+            {
+                ApplicationArea = All;
+                Caption = 'Komplett bestätigen';
+                Tooltip = 'Komplett bestätigen';
+                Image = Confirm;
+                InFooterBar = true;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                Visible = ShowCompleteConfirmation_G;
+
+                trigger OnAction()
+                var
+                    ScanCheckMgt_LC: Codeunit "Scan Check Mgt.";
+                begin
+                    ScanCheckMgt_LC.StartCompleteConfirmation(ScanCheckHeader_GT, true);
+                    CurrPage.Update;
+                end;
+            }
+            action(FinishScan)
+            {
+                ApplicationArea = All;
+                Caption = 'Finish Scan';
+                Tooltip = 'Finish Scan';
+                Image = ReleaseDoc;
+                InFooterBar = true;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    ScanCheckMgt_LC: Codeunit "Scan Check Mgt.";
+                begin
+                    Clear(ScanCheckMgt_LC);
+                    ScanCheckMgt_LC.FinishScanCheck(ScanCheckHeader_GT, true);
+                    CurrPage.Close;
+                end;
+            }
+            action(ApproveDoc)
+            {
+                ApplicationArea = All;
+                Caption = 'Approve';
+                Tooltip = 'Approve';
+                Image = Approve;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Visible = ShowApprove_G;
+
+                trigger OnAction()
+                var
+                    ScanCheckMgt_LC: Codeunit "Scan Check Mgt.";
+                begin
+                    Clear(ScanCheckMgt_LC);
+                    ScanCheckMgt_LC.ApproveScanCheck(ScanCheckHeader_GT, true);
+                    CurrPage.Close;
+                end;
+            }
+            action(PostDoc)
+            {
+                ApplicationArea = All;
+                Caption = 'Post Document';
+                Tooltip = 'Post Document';
+                Image = Post;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Visible = ShowPost_G;
+
+                trigger OnAction()
+                var
+                    ScanCheckMgt_LC: Codeunit "Scan Check Mgt.";
+                begin
+                    Clear(ScanCheckMgt_LC);
+                    ScanCheckMgt_LC.PostScanCheck(ScanCheckHeader_GT, true);
+                    CurrPage.Close;
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        QtyRecVisible_G := QtyRecEditable_G and ("Line Type" = "Line Type"::SKU);
+        SetStatus;
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        GetStyle;
+        ScanCheckHeader_GT.CalcFields("No. of Difference Lines", "Qty. Difference", "Qty. Expected", "Qty. Recorded");
+    end;
+
+    trigger OnClosePage()
+    begin
+        //ScanCheckHeader_GT.MODIFY;
+    end;
+
+    trigger OnOpenPage()
+    begin
+        Qty_G := 1;
+        SetGlobals(ScanCheckHeader_GT);
+    end;
+
+    var
+        ScanCheckHeader_GT: Record "Scan Check Header";
+        ScanCheckMgt_GC: Codeunit "Scan Check Mgt.";
+        SumItem_G: Boolean;
+        SumColour_G: Boolean;
+        SumVariant_G: Boolean;
+        ShowTree_G: Boolean;
+        StyleQtyField_G: Text;
+        StyleNormalField_G: Text;
+        StyleItemDescField_G: Text;
+        LineView_G: Option Tree,Item,Colour,Variant,SKU;
+        ShowDifferenceFct_G: Boolean;
+        ShowAllFct_G: Boolean;
+        Scan_G: Code[35];
+        Barcode_G: Code[20];
+        Cancel_G: Boolean;
+        Qty_G: Decimal;
+        xNo_G: Code[20];
+        ShowCompleteConfirmation_G: Boolean;
+        SourceTable_G: Text;
+        AddNewLineVis_G: Boolean;
+        InfoField_G: array[4] of Text;
+        InfoCaption_G: array[4] of Text;
+        InfoField1Vis_G: Boolean;
+        InfoField2Vis_G: Boolean;
+        InfoField3Vis_G: Boolean;
+        InfoField4Vis_G: Boolean;
+        ShowApprove_G: Boolean;
+        ShowPost_G: Boolean;
+        OnlyRecQty_G: Boolean;
+        SelectVariantAllowed_G: Boolean;
+        QtyRecEditable_G: Boolean;
+        QtyRecVisible_G: Boolean;
+        NewItemInput_G: Text;
+        NewItemVisible_G: Boolean;
+        ShowExp_G: Boolean;
+        BarcodeScanCap_G: Label 'Scan Barcode';
+
+    local procedure FilterLines(LineType_P: Option Tree,Item,Colour,Variant,SKU; Update_P: Boolean)
+    begin
+        FilterGroup(2);
+        case LineType_P of
+            LineType_P::Tree:
+                SetRange("Line Type");
+            LineType_P::Item:
+                SetRange("Line Type", "Line Type"::Item);
+            LineType_P::Colour:
+                SetRange("Line Type", "Line Type"::Colour);
+            LineType_P::Variant:
+                SetRange("Line Type", "Line Type"::Variant);
+            LineType_P::SKU:
+                SetRange("Line Type", "Line Type"::SKU);
+        end;
+        FilterGroup(0);
+        LineView_G := LineType_P;
+        if Update_P then
+            CurrPage.Update;
+    end;
+
+    local procedure FilterDifferences(FilterDifference_P: Boolean)
+    begin
+        FilterGroup(2);
+        if FilterDifference_P then
+            SetRange("Has Difference", true)
+        else
+            SetRange("Has Difference");
+        FilterGroup(0);
+        ShowDifferenceFct_G := not FilterDifference_P and not OnlyRecQty_G;
+        ShowAllFct_G := FilterDifference_P and not OnlyRecQty_G;
+        CurrPage.Update;
+    end;
+
+    local procedure SetVisibility(SourceType_P: Integer)
+    var
+        ScanCheckSourceTable_LT: Record "Scan Check Source Table";
+    begin
+        SumItem_G := false;
+        SumColour_G := false;
+        SumVariant_G := false;
+        if ScanCheckSourceTable_LT.Get(SourceType_P) then begin
+            SumItem_G := ScanCheckSourceTable_LT."Scan Check Sum Item";
+            SumColour_G := ScanCheckSourceTable_LT."Scan Check Sum Item Colour";
+            SumVariant_G := ScanCheckSourceTable_LT."Scan Check Sum Item Variant";
+        end;
+        ShowTree_G := SumItem_G or SumColour_G or SumVariant_G;
+    end;
+
+
+    procedure UpdateSubFilter(SourceType_P: Integer)
+    var
+        ScanCheckHeader_LT: Record "Scan Check Header";
+        ScanCheckSourceTable_LT: Record "Scan Check Source Table";
+    begin
+        if ScanCheckSourceTable_LT.Get(SourceType_P) then
+            FilterLines(ScanCheckSourceTable_LT."Default View", false);
+
+        SetVisibility(SourceType_P);
+        ShowDifferenceFct_G := not OnlyRecQty_G;
+        ShowAllFct_G := false;
+        CurrPage.Update;
+    end;
+
+
+    procedure UpdateSubPage()
+    begin
+        CurrPage.Update;
+    end;
+
+    local procedure GetStyle()
+    begin
+        //Mengenfelder
+        case true of
+            "Qty. Difference" > 0:
+                StyleQtyField_G := 'StrongAccent';
+            "Qty. Difference" = 0:
+                StyleQtyField_G := 'Favorable';
+            "Qty. Difference" < 0:
+                StyleQtyField_G := 'Attention'
+        end;
+
+        //Restliche Felder
+        if LineView_G <> LineView_G::Tree then
+            StyleNormalField_G := 'Standard'
+        else begin
+            case "Line Type" of
+                "Line Type"::Item:
+                    StyleNormalField_G := 'StrongAccent';
+                "Line Type"::Colour:
+                    StyleNormalField_G := 'StandardAccent';
+                "Line Type"::Variant:
+                    StyleNormalField_G := 'StandardAccent';
+                "Line Type"::SKU:
+                    StyleNormalField_G := 'Standard';
+            end;
+        end;
+
+        if ("Line Type" = "Line Type"::SKU) and ("Variant Code" = '') then
+            StyleItemDescField_G := 'Attention'
+        else
+            StyleItemDescField_G := StyleNormalField_G;
+    end;
+
+
+    procedure SetHeader(ScanCheckHeader_PT: Record "Scan Check Header")
+    begin
+        ScanCheckHeader_GT := ScanCheckHeader_PT;
+        SetGlobals(ScanCheckHeader_PT);
+        UpdateSubFilter(ScanCheckHeader_PT."Source Type");
+        CurrPage.Caption := SourceTable_G + ' ' + ScanCheckHeader_PT."Source No.";
+        FilterGroup(2);
+        SetRange("Document No.", ScanCheckHeader_GT."Document No.");
+        FilterGroup(0);
+    end;
+
+
+    procedure SetGlobals(ScanCheckHeader_PT: Record "Scan Check Header")
+    var
+        ScanCheckSourceTable_LT: Record "Scan Check Source Table";
+        ScanCheckMgt_LC: Codeunit "Scan Check Mgt.";
+        RecordRef_LRR: RecordRef;
+        FieldRef_LFR: FieldRef;
+        KeyRef_LKR: KeyRef;
+        RecFound_L: Boolean;
+    begin
+        ShowCompleteConfirmation_G := true;
+        AddNewLineVis_G := true;
+        OnlyRecQty_G := ScanCheckHeader_PT."Only Qty. Recorded avail.";
+        ShowExp_G := not OnlyRecQty_G;
+        Clear(InfoCaption_G);
+        Clear(InfoField_G);
+        InfoField1Vis_G := false;
+        InfoField2Vis_G := false;
+        InfoField3Vis_G := false;
+        InfoField4Vis_G := false;
+        if ScanCheckSourceTable_LT.Get(ScanCheckHeader_PT."Source Type") then begin
+            ShowCompleteConfirmation_G := ScanCheckSourceTable_LT."Allow complete confirmation";
+            SelectVariantAllowed_G := ScanCheckSourceTable_LT."Allow to change Variant";
+            QtyRecEditable_G := ScanCheckSourceTable_LT."Allow manual quantity input";
+            AddNewLineVis_G := ScanCheckSourceTable_LT."Allow unknown SKU" in [ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalNo, ScanCheckSourceTable_LT."Allow unknown SKU"::OptionalYes];
+            NewItemVisible_G := ScanCheckSourceTable_LT."Allow to change Variant";
+            if (ScanCheckSourceTable_LT."Info Field No. 1" <> 0) then begin
+                RecordRef_LRR.Open(ScanCheckHeader_PT."Source Type");
+                RecordRef_LRR.FindFirst;
+                KeyRef_LKR := RecordRef_LRR.KeyIndex(1);
+                case KeyRef_LKR.FieldCount of
+                    1:
+                        begin
+                            FieldRef_LFR := KeyRef_LKR.FieldIndex(1);
+                            FieldRef_LFR.SetRange(ScanCheckHeader_PT."Source No.");
+                            if RecordRef_LRR.FindFirst then
+                                RecFound_L := true;
+                        end;
+                    2:
+                        begin
+                            FieldRef_LFR := KeyRef_LKR.FieldIndex(1);
+                            FieldRef_LFR.SetRange(ScanCheckHeader_PT."Source Subtype");
+                            FieldRef_LFR := KeyRef_LKR.FieldIndex(2);
+                            FieldRef_LFR.SetRange(ScanCheckHeader_PT."Source No.");
+                            if RecordRef_LRR.FindFirst then
+                                RecFound_L := true;
+                        end;
+                end;
+                if RecFound_L then begin
+                    InfoCaption_G[1] := ScanCheckSourceTable_LT."Info Field Name 1";
+                    InfoField_G[1] := Format(RecordRef_LRR.Field(ScanCheckSourceTable_LT."Info Field No. 1"));
+                    InfoField1Vis_G := true;
+                    if ScanCheckSourceTable_LT."Info Field No. 2" <> 0 then begin
+                        InfoCaption_G[2] := ScanCheckSourceTable_LT."Info Field Name 2";
+                        InfoField_G[2] := Format(RecordRef_LRR.Field(ScanCheckSourceTable_LT."Info Field No. 2"));
+                        InfoField2Vis_G := true;
+                    end;
+                    if ScanCheckSourceTable_LT."Info Field No. 3" <> 0 then begin
+                        InfoCaption_G[3] := ScanCheckSourceTable_LT."Info Field Name 3";
+                        InfoField_G[3] := Format(RecordRef_LRR.Field(ScanCheckSourceTable_LT."Info Field No. 3"));
+                        InfoField3Vis_G := true;
+                    end;
+                    if ScanCheckSourceTable_LT."Info Field No. 4" <> 0 then begin
+                        InfoCaption_G[4] := ScanCheckSourceTable_LT."Info Field Name 4";
+                        InfoField_G[4] := Format(RecordRef_LRR.Field(ScanCheckSourceTable_LT."Info Field No. 4"));
+                        InfoField4Vis_G := true;
+                    end;
+                end;
+            end;
+        end;
+
+        SourceTable_G := ScanCheckMgt_LC.GetTableCaption(ScanCheckHeader_PT."Source Type");
+    end;
+
+    local procedure SetStatus()
+    begin
+        ShowPost_G := ScanCheckHeader_GT."Approval needed" and ScanCheckHeader_GT."Document is approved";
+        ShowApprove_G := ScanCheckHeader_GT."Approval needed";
+    end;
+}
+

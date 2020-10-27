@@ -99,6 +99,7 @@ page 5079397 "Price List Whole Sale"
                     ApplicationArea = All;
                     Caption = '&Calculation';
                     Tooltip = '&Calculation';
+                    Image = CalculateDiscount;
                     ShortCutKey = 'Shift+F7';
 
                     trigger OnAction()
@@ -119,6 +120,7 @@ page 5079397 "Price List Whole Sale"
                     ApplicationArea = All;
                     Caption = 'Create Price List';
                     Tooltip = 'Create Price List';
+                    Image = Price;
 
                     trigger OnAction()
                     begin
@@ -135,6 +137,7 @@ page 5079397 "Price List Whole Sale"
                     ApplicationArea = All;
                     Caption = '&Renumbering';
                     Tooltip = '&Renumbering';
+                    Image = SuggestNumber;
 
                     trigger OnAction()
                     begin
@@ -149,6 +152,7 @@ page 5079397 "Price List Whole Sale"
                     ApplicationArea = All;
                     Caption = 'Update Prices a.s.o.';
                     Tooltip = 'Update Prices a.s.o.';
+                    Image = PriceAdjustment;
                     ShortCutKey = 'F9';
 
                     trigger OnAction()
@@ -175,6 +179,7 @@ page 5079397 "Price List Whole Sale"
                 Tooltip = '&Print';
                 Image = Print;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 RunPageOnRec = true;
 

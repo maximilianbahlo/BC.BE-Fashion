@@ -158,6 +158,7 @@ page 5232672 "Quality Check Subpage"
                     ApplicationArea = All;
                     Caption = 'Post neg. Adjustment';
                     Tooltip = 'Post neg. Adjustment';
+                    Image = PostDocument;
 
                     trigger OnAction()
                     var
@@ -180,6 +181,7 @@ page 5232672 "Quality Check Subpage"
                     Tooltip = 'Co&mments';
                     Image = ViewComments;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Quality Check Comments";
                     RunPageLink = "No." = FIELD("Document No."),

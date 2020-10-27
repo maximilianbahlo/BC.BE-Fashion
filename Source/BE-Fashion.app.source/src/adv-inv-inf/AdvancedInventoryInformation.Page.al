@@ -546,6 +546,7 @@ page 5232691 "Advanced InventoryInformation"
                 Tooltip = 'Open Document';
                 Image = "Order";
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Category4;
                 PromotedIsBig = true;
 

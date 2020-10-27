@@ -234,6 +234,7 @@ page 5079438 "Ident Card"
                     Tooltip = 'Statistics';
                     Image = Statistics;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Ident Card Statistic";
                     RunPageLink = "No." = FIELD("No.");
@@ -251,6 +252,7 @@ page 5079438 "Ident Card"
                         Tooltip = 'Remaining Quantity';
                         Image = ItemLedger;
                         Promoted = true;
+                        PromotedOnly = true;
                         PromotedCategory = Process;
 
                         trigger OnAction()

@@ -79,6 +79,7 @@ page 5232722 "Fashion Document Source Tables"
                     Caption = 'Assigned Attachment Types';
                     Image = EditList;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ToolTip = 'Show the assigned attachment types.';

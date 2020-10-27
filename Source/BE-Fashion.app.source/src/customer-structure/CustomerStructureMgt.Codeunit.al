@@ -33,7 +33,7 @@ codeunit 5407529 "Customer Structure Mgt."
     var
         Customer_LT: Record Customer;
         Customer2_LT: Record Customer;
-        CustomerHeadEstablishBuffer_LTT: Record Customer temporary;
+        TempCustomerHeadEstablishBuffer_LTT: Record Customer temporary;
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         EntryNo_L: Integer;
         IsHandled: Boolean;
@@ -63,11 +63,11 @@ codeunit 5407529 "Customer Structure Mgt."
                 if Customer_LT."Head Establishment" <> '' then
                     // Alle Head Establ. werden in einem Buffer abgelegt.
                     // Falls zug. Head Establ. noch nicht im Buffer, dieses anlegen und Struktur erstellen.
-                    if not CustomerHeadEstablishBuffer_LTT.Get(Customer_LT."Head Establishment") then begin
+                    if not TempCustomerHeadEstablishBuffer_LTT.Get(Customer_LT."Head Establishment") then begin
                         Customer2_LT.Get(Customer_LT."Head Establishment");
-                        CustomerHeadEstablishBuffer_LTT.Init();
-                        CustomerHeadEstablishBuffer_LTT.TransferFields(Customer2_LT);
-                        CustomerHeadEstablishBuffer_LTT.Insert();
+                        TempCustomerHeadEstablishBuffer_LTT.Init();
+                        TempCustomerHeadEstablishBuffer_LTT.TransferFields(Customer2_LT);
+                        TempCustomerHeadEstablishBuffer_LTT.Insert();
                         CreateOneHeadEstablishmentStructure(CustStructBuffer_PTT, Customer2_LT, EntryNo_L);
                     end;
             until Customer_LT.Next() = 0;
@@ -249,10 +249,10 @@ codeunit 5407529 "Customer Structure Mgt."
     var
         Customer2_LT: Record Customer;
         Customer3_LT: Record Customer;
-        CustStructBuffer_LT: Record "Customer Structure Buffer" temporary;
+        TempCustStructBuffer_LTT: Record "Customer Structure Buffer" temporary;
     begin
         //erstellt einen Stammhaus-Knoten mit abgehaengten zugehoerigen Org.Einheiten und Kunden.
-        InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 0, CustStructBuffer_LT."Line Type"::"Head Establishment", Customer_PT);
+        InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 0, TempCustStructBuffer_LTT."Line Type"::"Head Establishment", Customer_PT);
         InsertShipToAdressBufferLines(CustStructBuffer_PTT, EntryNo_P, 1, Customer_PT."No.");
 
         // Bei Fall 0 keine weiteren Zeilen - bis auf weiteres auskommentiert
@@ -277,15 +277,15 @@ codeunit 5407529 "Customer Structure Mgt."
                     ApplyActivityFilterOnCustomer(Customer3_LT); //Nur Aktivität soll gefiltert werden
 
                 if Customer3_LT.FindSet() then begin
-                    InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 1, CustStructBuffer_LT."Line Type"::"Organization Unit", Customer2_LT);
+                    InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 1, TempCustStructBuffer_LTT."Line Type"::"Organization Unit", Customer2_LT);
                     InsertShipToAdressBufferLines(CustStructBuffer_PTT, EntryNo_P, 2, Customer2_LT."No.");
                     repeat
-                        InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 2, CustStructBuffer_LT."Line Type"::Customer, Customer3_LT);
+                        InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 2, TempCustStructBuffer_LTT."Line Type"::Customer, Customer3_LT);
                         InsertShipToAdressBufferLines(CustStructBuffer_PTT, EntryNo_P, 3, Customer3_LT."No.");
                     until Customer3_LT.Next() = 0;
                 end else
                     if (IsOrganizationUnitInFilter(Customer2_LT)) then begin
-                        InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 1, CustStructBuffer_LT."Line Type"::"Organization Unit", Customer2_LT);
+                        InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 1, TempCustStructBuffer_LTT."Line Type"::"Organization Unit", Customer2_LT);
                         InsertShipToAdressBufferLines(CustStructBuffer_PTT, EntryNo_P, 2, Customer2_LT."No.");
                     end;
             until Customer2_LT.Next() = 0;

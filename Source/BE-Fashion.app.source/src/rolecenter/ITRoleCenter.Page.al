@@ -106,6 +106,7 @@ page 5407550 "IT Role Center"
                     ApplicationArea = All;
                     Caption = 'SMTP Mail Setup';
                     Tooltip = 'SMTP Mail Setup';
+                    Image = MailSetup;
                     Promoted = true;
                     RunObject = Page "SMTP Mail Setup";
                 }
@@ -114,6 +115,7 @@ page 5407550 "IT Role Center"
                     ApplicationArea = All;
                     Caption = 'Report PDF Path Storages';
                     Tooltip = 'Report PDF Path Storages';
+                    Image = Report;
                     RunObject = Page "Report PDF Path Storages";
                 }
                 action("Controll Line Company Setup")

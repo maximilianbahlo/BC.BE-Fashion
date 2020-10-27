@@ -160,6 +160,7 @@ page 5232711 "Order Proposal Lines"
                 Tooltip = 'Sales Orders';
                 Image = ViewDocumentLine;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

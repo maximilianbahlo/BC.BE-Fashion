@@ -118,7 +118,7 @@ page 5407534 "Phys. Inventory Deviances"
                                 LocationFilter_G := Location_LT.Code;
                     end;
                 }
-                field("Item Category Filter"; FilterTempPhysInventoryDeviances_GTT."Item Category Filter")
+                field("Item Category Filter"; TempTempPhysInventoryDeviance_GTT."Item Category Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item Category Filter.';
@@ -130,20 +130,20 @@ page 5407534 "Phys. Inventory Deviances"
                     begin
                         ItemCategory_LT.Reset();
                         if Page.RunModal(0, ItemCategory_LT) = Action::LookupOK then
-                            if StrLen(FilterTempPhysInventoryDeviances_GTT."Item Category Filter") > 0 then
-                                FilterTempPhysInventoryDeviances_GTT."Item Category Filter" := FilterTempPhysInventoryDeviances_GTT."Item Category Filter" + '|' + ItemCategory_LT.Code
+                            if StrLen(TempTempPhysInventoryDeviance_GTT."Item Category Filter") > 0 then
+                                TempTempPhysInventoryDeviance_GTT."Item Category Filter" := TempTempPhysInventoryDeviance_GTT."Item Category Filter" + '|' + ItemCategory_LT.Code
                             else
-                                FilterTempPhysInventoryDeviances_GTT."Item Category Filter" := ItemCategory_LT.Code;
+                                TempTempPhysInventoryDeviance_GTT."Item Category Filter" := ItemCategory_LT.Code;
 
-                        SetFlowFilters(FieldNo("Item Category Filter"), FilterTempPhysInventoryDeviances_GTT."Item Category Filter");
+                        SetFlowFilters(FieldNo("Item Category Filter"), TempTempPhysInventoryDeviance_GTT."Item Category Filter");
                     end;
 
                     trigger OnValidate()
                     begin
-                        SetFlowFilters(FieldNo("Item Category Filter"), FilterTempPhysInventoryDeviances_GTT."Item Category Filter");
+                        SetFlowFilters(FieldNo("Item Category Filter"), TempTempPhysInventoryDeviance_GTT."Item Category Filter");
                     end;
                 }
-                field("Item No. Filter"; FilterTempPhysInventoryDeviances_GTT."Item No. Filter")
+                field("Item No. Filter"; TempTempPhysInventoryDeviance_GTT."Item No. Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No. Filter.';
@@ -155,20 +155,20 @@ page 5407534 "Phys. Inventory Deviances"
                     begin
                         Item_LT.Reset();
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                            if StrLen(FilterTempPhysInventoryDeviances_GTT."Item No. Filter") > 0 then
-                                FilterTempPhysInventoryDeviances_GTT."Item No. Filter" := FilterTempPhysInventoryDeviances_GTT."Item No. Filter" + '|' + Item_LT."No."
+                            if StrLen(TempTempPhysInventoryDeviance_GTT."Item No. Filter") > 0 then
+                                TempTempPhysInventoryDeviance_GTT."Item No. Filter" := TempTempPhysInventoryDeviance_GTT."Item No. Filter" + '|' + Item_LT."No."
                             else
-                                FilterTempPhysInventoryDeviances_GTT."Item No. Filter" := Item_LT."No.";
+                                TempTempPhysInventoryDeviance_GTT."Item No. Filter" := Item_LT."No.";
 
-                        SetFlowFilters(FieldNo("Item No. Filter"), FilterTempPhysInventoryDeviances_GTT."Item No. Filter");
+                        SetFlowFilters(FieldNo("Item No. Filter"), TempTempPhysInventoryDeviance_GTT."Item No. Filter");
                     end;
 
                     trigger OnValidate()
                     begin
-                        SetFlowFilters(FieldNo("Item No. Filter"), FilterTempPhysInventoryDeviances_GTT."Item No. Filter");
+                        SetFlowFilters(FieldNo("Item No. Filter"), TempTempPhysInventoryDeviance_GTT."Item No. Filter");
                     end;
                 }
-                field("Item No.2 Filter"; FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter")
+                field("Item No.2 Filter"; TempTempPhysInventoryDeviance_GTT."Item No.2 Filter")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Item No.2 Filter.';
@@ -180,17 +180,17 @@ page 5407534 "Phys. Inventory Deviances"
                     begin
                         Item_LT.Reset();
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
-                            if StrLen(FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter") > 0 then
-                                FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter" := FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter" + '|' + Item_LT."No. 2"
+                            if StrLen(TempTempPhysInventoryDeviance_GTT."Item No.2 Filter") > 0 then
+                                TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" := TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" + '|' + Item_LT."No. 2"
                             else
-                                FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter" := Item_LT."No. 2";
+                                TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" := Item_LT."No. 2";
 
-                        SetFlowFilters(FieldNo("Item No.2 Filter"), FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter");
+                        SetFlowFilters(FieldNo("Item No.2 Filter"), TempTempPhysInventoryDeviance_GTT."Item No.2 Filter");
                     end;
 
                     trigger OnValidate()
                     begin
-                        SetFlowFilters(FieldNo("Item No.2 Filter"), FilterTempPhysInventoryDeviances_GTT."Item No.2 Filter");
+                        SetFlowFilters(FieldNo("Item No.2 Filter"), TempTempPhysInventoryDeviance_GTT."Item No.2 Filter");
                     end;
                 }
                 field("Date Filter"; DateFilter_G)
@@ -352,6 +352,7 @@ page 5407534 "Phys. Inventory Deviances"
                 Tooltip = 'Calculate Inventory Deviance';
                 Image = Calculate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 
@@ -382,6 +383,7 @@ page 5407534 "Phys. Inventory Deviances"
                     Tooltip = 'Item Card';
                     Image = ViewPage;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category5;
                     RunObject = Page "Model Card";
                     RunPageLink = "No." = FIELD("Item No.");
@@ -436,14 +438,14 @@ page 5407534 "Phys. Inventory Deviances"
 
     trigger OnOpenPage()
     begin
-        FilterTempPhysInventoryDeviances_GTT.DeleteAll();
+        TempTempPhysInventoryDeviance_GTT.DeleteAll();
 
         HasDifference_G := true;
         SetShowDifference();
     end;
 
     var
-        FilterTempPhysInventoryDeviances_GTT: Record "Temp. Phys. Inventory Deviance" temporary;
+        TempTempPhysInventoryDeviance_GTT: Record "Temp. Phys. Inventory Deviance" temporary;
         PhysInventoryOrderHeader_GT: Record "Phys. Invt. Order Header";
         PstdPhysInvtOrderHdr_GT: Record "Pstd. Phys. Invt. Order Hdr";
         StartingLevel_G: Option "0","1","2","3","4","5";
@@ -469,7 +471,7 @@ page 5407534 "Phys. Inventory Deviances"
     begin
         Clear(CalcPhysInventoryDeviances_LC);
         CalcPhysInventoryDeviances_LC.CalcFromTempInventoryDeviancePageFast(Rec, LocationFilter_G, DateFilter_G, SourceType_G, StartingLevel_G,
-                                                                            DocumentFilter_G, FilterTempPhysInventoryDeviances_GTT);
+                                                                            DocumentFilter_G, TempTempPhysInventoryDeviance_GTT);
 
         SetDifferenceFilter();
     end;
@@ -519,10 +521,10 @@ page 5407534 "Phys. Inventory Deviances"
         RecRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
     begin
-        RecRef_LRR.GetTable(FilterTempPhysInventoryDeviances_GTT);
+        RecRef_LRR.GetTable(TempTempPhysInventoryDeviance_GTT);
         FieldRef_LFR := RecRef_LRR.Field(FieldNo_P);
         FieldRef_LFR.SetFilter(FilterText_P);
-        RecRef_LRR.SetTable(FilterTempPhysInventoryDeviances_GTT);
+        RecRef_LRR.SetTable(TempTempPhysInventoryDeviance_GTT);
     end;
 
     [Scope('OnPrem')]

@@ -127,7 +127,9 @@ page 5407859 "Campaign Location Schedule"
                 ApplicationArea = All;
                 Caption = 'Add Locations';
                 Tooltip = 'Add Locations';
+                Image = Add;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

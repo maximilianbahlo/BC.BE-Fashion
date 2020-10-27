@@ -1678,7 +1678,7 @@ codeunit 5079202 "Matrix Mgt."
     var
         SalesLine_LT: Record "Sales Line";
         PurchLine_LT: Record "Purchase Line";
-        ItemTemp_LTT: Record Item temporary;
+        TempItem_LTT: Record Item temporary;
     begin
         case TableID_P of
             Database::"Sales Line":
@@ -1693,11 +1693,11 @@ codeunit 5079202 "Matrix Mgt."
                         Clear(DialogMgt_GC);
                         DialogMgt_GC.OpenDialog(SalesLine_LT.Count(), CalculateMatrixLbl);
                         repeat
-                            if not ItemTemp_LTT.Get(SalesLine_LT."No.") then begin
+                            if not TempItem_LTT.Get(SalesLine_LT."No.") then begin
                                 CreateMatrixFromSalesLine(SalesLine_LT, MatrixBuffer_PT, true, false);
-                                ItemTemp_LTT.Init();
-                                ItemTemp_LTT."No." := SalesLine_LT."No.";
-                                ItemTemp_LTT.Insert();
+                                TempItem_LTT.Init();
+                                TempItem_LTT."No." := SalesLine_LT."No.";
+                                TempItem_LTT.Insert();
                             end;
                             DialogMgt_GC.UpdateDialog(10);
                         until SalesLine_LT.Next() = 0;
@@ -1716,11 +1716,11 @@ codeunit 5079202 "Matrix Mgt."
                         Clear(DialogMgt_GC);
                         DialogMgt_GC.OpenDialog(SalesLine_LT.Count(), CalculateMatrixLbl);
                         repeat
-                            if not ItemTemp_LTT.Get(PurchLine_LT."No.") then begin
+                            if not TempItem_LTT.Get(PurchLine_LT."No.") then begin
                                 CreateMatrixFromPurchaseLine(PurchLine_LT, MatrixBuffer_PT, true, false);
-                                ItemTemp_LTT.Init();
-                                ItemTemp_LTT."No." := PurchLine_LT."No.";
-                                ItemTemp_LTT.Insert();
+                                TempItem_LTT.Init();
+                                TempItem_LTT."No." := PurchLine_LT."No.";
+                                TempItem_LTT.Insert();
                             end;
                             DialogMgt_GC.UpdateDialog(10);
                         until PurchLine_LT.Next() = 0;
@@ -1766,6 +1766,7 @@ codeunit 5079202 "Matrix Mgt."
 
         SalesLine_PT.TestField(Type, SalesLine_PT.Type::Item);
         SalesLine_PT.TestField("No.");
+        SalesLine_PT.TestField("Location Code");
 
         Item_LT.Get(SalesLine_PT."No.");
 
@@ -1795,14 +1796,14 @@ codeunit 5079202 "Matrix Mgt."
             if not (IsCompleteDocument_P or NoWindows_G) then begin
                 Clear(DialogMgt_GC);
                 Clear(Counter_G);
-                DialogMgt_GC.OpenDialogMultiLine(2, Text_L, CalculateMatrixLbl);
 
                 if OneLoop_L then
                     Counter_G[1] := 1
                 else
                     Counter_G[1] := SizeRunsAssigned_LT.Count();
 
-                DialogMgt_GC.SetCountArray(2, Counter_G);
+                DialogMgt_GC.OpenDialog(SizeRunsAssigned_LT.Count(), CalculateMatrixLbl);
+
             end;
 
             if not OneLoop_L then begin
@@ -1869,13 +1870,13 @@ codeunit 5079202 "Matrix Mgt."
 
                         repeat
                             // Fashion beterna SFI 09.07.18...
-                            if SalesHeaderFunctions_LC.CheckSeasonColour(1, SalesHeader_LT."Order Type (variable)") then
+                            if SalesHeaderFunctions_LC.CheckSeasonColour(1, SalesHeader_LT."Order Type (variable)") then begin
                                 //NOS Farben immer mitnehmen
                                 if ColoursAssigned_LT.NOS then begin
                                     TempColoursAssigned_LTT.Init();
                                     TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
                                     TempColoursAssigned_LTT.Insert();
-                                end else
+                                end else begin
                                     //Seasonfarben prüfen
                                     if SeasonColour_LT.Get(ColoursAssigned_LT."Item No.", ColoursAssigned_LT."Colour Code",
                                         SalesLine_PT."Order Season")
@@ -1883,12 +1884,13 @@ codeunit 5079202 "Matrix Mgt."
                                         TempColoursAssigned_LTT.Init();
                                         TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
                                         TempColoursAssigned_LTT.Insert();
-                                    end
-                                    else begin
-                                        TempColoursAssigned_LTT.Init();
-                                        TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
-                                        TempColoursAssigned_LTT.Insert();
                                     end;
+                                end;
+                            end else begin
+                                TempColoursAssigned_LTT.Init();
+                                TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
+                                TempColoursAssigned_LTT.Insert();
+                            end;
                         // ... Fashion beterna SFI 09.07.18
                         //STATT:
                         // IF ShowAllColours_P OR IsCompleteDocument_P then begin
@@ -1941,7 +1943,6 @@ codeunit 5079202 "Matrix Mgt."
                         else
                             Counter_G[2] := TempColoursAssigned_LTT.Count();
 
-                        DialogMgt_GC.SetCountArray(2, Counter_G);
                         repeat
                             if not OneLoop_L then
                                 TempSizeRunsTotal_LTT.Find('-');
@@ -2172,8 +2173,7 @@ codeunit 5079202 "Matrix Mgt."
                                 end;
                             until TempSizeRunsTotal_LTT.Next() = 0;
 
-                            if not (IsCompleteDocument_P or NoWindows_G) then
-                                DialogMgt_GC.UpdateDialogMultiLine(2, 1);
+
                         until TempColoursAssigned_LTT.Next() = 0;
                     end;
 
@@ -2208,7 +2208,8 @@ codeunit 5079202 "Matrix Mgt."
                 end;
 
                 if not (IsCompleteDocument_P or NoWindows_G) then
-                    DialogMgt_GC.UpdateDialogMultiLine(1, 1);
+                    DialogMgt_GC.UpdateDialog(0);
+
             until SizeRunsAssigned_LT.Next() = 0;
             DialogMgt_GC.CloseDialog();
         end;
@@ -2839,7 +2840,7 @@ codeunit 5079202 "Matrix Mgt."
     [Scope('OnPrem')]
     procedure CreateTotalsForField(var MatrixBuffer_PT: Record "Matrix Buffer"; EntryNoSize_P: Integer; xMatrixBuffer_PT: Record "Matrix Buffer"; FieldNo_P: Integer)
     var
-        CurrentTempMatrixBuffer_LTT: Record "Matrix Buffer" temporary;
+        TempMatrixBuffer_LTT: Record "Matrix Buffer" temporary;
         RecRefQuantityLine_LTR: RecordRef;
         xRecRefQuantityLine_LTR: RecordRef;
         RecRefSumLine_LTR: RecordRef;
@@ -2850,8 +2851,8 @@ codeunit 5079202 "Matrix Mgt."
         xDecimalBuffer_L: Decimal;
         SumDecimalBuffer_L: Decimal;
     begin
-        CurrentTempMatrixBuffer_LTT.CopyFilters(MatrixBuffer_PT);
-        CurrentTempMatrixBuffer_LTT := MatrixBuffer_PT;
+        TempMatrixBuffer_LTT.CopyFilters(MatrixBuffer_PT);
+        TempMatrixBuffer_LTT := MatrixBuffer_PT;
 
         if not (MatrixBuffer_PT."Line Type" in [MatrixBuffer_PT."Line Type"::Quantity,
                                                 MatrixBuffer_PT."Line Type"::"Quantity to Receive",
@@ -2896,9 +2897,9 @@ codeunit 5079202 "Matrix Mgt."
             MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::"Total Receipt");
         // beterna DAN 17.11.17..
         //MatrixBuffer_PT.SetRange("Entry No. Size",EntryNoSize_P);
-        MatrixBuffer_PT.SetRange("Item No.", CurrentTempMatrixBuffer_LTT."Item No.");
+        MatrixBuffer_PT.SetRange("Item No.", TempMatrixBuffer_LTT."Item No.");
         // ..beterna DAN 17.11.17
-        MatrixBuffer_PT.SetRange("Lot Code", CurrentTempMatrixBuffer_LTT."Lot Code"); // BEDAV THK 29.12.15
+        MatrixBuffer_PT.SetRange("Lot Code", TempMatrixBuffer_LTT."Lot Code"); // BEDAV THK 29.12.15
         if MatrixBuffer_PT.FindFirst() then begin
             RecRefSumLine_LTR.GetTable(MatrixBuffer_PT);
             FieldRefSumLine_LFR := RecRefSumLine_LTR.Field(FieldNo_P);
@@ -2921,8 +2922,8 @@ codeunit 5079202 "Matrix Mgt."
 
         //Cursor setzen
         MatrixBuffer_PT.Reset();
-        MatrixBuffer_PT.CopyFilters(CurrentTempMatrixBuffer_LTT);
-        MatrixBuffer_PT.Get(CurrentTempMatrixBuffer_LTT."Entry No.");
+        MatrixBuffer_PT.CopyFilters(TempMatrixBuffer_LTT);
+        MatrixBuffer_PT.Get(TempMatrixBuffer_LTT."Entry No.");
     end;
 
     [Scope('OnPrem')]
@@ -2932,8 +2933,8 @@ codeunit 5079202 "Matrix Mgt."
         PurchHeader_LT: Record "Purchase Header";
         WhseRcptLine_LT: Record "Warehouse Receipt Line";
         AdviceHeader_LT: Record "Advice Header";
-        SalesLine_LTT: Record "Sales Line" temporary;
-        PurchLine_LTT: Record "Purchase Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
+        TempPurchLine_LTT: Record "Purchase Line" temporary;
         ItemVariant_LT: Record "Item Variant";
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         PurchPriceCalcFunctions_LC: Codeunit "Purch. Price Calc. Functions";
@@ -3008,29 +3009,29 @@ codeunit 5079202 "Matrix Mgt."
 
                     if MatrixBuffer_PT."Source Type" = Database::"Sales Line" then begin
                         if not GetPriceFromSalesLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L, RetPrice_L) then begin
-                            Clear(SalesLine_LTT);
+                            Clear(TempSalesLine_LTT);
                             SalesHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
-                            SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
+                            SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
                                                                   MatrixBuffer_PT."Item No.", ItemVariant_LT,
                                                                   SalesHeader_LT."Currency Code", SalesHeader_LT."Order Season",
                                                                   SalesHeader_LT."Customer Price Group", SalesHeader_LT."Order Date");
-                            Price_L := SalesLine_LTT."Unit Price";
+                            Price_L := TempSalesLine_LTT."Unit Price";
                         end;
                     end else
                         if MatrixBuffer_PT."Source Type" <> Database::"Warehouse Receipt Line" then begin
                             if not GetPriceFromPurchLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L) then begin
-                                Clear(PurchLine_LTT);
+                                Clear(TempPurchLine_LTT);
                                 PurchHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
                                 PurchPriceCalcFunctions_LC.SetPurchHeader_FN(PurchHeader_LT);
-                                PurchPriceCalcFunctions_LC.GetPurchPrice_FN(PurchLine_LTT, PurchHeader_LT."Pay-to Vendor No.",
+                                PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchLine_LTT, PurchHeader_LT."Pay-to Vendor No.",
                                                                       MatrixBuffer_PT."Item No.", ItemVariant_LT,
                                                                       PurchHeader_LT."Currency Code", PurchHeader_LT."Order Date", '',
                                                                       PurchHeader_LT."Order Season");
-                                Price_L := PurchLine_LTT."Direct Unit Cost";
+                                Price_L := TempPurchLine_LTT."Direct Unit Cost";
                             end;
                         end else
                             if not GetPriceFromRcptLine(MatrixBuffer_PT, ItemVariant_LT.Code, 1, Price_L) then begin
-                                Clear(PurchLine_LTT);
+                                Clear(TempPurchLine_LTT);
                                 Clear(VendorNo_L);
                                 WhseRcptLine_LT.Reset();
                                 WhseRcptLine_LT.SetRange("No.", MatrixBuffer_PT."Source No.");
@@ -3052,11 +3053,11 @@ codeunit 5079202 "Matrix Mgt."
 
                                     if VendorNo_L <> '' then begin
                                         PurchPriceCalcFunctions_LC.SetPurchHeader_FN(PurchHeader_LT);
-                                        PurchPriceCalcFunctions_LC.GetPurchPrice_FN(PurchLine_LTT, VendorNo_L,
+                                        PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchLine_LTT, VendorNo_L,
                                                                               MatrixBuffer_PT."Item No.", ItemVariant_LT,
                                                                               PurchHeader_LT."Currency Code", PurchHeader_LT."Order Date", '',
                                                                               PurchHeader_LT."Order Season");
-                                        Price_L := PurchLine_LTT."Direct Unit Cost";
+                                        Price_L := TempPurchLine_LTT."Direct Unit Cost";
                                     end;
                                 end;
                             end;
@@ -3083,8 +3084,8 @@ codeunit 5079202 "Matrix Mgt."
         PurchHeader_LT: Record "Purchase Header";
         WhseRcptLine_LT: Record "Warehouse Receipt Line";
         AdviceHeader_LT: Record "Advice Header";
-        SalesLine_LTT: Record "Sales Line" temporary;
-        PurchLine_LTT: Record "Purchase Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
+        TempPurchLine_LTT: Record "Purchase Line" temporary;
         ItemVariant_LT: Record "Item Variant";
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         PurchPriceCalcFunctions_LC: Codeunit "Purch. Price Calc. Functions";
@@ -3158,27 +3159,27 @@ codeunit 5079202 "Matrix Mgt."
 
                             if MatrixBuffer_PT."Source Type" = Database::"Sales Line" then
                                 if not GetPriceFromSalesLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L, RetPrice_L) then begin
-                                    Clear(SalesLine_LTT);
+                                    Clear(TempSalesLine_LTT);
                                     SalesHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
-                                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
+                                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesHeader_LT."Sell-to Customer No.",
                                                                           MatrixBuffer_PT."Item No.", ItemVariant_LT,
                                                                           SalesHeader_LT."Currency Code", SalesHeader_LT."Order Season",
                                                                           SalesHeader_LT."Customer Price Group", SalesHeader_LT."Order Date");
-                                    Price_L := SalesLine_LTT."Unit Price";
+                                    Price_L := TempSalesLine_LTT."Unit Price";
                                 end
                                 else
                                     if MatrixBuffer_PT."Source Type" <> Database::"Warehouse Receipt Line" then
                                         if not GetPriceFromPurchLine(MatrixBuffer_PT, ItemVariant_LT.Code, Price_L) then begin
-                                            Clear(PurchLine_LTT);
+                                            Clear(TempPurchLine_LTT);
                                             PurchHeader_LT.Get(MatrixBuffer_PT."Source Subtype", MatrixBuffer_PT."Source No.");
-                                            PurchPriceCalcFunctions_LC.GetPurchPrice_FN(PurchLine_LTT, PurchHeader_LT."Pay-to Vendor No.",
+                                            PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchLine_LTT, PurchHeader_LT."Pay-to Vendor No.",
                                                                                   MatrixBuffer_PT."Item No.", ItemVariant_LT,
                                                                                   PurchHeader_LT."Currency Code", PurchHeader_LT."Order Date", '', '');
-                                            Price_L := PurchLine_LTT."Direct Unit Cost";
+                                            Price_L := TempPurchLine_LTT."Direct Unit Cost";
                                         end
                                         else
                                             if not GetPriceFromRcptLine(MatrixBuffer_PT, ItemVariant_LT.Code, 1, Price_L) then begin
-                                                Clear(PurchLine_LTT);
+                                                Clear(TempPurchLine_LTT);
                                                 Clear(VendorNo_L);
                                                 WhseRcptLine_LT.Reset();
                                                 WhseRcptLine_LT.SetRange("No.", MatrixBuffer_PT."Source No.");
@@ -3199,10 +3200,10 @@ codeunit 5079202 "Matrix Mgt."
                                                     end;
 
                                                     if VendorNo_L <> '' then begin
-                                                        PurchPriceCalcFunctions_LC.GetPurchPrice_FN(PurchLine_LTT, VendorNo_L,
+                                                        PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchLine_LTT, VendorNo_L,
                                                                                               MatrixBuffer_PT."Item No.", ItemVariant_LT,
                                                                                               PurchHeader_LT."Currency Code", PurchHeader_LT."Order Date", '', '');
-                                                        Price_L := PurchLine_LTT."Direct Unit Cost";
+                                                        Price_L := TempPurchLine_LTT."Direct Unit Cost";
                                                     end;
                                                 end;
                                             end;
@@ -3872,7 +3873,7 @@ codeunit 5079202 "Matrix Mgt."
         Item_LT: Record Item;
         SizeRunsTotal_LT: Record "Size Runs Total";
         SizeRunsAssigned_LT: Record "Size Runs Assigned";
-        TempColourEntryBuffer_LTT: Record "Colour Entry Buffer";
+        ColourEntryBuffer_LT: Record "Colour Entry Buffer";
         ColourEntryBuffer2_LT: Record "Colour Entry Buffer";
         ColourEntryBuffer_LP: Page "Colour Entry Buffer";
         RecRef_LTR: RecordRef;
@@ -3917,8 +3918,8 @@ codeunit 5079202 "Matrix Mgt."
             ColourEntryBuffer_LP.LookupMode(true);
 
             if ColourEntryBuffer_LP.RunModal() = Action::LookupOK then begin
-                ColourEntryBuffer_LP.GetRecord(TempColourEntryBuffer_LTT);
-                TempColourEntryBuffer_GTT.SetRange("Colour Code", TempColourEntryBuffer_LTT."Colour Code");
+                ColourEntryBuffer_LP.GetRecord(ColourEntryBuffer_LT);
+                TempColourEntryBuffer_GTT.SetRange("Colour Code", ColourEntryBuffer_LT."Colour Code");
             end else
                 exit;
         end;
@@ -4124,9 +4125,9 @@ codeunit 5079202 "Matrix Mgt."
         ColoursAssigned_LT: Record "Colours Assigned";
         Item_LT: Record Item;
         PurchaseLine_LT: Record "Purchase Line";
-        PurchaseLineTemp_LTT: Record "Purchase Line" temporary;
+        TempPurchaseLine_LTT: Record "Purchase Line" temporary;
         PurchaseHeader_LT: Record "Purchase Header";
-        LotHeaderTemp_LTT: Record "Lot Header" temporary;
+        TempLotHeader_LTT: Record "Lot Header" temporary;
         LotLine_LT: Record "Lot Line";
         LotHeader_LT: Record "Lot Header";
         TempTempColourEntryBuffer_LTTT: Record "Colour Entry Buffer" temporary;
@@ -4156,18 +4157,18 @@ codeunit 5079202 "Matrix Mgt."
         PurchaseLine_LT.SetFilter("Lot Code", '<>%1', '');
         if PurchaseLine_LT.FindSet() then
             repeat
-                if not LotHeaderTemp_LTT.Get(PurchaseLine_LT."No.", PurchaseLine_LT."Lot Code") then begin
-                    LotHeaderTemp_LTT.Init();
-                    LotHeaderTemp_LTT."Item No." := PurchaseLine_LT."No.";
-                    LotHeaderTemp_LTT."Lot Code" := PurchaseLine_LT."Lot Code";
-                    LotHeaderTemp_LTT.Insert();
+                if not TempLotHeader_LTT.Get(PurchaseLine_LT."No.", PurchaseLine_LT."Lot Code") then begin
+                    TempLotHeader_LTT.Init();
+                    TempLotHeader_LTT."Item No." := PurchaseLine_LT."No.";
+                    TempLotHeader_LTT."Lot Code" := PurchaseLine_LT."Lot Code";
+                    TempLotHeader_LTT.Insert();
                 end;
             until PurchaseLine_LT.Next() = 0;
 
-        if LotHeaderTemp_LTT.FindSet() then begin
+        if TempLotHeader_LTT.FindSet() then begin
             Clear(DialogMgt_GC);
             Clear(Counter_G);
-            DialogMgt_GC.OpenDialog(LotHeaderTemp_LTT.Count(), CalculateLotsLbl);
+            DialogMgt_GC.OpenDialog(TempLotHeader_LTT.Count(), CalculateLotsLbl);
 
             //Überschrift
             NextEntryNo_P += 10000;
@@ -4176,8 +4177,8 @@ codeunit 5079202 "Matrix Mgt."
 
             repeat
                 LotLine_LT.Reset();
-                LotLine_LT.SetRange("Item No.", LotHeaderTemp_LTT."Item No.");
-                LotLine_LT.SetRange("Lot Code", LotHeaderTemp_LTT."Lot Code");
+                LotLine_LT.SetRange("Item No.", TempLotHeader_LTT."Item No.");
+                LotLine_LT.SetRange("Lot Code", TempLotHeader_LTT."Lot Code");
                 LotLine_LT.SetRange("Line Type", LotLine_LT."Line Type"::Size);
                 if not LotLine_LT.FindFirst() then
                     LotLine_LT.Init();
@@ -4185,7 +4186,7 @@ codeunit 5079202 "Matrix Mgt."
                 //Größenzeile
                 MatrixBuffer_PT.Reset();
                 MatrixBuffer_PT.SetRange("Item No.", PurchaseLine_PT."No.");
-                MatrixBuffer_PT.SetRange("Lot Code", LotHeaderTemp_LTT."Lot Code");
+                MatrixBuffer_PT.SetRange("Lot Code", TempLotHeader_LTT."Lot Code");
                 MatrixBuffer_PT.SetRange("Size Run", LotLine_LT."Size Run");
                 MatrixBuffer_PT.SetRange("Line Type", MatrixBuffer_PT."Line Type"::Size);
                 if not MatrixBuffer_PT.FindSet() then begin
@@ -4210,55 +4211,55 @@ codeunit 5079202 "Matrix Mgt."
                     PurchaseLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
                     PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
                     PurchaseLine_LT.SetRange("No.", PurchaseLine_PT."No.");
-                    PurchaseLine_LT.SetRange("Lot Code", LotHeaderTemp_LTT."Lot Code");
+                    PurchaseLine_LT.SetRange("Lot Code", TempLotHeader_LTT."Lot Code");
                     if PurchaseLine_LT.FindSet() then begin
                         PurchaseLineFound_L := true;
-                        PurchaseLineTemp_LTT.Reset();
-                        PurchaseLineTemp_LTT.DeleteAll();
+                        TempPurchaseLine_LTT.Reset();
+                        TempPurchaseLine_LTT.DeleteAll();
                         repeat
-                            PurchaseLineTemp_LTT.Reset();
-                            PurchaseLineTemp_LTT.SetRange("Document Type", PurchaseLine_LT."Document Type");
-                            PurchaseLineTemp_LTT.SetRange("Document No.", PurchaseLine_LT."Document No.");
-                            PurchaseLineTemp_LTT.SetRange(Type, PurchaseLineTemp_LTT.Type::Item);
-                            PurchaseLineTemp_LTT.SetRange("No.", PurchaseLine_LT."No.");
-                            PurchaseLineTemp_LTT.SetRange("Size Run", PurchaseLine_LT."Size Run");
-                            PurchaseLineTemp_LTT.SetRange(Colour, PurchaseLine_LT.Colour);
-                            PurchaseLineTemp_LTT.SetRange("Location Code", PurchaseLine_LT."Location Code");
-                            PurchaseLineTemp_LTT.SetRange("Lot Code", PurchaseLine_LT."Lot Code");
-                            if not PurchaseLineTemp_LTT.FindFirst() then begin
-                                PurchaseLineTemp_LTT.Init();
-                                PurchaseLineTemp_LTT.TransferFields(PurchaseLine_LT);
-                                PurchaseLineTemp_LTT."Direct Unit Cost" := 0;
-                                PurchaseLineTemp_LTT."Line Discount %" := 0;
-                                PurchaseLineTemp_LTT.Insert();
+                            TempPurchaseLine_LTT.Reset();
+                            TempPurchaseLine_LTT.SetRange("Document Type", PurchaseLine_LT."Document Type");
+                            TempPurchaseLine_LTT.SetRange("Document No.", PurchaseLine_LT."Document No.");
+                            TempPurchaseLine_LTT.SetRange(Type, TempPurchaseLine_LTT.Type::Item);
+                            TempPurchaseLine_LTT.SetRange("No.", PurchaseLine_LT."No.");
+                            TempPurchaseLine_LTT.SetRange("Size Run", PurchaseLine_LT."Size Run");
+                            TempPurchaseLine_LTT.SetRange(Colour, PurchaseLine_LT.Colour);
+                            TempPurchaseLine_LTT.SetRange("Location Code", PurchaseLine_LT."Location Code");
+                            TempPurchaseLine_LTT.SetRange("Lot Code", PurchaseLine_LT."Lot Code");
+                            if not TempPurchaseLine_LTT.FindFirst() then begin
+                                TempPurchaseLine_LTT.Init();
+                                TempPurchaseLine_LTT.TransferFields(PurchaseLine_LT);
+                                TempPurchaseLine_LTT."Direct Unit Cost" := 0;
+                                TempPurchaseLine_LTT."Line Discount %" := 0;
+                                TempPurchaseLine_LTT.Insert();
                             end;
                         until PurchaseLine_LT.Next() = 0;
-                        PurchaseLineTemp_LTT.Reset();
-                        PurchaseLineTemp_LTT.FindFirst();
+                        TempPurchaseLine_LTT.Reset();
+                        TempPurchaseLine_LTT.FindFirst();
                     end else
                         PurchaseLineFound_L := false;
 
                     repeat
                         MatrixBuffer_PT.Reset();
                         MatrixBuffer_PT.SetRange("Item No.", PurchaseLine_PT."No.");
-                        MatrixBuffer_PT.SetRange("Size Run", PurchaseLineTemp_LTT."Size Run");
-                        MatrixBuffer_PT.SetRange(Colour, PurchaseLineTemp_LTT.Colour);
+                        MatrixBuffer_PT.SetRange("Size Run", TempPurchaseLine_LTT."Size Run");
+                        MatrixBuffer_PT.SetRange(Colour, TempPurchaseLine_LTT.Colour);
 
                         if PurchaseLineFound_L then begin
-                            MatrixBuffer_PT.SetRange("Delivery Date", PurchaseLineTemp_LTT."Expected Receipt Date");
-                            MatrixBuffer_PT.SetRange("Location Code", PurchaseLineTemp_LTT."Location Code");
+                            MatrixBuffer_PT.SetRange("Delivery Date", TempPurchaseLine_LTT."Expected Receipt Date");
+                            MatrixBuffer_PT.SetRange("Location Code", TempPurchaseLine_LTT."Location Code");
                         end else begin
                             MatrixBuffer_PT.SetRange("Delivery Date", PurchaseHeader_LT."Expected Receipt Date");
                             MatrixBuffer_PT.SetRange("Location Code", PurchaseHeader_LT."Location Code");
                         end;
 
-                        MatrixBuffer_PT.SetRange("Lot Code", PurchaseLineTemp_LTT."Lot Code");
+                        MatrixBuffer_PT.SetRange("Lot Code", TempPurchaseLine_LTT."Lot Code");
                         if not MatrixBuffer_PT.FindSet() then begin
-                            ColoursAssigned_LT.Get(PurchaseLineTemp_LTT."No.", PurchaseLineTemp_LTT.Colour);
+                            ColoursAssigned_LT.Get(TempPurchaseLine_LTT."No.", TempPurchaseLine_LTT.Colour);
 
                             //Lotbasismengenzeile
                             SizeRunsTotal_LT.Get(LotLine_LT."Size Run");
-                            SetColourEntryBuffer(TempTempColourEntryBuffer_LTTT, PurchaseLine_PT."No.", PurchaseLineTemp_LTT.Colour, true);
+                            SetColourEntryBuffer(TempTempColourEntryBuffer_LTTT, PurchaseLine_PT."No.", TempPurchaseLine_LTT.Colour, true);
                             if LotHeader_LT."Lot Type" = LotHeader_LT."Lot Type"::"Multi Colour" then
                                 NextEntryNoBase_L += 100
                             else begin
@@ -4276,7 +4277,7 @@ codeunit 5079202 "Matrix Mgt."
                             SetQuantitiesFromPurchaseLine(MatrixBuffer_PT, Item_LT, RecRefCurrentSize_LTR);
                             UpdateTotals(RecRefTotal_LTR, MatrixBuffer_PT);
                         end;
-                    until EndLoopPurchaseLines(PurchaseLineTemp_LTT, PurchaseLineFound_L);
+                    until EndLoopPurchaseLines(TempPurchaseLine_LTT, PurchaseLineFound_L);
 
                     //Summenzeile
                     SizeRunsTotal_LT.Get(LotLine_LT."Size Run");
@@ -4293,7 +4294,7 @@ codeunit 5079202 "Matrix Mgt."
                     RecRefTotal_LTR.Close();
                 end;
                 DialogMgt_GC.UpdateDialog(1);
-            until LotHeaderTemp_LTT.Next() = 0;
+            until TempLotHeader_LTT.Next() = 0;
             DialogMgt_GC.CloseDialog();
         end;
     end;
@@ -4835,8 +4836,8 @@ codeunit 5079202 "Matrix Mgt."
         Item_LT: Record Item;
         SizeRunsTotal_LT: Record "Size Runs Total";
         SizeRunsAssigned_LT: Record "Size Runs Assigned";
-        TempColourEntryBuffer_LTT: Record "Colour Entry Buffer";
-        TempTempColourEntryBuffer_LTTT: Record "Colour Entry Buffer" temporary;
+        ColourEntryBuffer_LT: Record "Colour Entry Buffer";
+        TempColourEntryBuffer_LTT: Record "Colour Entry Buffer" temporary;
         ColourEntryBuffer_LP: Page "Colour Entry Buffer";
         RecRef_LTR: RecordRef;
         RecRefCurrentSize_LTR: RecordRef;
@@ -4864,8 +4865,8 @@ codeunit 5079202 "Matrix Mgt."
             ColourEntryBuffer_LP.LookupMode(true);
             ColourEntryBuffer_LP.Editable(false);
             if ColourEntryBuffer_LP.RunModal() = Action::LookupOK then begin
-                ColourEntryBuffer_LP.GetRecord(TempColourEntryBuffer_LTT);
-                TempColourEntryBuffer_GTT.SetRange("Colour Code", TempColourEntryBuffer_LTT."Colour Code");
+                ColourEntryBuffer_LP.GetRecord(ColourEntryBuffer_LT);
+                TempColourEntryBuffer_GTT.SetRange("Colour Code", ColourEntryBuffer_LT."Colour Code");
             end else
                 exit;
         end;
@@ -4885,7 +4886,7 @@ codeunit 5079202 "Matrix Mgt."
         if not MatrixLotLineExists_L then begin
             NextEntryNo_L += 10000;
             CreatePurchMatrixLine(MatrixBuffer_PT, NextEntryNo_L, PurchaseLine_PT, MatrixBuffer_PT."Line Type"::Space,
-                                  0, '', '', TempTempColourEntryBuffer_LTTT, '', false, 0, LotsLbl);
+                                  0, '', '', TempColourEntryBuffer_LTT, '', false, 0, LotsLbl);
         end;
 
         // Neue Lotcodes ermitteln
@@ -4991,15 +4992,15 @@ codeunit 5079202 "Matrix Mgt."
                 MatrixBuffer_PT.SetRange("Lot Code", LotCode_L);
                 if MatrixBuffer_PT.IsEmpty() then begin
                     // Summenzeile
-                    Clear(TempTempColourEntryBuffer_LTTT);
+                    Clear(TempColourEntryBuffer_LTT);
                     NextEntryNo_L += 10000;
                     CreatePurchMatrixLine(MatrixBuffer_PT, NextEntryNo_L, PurchaseLine_PT, MatrixBuffer_PT."Line Type"::Total, LotType_L, SizeRunsAssigned_LT."Size Run",
-                                          SizeRunsTotal_LT."Size Run Group", TempTempColourEntryBuffer_LTTT, LotCode_L, false, CurrentEntryNoSize_L, '');
+                                          SizeRunsTotal_LT."Size Run Group", TempColourEntryBuffer_LTT, LotCode_L, false, CurrentEntryNoSize_L, '');
 
                     // Leerzeile
                     NextEntryNo_L += 10000;
                     CreatePurchMatrixLine(MatrixBuffer_PT, NextEntryNo_L, PurchaseLine_PT, MatrixBuffer_PT."Line Type"::Space, 0, '',
-                                          '', TempTempColourEntryBuffer_LTTT, '', false, CurrentEntryNoSize_L, '');
+                                          '', TempColourEntryBuffer_LTT, '', false, CurrentEntryNoSize_L, '');
                 end;
             until TempColourEntryBuffer_GTT.Next() = 0;
         MatrixBuffer_PT.Reset();

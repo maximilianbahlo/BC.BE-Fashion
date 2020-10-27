@@ -29,7 +29,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
         EDISetup_LT: Record "EDI Setup";
         OUTINVOICLine_LT: Record "OUT INVOIC Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
-        GLN_LTT: Record GLN temporary;
+        TempGLN_LTT: Record GLN temporary;
         OUTINVOICHeader_LT: Record "OUT INVOIC Header";
         OUTINVOICHeader2_LT: Record "OUT INVOIC Header";
         OUTINVOICHeaderExtension_LT: Record "OUT INVOIC Header Extension";
@@ -59,7 +59,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
         TempOUTINVOICHeader_GTT.SetCurrentKey("ID Receiver");
         if TempOUTINVOICHeader_GTT.FindSet(true, false) then
             repeat
-                if (not GLN_LTT.Get(TempOUTINVOICHeader_GTT."ID Receiver")) or
+                if (not TempGLN_LTT.Get(TempOUTINVOICHeader_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
                     EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVOIC", FileCreated_L);
@@ -76,9 +76,9 @@ codeunit 5079461 "OUT INVOIC Mgt."
                         File_L.Write(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
-                        GLN_LTT.Init();
-                        GLN_LTT.GLN := TempOUTINVOICHeader_GTT."ID Receiver";
-                        GLN_LTT.Insert();
+                        TempGLN_LTT.Init();
+                        TempGLN_LTT.GLN := TempOUTINVOICHeader_GTT."ID Receiver";
+                        TempGLN_LTT.Insert();
                     end;                                  //beterna DAN 18.09.17
                 end;
 

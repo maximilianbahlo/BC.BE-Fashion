@@ -139,6 +139,7 @@ page 5407557 "Webshop Item List"
                 Tooltip = 'Item Card';
                 Image = ViewPage;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

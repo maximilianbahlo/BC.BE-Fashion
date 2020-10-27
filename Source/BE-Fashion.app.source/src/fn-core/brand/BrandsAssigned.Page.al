@@ -59,6 +59,7 @@ page 5079227 "Brands Assigned"
                     Caption = 'Programs';
                     Image = ViewPage;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Programs Assigned";
                     RunPageLink = "Vendor No." = FIELD("Vendor No."),

@@ -180,6 +180,7 @@ page 5232707 "Control Lines EDI"
                 Tooltip = 'Update View';
                 Image = Recalculate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

@@ -69,6 +69,7 @@ page 5079437 "Control Lines FICO"
                 Tooltip = 'Update View';
                 Image = Recalculate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

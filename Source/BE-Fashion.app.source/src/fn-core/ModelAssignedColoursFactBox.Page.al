@@ -86,6 +86,7 @@ page 5232579 "Model Assigned Colours FactBox"
                     ApplicationArea = All;
                     Caption = 'New';
                     Tooltip = 'New';
+                    Image = New;
                     RunObject = Page "Model Assigned Colours";
                     RunPageLink = "Item No." = FIELD("Item No.");
                     RunPageMode = Create;
@@ -96,6 +97,7 @@ page 5232579 "Model Assigned Colours FactBox"
                     ApplicationArea = All;
                     Caption = 'Edit';
                     Tooltip = 'Edit';
+                    Image = Edit;
                     RunObject = Page "Model Assigned Colours";
                     RunPageLink = "Item No." = FIELD("Item No.");
                 }
@@ -107,6 +109,7 @@ page 5232579 "Model Assigned Colours FactBox"
                     ApplicationArea = All;
                     Caption = '&Season';
                     Tooltip = '&Season';
+                    Image = View;
                     RunObject = Page "Season Colour";
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   "Colour Code" = FIELD("Colour Code");

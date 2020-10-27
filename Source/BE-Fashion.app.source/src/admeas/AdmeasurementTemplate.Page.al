@@ -82,6 +82,7 @@ page 5138702 "Admeasurement Template"
                 Tooltip = '&External Procedures';
                 Image = ExternalDocument;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

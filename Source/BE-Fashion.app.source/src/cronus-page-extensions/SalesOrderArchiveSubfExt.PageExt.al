@@ -36,6 +36,7 @@ pageextension 5407904 "Sales Order Archive Subf. Ext" extends "Sales Order Archi
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 Tooltip = 'Commission Lines';
+                Image = LineDiscount;
                 RunObject = Page "Doc. Commission Lines Archive";
                 RunPageLink = Type = CONST(Sale),
                                   "Document Type" = FIELD("Document Type"),

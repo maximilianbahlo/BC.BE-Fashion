@@ -1,4 +1,4 @@
-page 5407711 "Warehouse Activity Requests"
+page 5079300 "Warehouse Activity Requests"
 {
     ApplicationArea = All;
     UsageCategory = Administration;

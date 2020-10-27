@@ -268,6 +268,7 @@ page 5138680 "Colour Position Matrix"
                     Tooltip = '&Description';
                     Image = Text;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Colour Position Matrix Text";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -290,6 +291,7 @@ page 5138680 "Colour Position Matrix"
                     Tooltip = '&Initialize';
                     Image = NewSparkle;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = New;
                     PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+F11';

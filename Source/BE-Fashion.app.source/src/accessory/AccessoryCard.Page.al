@@ -91,6 +91,7 @@ page 5138721 "Accessory Card"
                     ApplicationArea = All;
                     Caption = '&Producer';
                     Tooltip = '&Producer';
+                    Image = Production;
                     RunObject = Page "Material Producer";
                     RunPageLink = Type = CONST(Accessoire),
                                   Code = FIELD(Code);
@@ -105,7 +106,9 @@ page 5138721 "Accessory Card"
                 ApplicationArea = All;
                 Caption = '&External Attachments';
                 Tooltip = '&External Attachments';
+                Image = Attachments;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

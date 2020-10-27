@@ -50,6 +50,7 @@ page 5407860 "Branch Retail Actions"
                 Tooltip = 'Card';
                 Image = Card;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Retail Action";

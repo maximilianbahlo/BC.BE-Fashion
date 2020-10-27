@@ -11,7 +11,7 @@ codeunit 5079465 "OUT ORDERS Mgt."
     end;
 
     var
-        OUTORDERSHeaderTemp_GT: Record "OUT ORDERS Header" temporary;
+        TempOUTORDERSHeaderTemp_GTT: Record "OUT ORDERS Header" temporary;
         HideDialog_G: Boolean;
 
     [Scope('OnPrem')]
@@ -21,7 +21,7 @@ codeunit 5079465 "OUT ORDERS Mgt."
         OUTORDERSHeader_LT: Record "OUT ORDERS Header";
         OUTORDERSLine_LT: Record "OUT ORDERS Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
-        GLN_LTT: Record GLN temporary;
+        TempGLN_LTT: Record GLN temporary;
         OUTORDERSHeader2_LT: Record "OUT ORDERS Header";
         EDIExportHandler_LT: Record "EDI Export Handler";
         EDIMgt_LC: Codeunit "EDI Mgt.";
@@ -39,49 +39,49 @@ codeunit 5079465 "OUT ORDERS Mgt."
         FileCreated_L: Boolean;
         ExportingToFileTxt: Label 'Exporting to file';
     begin
-        if OUTORDERSHeaderTemp_GT.IsEmpty() then
+        if TempOUTORDERSHeaderTemp_GTT.IsEmpty() then
             exit;
 
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
 
-        OUTORDERSHeaderTemp_GT.Reset();
-        OUTORDERSHeaderTemp_GT.SetCurrentKey("ID Receiver");
-        if OUTORDERSHeaderTemp_GT.FindSet(true, false) then
+        TempOUTORDERSHeaderTemp_GTT.Reset();
+        TempOUTORDERSHeaderTemp_GTT.SetCurrentKey("ID Receiver");
+        if TempOUTORDERSHeaderTemp_GTT.FindSet(true, false) then
             repeat
-                if (not GLN_LTT.Get(OUTORDERSHeaderTemp_GT."ID Receiver")) or
+                if (not TempGLN_LTT.Get(TempOUTORDERSHeaderTemp_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
                     EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT ORDERS", FileCreated_L);
 
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, OUTORDERSHeaderTemp_GT."Message Name", OUTORDERSHeaderTemp_GT."ID Receiver", OUTORDERSHeaderTemp_GT."No.",
+                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTORDERSHeaderTemp_GTT."Message Name", TempOUTORDERSHeaderTemp_GTT."ID Receiver", TempOUTORDERSHeaderTemp_GTT."No.",
                                                      EDIEventJournal_LT."Document Type"::"OUT ORDERS", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
                     then
                         exit;
 
                     // Datei Kopfsatz
-                    RecRef_LTR.GetTable(OUTORDERSHeaderTemp_GT);
-                    LastFieldNo_L := OUTORDERSHeaderTemp_GT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTORDERSHeaderTemp_GT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
+                    RecRef_LTR.GetTable(TempOUTORDERSHeaderTemp_GTT);
+                    LastFieldNo_L := TempOUTORDERSHeaderTemp_GTT.FieldNo("ID Sender");
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDERSHeaderTemp_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
                         File_L.Write(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
-                        GLN_LTT.Init();
-                        GLN_LTT.GLN := OUTORDERSHeaderTemp_GT."ID Receiver";
-                        GLN_LTT.Insert();
+                        TempGLN_LTT.Init();
+                        TempGLN_LTT.GLN := TempOUTORDERSHeaderTemp_GTT."ID Receiver";
+                        TempGLN_LTT.Insert();
                     end;                                  //beterna DAN 18.09.17
                 end;
 
                 // Kopfsatz des Beleges
-                RecRef_LTR.GetTable(OUTORDERSHeaderTemp_GT);
+                RecRef_LTR.GetTable(TempOUTORDERSHeaderTemp_GTT);
                 LastFieldNo_L := OUTORDERSHeader_LT.FieldNo("Remain Correction Indicator");
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTORDERSHeaderTemp_GT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDERSHeaderTemp_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
                     File_L.Write(Line_L);
 
                 // Positionsdaten
                 OUTORDERSLine_LT.Reset();
-                OUTORDERSLine_LT.SetRange("Document No.", OUTORDERSHeaderTemp_GT."No.");
+                OUTORDERSLine_LT.SetRange("Document No.", TempOUTORDERSHeaderTemp_GTT."No.");
                 if OUTORDERSLine_LT.FindSet() then begin
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTORDERSLine_LT);
                     if not HideDialog_G then
@@ -99,12 +99,12 @@ codeunit 5079465 "OUT ORDERS Mgt."
 
                 // Summensatz
                 Line_L := '';
-                RecRef_LTR.GetTable(OUTORDERSHeaderTemp_GT);
-                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTORDERSHeaderTemp_GT);
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTORDERSHeaderTemp_GT.FieldNo("Record Key 3"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                RecRef_LTR.GetTable(TempOUTORDERSHeaderTemp_GTT);
+                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTORDERSHeaderTemp_GTT);
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTORDERSHeaderTemp_GTT.FieldNo("Record Key 3"), LastFieldNo_L, ConstSeparator_L, false, true) then
                     File_L.Write(Line_L);
 
-                OUTORDERSHeader_LT.Get(OUTORDERSHeaderTemp_GT."No.");
+                OUTORDERSHeader_LT.Get(TempOUTORDERSHeaderTemp_GTT."No.");
                 OUTORDERSHeader_LT."File created" := true;
                 OUTORDERSHeader_LT."File Creation Date" := FileDate_L;
                 OUTORDERSHeader_LT."File Creation Time" := FileTime_L;
@@ -119,7 +119,7 @@ codeunit 5079465 "OUT ORDERS Mgt."
                 if OUTORDERSHeader2_LT.IsEmpty() then
                     EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDERSHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
-            until OUTORDERSHeaderTemp_GT.Next() = 0;
+            until TempOUTORDERSHeaderTemp_GTT.Next() = 0;
 
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT ORDERS", FileCreated_L);
     end;
@@ -138,16 +138,16 @@ codeunit 5079465 "OUT ORDERS Mgt."
         EDIExportHandler_LT.Get(OUTORDERSHeader_LT."Export Entry No.");
         EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Export);
 
-        OUTORDERSHeaderTemp_GT.Init();
-        OUTORDERSHeaderTemp_GT.TransferFields(OUTORDERSHeader_LT);
-        OUTORDERSHeaderTemp_GT.Insert();
+        TempOUTORDERSHeaderTemp_GTT.Init();
+        TempOUTORDERSHeaderTemp_GTT.TransferFields(OUTORDERSHeader_LT);
+        TempOUTORDERSHeaderTemp_GTT.Insert();
     end;
 
     [Scope('OnPrem')]
     procedure ClearGlobalTempRec()
     begin
-        OUTORDERSHeaderTemp_GT.Reset();
-        OUTORDERSHeaderTemp_GT.DeleteAll();
+        TempOUTORDERSHeaderTemp_GTT.Reset();
+        TempOUTORDERSHeaderTemp_GTT.DeleteAll();
     end;
 
     [Scope('OnPrem')]
@@ -155,7 +155,7 @@ codeunit 5079465 "OUT ORDERS Mgt."
     var
         PurchaseLine_LT: Record "Purchase Line";
         OUTORDERSHeader_LT: Record "OUT ORDERS Header";
-        OUTORDERSHeader_LTT: Record "OUT ORDERS Header" temporary;
+        TempOUTORDERSHeader_LTT: Record "OUT ORDERS Header" temporary;
         xLocationCode_L: Code[10];
         NextLineNo_L: Integer;
     begin
@@ -182,10 +182,10 @@ codeunit 5079465 "OUT ORDERS Mgt."
                     NextLineNo_L := 1;
 
                     //Für Überprüfung am Ende merken...
-                    if not OUTORDERSHeader_LTT.Get(OUTORDERSHeader_LT."No.") then begin
-                        OUTORDERSHeader_LTT.Init();
-                        OUTORDERSHeader_LTT.TransferFields(OUTORDERSHeader_LT);
-                        OUTORDERSHeader_LTT.Insert();
+                    if not TempOUTORDERSHeader_LTT.Get(OUTORDERSHeader_LT."No.") then begin
+                        TempOUTORDERSHeader_LTT.Init();
+                        TempOUTORDERSHeader_LTT.TransferFields(OUTORDERSHeader_LT);
+                        TempOUTORDERSHeader_LTT.Insert();
                     end;
                 end;
 

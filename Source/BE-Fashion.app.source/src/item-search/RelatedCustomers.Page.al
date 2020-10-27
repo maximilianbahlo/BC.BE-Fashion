@@ -61,6 +61,7 @@ page 5407524 "Related Customers"
                     Tooltip = 'Card';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Customer Card";

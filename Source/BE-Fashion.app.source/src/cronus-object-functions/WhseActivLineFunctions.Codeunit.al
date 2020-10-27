@@ -270,6 +270,161 @@ codeunit 5079413 "Whse.Activ.-Line Functions"
         IsHandled_P := true;
     end;
 
+    #region [pmde]
+    procedure OnBeforeWhseActivHeaderInsert(FirstWhseDocNo: Code[20]; LastWhseDocNo: Code[20])
+    var
+        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
+        Text001_L: Label 'No picking document found. Please check internal.';
+    begin
+        //beterna SFI 14.04.20
+        WarehouseActivityHeader_LT.Reset;
+        WarehouseActivityHeader_LT.SetRange(Type, WarehouseActivityHeader_LT.Type::Pick);
+        WarehouseActivityHeader_LT.SetRange("No.", FirstWhseDocNo, LastWhseDocNo);
+        if not WarehouseActivityHeader_LT.FindSet(true, false) then
+            Error(Text001_L);
+
+        SetValuesFromLineOnHeaders(WarehouseActivityHeader_LT);
+    end;
+
+    local procedure SetValuesFromLineOnHeaders(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
+    var
+        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
+    begin
+        //beterna SFI 14.04.20
+        WarehouseActivityHeader_PT.FindSet;
+        repeat
+            SetValuesFromLineOnHeader(WarehouseActivityHeader_PT);
+        until WarehouseActivityHeader_PT.Next = 0;
+    end;
+
+    local procedure SetValuesFromLineOnHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
+    var
+        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
+        HeaderIsChanged_L: Boolean;
+        FirstLine_P: Boolean;
+    begin
+        //beterna SFI 14.04.20
+        FirstLine_P := true;
+        Clear(HeaderIsChanged_L);
+        WarehouseActivityLine_LT.Reset;
+        WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
+        WarehouseActivityLine_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
+        WarehouseActivityLine_LT.SetRange("Action Type", WarehouseActivityLine_LT."Action Type"::Take);
+        WarehouseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
+        WarehouseActivityLine_LT.FindSet(false, false);
+        repeat
+            SetShipmentDateOnHeader(WarehouseActivityHeader_PT, WarehouseActivityLine_LT, HeaderIsChanged_L);
+            SetWhsDocumentOnHeader(WarehouseActivityHeader_PT, WarehouseActivityLine_LT, FirstLine_P, HeaderIsChanged_L);
+        until WarehouseActivityLine_LT.Next = 0;
+
+        if HeaderIsChanged_L then
+            WarehouseActivityHeader_PT.Modify;
+    end;
+
+    local procedure SetShipmentDateOnHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var HeaderIsChanged_P: Boolean)
+    begin
+        //beterna SFI 14.04.20
+        if WarehouseActivityHeader_PT."Shipment Date" = 0D then begin
+            WarehouseActivityHeader_PT."Shipment Date" := WarehouseActivityLine_PT."Starting Date";
+            HeaderIsChanged_P := true;
+        end;
+
+        if WarehouseActivityLine_PT."Starting Date" < WarehouseActivityHeader_PT."Shipment Date" then begin
+            WarehouseActivityHeader_PT."Shipment Date" := WarehouseActivityLine_PT."Starting Date";
+            HeaderIsChanged_P := true;
+        end;
+    end;
+
+    local procedure SetWhsDocumentOnHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var FirstLine_P: Boolean; var HeaderIsChanged_P: Boolean)
+    var
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+    begin
+        //beterna SFI 15.04.20
+        //wenn nur ein Whse Docu dann auf Kopf schreiben, ansonsten leeren und Multiorder
+        if not FirstLine_P and (WarehouseActivityHeader_PT."Whse. Document No." = '') then
+            exit;
+
+        if FirstLine_P then begin
+            if WarehouseActivityHeader_PT."Whse. Document No." = '' then begin
+                WarehouseShipmentHeader_LT.Get(WarehouseActivityLine_PT."Whse. Document No.");
+
+                WarehouseActivityHeader_PT."Whse. Document Type" := WarehouseActivityLine_PT."Whse. Document Type";
+                WarehouseActivityHeader_PT."Whse. Document No." := WarehouseActivityLine_PT."Whse. Document No.";
+                WarehouseActivityHeader_PT."Picking Type" := WarehouseShipmentHeader_LT."Picking Type";
+                HeaderIsChanged_P := true;
+            end;
+            FirstLine_P := false;
+        end;
+
+        if (WarehouseActivityHeader_PT."Whse. Document No." <> WarehouseActivityLine_PT."Whse. Document No.") then begin
+
+            WarehouseActivityHeader_PT."Whse. Document Type" := WarehouseActivityHeader_PT."Whse. Document Type"::" ";
+            WarehouseActivityHeader_PT."Whse. Document No." := '';
+
+            //Multi und Ein EinzelAuftrag sollten nicht vermischt werden
+            WarehouseActivityLine_PT.TestField("Whse. Document Type", WarehouseActivityLine_PT."Whse. Document Type"::Shipment);
+            WarehouseShipmentHeader_LT.Get(WarehouseActivityLine_PT."Whse. Document No.");
+
+            if WarehouseActivityHeader_PT."Picking Type" = WarehouseActivityHeader_PT."Picking Type"::"Single Order" then
+                WarehouseActivityHeader_PT."Picking Type" := WarehouseShipmentHeader_LT."Picking Type";
+            WarehouseActivityHeader_PT.TestField("Picking Type", WarehouseActivityHeader_PT."Picking Type");
+            HeaderIsChanged_P := true;
+
+        end;
+    end;
+
+    procedure FillPickWkshLine(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; WhseWorksheetLine_PT: Record "Whse. Worksheet Line")
+    begin
+        //beterna SFI 15.04.20
+        WarehouseActivityLine_PT."Starting Date" := WhseWorksheetLine_PT."Shipment Date";
+    end;
+
+    procedure OnBeforeRunWhseCreatePick(var WhseWorksheetLine_PT: Record "Whse. Worksheet Line"; var IsHandled_P: Boolean)
+    begin
+        // beterna SFI 17.04.20
+        CreateWhsePick(WhseWorksheetLine_PT);
+        IsHandled_P := true;
+    end;
+
+    local procedure CreateWhsePick(var WhseWorksheetLine_PT: Record "Whse. Worksheet Line")
+    var
+        WkshPickLine_LT: Record "Whse. Worksheet Line";
+        WhseCreatePick_LR: Report "Create Pick";
+    begin
+        WkshPickLine_LT.Copy(WhseWorksheetLine_PT);
+        WhseCreatePick_LR.SetWkshPickLine(WkshPickLine_LT);
+
+        WhseCreatePick_LR.InitializeReport(
+          '',
+          0,
+          0,
+          6,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false);
+
+        WhseCreatePick_LR.RunModal;
+        if WhseCreatePick_LR.GetResultMessage then
+            WhseWorksheetLine_PT.AutofillQtyToHandle(WhseWorksheetLine_PT);
+        Clear(WhseCreatePick_LR);
+
+        WhseWorksheetLine_PT.Reset;
+        WhseWorksheetLine_PT.SetCurrentKey("Worksheet Template Name", Name, "Location Code", "Sorting Sequence No.");
+        WhseWorksheetLine_PT.FilterGroup := 2;
+        WhseWorksheetLine_PT.SetRange("Worksheet Template Name", WhseWorksheetLine_PT."Worksheet Template Name");
+        WhseWorksheetLine_PT.SetRange(Name, WhseWorksheetLine_PT.Name);
+        WhseWorksheetLine_PT.SetRange("Location Code", WhseWorksheetLine_PT."Location Code");
+        WhseWorksheetLine_PT.FilterGroup := 0;
+    end;
+
+    #endregion [pmde]
+
     procedure HideMessage(var IsHandled_P: Boolean)
     begin
         IsHandled_P := true;

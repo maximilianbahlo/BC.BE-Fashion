@@ -234,6 +234,7 @@ page 5079431 "IN DESADV Archive"
                 Tooltip = 'Öffne Geb. Wareneingänge';
                 Image = OpenJournal;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 
@@ -261,6 +262,7 @@ page 5079431 "IN DESADV Archive"
                     ApplicationArea = All;
                     Caption = 'Correction Protocol';
                     Tooltip = 'Correction Protocol';
+                    Image = InteractionLog;
                     RunObject = Page "IN DESADV Correction Protocol";
                     RunPageLink = "IN DESADV No." = FIELD("No.");
                     RunPageView = SORTING("Source No.");

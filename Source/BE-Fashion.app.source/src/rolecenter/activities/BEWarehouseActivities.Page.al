@@ -25,18 +25,6 @@ page 5232653 "BE.Warehouse Activities"
                     Tooltip = 'Specifies the value of the Advices field.';
                     ApplicationArea = All;
                 }
-
-                actions
-                {
-                    action("New Advic")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Advic';
-                        Tooltip = 'New Advic';
-                        RunObject = Page Advice;
-                        RunPageMode = Create;
-                    }
-                }
             }
             cuegroup("Warehouse Receipt")
             {
@@ -79,26 +67,6 @@ page 5232653 "BE.Warehouse Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "Warehouse Movements";
                 }
-
-                actions
-                {
-                    action(NewTransfer)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Transfer Document';
-                        Tooltip = 'New Transfer Document';
-                        RunObject = Page "Transfer Order";
-                        RunPageMode = Create;
-                    }
-                    action(NewAcitivity)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Activity Document';
-                        Tooltip = 'New Activity Document';
-                        RunObject = Page "Warehouse Movement";
-                        RunPageMode = Create;
-                    }
-                }
             }
             cuegroup(Others)
             {
@@ -126,6 +94,33 @@ page 5232653 "BE.Warehouse Activities"
                     CueRecordRef_L.GetTable(Rec);
                     CueSetup_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
                 end;
+            }
+            action("New Advic")
+            {
+                ApplicationArea = All;
+                Caption = 'New Advic';
+                Tooltip = 'New Advic';
+                Image = New;
+                RunObject = Page Advice;
+                RunPageMode = Create;
+            }
+            action(NewTransfer)
+            {
+                ApplicationArea = All;
+                Caption = 'New Transfer Document';
+                Tooltip = 'New Transfer Document';
+                Image = NewTransferOrder;
+                RunObject = Page "Transfer Order";
+                RunPageMode = Create;
+            }
+            action(NewAcitivity)
+            {
+                ApplicationArea = All;
+                Caption = 'New Activity Document';
+                Tooltip = 'New Activity Document';
+                Image = New;
+                RunObject = Page "Warehouse Movement";
+                RunPageMode = Create;
             }
         }
     }

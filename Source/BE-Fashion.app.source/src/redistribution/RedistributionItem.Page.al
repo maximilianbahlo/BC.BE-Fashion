@@ -74,6 +74,7 @@ page 5079272 "Redistribution Item"
                     ApplicationArea = All;
                     Caption = '&Ranking';
                     Tooltip = '&Ranking';
+                    Image = BOMLevel;
 
                     trigger OnAction()
                     begin
@@ -85,6 +86,7 @@ page 5079272 "Redistribution Item"
                     ApplicationArea = All;
                     Caption = '&Variants';
                     Tooltip = '&Variants';
+                    Image = ItemVariant;
 
                     trigger OnAction()
                     begin
@@ -100,6 +102,7 @@ page 5079272 "Redistribution Item"
                     ApplicationArea = All;
                     Caption = '&All Redistributions';
                     Tooltip = '&All Redistributions';
+                    Image = DistributionGroup;
 
                     trigger OnAction()
                     begin

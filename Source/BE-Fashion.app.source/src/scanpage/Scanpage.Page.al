@@ -34,6 +34,16 @@ page 5407507 Scanpage
                         ApplicationArea = All;
                         Caption = '- Control scanning in packages of goods issue';
                     }
+                    label(" - Repack Multi Order")
+                    {
+                        ApplicationArea = All;
+                        Caption = ' - Repack Multi Order';
+                    }
+                    label(" - Repack One Item Orders")
+                    {
+                        ApplicationArea = All;
+                        Caption = ' - Repack One Item Orders';
+                    }
                     label("- Create package for goods issue")
                     {
                         ApplicationArea = All;
@@ -170,6 +180,36 @@ page 5407507 Scanpage
                     ScanpagePackageTracking_GP.Run();
                 end;
             }
+            #region [pmde]
+            action("Repack &Container to Package")
+            {
+                Caption = 'Repack &Container to Package';
+                Image = PickLines;
+                Promoted = true;
+                PromotedCategory = Category4;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    Clear(ScanPageRepackMultiOrder_GP);
+                    ScanPageRepackMultiOrder_GP.Run;
+                end;
+            }
+            action("Repack &One Item Orders")
+            {
+                Caption = 'Repack &One Item Orders';
+                Image = PickWorksheet;
+                Promoted = true;
+                PromotedCategory = Category4;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    //CLEAR(ScanPageRepackOneItemOrder_GP);
+                    //ScanPageRepackOneItemOrder_GP.RUN;
+                end;
+            }
+            #endregion [pmde]
             action(PStatistic_N)
             {
                 ApplicationArea = All;
@@ -193,6 +233,7 @@ page 5407507 Scanpage
                 Tooltip = '&WS Statistic';
                 Image = Statistics;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Category5;
                 PromotedIsBig = true;
 
@@ -230,5 +271,6 @@ page 5407507 Scanpage
         ScanformPackStatistic_GP: Page "Scanpage Pack. Statistic";
         ScanpagePackageTracking_GP: Page "Scanpage Package Tracking";
         ScanPagePostWhse_GP: Page "Scanpage Whse. Ship. Posting";
+        ScanPageRepackMultiOrder_GP: Page "Scan Page Repack Multi Order";
 }
 

@@ -443,6 +443,7 @@ page 5232604 "Accountant Role Center FN"
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     Tooltip = 'Control Lines WWS';
+                    Image = Line;
                     RunObject = Page "Control Lines WWS";
                 }
                 action("Control Lines EDI")
@@ -450,6 +451,7 @@ page 5232604 "Accountant Role Center FN"
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
                     Tooltip = 'Control Lines EDI';
+                    Image = Line;
                     RunObject = Page "Control Lines EDI";
                 }
                 action("Control Lines IC")
@@ -457,6 +459,7 @@ page 5232604 "Accountant Role Center FN"
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
                     Tooltip = 'Control Lines IC';
+                    Image = Line;
                     RunObject = Page "Control Lines IC";
                 }
                 action("Control Lines NAS")
@@ -464,6 +467,7 @@ page 5232604 "Accountant Role Center FN"
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
                     Tooltip = 'Control Lines NAS';
+                    Image = Line;
                     RunObject = Page "Control Lines Job Queue";
                 }
                 action("Control Lines FICO")
@@ -471,6 +475,7 @@ page 5232604 "Accountant Role Center FN"
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
                     Tooltip = 'Control Lines FICO';
+                    Image = Line;
                     RunObject = Page "Control Lines FICO";
                 }
                 action("<Page Control Line Company Setup>")

@@ -86,6 +86,7 @@ page 5232621 "Posted Price Management List"
                     Tooltip = 'Location Messages';
                     Image = ExportMessage;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Price Management Locations";
                     RunPageLink = "Document No." = FIELD("Source Document No.");

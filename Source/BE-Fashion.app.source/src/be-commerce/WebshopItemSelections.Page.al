@@ -194,6 +194,7 @@ page 5407572 "Webshop Item Selections"
                 ApplicationArea = All;
                 Caption = 'Verfügbarkeit Variante';
                 Tooltip = 'Verfügbarkeit Variante';
+                Image = ItemAvailability;
 
                 trigger OnAction()
                 var
@@ -216,6 +217,7 @@ page 5407572 "Webshop Item Selections"
                 Tooltip = 'Starte Freigabe für Webshop';
                 Image = Start;
                 Promoted = true;
+                PromotedOnly = true;
 
                 trigger OnAction()
                 var

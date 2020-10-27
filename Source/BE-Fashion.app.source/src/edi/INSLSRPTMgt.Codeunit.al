@@ -1011,8 +1011,8 @@ codeunit 5079462 "IN SLSRPT Mgt."
         SalesShipmentLine_LT: Record "Sales Shipment Line";
         ReturnReceiptHeader_LT: Record "Return Receipt Header";
         ReturnReceiptLine_LT: Record "Return Receipt Line";
-        SalesHeaderCreated_LTT: Record "Sales Header" temporary;
-        SalesInvoiceBuffer_LTT: Record "Sales Header" temporary;
+        TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
+        TempSalesInvoiceBuffer_LTT: Record "Sales Header" temporary;
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         SalesPost_LC: Codeunit "Sales-Post";
         SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
@@ -1022,10 +1022,10 @@ codeunit 5079462 "IN SLSRPT Mgt."
         PostShipmentTxt: Label 'Post Shipment';
         PostInvoiceTxt: Label 'Post Invoice';
     begin
-        SalesHeaderCreated_LTT.Reset();
-        SalesHeaderCreated_LTT.DeleteAll();
-        SalesInvoiceBuffer_LTT.Reset();
-        SalesInvoiceBuffer_LTT.DeleteAll();
+        TempSalesHeaderCreated_LTT.Reset();
+        TempSalesHeaderCreated_LTT.DeleteAll();
+        TempSalesInvoiceBuffer_LTT.Reset();
+        TempSalesInvoiceBuffer_LTT.DeleteAll();
 
         INSLSRPTLine_LT.Reset();
         INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
@@ -1035,12 +1035,12 @@ codeunit 5079462 "IN SLSRPT Mgt."
 
             repeat
                 if not INSLSRPTLine_LT."Ignore Line" then begin //HB AxS 24.07.14
-                    if not FindSalesHeader(INSLSRPTHeader_PT, INSLSRPTLine_LT, Invoice_P, SalesHeaderCreated_LTT, SalesHeader_LT) then
-                        CreateSalesOrderHeader(INSLSRPTHeader_PT, INSLSRPTLine_LT, Invoice_P, SalesHeaderCreated_LTT, SalesHeader_LT);
+                    if not FindSalesHeader(INSLSRPTHeader_PT, INSLSRPTLine_LT, Invoice_P, TempSalesHeaderCreated_LTT, SalesHeader_LT) then
+                        CreateSalesOrderHeader(INSLSRPTHeader_PT, INSLSRPTLine_LT, Invoice_P, TempSalesHeaderCreated_LTT, SalesHeader_LT);
                     NextLineNo_L := 0;
                     CreateSalesLine(INSLSRPTLine_LT, SalesHeader_LT, NextLineNo_L);
                     if Invoice_P then
-                        UpdateSalesInvoiceBuffer(INSLSRPTHeader_PT, INSLSRPTLine_LT, SalesInvoiceBuffer_LTT);
+                        UpdateSalesInvoiceBuffer(INSLSRPTHeader_PT, INSLSRPTLine_LT, TempSalesInvoiceBuffer_LTT);
                 end;
                 DialogMgt_LC.UpdateDialog(0);
             until INSLSRPTLine_LT.Next() = 0;
@@ -1048,12 +1048,12 @@ codeunit 5079462 "IN SLSRPT Mgt."
         end;
 
         //Lieferung buchen
-        SalesHeaderCreated_LTT.Reset();
-        if SalesHeaderCreated_LTT.FindSet() then begin
+        TempSalesHeaderCreated_LTT.Reset();
+        if TempSalesHeaderCreated_LTT.FindSet() then begin
             Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(SalesHeaderCreated_LTT.Count(), PostShipmentTxt);
+            DialogMgt_LC.OpenDialog(TempSalesHeaderCreated_LTT.Count(), PostShipmentTxt);
             repeat
-                SalesHeader_LT.Get(SalesHeaderCreated_LTT."Document Type", SalesHeaderCreated_LTT."No.");
+                SalesHeader_LT.Get(TempSalesHeaderCreated_LTT."Document Type", TempSalesHeaderCreated_LTT."No.");
                 SalesHeader_LT.Invoice := false;
                 case SalesHeader_LT."Document Type" of
                     SalesHeader_LT."Document Type"::Order:
@@ -1065,19 +1065,19 @@ codeunit 5079462 "IN SLSRPT Mgt."
                 SalesPost_LC.Run(SalesHeader_LT);
 
                 DialogMgt_LC.UpdateDialog(0);
-            until SalesHeaderCreated_LTT.Next() = 0;
+            until TempSalesHeaderCreated_LTT.Next() = 0;
             DialogMgt_LC.CloseDialog();
         end;
 
         //Rechnung erstellen und buchen
         if Invoice_P then begin
-            SalesInvoiceBuffer_LTT.Reset();
-            if SalesInvoiceBuffer_LTT.FindSet() then begin
+            TempSalesInvoiceBuffer_LTT.Reset();
+            if TempSalesInvoiceBuffer_LTT.FindSet() then begin
                 Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(SalesInvoiceBuffer_LTT.Count(), PostInvoiceTxt);
+                DialogMgt_LC.OpenDialog(TempSalesInvoiceBuffer_LTT.Count(), PostInvoiceTxt);
                 repeat
                     DialogMgt_LC.UpdateDialog(0);
-                    CreateSalesInvoiceHeader(INSLSRPTHeader_PT, SalesInvoiceBuffer_LTT, SalesHeader_LT);
+                    CreateSalesInvoiceHeader(INSLSRPTHeader_PT, TempSalesInvoiceBuffer_LTT, SalesHeader_LT);
 
                     if SalesHeader_LT."Document Type" = SalesHeader_LT."Document Type"::Invoice then begin
                         SalesShipmentHeader_LT.Reset();
@@ -1136,7 +1136,7 @@ codeunit 5079462 "IN SLSRPT Mgt."
                     SalesHeader_LT.Find('='); //BEDAV BL 24.01.2017
                     SalesPost_LC.Run(SalesHeader_LT);
 
-                until SalesInvoiceBuffer_LTT.Next() = 0;
+                until TempSalesInvoiceBuffer_LTT.Next() = 0;
                 DialogMgt_LC.CloseDialog();
             end;
         end;

@@ -28,42 +28,6 @@ page 5232613 "Business Manager Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
-
-                actions
-                {
-                    action("New Vendor")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Vendor';
-                        Tooltip = 'New Vendor';
-                        RunObject = Page "Vendor Card";
-                        RunPageMode = Create;
-                    }
-                    action("New Purchase Order")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Purchase Order';
-                        Tooltip = 'New Purchase Order';
-                        RunObject = Page "Purchase Order";
-                        RunPageMode = Create;
-                    }
-                    action("Order Planning")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Order Planning';
-                        Tooltip = 'Order Planning';
-                        RunObject = Page "Order Planning";
-                        RunPageMode = Create;
-                    }
-                    action("Production Forecast")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Production Forecast';
-                        Tooltip = 'Production Forecast';
-                        RunObject = Page "Demand Forecast";
-                        RunPageMode = Create;
-                    }
-                }
             }
             cuegroup(Warehouse)
             {
@@ -79,18 +43,6 @@ page 5232613 "Business Manager Activities"
                     Tooltip = 'Specifies the value of the Posted Receipts - Today field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Sales Order List";
-                }
-
-                actions
-                {
-                    action("New Warehouse Receipt")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Warehouse Receipt';
-                        Tooltip = 'New Warehouse Receipt';
-                        RunObject = Page "Warehouse Receipt";
-                        RunPageMode = Create;
-                    }
                 }
             }
             cuegroup(Receivables)
@@ -114,24 +66,6 @@ page 5232613 "Business Manager Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "Customer List";
                 }
-
-                actions
-                {
-                    action("Edit Cash Receipt Journal")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Edit Cash Receipt Journal';
-                        Tooltip = 'Edit Cash Receipt Journal';
-                        RunObject = Page "Cash Receipt Journal";
-                    }
-                    action(Navigate)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Navigate';
-                        Tooltip = 'Navigate';
-                        RunObject = Page Navigate;
-                    }
-                }
             }
             cuegroup(Payables)
             {
@@ -147,24 +81,6 @@ page 5232613 "Business Manager Activities"
                     Tooltip = 'Specifies the value of the Vendors - Payment on Hold field.';
                     ApplicationArea = All;
                     DrillDownPageID = "Vendor List";
-                }
-
-                actions
-                {
-                    action("Edit Payment Journal")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Edit Payment Journal';
-                        Tooltip = 'Edit Payment Journal';
-                        RunObject = Page "Payment Journal";
-                    }
-                    action("Edit Bank Acc. Reconciliation")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Edit Bank Acc. Reconciliation';
-                        Tooltip = 'Edit Bank Acc. Reconciliation';
-                        RunObject = Page "Bank Acc. Reconciliation";
-                    }
                 }
             }
         }
@@ -189,6 +105,83 @@ page 5232613 "Business Manager Activities"
                     CueRecordRef_L.GetTable(Rec);
                     CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
                 end;
+            }
+            action("New Vendor")
+            {
+                ApplicationArea = All;
+                Caption = 'New Vendor';
+                Tooltip = 'New Vendor';
+                Image = Vendor;
+                RunObject = Page "Vendor Card";
+                RunPageMode = Create;
+            }
+            action("New Purchase Order")
+            {
+                ApplicationArea = All;
+                Caption = 'New Purchase Order';
+                Tooltip = 'New Purchase Order';
+                Image = Purchase;
+                RunObject = Page "Purchase Order";
+                RunPageMode = Create;
+            }
+            action("Order Planning")
+            {
+                ApplicationArea = All;
+                Caption = 'Order Planning';
+                Tooltip = 'Order Planning';
+                Image = PlannedOrder;
+                RunObject = Page "Order Planning";
+                RunPageMode = Create;
+            }
+            action("Production Forecast")
+            {
+                ApplicationArea = All;
+                Caption = 'Production Forecast';
+                Tooltip = 'Production Forecast';
+                Image = Forecast;
+                RunObject = Page "Demand Forecast";
+                RunPageMode = Create;
+            }
+            action("New Warehouse Receipt")
+            {
+                ApplicationArea = All;
+                Caption = 'New Warehouse Receipt';
+                Tooltip = 'New Warehouse Receipt';
+                Image = NewWarehouseReceipt;
+                RunObject = Page "Warehouse Receipt";
+                RunPageMode = Create;
+            }
+            action("Edit Cash Receipt Journal")
+            {
+                ApplicationArea = All;
+                Caption = 'Edit Cash Receipt Journal';
+                Tooltip = 'Edit Cash Receipt Journal';
+                Image = EditJournal;
+                RunObject = Page "Cash Receipt Journal";
+            }
+            action(Navigate)
+            {
+                ApplicationArea = All;
+                Caption = 'Navigate';
+                Tooltip = 'Navigate';
+                Image = Navigate;
+                RunObject = Page Navigate;
+            }
+            action("Edit Payment Journal")
+            {
+                ApplicationArea = All;
+                Caption = 'Edit Payment Journal';
+                Tooltip = 'Edit Payment Journal';
+                Image = EditJournal;
+                RunObject = Page "Payment Journal";
+            }
+            action("Edit Bank Acc. Reconciliation")
+            {
+                ApplicationArea = All;
+                Caption = 'Edit Bank Acc. Reconciliation';
+                Tooltip = 'Edit Bank Acc. Reconciliation';
+                Image = Bank;
+                RunObject = Page "Bank Acc. Reconciliation";
             }
         }
     }

@@ -364,6 +364,7 @@ page 5079218 "Bundle Line"
                     Tooltip = 'Re&lease';
                     Image = ReleaseDoc;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     ShortCutKey = 'F9';
 

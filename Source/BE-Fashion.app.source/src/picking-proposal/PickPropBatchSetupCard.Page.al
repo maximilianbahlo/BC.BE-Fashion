@@ -220,6 +220,7 @@ page 5407854 "Pick. Prop. Batch Setup Card"
                 Tooltip = 'Start Batch';
                 Image = Start;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

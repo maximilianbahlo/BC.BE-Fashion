@@ -269,7 +269,7 @@ codeunit 5079204 "Whse. Freight Cost Mgt."
                     Clear(SalesOrdersperPostWhsShip_LQ);
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_WhsShipmentNo, WhseDocument_P);
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Source_Type, Database::"Sales Line");
-                    SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Type_SalesLine, SalesOrdersperPostWhsShip_LQ.Filter_Type_SalesLine::Resource);
+                    SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Type_SalesLine, Enum::"Sales Line Type"::Resource);
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_No_SalesLine, ResourceNo_P);
                     if SalesOrdersperPostWhsShip_LQ.Open() then
                         if SalesOrdersperPostWhsShip_LQ.Read() then begin
@@ -283,7 +283,7 @@ codeunit 5079204 "Whse. Freight Cost Mgt."
                     Clear(SalesOrdersperWhsShip_LQ);
                     SalesOrdersperWhsShip_LQ.SetRange(Filter_PostedWhsShipmentNo, WhseDocument_P);
                     SalesOrdersperWhsShip_LQ.SetRange(Filter_Source_Type, Database::"Sales Line");
-                    SalesOrdersperWhsShip_LQ.SetRange(Filter_Type_SalesLine, SalesOrdersperWhsShip_LQ.Filter_Type_SalesLine::Resource);
+                    SalesOrdersperWhsShip_LQ.SetRange(Filter_Type_SalesLine, Enum::"Sales Line Type"::Resource);
                     SalesOrdersperWhsShip_LQ.SetRange(Filter_No_SalesLine, ResourceNo_P);
                     if SalesOrdersperWhsShip_LQ.Open() then
                         if SalesOrdersperWhsShip_LQ.Read() then begin
@@ -341,7 +341,7 @@ codeunit 5079204 "Whse. Freight Cost Mgt."
                     Clear(SalesOrdersperPostWhsShip_LQ);
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_WhsShipmentNo, WhseDocument_P);
                     SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Source_Type, Database::"Sales Line");
-                    SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Type_SalesLine, SalesOrdersperPostWhsShip_LQ.Filter_Type_SalesLine::Resource);
+                    SalesOrdersperPostWhsShip_LQ.SetRange(Filter_Type_SalesLine, Enum::"Sales Line Type"::Resource);
                     if SalesOrdersperPostWhsShip_LQ.Open() then
                         while SalesOrdersperPostWhsShip_LQ.Read() do
                             if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesOrdersperPostWhsShip_LQ.Source_No) and SalesHeader_LT."Freight Cost From Shop" then begin
@@ -724,13 +724,13 @@ codeunit 5079204 "Whse. Freight Cost Mgt."
     [Scope('OnPrem')]
     procedure ProcessFreightCosts(SalesHeader_PT: Record "Sales Header")
     var
-        PostWhsShipHeader_LTT: Record "Posted Whse. Shipment Header" temporary;
+        TempPostWhsShipHeader_LTT: Record "Posted Whse. Shipment Header" temporary;
         WhseFreightCostMgt_LC: Codeunit "Whse. Freight Cost Mgt.";
     begin
         // beterna SKe 11.04.2019
         // Frachtkostenberechnung bei Übernahme der Verkaufslieferzeilen in eine Verkaufsrechnung
-        GetPostedWhsShipHeaderInSalesInvoice(SalesHeader_PT, PostWhsShipHeader_LTT);
-        WhseFreightCostMgt_LC.FreightCostsCalculation(SalesHeader_PT, PostWhsShipHeader_LTT);
+        GetPostedWhsShipHeaderInSalesInvoice(SalesHeader_PT, TempPostWhsShipHeader_LTT);
+        WhseFreightCostMgt_LC.FreightCostsCalculation(SalesHeader_PT, TempPostWhsShipHeader_LTT);
     end;
 
     local procedure GetPostedWhsShipHeaderInSalesInvoice(SalesHeader_PT: Record "Sales Header"; var PostWhsShipHeader_PTT: Record "Posted Whse. Shipment Header" temporary)

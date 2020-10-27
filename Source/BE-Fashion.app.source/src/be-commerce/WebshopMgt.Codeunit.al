@@ -35,8 +35,8 @@ codeunit 5407541 "Webshop Mgt."
         // Ergänzung der Felder, bei denen der UpdateItem Request ausgelöst werden soll
         if (NewItem_PT."No. 2" <> OldItem_PT."No. 2")
            or (NewItem_PT.Description <> OldItem_PT.Description)
-           or (NewItem_PT.Brand <> NewItem_PT.Brand)
-           or (NewItem_PT."Vendor No." <> NewItem_PT."Vendor No.")
+           or (NewItem_PT.Brand <> OldItem_PT.Brand)
+           or (NewItem_PT."Vendor No." <> OldItem_PT."Vendor No.")
            or (NewItem_PT."Webshop Item" <> OldItem_PT."Webshop Item")  // Achtung bei Deaktivierung
         then
             SetUpdateItem(NewItem_PT."No.", WebshopChannel_P);

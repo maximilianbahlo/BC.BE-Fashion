@@ -293,7 +293,7 @@ codeunit 5138650 "Production BOM Mgt."
         ProdBOMSize_LT: Record "Production BOM Size Matrix";
         ProdBOMBase_LT: Record "Production BOM Line";
         ProdBOMConsumption_LT: Record "Production BOM Consumption";
-        SizeAssignedTmp_LT: Record "Sizes Assigned" temporary;
+        TempSizeAssigned_LTT: Record "Sizes Assigned" temporary;
         Item_LT: Record Item;
         RecRef_L: RecordRef;
         RecRefSizes_L: RecordRef;
@@ -352,13 +352,13 @@ codeunit 5138650 "Production BOM Mgt."
                                 ProdBOMSize_LT.SetRange("Model Size Run", SizeRunsAss_LT."Size Run");
                                 ProdBOMSize_LT.SetRange("Ingredient No.", ProdBOMCol_LT."Ingredient No.");
                                 if ProdBOMSize_LT.FindSet() then begin
-                                    SizeAssignedTmp_LT.DeleteAll();
+                                    TempSizeAssigned_LTT.DeleteAll();
                                     repeat
-                                        if not SizeAssignedTmp_LT.Get(ProdBOMSize_LT."Ingredient Size Run", ProdBOMSize_LT."Ingredient Size") then begin
-                                            SizeAssignedTmp_LT.Init();
-                                            SizeAssignedTmp_LT."Size Run" := ProdBOMSize_LT."Ingredient Size Run";
-                                            SizeAssignedTmp_LT.Size := ProdBOMSize_LT."Ingredient Size";
-                                            SizeAssignedTmp_LT.Insert();
+                                        if not TempSizeAssigned_LTT.Get(ProdBOMSize_LT."Ingredient Size Run", ProdBOMSize_LT."Ingredient Size") then begin
+                                            TempSizeAssigned_LTT.Init();
+                                            TempSizeAssigned_LTT."Size Run" := ProdBOMSize_LT."Ingredient Size Run";
+                                            TempSizeAssigned_LTT.Size := ProdBOMSize_LT."Ingredient Size";
+                                            TempSizeAssigned_LTT.Insert();
 
                                             LineNo_L := LineNo_L + 1;
                                             ProdBOMMatrix_PT.Init();

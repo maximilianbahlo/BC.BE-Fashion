@@ -424,6 +424,7 @@ page 5079423 "OUT INVOIC List"
                     Tooltip = 'Selected Lines &Export to file';
                     Image = Export;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

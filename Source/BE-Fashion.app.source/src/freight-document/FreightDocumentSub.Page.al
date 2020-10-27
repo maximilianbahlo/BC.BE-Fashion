@@ -116,6 +116,7 @@ page 5079333 "Freight Document Sub"
                 Tooltip = 'Open Logistic Document';
                 Image = OpenJournal;
                 Promoted = true;
+                PromotedOnly = true;
 
                 trigger OnAction()
                 var

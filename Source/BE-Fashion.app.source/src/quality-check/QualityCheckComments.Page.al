@@ -49,6 +49,7 @@ page 5232680 "Quality Check Comments"
                 Tooltip = 'Edit Text';
                 Image = EditLines;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+E';

@@ -339,7 +339,7 @@ report 5079405 "Purchase - Invoice FN"
                             AutoFormatExpression = "Purch. Inv. Line".GetCurrencyCode();
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine_VATAmountText; VATAmountLine_GTT.VATAmountText())
+                        column(VATAmountLine_VATAmountText; TempVATAmountLine_GTT.VATAmountText())
                         {
                         }
                         column(Purch__Inv__Line_Amount_Control139; Amount)
@@ -370,7 +370,7 @@ report 5079405 "Purchase - Invoice FN"
                             AutoFormatExpression = "Purch. Inv. Line".GetCurrencyCode();
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine_VATAmountText_Control72; VATAmountLine_GTT.VATAmountText())
+                        column(VATAmountLine_VATAmountText_Control72; TempVATAmountLine_GTT.VATAmountText())
                         {
                         }
                         column(TotalExclVATText_Control73; TotalExclVATText_G)
@@ -508,19 +508,19 @@ report 5079405 "Purchase - Invoice FN"
                             if (Type = Type::"G/L Account") and (not ShowInternalInfo_G) then
                                 "No." := '';
 
-                            VATAmountLine_GTT.Init();
-                            VATAmountLine_GTT."VAT Identifier" := "Purch. Inv. Line"."VAT Identifier";
-                            VATAmountLine_GTT."VAT Calculation Type" := "VAT Calculation Type";
-                            VATAmountLine_GTT."Tax Group Code" := "Tax Group Code";
-                            VATAmountLine_GTT."Use Tax" := "Use Tax";
-                            VATAmountLine_GTT."VAT %" := "VAT %";
-                            VATAmountLine_GTT."VAT Base" := Amount;
-                            VATAmountLine_GTT."Amount Including VAT" := "Amount Including VAT";
-                            VATAmountLine_GTT."Line Amount" := "Line Amount";
+                            TempVATAmountLine_GTT.Init();
+                            TempVATAmountLine_GTT."VAT Identifier" := "Purch. Inv. Line"."VAT Identifier";
+                            TempVATAmountLine_GTT."VAT Calculation Type" := "VAT Calculation Type";
+                            TempVATAmountLine_GTT."Tax Group Code" := "Tax Group Code";
+                            TempVATAmountLine_GTT."Use Tax" := "Use Tax";
+                            TempVATAmountLine_GTT."VAT %" := "VAT %";
+                            TempVATAmountLine_GTT."VAT Base" := Amount;
+                            TempVATAmountLine_GTT."Amount Including VAT" := "Amount Including VAT";
+                            TempVATAmountLine_GTT."Line Amount" := "Line Amount";
                             if "Allow Invoice Disc." then
-                                VATAmountLine_GTT."Inv. Disc. Base Amount" := "Line Amount";
-                            VATAmountLine_GTT."Invoice Discount Amount" := "Inv. Discount Amount";
-                            VATAmountLine_GTT.InsertLine();
+                                TempVATAmountLine_GTT."Inv. Disc. Base Amount" := "Line Amount";
+                            TempVATAmountLine_GTT."Invoice Discount Amount" := "Inv. Discount Amount";
+                            TempVATAmountLine_GTT.InsertLine();
 
                             AllowVATDisctxt_G := Format("Purch. Inv. Line"."Allow Invoice Disc.");
                             PurchInLineTypeNo_G := "Purch. Inv. Line".Type.AsInteger();
@@ -542,7 +542,7 @@ report 5079405 "Purchase - Invoice FN"
                             VatTxt: Label '%1% VAT', Comment = '%1';
                             VatAmountTxt: Label 'VAT Amount';
                         begin
-                            VATAmountLine_GTT.DeleteAll();
+                            TempVATAmountLine_GTT.DeleteAll();
                             MoreLines_G := Find('+');
                             while MoreLines_G and (Description = '') and ("No." = '') and (Quantity = 0) and (Amount = 0) do
                                 MoreLines_G := Next(-1) <> 0;
@@ -569,109 +569,109 @@ report 5079405 "Purchase - Invoice FN"
                     dataitem(VATCounter; "Integer")
                     {
                         DataItemTableView = SORTING(Number);
-                        column(VATAmountLine__VAT_Base_; VATAmountLine_GTT."VAT Base")
+                        column(VATAmountLine__VAT_Base_; TempVATAmountLine_GTT."VAT Base")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__VAT_Amount_; VATAmountLine_GTT."VAT Amount")
+                        column(VATAmountLine__VAT_Amount_; TempVATAmountLine_GTT."VAT Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__Line_Amount_; VATAmountLine_GTT."Line Amount")
+                        column(VATAmountLine__Line_Amount_; TempVATAmountLine_GTT."Line Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__Inv__Disc__Base_Amount_; VATAmountLine_GTT."Inv. Disc. Base Amount")
+                        column(VATAmountLine__Inv__Disc__Base_Amount_; TempVATAmountLine_GTT."Inv. Disc. Base Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__Invoice_Discount_Amount_; VATAmountLine_GTT."Invoice Discount Amount")
+                        column(VATAmountLine__Invoice_Discount_Amount_; TempVATAmountLine_GTT."Invoice Discount Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__VAT___; VATAmountLine_GTT."VAT %")
+                        column(VATAmountLine__VAT___; TempVATAmountLine_GTT."VAT %")
                         {
                             DecimalPlaces = 0 : 5;
                         }
-                        column(VATAmountLine__VAT_Base__Control101; VATAmountLine_GTT."VAT Base")
+                        column(VATAmountLine__VAT_Base__Control101; TempVATAmountLine_GTT."VAT Base")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__VAT_Amount__Control102; VATAmountLine_GTT."VAT Amount")
+                        column(VATAmountLine__VAT_Amount__Control102; TempVATAmountLine_GTT."VAT Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__VAT_Identifier_; VATAmountLine_GTT."VAT Identifier")
+                        column(VATAmountLine__VAT_Identifier_; TempVATAmountLine_GTT."VAT Identifier")
                         {
                         }
-                        column(VATAmountLine__Line_Amount__Control92; VATAmountLine_GTT."Line Amount")
-                        {
-                            AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
-                            AutoFormatType = 1;
-                        }
-                        column(VATAmountLine__Inv__Disc__Base_Amount__Control93; VATAmountLine_GTT."Inv. Disc. Base Amount")
+                        column(VATAmountLine__Line_Amount__Control92; TempVATAmountLine_GTT."Line Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__Invoice_Discount_Amount__Control94; VATAmountLine_GTT."Invoice Discount Amount")
+                        column(VATAmountLine__Inv__Disc__Base_Amount__Control93; TempVATAmountLine_GTT."Inv. Disc. Base Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__VAT_Base__Control105; VATAmountLine_GTT."VAT Base")
+                        column(VATAmountLine__Invoice_Discount_Amount__Control94; TempVATAmountLine_GTT."Invoice Discount Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__VAT_Amount__Control106; VATAmountLine_GTT."VAT Amount")
+                        column(VATAmountLine__VAT_Base__Control105; TempVATAmountLine_GTT."VAT Base")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__Line_Amount__Control133; VATAmountLine_GTT."Line Amount")
+                        column(VATAmountLine__VAT_Amount__Control106; TempVATAmountLine_GTT."VAT Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__Inv__Disc__Base_Amount__Control134; VATAmountLine_GTT."Inv. Disc. Base Amount")
+                        column(VATAmountLine__Line_Amount__Control133; TempVATAmountLine_GTT."Line Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__Invoice_Discount_Amount__Control135; VATAmountLine_GTT."Invoice Discount Amount")
+                        column(VATAmountLine__Inv__Disc__Base_Amount__Control134; TempVATAmountLine_GTT."Inv. Disc. Base Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__VAT_Base__Control109; VATAmountLine_GTT."VAT Base")
+                        column(VATAmountLine__Invoice_Discount_Amount__Control135; TempVATAmountLine_GTT."Invoice Discount Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__VAT_Amount__Control110; VATAmountLine_GTT."VAT Amount")
+                        column(VATAmountLine__VAT_Base__Control109; TempVATAmountLine_GTT."VAT Base")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__Line_Amount__Control111; VATAmountLine_GTT."Line Amount")
+                        column(VATAmountLine__VAT_Amount__Control110; TempVATAmountLine_GTT."VAT Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__Inv__Disc__Base_Amount__Control125; VATAmountLine_GTT."Inv. Disc. Base Amount")
+                        column(VATAmountLine__Line_Amount__Control111; TempVATAmountLine_GTT."Line Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__Invoice_Discount_Amount__Control126; VATAmountLine_GTT."Invoice Discount Amount")
+                        column(VATAmountLine__Inv__Disc__Base_Amount__Control125; TempVATAmountLine_GTT."Inv. Disc. Base Amount")
+                        {
+                            AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
+                            AutoFormatType = 1;
+                        }
+                        column(VATAmountLine__Invoice_Discount_Amount__Control126; TempVATAmountLine_GTT."Invoice Discount Amount")
                         {
                             AutoFormatExpression = "Purch. Inv. Header"."Currency Code";
                             AutoFormatType = 1;
@@ -715,12 +715,12 @@ report 5079405 "Purchase - Invoice FN"
 
                         trigger OnAfterGetRecord()
                         begin
-                            VATAmountLine_GTT.GetLine(Number);
+                            TempVATAmountLine_GTT.GetLine(Number);
                         end;
 
                         trigger OnPreDataItem()
                         begin
-                            SetRange(Number, 1, VATAmountLine_GTT.Count());
+                            SetRange(Number, 1, TempVATAmountLine_GTT.Count());
                             // use rdlc instead
                             // CurrReport.CreateTotals(
                             //   VATAmountLine_GTT."Line Amount", VATAmountLine_GTT."Inv. Disc. Base Amount",
@@ -752,11 +752,11 @@ report 5079405 "Purchase - Invoice FN"
                         {
                             AutoFormatType = 1;
                         }
-                        column(VATAmountLine__VAT____Control155; VATAmountLine_GTT."VAT %")
+                        column(VATAmountLine__VAT____Control155; TempVATAmountLine_GTT."VAT %")
                         {
                             DecimalPlaces = 0 : 5;
                         }
-                        column(VATAmountLine__VAT_Identifier__Control156; VATAmountLine_GTT."VAT Identifier")
+                        column(VATAmountLine__VAT_Identifier__Control156; TempVATAmountLine_GTT."VAT Identifier")
                         {
                         }
                         column(VALVATBaseLCY_Control157; VALVATBaseLCY_G)
@@ -802,10 +802,10 @@ report 5079405 "Purchase - Invoice FN"
 
                         trigger OnAfterGetRecord()
                         begin
-                            VATAmountLine_GTT.GetLine(Number);
+                            TempVATAmountLine_GTT.GetLine(Number);
 
-                            VALVATBaseLCY_G := Round(VATAmountLine_GTT."VAT Base" / "Purch. Inv. Header"."Currency Factor");
-                            VALVATAmountLCY_G := Round(VATAmountLine_GTT."VAT Amount" / "Purch. Inv. Header"."Currency Factor");
+                            VALVATBaseLCY_G := Round(TempVATAmountLine_GTT."VAT Base" / "Purch. Inv. Header"."Currency Factor");
+                            VALVATAmountLCY_G := Round(TempVATAmountLine_GTT."VAT Amount" / "Purch. Inv. Header"."Currency Factor");
                         end;
 
                         trigger OnPreDataItem()
@@ -819,7 +819,7 @@ report 5079405 "Purchase - Invoice FN"
                             then
                                 CurrReport.Break();
 
-                            SetRange(Number, 1, VATAmountLine_GTT.Count());
+                            SetRange(Number, 1, TempVATAmountLine_GTT.Count());
                             //  use rdlc instead
                             // CurrReport.CreateTotals(VALVATBaseLCY_G, VALVATAmountLCY_G);
 
@@ -1094,7 +1094,7 @@ report 5079405 "Purchase - Invoice FN"
         ShipmentMethod_GT: Record "Shipment Method";
         PaymentTerms_GT: Record "Payment Terms";
         SalesPurchPerson_GT: Record "Salesperson/Purchaser";
-        VATAmountLine_GTT: Record "VAT Amount Line" temporary;
+        TempVATAmountLine_GTT: Record "VAT Amount Line" temporary;
         DimSetEntry1_GT: Record "Dimension Set Entry";
         DimSetEntry2_GT: Record "Dimension Set Entry";
         RespCenter_GT: Record "Responsibility Center";

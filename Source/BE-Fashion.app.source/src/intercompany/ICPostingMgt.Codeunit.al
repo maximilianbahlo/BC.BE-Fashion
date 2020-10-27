@@ -1291,7 +1291,7 @@ codeunit 5232605 "IC Posting Mgt."
         ReturnShipmentLine_LT: Record "Return Shipment Line";
         DestGLSetup_LT: Record "General Ledger Setup";
         GLEntry_LT: Record "G/L Entry";
-        SalesCrMemoLine_LTT: Record "Sales Cr.Memo Line" temporary;
+        TempSalesCrMemoLine_LTT: Record "Sales Cr.Memo Line" temporary;
         PurchLine_LT: Record "Purchase Line";
         GLSetup_LT: Record "General Ledger Setup";
         PurchGetReturnShipments_LC: Codeunit "Purch.-Get Return Shipments";
@@ -1406,9 +1406,9 @@ codeunit 5232605 "IC Posting Mgt."
                         PurchLine_LT.TestField("VAT %", SalesCrMemoLine_LT."VAT %");
                     // ...BEDAV USC 17.10.14
                 end else begin
-                    SalesCrMemoLine_LTT.Init();
-                    SalesCrMemoLine_LTT.TransferFields(SalesCrMemoLine_LT);
-                    SalesCrMemoLine_LTT.Insert();
+                    TempSalesCrMemoLine_LTT.Init();
+                    TempSalesCrMemoLine_LTT.TransferFields(SalesCrMemoLine_LT);
+                    TempSalesCrMemoLine_LTT.Insert();
                 end;
             until SalesCrMemoLine_LT.Next() = 0;
         end;
@@ -1424,13 +1424,13 @@ codeunit 5232605 "IC Posting Mgt."
 
         if SalesCrMemoLine_LT.Find('-') then
             repeat
-                SalesCrMemoLine_LTT.Init();
-                SalesCrMemoLine_LTT.TransferFields(SalesCrMemoLine_LT);
-                SalesCrMemoLine_LTT.Insert();
+                TempSalesCrMemoLine_LTT.Init();
+                TempSalesCrMemoLine_LTT.TransferFields(SalesCrMemoLine_LT);
+                TempSalesCrMemoLine_LTT.Insert();
             until SalesCrMemoLine_LT.Next() = 0;
 
-        SalesCrMemoLine_LTT.Reset();
-        if SalesCrMemoLine_LTT.Find('-') then begin
+        TempSalesCrMemoLine_LTT.Reset();
+        if TempSalesCrMemoLine_LTT.Find('-') then begin
             AtLeastOneLineCreated_L := true;
 
             GLSetup_LT.Get();
@@ -1453,48 +1453,48 @@ codeunit 5232605 "IC Posting Mgt."
                 NextLineNo_L := NextLineNo_L + 10000;
 
                 PurchLine_LT.Insert(true);
-                PurchLine_LT.Validate(Type, SalesCrMemoLine_LTT.Type);
+                PurchLine_LT.Validate(Type, TempSalesCrMemoLine_LTT.Type);
                 case PurchLine_LT.Type of
                     PurchLine_LT.Type::"G/L Account":
                         // beterna CLI 10.07.2019...#1322
                         // statt:  PurchLine_LT.Validate("No.",ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesCrMemoLine_LTT."No."));
-                        if (SalesCrMemoLine_LTT."IC Partner Ref. Type" = SalesCrMemoLine_LTT."IC Partner Ref. Type"::"G/L Account") and
-                            (SalesCrMemoLine_LTT."IC Partner Reference" <> '')
+                        if (TempSalesCrMemoLine_LTT."IC Partner Ref. Type" = TempSalesCrMemoLine_LTT."IC Partner Ref. Type"::"G/L Account") and
+                            (TempSalesCrMemoLine_LTT."IC Partner Reference" <> '')
                         then
-                            PurchLine_LT.validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesCrMemoLine_LTT."IC Partner Reference"))
+                            PurchLine_LT.validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesCrMemoLine_LTT."IC Partner Reference"))
                         else
-                            PurchLine_LT.validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesCrMemoLine_LTT."No."));
+                            PurchLine_LT.validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesCrMemoLine_LTT."No."));
                     // ...beterna CLI 10.07.2019
                     PurchLine_LT.Type::Item,
                   PurchLine_LT.Type::"Charge (Item)": // BEDAV THK 28.02.17
-                        PurchLine_LT.Validate("No.", SalesCrMemoLine_LTT."No.");
+                        PurchLine_LT.Validate("No.", TempSalesCrMemoLine_LTT."No.");
                 end;
 
-                if SalesCrMemoLine_LTT."Variant Code" <> '' then
-                    PurchLine_LT.Validate("Variant Code", SalesCrMemoLine_LTT."Variant Code");
+                if TempSalesCrMemoLine_LTT."Variant Code" <> '' then
+                    PurchLine_LT.Validate("Variant Code", TempSalesCrMemoLine_LTT."Variant Code");
 
-                PurchLine_LT.Validate(Quantity, SalesCrMemoLine_LTT.Quantity);
-                PurchLine_LT.Validate("Direct Unit Cost", SalesCrMemoLine_LTT."Unit Price");
-                PurchLine_LT.Validate("Line Discount %", SalesCrMemoLine_LTT."Line Discount %");
-                PurchLine_LT.Validate("Inv. Discount Amount", SalesCrMemoLine_LTT."Inv. Discount Amount");
-                PurchLine_LT."Return Reason Code" := SalesCrMemoLine_LTT."Return Reason Code";
+                PurchLine_LT.Validate(Quantity, TempSalesCrMemoLine_LTT.Quantity);
+                PurchLine_LT.Validate("Direct Unit Cost", TempSalesCrMemoLine_LTT."Unit Price");
+                PurchLine_LT.Validate("Line Discount %", TempSalesCrMemoLine_LTT."Line Discount %");
+                PurchLine_LT.Validate("Inv. Discount Amount", TempSalesCrMemoLine_LTT."Inv. Discount Amount");
+                PurchLine_LT."Return Reason Code" := TempSalesCrMemoLine_LTT."Return Reason Code";
 
-                PurchLine_LT."Posted Sales Doc. No." := SalesCrMemoLine_LTT."Document No.";
-                PurchLine_LT."Posted Sales Doc. Line No." := SalesCrMemoLine_LTT."Line No.";
+                PurchLine_LT."Posted Sales Doc. No." := TempSalesCrMemoLine_LTT."Document No.";
+                PurchLine_LT."Posted Sales Doc. Line No." := TempSalesCrMemoLine_LTT."Line No.";
 
-                PurchLine_LT."Shortcut Dimension 1 Code" := SalesCrMemoLine_LTT."Shortcut Dimension 1 Code";
+                PurchLine_LT."Shortcut Dimension 1 Code" := TempSalesCrMemoLine_LTT."Shortcut Dimension 1 Code";
 
-                if SalesCrMemoLine_LTT."Shortcut Dimension 1 Code" <> '' then
-                    PurchLine_LT.Validate("Shortcut Dimension 1 Code", SalesCrMemoLine_LTT."Shortcut Dimension 1 Code");
+                if TempSalesCrMemoLine_LTT."Shortcut Dimension 1 Code" <> '' then
+                    PurchLine_LT.Validate("Shortcut Dimension 1 Code", TempSalesCrMemoLine_LTT."Shortcut Dimension 1 Code");
                 PurchLine_LT.Modify();
 
                 // BEDAV USC 17.10.14...
                 // PurchLine_LT.TestField("VAT %",SalesCrMemoLine_LTT."VAT %");
-                PurchLine_LT.TestField("VAT Calculation Type", SalesCrMemoLine_LTT."VAT Calculation Type");
+                PurchLine_LT.TestField("VAT Calculation Type", TempSalesCrMemoLine_LTT."VAT Calculation Type");
                 if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
-                    PurchLine_LT.TestField("VAT %", SalesCrMemoLine_LTT."VAT %");
+                    PurchLine_LT.TestField("VAT %", TempSalesCrMemoLine_LTT."VAT %");
             // ...BEDAV USC 17.10.14
-            until SalesCrMemoLine_LTT.Next() = 0;
+            until TempSalesCrMemoLine_LTT.Next() = 0;
         end;
 
         SalesCrMemoLine_LT.SetRange(Type, SalesCrMemoLine_LT.Type::" ");
@@ -1552,8 +1552,8 @@ codeunit 5232605 "IC Posting Mgt."
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchRcptHeaderTemp_LTT: Record "Purch. Rcpt. Header" temporary;
-        SalesShpmtHeaderTemp_LTT: Record "Sales Shipment Header" temporary;
+        TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
+        TempSalesShpmtHeader_LTT: Record "Sales Shipment Header" temporary;
         SalesShpmtHeader_LT: Record "Sales Shipment Header";
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
     begin
@@ -1562,19 +1562,19 @@ codeunit 5232605 "IC Posting Mgt."
             PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseDocNo_P);
             if PostedWhseReceiptLine_LT.Find('-') then
                 repeat
-                    if not PurchRcptHeaderTemp_LTT.Get(PostedWhseReceiptLine_LT."Posted Source No.") then begin
+                    if not TempPurchRcptHeader_LTT.Get(PostedWhseReceiptLine_LT."Posted Source No.") then begin
                         PurchRcptLine_LT.Reset();
                         PurchRcptLine_LT.SetRange("Document No.", PostedWhseReceiptLine_LT."Posted Source No.");
                         PurchRcptLine_LT.SetFilter("Shipment No.", '<>%1', '');
-                        if PurchRcptLine_LT.FindFirst() and not SalesShpmtHeaderTemp_LTT.Get(PurchRcptLine_LT."Shipment No.") then begin
-                            SalesShpmtHeaderTemp_LTT.Init();
-                            SalesShpmtHeaderTemp_LTT."No." := PurchRcptLine_LT."Shipment No.";
-                            SalesShpmtHeaderTemp_LTT.Insert();
+                        if PurchRcptLine_LT.FindFirst() and not TempSalesShpmtHeader_LTT.Get(PurchRcptLine_LT."Shipment No.") then begin
+                            TempSalesShpmtHeader_LTT.Init();
+                            TempSalesShpmtHeader_LTT."No." := PurchRcptLine_LT."Shipment No.";
+                            TempSalesShpmtHeader_LTT.Insert();
                         end;
 
-                        PurchRcptHeaderTemp_LTT.Init();
-                        PurchRcptHeaderTemp_LTT."No." := PostedWhseReceiptLine_LT."Posted Source No.";
-                        PurchRcptHeaderTemp_LTT.Insert();
+                        TempPurchRcptHeader_LTT.Init();
+                        TempPurchRcptHeader_LTT."No." := PostedWhseReceiptLine_LT."Posted Source No.";
+                        TempPurchRcptHeader_LTT.Insert();
                     end;
                 until PostedWhseReceiptLine_LT.Next() = 0;
         end else begin
@@ -1586,27 +1586,27 @@ codeunit 5232605 "IC Posting Mgt."
             PostedWhseShipmentLine_LT.SetFilter("Posted Source No.", '<>%1', '');
             if PostedWhseShipmentLine_LT.Find('-') then
                 repeat
-                    if not SalesShpmtHeaderTemp_LTT.Get(PostedWhseShipmentLine_LT."Posted Source No.") then begin
-                        SalesShpmtHeaderTemp_LTT.Init();
-                        SalesShpmtHeaderTemp_LTT."No." := PostedWhseShipmentLine_LT."Posted Source No.";
-                        SalesShpmtHeaderTemp_LTT.Insert();
+                    if not TempSalesShpmtHeader_LTT.Get(PostedWhseShipmentLine_LT."Posted Source No.") then begin
+                        TempSalesShpmtHeader_LTT.Init();
+                        TempSalesShpmtHeader_LTT."No." := PostedWhseShipmentLine_LT."Posted Source No.";
+                        TempSalesShpmtHeader_LTT.Insert();
                     end;
                 until PostedWhseShipmentLine_LT.Next() = 0;
         end;
 
-        SalesShpmtHeaderTemp_LTT.Reset();
-        if SalesShpmtHeaderTemp_LTT.Find('-') then
+        TempSalesShpmtHeader_LTT.Reset();
+        if TempSalesShpmtHeader_LTT.Find('-') then
             repeat
-                SalesShpmtHeader_LT.Get(SalesShpmtHeaderTemp_LTT."No.");
+                SalesShpmtHeader_LT.Get(TempSalesShpmtHeader_LTT."No.");
                 CreateSalesShpmtTrans(SalesShpmtHeader_LT);
-            until SalesShpmtHeaderTemp_LTT.Next() = 0;
+            until TempSalesShpmtHeader_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
     procedure CheckIfAllICShpmtsPosted(SalesInvoiceHeader_PT: Record "Sales Invoice Header"; CompanyName_P: Text[30]; CurrentWhseRcptNo_P: Code[20]): Boolean
     var
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        SalesShipmentHeaderTemp_LTT: Record "Sales Shipment Header" temporary;
+        TempSalesShipmentHeader_LTT: Record "Sales Shipment Header" temporary;
         WhseRcptHeader_LT: Record "Warehouse Receipt Header";
         Customer_LT: Record Customer;
         ICPartner_LT: Record "IC Partner";
@@ -1623,16 +1623,16 @@ codeunit 5232605 "IC Posting Mgt."
         SalesInvoiceLine_LT.SetFilter("Shipment No.", '<>%1', '');
         if SalesInvoiceLine_LT.Find('-') then
             repeat
-                if not SalesShipmentHeaderTemp_LTT.Get(SalesInvoiceLine_LT."Shipment No.") then begin
+                if not TempSalesShipmentHeader_LTT.Get(SalesInvoiceLine_LT."Shipment No.") then begin
 
                     Clear(SalesShipmentHeader_LT);
                     if CompanyName_P <> '' then
                         SalesShipmentHeader_LT.ChangeCompany(CompanyName_P);
                     SalesShipmentHeader_LT.Get(SalesInvoiceLine_LT."Shipment No.");
                     if SalesShipmentHeader_LT."Order No." <> '' then begin
-                        SalesShipmentHeaderTemp_LTT.Init();
-                        SalesShipmentHeaderTemp_LTT."No." := SalesInvoiceLine_LT."Shipment No.";
-                        SalesShipmentHeaderTemp_LTT.Insert();
+                        TempSalesShipmentHeader_LTT.Init();
+                        TempSalesShipmentHeader_LTT."No." := SalesInvoiceLine_LT."Shipment No.";
+                        TempSalesShipmentHeader_LTT.Insert();
                     end;
                 end;
             until SalesInvoiceLine_LT.Next() = 0;
@@ -1647,8 +1647,8 @@ codeunit 5232605 "IC Posting Mgt."
 
         CompanyInformation_LT.Get();
 
-        SalesShipmentHeaderTemp_LTT.Reset();
-        if SalesShipmentHeaderTemp_LTT.Find('-') then
+        TempSalesShipmentHeader_LTT.Reset();
+        if TempSalesShipmentHeader_LTT.Find('-') then
             repeat
                 WhseRcptHeader_LT.Reset();
 
@@ -1656,7 +1656,7 @@ codeunit 5232605 "IC Posting Mgt."
                     WhseRcptHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
 
                 WhseRcptHeader_LT.SetCurrentKey("Shipment No.");
-                WhseRcptHeader_LT.SetRange("Shipment No.", SalesShipmentHeaderTemp_LTT."No.");
+                WhseRcptHeader_LT.SetRange("Shipment No.", TempSalesShipmentHeader_LTT."No.");
                 if not WhseRcptHeader_LT.IsEmpty() then
                     exit(false);
 
@@ -1670,7 +1670,7 @@ codeunit 5232605 "IC Posting Mgt."
                 ICInboxTransaction_LT.SetRange("Transaction Source", ICInboxTransaction_LT."Transaction Source"::"Created by Partner");
                 ICInboxTransaction_LT.SetRange("Document Type FN", ICInboxTransaction_LT."Document Type FN"::"Posted Shipment/Receipt"); // statt "Document Type"
                 ICInboxTransaction_LT.SetRange("Source Type", ICInboxTransaction_LT."Source Type"::"Purchase Document");
-                ICInboxTransaction_LT.SetRange("Document No.", SalesShipmentHeaderTemp_LTT."No.");
+                ICInboxTransaction_LT.SetRange("Document No.", TempSalesShipmentHeader_LTT."No.");
 
                 if CurrentWhseRcptNo_P <> '' then
                     ICInboxTransaction_LT.SetFilter("Whse. Receipt No.", '<>%1', CurrentWhseRcptNo_P);
@@ -1678,7 +1678,7 @@ codeunit 5232605 "IC Posting Mgt."
                 if not ICInboxTransaction_LT.IsEmpty() then
                     exit(false);
 
-            until SalesShipmentHeaderTemp_LTT.Next() = 0;
+            until TempSalesShipmentHeader_LTT.Next() = 0;
         exit(true);
     end;
 
@@ -1688,7 +1688,7 @@ codeunit 5232605 "IC Posting Mgt."
         HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
         ICPartner_LT: Record "IC Partner";
-        SalesInvoiceHeaderTemp_LTT: Record "Sales Invoice Header" temporary;
+        TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         ICInboxTransaction_LT: Record "IC Inbox Transaction";
         ICPartnerCode_L: Code[20];
@@ -1716,20 +1716,20 @@ codeunit 5232605 "IC Posting Mgt."
         SalesInvoiceLine_LT.SetRange("Shipment No.", PostedWhseRcptHeader_PT."Shipment No.");
         if SalesInvoiceLine_LT.Find('-') then
             repeat
-                if not SalesInvoiceHeaderTemp_LTT.Get(SalesInvoiceLine_LT."Document No.") then begin
+                if not TempSalesInvoiceHeader_LTT.Get(SalesInvoiceLine_LT."Document No.") then begin
                     SalesInvoiceHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
                     SalesInvoiceHeader_LT.Get(SalesInvoiceLine_LT."Document No.");
 
-                    SalesInvoiceHeaderTemp_LTT.Init();
-                    SalesInvoiceHeaderTemp_LTT.TransferFields(SalesInvoiceHeader_LT);
-                    SalesInvoiceHeaderTemp_LTT.Insert();
+                    TempSalesInvoiceHeader_LTT.Init();
+                    TempSalesInvoiceHeader_LTT.TransferFields(SalesInvoiceHeader_LT);
+                    TempSalesInvoiceHeader_LTT.Insert();
                 end;
             until SalesInvoiceLine_LT.Next() = 0;
 
-        SalesInvoiceHeaderTemp_LTT.Reset();
-        if SalesInvoiceHeaderTemp_LTT.Find('-') then
+        TempSalesInvoiceHeader_LTT.Reset();
+        if TempSalesInvoiceHeader_LTT.Find('-') then
             repeat
-                if CheckIfAllICShpmtsPosted(SalesInvoiceHeaderTemp_LTT, ICPartner_LT."Inbox Details",
+                if CheckIfAllICShpmtsPosted(TempSalesInvoiceHeader_LTT, ICPartner_LT."Inbox Details",
                    PostedWhseRcptHeader_PT."Whse. Receipt No.")
                 then begin
                     ICInboxTransaction_LT.Reset();
@@ -1737,12 +1737,12 @@ codeunit 5232605 "IC Posting Mgt."
                     ICInboxTransaction_LT.SetRange("Transaction Source", ICInboxTransaction_LT."Transaction Source"::"Created by Partner");
                     ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::Invoice);
                     ICInboxTransaction_LT.SetRange("Source Type", ICInboxTransaction_LT."Source Type"::"Purchase Document");
-                    ICInboxTransaction_LT.SetRange("Document No.", SalesInvoiceHeaderTemp_LTT."No.");
+                    ICInboxTransaction_LT.SetRange("Document No.", TempSalesInvoiceHeader_LTT."No.");
                     ICInboxTransaction_LT.SetRange(Park, true);
                     ICInboxTransaction_LT.LockTable();
                     ICInboxTransaction_LT.ModifyAll(Park, false);
                 end;
-            until SalesInvoiceHeaderTemp_LTT.Next() = 0;
+            until TempSalesInvoiceHeader_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]

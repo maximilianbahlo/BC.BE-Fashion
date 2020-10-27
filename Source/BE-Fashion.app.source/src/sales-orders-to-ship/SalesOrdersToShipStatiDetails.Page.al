@@ -219,6 +219,7 @@ page 5232549 SalesOrdersToShipStatiDetails
                     Tooltip = '&Availability';
                     Image = CalculateLines;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

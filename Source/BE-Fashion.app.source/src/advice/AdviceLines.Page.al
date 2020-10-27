@@ -187,6 +187,7 @@ page 5232563 "Advice Lines"
                     Tooltip = 'Advice';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page Advice;

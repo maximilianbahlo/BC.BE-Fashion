@@ -77,6 +77,7 @@ page 5407569 "Free Text Attributes"
                     Tooltip = 'Translations';
                     Image = Translations;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

@@ -716,6 +716,7 @@ pageextension 5079400 "Sales Order Ext" extends "Sales Order"
                     ApplicationArea = All;
                     Caption = 'Put "&Qty. to receive" to "Outstanding Qty."';
                     Tooltip = 'Put "&Qty. to receive" to "Outstanding Qty."';
+                    Image = Calculate;
 
                     trigger OnAction()
                     var
@@ -737,6 +738,7 @@ pageextension 5079400 "Sales Order Ext" extends "Sales Order"
                     ApplicationArea = All;
                     Caption = 'Put "Qty. to &receive" to Zero';
                     Tooltip = 'Put "Qty. to &receive" to Zero';
+                    Image = Calculate;
 
                     trigger OnAction()
                     var
@@ -758,6 +760,7 @@ pageextension 5079400 "Sales Order Ext" extends "Sales Order"
                     ApplicationArea = All;
                     Caption = 'Put "Qty. to &invoice" = "Qty. received not invoiced"';
                     Tooltip = 'Put "Qty. to &invoice" = "Qty. received not invoiced"';
+                    Image = Calculate;
 
                     trigger OnAction()
                     var
@@ -778,6 +781,7 @@ pageextension 5079400 "Sales Order Ext" extends "Sales Order"
                     ApplicationArea = All;
                     Caption = 'Put "Qty. to i&nvoice" = 0';
                     Tooltip = 'Put "Qty. to i&nvoice" = 0';
+                    Image = Calculate;
 
                     trigger OnAction()
                     var
@@ -798,6 +802,7 @@ pageextension 5079400 "Sales Order Ext" extends "Sales Order"
                     ApplicationArea = All;
                     Caption = 'Put "Qty. to in&voice" = "Qty. to receive"';
                     Tooltip = 'Put "Qty. to in&voice" = "Qty. to receive"';
+                    Image = Calculate;
 
                     trigger OnAction()
                     var

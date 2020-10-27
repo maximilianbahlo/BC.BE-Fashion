@@ -1811,12 +1811,6 @@ table 5079330 "Purchase Line Matrix"
 
                     TempPurchLine2_LT."Variant Code" := '';
                     TempPurchLine2_LT.Validate("No.", MatrixLine_PT."Item No.");
-                    // beterna CLI 08.08.19...
-                    // TempPurchLine2_LT.StopCreateVariants_FN(true);   // sonst Erstellung aller Varianten
-                    PurchaseHeader_LT.Get(MatrixLine_PT."Document Type", MatrixLine_PT."Document No.");
-                    PurchaseHeader_LT."Stop Create Variants" := true;   // sonst Erstellung aller Varianten
-                    PurchaseHeader_LT.Modify();
-                    // ...beterna CLI 08.08.19
                     TempPurchLine2_LT."Size Run" := MatrixLine_PT."Size Run";
                     TempPurchLine2_LT.Colour := MatrixLine_PT.Colour;
                     TempPurchLine2_LT.Size := Format(MatrixLineFieldRefSize_G.Value());

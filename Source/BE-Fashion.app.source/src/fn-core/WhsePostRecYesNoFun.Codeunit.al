@@ -1,3 +1,7 @@
+/// <summary>
+/// 
+/// Modules: [scancheck] [intercompany]
+/// </summary>
 codeunit 5138664 "Whse.-Post Rec. (Yes/No) Fun."
 {
 
@@ -8,25 +12,34 @@ codeunit 5138664 "Whse.-Post Rec. (Yes/No) Fun."
     var
         IsAutomaticPosting_G: Boolean;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Wareneingang buchen. Ersetzt COD5761 Whse.-Post Receipt (Yes/No).
+    /// </summary>
+    /// <param name="WhseReceiptLine_PT"></param>
+    /// <param name="HideDialog_P"></param>
+    /// <param name="IsPosted_P"></param>
     procedure WhsePostReceiptYesNo_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; var HideDialog_P: Boolean; var IsPosted_P: Boolean)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
+        ScanCheckMgt_LC: Codeunit "Scan Check Mgt.";
         Selection_L: Integer;
         Ship_L: Boolean;
         CreateInvoice_L: Boolean;
         ShipShipAndCreateInvoiceLbl: Label '&Ship,Ship &and Create Invoice';
         PostReceiptQst: Label 'Do you want to post the receipt?';
     begin
-        // beterna SKe 20.05.2019
-        // Wareneingang buchen. Ersetzt COD5761 Whse.-Post Receipt (Yes/No)
         IsPosted_P := true;
 
         if WhseReceiptLine_PT.Find() then
             if not IsAutomaticPosting_G then begin
-                // Fashion IC
+
+                // [intercompany]
                 WarehouseReceiptHeader_LT.Get(WhseReceiptLine_PT."No.");
+
+                // [scancheck] Check if scan header exists                
+                ScanCheckMgt_LC.ExistsScanDocumentPostAbout(WarehouseReceiptHeader_LT."No.", true);
+
                 if (WarehouseReceiptHeader_LT."Source Type" <> Database::"Advice Line") and
                    (WarehouseReceiptHeader_LT."Source Type" <> Database::"Transfer Line")
                 then
@@ -42,13 +55,14 @@ codeunit 5138664 "Whse.-Post Rec. (Yes/No) Fun."
                 Ship_L := Selection_L in [1, 2];
                 CreateInvoice_L := Selection_L in [2];
             end;
-        //Fashion IC
+
+        // [intercompany]
         WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
 
         WhsePostReceiptFN_LC.Run(WhseReceiptLine_PT);
 
-        if not IsAutomaticPosting_G then
-            // Fashion IC
+
+        if not IsAutomaticPosting_G then // [intercompany]            
             WhsePostReceiptFN_LC.GetResultMessage();
 
     end;
@@ -56,7 +70,7 @@ codeunit 5138664 "Whse.-Post Rec. (Yes/No) Fun."
     [Scope('OnPrem')]
     procedure SetIsAutomaticPosting_FN(IsAutomaticPosting_P: Boolean)
     begin
-        // Fashion IC
+        // [intercompany]
         IsAutomaticPosting_G := IsAutomaticPosting_P;
     end;
 }

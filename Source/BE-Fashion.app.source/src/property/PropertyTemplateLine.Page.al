@@ -103,6 +103,7 @@ page 5138715 "Property Template Line"
                     Tooltip = '&Descriptions';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Property Text Header";
                     RunPageLink = Code = FIELD(Code);

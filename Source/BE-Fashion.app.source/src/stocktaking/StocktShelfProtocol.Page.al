@@ -98,7 +98,9 @@ page 5079285 "Stockt. Shelf Protocol"
                     ApplicationArea = All;
                     Caption = 'Create &Areas';
                     Tooltip = 'Create &Areas';
+                    Image = NewBranch;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -116,6 +118,7 @@ page 5079285 "Stockt. Shelf Protocol"
                     ApplicationArea = All;
                     Caption = 'Record Phys. Inventory';
                     Tooltip = 'Record Phys. Inventory';
+                    Image = PhysicalInventory;
                     Promoted = true;
                     PromotedCategory = Process;
 
@@ -135,6 +138,7 @@ page 5079285 "Stockt. Shelf Protocol"
                     ApplicationArea = All;
                     Caption = '&Transfer Phys. Inventory';
                     Tooltip = '&Transfer Phys. Inventory';
+                    Image = PhysicalInventory;
                     Promoted = true;
                     PromotedCategory = Process;
 
@@ -157,6 +161,7 @@ page 5079285 "Stockt. Shelf Protocol"
                     Tooltip = '&Area Label';
                     Image = Print;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

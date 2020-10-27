@@ -449,6 +449,7 @@ pageextension 5079203 "Item Card Ext" extends "Item Card"
                 ApplicationArea = All;
                 Caption = 'Create Price Management';
                 Tooltip = 'Create Price Management';
+                Image = PriceWorksheet;
 
                 trigger OnAction()
                 var

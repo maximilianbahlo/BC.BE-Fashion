@@ -1,4 +1,4 @@
-page 5407704 "Sales Order Selection List"
+page 5079392 "Sales Order Selection List"
 {
     // Fashion KS
     // 
@@ -410,6 +410,7 @@ page 5407704 "Sales Order Selection List"
                     Caption = 'Dimensions';
                     Image = Dimensions;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category5;
                     PromotedIsBig = true;
                     ShortCutKey = 'Alt+D';
@@ -649,11 +650,11 @@ page 5407704 "Sales Order Selection List"
 
                     trigger OnAction()
                     var
-                        OrderPromisingLine: Record "Order Promising Line" temporary;
+                        TempOrderPromisingLine: Record "Order Promising Line" temporary;
                     begin
-                        OrderPromisingLine.SetRange("Source Type", "Document Type");
-                        OrderPromisingLine.SetRange("Source ID", "No.");
-                        Page.RunModal(Page::"Order Promising Lines", OrderPromisingLine);
+                        TempOrderPromisingLine.SetRange("Source Type", "Document Type");
+                        TempOrderPromisingLine.SetRange("Source ID", "No.");
+                        Page.RunModal(Page::"Order Promising Lines", TempOrderPromisingLine);
                     end;
                 }
                 action("Send IC Sales Order Cnfmn.")
@@ -912,6 +913,7 @@ page 5407704 "Sales Order Selection List"
                     Ellipsis = true;
                     Image = Email;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category8;
                     ToolTip = 'Send an order confirmation by email. The Send Email window opens prefilled for the customer so you can add or change information before you send the email.';
 
@@ -963,6 +965,7 @@ page 5407704 "Sales Order Selection List"
                 Caption = 'Sales Reservation Avail.';
                 Image = "Report";
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = "Report";
                 RunObject = Report "Sales Reservation Avail.";
                 ToolTip = 'View, print, or save an overview of availability of items for shipment on sales documents, filtered on shipment status.';

@@ -71,6 +71,7 @@ page 5407528 "Related Sales Orders FactBox"
                 Tooltip = 'Show Document';
                 Image = Document;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

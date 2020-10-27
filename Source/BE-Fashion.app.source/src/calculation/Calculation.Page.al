@@ -405,6 +405,7 @@ page 5138673 Calculation
                     ApplicationArea = All;
                     Caption = 'Calculationsheet';
                     Tooltip = 'Calculationsheet';
+                    Image = Calculate;
 
                     trigger OnAction()
                     var
@@ -424,6 +425,7 @@ page 5138673 Calculation
                     ApplicationArea = All;
                     Caption = 'Fill Calculation BOM from BOM';
                     Tooltip = 'Fill Calculation BOM from BOM';
+                    Image = BOM;
                     Promoted = true;
                     PromotedCategory = Process;
 
@@ -439,6 +441,7 @@ page 5138673 Calculation
                     ApplicationArea = All;
                     Caption = 'Import Template';
                     Tooltip = 'Import Template';
+                    Image = Import;
                     Promoted = true;
                     PromotedCategory = Process;
 
@@ -468,6 +471,7 @@ page 5138673 Calculation
                     Tooltip = 'Actualize Calculation';
                     Image = Refresh;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'F9';

@@ -124,6 +124,16 @@ page 5232603 "Logistician Role Center"
                     Image = FilterLines;
                     RunObject = Page "Purchase Lines Selection";
                 }
+                #region [pmde]
+                action("Logistic Control Lines")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Logistic Control Lines';
+                    Tooltip = 'Logistic Control Lines';
+                    Image = StatisticsDocument;
+                    RunObject = Page "MDE Control Lines";
+                }
+                #endregion [pmde]
             }
             group(Administration)
             {
@@ -517,6 +527,16 @@ page 5232603 "Logistician Role Center"
                     Image = SetupList;
                     RunObject = Page "Control Line Company Setup";
                 }
+                #region [pmde]
+                action("Control Lines MDE")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Control Lines MDE';
+                    Tooltip = 'Control Lines MDE';
+                    RunObject = Page "MDE Control Lines";
+                    RunPageMode = Edit;
+                }
+                #endregion [pmde]
             }
         }
     }

@@ -212,6 +212,7 @@ page 5232564 "Get Purch. Receipts"
                 Tooltip = 'Get Receipts';
                 Image = SelectLineToApply;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

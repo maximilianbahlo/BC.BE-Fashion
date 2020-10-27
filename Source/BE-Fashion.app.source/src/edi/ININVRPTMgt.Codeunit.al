@@ -25,7 +25,7 @@ codeunit 5079463 "IN INVRPT Mgt."
         ININVRPTLine_LT: Record "IN INVRPT Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
         EDISetup_LT: Record "EDI Setup";
-        ININVRPTHeaderTemp_LTT: Record "IN INVRPT Header" temporary;
+        TempININVRPTHeader_LTT: Record "IN INVRPT Header" temporary;
         EDIMgt_LC: Codeunit "EDI Mgt.";
         FileManagement_LC: Codeunit "File Management";
         DialogMgt_L: Codeunit "Dialog Mgt.";
@@ -122,9 +122,9 @@ codeunit 5079463 "IN INVRPT Mgt."
                             ININVRPTHeader_LT."No." := '';
                             ININVRPTHeader_LT.Insert(true);
 
-                            ININVRPTHeaderTemp_LTT.Init();
-                            ININVRPTHeaderTemp_LTT.TransferFields(ININVRPTHeader_LT);
-                            ININVRPTHeaderTemp_LTT.Insert();
+                            TempININVRPTHeader_LTT.Init();
+                            TempININVRPTHeader_LTT.TransferFields(ININVRPTHeader_LT);
+                            TempININVRPTHeader_LTT.Insert();
                             NextLineNo_L := 10000;
 
                             ININVRPTHeader_LT."Record Key 2" := RecordKey_L;
@@ -206,12 +206,12 @@ codeunit 5079463 "IN INVRPT Mgt."
 
         Commit();
 
-        ININVRPTHeaderTemp_LTT.Reset();
-        if ININVRPTHeaderTemp_LTT.Find('-') then
+        TempININVRPTHeader_LTT.Reset();
+        if TempININVRPTHeader_LTT.Find('-') then
             repeat
-                ININVRPTHeader_LT.Get(ININVRPTHeaderTemp_LTT."No.");
+                ININVRPTHeader_LT.Get(TempININVRPTHeader_LTT."No.");
                 CheckININVRPT(ININVRPTHeader_LT);
-            until ININVRPTHeaderTemp_LTT.Next() = 0;
+            until TempININVRPTHeader_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]

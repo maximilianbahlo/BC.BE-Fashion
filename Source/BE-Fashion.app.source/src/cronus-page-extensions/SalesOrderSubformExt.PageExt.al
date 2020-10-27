@@ -239,6 +239,7 @@ pageextension 5079401 "Sales Order Subform Ext" extends "Sales Order Subform"
                 ApplicationArea = All;
                 Caption = 'Matrix Delivery';
                 Tooltip = 'Matrix Delivery';
+                Image = ShowMatrix;
                 ShortCutKey = 'Alt+F8';
 
                 trigger OnAction()
@@ -251,6 +252,7 @@ pageextension 5079401 "Sales Order Subform Ext" extends "Sales Order Subform"
                 ApplicationArea = All;
                 Caption = 'Activate cancel';
                 Tooltip = 'Activate cancel';
+                Image = CancelLine;
 
                 trigger OnAction()
                 begin
@@ -262,6 +264,7 @@ pageextension 5079401 "Sales Order Subform Ext" extends "Sales Order Subform"
                 ApplicationArea = All;
                 Caption = 'Deactivate cancel';
                 Tooltip = 'Deactivate cancel';
+                Image = Stop;
 
                 trigger OnAction()
                 begin
@@ -273,6 +276,7 @@ pageextension 5079401 "Sales Order Subform Ext" extends "Sales Order Subform"
                 ApplicationArea = All;
                 Caption = 'Change Commission %';
                 Tooltip = 'Change Commission %';
+                Image = Percentage;
 
                 trigger OnAction()
                 begin
@@ -284,6 +288,7 @@ pageextension 5079401 "Sales Order Subform Ext" extends "Sales Order Subform"
                 ApplicationArea = All;
                 Caption = 'Change Warehouse Shipment Dates';
                 Tooltip = 'Change Warehouse Shipment Dates';
+                Image = ChangeDates;
 
                 trigger OnAction()
                 begin
@@ -510,7 +515,7 @@ pageextension 5079401 "Sales Order Subform Ext" extends "Sales Order Subform"
         SlsLineMatrix_LP: Page "Sls. Line Matrix";
     begin
         SlsLineMatrix_LP.SetSalesLine(Rec, IsCompleteDocument_P, ShowAllColours_P);
-        SlsLineMatrix_LP.RunModal();
+        SlsLineMatrix_LP.Run();
     end;
 
     [Scope('OnPrem')]

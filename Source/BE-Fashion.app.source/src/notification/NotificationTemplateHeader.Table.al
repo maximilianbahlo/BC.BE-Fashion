@@ -290,7 +290,7 @@ table 5232610 "Notification Template Header"
         if MailCreated_L then
             if not SMTPMail_LC.Send() then
                 if GuiAllowed() then begin
-                    SendResult_L := SMTPMail_LC.GetLastSendMailErrorText;
+                    SendResult_L := SMTPMail_LC.GetLastSendMailErrorText();
                     if SendResult_L <> '' then
                         Message(SendResult_L);
                 end;

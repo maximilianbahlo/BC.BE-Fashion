@@ -54,6 +54,7 @@ page 5138709 "Property Template"
                     Tooltip = '&Properties';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Property Template Line";

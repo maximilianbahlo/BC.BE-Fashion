@@ -172,8 +172,8 @@ codeunit 5232710 "Order Proposal Mgt."
     procedure CreateOrderProposal(var OrderProposalHeader_PT: Record "Order Proposal Header")
     var
         OrderProposalLine_LT: Record "Order Proposal Line";
-        OrderProposalLine_LTT: Record "Order Proposal Line" temporary;
-        SumItem_LTT: Record Item temporary;
+        TempOrderProposalLine_LTT: Record "Order Proposal Line" temporary;
+        TempSumItem_LTT: Record Item temporary;
         LineNo_L: Integer;
         Window_L: Dialog;
         i: Integer;
@@ -192,51 +192,51 @@ codeunit 5232710 "Order Proposal Mgt."
             Window_L.Update(1, AllItemsInSalesOrdersLbl);
             Window_L.Update(2, SalesOrderQuantityLbl + ', ' + InventoryLbl);
         end;
-        BuildBuffer(OrderProposalHeader_PT, OrderProposalLine_LTT);
+        BuildBuffer(OrderProposalHeader_PT, TempOrderProposalLine_LTT);
 
         Window_L.Update(2, OutstandingQtyPurchOrderLbl + ', ' + OutstandingQtyProductionOrderLbl + ', ' + OutstandingQtyAdviceLbl);
-        OrderProposalLine_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Size Sequence", "Location Code");
-        if OrderProposalLine_LTT.FindSet() then
+        TempOrderProposalLine_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Size Sequence", "Location Code");
+        if TempOrderProposalLine_LTT.FindSet() then
             repeat
                 if GuiAllowed() then begin
                     i += 1;
                     if (i mod 50) = 0 then
-                        Window_L.Update(1, OrderProposalLine_LTT."Item No." + ' ' +
-                                          OrderProposalLine_LTT.Colour + ' ' +
-                                          OrderProposalLine_LTT.Size);
+                        Window_L.Update(1, TempOrderProposalLine_LTT."Item No." + ' ' +
+                                          TempOrderProposalLine_LTT.Colour + ' ' +
+                                          TempOrderProposalLine_LTT.Size);
                 end;
-                OrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)" := GetPurchOrderQty(OrderProposalLine_LTT, OrderProposalHeader_PT."Purch.-Orders until Rcpt.-Date");
-                OrderProposalLine_LTT."Outs. Qty. Advice (Base)" := GetAdviceQty(OrderProposalLine_LTT, OrderProposalHeader_PT."Purch.-Orders until Rcpt.-Date");
-                OrderProposalLine_LTT."Outs. Qty. To Provide (Base)" := GetPurchCompQty(OrderProposalLine_LTT, OrderProposalHeader_PT."Purch.-Comp. until Provi.-Date");
+                TempOrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)" := GetPurchOrderQty(TempOrderProposalLine_LTT, OrderProposalHeader_PT."Purch.-Orders until Rcpt.-Date");
+                TempOrderProposalLine_LTT."Outs. Qty. Advice (Base)" := GetAdviceQty(TempOrderProposalLine_LTT, OrderProposalHeader_PT."Purch.-Orders until Rcpt.-Date");
+                TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)" := GetPurchCompQty(TempOrderProposalLine_LTT, OrderProposalHeader_PT."Purch.-Comp. until Provi.-Date");
                 // beterna MTH 17.08.18
-                OrderProposalLine_LTT."Balance (Base)" := OrderProposalLine_LTT."Outs. Qty. Sales Order (Base)"
-                                                 - OrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)"
-                                                 - OrderProposalLine_LTT."Outs. Qty. Advice (Base)";
-                if OrderProposalLine_LTT."Inventory Quantity" > 0 then
-                    OrderProposalLine_LTT."Balance (Base)" -= OrderProposalLine_LTT."Inventory Quantity";
+                TempOrderProposalLine_LTT."Balance (Base)" := TempOrderProposalLine_LTT."Outs. Qty. Sales Order (Base)"
+                                                 - TempOrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)"
+                                                 - TempOrderProposalLine_LTT."Outs. Qty. Advice (Base)";
+                if TempOrderProposalLine_LTT."Inventory Quantity" > 0 then
+                    TempOrderProposalLine_LTT."Balance (Base)" -= TempOrderProposalLine_LTT."Inventory Quantity";
                 // beterna MTH 17.08.18...
-                if OrderProposalLine_LTT."Outs. Qty. To Provide (Base)" > 0 then
-                    OrderProposalLine_LTT."Balance (Base)" += OrderProposalLine_LTT."Outs. Qty. To Provide (Base)";
+                if TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)" > 0 then
+                    TempOrderProposalLine_LTT."Balance (Base)" += TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)";
                 //Addieren!
                 // ...beterna MTH 17.08.18
-                if OrderProposalLine_LTT."Balance (Base)" < 0 then
-                    OrderProposalLine_LTT."Balance (Base)" := 0;
+                if TempOrderProposalLine_LTT."Balance (Base)" < 0 then
+                    TempOrderProposalLine_LTT."Balance (Base)" := 0;
                 // beterna MTH 10.09.18...
-                OrderProposalLine_LTT.TestField("Qty. per Unit of Measure");
-                OrderProposalLine_LTT.Balance := Round(OrderProposalLine_LTT."Balance (Base)" / OrderProposalLine_LTT."Qty. per Unit of Measure", 0.00001);
+                TempOrderProposalLine_LTT.TestField("Qty. per Unit of Measure");
+                TempOrderProposalLine_LTT.Balance := Round(TempOrderProposalLine_LTT."Balance (Base)" / TempOrderProposalLine_LTT."Qty. per Unit of Measure", 0.00001);
                 // ...beterna MTH 10.09.18
                 // beterna MTH 17.08.18
-                if (OrderProposalLine_LTT."Inventory Quantity" <> 0) or
-                   (OrderProposalLine_LTT."Outs. Qty. Sales Order (Base)" <> 0) or
-                   (OrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)" <> 0) or
-                   (OrderProposalLine_LTT."Outs. Qty. To Provide (Base)" <> 0) or
-                   (OrderProposalLine_LTT."Outs. Qty. Advice (Base)" <> 0)
+                if (TempOrderProposalLine_LTT."Inventory Quantity" <> 0) or
+                   (TempOrderProposalLine_LTT."Outs. Qty. Sales Order (Base)" <> 0) or
+                   (TempOrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)" <> 0) or
+                   (TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)" <> 0) or
+                   (TempOrderProposalLine_LTT."Outs. Qty. Advice (Base)" <> 0)
                 then begin
                     if OrderProposalHeader_PT."Build Sum Lines" then
-                        SumLineNo_L := WriteSumLine(OrderProposalLine_LTT, SumItem_LTT, LineNo_L);
+                        SumLineNo_L := WriteSumLine(TempOrderProposalLine_LTT, TempSumItem_LTT, LineNo_L);
                     LineNo_L += 10000;
                     OrderProposalLine_LT.Init();
-                    OrderProposalLine_LT.TransferFields(OrderProposalLine_LTT);
+                    OrderProposalLine_LT.TransferFields(TempOrderProposalLine_LTT);
                     OrderProposalLine_LT."Order Proposal No." := OrderProposalHeader_PT."No.";
                     OrderProposalLine_LT."Line No." := LineNo_L;
                     if OrderProposalHeader_PT."Build Sum Lines" then begin
@@ -254,7 +254,7 @@ codeunit 5232710 "Order Proposal Mgt."
                     end;
                     OrderProposalLine_LT.Insert();
                 end;
-            until OrderProposalLine_LTT.Next() = 0;
+            until TempOrderProposalLine_LTT.Next() = 0;
 
         OrderProposalHeader_PT.Status := OrderProposalHeader_PT.Status::Open;
         OrderProposalHeader_PT.Modify(true);

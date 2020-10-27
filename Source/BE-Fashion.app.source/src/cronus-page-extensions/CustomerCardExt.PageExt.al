@@ -316,6 +316,7 @@ pageextension 5407696 "Customer Card Ext" extends "Customer Card"
                     ApplicationArea = All;
                     Caption = 'Posted Invoices';
                     Tooltip = 'Posted Invoices';
+                    Image = PostedTaxInvoice;
                     RunObject = Page "Posted Sales Invoices";
                     RunPageLink = "Sell-to Customer No." = FIELD("No.");
                     RunPageView = SORTING("Sell-to Customer No.", "No.");
@@ -325,6 +326,7 @@ pageextension 5407696 "Customer Card Ext" extends "Customer Card"
                     ApplicationArea = All;
                     Caption = 'Posted Whs. Shipments';
                     Tooltip = 'Posted Whs. Shipments';
+                    Image = PostedShipment;
                     RunObject = Page "Posted Whse. Shipment List";
                     RunPageLink = "Destination Type" = CONST(Customer),
                                       "Destination No." = FIELD("No.");
@@ -334,6 +336,7 @@ pageextension 5407696 "Customer Card Ext" extends "Customer Card"
                     ApplicationArea = All;
                     Caption = 'Posted Sales Shipment';
                     Tooltip = 'Posted Sales Shipment';
+                    Image = SalesShipment;
                     RunObject = Page "Posted Sales Shipments";
                     RunPageLink = "Sell-to Customer No." = FIELD("No.");
                     RunPageView = SORTING("Sell-to Customer No.", "No.");
@@ -343,6 +346,7 @@ pageextension 5407696 "Customer Card Ext" extends "Customer Card"
                     ApplicationArea = All;
                     Caption = 'Posted Credit Memos';
                     Tooltip = 'Posted Credit Memos';
+                    Image = PostedCreditMemo;
                     RunObject = Page "Posted Sales Credit Memos";
                     RunPageLink = "Sell-to Customer No." = FIELD("No.");
                     RunPageView = SORTING("Sell-to Customer No.", "No.");
@@ -352,6 +356,7 @@ pageextension 5407696 "Customer Card Ext" extends "Customer Card"
                     ApplicationArea = All;
                     Caption = 'Posted Return Receipt';
                     Tooltip = 'Posted Return Receipt';
+                    Image = PostedReturnReceipt;
                     RunObject = Page "Posted Return Receipts";
                     RunPageLink = "Sell-to Customer No." = FIELD("No.");
                     RunPageView = SORTING("Sell-to Customer No.", "External Document No.");

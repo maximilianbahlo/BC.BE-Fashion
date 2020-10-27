@@ -240,6 +240,7 @@ page 5079252 "Price Management"
                     Tooltip = '&Post';
                     Image = Post;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'F9';
@@ -268,6 +269,7 @@ page 5079252 "Price Management"
                     Tooltip = 'Location Messages';
                     Image = ExportMessage;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Price Management Locations";
                     RunPageLink = "Document No." = FIELD("No.");

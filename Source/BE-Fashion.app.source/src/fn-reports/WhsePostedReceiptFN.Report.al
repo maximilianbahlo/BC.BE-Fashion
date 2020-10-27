@@ -419,20 +419,20 @@ report 5079233 "Whse. - Posted Receipt FN"
                     trigger OnAfterGetRecord()
                     begin
                         if Number = 1 then
-                            TempPrintMatrixContainerEntry_GTT.FindSet()
+                            PrintMatrixContainerEntry_GT.FindSet()
                         else
-                            TempPrintMatrixContainerEntry_GTT.Next();
+                            PrintMatrixContainerEntry_GT.Next();
 
-                        PostedWhseReceiptLine_GT.Get(TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
+                        PostedWhseReceiptLine_GT.Get(PrintMatrixContainerEntry_GT."Document No.", PrintMatrixContainerEntry_GT."Document Line No.");
                     end;
 
                     trigger OnPreDataItem()
                     begin
                         CurrReport.Break(); // FN TB: Es werden erstmal keine Informationen aus den einzelnen WE-Zeilen benötigt
 
-                        TempPrintMatrixContainerEntry_GTT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
+                        PrintMatrixContainerEntry_GT.SetRange("Entry No.", TempPrintMatrixContainer_GTT."Entry No.");
 
-                        SetRange(Number, 1, TempPrintMatrixContainerEntry_GTT.Count());
+                        SetRange(Number, 1, PrintMatrixContainerEntry_GT.Count());
                     end;
                 }
 
@@ -509,10 +509,10 @@ report 5079233 "Whse. - Posted Receipt FN"
                 if PrintMatrix_G then begin
                     TempPrintMatrixContainer_GTT.Reset();
                     TempPrintMatrixContainer_GTT.DeleteAll();
-                    TempPrintMatrixContainerEntry_GTT.Reset();
-                    TempPrintMatrixContainerEntry_GTT.DeleteAll();
+                    PrintMatrixContainerEntry_GT.Reset();
+                    PrintMatrixContainerEntry_GT.DeleteAll();
                     TempPrintMatrixContainer_GTT.FillPrintContainerFromT7318("Posted Whse. Receipt Header", TempPrintMatrixContainer_GTT,
-                                                  TempPrintMatrixContainerEntry_GTT
+                                                  PrintMatrixContainerEntry_GT
                                                   , PrintAllSizes_G
                                                   , CompressSizes_G //FN ROP 14.06.18... (CompressSizes)
                                                   );
@@ -613,7 +613,7 @@ report 5079233 "Whse. - Posted Receipt FN"
     var
         Location: Record Location;
         TempPrintMatrixContainer_GTT: Record "Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntry_GTT: Record "Print Matrix Container Entry";
+        PrintMatrixContainerEntry_GT: Record "Print Matrix Container Entry";
         Item_GT: Record Item;
         PostedWhseReceiptLine_GT: Record "Posted Whse. Receipt Line";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;

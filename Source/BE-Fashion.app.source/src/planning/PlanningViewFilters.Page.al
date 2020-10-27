@@ -299,6 +299,7 @@ page 5138650 "Planning View Filters"
                 Tooltip = 'Reset filters';
                 Image = RemoveFilterLines;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedIsBig = true;
 
                 trigger OnAction()

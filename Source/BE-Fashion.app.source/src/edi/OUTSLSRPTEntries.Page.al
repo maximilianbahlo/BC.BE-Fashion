@@ -214,6 +214,7 @@ page 5407766 "OUT SLSRPT Entries"
                 Tooltip = 'Erstelle EK-Reklamationen für Kunderückgaben';
                 Image = CreateCreditMemo;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

@@ -386,6 +386,7 @@ page 5232557 Advice
                     Tooltip = 'Finish Advice';
                     Image = Close;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

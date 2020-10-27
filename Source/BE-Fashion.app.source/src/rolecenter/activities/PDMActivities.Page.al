@@ -39,42 +39,6 @@ page 5232619 "PDM Activities"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Calculations - All field';
                 }
-
-                actions
-                {
-                    action("New Modell")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Modell';
-                        Tooltip = 'New Modell';
-                        RunObject = Page "Model Card";
-                        RunPageMode = Create;
-                    }
-                    action("New Ingredient")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Ingredient';
-                        Tooltip = 'New Ingredient';
-                        RunObject = Page "Ingredient Card";
-                        RunPageMode = Create;
-                    }
-                    action("New BOM")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New BOM';
-                        Tooltip = 'New BOM';
-                        RunObject = Page "Production BOM";
-                        RunPageMode = Create;
-                    }
-                    action("New Calculation")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Calculation';
-                        Tooltip = 'New Calculation';
-                        RunObject = Page Calculation;
-                        RunPageMode = Create;
-                    }
-                }
             }
             cuegroup(Tasks)
             {
@@ -102,18 +66,6 @@ page 5232619 "PDM Activities"
                     LookupPageID = "Quality Checks";
                     ToolTip = 'Specifies the value of the QS Documents field';
                 }
-
-                actions
-                {
-                    action("New Order")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Order';
-                        Tooltip = 'New Order';
-                        RunObject = Page "Purchase Order";
-                        RunPageMode = Create;
-                    }
-                }
             }
         }
     }
@@ -137,6 +89,51 @@ page 5232619 "PDM Activities"
                     CueRecordRef_L.GetTable(Rec);
                     CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
                 end;
+            }
+            action("New Modell")
+            {
+                ApplicationArea = All;
+                Caption = 'New Modell';
+                Tooltip = 'New Modell';
+                Image = New;
+                RunObject = Page "Model Card";
+                RunPageMode = Create;
+            }
+            action("New Ingredient")
+            {
+                ApplicationArea = All;
+                Caption = 'New Ingredient';
+                Tooltip = 'New Ingredient';
+                Image = New;
+                RunObject = Page "Ingredient Card";
+                RunPageMode = Create;
+            }
+            action("New BOM")
+            {
+                ApplicationArea = All;
+                Caption = 'New BOM';
+                Tooltip = 'New BOM';
+                Image = BOM;
+                RunObject = Page "Production BOM";
+                RunPageMode = Create;
+            }
+            action("New Calculation")
+            {
+                ApplicationArea = All;
+                Caption = 'New Calculation';
+                Tooltip = 'New Calculation';
+                Image = Calculate;
+                RunObject = Page Calculation;
+                RunPageMode = Create;
+            }
+            action("New Order")
+            {
+                ApplicationArea = All;
+                Caption = 'New Order';
+                Tooltip = 'New Order';
+                Image = NewOrder;
+                RunObject = Page "Purchase Order";
+                RunPageMode = Create;
             }
         }
     }

@@ -78,6 +78,7 @@ page 5079441 "EDI File Browser"
                     Tooltip = 'Read from &EDI Import Path';
                     Image = ImportExport;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

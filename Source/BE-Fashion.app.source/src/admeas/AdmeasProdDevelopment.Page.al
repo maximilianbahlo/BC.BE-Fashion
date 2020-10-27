@@ -250,6 +250,7 @@ page 5138695 "Admeas. Prod. Development"
                     Tooltip = 'Release';
                     Image = ReleaseDoc;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+F9';
 

@@ -133,6 +133,7 @@ page 5079496 "OUT DESADV"
                     Tooltip = '&Export to file';
                     Image = Export;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -157,6 +158,7 @@ page 5079496 "OUT DESADV"
                 Tooltip = 'OUT VERPAC';
                 Image = List;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 RunObject = Page VERPAC;
                 RunPageLink = "Document No." = FIELD("No.");

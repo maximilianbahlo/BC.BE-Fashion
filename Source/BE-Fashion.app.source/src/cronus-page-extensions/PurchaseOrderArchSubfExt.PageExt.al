@@ -31,6 +31,7 @@ pageextension 5407877 "Purchase Order Arch. Subf. Ext" extends "Purchase Order A
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 Tooltip = 'Commission Lines';
+                Image = LineDiscount;
                 RunObject = Page "Doc. Commission Lines Archive";
                 RunPageLink = Type = CONST(Purchase),
                                   "Document Type" = FIELD("Document Type"),

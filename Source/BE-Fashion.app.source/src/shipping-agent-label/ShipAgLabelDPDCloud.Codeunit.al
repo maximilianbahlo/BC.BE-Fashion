@@ -28,9 +28,9 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
     end;
 
     var
-        SalHeader_GTT: Record "Ship. Ag. Label Buffer Header" temporary;
-        SalLine_GTT: Record "Ship. Ag. Label Buffer Line" temporary;
-        SalTracking_GTT: Record "Ship. Ag. Tacking Buffer" temporary;
+        TempSalHeader_GTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempSalLine_GTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalTracking_GTT: Record "Ship. Ag. Tacking Buffer" temporary;
         RunMode_G: Integer;
 
     [Scope('OnPrem')]
@@ -71,8 +71,8 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
     local procedure CallWebService(MsgType_P: Text)
     var
         EDIEventJournal_LT: Record "EDI Event Journal";
-        XmlBuffer_LTT: Record "Ship. Ag. Label XML Buffer" temporary;
-        HeaderValue_LTT: Record "Name/Value Buffer" temporary;
+        TempXmlBuffer_LTT: Record "Ship. Ag. Label XML Buffer" temporary;
+        TempHeaderValue_LTT: Record "Name/Value Buffer" temporary;
         SalSetup_LT: Record "Ship. Ag. Label Setup";
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         RequestText_L: BigText;
@@ -86,31 +86,31 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
     begin
         GetSetup(SalSetup_LT, URL_L);
 
-        SalTracking_GTT.Reset();
-        if SalTracking_GTT.IsEmpty() then
-            SalTracking_GTT.DeleteAll();
+        TempSalTracking_GTT.Reset();
+        if TempSalTracking_GTT.IsEmpty() then
+            TempSalTracking_GTT.DeleteAll();
 
-        SalHeader_GTT.Reset();
-        SalHeader_GTT.SetRange("Interface Type", SalHeader_GTT."Interface Type"::"DPD Cloud");
-        if SalHeader_GTT.FindSet() then begin
+        TempSalHeader_GTT.Reset();
+        TempSalHeader_GTT.SetRange("Interface Type", TempSalHeader_GTT."Interface Type"::"DPD Cloud");
+        if TempSalHeader_GTT.FindSet() then begin
             SalMgt_LC.EventJnlStart(EDIEventJournal_LT, SalSetup_LT);
             repeat
-                SalLine_GTT.Reset();
-                SalLine_GTT.SetRange("Entry No.", SalHeader_GTT."Entry No.");
-                SalLine_GTT.FindSet();
+                TempSalLine_GTT.Reset();
+                TempSalLine_GTT.SetRange("Entry No.", TempSalHeader_GTT."Entry No.");
+                TempSalLine_GTT.FindSet();
                 repeat
 
                     if SalSetup_LT."DPD Cloud Test Mode" and (SalSetup_LT."Mail for Test Mode" <> '') then
-                        SalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
+                        TempSalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
 
-                    BuildRequestBuffer(SalSetup_LT, MsgType_P, XmlBuffer_LTT);
+                    BuildRequestBuffer(SalSetup_LT, MsgType_P, TempXmlBuffer_LTT);
 
-                    RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+                    RequestFileName_L := SalMgt_LC.SaveRequestToFile(TempXmlBuffer_LTT,
                                                                      SalSetup_LT,
                                                                      'REQUEST_' + MsgType_P,
                                                                      RequestText_L,
                                                                      GetFileExt(SalSetup_LT),
-                                                                     SalHeader_GTT."Interface Type");
+                                                                     TempSalHeader_GTT."Interface Type");
                     case MsgType_P of
                         'getOrderStatus':
                             ContentType_L := 'text/xml;charset=utf-8';
@@ -122,7 +122,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                                                                  RequestText_L,
                                                                  ResponseText_L,
                                                                  HttpMethod_L::POST,
-                                                                 HeaderValue_LTT,
+                                                                 TempHeaderValue_LTT,
                                                                  ContentType_L,
                                                                  false,                 // Show Error
                                                                  false) then begin      // Convert CodePage
@@ -131,8 +131,8 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                         SaveResponseToFile(SalSetup_LT, 'RESPONSE_' + MsgType_P, ResponseText_L, MsgType_P);
                     end else
                         Error(RequestNotPossibleErr, MsgType_P, SalMgt_LC.GetLastHttpStatus());
-                until SalLine_GTT.Next() = 0;
-            until SalHeader_GTT.Next() = 0;
+                until TempSalLine_GTT.Next() = 0;
+            until TempSalHeader_GTT.Next() = 0;
             SalMgt_LC.EventJnlFinish(EDIEventJournal_LT, SalSetup_LT, RequestFileName_L);
         end;
     end;
@@ -143,22 +143,22 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         FunctionNotPossibleErr: Label 'Function %1 is currently not possible.', Comment = '%1';
         OnlyOnePackagePossibleErr: Label 'For delivery by DPD only one packet may be used.';
     begin
-        ShippingAgent_LT.Get(SalHeader_GTT."Shipping Agent Code");
+        ShippingAgent_LT.Get(TempSalHeader_GTT."Shipping Agent Code");
         ShippingAgent_LT.TestField("Interface Type", ShippingAgent_LT."Interface Type"::"DPD Cloud");
 
         case MsgType_P of
             'setOrder':
                 begin
-                    SalHeader_GTT.TestField("Shipment Date");
+                    TempSalHeader_GTT.TestField("Shipment Date");
 
-                    SalHeader_GTT.TestField("To Name");                         // Adressprüfung
-                    SalHeader_GTT.TestField("To Address");
-                    SalHeader_GTT.TestField("To City");
-                    SalHeader_GTT.TestField("To Post Code");
-                    SalHeader_GTT.TestField("To Country/Region Code");
+                    TempSalHeader_GTT.TestField("To Name");                         // Adressprüfung
+                    TempSalHeader_GTT.TestField("To Address");
+                    TempSalHeader_GTT.TestField("To City");
+                    TempSalHeader_GTT.TestField("To Post Code");
+                    TempSalHeader_GTT.TestField("To Country/Region Code");
 
-                    if SalHeader_GTT."Is COD" then
-                        if SalLine_GTT.Count() > 1 then
+                    if TempSalHeader_GTT."Is COD" then
+                        if TempSalLine_GTT.Count() > 1 then
                             Error(OnlyOnePackagePossibleErr);
 
                 end;
@@ -215,8 +215,8 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         ValueNode(Buffer_PTT, 'clo:Token', SalSetup_PT."DPD Cloud Token");
         EndinNode(Buffer_PTT, 'clo:UserCredentials');
 
-        ValueNode(Buffer_PTT, 'clo:ParcelNo', SalLine_GTT."Request - Tracking-ID");
-        ValueNode(Buffer_PTT, 'clo:DeliveryZipCode', SalHeader_GTT."To Post Code");
+        ValueNode(Buffer_PTT, 'clo:ParcelNo', TempSalLine_GTT."Request - Tracking-ID");
+        ValueNode(Buffer_PTT, 'clo:DeliveryZipCode', TempSalHeader_GTT."To Post Code");
 
         EndinNode(Buffer_PTT, 'clo:getOrderStatusRequest');
         EndinNode(Buffer_PTT, 'clo:getOrderStatus');
@@ -245,7 +245,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         EndinNode(Buffer_PTT, 'clo:UserCredentials');
         ValueNode(Buffer_PTT, 'clo:OrderAction', 'startOrder');
         StartNode(Buffer_PTT, 'clo:OrderSettings');
-        ValueNode(Buffer_PTT, 'clo:ShipDate', GetDate(SalHeader_GTT."Shipment Date"));
+        ValueNode(Buffer_PTT, 'clo:ShipDate', GetDate(TempSalHeader_GTT."Shipment Date"));
         ValueNode(Buffer_PTT, 'clo:LabelSize', 'PDF_A6');    // 'PDF_A4');
         ValueNode(Buffer_PTT, 'clo:LabelStartPosition', 'UpperLeft'); // UpperRight, LowerLeft, LowerRight
         EndinNode(Buffer_PTT, 'clo:OrderSettings');
@@ -267,27 +267,27 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         StartNode(Buffer_PTT, 'clo:OrderData');
 
         StartNode(Buffer_PTT, 'clo:ShipAddress');
-        if SalHeader_GTT."To Name 2" <> '' then
-            ValueNode(Buffer_PTT, 'clo:Company', SalHeader_GTT."To Name")
+        if TempSalHeader_GTT."To Name 2" <> '' then
+            ValueNode(Buffer_PTT, 'clo:Company', TempSalHeader_GTT."To Name")
         else
-            ValueNode(Buffer_PTT, 'clo:Company', SalHeader_GTT."To Name" + SalHeader_GTT."To Name 2");
-        ValueNode(Buffer_PTT, 'clo:Salutation', SalHeader_GTT."To Salutation");
-        ValueNode(Buffer_PTT, 'clo:Name', SalHeader_GTT."To Contact");
+            ValueNode(Buffer_PTT, 'clo:Company', TempSalHeader_GTT."To Name" + TempSalHeader_GTT."To Name 2");
+        ValueNode(Buffer_PTT, 'clo:Salutation', TempSalHeader_GTT."To Salutation");
+        ValueNode(Buffer_PTT, 'clo:Name', TempSalHeader_GTT."To Contact");
 
-        if SalHeader_GTT."From Address 2" <> '' then
-            ValueNode(Buffer_PTT, 'clo:Street', SalHeader_GTT."To Address" + ' ' + SalHeader_GTT."To Address 2")
+        if TempSalHeader_GTT."From Address 2" <> '' then
+            ValueNode(Buffer_PTT, 'clo:Street', TempSalHeader_GTT."To Address" + ' ' + TempSalHeader_GTT."To Address 2")
         else
-            ValueNode(Buffer_PTT, 'clo:Street', SalHeader_GTT."To Address");
-        ValueNode(Buffer_PTT, 'clo:HouseNo', SalHeader_GTT."To Street No.");
-        ValueNode(Buffer_PTT, 'clo:Country', SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."To Country/Region Code"));
-        ValueNode(Buffer_PTT, 'clo:ZipCode', SalHeader_GTT."To Post Code");
-        ValueNode(Buffer_PTT, 'clo:City', SalHeader_GTT."To City");
-        if SalHeader_GTT."To County" <> '' then
-            ValueNode(Buffer_PTT, 'clo:State', SalHeader_GTT."To County");
-        if SalHeader_GTT."To Phone" <> '' then
-            ValueNode(Buffer_PTT, 'clo:Phone', SalHeader_GTT."To Phone");
-        if SalHeader_GTT."To Email" <> '' then
-            ValueNode(Buffer_PTT, 'clo:Mail', SalHeader_GTT."To Email");
+            ValueNode(Buffer_PTT, 'clo:Street', TempSalHeader_GTT."To Address");
+        ValueNode(Buffer_PTT, 'clo:HouseNo', TempSalHeader_GTT."To Street No.");
+        ValueNode(Buffer_PTT, 'clo:Country', SalMgt_LC.GetCountryIsoCode(TempSalHeader_GTT."To Country/Region Code"));
+        ValueNode(Buffer_PTT, 'clo:ZipCode', TempSalHeader_GTT."To Post Code");
+        ValueNode(Buffer_PTT, 'clo:City', TempSalHeader_GTT."To City");
+        if TempSalHeader_GTT."To County" <> '' then
+            ValueNode(Buffer_PTT, 'clo:State', TempSalHeader_GTT."To County");
+        if TempSalHeader_GTT."To Phone" <> '' then
+            ValueNode(Buffer_PTT, 'clo:Phone', TempSalHeader_GTT."To Phone");
+        if TempSalHeader_GTT."To Email" <> '' then
+            ValueNode(Buffer_PTT, 'clo:Mail', TempSalHeader_GTT."To Email");
         EndinNode(Buffer_PTT, 'clo:ShipAddress');
 
         ValueNode(Buffer_PTT, 'clo:ParcelShopID', '0');
@@ -302,20 +302,20 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
     begin
         StartNode(Buffer_PTT, 'clo:ParcelData');
-        ValueNode(Buffer_PTT, 'clo:ShipService', SalHeader_GTT."DPD Ship. Service");
-        ValueNode(Buffer_PTT, 'clo:Weight', SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Weight"));
-        ValueNode(Buffer_PTT, 'clo:Content', SalLine_GTT."Parcel Content");
-        ValueNode(Buffer_PTT, 'clo:YourInternalID', SalLine_GTT."Package No.");
-        if SalLine_GTT."Reference No." <> '' then
-            ValueNode(Buffer_PTT, 'clo:Reference1', SalLine_GTT."Reference No.");
-        if SalLine_GTT."Reference No. 2" <> '' then
-            ValueNode(Buffer_PTT, 'clo:Reference2', SalLine_GTT."Reference No. 2");
+        ValueNode(Buffer_PTT, 'clo:ShipService', TempSalHeader_GTT."DPD Ship. Service");
+        ValueNode(Buffer_PTT, 'clo:Weight', SalMgt_LC.DecUsFormat(TempSalLine_GTT."Pack. Weight"));
+        ValueNode(Buffer_PTT, 'clo:Content', TempSalLine_GTT."Parcel Content");
+        ValueNode(Buffer_PTT, 'clo:YourInternalID', TempSalLine_GTT."Package No.");
+        if TempSalLine_GTT."Reference No." <> '' then
+            ValueNode(Buffer_PTT, 'clo:Reference1', TempSalLine_GTT."Reference No.");
+        if TempSalLine_GTT."Reference No. 2" <> '' then
+            ValueNode(Buffer_PTT, 'clo:Reference2', TempSalLine_GTT."Reference No. 2");
 
-        if SalHeader_GTT."Is COD" then begin
+        if TempSalHeader_GTT."Is COD" then begin
             StartNode(Buffer_PTT, 'clo:COD');
-            ValueNode(Buffer_PTT, 'clo:Purpose', SalHeader_GTT."Bank Note");
-            ValueNode(Buffer_PTT, 'clo:Amount', SalMgt_LC.DecUsFormat(SalHeader_GTT."COD Amount"));
-            ValueNode(Buffer_PTT, 'clo:Payment', SalHeader_GTT."COD Payment Type");
+            ValueNode(Buffer_PTT, 'clo:Purpose', TempSalHeader_GTT."Bank Note");
+            ValueNode(Buffer_PTT, 'clo:Amount', SalMgt_LC.DecUsFormat(TempSalHeader_GTT."COD Amount"));
+            ValueNode(Buffer_PTT, 'clo:Payment', TempSalHeader_GTT."COD Payment Type");
             EndinNode(Buffer_PTT, 'clo:COD');
         end;
 
@@ -340,7 +340,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         FileName_R := '';
         SalSetup_PT.TestField("DPD Cloud Archive Response");
         if GuiAllowed() then
-            Window_L.Open(StrSubstNo(PrintLabelLbl, Format(SalHeader_GTT."Interface Type")) + '#1###############################');
+            Window_L.Open(StrSubstNo(PrintLabelLbl, Format(TempSalHeader_GTT."Interface Type")) + '#1###############################');
         FileName_R := SalMgt_LC.GetFileName(SalMgt_LC.GetSalUrl(SalSetup_PT."DPD Cloud Archive Response"), FileNamePart_P, '', true);
 
         case MsgType_P of
@@ -409,7 +409,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
         xPath_L := '//ParcelNo';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then
-            SalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
+            TempSalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30)
         else begin
             ErrorMsg_P := StrSubstNo(NodeNotFoundErr, 'ParcelNo');
 
@@ -422,15 +422,15 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
         xPath_L := '//LabelPDF';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
-            SalLine_GTT."Label Path" := LabelFileName_P + '.' + Format(SalSetup_PT."DPD Cloud Label File Type");
+            TempSalLine_GTT."Label Path" := LabelFileName_P + '.' + Format(SalSetup_PT."DPD Cloud Label File Type");
 
             Clear(Base64_L);
             Base64_L.AddText(DotNet_XmlNode_LC.InnerText());
-            SalMgt_LC.Base64ToFile(Base64_L, SalLine_GTT."Label Path", false);
+            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_GTT."Label Path", false);
 
-            if SalHeader_GTT."Print Label" then
-                SalMgt_LC.PrintFile(SalSetup_PT, SalLine_GTT."Label Path",
-                                    SalMgt_LC.GetPrinter(SalSetup_PT, SalHeader_GTT."Interface Type"),
+            if TempSalHeader_GTT."Print Label" then
+                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_GTT."Label Path",
+                                    SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
                                     SalSetup_PT."DPD Cloud Label File Type", SalSetup_PT."Interface Type"::"DPD Cloud", false);
 
         end else begin
@@ -438,7 +438,7 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
             exit(ErrorMsg_P = '');
         end;
 
-        SalLine_GTT.Modify();
+        TempSalLine_GTT.Modify();
         exit(true);
     end;
 
@@ -453,10 +453,10 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
     begin
         ErrorMsg_P := '';
 
-        SalLine_GTT."Response - Shipment Number" := SalLine_GTT."Request - Shipment Number";
-        SalLine_GTT."Response - Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
+        TempSalLine_GTT."Response - Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
+        TempSalLine_GTT."Response - Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
 
-        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/Start';
+        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + TempSalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/Start';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
 
             xPath_L := 'StatusReached';
@@ -466,44 +466,44 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 StatusReached_L := '';
             if UpperCase(StatusReached_L) = 'TRUE' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
+                    TempSalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
+                    TempSalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
-                SalTracking_GTT.Insert();
+                TempSalTracking_GTT.Insert();
             end;
         end else
             //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/Start');
             exit(ErrorMsg_P = '');
 
-        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/OnTheRoad';
+        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + TempSalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/OnTheRoad';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
 
             xPath_L := 'StatusReached';
@@ -513,44 +513,44 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 StatusReached_L := '';
             if UpperCase(StatusReached_L) = 'TRUE' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
+                    TempSalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
+                    TempSalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
-                SalTracking_GTT.Insert();
+                TempSalTracking_GTT.Insert();
             end;
         end else
             //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/OnTheRoad');
             exit(ErrorMsg_P = '');
 
-        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/DeliveryDepot';
+        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + TempSalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/DeliveryDepot';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
 
             xPath_L := 'StatusReached';
@@ -560,44 +560,44 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 StatusReached_L := '';
             if UpperCase(StatusReached_L) = 'TRUE' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
+                    TempSalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
+                    TempSalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
-                SalTracking_GTT.Insert();
+                TempSalTracking_GTT.Insert();
             end;
         end else
             //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/DeliveryDepot');
             exit(ErrorMsg_P = '');
 
-        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/CarLoad';
+        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + TempSalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/CarLoad';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
 
             xPath_L := 'StatusReached';
@@ -607,44 +607,44 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 StatusReached_L := '';
             if UpperCase(StatusReached_L) = 'TRUE' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
+                    TempSalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
+                    TempSalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
-                SalTracking_GTT.Insert();
+                TempSalTracking_GTT.Insert();
             end;
         end else
             //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/CarLoad');
             exit(ErrorMsg_P = '');
 
-        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/Delivered';
+        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + TempSalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/Delivered';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
 
             xPath_L := 'StatusReached';
@@ -654,44 +654,44 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 StatusReached_L := '';
             if UpperCase(StatusReached_L) = 'TRUE' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
+                    TempSalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
+                    TempSalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
-                SalTracking_GTT.Insert();
+                TempSalTracking_GTT.Insert();
             end;
         end else
             //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/Delivered');
             exit(ErrorMsg_P = '');
 
-        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + SalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/Delivered';
+        xPath_L := '//getOrderStatusResult/OrderStatus/ParcelNo[text()=''' + TempSalLine_GTT."Request - Tracking-ID" + ''']/following-sibling::StatusInfoContainer/Delivered';
         if SalMgt_LC.FindNodeByXmlDocument(DotNet_XmlDocument_PC, DotNet_XmlNode_LC, xPath_L) then begin
 
             xPath_L := 'StatusReached';
@@ -701,44 +701,44 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
                 StatusReached_L := '';
             if UpperCase(StatusReached_L) = 'TRUE' then begin
                 LineNo_L += 1;
-                SalTracking_GTT.Init();
-                SalTracking_GTT."Entry No." := SalLine_GTT."Entry No.";
-                SalTracking_GTT."Label Line No." := SalLine_GTT."Line No.";
-                SalTracking_GTT."Tracking Line No." := LineNo_L;
-                SalTracking_GTT."Tracking-ID" := SalLine_GTT."Request - Tracking-ID";
-                SalTracking_GTT."Shipment Number" := SalLine_GTT."Request - Shipment Number";
+                TempSalTracking_GTT.Init();
+                TempSalTracking_GTT."Entry No." := TempSalLine_GTT."Entry No.";
+                TempSalTracking_GTT."Label Line No." := TempSalLine_GTT."Line No.";
+                TempSalTracking_GTT."Tracking Line No." := LineNo_L;
+                TempSalTracking_GTT."Tracking-ID" := TempSalLine_GTT."Request - Tracking-ID";
+                TempSalTracking_GTT."Shipment Number" := TempSalLine_GTT."Request - Shipment Number";
 
                 xPath_L := 'StatusID';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
+                    TempSalTracking_GTT."Event Code" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 20);
 
                 xPath_L := 'Headline';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
+                    TempSalTracking_GTT."Tracking Status" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 250);
 
                 xPath_L := 'StatusDate';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then begin
-                    if not Evaluate(SalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
-                        SalTracking_GTT."Tracking Date" := 0D;
-                    if not Evaluate(SalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
-                        SalTracking_GTT."Tracking Time" := 0T;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Date", CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 10)) then
+                        TempSalTracking_GTT."Tracking Date" := 0D;
+                    if not Evaluate(TempSalTracking_GTT."Tracking Time", CopyStr(DotNet_XmlNode2_LC.InnerText(), 13)) then
+                        TempSalTracking_GTT."Tracking Time" := 0T;
                 end;
 
                 xPath_L := 'DepotData/Address/City';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
+                    TempSalTracking_GTT."Tracking City" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 100);
 
                 xPath_L := 'DepotData/Address/Country';
                 if SalMgt_LC.FindNode(DotNet_XmlNode_LC, DotNet_XmlNode2_LC, xPath_L) then
-                    SalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
+                    TempSalTracking_GTT."Tracking Country" := CopyStr(DotNet_XmlNode2_LC.InnerText(), 1, 30);
 
-                SalTracking_GTT.Insert();
+                TempSalTracking_GTT.Insert();
             end;
         end else
             //ErrorMsg_P := StrSubstNo(Text003_L,'StatusInfoContainer/Delivered');
             exit(ErrorMsg_P = '');
 
-        SalLine_GTT.Modify();
+        TempSalLine_GTT.Modify();
     end;
 
     local procedure GetSetup(var SalSetup_PT: Record "Ship. Ag. Label Setup"; var URL_P: Text)
@@ -794,25 +794,25 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
 
     local procedure CopyLabelBufferToGlobal(var SalHeader_PTT: Record "Ship. Ag. Label Buffer Header" temporary; var SalLine_PTT: Record "Ship. Ag. Label Buffer Line" temporary)
     begin
-        SalHeader_GTT.Reset();
-        SalHeader_GTT.DeleteAll();
-        SalLine_GTT.Reset();
-        SalLine_GTT.DeleteAll();
+        TempSalHeader_GTT.Reset();
+        TempSalHeader_GTT.DeleteAll();
+        TempSalLine_GTT.Reset();
+        TempSalLine_GTT.DeleteAll();
 
         SalHeader_PTT.Reset();
         if SalHeader_PTT.FindSet() then
             repeat
-                SalHeader_GTT.Init();
-                SalHeader_GTT := SalHeader_PTT;
-                SalHeader_GTT.Insert();
+                TempSalHeader_GTT.Init();
+                TempSalHeader_GTT := SalHeader_PTT;
+                TempSalHeader_GTT.Insert();
             until SalHeader_PTT.Next() = 0;
 
         SalLine_PTT.Reset();
         if SalLine_PTT.FindSet() then
             repeat
-                SalLine_GTT.Init();
-                SalLine_GTT := SalLine_PTT;
-                SalLine_GTT.Insert();
+                TempSalLine_GTT.Init();
+                TempSalLine_GTT := SalLine_PTT;
+                TempSalLine_GTT.Insert();
             until SalLine_PTT.Next() = 0;
     end;
 
@@ -824,21 +824,21 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         SalLine_PTT.Reset();
         SalLine_PTT.DeleteAll();
 
-        SalHeader_GTT.Reset();
-        if SalHeader_GTT.FindSet() then
+        TempSalHeader_GTT.Reset();
+        if TempSalHeader_GTT.FindSet() then
             repeat
                 SalHeader_PTT.Init();
-                SalHeader_PTT := SalHeader_GTT;
+                SalHeader_PTT := TempSalHeader_GTT;
                 SalHeader_PTT.Insert();
-            until SalHeader_GTT.Next() = 0;
+            until TempSalHeader_GTT.Next() = 0;
 
-        SalLine_GTT.Reset();
-        if SalLine_GTT.FindSet() then
+        TempSalLine_GTT.Reset();
+        if TempSalLine_GTT.FindSet() then
             repeat
                 SalLine_PTT.Init();
-                SalLine_PTT := SalLine_GTT;
+                SalLine_PTT := TempSalLine_GTT;
                 SalLine_PTT.Insert();
-            until SalLine_GTT.Next() = 0;
+            until TempSalLine_GTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -847,13 +847,13 @@ codeunit 5232719 "Ship. Ag. Label DPD Cloud"
         SalTracking_PTT.Reset();
         SalTracking_PTT.DeleteAll();
 
-        SalTracking_GTT.Reset();
-        if SalTracking_GTT.FindSet() then
+        TempSalTracking_GTT.Reset();
+        if TempSalTracking_GTT.FindSet() then
             repeat
                 SalTracking_PTT.Init();
-                SalTracking_PTT := SalTracking_GTT;
+                SalTracking_PTT := TempSalTracking_GTT;
                 SalTracking_PTT.Insert();
-            until SalTracking_GTT.Next() = 0;
+            until TempSalTracking_GTT.Next() = 0;
     end;
 
     local procedure StartNode(var Buffer_PTT: Record "Ship. Ag. Label XML Buffer" temporary; NodeName_P: Text[250])

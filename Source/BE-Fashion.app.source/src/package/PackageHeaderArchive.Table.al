@@ -100,7 +100,7 @@ table 5079423 "Package Header Archive"
         field(100; "Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup ("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Description = 'FN, USC 28.02.18 Text30 => Text50';
             Editable = false;
@@ -109,7 +109,7 @@ table 5079423 "Package Header Archive"
         field(101; "Shipping Agent Service Descr."; Text[100])
         {
 
-            CalcFormula = Lookup ("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
+            CalcFormula = Lookup("Shipping Agent Services".Description WHERE("Shipping Agent Code" = FIELD("Shipping Agent Code"),
                                                                               Code = FIELD("Shipping Agent Service Code")));
             Caption = 'Shipping Agent Service Description';
             Editable = false;
@@ -222,7 +222,7 @@ table 5079423 "Package Header Archive"
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Package Line Archive".Quantity WHERE("Document No." = FIELD("No.")));
+            CalcFormula = Sum("Package Line Archive".Quantity WHERE("Document No." = FIELD("No.")));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
             Description = 'FN';
@@ -262,7 +262,7 @@ table 5079423 "Package Header Archive"
         field(5407565; "Ship. Consolidation No."; Code[10])
         {
 
-            CalcFormula = Lookup ("Posted Whse. Shipment Header"."Ship. Consolidation No." WHERE("Whse. Shipment No." = FIELD("Shipment No.")));
+            CalcFormula = Lookup("Posted Whse. Shipment Header"."Ship. Consolidation No." WHERE("Whse. Shipment No." = FIELD("Shipment No.")));
             Caption = 'Ship. Consolidation No.';
             Description = 'FN WHS';
             Editable = false;
@@ -282,6 +282,28 @@ table 5079423 "Package Header Archive"
             Description = 'FN MDE Multipicking 1 Stufig';
             SubType = Bitmap;
         }
+        #region [pmde]
+        field(5407570; "Warehouse Activity No."; Code[20])
+        {
+            Caption = 'Warehouse Activity No.';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 16.04.20 @PMDE';
+            TableRelation = "Warehouse Activity Header";
+        }
+        field(5407571; "Is Picking Container"; Boolean)
+        {
+            Caption = 'Is Picking Container';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 25.04.20 @PMDE';
+        }
+        field(5407572; "Picking Container Picture"; BLOB)
+        {
+            Caption = 'Picking Container Picture';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 25.04.20 @PMDE';
+            SubType = Bitmap;
+        }
+        #endregion [pmde]
     }
 
     keys

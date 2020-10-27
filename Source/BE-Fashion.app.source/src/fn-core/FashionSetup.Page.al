@@ -1,3 +1,7 @@
+/// <summary>
+/// 
+/// Modules: [scancheck]
+/// </summary>
 page 5079200 "Fashion Setup"
 {
     // BEDAV USC 25.10.12 Control "Non Def. Doc. Dim from System" entfernt
@@ -650,6 +654,11 @@ page 5079200 "Fashion Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number-series for Collective Invoices.';
                 }
+                #region [scancheck]
+                field("Scan Check Nos."; "Scan Check Nos.")
+                {
+                }
+                #endregion [scancheck]
             }
             group(Dimensions)
             {

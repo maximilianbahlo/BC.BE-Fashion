@@ -18,13 +18,13 @@ codeunit 5079438 "Undo Sales Ship. Line Function"
     [Scope('OnPrem')]
     procedure UpdateShippedNotInvoicedOnSalesShptHeader(var SalesShptLine_PT: Record "Sales Shipment Line")
     var
-        SalesShptHeaderBuffer_LTT: Record "Sales Shipment Header" temporary;
+        TempSalesShptHeaderBuffer_LTT: Record "Sales Shipment Header" temporary;
     begin
         // beterna SKe 16.04.2019
         // Setzt "Shipped Not Invoiced" bei Storno der Verkaufslieferzeile
         // Ersetzt das Konzept über temp. Tabelle "SalesShptHeaderTemp_GTT" Fkt. ModifySalesShpmtHeaders_FN() in CU 5815.
-        GetCanceledSalesShipHeaders(SalesShptLine_PT, SalesShptHeaderBuffer_LTT);
-        ModifySalesShpmtHeaders_FN(SalesShptHeaderBuffer_LTT);
+        GetCanceledSalesShipHeaders(SalesShptLine_PT, TempSalesShptHeaderBuffer_LTT);
+        ModifySalesShpmtHeaders_FN(TempSalesShptHeaderBuffer_LTT);
     end;
 
     [Scope('OnPrem')]

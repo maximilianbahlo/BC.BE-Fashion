@@ -69,6 +69,7 @@ pageextension 5407896 "Sales Cr. Memo Subform Ext" extends "Sales Cr. Memo Subfo
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 Tooltip = 'Commission Lines';
+                Image = LineDiscount;
                 RunObject = Page "Document Commission Lines";
                 RunPageLink = Type = CONST(Sale),
                                   "Document Type" = FIELD("Document Type"),

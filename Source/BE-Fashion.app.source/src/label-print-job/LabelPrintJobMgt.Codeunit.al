@@ -1168,7 +1168,7 @@ codeunit 5079245 "Label Print Job Mgt."
     local procedure GetSalesPrice(LabelPrintJobHeader_PT: Record "Label Print Job Header"; LabelPrintJobLine_PT: Record "Label Print Job Line"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; var UnitPrice_P: Decimal; var LabelPrice_P: Decimal; UOMCode_P: Code[10]; SalesType_P: Option Customer,"Customer Price Group","All Customers",Campaign; SalesCode_P: Code[20]; SalesPriceDate_P: Date; CurrencyCode_P: Code[10])
     var
         ItemVariant_LT: Record "Item Variant";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         IsHandled_L: Boolean;
     begin
@@ -1177,22 +1177,22 @@ codeunit 5079245 "Label Print Job Mgt."
         if IsHandled_L then
             exit;
 
-        Clear(SalesLine_LTT);
+        Clear(TempSalesLine_LTT);
         Clear(UnitPrice_P);
         Clear(LabelPrice_P);
-        SalesLine_LTT.DeleteAll();
+        TempSalesLine_LTT.DeleteAll();
         if ItemVariant_LT.Get(ItemNo_P, VariantCode_P) then;
         case SalesType_P of
             SalesType_P::"All Customers":
-                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT, '', ItemNo_P, ItemVariant_LT, LabelPrintJobHeader_PT."Currency Code", '', '', SalesPriceDate_P);
+                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemNo_P, ItemVariant_LT, LabelPrintJobHeader_PT."Currency Code", '', '', SalesPriceDate_P);
             SalesType_P::Customer:
-                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT, SalesCode_P, ItemNo_P, ItemVariant_LT, LabelPrintJobHeader_PT."Currency Code", '', '', SalesPriceDate_P);
+                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesCode_P, ItemNo_P, ItemVariant_LT, LabelPrintJobHeader_PT."Currency Code", '', '', SalesPriceDate_P);
             SalesType_P::"Customer Price Group":
-                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT, '', ItemNo_P, ItemVariant_LT, LabelPrintJobHeader_PT."Currency Code", '', SalesCode_P, SalesPriceDate_P);
+                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemNo_P, ItemVariant_LT, LabelPrintJobHeader_PT."Currency Code", '', SalesCode_P, SalesPriceDate_P);
         end;
 
-        UnitPrice_P := SalesLine_LTT."Unit Price";
-        LabelPrice_P := SalesLine_LTT."Suggested Retail Price";
+        UnitPrice_P := TempSalesLine_LTT."Unit Price";
+        LabelPrice_P := TempSalesLine_LTT."Suggested Retail Price";
     end;
 
     local procedure ReleaseAndPrintLabelPrintJobs(var LabelPrintJobHeader_PT: Record "Label Print Job Header"; HideDialog_P: Boolean; Release_P: Boolean; Print_P: Boolean)

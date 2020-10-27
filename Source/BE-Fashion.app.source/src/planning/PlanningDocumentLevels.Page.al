@@ -213,6 +213,7 @@ page 5138644 "Planning Document Levels"
                     ApplicationArea = All;
                     Caption = 'Enter Percent Data for Date';
                     Tooltip = 'Enter Percent Data for Date';
+                    Image = DataEntry;
                     Enabled = false;
                     RunObject = Page "Planning Doc. Date Ref.";
                     RunPageLink = "Planning Document No." = FIELD("Planning Document No.");

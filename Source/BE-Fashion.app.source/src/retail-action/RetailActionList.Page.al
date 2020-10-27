@@ -235,6 +235,7 @@ page 5079289 "Retail Action List"
                     Tooltip = '&Activate Sales Prices/Line Discounts';
                     Image = ActivateDiscounts;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

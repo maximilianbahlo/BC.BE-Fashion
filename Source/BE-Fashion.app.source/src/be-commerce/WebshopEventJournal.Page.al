@@ -104,6 +104,7 @@ page 5407568 "Webshop Event Journal"
                 Tooltip = 'Marked Record set as Checked';
                 Image = Check;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

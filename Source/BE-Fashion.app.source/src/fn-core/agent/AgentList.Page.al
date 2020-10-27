@@ -154,6 +154,7 @@ page 5079239 "Agent List"
                 Tooltip = 'Create Commission for marked Agents';
                 Image = CreateDocument;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

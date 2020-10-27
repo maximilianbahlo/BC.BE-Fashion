@@ -119,6 +119,7 @@ page 5079248 "Gratification Lines Subform"
                 Tooltip = 'Recalc Gratification';
                 Image = Recalculate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

@@ -91,7 +91,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
         field(5079218; "Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Destination No.")));
+            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Destination No.")));
             Caption = 'Customer Name';
             Description = 'FN';
             Editable = false;
@@ -101,7 +101,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Posted Whse. Shipment Line".Quantity WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Posted Whse. Shipment Line".Quantity WHERE("No." = FIELD("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
             Description = 'FN';
@@ -132,7 +132,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
         field(5079228; "Total Amount"; Decimal)
         {
 
-            CalcFormula = Sum ("Posted Whse. Shipment Line".Amount WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Posted Whse. Shipment Line".Amount WHERE("No." = FIELD("No.")));
             Caption = 'Total Amount';
             Description = 'FN';
             Editable = false;
@@ -141,7 +141,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
         field(5079229; "Total Amount (LCY)"; Decimal)
         {
 
-            CalcFormula = Sum ("Posted Whse. Shipment Line"."Amount (LCY)" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Posted Whse. Shipment Line"."Amount (LCY)" WHERE("No." = FIELD("No.")));
             Caption = 'Total Amount (LCY)';
             Description = 'FN';
             Editable = false;
@@ -193,7 +193,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
         field(5079303; "Prepayment Invoice No."; Code[20])
         {
 
-            CalcFormula = Lookup ("Sales Invoice Header"."No." WHERE("Prepayment for Whse.Shipm." = FIELD("Whse. Shipment No.")));
+            CalcFormula = Lookup("Sales Invoice Header"."No." WHERE("Prepayment for Whse.Shipm." = FIELD("Whse. Shipment No.")));
             Caption = 'Prepayment Posted Invoice No.';
             Description = 'FN BEDAV SF 15.03.16';
             Editable = false;
@@ -202,7 +202,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
         field(5079304; "Prepayment Cr. Memo No."; Code[20])
         {
 
-            CalcFormula = Lookup ("Sales Cr.Memo Header"."No." WHERE("Prepayment for Whse.Shipm." = FIELD("Whse. Shipment No.")));
+            CalcFormula = Lookup("Sales Cr.Memo Header"."No." WHERE("Prepayment for Whse.Shipm." = FIELD("Whse. Shipment No.")));
             Caption = 'Prepayment Posted Cr. Memo No.';
             Description = 'FN BEDAV SF 15.03.16';
             Editable = false;
@@ -319,7 +319,7 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
         field(5407524; "2 Step Multip. P. W. Act. Doc."; Integer)
         {
 
-            CalcFormula = Count ("Registered Whse. Activity Hdr." WHERE("Whse. Activity No." = FIELD("2 Step Multip. Whse. Act. Doc.")));
+            CalcFormula = Count("Registered Whse. Activity Hdr." WHERE("Whse. Activity No." = FIELD("2 Step Multip. Whse. Act. Doc.")));
             Caption = '2 Step Multip. - No. of posted Whse. Act. Doc.';
             Description = 'FN WHS Multipicking 2 Step';
             Editable = false;
@@ -338,6 +338,16 @@ tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Sh
             Caption = '1 Step Multip. Doc. No.';
             Description = 'FN MDE Multipicking 1 Stufig';
         }
+        #region [pmde]
+        field(5407530; "Picking Type"; Option)
+        {
+            Caption = 'Picking Type';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 09.04.20 PMDE';
+            OptionCaption = 'Single Order,Multi Order,One Item Order';
+            OptionMembers = "Single Order","Multi Order","One Item Order";
+        }
+        #endregion [pmde]
     }
 
     trigger OnBeforeDelete()

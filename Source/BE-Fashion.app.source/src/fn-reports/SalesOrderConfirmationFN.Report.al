@@ -506,7 +506,7 @@ report 5079400 "Sales - Order Confirmation FN"
                     column(SalesLine__Inv__Discount_Amount_Caption; SalesLine__Inv__Discount_Amount_CaptionLbl)
                     {
                     }
-                    column(SalesLine__Inv__Discount_Amount_; SalesLine."Inv. Discount Amount")
+                    column(SalesLine__Inv__Discount_Amount_; TempSalesLine."Inv. Discount Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
@@ -514,7 +514,7 @@ report 5079400 "Sales - Order Confirmation FN"
                     column(TotalText; TotalText)
                     {
                     }
-                    column(SalsLinAmtExclLineDiscAmt; SalesLine."Line Amount" - SalesLine."Inv. Discount Amount")
+                    column(SalsLinAmtExclLineDiscAmt; TempSalesLine."Line Amount" - TempSalesLine."Inv. Discount Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
@@ -522,7 +522,7 @@ report 5079400 "Sales - Order Confirmation FN"
                     column(TotalExclVATText; TotalExclVATText)
                     {
                     }
-                    column(VATAmtLineVATAmtText3; VATAmountLine.VATAmountText())
+                    column(VATAmtLineVATAmtText3; TempVATAmountLine.VATAmountText())
                     {
                     }
                     column(TotalInclVATText; TotalInclVATText)
@@ -533,7 +533,7 @@ report 5079400 "Sales - Order Confirmation FN"
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(SalesLineAmtExclLineDisc; SalesLine."Line Amount" - SalesLine."Inv. Discount Amount" + VATAmount)
+                    column(SalesLineAmtExclLineDisc; TempSalesLine."Line Amount" - TempSalesLine."Inv. Discount Amount" + VATAmount)
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
@@ -714,14 +714,14 @@ report 5079400 "Sales - Order Confirmation FN"
                         InStream_L: InStream;
                     begin
                         if Number = 1 then
-                            SalesLine.Find('-')
+                            TempSalesLine.Find('-')
                         else
-                            SalesLine.Next();
-                        "Sales Line" := SalesLine;
+                            TempSalesLine.Next();
+                        "Sales Line" := TempSalesLine;
                         if DisplayAssemblyInfo then
-                            AsmInfoExistsForLine := SalesLine.AsmToOrderExists(AsmHeader);
+                            AsmInfoExistsForLine := TempSalesLine.AsmToOrderExists(AsmHeader);
 
-                        if (SalesLine.Type = SalesLine.Type::"G/L Account") and (not ShowInternalInfo) then
+                        if (TempSalesLine.Type = TempSalesLine.Type::"G/L Account") and (not ShowInternalInfo) then
                             "Sales Line"."No." := '';
 
                         if "Sales Header"."Prices Including VAT" or
@@ -785,16 +785,16 @@ report 5079400 "Sales - Order Confirmation FN"
                         if PrintMatrix_G then
                             CurrReport.Break();
                         // ... FN TB 19.05.14
-                        MoreLines := SalesLine.Find('+');
-                        while MoreLines and (SalesLine.Description = '') and (SalesLine."Description 2" = '') and
-                              (SalesLine."No." = '') and (SalesLine.Quantity = 0) and
-                              (SalesLine.Amount = 0)
+                        MoreLines := TempSalesLine.Find('+');
+                        while MoreLines and (TempSalesLine.Description = '') and (TempSalesLine."Description 2" = '') and
+                              (TempSalesLine."No." = '') and (TempSalesLine.Quantity = 0) and
+                              (TempSalesLine.Amount = 0)
                         do
-                            MoreLines := SalesLine.Next(-1) <> 0;
+                            MoreLines := TempSalesLine.Next(-1) <> 0;
                         if not MoreLines then
                             CurrReport.Break();
-                        SalesLine.SetRange("Line No.", 0, SalesLine."Line No.");
-                        SetRange(Number, 1, SalesLine.Count());
+                        TempSalesLine.SetRange("Line No.", 0, TempSalesLine."Line No.");
+                        SetRange(Number, 1, TempSalesLine.Count());
                     end;
                 }
                 dataitem("Print Matrix Loop"; "Integer")
@@ -1323,7 +1323,7 @@ report 5079400 "Sales - Order Confirmation FN"
                     column(MatrixLine_TotalExclVATText; TotalExclVATText)
                     {
                     }
-                    column(MatrixLine_VATAmtLineVATAmtText; VATAmountLine.VATAmountText())
+                    column(MatrixLine_VATAmtLineVATAmtText; TempVATAmountLine.VATAmountText())
                     {
                     }
                     column(MatrixLine_TotalInclVATText; TotalInclVATText)
@@ -1396,7 +1396,7 @@ report 5079400 "Sales - Order Confirmation FN"
                                 if not ShowInternalInfo then
                                     CurrReport.Break();
 
-                                DimSetEntry2.SetRange("Dimension Set ID", SalesLine."Dimension Set ID");
+                                DimSetEntry2.SetRange("Dimension Set ID", TempSalesLine."Dimension Set ID");
                             end;
                         }
                         dataitem(AsmLoop2; "Integer")
@@ -1456,7 +1456,7 @@ report 5079400 "Sales - Order Confirmation FN"
                             trigger OnAfterGetRecord()
                             begin
                                 if FirstComment_G then begin
-                                    SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, SalesLine.Size);
+                                    SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, TempSalesLine.Size);
                                     FirstComment_G := false;
                                 end else
                                     Clear(SizeFromComment_G);
@@ -1464,9 +1464,9 @@ report 5079400 "Sales - Order Confirmation FN"
 
                             trigger OnPreDataItem()
                             begin
-                                SetRange("Document Type", SalesLine."Document Type");
-                                SetRange("No.", SalesLine."Document No.");
-                                SetRange("Document Line No.", SalesLine."Line No.");
+                                SetRange("Document Type", TempSalesLine."Document Type");
+                                SetRange("No.", TempSalesLine."Document No.");
+                                SetRange("Document Line No.", TempSalesLine."Line No.");
                                 SetRange("Order Confirmation", true);
 
                                 FirstComment_G := true;
@@ -1481,11 +1481,11 @@ report 5079400 "Sales - Order Confirmation FN"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            SalesLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempSalesLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
                             if DisplayAssemblyInfo then
-                                AsmInfoExistsForLine := SalesLine.AsmToOrderExists(AsmHeader);
+                                AsmInfoExistsForLine := TempSalesLine.AsmToOrderExists(AsmHeader);
                             // ... FN TB 20.05.14
                         end;
 
@@ -1501,13 +1501,13 @@ report 5079400 "Sales - Order Confirmation FN"
                     dataitem("Print Matrix Reference Loop"; "Integer")
                     {
                         DataItemTableView = SORTING(Number);
-                        column(SalesLineMatrixEntry_Size; SalesLine.Size)
+                        column(SalesLineMatrixEntry_Size; TempSalesLine.Size)
                         {
                         }
                         column(SalesLineMatrixEntry_CrossReferenceNo_Caption; CrossReferenceNoLbl)
                         {
                         }
-                        column(SalesLineMatrixEntry_CrossReferenceNo; SalesLine."Cross-Reference No.")
+                        column(SalesLineMatrixEntry_CrossReferenceNo; TempSalesLine."Cross-Reference No.")
                         {
                         }
 
@@ -1521,16 +1521,16 @@ report 5079400 "Sales - Order Confirmation FN"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            SalesLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempSalesLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
-                            if SalesLine."Cross-Reference No." = '' then
+                            if TempSalesLine."Cross-Reference No." = '' then
                                 CurrReport.Skip();
 
-                            if not SizesAssigned_LT.Get(SalesLine."Size Run", SalesLine.Size) then
+                            if not SizesAssigned_LT.Get(TempSalesLine."Size Run", TempSalesLine.Size) then
                                 Clear(SizesAssigned_LT);
                             if SizesAssigned_LT."Print Size" <> '' then
-                                SalesLine.Size := SizesAssigned_LT."Print Size";
+                                TempSalesLine.Size := SizesAssigned_LT."Print Size";
                             // ... FN TB 20.05.14
                         end;
 
@@ -1630,36 +1630,36 @@ report 5079400 "Sales - Order Confirmation FN"
                     column(VATCounter_Number; Number)
                     {
                     }
-                    column(VATAmountLineVATBase; VATAmountLine."VAT Base")
+                    column(VATAmountLineVATBase; TempVATAmountLine."VAT Base")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineVATAmt; VATAmountLine."VAT Amount")
+                    column(VATAmtLineVATAmt; TempVATAmountLine."VAT Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineLineAmt; VATAmountLine."Line Amount")
+                    column(VATAmtLineLineAmt; TempVATAmountLine."Line Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmtLineInvDiscBaseAmt; VATAmountLine."Inv. Disc. Base Amount")
+                    column(VATAmtLineInvDiscBaseAmt; TempVATAmountLine."Inv. Disc. Base Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(SalesLineInvDiscAmt; VATAmountLine."Invoice Discount Amount")
+                    column(SalesLineInvDiscAmt; TempVATAmountLine."Invoice Discount Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmountLine__VAT___; VATAmountLine."VAT %")
+                    column(VATAmountLine__VAT___; TempVATAmountLine."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
-                    column(VATAmtLineVATIdentifier; VATAmountLine."VAT Identifier")
+                    column(VATAmtLineVATIdentifier; TempVATAmountLine."VAT Identifier")
                     {
                     }
                     column(VATAmountLine__VAT___Caption; VATAmountLine__VAT___CaptionLbl)
@@ -1692,14 +1692,14 @@ report 5079400 "Sales - Order Confirmation FN"
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
+                        TempVATAmountLine.GetLine(Number);
                     end;
 
                     trigger OnPreDataItem()
                     begin
                         if VATAmount = 0 then
                             CurrReport.Break();
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine.Count());
                     end;
                 }
                 dataitem(VATCounterLCY; "Integer")
@@ -1722,11 +1722,11 @@ report 5079400 "Sales - Order Confirmation FN"
                     {
                         AutoFormatType = 1;
                     }
-                    column(VATAmountLine__VAT____Control151; VATAmountLine."VAT %")
+                    column(VATAmountLine__VAT____Control151; TempVATAmountLine."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
-                    column(VATAmountLine__VAT_Identifier__Control152; VATAmountLine."VAT Identifier")
+                    column(VATAmountLine__VAT_Identifier__Control152; TempVATAmountLine."VAT Identifier")
                     {
                     }
                     column(VALVATAmountLCY_Control149Caption; VALVATAmountLCY_Control149CaptionLbl)
@@ -1747,12 +1747,12 @@ report 5079400 "Sales - Order Confirmation FN"
 
                     trigger OnAfterGetRecord()
                     begin
-                        VATAmountLine.GetLine(Number);
+                        TempVATAmountLine.GetLine(Number);
                         VALVATBaseLCY :=
-                          VATAmountLine.GetBaseLCY(
+                          TempVATAmountLine.GetBaseLCY(
                             "Sales Header"."Posting Date", "Sales Header"."Currency Code", "Sales Header"."Currency Factor");
                         VALVATAmountLCY :=
-                          VATAmountLine.GetAmountLCY(
+                          TempVATAmountLine.GetAmountLCY(
                             "Sales Header"."Posting Date", "Sales Header"."Currency Code", "Sales Header"."Currency Factor");
                     end;
 
@@ -1760,10 +1760,10 @@ report 5079400 "Sales - Order Confirmation FN"
                     begin
                         if (not GLSetup."Print VAT specification in LCY") or
                            ("Sales Header"."Currency Code" = '') or
-                           (VATAmountLine.GetTotalVATAmount() = 0) then
+                           (TempVATAmountLine.GetTotalVATAmount() = 0) then
                             CurrReport.Break();
 
-                        SetRange(Number, 1, VATAmountLine.Count());
+                        SetRange(Number, 1, TempVATAmountLine.Count());
 
                         if GLSetup."LCY Code" = '' then
                             VALSpecLCYHeader := VatAmountSpecLbl + LocalCurrencyLbl
@@ -1838,22 +1838,22 @@ report 5079400 "Sales - Order Confirmation FN"
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(PrepmtInvBufDesc; PrepmtInvBuf.Description)
+                    column(PrepmtInvBufDesc; TempPrepmtInvBuf.Description)
                     {
                     }
-                    column(PrepmtInvBufGLAccNo; PrepmtInvBuf."G/L Account No.")
+                    column(PrepmtInvBufGLAccNo; TempPrepmtInvBuf."G/L Account No.")
                     {
                     }
                     column(TotalExclVATText_Control175; TotalExclVATText)
                     {
                     }
-                    column(PrepmtVATAmtLineVATAmtTxt; PrepmtVATAmountLine.VATAmountText())
+                    column(PrepmtVATAmtLineVATAmtTxt; TempPrepmtVATAmountLine.VATAmountText())
                     {
                     }
                     column(TotalInclVATText_Control177; TotalInclVATText)
                     {
                     }
-                    column(PrepmtInvAmount; PrepmtInvBuf.Amount)
+                    column(PrepmtInvAmount; TempPrepmtInvBuf.Amount)
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
@@ -1863,12 +1863,12 @@ report 5079400 "Sales - Order Confirmation FN"
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(PrepmtInvAmtInclVATAmt; PrepmtInvBuf.Amount + PrepmtVATAmount)
+                    column(PrepmtInvAmtInclVATAmt; TempPrepmtInvBuf.Amount + PrepmtVATAmount)
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(VATAmountLine_VATAmountText_Control182; VATAmountLine.VATAmountText())
+                    column(VATAmountLine_VATAmountText_Control182; TempVATAmountLine.VATAmountText())
                     {
                     }
                     column(PrepmtTotalAmountInclVAT; PrepmtTotalAmountInclVAT)
@@ -1912,7 +1912,7 @@ report 5079400 "Sales - Order Confirmation FN"
                         trigger OnAfterGetRecord()
                         begin
                             if Number = 1 then begin
-                                if not PrepmtDimSetEntry.Find('-') then
+                                if not TempPrepmtDimSetEntry.Find('-') then
                                     CurrReport.Break();
                             end else
                                 if not Continue then
@@ -1924,37 +1924,37 @@ report 5079400 "Sales - Order Confirmation FN"
                                 OldDimText := DimText;
                                 if DimText = '' then
                                     DimText := StrSubstNo(
-                                      '%1 %2', PrepmtDimSetEntry."Dimension Code", PrepmtDimSetEntry."Dimension Value Code")
+                                      '%1 %2', TempPrepmtDimSetEntry."Dimension Code", TempPrepmtDimSetEntry."Dimension Value Code")
                                 else
                                     DimText :=
                                       StrSubstNo(
                                         '%1, %2 %3', DimText,
-                                        PrepmtDimSetEntry."Dimension Code", PrepmtDimSetEntry."Dimension Value Code");
+                                        TempPrepmtDimSetEntry."Dimension Code", TempPrepmtDimSetEntry."Dimension Value Code");
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
                                     exit;
                                 end;
-                            until PrepmtDimSetEntry.Next() = 0;
+                            until TempPrepmtDimSetEntry.Next() = 0;
                         end;
                     }
 
                     trigger OnAfterGetRecord()
                     begin
                         if Number = 1 then begin
-                            if not PrepmtInvBuf.Find('-') then
+                            if not TempPrepmtInvBuf.Find('-') then
                                 CurrReport.Break();
                         end else
-                            if PrepmtInvBuf.Next() = 0 then
+                            if TempPrepmtInvBuf.Next() = 0 then
                                 CurrReport.Break();
 
                         if ShowInternalInfo then
-                            DimMgt.GetDimensionSet(PrepmtDimSetEntry, PrepmtInvBuf."Dimension Set ID");
+                            DimMgt.GetDimensionSet(TempPrepmtDimSetEntry, TempPrepmtInvBuf."Dimension Set ID");
 
                         if "Sales Header"."Prices Including VAT" then
-                            PrepmtLineAmount := PrepmtInvBuf."Amount Incl. VAT"
+                            PrepmtLineAmount := TempPrepmtInvBuf."Amount Incl. VAT"
                         else
-                            PrepmtLineAmount := PrepmtInvBuf.Amount;
+                            PrepmtLineAmount := TempPrepmtInvBuf.Amount;
                     end;
                 }
                 dataitem(PrepmtVATCounter; "Integer")
@@ -1963,26 +1963,26 @@ report 5079400 "Sales - Order Confirmation FN"
                     column(PrepmtVATCounter_Number; Number)
                     {
                     }
-                    column(PrepmtVATAmtLineVATAmt; PrepmtVATAmountLine."VAT Amount")
+                    column(PrepmtVATAmtLineVATAmt; TempPrepmtVATAmountLine."VAT Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(PrepmtVATAmtLineVATBase; PrepmtVATAmountLine."VAT Base")
+                    column(PrepmtVATAmtLineVATBase; TempPrepmtVATAmountLine."VAT Base")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(PrepmtVATAmtLineLineAmt; PrepmtVATAmountLine."Line Amount")
+                    column(PrepmtVATAmtLineLineAmt; TempPrepmtVATAmountLine."Line Amount")
                     {
                         AutoFormatExpression = "Sales Header"."Currency Code";
                         AutoFormatType = 1;
                     }
-                    column(PrepmtVATAmountLine__VAT___; PrepmtVATAmountLine."VAT %")
+                    column(PrepmtVATAmountLine__VAT___; TempPrepmtVATAmountLine."VAT %")
                     {
                         DecimalPlaces = 0 : 5;
                     }
-                    column(PrepmtVATAmtLineVATIdent; PrepmtVATAmountLine."VAT Identifier")
+                    column(PrepmtVATAmtLineVATIdent; TempPrepmtVATAmountLine."VAT Identifier")
                     {
                     }
                     column(PrepmtVATAmountLine__VAT_Amount__Control194Caption; PrepmtVATAmountLine__VAT_Amount__Control194CaptionLbl)
@@ -2009,12 +2009,12 @@ report 5079400 "Sales - Order Confirmation FN"
 
                     trigger OnAfterGetRecord()
                     begin
-                        PrepmtVATAmountLine.GetLine(Number);
+                        TempPrepmtVATAmountLine.GetLine(Number);
                     end;
 
                     trigger OnPreDataItem()
                     begin
-                        SetRange(Number, 1, PrepmtVATAmountLine.Count());
+                        SetRange(Number, 1, TempPrepmtVATAmountLine.Count());
                     end;
                 }
                 dataitem(PrepmtTotal; "Integer")
@@ -2032,7 +2032,7 @@ report 5079400 "Sales - Order Confirmation FN"
 
                     trigger OnPreDataItem()
                     begin
-                        if not PrepmtInvBuf.Find('-') then
+                        if not TempPrepmtInvBuf.Find('-') then
                             CurrReport.Break();
                     end;
                 }
@@ -2074,7 +2074,7 @@ report 5079400 "Sales - Order Confirmation FN"
 
             trigger OnAfterGetRecord()
             var
-                PrepmtSalesLine: Record "Sales Line" temporary;
+                TempPrepmtSalesLine: Record "Sales Line" temporary;
                 TempSalesLine: Record "Sales Line" temporary;
                 SalesPost: Codeunit "Sales-Post";
                 Language_LC: Codeunit Language;
@@ -2208,52 +2208,52 @@ report 5079400 "Sales - Order Confirmation FN"
                 //  Clear(ExternalDocumentNoCaption_G);
 
                 // aus CopyLoop OnAfterGetRecord verschoben ...
-                Clear(SalesLine);
+                Clear(TempSalesLine);
                 Clear(SalesPost);
-                VATAmountLine.DeleteAll();
-                SalesLine.DeleteAll();
-                SalesPost.GetSalesLines("Sales Header", SalesLine, 0);
-                SalesLine.CalcVATAmountLines(0, "Sales Header", SalesLine, VATAmountLine);
-                SalesLine.UpdateVATOnLines(0, "Sales Header", SalesLine, VATAmountLine);
-                VATAmount := VATAmountLine.GetTotalVATAmount();
-                VATBaseAmount := VATAmountLine.GetTotalVATBase();
+                TempVATAmountLine.DeleteAll();
+                TempSalesLine.DeleteAll();
+                SalesPost.GetSalesLines("Sales Header", TempSalesLine, 0);
+                TempSalesLine.CalcVATAmountLines(0, "Sales Header", TempSalesLine, TempVATAmountLine);
+                TempSalesLine.UpdateVATOnLines(0, "Sales Header", TempSalesLine, TempVATAmountLine);
+                VATAmount := TempVATAmountLine.GetTotalVATAmount();
+                VATBaseAmount := TempVATAmountLine.GetTotalVATBase();
                 VATDiscountAmount :=
-                  VATAmountLine.GetTotalVATDiscount("Sales Header"."Currency Code", "Sales Header"."Prices Including VAT");
-                TotalAmountInclVAT := VATAmountLine.GetTotalAmountInclVAT();
+                  TempVATAmountLine.GetTotalVATDiscount("Sales Header"."Currency Code", "Sales Header"."Prices Including VAT");
+                TotalAmountInclVAT := TempVATAmountLine.GetTotalAmountInclVAT();
 
-                PrepmtInvBuf.DeleteAll();
-                SalesPostPrepmt.GetSalesLines("Sales Header", 0, PrepmtSalesLine);
+                TempPrepmtInvBuf.DeleteAll();
+                SalesPostPrepmt.GetSalesLines("Sales Header", 0, TempPrepmtSalesLine);
 
-                if (not PrepmtSalesLine.IsEmpty()) then begin
+                if (not TempPrepmtSalesLine.IsEmpty()) then begin
                     SalesPostPrepmt.GetSalesLinesToDeduct("Sales Header", TempSalesLine);
                     if not TempSalesLine.IsEmpty() then
-                        SalesPostPrepmt.CalcVATAmountLines("Sales Header", TempSalesLine, PrepmtVATAmountLineDeduct, 1);
+                        SalesPostPrepmt.CalcVATAmountLines("Sales Header", TempSalesLine, TempPrepmtVATAmountLineDeduct, 1);
                 end;
-                SalesPostPrepmt.CalcVATAmountLines("Sales Header", PrepmtSalesLine, PrepmtVATAmountLine, 0);
-                if PrepmtVATAmountLine.FindSet() then
+                SalesPostPrepmt.CalcVATAmountLines("Sales Header", TempPrepmtSalesLine, TempPrepmtVATAmountLine, 0);
+                if TempPrepmtVATAmountLine.FindSet() then
                     repeat
-                        PrepmtVATAmountLineDeduct := PrepmtVATAmountLine;
-                        if PrepmtVATAmountLineDeduct.Find() then begin
-                            PrepmtVATAmountLine."VAT Base" := PrepmtVATAmountLine."VAT Base" - PrepmtVATAmountLineDeduct."VAT Base";
-                            PrepmtVATAmountLine."VAT Amount" := PrepmtVATAmountLine."VAT Amount" - PrepmtVATAmountLineDeduct."VAT Amount";
-                            PrepmtVATAmountLine."Amount Including VAT" := PrepmtVATAmountLine."Amount Including VAT" -
-                              PrepmtVATAmountLineDeduct."Amount Including VAT";
-                            PrepmtVATAmountLine."Line Amount" := PrepmtVATAmountLine."Line Amount" - PrepmtVATAmountLineDeduct."Line Amount";
-                            PrepmtVATAmountLine."Inv. Disc. Base Amount" := PrepmtVATAmountLine."Inv. Disc. Base Amount" -
-                              PrepmtVATAmountLineDeduct."Inv. Disc. Base Amount";
-                            PrepmtVATAmountLine."Invoice Discount Amount" := PrepmtVATAmountLine."Invoice Discount Amount" -
-                              PrepmtVATAmountLineDeduct."Invoice Discount Amount";
-                            PrepmtVATAmountLine."Calculated VAT Amount" := PrepmtVATAmountLine."Calculated VAT Amount" -
-                              PrepmtVATAmountLineDeduct."Calculated VAT Amount";
-                            PrepmtVATAmountLine.Modify();
+                        TempPrepmtVATAmountLineDeduct := TempPrepmtVATAmountLine;
+                        if TempPrepmtVATAmountLineDeduct.Find() then begin
+                            TempPrepmtVATAmountLine."VAT Base" := TempPrepmtVATAmountLine."VAT Base" - TempPrepmtVATAmountLineDeduct."VAT Base";
+                            TempPrepmtVATAmountLine."VAT Amount" := TempPrepmtVATAmountLine."VAT Amount" - TempPrepmtVATAmountLineDeduct."VAT Amount";
+                            TempPrepmtVATAmountLine."Amount Including VAT" := TempPrepmtVATAmountLine."Amount Including VAT" -
+                              TempPrepmtVATAmountLineDeduct."Amount Including VAT";
+                            TempPrepmtVATAmountLine."Line Amount" := TempPrepmtVATAmountLine."Line Amount" - TempPrepmtVATAmountLineDeduct."Line Amount";
+                            TempPrepmtVATAmountLine."Inv. Disc. Base Amount" := TempPrepmtVATAmountLine."Inv. Disc. Base Amount" -
+                              TempPrepmtVATAmountLineDeduct."Inv. Disc. Base Amount";
+                            TempPrepmtVATAmountLine."Invoice Discount Amount" := TempPrepmtVATAmountLine."Invoice Discount Amount" -
+                              TempPrepmtVATAmountLineDeduct."Invoice Discount Amount";
+                            TempPrepmtVATAmountLine."Calculated VAT Amount" := TempPrepmtVATAmountLine."Calculated VAT Amount" -
+                              TempPrepmtVATAmountLineDeduct."Calculated VAT Amount";
+                            TempPrepmtVATAmountLine.Modify();
                         end;
-                    until PrepmtVATAmountLine.Next() = 0;
+                    until TempPrepmtVATAmountLine.Next() = 0;
 
-                SalesPostPrepmt.UpdateVATOnLines("Sales Header", PrepmtSalesLine, PrepmtVATAmountLine, 0);
-                SalesPostPrepmt.BuildInvLineBuffer("Sales Header", PrepmtSalesLine, 0, PrepmtInvBuf);
-                PrepmtVATAmount := PrepmtVATAmountLine.GetTotalVATAmount();
-                PrepmtVATBaseAmount := PrepmtVATAmountLine.GetTotalVATBase();
-                PrepmtTotalAmountInclVAT := PrepmtVATAmountLine.GetTotalAmountInclVAT();
+                SalesPostPrepmt.UpdateVATOnLines("Sales Header", TempPrepmtSalesLine, TempPrepmtVATAmountLine, 0);
+                SalesPostPrepmt.BuildInvLineBuffer("Sales Header", TempPrepmtSalesLine, 0, TempPrepmtInvBuf);
+                PrepmtVATAmount := TempPrepmtVATAmountLine.GetTotalVATAmount();
+                PrepmtVATBaseAmount := TempPrepmtVATAmountLine.GetTotalVATBase();
+                PrepmtTotalAmountInclVAT := TempPrepmtVATAmountLine.GetTotalAmountInclVAT();
                 // ... aus CopyLoop OnAfterGetRecord verschoben
 
                 if PrintMatrix_G then begin
@@ -2495,14 +2495,14 @@ report 5079400 "Sales - Order Confirmation FN"
         CompanyInfo1: Record "Company Information";
         CompanyInfo2: Record "Company Information";
         SalesSetup: Record "Sales & Receivables Setup";
-        VATAmountLine: Record "VAT Amount Line" temporary;
-        PrepmtVATAmountLine: Record "VAT Amount Line" temporary;
-        PrepmtVATAmountLineDeduct: Record "VAT Amount Line" temporary;
-        SalesLine: Record "Sales Line" temporary;
+        TempVATAmountLine: Record "VAT Amount Line" temporary;
+        TempPrepmtVATAmountLine: Record "VAT Amount Line" temporary;
+        TempPrepmtVATAmountLineDeduct: Record "VAT Amount Line" temporary;
+        TempSalesLine: Record "Sales Line" temporary;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        PrepmtDimSetEntry: Record "Dimension Set Entry" temporary;
-        PrepmtInvBuf: Record "Prepayment Inv. Line Buffer" temporary;
+        TempPrepmtDimSetEntry: Record "Dimension Set Entry" temporary;
+        TempPrepmtInvBuf: Record "Prepayment Inv. Line Buffer" temporary;
         RespCenter: Record "Responsibility Center";
         CurrExchRate: Record "Currency Exchange Rate";
         AsmHeader: Record "Assembly Header";

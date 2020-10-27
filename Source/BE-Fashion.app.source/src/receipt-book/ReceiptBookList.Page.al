@@ -148,6 +148,7 @@ page 5079394 "Receipt Book List"
                     Tooltip = '&Receipt Book';
                     Image = Print;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

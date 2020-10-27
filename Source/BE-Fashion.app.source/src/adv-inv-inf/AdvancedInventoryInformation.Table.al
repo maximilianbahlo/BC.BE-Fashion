@@ -89,7 +89,7 @@ table 5079282 "Advanced Inventory Information"
             Caption = 'Item Description';
             Editable = false;
         }
-        field(17; "Colour Text"; Text[30])
+        field(17; "Colour Text"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Text';
@@ -530,7 +530,7 @@ table 5079282 "Advanced Inventory Information"
         field(302; "Item No. 2"; Code[20])
         {
 
-            CalcFormula = Lookup (Item."No. 2" WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Item No.")));
             Caption = 'Sales Item / Material No.';
             Editable = false;
             FieldClass = FlowField;
@@ -566,7 +566,7 @@ table 5079282 "Advanced Inventory Information"
         field(311; "Vendor Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
             FieldClass = FlowField;
         }

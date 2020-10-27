@@ -68,6 +68,7 @@ page 5138679 "Colour Position"
                     Tooltip = '&Text';
                     Image = Text;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Colour Position Text";
                     RunPageLink = "Item No." = FIELD("Item No."),
@@ -88,6 +89,7 @@ page 5138679 "Colour Position"
                     Tooltip = 'Copy colour positions from model';
                     Image = CopyFromTask;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = New;
                     PromotedIsBig = true;
                     ShortCutKey = 'Ctrl+K';

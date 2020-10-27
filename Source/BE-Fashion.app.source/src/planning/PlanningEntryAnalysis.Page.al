@@ -374,6 +374,7 @@ page 5138666 "Planning Entry Analysis"
                 Tooltip = 'Calculate';
                 Image = Calculate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

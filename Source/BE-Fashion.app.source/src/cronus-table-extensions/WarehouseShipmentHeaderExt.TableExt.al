@@ -124,7 +124,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5079218; "Customer Name"; Text[100])
         {
 
-            CalcFormula = Lookup (Customer.Name WHERE("No." = FIELD("Destination No.")));
+            CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("Destination No.")));
             Caption = 'Customer Name';
             Description = 'FN';
             Editable = false;
@@ -133,7 +133,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5079219; "Total Quantity Outstanding"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Shipment Line"."Qty. Outstanding" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Warehouse Shipment Line"."Qty. Outstanding" WHERE("No." = FIELD("No.")));
             Caption = 'Total Quantity Outstanding';
             DecimalPlaces = 0 : 5;
             Description = 'FN';
@@ -144,7 +144,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Shipment Line".Quantity WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Warehouse Shipment Line".Quantity WHERE("No." = FIELD("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
             Description = 'FN';
@@ -155,7 +155,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Shipment Line"."Qty. to Ship" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Warehouse Shipment Line"."Qty. to Ship" WHERE("No." = FIELD("No.")));
             Caption = 'Total Qty. To Ship';
             DecimalPlaces = 0 : 5;
             Description = 'FN';
@@ -166,7 +166,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Shipment Line"."Qty. Shipped" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Warehouse Shipment Line"."Qty. Shipped" WHERE("No." = FIELD("No.")));
             Caption = 'Total Qty. Shipped';
             DecimalPlaces = 0 : 5;
             Description = 'FN';
@@ -197,7 +197,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5079228; "Total Amount"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Shipment Line".Amount WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Warehouse Shipment Line".Amount WHERE("No." = FIELD("No.")));
             Caption = 'Total Amount';
             Description = 'FN';
             Editable = false;
@@ -206,7 +206,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5079229; "Total Amount (LCY)"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Shipment Line"."Amount (LCY)" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Warehouse Shipment Line"."Amount (LCY)" WHERE("No." = FIELD("No.")));
             Caption = 'Total Amount (LCY)';
             Description = 'FN';
             Editable = false;
@@ -215,7 +215,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5079230; "Total Amount Qty. To Ship"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Shipment Line"."Amount Qty. to Ship" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Warehouse Shipment Line"."Amount Qty. to Ship" WHERE("No." = FIELD("No.")));
             Caption = 'Total Amount Qty. To Ship';
             Description = 'FN';
             Editable = false;
@@ -224,7 +224,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5079231; "Total Amount (LCY) Qty.To Ship"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Shipment Line"."Amount (LCY) Qty. to Ship" WHERE("No." = FIELD("No.")));
+            CalcFormula = Sum("Warehouse Shipment Line"."Amount (LCY) Qty. to Ship" WHERE("No." = FIELD("No.")));
             Caption = 'Total Amount (LCY) Qty.To Ship';
             Description = 'FN';
             Editable = false;
@@ -251,7 +251,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5079235; "Comment Customer"; Boolean)
         {
 
-            CalcFormula = Exist ("Comment Line" WHERE("Table Name" = CONST(Customer),
+            CalcFormula = Exist("Comment Line" WHERE("Table Name" = CONST(Customer),
                                                       "No." = FIELD("Destination No.")));
             Caption = 'Comment Customer';
             Description = 'FN';
@@ -308,7 +308,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5079303; "Prepayment Invoice No."; Code[20])
         {
 
-            CalcFormula = Lookup ("Sales Invoice Header"."No." WHERE("Prepayment for Whse.Shipm." = FIELD("No.")));
+            CalcFormula = Lookup("Sales Invoice Header"."No." WHERE("Prepayment for Whse.Shipm." = FIELD("No.")));
             Caption = 'Prepayment Posted Invoice No.';
             Description = 'FN BEDAV SF 15.03.16';
             Editable = false;
@@ -317,7 +317,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5079304; "Prepayment Cr. Memo No."; Code[20])
         {
 
-            CalcFormula = Lookup ("Sales Cr.Memo Header"."No." WHERE("Prepayment for Whse.Shipm." = FIELD("No.")));
+            CalcFormula = Lookup("Sales Cr.Memo Header"."No." WHERE("Prepayment for Whse.Shipm." = FIELD("No.")));
             Caption = 'Prepayment Posted Cr. Memo No.';
             Description = 'FN BEDAV SF 15.03.16';
             Editable = false;
@@ -403,7 +403,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5407507; "Quantity in Package"; Decimal)
         {
 
-            CalcFormula = Sum ("Package Line".Quantity WHERE("Shipment No." = FIELD("No.")));
+            CalcFormula = Sum("Package Line".Quantity WHERE("Shipment No." = FIELD("No.")));
             Caption = 'Quantity in Package';
             Description = 'FN';
             Editable = false;
@@ -484,7 +484,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5407519; "Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = Lookup ("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
+            CalcFormula = Lookup("Shipping Agent".Name WHERE(Code = FIELD("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Description = 'FN MDE BEDAV FL 10.03.16';
             Editable = false;
@@ -493,7 +493,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5407520; "Shipment Method Description"; Text[100])
         {
 
-            CalcFormula = Lookup ("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
+            CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Description = 'FN MDE BEDAV FL 10.03.16';
             Editable = false;
@@ -529,7 +529,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5407522; "Scan Started"; Boolean)
         {
 
-            CalcFormula = Exist ("Package Line" WHERE("Shipment No." = FIELD("No.")));
+            CalcFormula = Exist("Package Line" WHERE("Shipment No." = FIELD("No.")));
             Caption = 'Scan Started';
             Description = 'FN MDE BEDAV FL 11.03.16';
             Editable = false;
@@ -546,7 +546,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Registered Whse. Activity Hdr." WHERE("Whse. Activity No." = FIELD("2 Step Multip. Whse. Act. Doc.")));
+            CalcFormula = Count("Registered Whse. Activity Hdr." WHERE("Whse. Activity No." = FIELD("2 Step Multip. Whse. Act. Doc.")));
             Caption = '2 Step Multip. - No. of posted Whse. Act. Doc.';
             Description = 'FN MDE Multipicking 2 Stufig';
             Editable = false;
@@ -556,7 +556,7 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Warehouse Shipment Line" WHERE("No." = FIELD("No.")));
+            CalcFormula = Count("Warehouse Shipment Line" WHERE("No." = FIELD("No.")));
             Caption = 'No. of Lines';
             Description = 'FN MDE Multipicking 2 Stufig';
             Editable = false;
@@ -585,11 +585,21 @@ tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipme
         field(5407529; "Customer Block Reason Descript"; Text[50])
         {
 
-            CalcFormula = Lookup ("Customer Block Reason".Description WHERE(Code = FIELD("Customer Block Reason Code")));
+            CalcFormula = Lookup("Customer Block Reason".Description WHERE(Code = FIELD("Customer Block Reason Code")));
             Caption = 'Customer Block Reason Description';
             Description = 'FN BEDAV FD 26.01.17';
             Editable = false;
             FieldClass = FlowField;
         }
+        #region [pmde]
+        field(5407530; "Picking Type"; Option)
+        {
+            Caption = 'Picking Type';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 09.04.20 PMDE';
+            OptionCaption = 'Single Order,Multi Order,One Item Order';
+            OptionMembers = "Single Order","Multi Order","One Item Order";
+        }
+        #endregion [pmde]
     }
 }

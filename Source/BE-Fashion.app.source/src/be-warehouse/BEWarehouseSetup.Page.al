@@ -1,12 +1,17 @@
 page 5232650 "BE.Warehouse Setup"
 {
-    ApplicationArea = All;
+    // beterna SFI 26.04.20 diverse Felder gelöscht, siehe Tabelle
+    // beterna THK 29.04.20 - "Phys. Invt. W. T. Name" und "Phys. Invt. W. B. Name" hinzugefügt #PMDE
+    // beterna THK 06.05.20 - "Item Jnl. Template Name" und "Item Jnl. Batch Name" hinzugefügt
+    //                      - "Whse. Cor. J. Template" und "Whse. Cor. J. Batch" hinzugefügt
+
     Caption = 'BE.Warehouse Setup';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "BE.Warehouse Setup";
     UsageCategory = Administration;
+    ApplicationArea = All;
 
     layout
     {
@@ -25,21 +30,28 @@ page 5232650 "BE.Warehouse Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the Bin Code must be unique.';
                 }
-                field("Registering Date Type in Bin C"; "Registering Date Type in Bin C")
+                #region [pmde]
+                group("Warehouse Correction")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Registering Date Type in Bin Code';
+                    Caption = 'Warehouse Correction';
+                    field("Item Jnl. Template Name"; "Item Jnl. Template Name")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("Item Jnl. Batch Name"; "Item Jnl. Batch Name")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("Whse. Cor. J. Template"; "Whse. Cor. J. Template")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("Whse. Cor. J. Batch Name"; "Whse. Cor. J. Batch Name")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("MDE Whse. J. Template"; "MDE Whse. J. Template")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the MDE Warehouse Journal Template.';
-                }
-                field("MDE Whse. J. Batch Name"; "MDE Whse. J. Batch Name")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the MDE Warehouse Journal Batch Name.';
-                }
+                #endregion [pmde]
                 field("Field Length Bin Level 1"; "Field Length Bin Level 1")
                 {
                     ApplicationArea = All;
@@ -74,97 +86,91 @@ page 5232650 "BE.Warehouse Setup"
             group("No. Series")
             {
                 Caption = 'No. Series';
-                field("Whse. Repl. Nos."; "Whse. Repl. Nos.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Whse. Repl. number-series.';
-                }
-                field("Inventory Posting - MDE Nos."; "Inventory Posting - MDE Nos.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Inventory Posting - MDE number-series.';
-                }
             }
-            group("MDE Pages")
-            {
-                Caption = 'MDE Pages';
-                field("Phone Client Control Size"; "Phone Client Control Size")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Phone Client Control Size.';
-                }
-                field("Show Message or Error in Page"; "Show Message or Error in Page")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Message or Error is shown in Page.';
-                }
-                field("Style Expression Empty Text"; "Style Expression Empty Text")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Style Expression Empty Text.';
-                }
-                field("Style Expression Entered Text"; "Style Expression Entered Text")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Style Expression Entered Text.';
-                }
-            }
-            group("MDE Replenishment")
-            {
-                Caption = 'MDE Replenishment';
-                field("MDE Whs. Re. max. No. of Whse."; "MDE Whs. Re. max. No. of Whse.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the MDE Whs. Re. max. No. of Whse.';
-                }
-                field("Whse. Repl. max. Lines per D."; "Whse. Repl. max. Lines per D.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Whse. Repl. max. Lines per D.';
-                }
-                field("Whse. Repl. max. Qty. per D."; "Whse. Repl. max. Qty. per D.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Whse. Repl. max. Qty. per D.';
-                }
-            }
+            #region [pmde]
             group("Weight / Shipment")
             {
                 Caption = 'Weight / Shipment';
                 field("Max.Permitted Weight Deviation"; "Max.Permitted Weight Deviation")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the max. Permitted Weight Deviation.';
                 }
                 field("Weight Shipment No Weight Che."; "Weight Shipment No Weight Che.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Weight Shipment No Weight Che.';
                 }
                 field("Scan Code Weight"; "Scan Code Weight")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scan Code Weight.';
                 }
             }
-            group("Sale / Picking")
+            group("Phone MDE Setups")
             {
-                Caption = 'Sale / Picking';
-                field("MDE Picking max. No. of Whse."; "MDE Picking max. No. of Whse.")
+                Caption = 'Phone MDE Setups';
+                group(Single)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the MDE Picking max. No. of Whse.';
+                    Caption = 'Single';
+                    field("MDE Default Shipping Unit"; "MDE Default Shipping Unit")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("No.of.Whse. Activity(Single)"; "No.of.Whse. Activity(Single)")
+                    {
+                    }
                 }
-                field("MDE Picking scan diff. Values"; "MDE Picking scan diff. Values")
+                group(Multi)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the MDE Picking scan diff. Values.';
+                    Caption = 'Multi';
+                    field("Mulit Order Max.No.Of.Pos.Whse"; "Mulit Order Max.No.Of.Pos.Whse")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("Mulit Order Max.No.Of.Qty.Whse"; "Mulit Order Max.No.Of.Qty.Whse")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("No.of.Whse. Activity(Multi)"; "No.of.Whse. Activity(Multi)")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
-                field("MDE 2 Ste Pick - max. Docs s."; "MDE 2 Ste Pick - max. Docs s.")
+                group("One Item Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the MDE 2 Ste Pick - max. Docs s.';
+                    Caption = 'One Item Order';
+                    field("Activate One Item Orders"; "Activate One Item Orders")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("No. of. Order per Pick"; "No. of. Order per Pick")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("No.of.Whse. Activity(One Item)"; "No.of.Whse. Activity(One Item)")
+                    {
+                        ApplicationArea = All;
+                    }
                 }
+                group(Inventory)
+                {
+                    Caption = 'Inventory';
+                    field("MDE Whse. J. Template"; "MDE Whse. J. Template")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("MDE Whse. J. Batch Name"; "MDE Whse. J. Batch Name")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("Phys. Invt. W. T. Name"; "Phys. Invt. W. T. Name")
+                    {
+                        ApplicationArea = All;
+                    }
+                    field("Phys. Invt. W. B. Name"; "Phys. Invt. W. B. Name")
+                    {
+                        ApplicationArea = All;
+                    }
+                }
+                #endregion [pmde]
             }
         }
     }

@@ -69,8 +69,8 @@ page 5407807 "Restacking Statistics"
     procedure UpdateRestackingStatistics()
     var
         InvRestackingLines_LT: Record "Inventory Restacking Lines";
-        ItemTemp_LTT: Record Item temporary;
-        InvRestackingLinesTemp_LTT: Record "Inventory Restacking Lines" temporary;
+        TempItem_LTT: Record Item temporary;
+        TempInvRestackingLines_LTT: Record "Inventory Restacking Lines" temporary;
         NextLineNo_L: Integer;
     begin
         NoOfItemsInRestacking_G := 0;
@@ -81,24 +81,24 @@ page 5407807 "Restacking Statistics"
         if InvRestackingLines_LT.Find('-') then begin
             NextLineNo_L := 1;
             repeat
-                if not ItemTemp_LTT.Get(InvRestackingLines_LT."Item No.") then begin
+                if not TempItem_LTT.Get(InvRestackingLines_LT."Item No.") then begin
                     NoOfItemsInRestacking_G := NoOfItemsInRestacking_G + 1;
-                    ItemTemp_LTT.Init();
-                    ItemTemp_LTT."No." := InvRestackingLines_LT."Item No.";
-                    ItemTemp_LTT.Insert();
+                    TempItem_LTT.Init();
+                    TempItem_LTT."No." := InvRestackingLines_LT."Item No.";
+                    TempItem_LTT.Insert();
                 end;
 
-                InvRestackingLinesTemp_LTT.Reset();
-                InvRestackingLinesTemp_LTT.SetRange("From Location", InvRestackingLines_LT."From Location");
-                InvRestackingLinesTemp_LTT.SetRange("To Location", InvRestackingLines_LT."To Location");
-                if InvRestackingLinesTemp_LTT.IsEmpty() then begin
+                TempInvRestackingLines_LTT.Reset();
+                TempInvRestackingLines_LTT.SetRange("From Location", InvRestackingLines_LT."From Location");
+                TempInvRestackingLines_LTT.SetRange("To Location", InvRestackingLines_LT."To Location");
+                if TempInvRestackingLines_LTT.IsEmpty() then begin
                     NoOfTransfersInRestacking_G := NoOfTransfersInRestacking_G + 1;
-                    InvRestackingLinesTemp_LTT.Init();
-                    InvRestackingLinesTemp_LTT."From Location" := InvRestackingLines_LT."From Location";
-                    InvRestackingLinesTemp_LTT."To Location" := InvRestackingLines_LT."To Location";
-                    InvRestackingLinesTemp_LTT."Line No." := NextLineNo_L;
+                    TempInvRestackingLines_LTT.Init();
+                    TempInvRestackingLines_LTT."From Location" := InvRestackingLines_LT."From Location";
+                    TempInvRestackingLines_LTT."To Location" := InvRestackingLines_LT."To Location";
+                    TempInvRestackingLines_LTT."Line No." := NextLineNo_L;
                     NextLineNo_L := NextLineNo_L + 1;
-                    InvRestackingLinesTemp_LTT.Insert();
+                    TempInvRestackingLines_LTT.Insert();
                 end;
 
                 QtyInRestacking_G := QtyInRestacking_G + InvRestackingLines_LT.Quantity;

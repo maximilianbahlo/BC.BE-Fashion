@@ -296,6 +296,7 @@ page 5232540 "Sales Order Statistic Filter"
                     Tooltip = 'Calucalate Values';
                     Image = Refresh;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'F7';

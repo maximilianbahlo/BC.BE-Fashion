@@ -46,6 +46,7 @@ pageextension 5407808 "Posted Purch. Inv. Subform Ext" extends "Posted Purch. In
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 Tooltip = 'Commission Lines';
+                Image = LineDiscount;
                 RunObject = Page "Posted Doc. Commission Lines";
                 RunPageLink = Type = CONST(Purchase),
                                   "Posted Document No." = FIELD("Document No."),

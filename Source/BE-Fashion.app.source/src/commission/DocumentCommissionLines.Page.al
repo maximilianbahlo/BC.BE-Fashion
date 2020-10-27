@@ -166,6 +166,7 @@ page 5232630 "Document Commission Lines"
                 Tooltip = 'Manually Create Line';
                 Image = CreateDocument;
                 Promoted = true;
+                PromotedOnly = true;
 
                 trigger OnAction()
                 var

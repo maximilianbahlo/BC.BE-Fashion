@@ -55,6 +55,7 @@ pageextension 5407817 "Posted Sales Invoice Subf. Ext" extends "Posted Sales Inv
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 Tooltip = 'Commission Lines';
+                Image = LineDiscount;
                 RunObject = Page "Posted Doc. Commission Lines";
                 RunPageLink = Type = CONST(Sale),
                                   "Posted Document No." = FIELD("Document No."),

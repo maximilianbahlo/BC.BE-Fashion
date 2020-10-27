@@ -129,6 +129,7 @@ page 5407798 "File Transfers"
                     Caption = 'Show Error';
                     Image = Error;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ToolTip = 'Show the error message that has stopped the entry.';

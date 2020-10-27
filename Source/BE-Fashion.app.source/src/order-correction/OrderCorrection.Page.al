@@ -216,15 +216,16 @@ page 5079261 "Order Correction"
                 Tooltip = 'Affected Customers';
                 Image = CustomerList;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()
                 var
                     OrderCorrectionLine_LT: Record "Order Correction Line";
-                    CorrectionDocInfoBuffer_LTT: Record "Order Correction Buffer" temporary;
+                    TempCorrectionDocInfoBuffer_LTT: Record "Order Correction Buffer" temporary;
                     OrderCorrectionMgt_LC: Codeunit "Order Correction Mgt.";
                 begin
-                    OrderCorrectionMgt_LC.CreateStatisticBuffer(Rec, OrderCorrectionLine_LT, CorrectionDocInfoBuffer_LTT, 0, true);
+                    OrderCorrectionMgt_LC.CreateStatisticBuffer(Rec, OrderCorrectionLine_LT, TempCorrectionDocInfoBuffer_LTT, 0, true);
                 end;
             }
             action("Affected Customers / Items")
@@ -239,10 +240,10 @@ page 5079261 "Order Correction"
                 trigger OnAction()
                 var
                     OrderCorrectionLine_LT: Record "Order Correction Line";
-                    CorrectionDocInfoBuffer_LTT: Record "Order Correction Buffer" temporary;
+                    TempCorrectionDocInfoBuffer_LTT: Record "Order Correction Buffer" temporary;
                     OrderCorrectionMgt_LC: Codeunit "Order Correction Mgt.";
                 begin
-                    OrderCorrectionMgt_LC.CreateStatisticBuffer(Rec, OrderCorrectionLine_LT, CorrectionDocInfoBuffer_LTT, 1, true);
+                    OrderCorrectionMgt_LC.CreateStatisticBuffer(Rec, OrderCorrectionLine_LT, TempCorrectionDocInfoBuffer_LTT, 1, true);
                 end;
             }
         }
@@ -255,6 +256,7 @@ page 5079261 "Order Correction"
                 Tooltip = 'Re&lease';
                 Image = ReleaseDoc;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 ShortCutKey = 'Ctrl+F9';
 

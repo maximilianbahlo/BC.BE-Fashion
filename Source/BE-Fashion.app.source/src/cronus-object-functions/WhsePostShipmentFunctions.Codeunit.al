@@ -150,6 +150,9 @@ codeunit 5079445 "Whse.-Post Shipment Functions"
 
         // FN SAL
         PostedWhseShipmentHeader_PT."Last Tracking ID" := WhseShptHeader_PT."Last Tracking ID";
+
+        // [pmde]
+        PostedWhseShipmentHeader_PT."Picking Type" := WhseShptHeader_PT."Picking Type"; //beterna SFI 09.04.20
     end;
 
     [Scope('OnPrem')]

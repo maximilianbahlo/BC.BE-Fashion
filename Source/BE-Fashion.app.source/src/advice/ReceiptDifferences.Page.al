@@ -332,6 +332,7 @@ page 5407710 "Receipt Differences"
                 Tooltip = 'Get Receipt Differences';
                 Image = CalculateLines;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

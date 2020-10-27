@@ -1172,7 +1172,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     var
         TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
         TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
-        SalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
+        TempSalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
         ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
         ShippingAgentTackingEvent_LT: Record "Shipping Agent Tacking Event";
         NextCounter_L: Integer;
@@ -1207,7 +1207,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // Tracking ID --> für Nachdruck oder Sendungsverfolgung
         CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
         // XML erstellen und WEB Service abrufen
-        TrackParcel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, SalTracking_LTT);
+        TrackParcel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, TempSalTracking_LTT);
         // Versand-Paketstatus speichern
         TempSalBufferHeader_LTT.Reset();
         if TempSalBufferHeader_LTT.FindFirst() then
@@ -1223,17 +1223,17 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                                           TempSalBufferLine_LTT."Response - Tracking-ID",
                                                           TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
 
-                        SalTracking_LTT.Reset();
-                        SalTracking_LTT.SetRange("Entry No.", TempSalBufferLine_LTT."Entry No.");
-                        SalTracking_LTT.SetRange("Label Line No.", TempSalBufferLine_LTT."Line No.");
-                        if SalTracking_LTT.FindSet() then begin
+                        TempSalTracking_LTT.Reset();
+                        TempSalTracking_LTT.SetRange("Entry No.", TempSalBufferLine_LTT."Entry No.");
+                        TempSalTracking_LTT.SetRange("Label Line No.", TempSalBufferLine_LTT."Line No.");
+                        if TempSalTracking_LTT.FindSet() then begin
                             ShippingAgentTackingEvent_LT.Reset();
                             ShippingAgentTackingEvent_LT.SetRange("Entry No.", ShippingAgentTackingNo_LT."Entry No.");
                             if not ShippingAgentTackingEvent_LT.IsEmpty() then
                                 ShippingAgentTackingEvent_LT.DeleteAll();
                             repeat
-                                InsertShippingAgentTackingEvent(ShippingAgentTackingNo_LT."Entry No.", ShippingAgentTackingEvent_LT, SalTracking_LTT);
-                            until SalTracking_LTT.Next() = 0;
+                                InsertShippingAgentTackingEvent(ShippingAgentTackingNo_LT."Entry No.", ShippingAgentTackingEvent_LT, TempSalTracking_LTT);
+                            until TempSalTracking_LTT.Next() = 0;
                             ShippingAgentTackingSetRecentEvent(ShippingAgentTackingNo_LT, ShippingAgentTackingEvent_LT);
                         end;
                     until TempSalBufferLine_LTT.Next() = 0;
@@ -1248,7 +1248,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     var
         TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
         TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
-        SalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
+        TempSalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
         ShippingAgentTackingNo_LT: Record "Shipping Agent Tacking No.";
         ShippingAgentTackingEvent_LT: Record "Shipping Agent Tacking Event";
         NextCounter_L: Integer;
@@ -1283,7 +1283,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
         // Tracking ID --> für Nachdruck oder Sendungsverfolgung
         CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
         // XML erstellen und WEB Service abrufen
-        TrackParcel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, SalTracking_LTT);
+        TrackParcel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, TempSalTracking_LTT);
         // Versand-Paketstatus speichern
         TempSalBufferHeader_LTT.Reset();
         if TempSalBufferHeader_LTT.FindFirst() then
@@ -1299,17 +1299,17 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                                           TempSalBufferLine_LTT."Response - Tracking-ID",
                                                           TempSalBufferHeader_LTT, TempSalBufferLine_LTT);
 
-                        SalTracking_LTT.Reset();
-                        SalTracking_LTT.SetRange("Entry No.", TempSalBufferLine_LTT."Entry No.");
-                        SalTracking_LTT.SetRange("Label Line No.", TempSalBufferLine_LTT."Line No.");
-                        if SalTracking_LTT.FindSet() then begin
+                        TempSalTracking_LTT.Reset();
+                        TempSalTracking_LTT.SetRange("Entry No.", TempSalBufferLine_LTT."Entry No.");
+                        TempSalTracking_LTT.SetRange("Label Line No.", TempSalBufferLine_LTT."Line No.");
+                        if TempSalTracking_LTT.FindSet() then begin
                             ShippingAgentTackingEvent_LT.Reset();
                             ShippingAgentTackingEvent_LT.SetRange("Entry No.", ShippingAgentTackingNo_LT."Entry No.");
                             if not ShippingAgentTackingEvent_LT.IsEmpty() then
                                 ShippingAgentTackingEvent_LT.DeleteAll();
                             repeat
-                                InsertShippingAgentTackingEvent(ShippingAgentTackingNo_LT."Entry No.", ShippingAgentTackingEvent_LT, SalTracking_LTT);
-                            until SalTracking_LTT.Next() = 0;
+                                InsertShippingAgentTackingEvent(ShippingAgentTackingNo_LT."Entry No.", ShippingAgentTackingEvent_LT, TempSalTracking_LTT);
+                            until TempSalTracking_LTT.Next() = 0;
                             ShippingAgentTackingSetRecentEvent(ShippingAgentTackingNo_LT, ShippingAgentTackingEvent_LT);
                         end;
                     until TempSalBufferLine_LTT.Next() = 0;
@@ -1324,7 +1324,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     var
         TempSalBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
         TempSalBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
-        SalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
+        TempSalTracking_LTT: Record "Ship. Ag. Tacking Buffer" temporary;
         ShippingAgentTackingEvent_LT: Record "Shipping Agent Tacking Event";
         NextCounter_L: Integer;
         CreateReturnLabel_L: Boolean;
@@ -1363,7 +1363,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
         CheckBufferLine(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, true);
         // XML erstellen und WEB Service abrufen
-        TrackParcel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, SalTracking_LTT);
+        TrackParcel(TempSalBufferHeader_LTT, TempSalBufferLine_LTT, TempSalTracking_LTT);
         // Versand-Paketstatus speichern
         TempSalBufferHeader_LTT.Reset();
         if TempSalBufferHeader_LTT.FindFirst() then
@@ -1372,17 +1372,17 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                 TempSalBufferLine_LTT.SetRange("Entry No.", TempSalBufferHeader_LTT."Entry No.");
                 if TempSalBufferLine_LTT.FindFirst() then
                     repeat
-                        SalTracking_LTT.Reset();
-                        SalTracking_LTT.SetRange("Entry No.", TempSalBufferLine_LTT."Entry No.");
-                        SalTracking_LTT.SetRange("Label Line No.", TempSalBufferLine_LTT."Line No.");
-                        if SalTracking_LTT.FindSet() then begin
+                        TempSalTracking_LTT.Reset();
+                        TempSalTracking_LTT.SetRange("Entry No.", TempSalBufferLine_LTT."Entry No.");
+                        TempSalTracking_LTT.SetRange("Label Line No.", TempSalBufferLine_LTT."Line No.");
+                        if TempSalTracking_LTT.FindSet() then begin
                             ShippingAgentTackingEvent_LT.Reset();
                             ShippingAgentTackingEvent_LT.SetRange("Entry No.", ShippingAgentTackingNo_PT."Entry No.");
                             if not ShippingAgentTackingEvent_LT.IsEmpty() then
                                 ShippingAgentTackingEvent_LT.DeleteAll();
                             repeat
-                                InsertShippingAgentTackingEvent(ShippingAgentTackingNo_PT."Entry No.", ShippingAgentTackingEvent_LT, SalTracking_LTT);
-                            until SalTracking_LTT.Next() = 0;
+                                InsertShippingAgentTackingEvent(ShippingAgentTackingNo_PT."Entry No.", ShippingAgentTackingEvent_LT, TempSalTracking_LTT);
+                            until TempSalTracking_LTT.Next() = 0;
                             ShippingAgentTackingSetRecentEvent(ShippingAgentTackingNo_PT, ShippingAgentTackingEvent_LT);
                         end;
                     until TempSalBufferLine_LTT.Next() = 0;
@@ -5853,7 +5853,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
     procedure SaveZplToImage(ZplPath_P: Text; ImageFileFormat_P: Text; NewFilePath_P: Text): Boolean
     var
         ShipAgLabelSetup_LT: Record "Ship. Ag. Label Setup";
-        HeaderValue_LTT: Record "Name/Value Buffer" temporary;
+        TempHeaderValue_LTT: Record "Name/Value Buffer" temporary;
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         ShipAgLabelUPS_LC: Codeunit "Ship. Ag. Label UPS";
         RequestText_L: BigText;
@@ -5888,7 +5888,7 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
                                                         RequestText_L,
                                                         NewFilePath_P,
                                                         HttpMethod_L::POST,
-                                                        HeaderValue_LTT,
+                                                        TempHeaderValue_LTT,
                                                         'application/x-www-form-urlencoded', // Content Type
                                                         false,                               // Show Error
                                                         false) then                          // Convert CodePage
@@ -5899,38 +5899,38 @@ codeunit 5232715 "Ship. Ag. Label Mgt."
 
     local procedure testRunPostCH()
     var
-        ShipAgLabelBufferHeader_LT: Record "Ship. Ag. Label Buffer Header" temporary;
-        ShipAgLabelBufferLine_LT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempShipAgLabelBufferHeader_LTT: Record "Ship. Ag. Label Buffer Header" temporary;
+        TempShipAgLabelBufferLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
     begin
         //PrintDoc_G := TRUE;
-        ShipAgLabelBufferHeader_LT."Ship. Reference No." := 'WA11';
-        ShipAgLabelBufferHeader_LT."Interface Type" := ShipAgLabelBufferHeader_LT."Interface Type"::"Post CH";
-        ShipAgLabelBufferHeader_LT."From Name" := 'NB';
-        ShipAgLabelBufferHeader_LT."From Address" := 'TestStraße 1';
-        ShipAgLabelBufferHeader_LT."From Post Code" := '2587';
-        ShipAgLabelBufferHeader_LT."From City" := 'Teststadt';
-        ShipAgLabelBufferHeader_LT."From Country/Region Code" := 'CH';
-        ShipAgLabelBufferHeader_LT."Ext. Doc. No." := 'B1234';
-        ShipAgLabelBufferHeader_LT."Entry No." := 10;
-        ShipAgLabelBufferHeader_LT."To Name" := 'Mustermann Max';
-        ShipAgLabelBufferHeader_LT."To Address" := 'Musterstraße 2';
-        ShipAgLabelBufferHeader_LT."To City" := 'Musterstadt';
-        ShipAgLabelBufferHeader_LT."To Country/Region Code" := 'CH';
-        ShipAgLabelBufferHeader_LT."To Post Code" := '3214';
-        ShipAgLabelBufferHeader_LT."To Phone" := '+41341 255789';
-        ShipAgLabelBufferHeader_LT."To Email" := 'kkk@tt';
-        ShipAgLabelBufferHeader_LT."Shipping Agent Code" := 'PCH';
-        ShipAgLabelBufferHeader_LT."Shipping Agent Service Code" := '1';
-        ShipAgLabelBufferHeader_LT."Print Label" := true;
-        ShipAgLabelBufferHeader_LT.Insert();
+        TempShipAgLabelBufferHeader_LTT."Ship. Reference No." := 'WA11';
+        TempShipAgLabelBufferHeader_LTT."Interface Type" := TempShipAgLabelBufferHeader_LTT."Interface Type"::"Post CH";
+        TempShipAgLabelBufferHeader_LTT."From Name" := 'NB';
+        TempShipAgLabelBufferHeader_LTT."From Address" := 'TestStraße 1';
+        TempShipAgLabelBufferHeader_LTT."From Post Code" := '2587';
+        TempShipAgLabelBufferHeader_LTT."From City" := 'Teststadt';
+        TempShipAgLabelBufferHeader_LTT."From Country/Region Code" := 'CH';
+        TempShipAgLabelBufferHeader_LTT."Ext. Doc. No." := 'B1234';
+        TempShipAgLabelBufferHeader_LTT."Entry No." := 10;
+        TempShipAgLabelBufferHeader_LTT."To Name" := 'Mustermann Max';
+        TempShipAgLabelBufferHeader_LTT."To Address" := 'Musterstraße 2';
+        TempShipAgLabelBufferHeader_LTT."To City" := 'Musterstadt';
+        TempShipAgLabelBufferHeader_LTT."To Country/Region Code" := 'CH';
+        TempShipAgLabelBufferHeader_LTT."To Post Code" := '3214';
+        TempShipAgLabelBufferHeader_LTT."To Phone" := '+41341 255789';
+        TempShipAgLabelBufferHeader_LTT."To Email" := 'kkk@tt';
+        TempShipAgLabelBufferHeader_LTT."Shipping Agent Code" := 'PCH';
+        TempShipAgLabelBufferHeader_LTT."Shipping Agent Service Code" := '1';
+        TempShipAgLabelBufferHeader_LTT."Print Label" := true;
+        TempShipAgLabelBufferHeader_LTT.Insert();
 
-        ShipAgLabelBufferLine_LT."Entry No." := 10;
-        ShipAgLabelBufferLine_LT."Line No." := 10;
-        ShipAgLabelBufferLine_LT."Package No." := '00022';
-        ShipAgLabelBufferLine_LT."Response - Shipment Number" := 'WA112';
-        ShipAgLabelBufferLine_LT."Pack. Weight" := 132;
-        ShipAgLabelBufferLine_LT.Insert();
-        GetLabel(ShipAgLabelBufferHeader_LT, ShipAgLabelBufferLine_LT);
+        TempShipAgLabelBufferLine_LTT."Entry No." := 10;
+        TempShipAgLabelBufferLine_LTT."Line No." := 10;
+        TempShipAgLabelBufferLine_LTT."Package No." := '00022';
+        TempShipAgLabelBufferLine_LTT."Response - Shipment Number" := 'WA112';
+        TempShipAgLabelBufferLine_LTT."Pack. Weight" := 132;
+        TempShipAgLabelBufferLine_LTT.Insert();
+        GetLabel(TempShipAgLabelBufferHeader_LTT, TempShipAgLabelBufferLine_LTT);
         Message('Fertig');
     end;
 

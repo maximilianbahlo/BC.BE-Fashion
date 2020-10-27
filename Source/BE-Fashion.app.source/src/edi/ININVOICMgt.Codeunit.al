@@ -24,7 +24,7 @@ codeunit 5079468 "IN INVOIC Mgt."
         ININVOICLine_LT: Record "IN INVOIC Line";
         EDIEventJournal_LT: Record "EDI Event Journal";
         EDISetup_LT: Record "EDI Setup";
-        ININVOICHeaderTemp_LT: Record "IN INVOIC Header" temporary;
+        TempININVOICHeaderTemp_LTT: Record "IN INVOIC Header" temporary;
         ININVOICHeaderExtension_LT: Record "IN INVOIC Header Extension";
         EDIMgt_LC: Codeunit "EDI Mgt.";
         FileManagement_LC: Codeunit "File Management";
@@ -136,9 +136,9 @@ codeunit 5079468 "IN INVOIC Mgt."
                             ININVOICHeader_LT."No." := '';
                             ININVOICHeader_LT.Insert(true);
 
-                            ININVOICHeaderTemp_LT.Init();
-                            ININVOICHeaderTemp_LT.TransferFields(ININVOICHeader_LT);
-                            ININVOICHeaderTemp_LT.Insert();
+                            TempININVOICHeaderTemp_LTT.Init();
+                            TempININVOICHeaderTemp_LTT.TransferFields(ININVOICHeader_LT);
+                            TempININVOICHeaderTemp_LTT.Insert();
 
                             NextLineNo_L := 10000;
 
@@ -401,7 +401,7 @@ codeunit 5079468 "IN INVOIC Mgt."
 
         Commit();
 
-        BatchProcessInINVOIC(ININVOICHeaderTemp_LT, true);
+        BatchProcessInINVOIC(TempININVOICHeaderTemp_LTT, true);
     end;
 
     [Scope('OnPrem')]
@@ -409,7 +409,7 @@ codeunit 5079468 "IN INVOIC Mgt."
     var
         PurchaseHeader_LT: Record "Purchase Header";
         EDISetup_LT: Record "EDI Setup";
-        VATAmountLineTemp_LT: Record "VAT Amount Line" temporary;
+        TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
         PurchaseSetup_LT: Record "Purchases & Payables Setup";
         PurchaseLine_LT: Record "Purchase Line";
         EDIChargeSign_LT: Record "EDI Charge Sign ";
@@ -447,14 +447,14 @@ codeunit 5079468 "IN INVOIC Mgt."
         PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
         PurchaseLine_LT.SetFilter(Type, '<>0');
         if PurchaseLine_LT.Find('-') then;
-        PurchaseLine_LT.CalcVATAmountLines(0, PurchaseHeader_LT, PurchaseLine_LT, VATAmountLineTemp_LT);
+        PurchaseLine_LT.CalcVATAmountLines(0, PurchaseHeader_LT, PurchaseLine_LT, TempVATAmountLine_LTT);
 
         PurchaseSetup_LT.Get();
-        VATAmountLineTemp_LT.SetInvoiceDiscountPercent(PurchaseHeader_LT."Invoice Discount Value", PurchaseHeader_LT."Currency Code",
+        TempVATAmountLine_LTT.SetInvoiceDiscountPercent(PurchaseHeader_LT."Invoice Discount Value", PurchaseHeader_LT."Currency Code",
           PurchaseHeader_LT."Prices Including VAT", PurchaseSetup_LT."Calc. Inv. Disc. per VAT ID",
           PurchaseHeader_LT."VAT Base Discount %");
 
-        PurchaseLine_LT.UpdateVATOnLines(0, PurchaseHeader_LT, PurchaseLine_LT, VATAmountLineTemp_LT);
+        PurchaseLine_LT.UpdateVATOnLines(0, PurchaseHeader_LT, PurchaseLine_LT, TempVATAmountLine_LTT);
     end;
 
     [Scope('OnPrem')]
@@ -1353,8 +1353,8 @@ codeunit 5079468 "IN INVOIC Mgt."
     procedure ProcessInINVOIC(var ININVOICHeader_PT: Record "IN INVOIC Header"; FileImport_P: Boolean): Boolean
     var
         PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeader_LTT: Record "Purchase Header" temporary;
-        ININVOICLine_LTT: Record "IN INVOIC Line" temporary;
+        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
+        TempININVOICLine_LTT: Record "IN INVOIC Line" temporary;
         EDIPartnerMgt_LC: Codeunit "EDI Partner Mgt.";
         InInvoicDocumentCouldNotBeProcessedMsg: Label 'IN INVOIC Document %1 could not be processed, because there are error in checking process.', Comment = '%1';
         NoProcessOnFileImportMsg: Label 'No Process on File Import.';
@@ -1385,27 +1385,27 @@ codeunit 5079468 "IN INVOIC Mgt."
             exit(false);
         end;
 
-        PurchaseHeader_LTT.Reset();
-        PurchaseHeader_LTT.DeleteAll();
+        TempPurchaseHeader_LTT.Reset();
+        TempPurchaseHeader_LTT.DeleteAll();
 
         // 0. Komprimieren der IN INVOIC Zeilen
-        CompressInINVOICLine(ININVOICHeader_PT, ININVOICLine_LTT);
+        CompressInINVOICLine(ININVOICHeader_PT, TempININVOICLine_LTT);
 
         // 1. Verarbeiten der Zeilen zur EK-Rechnung
-        CreatePurchInvCrMFromININVOIC(ININVOICHeader_PT, ININVOICLine_LTT, PurchaseHeader_LTT);
+        CreatePurchInvCrMFromININVOIC(ININVOICHeader_PT, TempININVOICLine_LTT, TempPurchaseHeader_LTT);
 
         // 2. Zu-/Abschläge hinzufügen ...
-        PurchaseHeader_LT.Get(PurchaseHeader_LTT."Document Type", PurchaseHeader_LTT."No.");
+        PurchaseHeader_LT.Get(TempPurchaseHeader_LTT."Document Type", TempPurchaseHeader_LTT."No.");
         AddHeaderChargesToPurchInvCrM(ININVOICHeader_PT, PurchaseHeader_LT);
 
         // 1.1. Belegerstellung abgeschlossen
         // Commit();
 
         // 2. Versuchen, erstellte EK-Belege freizugeben
-        ReleasePurchDocuments(ININVOICHeader_PT, PurchaseHeader_LTT);
+        ReleasePurchDocuments(ININVOICHeader_PT, TempPurchaseHeader_LTT);
 
         // 3. Prüfen, ob EK-Belege zu verbuchen sind und evtl. verbuchen...
-        StartAutoPosting(ININVOICHeader_PT, PurchaseHeader_LTT);
+        StartAutoPosting(ININVOICHeader_PT, TempPurchaseHeader_LTT);
     end;
 
     [Scope('OnPrem')]
@@ -1997,62 +1997,6 @@ codeunit 5079468 "IN INVOIC Mgt."
                                               ININVOICHeader_PT."Charge Amount 3 (internal)";
 
         // ... BEDAV MR CZ 23.09.15
-    end;
-
-    [Scope('OnPrem')]
-    procedure AddItemChargeLineToPurchInvCrM(ININVOICHeader_PT: Record "IN INVOIC Header"; ChargeAmount_P: Decimal; var PurchaseHeader_PT: Record "Purchase Header"; ItemChargeCode_P: Code[20])
-    var
-        PurchaseLine_LT: Record "Purchase Line";
-        NextLineNo_L: Integer;
-    begin
-        // MR CZ 20.07.15
-        if ChargeAmount_P = 0 then
-            exit;
-
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
-        if PurchaseLine_LT.FindLast() then
-            NextLineNo_L := PurchaseLine_LT."Line No." + 10000
-        else
-            NextLineNo_L := 10000;
-
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.Init();
-        PurchaseLine_LT."Document Type" := PurchaseHeader_PT."Document Type";
-        PurchaseLine_LT."Document No." := PurchaseHeader_PT."No.";
-        PurchaseLine_LT."Line No." := NextLineNo_L;
-        PurchaseLine_LT.Insert(true);
-        PurchaseLine_LT.Validate(Type, PurchaseLine_LT.Type::"Charge (Item)");
-        PurchaseLine_LT.Validate("No.", ItemChargeCode_P);
-        PurchaseLine_LT.Validate(Quantity, 1);
-        PurchaseLine_LT.Validate("Direct Unit Cost", ChargeAmount_P);
-        PurchaseLine_LT.Validate("Location Code", ININVOICHeader_PT."Location Code");
-        PurchaseLine_LT.Modify();
-
-        // PurchaseLine_LT.DontOpenItemChargePage_FN(true);
-        PurchaseLine_LT.ShowItemChargeAssgnt();
-
-        StartSuggestAssgnt(PurchaseLine_LT, PurchaseLine_LT.Quantity, PurchaseLine_LT."Line Amount", 1);
-    end;
-
-    [Scope('OnPrem')]
-    procedure StartSuggestAssgnt(PurchaseLine_PT: Record "Purchase Line"; TotalQtyToAssign_P: Decimal; TotalAmtToAssign_P: Decimal; Selection_P: Integer)
-    var
-        ItemChargeAssgntPurch_LC: Codeunit "Item Charge Assgnt. (Purch.)";
-    begin
-        // MR CZ 20.07.15
-        // Fkt. wurde aus Codeunit 5805 kopiert
-
-        // PurchLine2        = Zu-/Abschlagszeile die gerade erstellt wurde
-        // TotalQtyToAssign  = Menge die zu verteilen ist auf die EK-Rechnungszeilen
-        // TotalAmtToAssign  = Gesamtbetrag der zu verteilen ist
-        // Selection         = entsprechend ausgewählte Methode, (&Zu gleichen Teilen,&Betrag)
-
-        PurchaseLine_PT.TestField(Type, PurchaseLine_PT.Type::"Charge (Item)");
-
-        Clear(ItemChargeAssgntPurch_LC);
-        ItemChargeAssgntPurch_LC.SuggestAssgnt2(PurchaseLine_PT, TotalQtyToAssign_P, TotalAmtToAssign_P, Selection_P);
     end;
 
     [Scope('OnPrem')]

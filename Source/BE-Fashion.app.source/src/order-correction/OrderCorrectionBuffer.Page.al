@@ -226,6 +226,7 @@ page 5079233 "Order Correction Buffer"
                 Tooltip = 'Show Document';
                 Image = Document;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

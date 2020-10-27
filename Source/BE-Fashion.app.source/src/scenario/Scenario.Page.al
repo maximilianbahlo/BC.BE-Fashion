@@ -127,6 +127,7 @@ page 5138654 Scenario
                     ApplicationArea = All;
                     Caption = 'Create Statistic Entries';
                     Tooltip = 'Create Statistic Entries';
+                    Image = Statistics;
 
                     trigger OnAction()
                     begin
@@ -138,6 +139,7 @@ page 5138654 Scenario
                     ApplicationArea = All;
                     Caption = 'Create Purchase Entries';
                     Tooltip = 'Create Purchase Entries';
+                    Image = Purchase;
 
                     trigger OnAction()
                     begin

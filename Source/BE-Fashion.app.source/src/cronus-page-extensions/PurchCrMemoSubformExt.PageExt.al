@@ -65,6 +65,7 @@ pageextension 5407884 "Purch. Cr. Memo Subform Ext" extends "Purch. Cr. Memo Sub
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
                 Tooltip = 'Commission Lines';
+                Image = LineDiscount;
                 RunObject = Page "Document Commission Lines";
                 RunPageLink = Type = CONST(Purchase),
                                   "Document Type" = FIELD("Document Type"),

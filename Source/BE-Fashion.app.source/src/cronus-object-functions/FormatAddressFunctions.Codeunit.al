@@ -54,6 +54,15 @@ codeunit 5079419 "Format Address Functions"
               PackageHeader_PT."Ship-to City", PackageHeader_PT."Ship-to Post Code", PackageHeader_PT."Ship-to County", PackageHeader_PT."Ship-to Country/Region Code");
     end;
 
+    procedure PackageArchiveShipToAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeaderArchive_PT: Record "Package Header Archive")
+    var
+        FormatAddress_LC: Codeunit "Format Address";
+    begin
+        FormatAddress_LC.FormatAddr(
+              AddrArray, PackageHeaderArchive_PT."Ship-to Name", PackageHeaderArchive_PT."Ship-to Name 2", PackageHeaderArchive_PT."Ship-to Contact", PackageHeaderArchive_PT."Ship-to Address", PackageHeaderArchive_PT."Ship-to Address 2",
+              PackageHeaderArchive_PT."Ship-to City", PackageHeaderArchive_PT."Ship-to Post Code", PackageHeaderArchive_PT."Ship-to County", PackageHeaderArchive_PT."Ship-to Country/Region Code");
+    end;
+
     [Scope('OnPrem')]
     procedure PostedWhseShipmentAddr_FN(var AddrArray: array[8] of Text[50]; var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")
     var

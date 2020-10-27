@@ -14,7 +14,7 @@ codeunit 5407550 "Webshop Import Error Mgt."
     procedure SendErrorMessage()
     var
         NotificationTemplateHeader_LT: Record "Notification Template Header";
-        CommentLine_LTT: Record "Comment Line" temporary;
+        TempCommentLine_LTT: Record "Comment Line" temporary;
         WebshopDocumentHeader_LT: Record "Webshop Document Header";
         WebshopContact_LT: Record "Webshop Contact";
         WebshopChannel_LT: Record "Webshop Channel";
@@ -54,7 +54,7 @@ codeunit 5407550 "Webshop Import Error Mgt."
                 if SendErrorMessage_L then begin
                     Clear(RecRef_L);
                     RecRef_L.GetTable(WebshopChannel_LT);
-                    NotificationTemplateHeader_LT.SendNOT(WebshopChannel_LT."Error Notification Order/Cont.", RecRef_L, CommentLine_LTT);
+                    NotificationTemplateHeader_LT.SendNOT(WebshopChannel_LT."Error Notification Order/Cont.", RecRef_L, TempCommentLine_LTT);
                 end;
             until WebshopChannel_LT.Next() = 0;
     end;

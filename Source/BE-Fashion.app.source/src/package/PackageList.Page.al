@@ -86,12 +86,6 @@ page 5232552 "Package List"
                     Importance = Additional;
                     Visible = false;
                 }
-                field("Ship. Consolidation No."; "Ship. Consolidation No.")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Consolidation No.';
-                    Editable = false;
-                }
                 field("Ship-to Name"; "Ship-to Name")
                 {
                     ApplicationArea = All;
@@ -163,18 +157,6 @@ page 5232552 "Package List"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Service Description';
                 }
-                field("1 Step Multip. Colour assigned"; "1 Step Multip. Colour assigned")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies "1 Step Multip. Colour assigned".';
-                }
-                field("1 Step Multip. Colour Picture"; "1 Step Multip. Colour Picture")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies "1 Step Multip. Colour Picture".';
-                    ColumnSpan = 1;
-                    RowSpan = 1;
-                }
             }
         }
         area(factboxes)
@@ -206,6 +188,7 @@ page 5232552 "Package List"
                     Tooltip = '&External Documents';
                     Image = Approve;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

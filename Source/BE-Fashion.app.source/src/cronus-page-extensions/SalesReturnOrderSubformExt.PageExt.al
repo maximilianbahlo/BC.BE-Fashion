@@ -109,6 +109,7 @@ pageextension 5079210 "Sales Return Order Subform Ext" extends "Sales Return Ord
                 ApplicationArea = All;
                 Caption = 'Create Substitute Order (Selection)';
                 Tooltip = 'Create Substitute Order (Selection)';
+                Image = ItemSubstitution;
 
                 trigger OnAction()
                 var
@@ -145,6 +146,7 @@ pageextension 5079210 "Sales Return Order Subform Ext" extends "Sales Return Ord
                 ApplicationArea = All;
                 Caption = 'Change Return Reason';
                 Tooltip = 'Change Return Reason';
+                Image = ReturnShipment;
 
                 trigger OnAction()
                 var

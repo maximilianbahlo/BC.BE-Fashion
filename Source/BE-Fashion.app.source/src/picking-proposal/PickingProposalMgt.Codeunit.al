@@ -622,8 +622,8 @@ codeunit 5232714 "Picking Proposal Mgt."
     procedure UpdateAndDeleteLines(DocumentNo_P: Code[20])
     var
         PickingProposalLine_LT: Record "Picking Proposal Line";
-        PickingProposalLineTemp1_LTT: Record "Picking Proposal Line" temporary;
-        PickingProposalLineTemp2_LTT: Record "Picking Proposal Line" temporary;
+        TempPickingProposalLine1_LTT: Record "Picking Proposal Line" temporary;
+        TempPickingProposalLine2_LTT: Record "Picking Proposal Line" temporary;
         NextLineNo_L: Integer;
         Window_L: Dialog;
         Count_L: Integer;
@@ -640,43 +640,43 @@ codeunit 5232714 "Picking Proposal Mgt."
             Window_L.Open('@1@@@@@@@@@@@@@@@@@@@@');
             Count_L := PickingProposalLine_LT.Count();
             repeat
-                PickingProposalLineTemp1_LTT.Reset();
-                PickingProposalLineTemp1_LTT.SetCurrentKey("Item No.");
-                PickingProposalLineTemp1_LTT.SetRange("Item No.", PickingProposalLine_LT."Item No.");
-                PickingProposalLineTemp1_LTT.SetRange("Location Code", PickingProposalLine_LT."Location Code");
-                if PickingProposalLineTemp1_LTT.IsEmpty() then begin
-                    PickingProposalLineTemp1_LTT.Init();
-                    PickingProposalLineTemp1_LTT."Item No." := PickingProposalLine_LT."Item No.";
-                    PickingProposalLineTemp1_LTT."Location Code" := PickingProposalLine_LT."Location Code";
-                    PickingProposalLineTemp1_LTT."Line No." := NextLineNo_L;
+                TempPickingProposalLine1_LTT.Reset();
+                TempPickingProposalLine1_LTT.SetCurrentKey("Item No.");
+                TempPickingProposalLine1_LTT.SetRange("Item No.", PickingProposalLine_LT."Item No.");
+                TempPickingProposalLine1_LTT.SetRange("Location Code", PickingProposalLine_LT."Location Code");
+                if TempPickingProposalLine1_LTT.IsEmpty() then begin
+                    TempPickingProposalLine1_LTT.Init();
+                    TempPickingProposalLine1_LTT."Item No." := PickingProposalLine_LT."Item No.";
+                    TempPickingProposalLine1_LTT."Location Code" := PickingProposalLine_LT."Location Code";
+                    TempPickingProposalLine1_LTT."Line No." := NextLineNo_L;
                     NextLineNo_L := NextLineNo_L + 1;
-                    PickingProposalLineTemp1_LTT.Insert();
+                    TempPickingProposalLine1_LTT.Insert();
                 end;
 
-                PickingProposalLineTemp2_LTT.Reset();
-                PickingProposalLineTemp2_LTT.SetCurrentKey("Source No.");
-                PickingProposalLineTemp2_LTT.SetRange("Item No.", PickingProposalLine_LT."Item No.");
-                PickingProposalLineTemp2_LTT.SetRange("Location Code", PickingProposalLine_LT."Location Code");
-                PickingProposalLineTemp2_LTT.SetRange("Colour Code", PickingProposalLine_LT."Colour Code");
-                PickingProposalLineTemp2_LTT.SetRange("Size Run Code", PickingProposalLine_LT."Size Run Code");
-                PickingProposalLineTemp2_LTT.SetRange("Source Type", PickingProposalLine_LT."Source Type");
-                PickingProposalLineTemp2_LTT.SetRange("Source Subtype", PickingProposalLine_LT."Source Subtype");
-                PickingProposalLineTemp2_LTT.SetRange("Source No.", PickingProposalLine_LT."Source No.");
-                PickingProposalLineTemp2_LTT.SetRange("Source Document", PickingProposalLine_LT."Source Document");
-                if PickingProposalLineTemp2_LTT.IsEmpty() then begin
+                TempPickingProposalLine2_LTT.Reset();
+                TempPickingProposalLine2_LTT.SetCurrentKey("Source No.");
+                TempPickingProposalLine2_LTT.SetRange("Item No.", PickingProposalLine_LT."Item No.");
+                TempPickingProposalLine2_LTT.SetRange("Location Code", PickingProposalLine_LT."Location Code");
+                TempPickingProposalLine2_LTT.SetRange("Colour Code", PickingProposalLine_LT."Colour Code");
+                TempPickingProposalLine2_LTT.SetRange("Size Run Code", PickingProposalLine_LT."Size Run Code");
+                TempPickingProposalLine2_LTT.SetRange("Source Type", PickingProposalLine_LT."Source Type");
+                TempPickingProposalLine2_LTT.SetRange("Source Subtype", PickingProposalLine_LT."Source Subtype");
+                TempPickingProposalLine2_LTT.SetRange("Source No.", PickingProposalLine_LT."Source No.");
+                TempPickingProposalLine2_LTT.SetRange("Source Document", PickingProposalLine_LT."Source Document");
+                if TempPickingProposalLine2_LTT.IsEmpty() then begin
 
-                    PickingProposalLineTemp2_LTT.Init();
-                    PickingProposalLineTemp2_LTT."Item No." := PickingProposalLine_LT."Item No.";
-                    PickingProposalLineTemp2_LTT."Location Code" := PickingProposalLine_LT."Location Code";
-                    PickingProposalLineTemp2_LTT."Colour Code" := PickingProposalLine_LT."Colour Code";
-                    PickingProposalLineTemp2_LTT."Size Run Code" := PickingProposalLine_LT."Size Run Code";
-                    PickingProposalLineTemp2_LTT."Source Type" := PickingProposalLine_LT."Source Type";
-                    PickingProposalLineTemp2_LTT."Source Subtype" := PickingProposalLine_LT."Source Subtype";
-                    PickingProposalLineTemp2_LTT."Source No." := PickingProposalLine_LT."Source No.";
-                    PickingProposalLineTemp2_LTT."Source Document" := PickingProposalLine_LT."Source Document";
-                    PickingProposalLineTemp2_LTT."Line No." := NextLineNo_L;
+                    TempPickingProposalLine2_LTT.Init();
+                    TempPickingProposalLine2_LTT."Item No." := PickingProposalLine_LT."Item No.";
+                    TempPickingProposalLine2_LTT."Location Code" := PickingProposalLine_LT."Location Code";
+                    TempPickingProposalLine2_LTT."Colour Code" := PickingProposalLine_LT."Colour Code";
+                    TempPickingProposalLine2_LTT."Size Run Code" := PickingProposalLine_LT."Size Run Code";
+                    TempPickingProposalLine2_LTT."Source Type" := PickingProposalLine_LT."Source Type";
+                    TempPickingProposalLine2_LTT."Source Subtype" := PickingProposalLine_LT."Source Subtype";
+                    TempPickingProposalLine2_LTT."Source No." := PickingProposalLine_LT."Source No.";
+                    TempPickingProposalLine2_LTT."Source Document" := PickingProposalLine_LT."Source Document";
+                    TempPickingProposalLine2_LTT."Line No." := NextLineNo_L;
                     NextLineNo_L := NextLineNo_L + 1;
-                    PickingProposalLineTemp2_LTT.Insert();
+                    TempPickingProposalLine2_LTT.Insert();
                 end;
 
                 Index_L := Index_L + 1;
@@ -694,11 +694,11 @@ codeunit 5232714 "Picking Proposal Mgt."
         if not PickingProposalLine_LT.IsEmpty() then
             PickingProposalLine_LT.DeleteAll();
 
-        PickingProposalLineTemp1_LTT.Reset();
-        if PickingProposalLineTemp1_LTT.Find('-') then
+        TempPickingProposalLine1_LTT.Reset();
+        if TempPickingProposalLine1_LTT.Find('-') then
             repeat
-                CreateAggregations(DocumentNo_P, PickingProposalLineTemp1_LTT."Item No.", PickingProposalLineTemp1_LTT."Location Code");
-            until PickingProposalLineTemp1_LTT.Next() = 0;
+                CreateAggregations(DocumentNo_P, TempPickingProposalLine1_LTT."Item No.", TempPickingProposalLine1_LTT."Location Code");
+            until TempPickingProposalLine1_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -1146,7 +1146,7 @@ codeunit 5232714 "Picking Proposal Mgt."
         PickingProposalPreselDet_LT: Record "Picking Proposal Presel. Det.";
         PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
         PickingProposalPres2_LT: Record "Picking Proposal Preselection";
-        PickingProposalPres_LTT: Record "Picking Proposal Preselection" temporary;
+        TempPickingProposalPres_LTT: Record "Picking Proposal Preselection" temporary;
         SalesHeader_LT: Record "Sales Header";
         ShippingAgent_LT: Record "Shipping Agent";
         NextLineNo_L: Integer;
@@ -1314,10 +1314,10 @@ codeunit 5232714 "Picking Proposal Mgt."
                     Dialog_L.Update(1, Round(Index_L / Count_L * 10000, 1));
 
                 NextLineNo_L := NextLineNo_L + 10000;
-                PickingProposalPres_LTT.Init();
-                PickingProposalPres_LTT.TransferFields(PickingProposalPreselection_LT);
-                PickingProposalPres_LTT."Line No." := NextLineNo_L;
-                PickingProposalPres_LTT.Insert();
+                TempPickingProposalPres_LTT.Init();
+                TempPickingProposalPres_LTT.TransferFields(PickingProposalPreselection_LT);
+                TempPickingProposalPres_LTT."Line No." := NextLineNo_L;
+                TempPickingProposalPres_LTT.Insert();
 
                 //Aufträge für Kunden/Lief.An Code
                 PickingProposalPres2_LT.Reset();
@@ -1330,19 +1330,19 @@ codeunit 5232714 "Picking Proposal Mgt."
                 PickingProposalPres2_LT.Find('-');
                 repeat
                     NextLineNo_L := NextLineNo_L + 10000;
-                    PickingProposalPres_LTT.Init();
-                    PickingProposalPres_LTT.TransferFields(PickingProposalPres2_LT);
-                    PickingProposalPres_LTT."Line No." := NextLineNo_L;
-                    PickingProposalPres_LTT.Insert();
+                    TempPickingProposalPres_LTT.Init();
+                    TempPickingProposalPres_LTT.TransferFields(PickingProposalPres2_LT);
+                    TempPickingProposalPres_LTT."Line No." := NextLineNo_L;
+                    TempPickingProposalPres_LTT.Insert();
                 until PickingProposalPres2_LT.Next() = 0;
 
                 NextLineNo_L := NextLineNo_L + 10000;
-                PickingProposalPres_LTT.Init();
-                PickingProposalPres_LTT."Document No." := PickingProposalHeader_PT."No.";
-                PickingProposalPres_LTT."Line No." := NextLineNo_L;
-                PickingProposalPres_LTT."Line Type" := PickingProposalPres_LTT."Line Type"::"Empty Line";
-                PickingProposalPres_LTT.Description := HorizontalRuleTxt;
-                PickingProposalPres_LTT.Insert();
+                TempPickingProposalPres_LTT.Init();
+                TempPickingProposalPres_LTT."Document No." := PickingProposalHeader_PT."No.";
+                TempPickingProposalPres_LTT."Line No." := NextLineNo_L;
+                TempPickingProposalPres_LTT."Line Type" := TempPickingProposalPres_LTT."Line Type"::"Empty Line";
+                TempPickingProposalPres_LTT.Description := HorizontalRuleTxt;
+                TempPickingProposalPres_LTT.Insert();
             until PickingProposalPreselection_LT.Next() = 0;
             Dialog_L.Close();
         end;
@@ -1352,13 +1352,13 @@ codeunit 5232714 "Picking Proposal Mgt."
         PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
         PickingProposalPreselection_LT.DeleteAll();
 
-        PickingProposalPres_LTT.Reset();
-        if PickingProposalPres_LTT.Find('-') then
+        TempPickingProposalPres_LTT.Reset();
+        if TempPickingProposalPres_LTT.Find('-') then
             repeat
                 PickingProposalPreselection_LT.Init();
-                PickingProposalPreselection_LT.TransferFields(PickingProposalPres_LTT);
+                PickingProposalPreselection_LT.TransferFields(TempPickingProposalPres_LTT);
                 PickingProposalPreselection_LT.Insert();
-            until PickingProposalPres_LTT.Next() = 0;
+            until TempPickingProposalPres_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -1366,7 +1366,7 @@ codeunit 5232714 "Picking Proposal Mgt."
     var
         PickingProposalPreselDet_LT: Record "Picking Proposal Presel. Det.";
         PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
-        PickingProposalPres_LTT: Record "Picking Proposal Preselection" temporary;
+        TempPickingProposalPres_LTT: Record "Picking Proposal Preselection" temporary;
         SalesHeader_LT: Record "Sales Header";
         Customer_LT: Record Customer;
         ShippingAgent_LT: Record "Shipping Agent";
@@ -1430,10 +1430,10 @@ codeunit 5232714 "Picking Proposal Mgt."
         if PickingProposalPreselection_LT.Find('-') then
             repeat
                 NextLineNo_L := NextLineNo_L + 10000;
-                PickingProposalPres_LTT.Init();
-                PickingProposalPres_LTT.TransferFields(PickingProposalPreselection_LT);
-                PickingProposalPres_LTT."Line No." := NextLineNo_L;
-                PickingProposalPres_LTT.Insert();
+                TempPickingProposalPres_LTT.Init();
+                TempPickingProposalPres_LTT.TransferFields(PickingProposalPreselection_LT);
+                TempPickingProposalPres_LTT."Line No." := NextLineNo_L;
+                TempPickingProposalPres_LTT.Insert();
             until PickingProposalPreselection_LT.Next() = 0;
 
         //Vorauswahl löschen u. temp. Tab. zurückschreiben
@@ -1441,13 +1441,13 @@ codeunit 5232714 "Picking Proposal Mgt."
         PickingProposalPreselection_LT.SetRange("Document No.", PickingProposalHeader_PT."No.");
         PickingProposalPreselection_LT.DeleteAll();
 
-        PickingProposalPres_LTT.Reset();
-        if PickingProposalPres_LTT.Find('-') then
+        TempPickingProposalPres_LTT.Reset();
+        if TempPickingProposalPres_LTT.Find('-') then
             repeat
                 PickingProposalPreselection_LT.Init();
-                PickingProposalPreselection_LT.TransferFields(PickingProposalPres_LTT);
+                PickingProposalPreselection_LT.TransferFields(TempPickingProposalPres_LTT);
                 PickingProposalPreselection_LT.Insert();
-            until PickingProposalPres_LTT.Next() = 0;
+            until TempPickingProposalPres_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]
@@ -1658,8 +1658,8 @@ codeunit 5232714 "Picking Proposal Mgt."
     var
         PickingProposalPreselection_LT: Record "Picking Proposal Preselection";
         PickingProposalAggregation_LT: Record "Picking Proposal Aggregation";
-        WhsShipHeaderCreated_LTT: Record "Warehouse Shipment Header" temporary;
-        CustomerCreated_LTT: Record Customer temporary;
+        TempWhsShipHeaderCreated_LTT: Record "Warehouse Shipment Header" temporary;
+        TempCustomerCreated_LTT: Record Customer temporary;
         StartAllocation_L: Boolean;
         AllocablePercent_L: Decimal;
         CreateWhseShipmentsForLinesQst: Label 'Would you like to create the whs. shipments for %1 lines?', Comment = '%1';
@@ -1723,8 +1723,8 @@ codeunit 5232714 "Picking Proposal Mgt."
                         CreateWhseShipments(PickingProposalHeader_PT,
                                             PickingProposalAggregation_LT,
                                             true,
-                                            WhsShipHeaderCreated_LTT,
-                                            CustomerCreated_LTT,
+                                            TempWhsShipHeaderCreated_LTT,
+                                            TempCustomerCreated_LTT,
                                             false);
 
                         PickingProposalPreselection_LT."Whs. Shipment created" := true;
@@ -1864,8 +1864,8 @@ codeunit 5232714 "Picking Proposal Mgt."
         PickingProposalHeader_LT: Record "Picking Proposal Header";
         PickingProposalAggregation_LT: Record "Picking Proposal Aggregation";
         SalesLine_LT: Record "Sales Line";
-        WhseShpmtHeaderTemp_LTT: Record "Warehouse Shipment Header" temporary;
-        CustomerTemp_LTT: Record Customer temporary;
+        TempWhseShpmtHeader_LTT: Record "Warehouse Shipment Header" temporary;
+        TempCustomer_LTT: Record Customer temporary;
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
         PickingProposalPresFilter_LT: Record "Picking Proposal Pres. Filter";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -1911,15 +1911,15 @@ codeunit 5232714 "Picking Proposal Mgt."
         PickingProposalMgt_LC.Preselection(PickingProposalPresFilter_LT, PickingProposalHeader_LT, true, '', '', '');
         PickingProposalMgt_LC.AllocateSalesOrderLines(SalesLine_LT, PickingProposalHeader_LT, NextLineNo_L, SalesHeader_PT."Customer Block Reason Code"); // BEDAV FD 30.01.17
         PickingProposalMgt_LC.CreateWhseShipments(PickingProposalHeader_LT, PickingProposalAggregation_LT, false,
-                                                  WhseShpmtHeaderTemp_LTT, CustomerTemp_LTT, true);
+                                                  TempWhseShpmtHeader_LTT, TempCustomer_LTT, true);
 
-        WhseShpmtHeaderTemp_LTT.Reset();
-        if WhseShpmtHeaderTemp_LTT.FindFirst() then begin
+        TempWhseShpmtHeader_LTT.Reset();
+        if TempWhseShpmtHeader_LTT.FindFirst() then begin
             if ShowWhseShipments_P then begin
                 //BEDAV LT 29.02.16 wenn ShowWhseShipments_P dann WA´s ohne Rückfrage anzeigen, da sonst Sperren entstehen wenn Confirm nicht bestätigt wird
                 //IF Confirm(StrSubstNo(Text002_L,WhseShpmtHeaderTemp_LTT."No.")) then begin
                 Clear(WhsShipHeader_LT);
-                WhsShipHeader_LT.SetRange("No.", WhseShpmtHeaderTemp_LTT."No.");
+                WhsShipHeader_LT.SetRange("No.", TempWhseShpmtHeader_LTT."No.");
                 Clear(WarehouseShipment_LF);
                 WarehouseShipment_LF.SetTableView(WhsShipHeader_LT);
                 WarehouseShipment_LF.Run();
@@ -1937,13 +1937,13 @@ codeunit 5232714 "Picking Proposal Mgt."
         end;
 
         if ReleaseWhseShipments_P then begin
-            WhseShpmtHeaderTemp_LTT.Reset();
-            if WhseShpmtHeaderTemp_LTT.FindSet() then
+            TempWhseShpmtHeader_LTT.Reset();
+            if TempWhseShpmtHeader_LTT.FindSet() then
                 repeat
-                    WarehouseShipmentHeader_LT.Get(WhseShpmtHeaderTemp_LTT."No.");
+                    WarehouseShipmentHeader_LT.Get(TempWhseShpmtHeader_LTT."No.");
                     Clear(WhseShipmentRelease_LC);
                     WhseShipmentRelease_LC.Release(WarehouseShipmentHeader_LT);
-                until WhseShpmtHeaderTemp_LTT.Next() = 0;
+                until TempWhseShpmtHeader_LTT.Next() = 0;
         end;
     end;
 
@@ -1951,7 +1951,7 @@ codeunit 5232714 "Picking Proposal Mgt."
     procedure UpdatePrePaymentOrder(var TmpWarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesHeader_LT: Record "Sales Header";
     begin
         TmpWarehouseShipmentHeader_PT.Reset();
@@ -1961,20 +1961,20 @@ codeunit 5232714 "Picking Proposal Mgt."
                 if WarehouseShipmentLine_LT.FindSet() then
                     repeat
                         if WarehouseShipmentLine_LT."Source Type" = Database::"Sales Line" then
-                            if not SalesHeader_LTT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then begin
-                                SalesHeader_LTT."Document Type" := "Sales Document Type".FromInteger(WarehouseShipmentLine_LT."Source Subtype");
-                                SalesHeader_LTT."No." := WarehouseShipmentLine_LT."Source No.";
-                                SalesHeader_LTT.Insert();
+                            if not TempSalesHeader_LTT.Get(WarehouseShipmentLine_LT."Source Subtype", WarehouseShipmentLine_LT."Source No.") then begin
+                                TempSalesHeader_LTT."Document Type" := "Sales Document Type".FromInteger(WarehouseShipmentLine_LT."Source Subtype");
+                                TempSalesHeader_LTT."No." := WarehouseShipmentLine_LT."Source No.";
+                                TempSalesHeader_LTT.Insert();
                             end;
                     until WarehouseShipmentLine_LT.Next() = 0;
             until TmpWarehouseShipmentHeader_PT.Next() = 0;
 
-            SalesHeader_LTT.Reset();
+            TempSalesHeader_LTT.Reset();
 
-            if SalesHeader_LTT.FindSet() then
+            if TempSalesHeader_LTT.FindSet() then
                 repeat
-                    SalesHeader_LT.Get(SalesHeader_LTT."Document Type", SalesHeader_LTT."No.");
-                until SalesHeader_LTT.Next() = 0;
+                    SalesHeader_LT.Get(TempSalesHeader_LTT."Document Type", TempSalesHeader_LTT."No.");
+                until TempSalesHeader_LTT.Next() = 0;
         end;
     end;
 
@@ -1982,9 +1982,9 @@ codeunit 5232714 "Picking Proposal Mgt."
     procedure ShowNotAllocatedFromWhsShip(WhsShipHeader_PT: Record "Warehouse Shipment Header")
     var
         WhsShipLine_LT: Record "Warehouse Shipment Line";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesLine_LT: Record "Sales Line";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
     begin
         WhsShipLine_LT.Reset();
         WhsShipLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
@@ -1994,36 +1994,36 @@ codeunit 5232714 "Picking Proposal Mgt."
             exit;
 
         repeat
-            if not SalesHeader_LTT.Get(SalesHeader_LTT."Document Type"::Order, WhsShipLine_LT."Source No.") then begin
-                SalesHeader_LTT.Init();
-                SalesHeader_LTT."Document Type" := SalesHeader_LTT."Document Type"::Order;
-                SalesHeader_LTT."No." := WhsShipLine_LT."Source No.";
-                SalesHeader_LTT.Insert();
+            if not TempSalesHeader_LTT.Get(TempSalesHeader_LTT."Document Type"::Order, WhsShipLine_LT."Source No.") then begin
+                TempSalesHeader_LTT.Init();
+                TempSalesHeader_LTT."Document Type" := TempSalesHeader_LTT."Document Type"::Order;
+                TempSalesHeader_LTT."No." := WhsShipLine_LT."Source No.";
+                TempSalesHeader_LTT.Insert();
             end;
         until WhsShipLine_LT.Next() = 0;
 
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.Find('-');
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.Find('-');
         repeat
             SalesLine_LT.Reset();
             SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-            SalesLine_LT.SetRange("Document Type", SalesHeader_LTT."Document Type");
-            SalesLine_LT.SetRange("Document No.", SalesHeader_LTT."No.");
+            SalesLine_LT.SetRange("Document Type", TempSalesHeader_LTT."Document Type");
+            SalesLine_LT.SetRange("Document No.", TempSalesHeader_LTT."No.");
             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
             SalesLine_LT.Find('-');
             repeat
                 SalesLine_LT.CalcFields("Outst. Qty. in Whs. (Base)");
                 if SalesLine_LT."Outst. Qty. in Whs. (Base)" < SalesLine_LT."Outstanding Qty. (Base)" then begin
-                    SalesLine_LTT.Init();
-                    SalesLine_LTT.TransferFields(SalesLine_LT);
-                    SalesLine_LTT.Quantity := SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."Outst. Qty. in Whs. (Base)";
-                    SalesLine_LTT.Insert();
+                    TempSalesLine_LTT.Init();
+                    TempSalesLine_LTT.TransferFields(SalesLine_LT);
+                    TempSalesLine_LTT.Quantity := SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."Outst. Qty. in Whs. (Base)";
+                    TempSalesLine_LTT.Insert();
                 end;
             until SalesLine_LT.Next() = 0;
-        until SalesHeader_LTT.Next() = 0;
+        until TempSalesHeader_LTT.Next() = 0;
 
-        SalesLine_LTT.Reset();
-        Page.RunModal(Page::"Sales Orders", SalesLine_LTT)
+        TempSalesLine_LTT.Reset();
+        Page.RunModal(Page::"Sales Orders", TempSalesLine_LTT)
     end;
 
     [Scope('OnPrem')]
@@ -2031,7 +2031,7 @@ codeunit 5232714 "Picking Proposal Mgt."
     var
         WhsShipLine_LT: Record "Warehouse Shipment Line";
         SalesHeader_LT: Record "Sales Header";
-        SalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesLine_LT: Record "Sales Line";
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         PrepaymentAmountLCY_L: Decimal;
@@ -2045,21 +2045,21 @@ codeunit 5232714 "Picking Proposal Mgt."
             exit;
 
         repeat
-            if not SalesHeader_LTT.Get(SalesHeader_LTT."Document Type"::Order, WhsShipLine_LT."Source No.") then begin
-                SalesHeader_LTT.Init();
-                SalesHeader_LTT."Document Type" := SalesHeader_LTT."Document Type"::Order;
-                SalesHeader_LTT."No." := WhsShipLine_LT."Source No.";
-                SalesHeader_LTT.Insert();
+            if not TempSalesHeader_LTT.Get(TempSalesHeader_LTT."Document Type"::Order, WhsShipLine_LT."Source No.") then begin
+                TempSalesHeader_LTT.Init();
+                TempSalesHeader_LTT."Document Type" := TempSalesHeader_LTT."Document Type"::Order;
+                TempSalesHeader_LTT."No." := WhsShipLine_LT."Source No.";
+                TempSalesHeader_LTT.Insert();
             end;
         until WhsShipLine_LT.Next() = 0;
 
-        SalesHeader_LTT.Reset();
-        SalesHeader_LTT.FindSet();
+        TempSalesHeader_LTT.Reset();
+        TempSalesHeader_LTT.FindSet();
         repeat
             SalesLine_LT.Reset();
             SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-            SalesLine_LT.SetRange("Document Type", SalesHeader_LTT."Document Type");
-            SalesLine_LT.SetRange("Document No.", SalesHeader_LTT."No.");
+            SalesLine_LT.SetRange("Document Type", TempSalesHeader_LTT."Document Type");
+            SalesLine_LT.SetRange("Document No.", TempSalesHeader_LTT."No.");
             SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
             SalesLine_LT.SetFilter(Quantity, '>%1', 0);
             SalesLine_LT.Find('-');
@@ -2085,7 +2085,7 @@ codeunit 5232714 "Picking Proposal Mgt."
                 AmountLCY_P := AmountLCY_P + DecimalBuffer_L * SalesLine_LT."Outstanding Qty. (Base)";
                 AmountAllocatedLCY_P := AmountAllocatedLCY_P + DecimalBuffer_L * SalesLine_LT."Outst. Qty. in Whs. (Base)";
             until SalesLine_LT.Next() = 0;
-        until SalesHeader_LTT.Next() = 0;
+        until TempSalesHeader_LTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]

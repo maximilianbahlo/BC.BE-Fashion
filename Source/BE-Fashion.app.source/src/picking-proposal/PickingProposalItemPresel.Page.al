@@ -124,6 +124,7 @@ page 5232724 "Picking Proposal Item Presel."
                 Tooltip = 'Get posted Whse. Receipt';
                 Image = PostedReturnReceipt;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

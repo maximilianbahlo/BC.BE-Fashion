@@ -45,41 +45,6 @@ page 5232609 "Purchaser Activities"
                     ToolTip = 'Specifies the value of the Advices - Overdue field';
 
                 }
-
-                actions
-                {
-                    action("New Vendor")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Vendor';
-                        Tooltip = 'New Vendor';
-                        RunObject = Page "Vendor Card";
-                        RunPageMode = Create;
-                    }
-                    action("New Item")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Item';
-                        Tooltip = 'New Item';
-                        RunObject = Page "Item Card";
-                        RunPageMode = Create;
-                    }
-                    action("New Purchase Order")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Purchase Order';
-                        Tooltip = 'New Purchase Order';
-                        RunObject = Page "Purchase Order";
-                        RunPageMode = Create;
-                    }
-                    action("Calc Receipt Differences")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Calc Receipt Differences';
-                        Tooltip = 'Calc Receipt Differences';
-                        RunObject = Page "Receipt Differences";
-                    }
-                }
             }
             cuegroup(Invoice)
             {
@@ -111,34 +76,6 @@ page 5232609 "Purchaser Activities"
                     DrillDownPageID = "Posted Purchase Receipts";
                     ToolTip = 'Specifies the value of the Received Not Invoiced field';
 
-                }
-
-                actions
-                {
-                    action("New Purchase Invoice")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Purchase Invoice';
-                        Tooltip = 'New Purchase Invoice';
-                        RunObject = Page "Purchase Invoice";
-                        RunPageMode = Create;
-                    }
-                    action("New Purchase Return Order")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Purchase Return Order';
-                        Tooltip = 'New Purchase Return Order';
-                        RunObject = Page "Purchase Return Order List";
-                        RunPageMode = Create;
-                    }
-                    action("New Credit Memo")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Credit Memo';
-                        Tooltip = 'New Credit Memo';
-                        RunObject = Page "Purchase Credit Memos";
-                        RunPageMode = Create;
-                    }
                 }
             }
             cuegroup("Quality Checks")
@@ -183,6 +120,68 @@ page 5232609 "Purchaser Activities"
                     CueRecordRef_L.GetTable(Rec);
                     CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
                 end;
+            }
+            action("New Vendor")
+            {
+                ApplicationArea = All;
+                Caption = 'New Vendor';
+                Tooltip = 'New Vendor';
+                Image = Vendor;
+                RunObject = Page "Vendor Card";
+                RunPageMode = Create;
+            }
+            action("New Item")
+            {
+                ApplicationArea = All;
+                Caption = 'New Item';
+                Tooltip = 'New Item';
+                Image = NewItem;
+                RunObject = Page "Item Card";
+                RunPageMode = Create;
+            }
+            action("New Purchase Order")
+            {
+                ApplicationArea = All;
+                Caption = 'New Purchase Order';
+                Tooltip = 'New Purchase Order';
+                Image = NewOrder;
+                RunObject = Page "Purchase Order";
+                RunPageMode = Create;
+            }
+            action("Calc Receipt Differences")
+            {
+                ApplicationArea = All;
+                Caption = 'Calc Receipt Differences';
+                Tooltip = 'Calc Receipt Differences';
+                Image = Calculate;
+                RunObject = Page "Receipt Differences";
+            }
+            action("New Purchase Invoice")
+            {
+                ApplicationArea = All;
+                Caption = 'New Purchase Invoice';
+                Tooltip = 'New Purchase Invoice';
+                Image = NewPurchaseInvoice;
+                RunObject = Page "Purchase Invoice";
+                RunPageMode = Create;
+            }
+            action("New Purchase Return Order")
+            {
+                ApplicationArea = All;
+                Caption = 'New Purchase Return Order';
+                Tooltip = 'New Purchase Return Order';
+                Image = ReturnOrder;
+                RunObject = Page "Purchase Return Order List";
+                RunPageMode = Create;
+            }
+            action("New Credit Memo")
+            {
+                ApplicationArea = All;
+                Caption = 'New Credit Memo';
+                Tooltip = 'New Credit Memo';
+                Image = CreateCreditMemo;
+                RunObject = Page "Purchase Credit Memos";
+                RunPageMode = Create;
             }
         }
     }

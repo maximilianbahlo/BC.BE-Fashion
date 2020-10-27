@@ -141,6 +141,7 @@ page 5232717 "Picking Proposal"
                     Tooltip = 'Statistics';
                     Image = Statistics;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Picking Proposal Statistics";
                     RunPageLink = "No." = FIELD("No.");
@@ -174,6 +175,7 @@ page 5232717 "Picking Proposal"
                     Tooltip = 'Picking Proposal Preselection';
                     Image = PostedInventoryPick;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Picking Proposal Item Presel.";

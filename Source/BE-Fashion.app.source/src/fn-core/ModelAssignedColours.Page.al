@@ -142,6 +142,7 @@ page 5232578 "Model Assigned Colours"
                 Tooltip = 'External Dokumente';
                 Image = ExternalDocument;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()
@@ -168,6 +169,7 @@ page 5232578 "Model Assigned Colours"
                     Tooltip = 'Delete Colour Picture';
                     Image = Delete;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

@@ -38,7 +38,7 @@ codeunit 5079345 "TransferOrder-Without Transfer"
         GLEntry_GT: Record "G/L Entry";
         InventoryPostingSetup_GT: Record "Inventory Posting Setup";
         InvtSetup_GT: Record "Inventory Setup";
-        ItemEntryRelation_GTT: Record "Item Entry Relation" temporary;
+        TempItemEntryRelation_GTT: Record "Item Entry Relation" temporary;
         ItemJnlLine_GT: Record "Item Journal Line";
         Location_GT: Record Location;
         NoSeriesLine_GT: Record "No. Series Line";
@@ -102,7 +102,7 @@ codeunit 5079345 "TransferOrder-Without Transfer"
 
         TransferHeader_GT := Rec_PT;
 
-        ItemEntryRelation_GTT.DeleteAll();
+        TempItemEntryRelation_GTT.DeleteAll();
 
         TransHeader_GT := Rec_PT;
         TransHeader_GT.SetHideValidationDialog(HideValidationDialog_G);
@@ -493,8 +493,8 @@ codeunit 5079345 "TransferOrder-Without Transfer"
                     ItemEntryRelation_LT.Insert();
 
                     // beterna DAN 08.11.17..
-                    ItemEntryRelation_GTT := ItemEntryRelation_LT;
-                    ItemEntryRelation_GTT.Insert();
+                    TempItemEntryRelation_GTT := ItemEntryRelation_LT;
+                    TempItemEntryRelation_GTT.Insert();
                     // ..beterna DAN 08.11.17
 
                     TempHandlingSpecification_GT := TempHandlingSpecification2_LT;
@@ -673,27 +673,27 @@ codeunit 5079345 "TransferOrder-Without Transfer"
     local procedure ProcessReceiptReservationEntry(TransferHeader_PT: Record "Transfer Header")
     var
         ShipItemLedgerEntry_LT: Record "Item Ledger Entry";
-        ReceiptItemLedgerEntry_LTT: Record "Item Ledger Entry" temporary;
+        TempReceiptItemLedgerEntry_LTT: Record "Item Ledger Entry" temporary;
         ItemEntryRelation_LT: Record "Item Entry Relation";
         ReservationEntry_LT: Record "Reservation Entry";
         TransferReceiptLine_LT: Record "Transfer Receipt Line";
     begin
         // beterna DAN 08.11.17 erstellt
-        ItemEntryRelation_GTT.Reset();
-        if ItemEntryRelation_GTT.FindSet() then
+        TempItemEntryRelation_GTT.Reset();
+        if TempItemEntryRelation_GTT.FindSet() then
             repeat
-                ShipItemLedgerEntry_LT.Get(ItemEntryRelation_GTT."Item Entry No.");
-                FindAppliedEntries(ShipItemLedgerEntry_LT, ReceiptItemLedgerEntry_LTT);
-                ReceiptItemLedgerEntry_LTT.Reset();
-                ReceiptItemLedgerEntry_LTT.FindSet();
+                ShipItemLedgerEntry_LT.Get(TempItemEntryRelation_GTT."Item Entry No.");
+                FindAppliedEntries(ShipItemLedgerEntry_LT, TempReceiptItemLedgerEntry_LTT);
+                TempReceiptItemLedgerEntry_LTT.Reset();
+                TempReceiptItemLedgerEntry_LTT.FindSet();
                 repeat
-                    ItemEntryRelation_LT := ItemEntryRelation_GTT;
-                    ItemEntryRelation_LT."Item Entry No." := ReceiptItemLedgerEntry_LTT."Entry No.";
+                    ItemEntryRelation_LT := TempItemEntryRelation_GTT;
+                    ItemEntryRelation_LT."Item Entry No." := TempReceiptItemLedgerEntry_LTT."Entry No.";
                     TransferReceiptLine_LT.Get(TransRcptHeader_GT."No.", ItemEntryRelation_LT."Source Ref. No.");
                     ItemEntryRelation_LT.TransferFieldsTransRcptLine(TransferReceiptLine_LT);
                     ItemEntryRelation_LT.Insert();
-                until ReceiptItemLedgerEntry_LTT.Next() = 0;
-            until ItemEntryRelation_GTT.Next() = 0;
+                until TempReceiptItemLedgerEntry_LTT.Next() = 0;
+            until TempItemEntryRelation_GTT.Next() = 0;
 
         ReservationEntry_LT.Reset();
         ReservationEntry_LT.SetCurrentKey("Source ID", "Source Ref. No.", "Source Type", "Source Subtype", "Source Batch Name", "Source Prod. Order Line", "Reservation Status", "Shipment Date", "Expected Receipt Date");

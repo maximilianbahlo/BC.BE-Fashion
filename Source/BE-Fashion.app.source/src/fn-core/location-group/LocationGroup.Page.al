@@ -59,6 +59,7 @@ page 5232546 "Location Group"
                     Caption = 'Locations';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Location Assigned";

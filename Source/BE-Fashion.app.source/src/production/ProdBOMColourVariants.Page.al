@@ -82,6 +82,7 @@ page 5079284 "Prod. BOM Colour Variants"
                     Tooltip = 'Prod. &BOM (Details)';
                     Image = BOM;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Prod. BOM Variant";
@@ -140,6 +141,7 @@ page 5079284 "Prod. BOM Colour Variants"
                     Tooltip = '&BOM Model Variants create';
                     Image = BulletList;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

@@ -107,6 +107,7 @@ page 5079274 "Redistribution Requirement"
                     ApplicationArea = All;
                     Caption = 'Redistribute &to Location';
                     Tooltip = 'Redistribute &to Location';
+                    Image = DistributionGroup;
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
@@ -124,7 +125,9 @@ page 5079274 "Redistribution Requirement"
                     ApplicationArea = All;
                     Caption = 'Redistribute &from Location';
                     Tooltip = 'Redistribute &from Location';
+                    Image = DistributionGroup;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Redistribution from to";

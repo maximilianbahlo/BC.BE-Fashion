@@ -80,6 +80,7 @@ page 5079240 "Price Class"
                     Tooltip = '&Track';
                     Image = ViewPage;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Price Class Ranges";

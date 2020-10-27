@@ -274,6 +274,7 @@ page 5407658 "Logistic Correction"
                     Tooltip = 'Get completly Inventory';
                     Image = GetEntries;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -296,6 +297,7 @@ page 5407658 "Logistic Correction"
                     Tooltip = 'Post';
                     Image = Post;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     ShortCutKey = 'F9';
 

@@ -131,6 +131,7 @@ page 5079499 "EDI Event Journal"
                 Tooltip = 'Öffne archivierte Belege';
                 Image = OpenWorksheet;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

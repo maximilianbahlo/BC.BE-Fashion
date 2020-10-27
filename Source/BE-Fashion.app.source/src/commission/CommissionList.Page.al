@@ -57,6 +57,7 @@ page 5079325 "Commission List"
                     Tooltip = 'Lines';
                     Image = ViewDocumentLine;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Commission Lines";

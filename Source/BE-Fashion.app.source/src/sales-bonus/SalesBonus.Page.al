@@ -46,6 +46,7 @@ page 5079347 "Sales Bonus"
                     Tooltip = '&Item';
                     Image = ViewPage;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Sales Bonus Item";
                     RunPageLink = "Bonus Code" = FIELD(Code);

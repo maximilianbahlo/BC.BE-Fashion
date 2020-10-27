@@ -244,7 +244,7 @@ codeunit 5138702 "Whse. Rcpt. Line Functions"
             // PurchHeader_LT."No Price Actualization" := true;
             // PurchHeader_LT."Whse. Allow Overship" := true;
             // PurchHeader_LT."Whse. Allow Change Qty." := true;
-            // 	PurchHeader_LT.Modify();
+            // PurchHeader_LT.Modify();
             PurchaseLineFlags_LC.SetFashNoPriceActualizing(true);
             PurchaseLineFlags_LC.SetWhseAllowOvership(true);
             PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
@@ -257,16 +257,15 @@ codeunit 5138702 "Whse. Rcpt. Line Functions"
 
             PurchLine_LT.Modify();
 
+            // Reset flags
+            PurchaseLineFlags_LC.SetFashNoPriceActualizing(false);
+            PurchaseLineFlags_LC.SetWhseAllowOvership(false);
+            PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
+
             if IsToRelease_L then
                 ReleasePurchDocument_LC.Run(PurchHeader_LT);
 
             Clear(PurchLine_LT);
-
-            // beterna SKe 27.01.2020 ...
-            PurchaseLineFlags_LC.SetFashNoPriceActualizing(false);
-            PurchaseLineFlags_LC.SetWhseAllowOvership(false);
-            PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
-            // ... beterna SKe 27.01.2020 
         end;
     end;
 

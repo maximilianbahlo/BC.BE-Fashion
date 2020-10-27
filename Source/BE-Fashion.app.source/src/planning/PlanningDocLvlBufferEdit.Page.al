@@ -65,7 +65,9 @@ page 5138647 "Planning Doc. Lvl. Buffer Edit"
                 ApplicationArea = All;
                 Caption = 'Activate all';
                 Tooltip = 'Activate all';
+                Image = Start;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

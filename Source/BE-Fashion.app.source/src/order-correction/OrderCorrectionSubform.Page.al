@@ -171,6 +171,7 @@ page 5079262 "Order Correction Subform"
                     ApplicationArea = All;
                     Caption = 'Item Text';
                     Tooltip = 'Item Text';
+                    Image = Text;
 
                     trigger OnAction()
                     var
@@ -184,6 +185,7 @@ page 5079262 "Order Correction Subform"
                     ApplicationArea = All;
                     Caption = 'Substitute Item Text';
                     Tooltip = 'Substitute Item Text';
+                    Image = Text;
 
                     trigger OnAction()
                     var

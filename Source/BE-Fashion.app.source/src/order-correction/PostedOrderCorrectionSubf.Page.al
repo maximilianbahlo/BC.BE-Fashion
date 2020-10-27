@@ -110,6 +110,7 @@ page 5232571 "Posted Order Correction Subf."
                 ApplicationArea = All;
                 Caption = 'Item Text';
                 Tooltip = 'Item Text';
+                Image = Text;
 
                 trigger OnAction()
                 var
@@ -123,6 +124,7 @@ page 5232571 "Posted Order Correction Subf."
                 ApplicationArea = All;
                 Caption = 'Substitute Item Text';
                 Tooltip = 'Substitute Item Text';
+                Image = Text;
 
                 trigger OnAction()
                 var

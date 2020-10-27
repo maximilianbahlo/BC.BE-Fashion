@@ -98,6 +98,7 @@ page 5079447 Calender
                     ApplicationArea = All;
                     Caption = '&Where-Used List';
                     Tooltip = 'Where-Used List';
+                    Image = "Where-Used";
 
                     trigger OnAction()
                     var
@@ -121,6 +122,7 @@ page 5079447 Calender
                     ApplicationArea = All;
                     Caption = '&Maintain Base Calendar Changes';
                     Tooltip = 'Maintain Base Calendar Changes';
+                    Image = Calendar;
                     RunObject = Page "Base Calendar Changes";
                     RunPageLink = "Base Calendar Code" = FIELD("Primary Key");
                 }

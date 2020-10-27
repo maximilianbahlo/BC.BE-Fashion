@@ -294,6 +294,7 @@ page 5079450 "IN PRICAT"
                     Tooltip = 'Seas&ons';
                     Image = Calendar;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category4;
                     PromotedIsBig = true;
                     RunObject = Page "EDI Season Conversion";

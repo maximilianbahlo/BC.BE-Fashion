@@ -68,6 +68,7 @@ page 5232709 "Control Lines IC"
                 Tooltip = 'Update View';
                 Image = Recalculate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

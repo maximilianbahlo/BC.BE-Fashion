@@ -199,6 +199,7 @@ page 5232713 "Order Proposal"
                     Tooltip = 'Purchase Documents';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -222,6 +223,7 @@ page 5232713 "Order Proposal"
                     Tooltip = 'Create Proposal';
                     Image = CalculateLines;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

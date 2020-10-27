@@ -80,6 +80,7 @@ page 5407565 "Dynamic Attributes"
                     Tooltip = 'Values';
                     Image = Relationship;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Dynamic Attribute Values";

@@ -71,6 +71,7 @@ page 5232640 "Adv. Text Mgt. Tables"
                 Tooltip = 'Text Categories';
                 Image = CheckDuplicates;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Advanced Text Mgt. Categories";

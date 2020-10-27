@@ -114,6 +114,7 @@ page 5079488 "OUT ORDRSP List"
                     Tooltip = 'Selected Lines &Export to file';
                     Image = Export;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

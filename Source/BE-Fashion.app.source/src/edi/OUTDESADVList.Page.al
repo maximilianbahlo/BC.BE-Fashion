@@ -144,6 +144,7 @@ page 5079498 "OUT DESADV List"
                     Tooltip = 'Selected Lines &Export to file';
                     Image = Export;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 
@@ -175,6 +176,7 @@ page 5079498 "OUT DESADV List"
                 Tooltip = 'OUT VERPAC';
                 Image = List;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 RunObject = Page VERPAC;
                 RunPageLink = "Document No." = FIELD("No.");

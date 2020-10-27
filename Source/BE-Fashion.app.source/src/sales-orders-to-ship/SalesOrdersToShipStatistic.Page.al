@@ -190,6 +190,7 @@ page 5232547 "Sales Orders To Ship Statistic"
                     Tooltip = 'Show Orders';
                     Image = ViewPage;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

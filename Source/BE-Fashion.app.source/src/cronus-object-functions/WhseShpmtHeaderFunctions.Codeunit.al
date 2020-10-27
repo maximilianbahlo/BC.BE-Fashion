@@ -265,6 +265,7 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
             WhseShpmtHeaderFunctions_LC.FillWhseShpmtHeaderFieldsTrans_FN(WarehouseShipmentHeader, TransferLine);
     end;
 
+    #region [pmde]
     procedure DeleteWarehouseActivityHeaders(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
@@ -306,5 +307,19 @@ codeunit 5079426 "Whse. Shpmt. Header Functions"
             until TempWarehouseActivityHeader_LTT.Next() = 0;
         end;
     end;
+
+    procedure OnAfterValidatePickingType_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
+    var
+        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
+        Text001_L: Label 'Value can not be changed. Because there is already exists an Picking Document.  ';
+    begin
+        //beterna SFI 09.04.20
+        WarehouseActivityLine_LT.Reset;
+        WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
+        WarehouseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");
+        if not WarehouseActivityLine_LT.IsEmpty then
+            Error(StrSubstNo(Text001_L, Rec."No."));
+    end;
+    #endregion [pmde]
 }
 

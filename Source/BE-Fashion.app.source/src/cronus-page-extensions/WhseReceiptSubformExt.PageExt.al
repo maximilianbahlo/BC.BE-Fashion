@@ -118,6 +118,7 @@ pageextension 5079240 "Whse. Receipt Subform Ext" extends "Whse. Receipt Subform
                     ApplicationArea = All;
                     Caption = 'Get items from order';
                     Tooltip = 'Get items from order';
+                    Image = Item;
                     ShortCutKey = 'Shift+F11';
 
                     trigger OnAction()
@@ -136,6 +137,7 @@ pageextension 5079240 "Whse. Receipt Subform Ext" extends "Whse. Receipt Subform
                     ApplicationArea = All;
                     Caption = 'Insert not ordered line';
                     Tooltip = 'Insert not ordered line';
+                    Image = Insert;
 
                     trigger OnAction()
                     var

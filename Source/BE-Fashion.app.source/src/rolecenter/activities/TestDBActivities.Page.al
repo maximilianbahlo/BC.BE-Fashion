@@ -19,6 +19,7 @@ page 5407736 "Test DB Activities"
                         ApplicationArea = All;
                         Caption = 'Whse. Receipt';
                         Tooltip = 'Whse. Receipt';
+                        Image = TileBlue;
 
                         trigger OnAction()
                         begin
@@ -38,6 +39,7 @@ page 5407736 "Test DB Activities"
                         ApplicationArea = All;
                         Caption = 'Aufträge erstellen';
                         Tooltip = 'Aufträge erstellen';
+                        Image = TileRed;
 
                         trigger OnAction()
                         begin
@@ -64,6 +66,7 @@ page 5407736 "Test DB Activities"
                         ApplicationArea = All;
                         Caption = 'Bestand / Abverkäufe buchen';
                         Tooltip = 'Bestand / Abverkäufe buchen';
+                        Image = TileYellow;
 
                         trigger OnAction()
                         begin

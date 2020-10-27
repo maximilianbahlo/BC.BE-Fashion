@@ -98,6 +98,7 @@ page 5407787 VERPAC
                 Tooltip = 'OUT DESADV';
                 Image = Document;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 RunObject = Page "OUT DESADV";
             }

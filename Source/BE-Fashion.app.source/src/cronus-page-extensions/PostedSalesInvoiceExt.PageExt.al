@@ -147,6 +147,7 @@ pageextension 5407815 "Posted Sales Invoice Ext" extends "Posted Sales Invoice"
                 ApplicationArea = All;
                 Caption = 'Sales &Orders';
                 Tooltip = 'Sales &Orders';
+                Image = SalesInvoice;
                 Promoted = true;
                 PromotedCategory = Process;
 
@@ -162,6 +163,7 @@ pageextension 5407815 "Posted Sales Invoice Ext" extends "Posted Sales Invoice"
                 ApplicationArea = All;
                 Caption = 'A&rchived Sales Orders';
                 Tooltip = 'A&rchived Sales Orders';
+                Image = Archive;
                 Promoted = true;
                 PromotedCategory = Process;
 

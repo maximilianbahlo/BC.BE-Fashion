@@ -4,8 +4,8 @@
 /// </summary>
 codeunit 5407812 T_27_Item_EH
 {
-    [EventSubscriber(ObjectType::Table, Database::Item, 'OnAfterModifyEvent', '', false, false)]
-    local procedure OnAfterModifyEvent_FN(var Rec: Record Item; var xRec: Record Item; RunTrigger: Boolean)
+    [EventSubscriber(ObjectType::Table, Database::Item, 'OnBeforeModifyEvent', '', false, false)]
+    local procedure OnBeforeModifyEvent_FN(var Rec: Record Item; var xRec: Record Item; RunTrigger: Boolean)
     var
         WebshopMgt_LC: Codeunit "Webshop Mgt.";
     begin

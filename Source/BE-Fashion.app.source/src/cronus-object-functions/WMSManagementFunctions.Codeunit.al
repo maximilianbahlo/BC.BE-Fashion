@@ -4,6 +4,7 @@ codeunit 5079433 "WMS Management Functions"
     // beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
     // beterna KWE 20.08.2019 "DeleteWhseActivRequest_FN", "OnBeforeInsert_FN", "OnBeforeDeleteRelatedWhseActivLines_FN" aus TAB5766 ausgelagert
 
+    // [pmde]
 
     trigger OnRun()
     begin
@@ -42,6 +43,7 @@ codeunit 5079433 "WMS Management Functions"
     procedure DeleteWhseActivRequest_FN(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         WarehouseActivityRequest_LT: Record "Warehouse Activity Request";
+        MDEMultiPickWhseMgt_LC: Codeunit "MDE Multi Pick Whse. Mgt.";
     begin
         // beterna KWE 20.08.2019
         // Übernommen aus TAB5766 "Warehouse Activity Header" DeleteWhseActivHeader().
@@ -50,6 +52,9 @@ codeunit 5079433 "WMS Management Functions"
         WarehouseActivityRequest_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityRequest_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
         WarehouseActivityRequest_LT.DeleteAll();
+
+        // [pmde]
+        MDEMultiPickWhseMgt_LC.DeletePickingCarriage(WarehouseActivityHeader_PT); // beterna SFI 24.04.20
     end;
 
     [Scope('OnPrem')]

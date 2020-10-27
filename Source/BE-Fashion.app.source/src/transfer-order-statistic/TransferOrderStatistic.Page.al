@@ -311,6 +311,7 @@ page 5407540 "Transfer Order Statistic"
                     Tooltip = 'Transfer Order';
                     Image = Document;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'Shift+F7';
@@ -348,9 +349,9 @@ page 5407540 "Transfer Order Statistic"
     var
         Found_L: Boolean;
     begin
-        TransferOrderStatistic_GTT.Copy(Rec);
-        Found_L := TransferOrderStatistic_GTT.Find(Which);
-        Rec := TransferOrderStatistic_GTT;
+        TempTransferOrderStatistic_GTT.Copy(Rec);
+        Found_L := TempTransferOrderStatistic_GTT.Find(Which);
+        Rec := TempTransferOrderStatistic_GTT;
         exit(Found_L);
     end;
 
@@ -358,9 +359,9 @@ page 5407540 "Transfer Order Statistic"
     var
         ResultSteps_L: Integer;
     begin
-        TransferOrderStatistic_GTT.Copy(Rec);
-        ResultSteps_L := TransferOrderStatistic_GTT.Next(Steps);
-        Rec := TransferOrderStatistic_GTT;
+        TempTransferOrderStatistic_GTT.Copy(Rec);
+        ResultSteps_L := TempTransferOrderStatistic_GTT.Next(Steps);
+        Rec := TempTransferOrderStatistic_GTT;
         exit(ResultSteps_L);
     end;
 
@@ -370,7 +371,7 @@ page 5407540 "Transfer Order Statistic"
     end;
 
     var
-        TransferOrderStatistic_GTT: Record "Transfer Order Statistic" temporary;
+        TempTransferOrderStatistic_GTT: Record "Transfer Order Statistic" temporary;
         QuantityTotal_G: Decimal;
         QuantityOutstanding_G: Decimal;
         QuantityShipped_G: Decimal;
@@ -380,13 +381,13 @@ page 5407540 "Transfer Order Statistic"
     [Scope('OnPrem')]
     procedure CopyTempRec(var TransferOrderStatistic_PT: Record "Transfer Order Statistic")
     begin
-        TransferOrderStatistic_GTT.Copy(TransferOrderStatistic_PT, true);
+        TempTransferOrderStatistic_GTT.Copy(TransferOrderStatistic_PT, true);
     end;
 
     [Scope('OnPrem')]
     procedure CalcValues()
     begin
-        TransferOrderStatistic_GTT.CalcSums(Quantity, "Outstanding Quantity", "Quantity Shipped", "Quantity Received");
+        TempTransferOrderStatistic_GTT.CalcSums(Quantity, "Outstanding Quantity", "Quantity Shipped", "Quantity Received");
 
         QuantityTotal_G := Quantity;
         QuantityOutstanding_G := "Outstanding Quantity";

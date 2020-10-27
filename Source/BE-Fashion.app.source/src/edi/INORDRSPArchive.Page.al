@@ -269,6 +269,7 @@ page 5079481 "IN ORDRSP Archive"
                 Tooltip = 'Open Document';
                 Image = OpenJournal;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

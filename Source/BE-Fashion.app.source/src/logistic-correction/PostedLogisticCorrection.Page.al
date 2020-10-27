@@ -192,6 +192,7 @@ page 5407661 "Posted Logistic Correction"
                 Tooltip = '&Navigate';
                 Image = Navigate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

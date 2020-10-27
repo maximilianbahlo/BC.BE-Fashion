@@ -76,6 +76,7 @@ page 5407535 "Inventory Journal Batches"
                     Tooltip = 'Phys. Inventory Management';
                     Image = ChangeDates;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Phys. Inventory Management";
@@ -105,6 +106,7 @@ page 5407535 "Inventory Journal Batches"
                     Tooltip = 'Edit Journal';
                     Image = OpenJournal;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'Return';

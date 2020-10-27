@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7307 "Whse.-Activity-Register".
-/// Modules: [cronus-object-functions]
+/// Modules: [cronus-object-functions] [pmde]
 /// </summary>
 codeunit 5407754 C_7307_WhseActivityRegister_EH
 {
@@ -19,6 +19,42 @@ codeunit 5407754 C_7307_WhseActivityRegister_EH
     begin
         // [cronus-object-functions] Insert Regist. Whse. Activity Request.
         RegWhseActReqFunctions_LC.InsertRegistWhseActivityRequest(WarehouseActivityHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 7307, 'OnBeforeCreateRegActivHeader', '', false, false)]
+    local procedure OnBeforeCreateRegActivHeader(var WhseActivityHeader: Record "Warehouse Activity Header"; var IsHandled: Boolean; var RegisteredWhseActivityHdr: Record "Registered Whse. Activity Hdr."; var RegisteredInvtMovementHdr: Record "Registered Invt. Movement Hdr.")
+    var
+        RegWhseActReqFunctions_LC: Codeunit "Reg. Whse. Act. Req. Functions";
+    begin
+        // [pmde] beterna SFI 16.04.20
+        RegWhseActReqFunctions_LC.OnBeforeCreateRegActivHeader(WhseActivityHeader, IsHandled, RegisteredWhseActivityHdr, RegisteredInvtMovementHdr);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 7307, 'OnAfterInitRegActLine', '', false, false)]
+    local procedure OnAfterInitRegActLine(var WarehouseActivityLine: Record "Warehouse Activity Line"; var RegisteredWhseActivityLine: Record "Registered Whse. Activity Line")
+    var
+        RegWhseActReqFunctions_LC: Codeunit "Reg. Whse. Act. Req. Functions";
+    begin
+        // [pmde] beterna SFI 16.04.20
+        RegWhseActReqFunctions_LC.OnAfterInitRegActLine(WarehouseActivityLine, RegisteredWhseActivityLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 7307, 'OnAfterInitRegInvtMovementLine', '', false, false)]
+    local procedure OnAfterInitRegInvtMovementLine(var WarehouseActivityLine: Record "Warehouse Activity Line"; var RegisteredInvtMovementLine: Record "Registered Invt. Movement Line")
+    var
+        RegWhseActReqFunctions_LC: Codeunit "Reg. Whse. Act. Req. Functions";
+    begin
+        // [pmde] beterna SFI 16.04.20
+        RegWhseActReqFunctions_LC.OnAfterInitRegInvtMovementLine(WarehouseActivityLine, RegisteredInvtMovementLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, 7307, 'OnBeforeCheckLines', '', false, false)]
+    local procedure OnBeforeCheckLines(var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line")
+    var
+        RegWhseActReqFunctions_LC: Codeunit "Reg. Whse. Act. Req. Functions";
+    begin
+        // [pmde] beterna SFI 16.04.20
+        RegWhseActReqFunctions_LC.OnBeforeCheckLines(WarehouseActivityHeader, WarehouseActivityLine);
     end;
 }
 

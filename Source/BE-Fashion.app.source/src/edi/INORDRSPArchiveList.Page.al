@@ -218,6 +218,7 @@ page 5079483 "IN ORDRSP Archive List"
                 Tooltip = 'Öffne Beleg';
                 Image = OpenJournal;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

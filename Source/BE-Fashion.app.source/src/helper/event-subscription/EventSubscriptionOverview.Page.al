@@ -105,6 +105,7 @@ page 5079203 "Event Subscription Overview"
                 Caption = 'Calculate';
                 Image = CalculateHierarchy;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

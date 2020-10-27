@@ -379,6 +379,7 @@ page 5407804 "Inventory Matrix Restacking"
                 Tooltip = 'Show Reg. Inv. Restacking Lines';
                 Image = RegisteredDocs;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 
@@ -402,6 +403,7 @@ page 5407804 "Inventory Matrix Restacking"
                 Tooltip = 'Preview';
                 Image = "Report";
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = "Report";
                 PromotedIsBig = true;
 

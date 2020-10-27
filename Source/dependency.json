@@ -86,6 +86,16 @@
         "AppFile":  "C:\\Applications\\System Application\\Test\\Microsoft_System Application Test Library.app",
 		"NavAppSyncMode": "Add"
     },
+	{
+        "Id":  "5095f467-0a01-4b99-99d1-9ff1237d286f",
+        "Name":  "Library Variable Storage",
+        "Version":  "17.0.16993.0",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Tenant",
+        "AppFile":  "C:\\Applications\\TestFramework\\TestLibraries\\Variable Storage\\Microsoft_Library Variable Storage.app",
+		"NavAppSyncMode": "Add"
+    },
     {
         "Id":  "5d86850b-0d76-4eca-bd7b-951ad998e997",
         "Name":  "Tests-TestLibraries",
@@ -415,7 +425,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
-        "AppFile": " C:\\Applications\\AMCBanking365Fundamentals\\Source\\Microsoft_AMC Banking 365 Fundamentals.app",
+        "AppFile": "C:\\Applications\\AMCBanking365Fundamentals\\Source\\Microsoft_AMC Banking 365 Fundamentals.app",
         "NavAppSyncMode": "Add"
     },
     {
@@ -425,7 +435,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
-        "AppFile": " C:\\Applications\\CompanyHub\\Source\\Microsoft_Company Hub.app",
+        "AppFile": "C:\\Applications\\CompanyHub\\Source\\Microsoft_Company Hub.app",
         "NavAppSyncMode": "Add"
     },
     {
@@ -435,7 +445,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
-        "AppFile": " C:\\Applications\\Elster\\Source\\Microsoft_ELSTER VAT Localization for Germany.app",
+        "AppFile": "C:\\Applications\\Elster\\Source\\Microsoft_ELSTER VAT Localization for Germany.app",
         "NavAppSyncMode": "Add"
     },
     {
@@ -445,7 +455,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
-        "AppFile": " C:\\Applications\\EssentialBusinessHeadlines\\Source\\Microsoft_Essential Business Headlines.app",
+        "AppFile": "C:\\Applications\\EssentialBusinessHeadlines\\Source\\Microsoft_Essential Business Headlines.app",
         "NavAppSyncMode": "Add"
     },
     {
@@ -455,7 +465,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
-        "AppFile": " C:\\Applications\\LatePaymentPredictor\\Source\\Microsoft_Late Payment Prediction.app",
+        "AppFile": "C:\\Applications\\LatePaymentPredictor\\Source\\Microsoft_Late Payment Prediction.app",
         "NavAppSyncMode": "Add"
     },
     {
@@ -465,7 +475,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
-        "AppFile": " C:\\Applications\\PayPalPaymentsStandard\\Source\\Microsoft_PayPal Payments Standard.app",
+        "AppFile": "C:\\Applications\\PayPalPaymentsStandard\\Source\\Microsoft_PayPal Payments Standard.app",
         "NavAppSyncMode": "Add"
     },
     {
@@ -475,7 +485,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
-        "AppFile": " C:\\Applications\\SalesAndInventoryForecast\\Source\\Microsoft_Sales and Inventory Forecast.app",
+        "AppFile": "C:\\Applications\\SalesAndInventoryForecast\\Source\\Microsoft_Sales and Inventory Forecast.app",
         "NavAppSyncMode": "Add"
     },
     {
@@ -485,7 +495,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
-        "AppFile": " C:\\Applications\\SendToEmailPrinter\\Source\\Microsoft_Send To Email Printer.app",
+        "AppFile": "C:\\Applications\\SendToEmailPrinter\\Source\\Microsoft_Send To Email Printer.app",
         "NavAppSyncMode": "Add"
     },
     {
@@ -495,7 +505,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
-        "AppFile": " C:\\Applications\\WorldPayPaymentsStandard\\Source\\Microsoft_WorldPay Payments Standard.app",
+        "AppFile": "C:\\Applications\\WorldPayPaymentsStandard\\Source\\Microsoft_WorldPay Payments Standard.app",
         "NavAppSyncMode": "Add"
     },
     {
@@ -505,7 +515,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
-        "AppFile": " C:\\Applications\\APIV2\\Source\\Microsoft__Exclude_APIV2_.app",
+        "AppFile": "C:\\Applications\\APIV2\\Source\\Microsoft__Exclude_APIV2_.app",
         "NavAppSyncMode": "Add"
     },   
     {
@@ -515,7 +525,7 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
-        "AppFile": " C:\\Applications\\ClientAddIns\\Source\\Microsoft__Exclude_ClientAddIns_.app",
+        "AppFile": "C:\\Applications\\ClientAddIns\\Source\\Microsoft__Exclude_ClientAddIns_.app",
         "NavAppSyncMode": "Add"
     },
     {
@@ -525,7 +535,17 @@
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
-        "AppFile": " C:\\Applications\\APIV1\\Source\\Microsoft__Exclude_APIV1_.app",
+        "AppFile": "C:\\Applications\\APIV1\\Source\\Microsoft__Exclude_APIV1_.app",
+        "NavAppSyncMode": "Add"
+    },
+    {
+        "Id": "75f1590f-55c5-4501-ae63-bada5534e852",
+        "Name": "Business Central Performance Toolkit",
+        "Version": "17.0.16993.0",
+        "Publisher": "Microsoft",
+        "ExtensionType": "ModernDev",
+        "Scope": "Global",
+        "AppFile": "C:\\Applications\\TestFramework\\PerformanceToolkit\\Microsoft_Business Central Performance Toolkit.app",
         "NavAppSyncMode": "Add"
     }
 ]

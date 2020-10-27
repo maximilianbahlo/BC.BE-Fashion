@@ -76,7 +76,7 @@ table 5407656 "Posted Log. Correction Line"
         field(12; "Colour Text"; Text[50])
         {
 
-            CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Text';
             Description = 'BEDAV USC 19.01.17 Text30=>Text50';
@@ -86,7 +86,7 @@ table 5407656 "Posted Log. Correction Line"
         field(13; "Vendor Item No."; Text[35])
         {
 
-            CalcFormula = Lookup (Item."Vendor Item No." WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item."Vendor Item No." WHERE("No." = FIELD("Item No.")));
             Caption = 'Vendor Item No.';
             Editable = false;
             FieldClass = FlowField;
@@ -94,7 +94,7 @@ table 5407656 "Posted Log. Correction Line"
         field(14; "Item Description"; Text[100])
         {
 
-            CalcFormula = Lookup (Item.Description WHERE("No." = FIELD("Item No.")));
+            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
@@ -114,7 +114,7 @@ table 5407656 "Posted Log. Correction Line"
         field(17; "Reason Description"; Text[100])
         {
 
-            CalcFormula = Lookup ("Reason Code".Description WHERE(Code = FIELD("Reason Code")));
+            CalcFormula = Lookup("Reason Code".Description WHERE(Code = FIELD("Reason Code")));
             Caption = 'Reason Description';
             Editable = false;
             FieldClass = FlowField;
@@ -174,6 +174,42 @@ table 5407656 "Posted Log. Correction Line"
             Caption = 'Unit of Measure Code';
             TableRelation = "Item Unit of Measure".Code WHERE("Item No." = FIELD("Item No."));
         }
+        #region [pmde]
+        field(26; "Zone Code"; Code[10])
+        {
+            Caption = 'Zone Code';
+            DataClassification = ToBeClassified;
+            Description = 'beterna THK 06.05.2020';
+            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+
+            trigger OnValidate()
+            begin
+                // beterna THK 06.05.20
+                if "Zone Code" <> xRec."Zone Code" then
+                    "Bin Code" := '';
+            end;
+        }
+        field(27; "Bin Code"; Code[20])
+        {
+            Caption = 'Bin Code';
+            DataClassification = ToBeClassified;
+            Description = 'beterna THK 06.05.2020';
+            TableRelation = IF ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
+                                                                          "Zone Code" = FIELD("Zone Code"))
+            ELSE
+            IF ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"));
+
+            trigger OnValidate()
+            var
+                Bin_LT: Record Bin;
+            begin
+                // beterna THK 06.05.20
+                if "Bin Code" <> xRec."Bin Code" then
+                    if Bin_LT.Get("Location Code", "Bin Code") then
+                        "Zone Code" := Bin_LT."Zone Code";
+            end;
+        }
+        #endregion [pmde]
         field(100; "Source Type"; Integer)
         {
             DataClassification = CustomerContent;

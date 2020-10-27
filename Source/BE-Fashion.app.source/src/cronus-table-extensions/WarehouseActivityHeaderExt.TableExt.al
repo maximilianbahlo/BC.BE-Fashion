@@ -87,7 +87,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         field(5232655; "Transport Medium Description"; Text[30])
         {
 
-            CalcFormula = Lookup ("Transport Medium".Description WHERE(Code = FIELD("Transport Medium")));
+            CalcFormula = Lookup("Transport Medium".Description WHERE(Code = FIELD("Transport Medium")));
             Caption = 'Transport Medium Description';
             Description = 'FN MDE';
             Editable = false;
@@ -115,7 +115,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Warehouse Activity Request" WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Count("Warehouse Activity Request" WHERE("Activity Type" = FIELD(Type),
                                                                     "No." = FIELD("No.")));
             Caption = 'No. of Whse. Activity Requests';
             Description = 'FN MDE';
@@ -148,7 +148,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Activity Request"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Sum("Warehouse Activity Request"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
                                                                                      "No." = FIELD("No.")));
             Caption = 'Qty. of Whse. Activity Req.';
             DecimalPlaces = 0 : 2;
@@ -166,7 +166,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         field(5407519; "Total Quantity Outstanding"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
                                                                                   "No." = FIELD("No.")));
             Caption = 'Total Quantity Outstanding';
             DecimalPlaces = 0 : 5;
@@ -178,7 +178,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Activity Line".Quantity WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Sum("Warehouse Activity Line".Quantity WHERE("Activity Type" = FIELD(Type),
                                                                         "No." = FIELD("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
@@ -189,7 +189,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         field(5407521; "Total Quantity Outstanding Rep"; Decimal)
         {
 
-            CalcFormula = Sum ("Warehouse Activity Request"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Sum("Warehouse Activity Request"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
                                                                                      "No." = FIELD("No.")));
             Caption = 'Total Quantity Outstanding Rep';
             DecimalPlaces = 0 : 5;
@@ -201,7 +201,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Activity Request".Quantity WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Sum("Warehouse Activity Request".Quantity WHERE("Activity Type" = FIELD(Type),
                                                                            "No." = FIELD("No.")));
             Caption = 'Total Quantity Repl.';
             DecimalPlaces = 0 : 5;
@@ -213,7 +213,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Activity Line".Quantity WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Sum("Warehouse Activity Line".Quantity WHERE("Activity Type" = FIELD(Type),
                                                                         "No." = FIELD("No."),
                                                                         "Action Type" = CONST(Take)));
             Caption = 'Total Quantity Take';
@@ -226,7 +226,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Activity Line".Quantity WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Sum("Warehouse Activity Line".Quantity WHERE("Activity Type" = FIELD(Type),
                                                                         "No." = FIELD("No."),
                                                                         "Action Type" = CONST(Place)));
             Caption = 'Total Quantity';
@@ -239,7 +239,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
                                                                                   "No." = FIELD("No."),
                                                                                   "Action Type" = CONST(Take)));
             Caption = 'Total Quantity Outstand. Take';
@@ -252,7 +252,7 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         {
 
             BlankZero = true;
-            CalcFormula = Sum ("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
+            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" WHERE("Activity Type" = FIELD(Type),
                                                                                   "No." = FIELD("No."),
                                                                                   "Action Type" = CONST(Place)));
             Caption = 'Total Quantity Outstand. Place';
@@ -281,11 +281,56 @@ tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activi
         {
 
             BlankZero = true;
-            CalcFormula = Count ("Warehouse Shipment Header" WHERE("2 Step Multip. Whse. Act. Doc." = FIELD("No.")));
+            CalcFormula = Count("Warehouse Shipment Header" WHERE("2 Step Multip. Whse. Act. Doc." = FIELD("No.")));
             Caption = 'No. of 2. Step Whse. Shpt. Doc';
             Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
+        #region [pmde]
+        field(5407530; "Picking Type"; Option)
+        {
+            Caption = 'Picking Type';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 09.04.20 PMDE';
+            OptionCaption = 'Single Order,Multi Order,One Order Item';
+            OptionMembers = "Single Order","Multi Order","One Item Order";
+        }
+        field(5407531; "Whse. Document Type"; Option)
+        {
+            Caption = 'Whse. Document Type';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 15.04.20 PMDE';
+            Editable = false;
+            OptionCaption = ' ,Receipt,Shipment,Internal Put-away,Internal Pick,Production,Movement Worksheet,,Assembly';
+            OptionMembers = " ",Receipt,Shipment,"Internal Put-away","Internal Pick",Production,"Movement Worksheet",,Assembly;
+        }
+        field(5407532; "Whse. Document No."; Code[20])
+        {
+            Caption = 'Whse. Document No.';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 15.04.20 PMDE';
+            Editable = false;
+            TableRelation = IF ("Whse. Document Type" = CONST(Receipt)) "Posted Whse. Receipt Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            ELSE
+            IF ("Whse. Document Type" = CONST(Shipment)) "Warehouse Shipment Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            ELSE
+            IF ("Whse. Document Type" = CONST("Internal Put-away")) "Whse. Internal Put-away Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            ELSE
+            IF ("Whse. Document Type" = CONST("Internal Pick")) "Whse. Internal Pick Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            ELSE
+            IF ("Whse. Document Type" = CONST(Production)) "Production Order"."No." WHERE("No." = FIELD("Whse. Document No."))
+            ELSE
+            IF ("Whse. Document Type" = CONST(Assembly)) "Assembly Header"."No." WHERE("Document Type" = CONST(Order),
+                                                                                                           "No." = FIELD("Whse. Document No."));
+        }
+        field(5407533; "Picking Carriage No."; Code[10])
+        {
+            Caption = 'Picking Carriage No.';
+            DataClassification = ToBeClassified;
+            Description = 'beterna SFI 21.04.20 PMDE';
+            TableRelation = "Picking Carriage Header"."No.";
+        }
+        #endregion [pmde]
     }
 }

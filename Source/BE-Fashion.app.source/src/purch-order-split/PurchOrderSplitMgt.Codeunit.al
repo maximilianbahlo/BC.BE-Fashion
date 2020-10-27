@@ -83,7 +83,7 @@ codeunit 5079253 "Purch. Order Split Mgt."
     var
         PurchaseOrderSplitHeader_LT: Record "Purch. Order Split Header";
         PurchaseOrderSplitEntry_LT: Record "Purch. Order Split Entry";
-        PurchaseOrderSplitEntry_LTT: Record "Purch. Order Split Entry" temporary;
+        TempPurchaseOrderSplitEntry_LTT: Record "Purch. Order Split Entry" temporary;
     begin
         PurchaseHeader_PT.TestStatusOpen();
 
@@ -98,15 +98,15 @@ codeunit 5079253 "Purch. Order Split Mgt."
             PurchaseOrderSplitEntry_LT.SetRange("Document No.", PurchaseOrderSplitHeader_LT."No.");
             if PurchaseOrderSplitEntry_LT.FindSet(true, false) then
                 repeat
-                    PurchaseOrderSplitEntry_LTT.Init();
-                    PurchaseOrderSplitEntry_LTT := PurchaseOrderSplitEntry_LT;
-                    PurchaseOrderSplitEntry_LTT.Insert();
+                    TempPurchaseOrderSplitEntry_LTT.Init();
+                    TempPurchaseOrderSplitEntry_LTT := PurchaseOrderSplitEntry_LT;
+                    TempPurchaseOrderSplitEntry_LTT.Insert();
                 until PurchaseOrderSplitEntry_LT.Next() = 0;
 
             PurchaseOrderSplitHeader_LT.DeleteAll(true);
         end;
 
-        CreateOrderSplitDocument(PurchaseHeader_PT, PurchaseOrderSplitEntry_LTT);
+        CreateOrderSplitDocument(PurchaseHeader_PT, TempPurchaseOrderSplitEntry_LTT);
 
         PurchaseOrderSplitHeader_LT.Reset();
         PurchaseOrderSplitHeader_LT.SetCurrentKey("Source Document No.", Finished);
@@ -170,7 +170,7 @@ codeunit 5079253 "Purch. Order Split Mgt."
     var
         PurchaseHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
-        PurchaseLine_LTT: Record "Purchase Line" temporary;
+        TempPurchaseLine_LTT: Record "Purchase Line" temporary;
         SplitPurchaseOrderLine_LT: Record "Purch. Order Split Line";
         NextLineNo_L: Integer;
     begin
@@ -193,26 +193,26 @@ codeunit 5079253 "Purch. Order Split Mgt."
         PurchaseLine_LT.SetRange("Lot Code", '');
         if PurchaseLine_LT.FindSet(true, false) then
             repeat
-                PurchaseLine_LTT.Reset();
-                PurchaseLine_LTT.SetRange("No.", PurchaseLine_LT."No.");
-                PurchaseLine_LTT.SetRange(Colour, PurchaseLine_LT.Colour);
-                PurchaseLine_LTT.SetRange("Size Run", PurchaseLine_LT."Size Run");
-                if PurchaseLine_LTT.IsEmpty() then begin
-                    PurchaseLine_LTT.Init();
-                    PurchaseLine_LTT := PurchaseLine_LT;
-                    PurchaseLine_LTT.Insert();
+                TempPurchaseLine_LTT.Reset();
+                TempPurchaseLine_LTT.SetRange("No.", PurchaseLine_LT."No.");
+                TempPurchaseLine_LTT.SetRange(Colour, PurchaseLine_LT.Colour);
+                TempPurchaseLine_LTT.SetRange("Size Run", PurchaseLine_LT."Size Run");
+                if TempPurchaseLine_LTT.IsEmpty() then begin
+                    TempPurchaseLine_LTT.Init();
+                    TempPurchaseLine_LTT := PurchaseLine_LT;
+                    TempPurchaseLine_LTT.Insert();
                 end;
             until PurchaseLine_LT.Next() = 0;
 
-        PurchaseLine_LTT.Reset();
-        if PurchaseLine_LTT.FindSet(false, false) then begin
+        TempPurchaseLine_LTT.Reset();
+        if TempPurchaseLine_LTT.FindSet(false, false) then begin
             NextLineNo_L := 10000;
             repeat
-                InsertOrderSplitLine(PurchaseOrderSplitHeader_PT, PurchaseLine_LTT, 2, NextLineNo_L); //Split-Menge
-                InsertOrderSplitLine(PurchaseOrderSplitHeader_PT, PurchaseLine_LTT, 1, NextLineNo_L); //Restmenge Ursprungsbestellung
-                InsertOrderSplitLine(PurchaseOrderSplitHeader_PT, PurchaseLine_LTT, 0, NextLineNo_L); //Mögliche Splitmenge
-                InsertOrderSplitLine(PurchaseOrderSplitHeader_PT, PurchaseLine_LTT, 3, NextLineNo_L); //Separator
-            until PurchaseLine_LTT.Next() = 0;
+                InsertOrderSplitLine(PurchaseOrderSplitHeader_PT, TempPurchaseLine_LTT, 2, NextLineNo_L); //Split-Menge
+                InsertOrderSplitLine(PurchaseOrderSplitHeader_PT, TempPurchaseLine_LTT, 1, NextLineNo_L); //Restmenge Ursprungsbestellung
+                InsertOrderSplitLine(PurchaseOrderSplitHeader_PT, TempPurchaseLine_LTT, 0, NextLineNo_L); //Mögliche Splitmenge
+                InsertOrderSplitLine(PurchaseOrderSplitHeader_PT, TempPurchaseLine_LTT, 3, NextLineNo_L); //Separator
+            until TempPurchaseLine_LTT.Next() = 0;
         end;
     end;
 

@@ -267,6 +267,7 @@ page 5232567 "Package Archive"
                     Tooltip = 'Posted Whs. Shipment';
                     Image = PostedShipment;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Posted Whse. Shipment";
                     RunPageLink = "Whse. Shipment No." = FIELD("Shipment No.");
@@ -282,6 +283,7 @@ page 5232567 "Package Archive"
                     ToolTip = 'Print Shipping Label again';
                     Image = BarCode;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

@@ -9,6 +9,13 @@ pageextension 5079236 "Warehouse Shipment List Ext" extends "Warehouse Shipment 
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the warehouse shipment is blocked.';
             }
+            #region [pmde]
+            field("Picking Type"; "Picking Type")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the picking type.';
+            }
+            #endregion [pmde]
             field("Prepayment Necessary"; "Prepayment Necessary")
             {
                 ApplicationArea = All;
@@ -47,12 +54,6 @@ pageextension 5079236 "Warehouse Shipment List Ext" extends "Warehouse Shipment 
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies if Collective Delivery is used.';
-            }
-            field("Ship. Consolidation No."; "Ship. Consolidation No.")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Shipping Consolidation No.';
-                Editable = false;
             }
             field("Customer Name"; "Customer Name")
             {
@@ -196,39 +197,6 @@ pageextension 5079236 "Warehouse Shipment List Ext" extends "Warehouse Shipment 
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Allocation Document No.';
                 Visible = false;
-            }
-            field("Scan Started"; "Scan Started")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies if the scan is started.';
-            }
-            field("Scan Complete"; "Scan Complete")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies if the scan is finished.';
-            }
-            field("2 Step Multip. Whse. Act. Doc."; "2 Step Multip. Whse. Act. Doc.")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the "2 Step Multip. Whse. Act. Doc.".';
-                Editable = false;
-            }
-            field("2 Step Multip. P. W. Act. Doc."; "2 Step Multip. P. W. Act. Doc.")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the "2 Step Multip. P. W. Act. Doc.".';
-                Editable = false;
-            }
-            field("2 Step Multip. Pick From Bin"; "2 Step Multip. Pick From Bin")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the "2 Step Multip. Pick From Bin".';
-                Editable = false;
-            }
-            field("1 Step Multip. Doc. No."; "1 Step Multip. Doc. No.")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the "1 Step Multip. Doc. No.".';
             }
         }
     }

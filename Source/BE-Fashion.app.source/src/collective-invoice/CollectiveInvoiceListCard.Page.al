@@ -185,6 +185,7 @@ page 5407840 "Collective Invoice List Card"
                     Tooltip = 'Re&lease';
                     Image = ReleaseDoc;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+F9';
 

@@ -107,9 +107,9 @@ table 5232612 "Notification Use Setup"
     procedure SEND(RecRef_P: RecordRef)
     var
         NotificationTemplateHeader_LT: Record "Notification Template Header";
-        CommentLine_LTT: Record "Comment Line" temporary;
+        TempCommentLine_LTT: Record "Comment Line" temporary;
     begin
-        NotificationTemplateHeader_LT.SendNOT(Code, RecRef_P, CommentLine_LTT);
+        NotificationTemplateHeader_LT.SendNOT(Code, RecRef_P, TempCommentLine_LTT);
     end;
 }
 

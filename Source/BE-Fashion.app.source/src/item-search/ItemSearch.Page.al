@@ -569,6 +569,7 @@ page 5407520 "Item Search"
                     Tooltip = 'Search';
                     Image = Find;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedIsBig = true;
                     PromotedCategory = Process;
 

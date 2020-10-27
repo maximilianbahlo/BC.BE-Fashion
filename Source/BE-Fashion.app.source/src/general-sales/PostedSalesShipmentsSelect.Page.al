@@ -1,4 +1,4 @@
-page 5407701 "Posted Sales Shipments Select."
+page 5079303 "Posted Sales Shipments Select."
 {
     // BEDAV SF 20.04.15 Felder ein/ausgeblendet
     // BEDAV SF 19.02.16 GetSelectedRecords

@@ -315,6 +315,7 @@ pageextension 5407723 "Phys. Inventory Recording Ext" extends "Phys. Inventory R
                 ApplicationArea = All;
                 Caption = 'Record Phys. Inventory';
                 Tooltip = 'Record Phys. Inventory';
+                Image = PhysicalInventory;
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;

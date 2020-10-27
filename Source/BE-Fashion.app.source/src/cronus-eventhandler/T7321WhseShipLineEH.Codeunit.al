@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7321 "Warehouse Shipment Line".
-/// Modules: [cronus-object-functions] [prepayment]
+/// Modules: [cronus-object-functions] [prepayment] [pmde]
 /// </summary>
 codeunit 5232641 T_7321_WhseShipLine_EH
 {
@@ -10,7 +10,7 @@ codeunit 5232641 T_7321_WhseShipLine_EH
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
         PrepaymentFNMgt_LC: Codeunit "Prepayment FN Mgt.";
     begin
-        if RunTrigger then begin
+        if RunTrigger and (not Rec.IsTemporary) then begin
             // [cronus-object-functions] Delete package lines.
             WhseShptLineFunctions_LC.DeletePackageLines_FN(Rec);
 
@@ -51,8 +51,9 @@ codeunit 5232641 T_7321_WhseShipLine_EH
     var
         WhseShptLineFunctions_LC: Codeunit "Whse. Shpt. Line Functions";
     begin
-        // [cronus-object-functions] Call report with additional commit.
+        // [pmde] Call report with additional commit.
         WhseShptLineFunctions_LC.CreatePickDocFromWhseShpt_FN(WarehouseShipmentLine, WarehouseShipmentHeader, HideValidationDialog, IsHandled);
     end;
+
 }
 

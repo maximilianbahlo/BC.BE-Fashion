@@ -73,6 +73,7 @@ page 5079338 Photos
                 Tooltip = 'Take &over';
                 Image = Copy;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

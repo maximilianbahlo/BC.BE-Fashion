@@ -76,17 +76,6 @@ page 5407555 "Webshop Activities"
                     DrillDownPageID = "Webshop Documents Archive";
                     ToolTip = 'Specifies the value of the No. of created Webshop Returns field';
                 }
-
-                actions
-                {
-                    action("Webshop Channel Statistic")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Webshop Channel Statistic';
-                        Tooltip = 'Webshop Channel Statistic';
-                        RunObject = Page "Sales per Channel an Period";
-                    }
-                }
             }
             cuegroup("incorrect Documents")
             {
@@ -146,6 +135,14 @@ page 5407555 "Webshop Activities"
                     CueRecordRef_L.GetTable(Rec);
                     CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
                 end;
+            }
+            action("Webshop Channel Statistic")
+            {
+                ApplicationArea = All;
+                Caption = 'Webshop Channel Statistic';
+                Tooltip = 'Webshop Channel Statistic';
+                Image = Statistics;
+                RunObject = Page "Sales per Channel an Period";
             }
         }
     }

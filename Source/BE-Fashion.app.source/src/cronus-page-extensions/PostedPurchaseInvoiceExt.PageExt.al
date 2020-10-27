@@ -42,6 +42,7 @@ pageextension 5407743 "Posted Purchase Invoice Ext" extends "Posted Purchase Inv
                 ApplicationArea = All;
                 Caption = '&Consignment Invoice Entries';
                 Tooltip = 'Consignment Invoice Entries';
+                Image = Invoice;
                 RunObject = Page "Consignment Invoice Entry";
                 RunPageLink = "Document Type" = CONST(Invoice),
                                   "Document No." = FIELD("Pre-Assigned No.");
@@ -52,6 +53,7 @@ pageextension 5407743 "Posted Purchase Invoice Ext" extends "Posted Purchase Inv
                 ApplicationArea = All;
                 Caption = 'Purchase Orders';
                 Tooltip = 'Purchase Orders';
+                Image = PurchaseInvoice;
                 Promoted = true;
                 PromotedCategory = Process;
 
@@ -67,6 +69,7 @@ pageextension 5407743 "Posted Purchase Invoice Ext" extends "Posted Purchase Inv
                 ApplicationArea = All;
                 Caption = 'A&rchived Purchase Orders';
                 Tooltip = 'Archived Purchase Orders';
+                Image = Archive;
                 Promoted = true;
                 PromotedCategory = Process;
 

@@ -305,6 +305,7 @@ page 5079307 "Whole Sale Availability"
                 Description = 'none';
                 Image = NextSet;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 Visible = false;

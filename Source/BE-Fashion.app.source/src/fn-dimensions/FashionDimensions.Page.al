@@ -64,6 +64,7 @@ page 5079387 "Fashion Dimensions"
                     Tooltip = '&Values';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

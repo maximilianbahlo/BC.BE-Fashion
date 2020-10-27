@@ -95,6 +95,7 @@ page 5407521 "Item Search EAN FactBox"
                 Tooltip = 'EAN Card';
                 Image = Card;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Category5;
 
                 trigger OnAction()

@@ -92,6 +92,7 @@ page 5232660 "Whse. Journal Batches Inv."
                 Caption = 'Edit Journal';
                 Image = OpenJournal;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ShortCutKey = 'Return';

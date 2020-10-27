@@ -51,6 +51,13 @@ page 5232704 "Control Line Company Setup"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the control lines will be shown in the FICO Control Center.';
                 }
+                #region [pmde]
+                field("Show in MDE Log.Control Center"; "Show in MDE Log.Control Center")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the control lines will be shown in the MDE Logistics Control Center.';
+                }
+                #endregion [pmde]
             }
         }
         area(factboxes)

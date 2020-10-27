@@ -84,6 +84,7 @@ page 5138700 "Admeasurement Scale List"
                 Tooltip = 'External Documents';
                 Image = ExternalDocument;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

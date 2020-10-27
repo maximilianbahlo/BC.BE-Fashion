@@ -8,13 +8,13 @@ codeunit 5079306 "Sales Price Export Mgt."
     [Scope('OnPrem')]
     procedure CalculateSalesPrices(var Item_PT: Record Item; Level_P: Option Item,"Item Colour","Item Variant"; CustPriceGroup1_P: Code[10]; CustPriceGroup2_P: Code[10]; Date_P: Date; Currency1_P: Code[10]; Currency2_P: Code[10])
     var
-        SalesPriceExp_LTT: Record "Sales Price Liste Export" temporary;
+        TempSalesPriceExp_LTT: Record "Sales Price Liste Export" temporary;
         ColoursAssigned_LT: Record "Colours Assigned";
         ItemVariant_LT: Record "Item Variant";
         CustomerPriceGroup1_LT: Record "Customer Price Group";
         CustomerPriceGroup2_LT: Record "Customer Price Group";
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         SalesPriceList_LP: Page "Sales Price List Export";
@@ -41,14 +41,14 @@ codeunit 5079306 "Sales Price Export Mgt."
                     Level_P::Item:
                         begin
                             NextEntryNo_L := NextEntryNo_L + 1;
-                            SalesPriceExp_LTT.Init();
-                            SalesPriceExp_LTT."Entry No." := NextEntryNo_L;
-                            SalesPriceExp_LTT."Item No." := Item_PT."No.";
-                            SalesPriceExp_LTT."Item No. 2" := Item_PT."No. 2";
-                            SalesPriceExp_LTT."Item Description" := Item_PT.Description;
-                            SalesPriceExp_LTT."Cust. Price Group 1" := CustPriceGroup1_P;
-                            SalesPriceExp_LTT."Cust. Price Group 2" := CustPriceGroup2_P;
-                            SalesPriceExp_LTT.Insert();
+                            TempSalesPriceExp_LTT.Init();
+                            TempSalesPriceExp_LTT."Entry No." := NextEntryNo_L;
+                            TempSalesPriceExp_LTT."Item No." := Item_PT."No.";
+                            TempSalesPriceExp_LTT."Item No. 2" := Item_PT."No. 2";
+                            TempSalesPriceExp_LTT."Item Description" := Item_PT.Description;
+                            TempSalesPriceExp_LTT."Cust. Price Group 1" := CustPriceGroup1_P;
+                            TempSalesPriceExp_LTT."Cust. Price Group 2" := CustPriceGroup2_P;
+                            TempSalesPriceExp_LTT.Insert();
                         end;
 
                     Level_P::"Item Colour":
@@ -58,16 +58,16 @@ codeunit 5079306 "Sales Price Export Mgt."
                             if ColoursAssigned_LT.FindSet(false, false) then
                                 repeat
                                     NextEntryNo_L := NextEntryNo_L + 1;
-                                    SalesPriceExp_LTT.Init();
-                                    SalesPriceExp_LTT."Entry No." := NextEntryNo_L;
-                                    SalesPriceExp_LTT."Item No." := Item_PT."No.";
-                                    SalesPriceExp_LTT."Item No. 2" := Item_PT."No. 2";
-                                    SalesPriceExp_LTT.Colour := ColoursAssigned_LT."Colour Code";
-                                    SalesPriceExp_LTT."Colour Description" := ColoursAssigned_LT."Colour Description";
-                                    SalesPriceExp_LTT."Item Description" := Item_PT.Description;
-                                    SalesPriceExp_LTT."Cust. Price Group 1" := CustPriceGroup1_P;
-                                    SalesPriceExp_LTT."Cust. Price Group 2" := CustPriceGroup2_P;
-                                    SalesPriceExp_LTT.Insert();
+                                    TempSalesPriceExp_LTT.Init();
+                                    TempSalesPriceExp_LTT."Entry No." := NextEntryNo_L;
+                                    TempSalesPriceExp_LTT."Item No." := Item_PT."No.";
+                                    TempSalesPriceExp_LTT."Item No. 2" := Item_PT."No. 2";
+                                    TempSalesPriceExp_LTT.Colour := ColoursAssigned_LT."Colour Code";
+                                    TempSalesPriceExp_LTT."Colour Description" := ColoursAssigned_LT."Colour Description";
+                                    TempSalesPriceExp_LTT."Item Description" := Item_PT.Description;
+                                    TempSalesPriceExp_LTT."Cust. Price Group 1" := CustPriceGroup1_P;
+                                    TempSalesPriceExp_LTT."Cust. Price Group 2" := CustPriceGroup2_P;
+                                    TempSalesPriceExp_LTT.Insert();
                                 until ColoursAssigned_LT.Next() = 0;
                         end;
 
@@ -78,22 +78,22 @@ codeunit 5079306 "Sales Price Export Mgt."
                             if ItemVariant_LT.FindSet(false, false) then
                                 repeat
                                     NextEntryNo_L := NextEntryNo_L + 1;
-                                    SalesPriceExp_LTT.Init();
-                                    SalesPriceExp_LTT."Entry No." := NextEntryNo_L;
-                                    SalesPriceExp_LTT."Item No." := Item_PT."No.";
-                                    SalesPriceExp_LTT."Item No. 2" := Item_PT."No. 2";
-                                    SalesPriceExp_LTT."Item Description" := Item_PT.Description;
-                                    SalesPriceExp_LTT."Variant Code" := ItemVariant_LT.Code;
-                                    SalesPriceExp_LTT."Size Run" := ItemVariant_LT."Size Run";
-                                    SalesPriceExp_LTT.Size := ItemVariant_LT.Size;
-                                    SalesPriceExp_LTT.Colour := ItemVariant_LT.Colour;
+                                    TempSalesPriceExp_LTT.Init();
+                                    TempSalesPriceExp_LTT."Entry No." := NextEntryNo_L;
+                                    TempSalesPriceExp_LTT."Item No." := Item_PT."No.";
+                                    TempSalesPriceExp_LTT."Item No. 2" := Item_PT."No. 2";
+                                    TempSalesPriceExp_LTT."Item Description" := Item_PT.Description;
+                                    TempSalesPriceExp_LTT."Variant Code" := ItemVariant_LT.Code;
+                                    TempSalesPriceExp_LTT."Size Run" := ItemVariant_LT."Size Run";
+                                    TempSalesPriceExp_LTT.Size := ItemVariant_LT.Size;
+                                    TempSalesPriceExp_LTT.Colour := ItemVariant_LT.Colour;
                                     if ColoursAssigned_LT.Get(ItemVariant_LT."Item No.", ItemVariant_LT.Colour) then
-                                        SalesPriceExp_LTT."Colour Description" := ColoursAssigned_LT."Colour Description";
-                                    SalesPriceExp_LTT."Sequence Size" := ItemVariant_LT."Sequence Size";
-                                    SalesPriceExp_LTT."EAN-Code" := GetEAN(ItemVariant_LT);
-                                    SalesPriceExp_LTT."Cust. Price Group 1" := CustPriceGroup1_P;
-                                    SalesPriceExp_LTT."Cust. Price Group 2" := CustPriceGroup2_P;
-                                    SalesPriceExp_LTT.Insert();
+                                        TempSalesPriceExp_LTT."Colour Description" := ColoursAssigned_LT."Colour Description";
+                                    TempSalesPriceExp_LTT."Sequence Size" := ItemVariant_LT."Sequence Size";
+                                    TempSalesPriceExp_LTT."EAN-Code" := GetEAN(ItemVariant_LT);
+                                    TempSalesPriceExp_LTT."Cust. Price Group 1" := CustPriceGroup1_P;
+                                    TempSalesPriceExp_LTT."Cust. Price Group 2" := CustPriceGroup2_P;
+                                    TempSalesPriceExp_LTT.Insert();
                                 until ItemVariant_LT.Next() = 0;
                         end;
                 end;
@@ -116,56 +116,56 @@ codeunit 5079306 "Sales Price Export Mgt."
                 Currency2_L := GeneralLedgerSetup_LT."LCY Code";
         end;
 
-        SalesPriceExp_LTT.Reset();
-        if SalesPriceExp_LTT.FindSet(true, false) then begin
-            DialogMgt_LC.OpenDialog(SalesPriceExp_LTT.Count(), CalculatePricesTxt);
+        TempSalesPriceExp_LTT.Reset();
+        if TempSalesPriceExp_LTT.FindSet(true, false) then begin
+            DialogMgt_LC.OpenDialog(TempSalesPriceExp_LTT.Count(), CalculatePricesTxt);
             repeat
                 DialogMgt_LC.UpdateDialog(5);
 
                 Clear(ItemVariant_LT);
-                if ItemVariant_LT.Get(SalesPriceExp_LTT."Item No.", SalesPriceExp_LTT."Variant Code") then;
+                if ItemVariant_LT.Get(TempSalesPriceExp_LTT."Item No.", TempSalesPriceExp_LTT."Variant Code") then;
 
                 // 1. Price Group
                 if CustPriceGroup1_P <> '' then begin
-                    Clear(SalesLine_LTT);
-                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT,
+                    Clear(TempSalesLine_LTT);
+                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
                                                           '',
-                                                          SalesPriceExp_LTT."Item No.",
+                                                          TempSalesPriceExp_LTT."Item No.",
                                                           ItemVariant_LT,
                                                           Currency1_P,
                                                           '', // Season
                                                           CustomerPriceGroup1_LT.Code,
                                                           Date_P);
-                    SalesPriceExp_LTT."Cust. Price Group 1 Price" := SalesLine_LTT."Unit Price";
+                    TempSalesPriceExp_LTT."Cust. Price Group 1 Price" := TempSalesLine_LTT."Unit Price";
                 end;
 
                 // 2. Price Group
                 if CustPriceGroup2_P <> '' then begin
-                    Clear(SalesLine_LTT);
-                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT,
+                    Clear(TempSalesLine_LTT);
+                    SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
                                                           '',
-                                                          SalesPriceExp_LTT."Item No.",
+                                                          TempSalesPriceExp_LTT."Item No.",
                                                           ItemVariant_LT,
                                                           Currency2_P,
                                                           '', // Season
                                                           CustomerPriceGroup2_LT.Code,
                                                           Date_P);
-                    SalesPriceExp_LTT."Cust. Price Group 2 Price" := SalesLine_LTT."Unit Price";
+                    TempSalesPriceExp_LTT."Cust. Price Group 2 Price" := TempSalesLine_LTT."Unit Price";
                 end;
 
-                SalesPriceExp_LTT."Cust. Price Group 1" := CustomerPriceGroup1_LT.Code;
-                SalesPriceExp_LTT."Cust. Price Group 1 Currency" := Currency1_L;
-                SalesPriceExp_LTT."Cust. Price Group 2" := CustomerPriceGroup2_LT.Code;
-                SalesPriceExp_LTT."Cust. Price Group 2 Currency" := Currency2_L;
-                SalesPriceExp_LTT.Modify();
-            until SalesPriceExp_LTT.Next() = 0;
+                TempSalesPriceExp_LTT."Cust. Price Group 1" := CustomerPriceGroup1_LT.Code;
+                TempSalesPriceExp_LTT."Cust. Price Group 1 Currency" := Currency1_L;
+                TempSalesPriceExp_LTT."Cust. Price Group 2" := CustomerPriceGroup2_LT.Code;
+                TempSalesPriceExp_LTT."Cust. Price Group 2 Currency" := Currency2_L;
+                TempSalesPriceExp_LTT.Modify();
+            until TempSalesPriceExp_LTT.Next() = 0;
             DialogMgt_LC.CloseDialog();
         end;
 
         // show Page
-        SalesPriceExp_LTT.Reset();
+        TempSalesPriceExp_LTT.Reset();
         Clear(SalesPriceList_LP);
-        SalesPriceList_LP.SetTmpRec(SalesPriceExp_LTT);
+        SalesPriceList_LP.SetTmpRec(TempSalesPriceExp_LTT);
         SalesPriceList_LP.SetColumns(Level_P);
         SalesPriceList_LP.RunModal();
     end;

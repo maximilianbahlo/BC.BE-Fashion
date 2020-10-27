@@ -8,6 +8,8 @@ codeunit 5079403 "Purchase Line Functions"
     // beterna CLI 06.08.2019 - Code-Isolierung: FN-Funktionen aus TAB39 "Purchase Line" ausgelagert
     // beterna CLI 07.08.2019 - Code-Isolierung: FN-Funktionen aus TAB39 "Purchase Line" ausgelagert
 
+    Permissions = TableData "Purch. Rcpt. Line" = rm,
+                  TableData "Return Shipment Line" = rm;
 
     trigger OnRun()
     begin
@@ -757,24 +759,14 @@ codeunit 5079403 "Purchase Line Functions"
                     (PurchaseLine_PT.Size <> '') and
                     (PurchaseLine_PT.Colour <> '')
                 then begin
-                    // beterna CLI 08.08.19...
-                    // if not MatrixStopedCreateVariants_G then begin
-                    if not PurchHeader_PT."Stop Create Variants" then begin
-                        // ...beterna CLI 08.08.19
-
-                        // BEDAV MTH 30.06.15 ...
+                    if not Vendor_LT."Purchase only allowed Variants" then begin
                         // wenn bsbw. unbekannte Größe eingtragen, dann Fehler, wenn unbekannte Varianten nicht erlaubt
                         if not CheckItemVariantExists_FN(ItemVariant_LT,
                                                             PurchaseLine_PT."No.",
                                                             PurchaseLine_PT."Size Run",
                                                             PurchaseLine_PT.Size,
                                                             PurchaseLine_PT.Colour,
-                                                            Vendor_LT."Purchase only allowed Variants")  // BEDAV USC 08.11.15, BEDAV CLI 08.09.15 Ticket 260
-                                                                                                         //NOT FashionSetup_LT."Purchase only allowed variants")
-                                                                                                         // statt:
-                                                                                                         // if not CheckItemVariantExists_FN(ItemVariant_LT,PurchaseLine_PT."No.",PurchaseLine_PT."Size Run",PurchaseLine_PT.Size,
-                                                                                                         //    PurchaseLine_PT.Colour,FALSE)
-                                                                                                         // ... BEDAV MTH 30.06.15
+                                                            Vendor_LT."Purchase only allowed Variants")
                         then
                             ItemVariant_LT.Code := CreateVariantsAndMore_LC.CreateNewVariant(PurchaseLine_PT."No.", PurchaseLine_PT.Colour, PurchaseLine_PT."Size Run", PurchaseLine_PT.Size);
                     end else
@@ -1171,6 +1163,7 @@ codeunit 5079403 "Purchase Line Functions"
     procedure GetVariant_FN(var OrderLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
         Variant_LT: Record "Item Variant";
+        Vendor_LT: Record Vendor;
         FashionCreateNewVariants_LC: Codeunit "Create Variants and more";
         PurchaseLineFunctions_LC: Codeunit "Purchase Line Functions";
     begin
@@ -1192,12 +1185,11 @@ codeunit 5079403 "Purchase Line Functions"
                         Variant_LT.SetRange(Size, OrderLine_PT.Size);
                         if Variant_LT.FindFirst() then
                             OrderLine_PT."Variant Code" := Variant_LT.Code
-                        else
-                            // beterna CLI 08.08.19...
-                            // if not MatrixStopedCreateVariants_G THEN
-                            //if not PurchHeader."Stop Create Variants" then
-                            // ...beterna CLI 08.08.19
-                            OrderLine_PT."Variant Code" := FashionCreateNewVariants_LC.CreateNewVariant(OrderLine_PT."No.", OrderLine_PT.Colour, OrderLine_PT."Size Run", OrderLine_PT.Size);
+                        else begin
+                            Vendor_LT.GET(OrderLine_PT."Buy-from Vendor No.");
+                            if not Vendor_LT."Purchase only allowed Variants" then
+                                OrderLine_PT."Variant Code" := FashionCreateNewVariants_LC.CreateNewVariant(OrderLine_PT."No.", OrderLine_PT.Colour, OrderLine_PT."Size Run", OrderLine_PT.Size);
+                        end;
                     end;
 
                 case CurrFieldNo_P of

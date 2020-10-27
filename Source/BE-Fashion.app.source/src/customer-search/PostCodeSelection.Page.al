@@ -1,4 +1,4 @@
-page 5407700 "Post Code Selection"
+page 5079301 "Post Code Selection"
 {
     // BEDAV CLI 17.12.15 Fkt. GetSelectionFilterPostCode_FN, GetSelectionFilterCity_FN eingefügt
     // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilterPostCode_FN" und"GetSelectionFilterCity_FN" geändert (COD46 -> COD5079425)

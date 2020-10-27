@@ -12,7 +12,7 @@ codeunit 5079470 "OUT INVRPT Mgt."
     end;
 
     var
-        OUTINVRPTHeaderTemp_GT: Record "OUT INVRPT Header" temporary;
+        TempOUTINVRPTHeaderTemp_GTT: Record "OUT INVRPT Header" temporary;
         HideDialog_G: Boolean;
 
     [Scope('OnPrem')]
@@ -23,7 +23,7 @@ codeunit 5079470 "OUT INVRPT Mgt."
         OUTINVRPTHeader_LT: Record "OUT INVRPT Header";
         OUTINVRPTHeader2_LT: Record "OUT INVRPT Header";
         EDIEventJournal_LT: Record "EDI Event Journal";
-        GLN_LTT: Record GLN temporary;
+        TempGLN_LTT: Record GLN temporary;
         EDIExportHandler_LT: Record "EDI Export Handler";
         EDIExportEntry_LT: Record "EDI Export Entry";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
@@ -41,49 +41,49 @@ codeunit 5079470 "OUT INVRPT Mgt."
         FileCreated_L: Boolean;
         ExportingToFileTxt: Label 'Exporting to file';
     begin
-        if OUTINVRPTHeaderTemp_GT.IsEmpty() then
+        if TempOUTINVRPTHeaderTemp_GTT.IsEmpty() then
             exit;
 
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
         ConstSeparator_L := EDISetup_LT.Separator;
 
-        OUTINVRPTHeaderTemp_GT.Reset();
-        OUTINVRPTHeaderTemp_GT.SetCurrentKey("ID Receiver");
-        if OUTINVRPTHeaderTemp_GT.FindSet(true, false) then
+        TempOUTINVRPTHeaderTemp_GTT.Reset();
+        TempOUTINVRPTHeaderTemp_GTT.SetCurrentKey("ID Receiver");
+        if TempOUTINVRPTHeaderTemp_GTT.FindSet(true, false) then
             repeat
-                if (not GLN_LTT.Get(OUTINVRPTHeaderTemp_GT."ID Receiver")) or
+                if (not TempGLN_LTT.Get(TempOUTINVRPTHeaderTemp_GTT."ID Receiver")) or
                    (not SummarizedExport_P)
                 then begin
                     EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVRPT", FileCreated_L);
 
-                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, OUTINVRPTHeaderTemp_GT."Message Name", OUTINVRPTHeaderTemp_GT."ID Receiver", OUTINVRPTHeaderTemp_GT."No.",
+                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTINVRPTHeaderTemp_GTT."Message Name", TempOUTINVRPTHeaderTemp_GTT."ID Receiver", TempOUTINVRPTHeaderTemp_GTT."No.",
                                                      EDIEventJournal_LT."Document Type"::"OUT INVRPT", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
                     then
                         exit;
 
                     // Datei Kopfsatz
-                    RecRef_LTR.GetTable(OUTINVRPTHeaderTemp_GT);
-                    LastFieldNo_L := OUTINVRPTHeaderTemp_GT.FieldNo("ID Sender");
-                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVRPTHeaderTemp_GT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
+                    RecRef_LTR.GetTable(TempOUTINVRPTHeaderTemp_GTT);
+                    LastFieldNo_L := TempOUTINVRPTHeaderTemp_GTT.FieldNo("ID Sender");
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVRPTHeaderTemp_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
                         File_L.Write(Line_L);
 
                     if SummarizedExport_P then begin      //beterna DAN 18.09.17
-                        GLN_LTT.Init();
-                        GLN_LTT.GLN := OUTINVRPTHeaderTemp_GT."ID Receiver";
-                        GLN_LTT.Insert();
+                        TempGLN_LTT.Init();
+                        TempGLN_LTT.GLN := TempOUTINVRPTHeaderTemp_GTT."ID Receiver";
+                        TempGLN_LTT.Insert();
                     end;                                  //beterna DAN 18.09.17
                 end;
 
                 // Kopfsatz des Beleges
-                RecRef_LTR.GetTable(OUTINVRPTHeaderTemp_GT);
-                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVRPTHeaderTemp_GT);
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVRPTHeaderTemp_GT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                RecRef_LTR.GetTable(TempOUTINVRPTHeaderTemp_GTT);
+                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTINVRPTHeaderTemp_GTT);
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVRPTHeaderTemp_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
                     File_L.Write(Line_L);
 
                 // Positionsdaten
                 OUTINVRPTLine_LT.Reset();
-                OUTINVRPTLine_LT.SetRange("Document No.", OUTINVRPTHeaderTemp_GT."No.");
+                OUTINVRPTLine_LT.SetRange("Document No.", TempOUTINVRPTHeaderTemp_GTT."No.");
                 if OUTINVRPTLine_LT.FindSet() then begin
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVRPTLine_LT);
                     if not HideDialog_G then
@@ -99,7 +99,7 @@ codeunit 5079470 "OUT INVRPT Mgt."
                         DialogMgt_LC.CloseDialog();
                 end;
 
-                OUTINVRPTHeader_LT.Get(OUTINVRPTHeaderTemp_GT."No.");
+                OUTINVRPTHeader_LT.Get(TempOUTINVRPTHeaderTemp_GTT."No.");
                 OUTINVRPTHeader_LT."File created" := true;
                 OUTINVRPTHeader_LT."File Creation Date" := FileDate_L;
                 OUTINVRPTHeader_LT."File Creation Time" := FileTime_L;
@@ -108,7 +108,7 @@ codeunit 5079470 "OUT INVRPT Mgt."
                 OUTINVRPTHeader_LT.Modify();
 
                 EDIExportEntry_LT.Reset();
-                EDIExportEntry_LT.SetRange("OUT Document No.", OUTINVRPTHeaderTemp_GT."No.");
+                EDIExportEntry_LT.SetRange("OUT Document No.", TempOUTINVRPTHeaderTemp_GTT."No.");
                 if not EDIExportEntry_LT.IsEmpty() then
                     EDIExportEntry_LT.ModifyAll("OUT Document Exported", true);
 
@@ -119,7 +119,7 @@ codeunit 5079470 "OUT INVRPT Mgt."
                 if OUTINVRPTHeader2_LT.IsEmpty() then
                     EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
-            until OUTINVRPTHeaderTemp_GT.Next() = 0;
+            until TempOUTINVRPTHeaderTemp_GTT.Next() = 0;
 
         EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVRPT", FileCreated_L);
     end;
@@ -138,9 +138,9 @@ codeunit 5079470 "OUT INVRPT Mgt."
         EDIExportHandler_LT.Get(OUTINVRPTHeader_LT."Export Entry No.");
         EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Export);
 
-        OUTINVRPTHeaderTemp_GT.Init();
-        OUTINVRPTHeaderTemp_GT.TransferFields(OUTINVRPTHeader_LT);
-        OUTINVRPTHeaderTemp_GT.Insert();
+        TempOUTINVRPTHeaderTemp_GTT.Init();
+        TempOUTINVRPTHeaderTemp_GTT.TransferFields(OUTINVRPTHeader_LT);
+        TempOUTINVRPTHeaderTemp_GTT.Insert();
     end;
 
     [Scope('OnPrem')]

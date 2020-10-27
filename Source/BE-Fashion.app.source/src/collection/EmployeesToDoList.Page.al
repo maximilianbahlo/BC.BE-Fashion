@@ -579,6 +579,7 @@ page 5079439 "Employees To Do List"
                 Tooltip = 'Next Set';
                 Image = NextSet;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

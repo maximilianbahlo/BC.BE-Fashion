@@ -128,6 +128,7 @@ page 5079270 "Redistribution Document"
                     Tooltip = 'All Redistributions';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -144,6 +145,7 @@ page 5079270 "Redistribution Document"
                     ApplicationArea = All;
                     Caption = '&Ranking';
                     Tooltip = 'Ranking';
+                    Image = BOMLevel;
 
                     trigger OnAction()
                     begin
@@ -155,6 +157,7 @@ page 5079270 "Redistribution Document"
                     ApplicationArea = All;
                     Caption = '&Variants';
                     Tooltip = '&Variants';
+                    Image = ItemVariant;
 
                     trigger OnAction()
                     begin
@@ -176,6 +179,7 @@ page 5079270 "Redistribution Document"
                     Ellipsis = true;
                     Image = CreateDocument;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 
@@ -198,6 +202,7 @@ page 5079270 "Redistribution Document"
                     Ellipsis = true;
                     Image = PrintDocument;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
                     RunObject = Report "Redistribution Document";

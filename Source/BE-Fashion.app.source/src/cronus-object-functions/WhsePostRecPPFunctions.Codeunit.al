@@ -1,18 +1,24 @@
+/// <summary>
+/// 
+/// Modules: [scancheck] [intercompany]
+/// </summary>
 codeunit 5138668 "Whse.-Post Rec. PP Functions"
 {
-    // beterna SKe 21.05.2019 - erstellt.
-
-
     trigger OnRun()
     begin
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Ersetzt COD5766 Whse.-Post Receipt + Pr. Pos.
+    /// </summary>
+    /// <param name="WarehouseReceiptLine_PT"></param>
+    /// <param name="IsPosted_P"></param>
     procedure WhsePostReceiptPrPos_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var IsPosted_P: Boolean)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         PostedWhseRcptHeader_LT: Record "Posted Whse. Receipt Header";
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
+        ScanCheckMgt_LC: Codeunit "Scan Check Mgt.";
         Selection_L: Integer;
         Ship_L: Boolean;
         CreateInvoice_L: Boolean;
@@ -20,12 +26,14 @@ codeunit 5138668 "Whse.-Post Rec. PP Functions"
         PostAndPrintReceiptQst: Label 'Do you want to post and print the receipt?';
         NoOfPostedWhseReceiptsPrintedTxt: Label 'Number of posted whse. receipts printed: 1.';
     begin
-        // beterna SKe 21.05.2019
-        // Ersetzt COD5766 Whse.-Post Receipt + Pr. Pos.
         IsPosted_P := true;
 
         if WarehouseReceiptLine_PT.Find() then begin
             WarehouseReceiptHeader_LT.Get(WarehouseReceiptLine_PT."No.");
+
+            // [scancheck] Check if scan header exists                
+            ScanCheckMgt_LC.ExistsScanDocumentPostAbout(WarehouseReceiptHeader_LT."No.", true);
+
             if (WarehouseReceiptHeader_LT."Source Type" <> Database::"Advice Line") and
                (WarehouseReceiptHeader_LT."Source Type" <> Database::"Transfer Line")
             then
@@ -41,7 +49,8 @@ codeunit 5138668 "Whse.-Post Rec. PP Functions"
             Ship_L := Selection_L in [1, 2];
             CreateInvoice_L := Selection_L in [2];
         end;
-        //Fashion IC
+
+        // [intercompany]
         WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
         WhsePostReceiptFN_LC.Run(WarehouseReceiptLine_PT);
         WhsePostReceiptFN_LC.GetResultMessage();

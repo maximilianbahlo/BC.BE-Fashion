@@ -303,6 +303,42 @@ table 5407654 "Logistic Correction Line"
                 TestField("Unit of Measure Code", Item_LT."Base Unit of Measure");
             end;
         }
+        #region [pmde]
+        field(26; "Zone Code"; Code[10])
+        {
+            Caption = 'Zone Code';
+            DataClassification = ToBeClassified;
+            Description = 'beterna THK 06.05.2020';
+            TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
+
+            trigger OnValidate()
+            begin
+                // beterna THK 06.05.20
+                if "Zone Code" <> xRec."Zone Code" then
+                    "Bin Code" := '';
+            end;
+        }
+        field(27; "Bin Code"; Code[20])
+        {
+            Caption = 'Bin Code';
+            DataClassification = ToBeClassified;
+            Description = 'beterna THK 06.05.2020';
+            TableRelation = IF ("Zone Code" = FILTER(<> '')) Bin.Code WHERE("Location Code" = FIELD("Location Code"),
+                                                                          "Zone Code" = FIELD("Zone Code"))
+            ELSE
+            IF ("Zone Code" = FILTER('')) Bin.Code WHERE("Location Code" = FIELD("Location Code"));
+
+            trigger OnValidate()
+            var
+                Bin_LT: Record Bin;
+            begin
+                // beterna THK 06.05.20
+                if "Bin Code" <> xRec."Bin Code" then
+                    if Bin_LT.Get("Location Code", "Bin Code") then
+                        "Zone Code" := Bin_LT."Zone Code";
+            end;
+        }
+        #endregion [pmde]
         field(100; "Source Type"; Integer)
         {
             DataClassification = CustomerContent;

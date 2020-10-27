@@ -155,6 +155,7 @@ page 5079293 "Distribution Order"
                     Tooltip = '&Order';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()
@@ -189,6 +190,7 @@ page 5079293 "Distribution Order"
                     Tooltip = 'Init Distribution';
                     Image = "Action";
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

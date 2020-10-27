@@ -149,7 +149,7 @@ codeunit 5138653 "Customer Block Reason Mgt."
     local procedure UpdateCustomerBlocks(var Customer_PT: Record Customer)
     var
         SalesHeader_LT: Record "Sales Header";
-        SalesHeaderToModify_LTT: Record "Sales Header" temporary;
+        TempSalesHeaderToModify_LTT: Record "Sales Header" temporary;
         UpdateCustomerBlockReasonQst: Label 'Do you want to update the customer block reason for existing orders?';
     begin
         if not Confirm(UpdateCustomerBlockReasonQst) then
@@ -160,11 +160,11 @@ codeunit 5138653 "Customer Block Reason Mgt."
         SalesHeader_LT.SetRange("Sell-to Customer No.", Customer_PT."No.");
         if SalesHeader_LT.FindSet(true, false) then
             repeat
-                if not SalesHeaderToModify_LTT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.") then begin
-                    SalesHeaderToModify_LTT.Init();
-                    SalesHeaderToModify_LTT."Document Type" := SalesHeader_LT."Document Type";
-                    SalesHeaderToModify_LTT."No." := SalesHeader_LT."No.";
-                    SalesHeaderToModify_LTT.Insert();
+                if not TempSalesHeaderToModify_LTT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.") then begin
+                    TempSalesHeaderToModify_LTT.Init();
+                    TempSalesHeaderToModify_LTT."Document Type" := SalesHeader_LT."Document Type";
+                    TempSalesHeaderToModify_LTT."No." := SalesHeader_LT."No.";
+                    TempSalesHeaderToModify_LTT.Insert();
                 end;
             until SalesHeader_LT.Next() = 0;
 
@@ -173,22 +173,22 @@ codeunit 5138653 "Customer Block Reason Mgt."
         SalesHeader_LT.SetRange("Bill-to Customer No.", Customer_PT."No.");
         if SalesHeader_LT.FindSet(true, false) then
             repeat
-                if not SalesHeaderToModify_LTT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.") then begin
-                    SalesHeaderToModify_LTT.Init();
-                    SalesHeaderToModify_LTT."Document Type" := SalesHeader_LT."Document Type";
-                    SalesHeaderToModify_LTT."No." := SalesHeader_LT."No.";
-                    SalesHeaderToModify_LTT.Insert();
+                if not TempSalesHeaderToModify_LTT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.") then begin
+                    TempSalesHeaderToModify_LTT.Init();
+                    TempSalesHeaderToModify_LTT."Document Type" := SalesHeader_LT."Document Type";
+                    TempSalesHeaderToModify_LTT."No." := SalesHeader_LT."No.";
+                    TempSalesHeaderToModify_LTT.Insert();
                 end;
             until SalesHeader_LT.Next() = 0;
 
-        SalesHeaderToModify_LTT.Reset();
-        if SalesHeaderToModify_LTT.Find('-') then
+        TempSalesHeaderToModify_LTT.Reset();
+        if TempSalesHeaderToModify_LTT.Find('-') then
             repeat
                 SalesHeader_LT.LockTable();
-                SalesHeader_LT.Get(SalesHeaderToModify_LTT."Document Type", SalesHeaderToModify_LTT."No.");
+                SalesHeader_LT.Get(TempSalesHeaderToModify_LTT."Document Type", TempSalesHeaderToModify_LTT."No.");
                 SalesHeader_LT.Validate("Customer Block Reason Code", Customer_PT."Customer Block Reason Code"); //For Changelog
                 SalesHeader_LT.Modify();
-            until SalesHeaderToModify_LTT.Next() = 0;
+            until TempSalesHeaderToModify_LTT.Next() = 0;
     end;
 
     local procedure CheckCustomerBlockOnSalesHeader(var SalesHeader_PT: Record "Sales Header"; Event_P: Option " ",OnRelease,OnPosting)

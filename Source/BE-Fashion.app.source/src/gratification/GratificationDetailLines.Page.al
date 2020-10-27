@@ -70,6 +70,7 @@ page 5079249 "Gratification Detail Lines"
                     Tooltip = 'Item Ledger Entry';
                     Image = ItemLedger;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Item Ledger Entries";

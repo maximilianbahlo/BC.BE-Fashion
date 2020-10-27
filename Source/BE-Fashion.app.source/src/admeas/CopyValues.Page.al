@@ -21,14 +21,14 @@ page 5138704 "Copy Values"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        TemplateColumnLine_LT: Record "Admeas. Column Template Line";
+                        AdmeasColumnTemplateLine_LT: Record "Admeas. Column Template Line";
                     begin
-                        TemplateColumnLine_LT.Reset();
-                        TemplateColumnLine_LT.FilterGroup(2);
-                        TemplateColumnLine_LT.SetRange("Admeas. Template Column Header", TemplateColumnHeader_G);
-                        TemplateColumnLine_LT.FilterGroup(0);
-                        if Page.RunModal(0, TemplateColumnLine_LT) = Action::LookupOK then
-                            FromColumn := TemplateColumnLine_LT.Caption
+                        AdmeasColumnTemplateLine_LT.Reset();
+                        AdmeasColumnTemplateLine_LT.FilterGroup(2);
+                        AdmeasColumnTemplateLine_LT.SetRange("Admeas. Template Column Header", TemplateColumnHeader_G);
+                        AdmeasColumnTemplateLine_LT.FilterGroup(0);
+                        if Page.RunModal(0, AdmeasColumnTemplateLine_LT) = Action::LookupOK then
+                            FromColumn := AdmeasColumnTemplateLine_LT.Caption
                         else
                             FromColumn := '';
                     end;
@@ -41,14 +41,14 @@ page 5138704 "Copy Values"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        TemplateColumnLine_LT: Record "Admeas. Column Template Line";
+                        AdmeasColumnTemplateLine_LT: Record "Admeas. Column Template Line";
                     begin
-                        TemplateColumnLine_LT.Reset();
-                        TemplateColumnLine_LT.FilterGroup(2);
-                        TemplateColumnLine_LT.SetRange("Admeas. Template Column Header", TemplateColumnHeader_G);
-                        TemplateColumnLine_LT.FilterGroup(0);
-                        if Page.RunModal(0, TemplateColumnLine_LT) = Action::LookupOK then
-                            ToColumn := TemplateColumnLine_LT.Caption
+                        AdmeasColumnTemplateLine_LT.Reset();
+                        AdmeasColumnTemplateLine_LT.FilterGroup(2);
+                        AdmeasColumnTemplateLine_LT.SetRange("Admeas. Template Column Header", TemplateColumnHeader_G);
+                        AdmeasColumnTemplateLine_LT.FilterGroup(0);
+                        if Page.RunModal(0, AdmeasColumnTemplateLine_LT) = Action::LookupOK then
+                            ToColumn := AdmeasColumnTemplateLine_LT.Caption
                         else
                             ToColumn := '';
                     end;

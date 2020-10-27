@@ -296,6 +296,7 @@ page 5407856 "Freight Document Archive"
                     Tooltip = 'Print Load List';
                     Image = PrintDocument;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = "Report";
 
                     trigger OnAction()
@@ -321,6 +322,7 @@ page 5407856 "Freight Document Archive"
                     Tooltip = 'Post';
                     Image = PostDocument;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     ShortCutKey = 'F9';
 

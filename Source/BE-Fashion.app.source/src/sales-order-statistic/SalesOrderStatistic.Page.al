@@ -352,6 +352,7 @@ page 5232541 "Sales Order Statistic"
                     Tooltip = 'Show Order';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'Shift+F7';

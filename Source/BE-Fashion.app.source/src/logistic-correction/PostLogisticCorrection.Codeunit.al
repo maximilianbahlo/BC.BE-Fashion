@@ -156,20 +156,20 @@ codeunit 5407654 "Post Logistic Correction"
     local procedure CallAdjustment(LogisticCorrectionHeader_PT: Record "Logistic Correction Header")
     var
         LogisticCorrectionLine_LT: Record "Logistic Correction Line";
-        Item_LTT: Record Item temporary;
+        TempItem_LTT: Record Item temporary;
         AdjustCostItemEntries_LR: Report "Adjust Cost - Item Entries";
     begin
         LogisticCorrectionLine_LT.Reset();
         LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
         if LogisticCorrectionLine_LT.FindSet() then
             repeat
-                if not Item_LTT.Get(LogisticCorrectionLine_LT."Item No.") then begin
-                    Item_LTT.Init();
-                    Item_LTT."No." := LogisticCorrectionLine_LT."Item No.";
-                    Item_LTT.Insert();
+                if not TempItem_LTT.Get(LogisticCorrectionLine_LT."Item No.") then begin
+                    TempItem_LTT.Init();
+                    TempItem_LTT."No." := LogisticCorrectionLine_LT."Item No.";
+                    TempItem_LTT.Insert();
 
                     Clear(AdjustCostItemEntries_LR);
-                    AdjustCostItemEntries_LR.InitializeRequest(Item_LTT."No.", '');
+                    AdjustCostItemEntries_LR.InitializeRequest(TempItem_LTT."No.", '');
                     AdjustCostItemEntries_LR.UseRequestPage(false);
                     AdjustCostItemEntries_LR.RunModal();
 

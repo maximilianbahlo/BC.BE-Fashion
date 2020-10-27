@@ -6,7 +6,7 @@ codeunit 5232538 "Scheduler Error Mgt."
         NotificationTemplateHeader_LT: Record "Notification Template Header";
         JobQueueLogEntry_LT: Record "Job Queue Log Entry";
         JobQueueLogEntryMod_LT: Record "Job Queue Log Entry";
-        CommentLine_LTT: Record "Comment Line" temporary;
+        TempCommentLine_LTT: Record "Comment Line" temporary;
         RecRef_L: RecordRef;
     begin
         // Nicht gesendete Fehler versenden........................................................................
@@ -18,7 +18,7 @@ codeunit 5232538 "Scheduler Error Mgt."
             repeat
                 Clear(RecRef_L);
                 RecRef_L.GetTable(JobQueueLogEntry_LT);
-                NotificationTemplateHeader_LT.SendNOT(JobQueueLogEntry_LT."Error Notification", RecRef_L, CommentLine_LTT);
+                NotificationTemplateHeader_LT.SendNOT(JobQueueLogEntry_LT."Error Notification", RecRef_L, TempCommentLine_LTT);
                 JobQueueLogEntryMod_LT := JobQueueLogEntry_LT;
                 JobQueueLogEntryMod_LT."Error Notification sent" := true;
                 JobQueueLogEntryMod_LT.Modify();
@@ -33,7 +33,7 @@ codeunit 5232538 "Scheduler Error Mgt."
             repeat
                 Clear(RecRef_L);
                 RecRef_L.GetTable(JobQueueLogEntry_LT);
-                NotificationTemplateHeader_LT.SendNOT(JobQueueLogEntry_LT."Success Notification", RecRef_L, CommentLine_LTT);
+                NotificationTemplateHeader_LT.SendNOT(JobQueueLogEntry_LT."Success Notification", RecRef_L, TempCommentLine_LTT);
                 JobQueueLogEntryMod_LT := JobQueueLogEntry_LT;
                 JobQueueLogEntryMod_LT."Success Notification sent" := true;
                 JobQueueLogEntryMod_LT.Modify();

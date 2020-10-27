@@ -51,8 +51,8 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
     var
         SalSetup_LT: Record "Ship. Ag. Label Setup";
         EDIEventJournal_LT: Record "EDI Event Journal";
-        XmlBuffer_LTT: Record "Ship. Ag. Label XML Buffer" temporary;
-        HeaderValue_LTT: Record "Name/Value Buffer" temporary;
+        TempXmlBuffer_LTT: Record "Ship. Ag. Label XML Buffer" temporary;
+        TempHeaderValue_LTT: Record "Name/Value Buffer" temporary;
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         RequestText_L: BigText;
         ResponseText_L: BigText;
@@ -74,16 +74,16 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
                 if SalSetup_LT."DHL Test Mode Intras." and (SalSetup_LT."Mail for Test Mode" <> '') then
                     TempSalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
 
-                BuildRequestBuffer(SalSetup_LT, MsgType_P, XmlBuffer_LTT);
+                BuildRequestBuffer(SalSetup_LT, MsgType_P, TempXmlBuffer_LTT);
 
-                RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+                RequestFileName_L := SalMgt_LC.SaveRequestToFile(TempXmlBuffer_LTT,
                                                                  SalSetup_LT,
                                                                  'REQUEST_' + MsgType_P,
                                                                  RequestText_L,
                                                                  GetFileExt(SalSetup_LT),
                                                                  TempSalHeader_GTT."Interface Type");
 
-                SalMgt_LC.SetRequestHeaderValue(HeaderValue_LTT, 'Accept-Encoding', 'gzip,deflate');
+                SalMgt_LC.SetRequestHeaderValue(TempHeaderValue_LTT, 'Accept-Encoding', 'gzip,deflate');
                 if SalMgt_LC.SendHttpRequestDotNet_DHL_Intra(URL_L,
                                                        RequestText_L,
                                                        ResponseText_L,
@@ -91,7 +91,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
                                                        SalSetup_LT."DHL Application Token Intras.",
                                                        true,                  // Basic Auth.
                                                        HttpMethod_L::POST,
-                                                       HeaderValue_LTT,
+                                                       TempHeaderValue_LTT,
                                                        'application/soap+xml;charset=UTF-8;action="urn:' + MsgType_P + '"',
                                                        false,                 // Show Error
                                                        false) then begin      // Convert CodePage
@@ -588,7 +588,7 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
 
     local procedure GetRespValues_CreateShipmentDD(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; SalSetup_PT: Record "Ship. Ag. Label Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text): Boolean
     var
-        SalLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         DotNet_XmlNode_LC: Codeunit DotNet_XmlNode_FN;
         DotNet_XmlNodeList_LC: Codeunit DotNet_XmlNodeList_FN;
@@ -615,10 +615,10 @@ codeunit 5232716 "Ship. Ag. Label DHL Intraship"
                     DotNet_XmlNodeList_LC.Item(Loop_L - 1, DotNet_XmlNode_LC);
                     Loop2_L += 1;
                     if Loop2_L > 1 then begin
-                        SalLine_LTT.Copy(TempSalLine_GTT, true);
-                        SalLine_LTT.Next(Loop2_L - 1);
-                        SalLine_LTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
-                        SalLine_LTT.Modify();
+                        TempSalLine_LTT.Copy(TempSalLine_GTT, true);
+                        TempSalLine_LTT.Next(Loop2_L - 1);
+                        TempSalLine_LTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
+                        TempSalLine_LTT.Modify();
                     end else
                         TempSalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
                 end;

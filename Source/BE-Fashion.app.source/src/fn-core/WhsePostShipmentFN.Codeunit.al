@@ -1027,7 +1027,7 @@ codeunit 5138662 "Whse.-Post Shipment FN"
     procedure CreateInvoiceFromPstdWhseSh_FN(PostedWhseShpmtHeader_PT: Record "Posted Whse. Shipment Header")
     var
         SalesHeader_LT: Record "Sales Header";
-        SalesHeaderCreated_LTT: Record "Sales Header" temporary;
+        TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         SalesShpmtLine_LT: Record "Sales Shipment Line";
         SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
@@ -1039,8 +1039,8 @@ codeunit 5138662 "Whse.-Post Shipment FN"
         // Umstellung Funktion zum Erstellen der VK-Rechnungen, damit dies mit C64 bei Sammelrechnung einheitlich ist
         Clear(GetPostedSourceDocument_LQ);
         GetPostedSourceDocument_LQ.SetRange(NoFilter, PostedWhseShpmtHeader_PT."No.");
-        GetPostedSourceDocument_LQ.SetRange(Destination_TypeFilter, GetPostedSourceDocument_LQ.Destination_TypeFilter::Customer);
-        GetPostedSourceDocument_LQ.SetRange(Posted_Source_DocumentFilter, GetPostedSourceDocument_LQ.Posted_Source_DocumentFilter::"Posted Shipment");
+        GetPostedSourceDocument_LQ.SetRange(Destination_TypeFilter, Enum::"Warehouse Destination Type"::Customer);
+        GetPostedSourceDocument_LQ.SetRange(Posted_Source_DocumentFilter, Enum::"Warehouse Shipment Posted Source Document"::"Posted Shipment");
         if GetPostedSourceDocument_LQ.Open() then
             while GetPostedSourceDocument_LQ.Read() do begin
                 SalesShipmentHeader_LT.Get(GetPostedSourceDocument_LQ.Posted_Source_No);
@@ -1048,7 +1048,7 @@ codeunit 5138662 "Whse.-Post Shipment FN"
                 if not SalesGetShipmentFunctions_LC.CheckSalesHeaderInFieldsWithSalesShpHeader_FN(0,
                                                                                       SalesHeader_LT,  //wird für Typ 0 nicht verwendet
                                                                                       SalesShipmentHeader_LT,
-                                                                                      SalesHeaderCreated_LTT)
+                                                                                      TempSalesHeaderCreated_LTT)
                 then begin
                     Clear(SalesHeader_LT);
                     SalesHeader_LT.Init();
@@ -1066,11 +1066,11 @@ codeunit 5138662 "Whse.-Post Shipment FN"
                     SalesGetShipmentFunctions_LC.FillSalesHeaderInvFieldsFromSaleShpHeader_FN(SalesHeader_LT, SalesShipmentHeader_LT);
 
                     HeaderInserted_L := true;
-                    SalesHeaderCreated_LTT.Init();
-                    SalesHeaderCreated_LTT.TransferFields(SalesHeader_LT);
-                    SalesHeaderCreated_LTT.Insert();
+                    TempSalesHeaderCreated_LTT.Init();
+                    TempSalesHeaderCreated_LTT.TransferFields(SalesHeader_LT);
+                    TempSalesHeaderCreated_LTT.Insert();
                 end else
-                    SalesHeader_LT.Get(SalesHeaderCreated_LTT."Document Type", SalesHeaderCreated_LTT."No.");
+                    SalesHeader_LT.Get(TempSalesHeaderCreated_LTT."Document Type", TempSalesHeaderCreated_LTT."No.");
 
                 SalesShpmtLine_LT.Reset();
                 SalesShpmtLine_LT.SetRange("Document No.", SalesShipmentHeader_LT."No.");
@@ -1090,7 +1090,7 @@ codeunit 5138662 "Whse.-Post Shipment FN"
             end;
 
         if HeaderInserted_L then
-            SetPostSalesInvoice_FN(SalesHeaderCreated_LTT, TempSalesInvoicesToPost_GTT);
+            SetPostSalesInvoice_FN(TempSalesHeaderCreated_LTT, TempSalesInvoicesToPost_GTT);
     end;
 
     local procedure SetPostSalesInvoice_FN(var SalesHeaderCreated_PTT: Record "Sales Header" temporary; var SalesInvoicesToPost_PTT: Record "Sales Header" temporary)
@@ -1149,19 +1149,19 @@ codeunit 5138662 "Whse.-Post Shipment FN"
 
     local procedure RegisterWhseJnlLines_FN()
     var
-        WarehouseJournalLine_LTT: Record "Warehouse Journal Line" temporary;
+        TempWarehouseJournalLine_LTT: Record "Warehouse Journal Line" temporary;
         WarehouseJournalLineBuffer_LC: Codeunit "Warehouse Journal Line Buffer";
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
     begin
         // beterna SKe 13.06.2019
         // Nachgelagerte Lagerplatzpostenbuchung: Whse Jnl Line registrieren
-        WarehouseJournalLineBuffer_LC.GetWhseJnlLinesFromBuffer_FN(WarehouseJournalLine_LTT);
-        WarehouseJournalLine_LTT.Reset();
-        if WarehouseJournalLine_LTT.FindSet() then begin
+        WarehouseJournalLineBuffer_LC.GetWhseJnlLinesFromBuffer_FN(TempWarehouseJournalLine_LTT);
+        TempWarehouseJournalLine_LTT.Reset();
+        if TempWarehouseJournalLine_LTT.FindSet() then begin
             repeat
                 Clear(WhseJnlRegisterLine_LC);
-                WhseJnlRegisterLine_LC.RegisterWhseJnlLine(WarehouseJournalLine_LTT);
-            until WarehouseJournalLine_LTT.Next() = 0;
+                WhseJnlRegisterLine_LC.RegisterWhseJnlLine(TempWarehouseJournalLine_LTT);
+            until TempWarehouseJournalLine_LTT.Next() = 0;
             WarehouseJournalLineBuffer_LC.ClearBuffer();
         end;
     end;

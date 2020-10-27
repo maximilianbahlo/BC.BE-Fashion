@@ -63,6 +63,7 @@ pageextension 5407745 "Posted Purch. Rcpt. Subf. Ext" extends "Posted Purchase R
             action("Unposted Invoice Lines")
             {
                 ApplicationArea = All;
+                Image = PurchaseInvoice;
                 Caption = 'Unposted Invoice Lines';
                 Tooltip = 'Show Unposted Invoice Lines';
 

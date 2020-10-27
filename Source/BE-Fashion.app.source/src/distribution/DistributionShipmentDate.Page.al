@@ -124,6 +124,7 @@ page 5079295 "Distribution Shipment Date"
                 Tooltip = '&Input Quantities';
                 Image = EditLines;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

@@ -2034,7 +2034,7 @@ codeunit 5079459 "EDI Mgt."
     [Scope('OnPrem')]
     procedure StartImportEdiFiles(FilterText_P: Text)
     var
-        EDIFileBrowser_LTT: Record "EDI File Browser" temporary;
+        TempEDIFileBrowser_LTT: Record "EDI File Browser" temporary;
         EDIMgt_LC: Codeunit "EDI Mgt.";
     begin
         //Importiert EDI Nachrichten auf Basis des EDI File Browsers...
@@ -2043,12 +2043,12 @@ codeunit 5079459 "EDI Mgt."
 
         Clear(EDIMgt_LC);
 
-        EDIFileBrowser_LTT.Reset();
-        EDIFileBrowser_LTT.DeleteAll();
+        TempEDIFileBrowser_LTT.Reset();
+        TempEDIFileBrowser_LTT.DeleteAll();
 
-        EDIMgt_LC.UpdateFileBrowser(EDIFileBrowser_LTT);
-        EDIFileBrowser_LTT.SetFilter("Message Name", FilterText_P);
-        EDIMgt_LC.InitFileImportFromBrowser(EDIFileBrowser_LTT);
+        EDIMgt_LC.UpdateFileBrowser(TempEDIFileBrowser_LTT);
+        TempEDIFileBrowser_LTT.SetFilter("Message Name", FilterText_P);
+        EDIMgt_LC.InitFileImportFromBrowser(TempEDIFileBrowser_LTT);
     end;
 
     [Scope('OnPrem')]

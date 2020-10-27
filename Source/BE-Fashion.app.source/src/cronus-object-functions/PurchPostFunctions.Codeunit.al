@@ -176,7 +176,7 @@ codeunit 5079444 "Purch-Post Functions"
     var
         PurchInvHeader_LT: Record "Purch. Inv. Header";
         PurchInvLine_LT: Record "Purch. Inv. Line";
-        PurchRcptHeaderBuffer_LTT: Record "Purch. Rcpt. Header" temporary;
+        TempPurchRcptHeaderBuffer_LTT: Record "Purch. Rcpt. Header" temporary;
     begin
         // beterna SKe 07.05.2019
         // "Received Not Invoiced" auf Einkaufslieferung setzen
@@ -190,13 +190,13 @@ codeunit 5079444 "Purch-Post Functions"
         PurchInvLine_LT.SetFilter("Receipt No. (FN)", '<>%1', '');
         if PurchInvLine_LT.FindSet() then begin
             repeat
-                if not PurchRcptHeaderBuffer_LTT.Get(PurchInvLine_LT."Receipt No. (FN)") then begin
-                    PurchRcptHeaderBuffer_LTT.Init();
-                    PurchRcptHeaderBuffer_LTT."No." := PurchInvLine_LT."Receipt No. (FN)";
-                    PurchRcptHeaderBuffer_LTT.Insert();
+                if not TempPurchRcptHeaderBuffer_LTT.Get(PurchInvLine_LT."Receipt No. (FN)") then begin
+                    TempPurchRcptHeaderBuffer_LTT.Init();
+                    TempPurchRcptHeaderBuffer_LTT."No." := PurchInvLine_LT."Receipt No. (FN)";
+                    TempPurchRcptHeaderBuffer_LTT.Insert();
                 end;
             until PurchInvLine_LT.Next() = 0;
-            ModifyPurchRcptHeaders_FN(PurchRcptHeaderBuffer_LTT);
+            ModifyPurchRcptHeaders_FN(TempPurchRcptHeaderBuffer_LTT);
         end;
     end;
 

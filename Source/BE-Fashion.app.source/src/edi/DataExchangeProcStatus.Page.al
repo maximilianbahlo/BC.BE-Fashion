@@ -160,7 +160,8 @@ page 5232555 "Data Exchange Proc. Status"
                         field(Control1119402094; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies.';
+                            Tooltip = 'Specifies the number of elements to process.';
+                            Caption = 'Thereof to Process';
                             Visible = false;
                         }
                         field("EDI IN ORDERS To Process"; "EDI IN ORDERS To Process")

@@ -238,6 +238,7 @@ page 5079242 "Item Category Tree List"
                     Enabled = IsItemCatetory;
                     Image = ViewDescription;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "NOS Sales Entry to Replenish";
                 }

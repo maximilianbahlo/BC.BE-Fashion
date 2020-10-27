@@ -122,6 +122,7 @@ page 5407764 "Export Schedule List"
             {
                 ApplicationArea = All;
                 ToolTip = 'Process Line';
+                Image = CalculateLines;
 
                 trigger OnAction()
                 var

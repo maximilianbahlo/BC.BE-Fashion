@@ -87,8 +87,8 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
     var
         SalSetup_LT: Record "Ship. Ag. Label Setup";
         EDIEventJournal_LT: Record "EDI Event Journal";
-        XmlBuffer_LTT: Record "Ship. Ag. Label XML Buffer" temporary;
-        HeaderValue_LTT: Record "Name/Value Buffer" temporary;
+        TempXmlBuffer_LTT: Record "Ship. Ag. Label XML Buffer" temporary;
+        TempHeaderValue_LTT: Record "Name/Value Buffer" temporary;
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         RequestText_L: BigText;
         ResponseText_L: BigText;
@@ -121,9 +121,9 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
                 if SalSetup_LT."DHL Test Mode Express" and (SalSetup_LT."Mail for Test Mode" <> '') then
                     TempSalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
 
-                BuildRequestBuffer(SalSetup_LT, MsgType_P, XmlBuffer_LTT);
+                BuildRequestBuffer(SalSetup_LT, MsgType_P, TempXmlBuffer_LTT);
 
-                RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+                RequestFileName_L := SalMgt_LC.SaveRequestToFile(TempXmlBuffer_LTT,
                                                                  SalSetup_LT,
                                                                  'REQUEST_' + MsgType_P + Retoure_L,
                                                                  RequestText_L,
@@ -139,7 +139,7 @@ codeunit 5232722 "Ship. Ag. Label DHL Express"
                       SalSetup_LT."DHL Password Express",
                       true,                  // Basic Auth.
                       HttpMethod_L::POST,
-                      HeaderValue_LTT,
+                      TempHeaderValue_LTT,
                       'application/soap+xml;charset=UTF-8;action="urn:' + MsgType_P + '"',
                       false,                 // Show Error
                       false) then begin      // Convert CodePage

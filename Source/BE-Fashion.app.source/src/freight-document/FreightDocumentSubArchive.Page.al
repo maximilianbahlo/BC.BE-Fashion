@@ -103,6 +103,7 @@ page 5407857 "Freight Document Sub Archive"
                 Tooltip = 'Open Source Document';
                 Image = OpenWorksheet;
                 Promoted = true;
+                PromotedOnly = true;
 
                 trigger OnAction()
                 var

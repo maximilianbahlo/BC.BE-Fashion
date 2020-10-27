@@ -146,6 +146,7 @@ page 5232629 "Posted Advice Lines"
                     Tooltip = 'Posted Advice';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Posted Advice";

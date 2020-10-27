@@ -63,6 +63,7 @@ page 5407669 "Sanction Template Subform"
                 ApplicationArea = All;
                 Caption = 'Indent left';
                 Tooltip = 'Indent left';
+                Image = Indent;
                 Promoted = true;
                 PromotedCategory = Process;
 
@@ -76,7 +77,9 @@ page 5407669 "Sanction Template Subform"
                 ApplicationArea = All;
                 Caption = 'Indent right';
                 Tooltip = 'Indent right';
+                Image = Indent;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

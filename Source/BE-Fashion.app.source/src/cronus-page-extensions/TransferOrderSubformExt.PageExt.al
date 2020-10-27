@@ -138,6 +138,7 @@ pageextension 5079220 "Transfer Order Subform Ext" extends "Transfer Order Subfo
                 ApplicationArea = All;
                 Caption = 'Ident &Reservation Entries';
                 Tooltip = 'Ident &Reservation Entries';
+                Image = ItemReservation;
 
                 trigger OnAction()
                 var

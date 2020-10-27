@@ -55,6 +55,7 @@ page 5407574 "Webshop Colours"
                     Tooltip = 'Translations';
                     Image = Translations;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Table Translations";

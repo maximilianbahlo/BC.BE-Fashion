@@ -209,6 +209,7 @@ page 5138691 "Admeasurement Scale"
                     Tooltip = 'Create &New Version';
                     Image = NewDocument;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedIsBig = true;
 
                     trigger OnAction()
@@ -257,6 +258,7 @@ page 5138691 "Admeasurement Scale"
                 Tooltip = '&Print';
                 Image = Print;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

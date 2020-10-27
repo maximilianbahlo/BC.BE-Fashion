@@ -345,6 +345,7 @@ page 5079336 "Prod. BOM Colour Matrix"
                 Enabled = Prev_Enabled_G;
                 Image = PreviousRecord;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

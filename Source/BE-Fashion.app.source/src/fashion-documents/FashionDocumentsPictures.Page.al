@@ -115,6 +115,7 @@ page 5079201 "Fashion Documents Pictures"
                 Image = Edit;
                 Caption = 'Edit Fashion Documents';
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 ToolTip = 'Edit Fashion Documents for this item, e.g. set a new default picture.';
 

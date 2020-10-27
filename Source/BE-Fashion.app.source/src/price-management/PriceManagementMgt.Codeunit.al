@@ -70,7 +70,7 @@ codeunit 5079252 "Price Management Mgt."
     var
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
         Item_LT: Record Item;
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         Notification_L: Notification;
         HideDialog_L: Boolean;
@@ -111,7 +111,7 @@ codeunit 5079252 "Price Management Mgt."
         PriceMgtDetailLine_LT.Season := Item_LT.Season;
         PriceMgtDetailLine_LT."Vendor Item No." := Item_LT."Vendor Item No.";
 
-        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT,
+        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
                                               '',
                                               Item_LT."No.",
                                               ItemVariant_PT,
@@ -120,12 +120,12 @@ codeunit 5079252 "Price Management Mgt."
                                               PriceManagementLine_PT."Customer Price Group",
                                               WorkDate());
 
-        PriceMgtDetailLine_LT."Curr. Gross Sales Price (LCY)" := SalesLine_LTT."Unit Price";
+        PriceMgtDetailLine_LT."Curr. Gross Sales Price (LCY)" := TempSalesLine_LTT."Unit Price";
         PriceMgtDetailLine_LT."Label Price (LCY)" := PriceMgtDetailLine_LT."Curr. Gross Sales Price (LCY)";
         PriceMgtDetailLine_LT."Reduction Date" := PriceManagementLine_PT."Reduction Date";
 
         if PriceManagementLine_PT.Value = 0 then
-            PriceMgtDetailLine_LT.Value := SalesLine_LTT."Unit Price";
+            PriceMgtDetailLine_LT.Value := TempSalesLine_LTT."Unit Price";
 
         PriceMgtDetailLine_LT."Customer Price Group" := PriceManagementLine_PT."Customer Price Group";
         RecalcDetailLine(PriceMgtDetailLine_LT, PriceManagementLine_PT);
@@ -702,7 +702,7 @@ codeunit 5079252 "Price Management Mgt."
     var
         SalesPrice_LT: Record "Sales Price";
         ItemVariant_LT: Record "Item Variant";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
         VariantPriceExists_L: Boolean;
     begin
@@ -717,9 +717,9 @@ codeunit 5079252 "Price Management Mgt."
         VariantPriceExists_L := not SalesPrice_LT.IsEmpty();
 
 
-        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT, '', PriceManagementLine_PT."Item No.", ItemVariant_LT, '', '',
+        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', PriceManagementLine_PT."Item No.", ItemVariant_LT, '', '',
                                               PriceManagementLine_PT."Customer Price Group", WorkDate());
-        PriceManagementLine_PT."Curr. Gross Sales Price (LCY)" := Round(SalesLine_LTT."Unit Price");
+        PriceManagementLine_PT."Curr. Gross Sales Price (LCY)" := Round(TempSalesLine_LTT."Unit Price");
 
         exit(VariantPriceExists_L);
     end;
@@ -761,12 +761,12 @@ codeunit 5079252 "Price Management Mgt."
 
     procedure CreatePriceMatrixFromPriceLine(PriceMgtLine_PT: Record "Price Management Line")
     var
-        MatrixBuffer_LTT: Record "Matrix Buffer" temporary;
+        TempMatrixBuffer_LTT: Record "Matrix Buffer" temporary;
         PriceManagementMatrix_LP: Page "Price Management Matrix";
     begin
-        CalcPriceMatrix(PriceMgtLine_PT, MatrixBuffer_LTT);
+        CalcPriceMatrix(PriceMgtLine_PT, TempMatrixBuffer_LTT);
 
-        PriceManagementMatrix_LP.SetTableView(MatrixBuffer_LTT);
+        PriceManagementMatrix_LP.SetTableView(TempMatrixBuffer_LTT);
         PriceManagementMatrix_LP.Run();
     end;
 
@@ -774,8 +774,8 @@ codeunit 5079252 "Price Management Mgt."
     var
         PriceMgtDetailLine_LT: Record "Price Management Detail Line";
         Item_LT: Record Item;
-        ColoursAssigned_LTT: Record "Colours Assigned" temporary;
-        SizeRunsAssigned_LTT: Record "Size Runs Assigned" temporary;
+        TempColoursAssigned_LTT: Record "Colours Assigned" temporary;
+        TempSizeRunsAssigned_LTT: Record "Size Runs Assigned" temporary;
         ColoursAssigned_LT: Record "Colours Assigned";
         SizeRunsAssigned_LT: Record "Size Runs Assigned";
         EntryNo_L: Integer;
@@ -792,9 +792,9 @@ codeunit 5079252 "Price Management Mgt."
             repeat
                 PriceMgtDetailLine_LT.SetRange("Colour Code", ColoursAssigned_LT."Colour Code");
                 if not PriceMgtDetailLine_LT.IsEmpty() then begin
-                    ColoursAssigned_LTT.Init();
-                    ColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
-                    ColoursAssigned_LTT.Insert();
+                    TempColoursAssigned_LTT.Init();
+                    TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
+                    TempColoursAssigned_LTT.Insert();
                 end;
             until ColoursAssigned_LT.Next() = 0;
 
@@ -806,9 +806,9 @@ codeunit 5079252 "Price Management Mgt."
             repeat
                 PriceMgtDetailLine_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
                 if not PriceMgtDetailLine_LT.IsEmpty() then begin
-                    SizeRunsAssigned_LTT.Init();
-                    SizeRunsAssigned_LTT.TransferFields(SizeRunsAssigned_LT);
-                    SizeRunsAssigned_LTT.Insert();
+                    TempSizeRunsAssigned_LTT.Init();
+                    TempSizeRunsAssigned_LTT.TransferFields(SizeRunsAssigned_LT);
+                    TempSizeRunsAssigned_LTT.Insert();
                 end;
             until SizeRunsAssigned_LT.Next() = 0;
 
@@ -816,24 +816,24 @@ codeunit 5079252 "Price Management Mgt."
 
         EntryNo_L := 0;
 
-        ColoursAssigned_LTT.Reset();
-        if ColoursAssigned_LTT.FindSet() then
+        TempColoursAssigned_LTT.Reset();
+        if TempColoursAssigned_LTT.FindSet() then
             repeat
-                PriceMgtDetailLine_LT.SetRange("Colour Code", ColoursAssigned_LTT."Colour Code");
-                SizeRunsAssigned_LTT.Reset();
-                SizeRunsAssigned_LTT.SetCurrentKey("Item No.", "Size Run Group Sequence");
-                if SizeRunsAssigned_LTT.FindSet() then
+                PriceMgtDetailLine_LT.SetRange("Colour Code", TempColoursAssigned_LTT."Colour Code");
+                TempSizeRunsAssigned_LTT.Reset();
+                TempSizeRunsAssigned_LTT.SetCurrentKey("Item No.", "Size Run Group Sequence");
+                if TempSizeRunsAssigned_LTT.FindSet() then
                     repeat
-                        PriceMgtDetailLine_LT.SetRange("Size Run", SizeRunsAssigned_LTT."Size Run");
+                        PriceMgtDetailLine_LT.SetRange("Size Run", TempSizeRunsAssigned_LTT."Size Run");
                         if PriceMgtDetailLine_LT.FindSet() then
                             repeat
-                                InsertHeaderIntoPriceMatrix(MatrixBuffer_PTT, PriceMgtDetailLine_LT, EntryNo_L, SizeRunsAssigned_LTT."Size Run Group");
-                                InsertOldPriceIntoPriceMatrix(MatrixBuffer_PTT, PriceMgtDetailLine_LT, EntryNo_L, SizeRunsAssigned_LTT."Size Run Group");
-                                InsertNewPriceIntoPriceMatrix(MatrixBuffer_PTT, PriceMgtDetailLine_LT, EntryNo_L, SizeRunsAssigned_LTT."Size Run Group");
-                                InsertFooterIntoPriceMatrix(MatrixBuffer_PTT, PriceMgtDetailLine_LT, EntryNo_L, SizeRunsAssigned_LTT."Size Run Group");
+                                InsertHeaderIntoPriceMatrix(MatrixBuffer_PTT, PriceMgtDetailLine_LT, EntryNo_L, TempSizeRunsAssigned_LTT."Size Run Group");
+                                InsertOldPriceIntoPriceMatrix(MatrixBuffer_PTT, PriceMgtDetailLine_LT, EntryNo_L, TempSizeRunsAssigned_LTT."Size Run Group");
+                                InsertNewPriceIntoPriceMatrix(MatrixBuffer_PTT, PriceMgtDetailLine_LT, EntryNo_L, TempSizeRunsAssigned_LTT."Size Run Group");
+                                InsertFooterIntoPriceMatrix(MatrixBuffer_PTT, PriceMgtDetailLine_LT, EntryNo_L, TempSizeRunsAssigned_LTT."Size Run Group");
                             until PriceMgtDetailLine_LT.Next() = 0;
-                    until SizeRunsAssigned_LTT.Next() = 0;
-            until ColoursAssigned_LTT.Next() = 0;
+                    until TempSizeRunsAssigned_LTT.Next() = 0;
+            until TempColoursAssigned_LTT.Next() = 0;
     end;
 
     procedure InsertHeaderIntoPriceMatrix(var MatrixBuffer_PTT: Record "Matrix Buffer" temporary; PriceMgtDetailLine_PT: Record "Price Management Detail Line"; var EntryNo_P: Integer; SizeRunGroup_P: Code[10])

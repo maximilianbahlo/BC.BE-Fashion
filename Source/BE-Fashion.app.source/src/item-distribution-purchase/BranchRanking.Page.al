@@ -65,6 +65,7 @@ page 5079277 "Branch Ranking"
                     Tooltip = 'Shares';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Branch Ranking Lines";
@@ -85,6 +86,7 @@ page 5079277 "Branch Ranking"
                     Tooltip = 'Initialize';
                     Image = Start;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 415 "Release Purchase Document".
-/// Modules: [cronus-object-functions] [component-providing] [intercompany] [commission] [edi] [item-distribution-purchase]
+/// Modules: [cronus-object-functions] [component-providing] [intercompany] [commission] [edi] [item-distribution-purchase] [purch-freight-cost]
 /// </summary>
 
 codeunit 5407843 C_415_ReleasePurchDoc_EH
@@ -59,9 +59,10 @@ codeunit 5407843 C_415_ReleasePurchDoc_EH
     var
         ConsignmentMgt_LC: Codeunit "Consignment Mgt.";
         ReleasePurchDocumentFcts_LC: Codeunit "Release Purch. Document Fcts.";
+        PurchFreightChargeMgt_LC: Codeunit "Purch. Freight Charge Mgt.";
     begin
-        // [cronus-object-functions] Frachkostenzeile hinzufügen nach Betrag.
-        ReleasePurchDocumentFcts_LC.CreateFreightChargeLine_FN(PurchaseHeader, PurchaseHeader."Freight Charge", 2);
+        // [purch-freight-cost] Frachkostenzeile hinzufügen nach Betrag für EK-Rechnung.
+        PurchFreightChargeMgt_LC.CreateFreightChargeLine_FN(PurchaseHeader, PurchaseHeader."Freight Charge", 2);
 
         // [consignment] In EK-RG / EK-GS Beleg darf es keine Zeilen mit KONSI Artikeln geben, welche nicht über "Lieferzeilen holen" "Rücklieferzeilen holen" übernommen wurden
         ConsignmentMgt_LC.CheckPurchInvoiceCrMemoConsignmentLines(PurchaseHeader);

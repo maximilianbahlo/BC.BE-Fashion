@@ -16,7 +16,7 @@ report 5079389 "Copy Keep in Stock Quantity"
                 CreateInventoryMatrix_LC: Codeunit "Create Inventory Matrix";
             begin
                 Clear(CreateInventoryMatrix_LC);
-                CreateInventoryMatrix_LC.CopyKeepInStockQty(InventoryMatrixRecTmp_GTT, InventoryMatrixTmp_GTT, Item, IgnoreColours_P,
+                CreateInventoryMatrix_LC.CopyKeepInStockQty(TempInventoryMatrixRec_GTT, TempInventoryMatrix_GTT, Item, IgnoreColours_P,
                                                             DeleteExistingKeepInStockQty_G, LocationFilter_G);
 
 
@@ -81,8 +81,8 @@ report 5079389 "Copy Keep in Stock Quantity"
     }
 
     var
-        InventoryMatrixRecTmp_GTT: Record "Inventory Matrix" temporary;
-        InventoryMatrixTmp_GTT: Record "Inventory Matrix" temporary;
+        TempInventoryMatrixRec_GTT: Record "Inventory Matrix" temporary;
+        TempInventoryMatrix_GTT: Record "Inventory Matrix" temporary;
         DeleteExistingKeepInStockQty_G: Boolean;
         IgnoreColours_P: Boolean;
         LocationFilter_G: Code[50];
@@ -92,13 +92,13 @@ report 5079389 "Copy Keep in Stock Quantity"
     [Scope('OnPrem')]
     procedure SetMatrix(var InventoryMatrixRec_PT: Record "Inventory Matrix"; var InventoryMatrix_PT: Record "Inventory Matrix")
     begin
-        InventoryMatrixRecTmp_GTT := InventoryMatrixRec_PT;
+        TempInventoryMatrixRec_GTT := InventoryMatrixRec_PT;
         InventoryMatrix_PT.Reset();
         if InventoryMatrix_PT.Find('-') then
             repeat
-                InventoryMatrixTmp_GTT.Init();
-                InventoryMatrixTmp_GTT.TransferFields(InventoryMatrix_PT);
-                InventoryMatrixTmp_GTT.Insert();
+                TempInventoryMatrix_GTT.Init();
+                TempInventoryMatrix_GTT.TransferFields(InventoryMatrix_PT);
+                TempInventoryMatrix_GTT.Insert();
             until InventoryMatrix_PT.Next() = 0;
     end;
 }

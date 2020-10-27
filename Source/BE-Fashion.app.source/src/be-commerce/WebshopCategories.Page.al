@@ -138,6 +138,7 @@ page 5407563 "Webshop Categories"
                     Tooltip = 'Translations';
                     Image = Translations;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

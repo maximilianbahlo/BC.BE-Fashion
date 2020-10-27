@@ -488,7 +488,7 @@ codeunit 5079231 "Calc Phys.Inventory Deviances"
 
     local procedure CalcDeviance(var TempPhysInventoryDeviances_PTT: Record "Temp. Phys. Inventory Deviance" temporary)
     var
-        TempPhysInventoryDeviances1_LTT: Record "Temp. Phys. Inventory Deviance" temporary;
+        TempTempPhysInventoryDeviance_LTT: Record "Temp. Phys. Inventory Deviance" temporary;
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         PhysInventoryLedgerEntry_LT: Record "Phys. Inventory Ledger Entry";
         Difference_L: Decimal;
@@ -547,27 +547,27 @@ codeunit 5079231 "Calc Phys.Inventory Deviances"
                 end;
             end;
 
-        TempPhysInventoryDeviances1_LTT.Copy(TempPhysInventoryDeviances_PTT, true);
-        while TempPhysInventoryDeviances1_LTT."Applies to Entry No." <> 0 do begin
-            TempPhysInventoryDeviances1_LTT.Get(TempPhysInventoryDeviances1_LTT."Applies to Entry No.");
-            TempPhysInventoryDeviances1_LTT."Qty. Expected (Base)" += TempPhysInventoryDeviances_PTT."Qty. Expected (Base)";
-            TempPhysInventoryDeviances1_LTT."Qty. Recorded (Base)" += TempPhysInventoryDeviances_PTT."Qty. Recorded (Base)";
-            TempPhysInventoryDeviances1_LTT."Pos. Qty. (Base)" += TempPhysInventoryDeviances_PTT."Pos. Qty. (Base)";
-            TempPhysInventoryDeviances1_LTT."Neg. Qty. (Base)" += TempPhysInventoryDeviances_PTT."Neg. Qty. (Base)";
-            TempPhysInventoryDeviances1_LTT."Sales Quantity" += TempPhysInventoryDeviances_PTT."Sales Quantity";
-            TempPhysInventoryDeviances1_LTT.Deviance += TempPhysInventoryDeviances_PTT.Deviance;
-            if not TempPhysInventoryDeviances1_LTT."Has Difference" then
-                TempPhysInventoryDeviances1_LTT."Has Difference" := TempPhysInventoryDeviances_PTT."Has Difference";
-            TempPhysInventoryDeviances1_LTT.Modify();
+        TempTempPhysInventoryDeviance_LTT.Copy(TempPhysInventoryDeviances_PTT, true);
+        while TempTempPhysInventoryDeviance_LTT."Applies to Entry No." <> 0 do begin
+            TempTempPhysInventoryDeviance_LTT.Get(TempTempPhysInventoryDeviance_LTT."Applies to Entry No.");
+            TempTempPhysInventoryDeviance_LTT."Qty. Expected (Base)" += TempPhysInventoryDeviances_PTT."Qty. Expected (Base)";
+            TempTempPhysInventoryDeviance_LTT."Qty. Recorded (Base)" += TempPhysInventoryDeviances_PTT."Qty. Recorded (Base)";
+            TempTempPhysInventoryDeviance_LTT."Pos. Qty. (Base)" += TempPhysInventoryDeviances_PTT."Pos. Qty. (Base)";
+            TempTempPhysInventoryDeviance_LTT."Neg. Qty. (Base)" += TempPhysInventoryDeviances_PTT."Neg. Qty. (Base)";
+            TempTempPhysInventoryDeviance_LTT."Sales Quantity" += TempPhysInventoryDeviances_PTT."Sales Quantity";
+            TempTempPhysInventoryDeviance_LTT.Deviance += TempPhysInventoryDeviances_PTT.Deviance;
+            if not TempTempPhysInventoryDeviance_LTT."Has Difference" then
+                TempTempPhysInventoryDeviance_LTT."Has Difference" := TempPhysInventoryDeviances_PTT."Has Difference";
+            TempTempPhysInventoryDeviance_LTT.Modify();
         end;
     end;
 
     local procedure CalcDevianceAmounts(var TempPhysInventoryDeviances_PTT: Record "Temp. Phys. Inventory Deviance" temporary)
     var
-        TempPhysInventoryDeviances1_LTT: Record "Temp. Phys. Inventory Deviance" temporary;
+        TempTempPhysInventoryDeviance_LTT: Record "Temp. Phys. Inventory Deviance" temporary;
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         PhysInventoryLedgerEntry_LT: Record "Phys. Inventory Ledger Entry";
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         ItemVariant_LT: Record "Item Variant";
         Location_LT: Record Location;
         SalesPriceCalcFunctions_LC: Codeunit "Sales Price Calc. Functions";
@@ -612,12 +612,12 @@ codeunit 5079231 "Calc Phys.Inventory Deviances"
         end;
 
         // VK-Werte berechnen....
-        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(SalesLine_LTT, '',
+        SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '',
                                               ItemVariant_LT."Item No.", ItemVariant_LT, '', '',
                                               Location_LT."Location Price Group", WorkDate());
 
         // VK-Werte zuweisen....
-        TempPhysInventoryDeviances_PTT."Sales Amount" := Quantity_L * SalesLine_LTT."Unit Price";
+        TempPhysInventoryDeviances_PTT."Sales Amount" := Quantity_L * TempSalesLine_LTT."Unit Price";
 
 
         // EK-Werte berechnen....
@@ -681,16 +681,16 @@ codeunit 5079231 "Calc Phys.Inventory Deviances"
         */
 
 
-        Clear(TempPhysInventoryDeviances1_LTT);
-        TempPhysInventoryDeviances1_LTT.Copy(TempPhysInventoryDeviances_PTT, true);
-        while TempPhysInventoryDeviances1_LTT."Applies to Entry No." <> 0 do begin
-            TempPhysInventoryDeviances1_LTT.Get(TempPhysInventoryDeviances1_LTT."Applies to Entry No.");
-            TempPhysInventoryDeviances1_LTT."Purchase Amount" += TempPhysInventoryDeviances_PTT."Purchase Amount";
-            TempPhysInventoryDeviances1_LTT."Sales Amount" += TempPhysInventoryDeviances_PTT."Sales Amount";
-            TempPhysInventoryDeviances1_LTT."Sales Amount Past" += TempPhysInventoryDeviances_PTT."Sales Amount Past";
-            if TempPhysInventoryDeviances1_LTT."Sales Amount Past" <> 0 then
-                TempPhysInventoryDeviances1_LTT."Deviation Sales Amount" := (TempPhysInventoryDeviances1_LTT."Sales Amount" / TempPhysInventoryDeviances1_LTT."Sales Amount Past") * 100;
-            TempPhysInventoryDeviances1_LTT.Modify();
+        Clear(TempTempPhysInventoryDeviance_LTT);
+        TempTempPhysInventoryDeviance_LTT.Copy(TempPhysInventoryDeviances_PTT, true);
+        while TempTempPhysInventoryDeviance_LTT."Applies to Entry No." <> 0 do begin
+            TempTempPhysInventoryDeviance_LTT.Get(TempTempPhysInventoryDeviance_LTT."Applies to Entry No.");
+            TempTempPhysInventoryDeviance_LTT."Purchase Amount" += TempPhysInventoryDeviances_PTT."Purchase Amount";
+            TempTempPhysInventoryDeviance_LTT."Sales Amount" += TempPhysInventoryDeviances_PTT."Sales Amount";
+            TempTempPhysInventoryDeviance_LTT."Sales Amount Past" += TempPhysInventoryDeviances_PTT."Sales Amount Past";
+            if TempTempPhysInventoryDeviance_LTT."Sales Amount Past" <> 0 then
+                TempTempPhysInventoryDeviance_LTT."Deviation Sales Amount" := (TempTempPhysInventoryDeviance_LTT."Sales Amount" / TempTempPhysInventoryDeviance_LTT."Sales Amount Past") * 100;
+            TempTempPhysInventoryDeviance_LTT.Modify();
         end;
 
     end;

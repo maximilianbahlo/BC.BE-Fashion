@@ -1,3 +1,7 @@
+/// <summary>
+/// 
+/// Modules: [scancheck] [intercompany]
+/// </summary>
 codeunit 5138665 "Whse.-Post Rec. + Print Fun."
 {
 
@@ -5,12 +9,17 @@ codeunit 5138665 "Whse.-Post Rec. + Print Fun."
     begin
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Wareneingang buchen und drucken. Ersetzt COD5762 Whse.-Post Receipt + Print.
+    /// </summary>
+    /// <param name="WhseReceiptLine_PT"></param>
+    /// <param name="IsHandled_P"></param>
     procedure WhsePostReceiptPrint_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; var IsHandled_P: Boolean)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WhseActivHeader_LT: Record "Warehouse Activity Header";
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
+        ScanCheckMgt_LC: Codeunit "Scan Check Mgt.";
         Selection_L: Integer;
         PrintedDocuments_L: Integer;
         Ship_L: Boolean;
@@ -19,12 +28,14 @@ codeunit 5138665 "Whse.-Post Rec. + Print Fun."
         NumberOfPutawayActivitiesPrintedLbl: Label 'Number of put-away activities printed: %1.', Comment = '%1';
         PostAndPrintReceiptQst: Label 'Do you want to post and print the receipt?';
     begin
-        // beterna SKe 17.05.2019
-        // Wareneingang buchen und drucken. Ersetzt COD5762 Whse.-Post Receipt + Print
         IsHandled_P := true;
 
         if WhseReceiptLine_PT.Find() then begin
             WarehouseReceiptHeader_LT.Get(WhseReceiptLine_PT."No.");
+
+            // [scancheck] Check if scan header exists                
+            ScanCheckMgt_LC.ExistsScanDocumentPostAbout(WarehouseReceiptHeader_LT."No.", true);
+
             if (WarehouseReceiptHeader_LT."Source Type" <> Database::"Advice Line") and
                (WarehouseReceiptHeader_LT."Source Type" <> Database::"Transfer Line")
             then
@@ -40,7 +51,8 @@ codeunit 5138665 "Whse.-Post Rec. + Print Fun."
             Ship_L := Selection_L in [1, 2];
             CreateInvoice_L := Selection_L in [2];
         end;
-        //Fashion IC
+
+        // [intercompany]
         WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_L);
         WhsePostReceiptFN_LC.Run(WhseReceiptLine_PT);
         WhsePostReceiptFN_LC.GetResultMessage();

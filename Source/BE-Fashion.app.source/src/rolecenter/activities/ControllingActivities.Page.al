@@ -27,42 +27,6 @@ page 5232612 "Controlling Activities"
                     ApplicationArea = All;
                     DrillDownPageID = "Purchase Order List";
                 }
-
-                actions
-                {
-                    action("New Vendor")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Vendor';
-                        Tooltip = 'New Vendor';
-                        RunObject = Page "Vendor Card";
-                        RunPageMode = Create;
-                    }
-                    action("New Purchase Order")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'New Purchase Order';
-                        Tooltip = 'New Purchase Order';
-                        RunObject = Page "Purchase Order";
-                        RunPageMode = Create;
-                    }
-                    action("Order Planning")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Order Planning';
-                        Tooltip = 'Order Planning';
-                        RunObject = Page "Order Planning";
-                        RunPageMode = Create;
-                    }
-                    action("Production Forecast")
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Production Forecast';
-                        Tooltip = 'Production Forecast';
-                        RunObject = Page "Demand Forecast";
-                        RunPageMode = Create;
-                    }
-                }
             }
         }
     }
@@ -86,6 +50,42 @@ page 5232612 "Controlling Activities"
                     CueRecordRef_L.GetTable(Rec);
                     CuesAndKPIs_LC.OpenCustomizePageForCurrentUser(CueRecordRef_L.Number());
                 end;
+            }
+            action("New Vendor")
+            {
+                ApplicationArea = All;
+                Caption = 'New Vendor';
+                Tooltip = 'New Vendor';
+                Image = Vendor;
+                RunObject = Page "Vendor Card";
+                RunPageMode = Create;
+            }
+            action("New Purchase Order")
+            {
+                ApplicationArea = All;
+                Caption = 'New Purchase Order';
+                Tooltip = 'New Purchase Order';
+                Image = NewOrder;
+                RunObject = Page "Purchase Order";
+                RunPageMode = Create;
+            }
+            action("Order Planning")
+            {
+                ApplicationArea = All;
+                Caption = 'Order Planning';
+                Tooltip = 'Order Planning';
+                Image = PlannedOrder;
+                RunObject = Page "Order Planning";
+                RunPageMode = Create;
+            }
+            action("Production Forecast")
+            {
+                ApplicationArea = All;
+                Caption = 'Production Forecast';
+                Tooltip = 'Production Forecast';
+                Image = Forecast;
+                RunObject = Page "Demand Forecast";
+                RunPageMode = Create;
             }
         }
     }

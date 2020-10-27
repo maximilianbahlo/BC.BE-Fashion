@@ -217,6 +217,7 @@ page 5079475 "OUT INVRPT"
                     Tooltip = '&Export to file';
                     Image = Export;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

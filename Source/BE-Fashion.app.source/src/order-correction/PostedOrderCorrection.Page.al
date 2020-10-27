@@ -125,6 +125,7 @@ page 5232570 "Posted Order Correction"
                 Tooltip = 'E&ntries';
                 Image = Entries;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Order Correction Entries";

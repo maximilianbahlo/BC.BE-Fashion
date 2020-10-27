@@ -211,6 +211,7 @@ page 5079253 "Price Management Subform"
                 ApplicationArea = All;
                 Caption = 'Price Management Matrix';
                 Tooltip = 'Price Management Matrix';
+                Image = ShowMatrix;
                 ShortCutKey = 'Alt+F7';
 
                 trigger OnAction()
@@ -228,6 +229,7 @@ page 5079253 "Price Management Subform"
                 ApplicationArea = All;
                 Caption = '&Detail Lines';
                 Tooltip = 'Detail Lines';
+                Image = ViewDocumentLine;
                 RunObject = Page "Price Management Detail Lines";
                 RunPageLink = "Document No." = FIELD("Document No."),
                               "Line No." = FIELD("Line No.");

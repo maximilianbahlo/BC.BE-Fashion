@@ -120,6 +120,7 @@ page 5407536 "Purch. Order Split Card"
                 Tooltip = 'Create Split Purchase Order';
                 Image = Split;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ShortCutKey = 'F9';

@@ -75,6 +75,7 @@ page 5407523 "Related Sales Orders"
                     Tooltip = 'Show Document';
                     Image = Document;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

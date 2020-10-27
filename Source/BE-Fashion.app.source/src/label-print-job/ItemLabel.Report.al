@@ -28,7 +28,7 @@ report 5079340 "Item Label"
                 column(EAN_; "Label Print Job Line".EAN)
                 {
                 }
-                column(EANBarcodePicture_; TempBlob_GTT.Blob)
+                column(EANBarcodePicture_; TempTempBlob_GTT.Blob)
                 {
                 }
                 column(UnitPrice_; UnitPrice_G)
@@ -100,7 +100,7 @@ report 5079340 "Item Label"
                 if "Label Print Job Line"."Label Price (LCY)" > "Label Print Job Line"."Unit Price" then
                     LabelPriceLCY_G := FormatPrice("Label Print Job Line"."Label Price (LCY)", "Label Print Job Line"."Currency Code");
 
-                Clear(TempBlob_GTT);
+                Clear(TempTempBlob_GTT);
                 Clear(BarcodeScanMgt_LC);
                 // BarcodeScanMgt_LC.GenerateDocumentBarcodeFromString(TempBlob_GTT, "Label Print Job Line".EAN, false, 0, 0); #todo
             end;
@@ -136,7 +136,7 @@ report 5079340 "Item Label"
 
     var
         LabelPrintJobTrackingLine_GT: Record "Label Print Job Tracking Line";
-        TempBlob_GTT: Record TempBlob temporary;
+        TempTempBlob_GTT: Record TempBlob temporary;
         CompanyInformation_GT: Record "Company Information";
         Brand_GT: Record Brand;
         UnitPrice_G: Text;

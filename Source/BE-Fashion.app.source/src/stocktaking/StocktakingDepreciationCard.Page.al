@@ -96,6 +96,7 @@ page 5079359 "Stocktaking Depreciation Card"
                     ApplicationArea = All;
                     Caption = '&Division';
                     Tooltip = '&Division';
+                    Image = Help;
                     RunObject = Page "Stockt. Depr. Division List";
                     RunPageLink = "No." = FIELD("No.");
                 }
@@ -104,6 +105,7 @@ page 5079359 "Stocktaking Depreciation Card"
                     ApplicationArea = All;
                     Caption = 'Item &Category';
                     Tooltip = 'Item &Category';
+                    Image = Category;
                     RunObject = Page "Stockt. Depr. Item Cat. List";
                     RunPageLink = "No." = FIELD("No."),
                                   "Stocktaking Date" = FIELD("Stocktaking Date");
@@ -113,6 +115,7 @@ page 5079359 "Stocktaking Depreciation Card"
                     ApplicationArea = All;
                     Caption = '&Items';
                     Tooltip = '&Items';
+                    Image = Item;
                     RunObject = Page "Stockt. Depr. Inventory";
                     RunPageLink = "No." = FIELD("No.");
                 }
@@ -128,6 +131,7 @@ page 5079359 "Stocktaking Depreciation Card"
                     ApplicationArea = All;
                     Caption = 'Prepare Evaluation';
                     Tooltip = 'Prepare Evaluation';
+                    Image = Evaluate;
                     Ellipsis = true;
 
                     trigger OnAction()
@@ -145,6 +149,7 @@ page 5079359 "Stocktaking Depreciation Card"
                     ApplicationArea = All;
                     Caption = '&Calculate Values';
                     Tooltip = '&Calculate Values';
+                    Image = Calculate;
                     Ellipsis = true;
 
                     trigger OnAction()
@@ -162,6 +167,7 @@ page 5079359 "Stocktaking Depreciation Card"
                     ApplicationArea = All;
                     Caption = '&Print Stocktaking';
                     Tooltip = '&Print Stocktaking';
+                    Image = PrintReport;
                     Ellipsis = true;
 
                     trigger OnAction()
@@ -176,6 +182,7 @@ page 5079359 "Stocktaking Depreciation Card"
                     ApplicationArea = All;
                     Caption = 'Print &Stocktaking Item Category/Season';
                     Tooltip = 'Print &Stocktaking Item Category/Season';
+                    Image = PrintReport;
                     Ellipsis = true;
 
                     trigger OnAction()

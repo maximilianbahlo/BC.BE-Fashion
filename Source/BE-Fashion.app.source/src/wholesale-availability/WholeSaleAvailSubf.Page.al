@@ -411,6 +411,7 @@ page 5079308 "Whole Sale Avail. Subf."
                 Tooltip = 'Open Document';
                 Image = Document;
                 Promoted = true;
+                PromotedOnly = true;
 
                 trigger OnAction()
                 var

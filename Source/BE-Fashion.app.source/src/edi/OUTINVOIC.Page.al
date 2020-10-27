@@ -462,6 +462,7 @@ page 5079421 "OUT INVOIC"
                     Tooltip = '&Export to file';
                     Image = Export;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

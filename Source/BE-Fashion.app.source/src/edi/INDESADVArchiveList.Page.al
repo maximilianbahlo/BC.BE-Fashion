@@ -199,6 +199,7 @@ page 5079433 "IN DESADV Archive List"
                 Tooltip = 'Öffne Geb. Wareneingänge';
                 Image = OpenJournal;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

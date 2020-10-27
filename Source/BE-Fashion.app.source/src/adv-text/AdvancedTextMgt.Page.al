@@ -231,6 +231,7 @@ page 5232638 "Advanced Text Mgt."
                 Tooltip = 'Edit Text';
                 Image = EditLines;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+E';

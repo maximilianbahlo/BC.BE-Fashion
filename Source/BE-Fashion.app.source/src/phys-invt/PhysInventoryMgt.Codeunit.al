@@ -1415,5 +1415,14 @@ codeunit 5407530 "Phys. Inventory Mgt."
         PhysInvtOrderLine_LT.Insert(true);
         NextLineNo_P := NextLineNo_P + 100;
     end;
+
+    procedure FillGenBusPostingGroup(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    var
+        FashionSetup_LT: Record "Fashion Setup";
+    begin
+        FashionSetup_LT.Get();
+        if FashionSetup_LT."Gen. Bus. Posting Gr. P. Inv." <> '' then
+            PhysInvtOrderHeader."Gen. Bus. Posting Group" := FashionSetup_LT."Gen. Bus. Posting Gr. P. Inv.";
+    end;
 }
 

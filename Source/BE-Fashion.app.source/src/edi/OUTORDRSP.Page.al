@@ -135,6 +135,7 @@ page 5079486 "OUT ORDRSP"
                     Tooltip = '&Export to file';
                     Image = Export;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

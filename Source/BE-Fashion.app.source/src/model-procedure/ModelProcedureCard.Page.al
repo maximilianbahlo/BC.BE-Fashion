@@ -204,6 +204,7 @@ page 5138687 "Model Procedure Card"
                 Tooltip = '&Create Document';
                 Image = NewDocument;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 
@@ -238,6 +239,7 @@ page 5138687 "Model Procedure Card"
                 Tooltip = '&Show Document';
                 Image = View;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

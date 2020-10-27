@@ -14,7 +14,7 @@ codeunit 5079261 "Order Correction Mgt."
     end;
 
     var
-        SalesHeader_GTT: Record "Sales Header" temporary;
+        TempSalesHeader_GTT: Record "Sales Header" temporary;
         LastCorrectionEntryNo_G: Integer;
 
     [Scope('OnPrem')]
@@ -60,10 +60,10 @@ codeunit 5079261 "Order Correction Mgt."
         OrderCorrectionHeader_LT: Record "Order Correction Header";
         ItemVariant_LT: Record "Item Variant";
         OrderCorrectionLine_LT: Record "Order Correction Line";
-        TempOrderCorrectionLine_LT: Record "Order Correction Line";
+        TempOrderCorrectionLine_LTT: Record "Order Correction Line" temporary;
         Nextcounter_L: Integer;
     begin
-        TempOrderCorrectionLine_LT := OrderCorrectionLine_PT;
+        TempOrderCorrectionLine_LTT := OrderCorrectionLine_PT;
         if OrderCorrectionLine_PT.Delete(true) then;
 
         OrderCorrectionHeader_LT.Get(OrderCorrectionLine_PT."Document No.");
@@ -77,7 +77,7 @@ codeunit 5079261 "Order Correction Mgt."
             Nextcounter_L := 10000;
 
         ItemVariant_LT.Reset();
-        ItemVariant_LT.SetRange("Item No.", TempOrderCorrectionLine_LT."Item No.");
+        ItemVariant_LT.SetRange("Item No.", TempOrderCorrectionLine_LTT."Item No.");
         if ItemVariant_LT.FindSet() then
             repeat
                 Clear(OrderCorrectionLine_LT);
@@ -87,7 +87,7 @@ codeunit 5079261 "Order Correction Mgt."
                 Nextcounter_L += 10000;
 
                 OrderCorrectionLine_LT.Validate("Item No.", ItemVariant_LT."Item No.");
-                OrderCorrectionLine_LT.Validate("Substitute Item No.", TempOrderCorrectionLine_LT."Substitute Item No.");
+                OrderCorrectionLine_LT.Validate("Substitute Item No.", TempOrderCorrectionLine_LTT."Substitute Item No.");
                 OrderCorrectionLine_LT.Validate("Variant Code", ItemVariant_LT.Code);
                 //beterna MTH 06.08.18...
                 // in Variant Code - OnValidate() verschoben
@@ -108,7 +108,7 @@ codeunit 5079261 "Order Correction Mgt."
                 OrderCorrectionLine_LT.Insert(true);
             until ItemVariant_LT.Next() = 0;
 
-        if OrderCorrectionLine_PT.Get(TempOrderCorrectionLine_LT."Document No.", TempOrderCorrectionLine_LT."Line No.") then;
+        if OrderCorrectionLine_PT.Get(TempOrderCorrectionLine_LTT."Document No.", TempOrderCorrectionLine_LTT."Line No.") then;
 
     end;
 
@@ -454,7 +454,7 @@ codeunit 5079261 "Order Correction Mgt."
 
         OrderCorrectionHeader_PT."Posted Corr. Document No." := PostOrderCorrectionHeader_LT."No.";
 
-        SalesHeader_GTT.DeleteAll();
+        TempSalesHeader_GTT.DeleteAll();
 
         // Korrekturbelegzeile buchen
         OrderCorrectionLine_LT.Reset();
@@ -562,12 +562,12 @@ codeunit 5079261 "Order Correction Mgt."
                     OldSalesLine_LT := SalesLine_LT;
 
                     // VK-Auftrag Status zurücksetzen
-                    if not SalesHeader_GTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
+                    if not TempSalesHeader_GTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
                         SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
                         if SalesHeader_LT.Status <> SalesHeader_LT.Status::Open then begin
                             ReleaseSalesDocument_LC.PerformManualReopen(SalesHeader_LT);
-                            SalesHeader_GTT := SalesHeader_LT;
-                            SalesHeader_GTT.Insert();
+                            TempSalesHeader_GTT := SalesHeader_LT;
+                            TempSalesHeader_GTT.Insert();
 
                             SalesLine_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
                         end;
@@ -773,12 +773,12 @@ codeunit 5079261 "Order Correction Mgt."
         SalesHeader_LT: Record "Sales Header";
         ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
     begin
-        SalesHeader_GTT.Reset();
-        if SalesHeader_GTT.FindSet() then
+        TempSalesHeader_GTT.Reset();
+        if TempSalesHeader_GTT.FindSet() then
             repeat
-                SalesHeader_LT.Get(SalesHeader_GTT."Document Type", SalesHeader_GTT."No.");
+                SalesHeader_LT.Get(TempSalesHeader_GTT."Document Type", TempSalesHeader_GTT."No.");
                 ReleaseSalesDocument_LC.PerformManualRelease(SalesHeader_LT);  // Offene Auftragsköpfe wieder freigeben
-            until SalesHeader_GTT.Next() = 0;
+            until TempSalesHeader_GTT.Next() = 0;
     end;
 
     [Scope('OnPrem')]

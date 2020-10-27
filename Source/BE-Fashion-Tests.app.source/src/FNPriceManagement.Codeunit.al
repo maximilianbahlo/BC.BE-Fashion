@@ -422,12 +422,21 @@ codeunit 92022 "FN Price Management"
 
         LibraryInventoryFN_GC.CreateItemWithDifferentVariants(Item_LT, ItemVariant_LT);
         CreatePriceManagementLine(PriceManagement_LT, PriceManagementLine_LT, Item_LT."No.");
+        PriceManagementLine_LT.Validate("Reduction Method", PriceManagementLine_LT."Reduction Method"::"Reduction %");
+        PriceManagementLine_LT.Validate(Value, 10); // 10%
+        PriceManagementLine_LT.Modify(true);
 
         LibraryInventoryFN_GC.CreateItemWithDifferentVariants(Item_LT, ItemVariant_LT);
         CreatePriceManagementLine(PriceManagement_LT, PriceManagementLine_LT, Item_LT."No.");
+        PriceManagementLine_LT.Validate("Reduction Method", PriceManagementLine_LT."Reduction Method"::"Reduction %");
+        PriceManagementLine_LT.Validate(Value, 10); // 10%
+        PriceManagementLine_LT.Modify(true);
 
         LibraryInventoryFN_GC.CreateItemWithDifferentVariants(Item_LT, ItemVariant_LT);
         CreatePriceManagementLine(PriceManagement_LT, PriceManagementLine_LT, Item_LT."No.");
+        PriceManagementLine_LT.Validate("Reduction Method", PriceManagementLine_LT."Reduction Method"::"Reduction %");
+        PriceManagementLine_LT.Validate(Value, 10); // 10%
+        PriceManagementLine_LT.Modify(true);
 
         // [WHEN] Update reduction date to workdate+2d
         PriceManagement_LT.Validate("Reduction Date", CalcDate('<+2d>', WorkDate()));

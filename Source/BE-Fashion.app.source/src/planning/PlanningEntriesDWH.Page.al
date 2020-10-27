@@ -178,6 +178,7 @@ page 5138633 "Planning Entries (DWH)"
                 Tooltip = 'Planning Statistic';
                 Image = Statistics;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = "Report";
                 RunObject = Page "Planning Statistic Card";
             }

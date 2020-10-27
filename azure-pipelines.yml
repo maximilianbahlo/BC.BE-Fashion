@@ -1,0 +1,42 @@
+# Name: BE-Fashion CI pipeline
+#
+# Desc: - create project configuration
+#       - build project
+#       - pull latest changes
+#       - compile and publish latest changes
+#       - create sql backup
+#       - create artifacts
+# Todo: - automated tests
+#
+
+trigger:
+- master
+
+pool:
+  name: BC.BE-Fashion
+
+steps:
+- checkout: self
+  path: src
+  
+- task: PowerShell@2
+  displayName: 'Get BC.DevToolkit'
+  inputs:
+    filePath: 'CloneDevToolkit.ps1'
+    arguments: '-TargetPath $(Agent.BuildDirectory)'
+    errorActionPreference: 'continue'
+    ignoreLASTEXITCODE: true
+- task: PowerShell@2
+  displayName: 'Remove existing project'
+  inputs:
+    filePath: 'Remove-ExistingNavContainer.ps1'
+    arguments: '-BaseFolder $(Agent.BuildDirectory)'
+    errorActionPreference: 'continue'
+    ignoreLASTEXITCODE: true
+- task: PowerShell@2
+  displayName: 'Call InstallNavContainer'
+  inputs:
+    filePath: 'CallInstallNavContainer.ps1'
+    arguments: '-SourcesDirectory $(Build.SourcesDirectory) -SourceBranchName $(Build.SourceBranchName) -BaseFolder $(Agent.BuildDirectory)'
+    errorActionPreference: 'continue'
+    ignoreLASTEXITCODE: true

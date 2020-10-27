@@ -138,6 +138,7 @@ page 5079216 "Assigned Colours"
                 Tooltip = '&External Documents';
                 Image = ExternalDocument;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

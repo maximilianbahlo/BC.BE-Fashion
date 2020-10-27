@@ -151,6 +151,7 @@ page 5079304 "Sales Price List Export"
                 Tooltip = 'Model Card';
                 Image = Item;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Model Card";

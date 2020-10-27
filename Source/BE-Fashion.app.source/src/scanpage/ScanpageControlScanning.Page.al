@@ -346,6 +346,7 @@ page 5407509 "Scanpage Control Scanning"
                     Tooltip = '2 &Retoure Scanning';
                     Image = UntrackedQuantity;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 
@@ -546,6 +547,7 @@ page 5407509 "Scanpage Control Scanning"
                     Tooltip = '&Pack. Statistic';
                     Image = Statistics;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
 

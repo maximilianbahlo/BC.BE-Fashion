@@ -94,6 +94,7 @@ page 5232622 "Posted Price Management"
                     Tooltip = 'Entries';
                     Image = EntriesList;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Price Management Entries";

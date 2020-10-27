@@ -107,6 +107,7 @@ page 5407514 "Scanpage Pack. Statistic"
                 Tooltip = '&Details';
                 Image = Statistics;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

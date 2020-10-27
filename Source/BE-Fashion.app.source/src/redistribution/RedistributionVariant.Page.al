@@ -79,6 +79,7 @@ page 5079273 "Redistribution Variant"
                     ApplicationArea = All;
                     Caption = 'Re&quirement';
                     Tooltip = 'Re&quirement';
+                    Image = ItemVariant;
                     RunObject = Page "Redistribution Requirement";
                     RunPageLink = "Document No." = FIELD("Document No."),
                                   "Item No." = FIELD("Item No."),

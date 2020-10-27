@@ -162,5 +162,66 @@ codeunit 5407653 "Logistic Correction Mgt."
         if Confirm_P then
             Message(FinishedTxt);
     end;
+
+    #region [pmde]
+
+    procedure CreateLogisticCorrectionHeader(var LogisticCorrectionHeader_PT: Record "Logistic Correction Header"; LocationCode_P: Code[10]; EntryType_P: Option "Positive Adjmt.","Negative Adjmt."; PostingDate_P: Date; ReasonCode_P: Code[10]; GenBusPostingGroup_P: Code[20]; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20])
+    begin
+        // beterna THK 05.05.20
+        LogisticCorrectionHeader_PT.Reset;
+        Clear(LogisticCorrectionHeader_PT);
+        LogisticCorrectionHeader_PT.Init;
+        LogisticCorrectionHeader_PT."No." := '';
+        LogisticCorrectionHeader_PT.Insert(true);
+
+        LogisticCorrectionHeader_PT."Location Code" := LocationCode_P;
+        LogisticCorrectionHeader_PT."Entry Type" := EntryType_P;
+        if PostingDate_P <> 0D then
+            LogisticCorrectionHeader_PT."Posting Date" := PostingDate_P;
+        if ReasonCode_P <> '' then
+            LogisticCorrectionHeader_PT."Reason Code" := ReasonCode_P;
+        if GenBusPostingGroup_P <> '' then
+            LogisticCorrectionHeader_PT."Gen. Bus. Posting Group" := GenBusPostingGroup_P;
+
+        LogisticCorrectionHeader_PT."Source Type" := SourceType_P;
+        LogisticCorrectionHeader_PT."Source Subtype" := SourceSubtype_P;
+        LogisticCorrectionHeader_PT."Source No." := SourceNo_P;
+        LogisticCorrectionHeader_PT.Modify;
+    end;
+
+    procedure CreateLogisticCorrectionLine(LogisticCorrectionHeader_PT: Record "Logistic Correction Header"; var LogisticCorrectionLine_PT: Record "Logistic Correction Line"; var NextLineNo_P: Integer; LocationCode_P: Code[10]; BinCode_P: Code[20]; EntryType_P: Option "Positive Adjmt.","Negative Adjmt."; ReasonCode_P: Code[10]; GenBusPostingGroup_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
+    begin
+        // beterna THK 05.05.20
+        LogisticCorrectionLine_PT.Reset;
+        Clear(LogisticCorrectionLine_PT);
+        LogisticCorrectionLine_PT.Init;
+        LogisticCorrectionLine_PT."Document No." := LogisticCorrectionHeader_PT."No.";
+        NextLineNo_P += 10000;
+        LogisticCorrectionLine_PT."Line No." := NextLineNo_P;
+        LogisticCorrectionLine_PT.Insert(true);
+
+        if LocationCode_P <> '' then
+            LogisticCorrectionLine_PT.Validate("Location Code", LocationCode_P);
+        if BinCode_P <> '' then
+            LogisticCorrectionLine_PT.Validate("Bin Code", BinCode_P);
+
+        LogisticCorrectionLine_PT."Entry Type" := EntryType_P;
+        if ReasonCode_P <> '' then
+            LogisticCorrectionLine_PT."Reason Code" := ReasonCode_P;
+        if GenBusPostingGroup_P <> '' then
+            LogisticCorrectionLine_PT."Gen. Bus. Posting Group" := GenBusPostingGroup_P;
+
+        LogisticCorrectionLine_PT.Validate("Item No.", ItemNo_P);
+        LogisticCorrectionLine_PT.Validate("Variant Code", VariantCode_P);
+        LogisticCorrectionLine_PT.Validate(Quantity, Quantity_P);
+
+        LogisticCorrectionLine_PT."Source Type" := SourceType_P;
+        LogisticCorrectionLine_PT."Source Subtype" := SourceSubtype_P;
+        LogisticCorrectionLine_PT."Source No." := SourceNo_P;
+        LogisticCorrectionLine_PT."Source Line No." := SourceLineNo_P;
+        LogisticCorrectionLine_PT.Modify;
+    end;
+
+    #endregion [pmde]
 }
 

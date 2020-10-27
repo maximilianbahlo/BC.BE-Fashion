@@ -261,7 +261,7 @@ table 5407691 "Receipt Difference Buffer"
         Vendor_LT: Record Vendor;
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
-        PostedWhseReceiptHeader_LTT: Record "Posted Whse. Receipt Header" temporary;
+        TempPostedWhseReceiptHeader_LTT: Record "Posted Whse. Receipt Header" temporary;
         FashionSetup_LT: Record "Fashion Setup";
         DialogMgt_LC: Codeunit "Dialog Mgt.";
         ShowFinished_L: Boolean;
@@ -314,12 +314,12 @@ table 5407691 "Receipt Difference Buffer"
                 PostedWhseReceiptLine_LT.SetRange("Order No.", RcptDifferences_LT."Order No.");
                 if PostedWhseReceiptLine_LT.FindSet() then
                     repeat
-                        if not PostedWhseReceiptHeader_LTT.Get(PostedWhseReceiptLine_LT."No.") then begin
-                            PostedWhseReceiptHeader_LTT.Init();
-                            PostedWhseReceiptHeader_LTT."No." := PostedWhseReceiptLine_LT."No.";
-                            PostedWhseReceiptHeader_LTT.Insert();
+                        if not TempPostedWhseReceiptHeader_LTT.Get(PostedWhseReceiptLine_LT."No.") then begin
+                            TempPostedWhseReceiptHeader_LTT.Init();
+                            TempPostedWhseReceiptHeader_LTT."No." := PostedWhseReceiptLine_LT."No.";
+                            TempPostedWhseReceiptHeader_LTT.Insert();
 
-                            PostedWhseReceiptHeader_LT.Get(PostedWhseReceiptHeader_LTT."No.");
+                            PostedWhseReceiptHeader_LT.Get(TempPostedWhseReceiptHeader_LTT."No.");
                             if (not PostedWhseReceiptHeader_LT."Advice Created") and
                                (WhseReceiptDate_L < PostedWhseReceiptHeader_LT."Posting Date")
                             then

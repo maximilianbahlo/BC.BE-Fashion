@@ -258,6 +258,7 @@ page 5232560 "Posted Advice"
                     Tooltip = '&Navigate';
                     Image = Navigate;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

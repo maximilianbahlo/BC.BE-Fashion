@@ -148,6 +148,7 @@ page 5079211 "Lot Card"
                     Tooltip = 'Create &EAN';
                     Image = BarCode;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

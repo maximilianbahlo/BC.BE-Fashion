@@ -114,6 +114,7 @@ page 5407843 "Shipping Agent Tacking Nos."
                 Tooltip = 'Tracking Events';
                 Image = TaxDetail;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Ship. Ag. Tacking No. Events";

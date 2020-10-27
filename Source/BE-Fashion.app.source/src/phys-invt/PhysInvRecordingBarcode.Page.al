@@ -214,6 +214,7 @@ page 5079309 "Phys. Inv. Recording Barcode"
                     ApplicationArea = All;
                     Caption = 'New count';
                     Tooltip = 'New count';
+                    Image = NumberGroup;
 
                     trigger OnAction()
                     begin
@@ -229,6 +230,7 @@ page 5079309 "Phys. Inv. Recording Barcode"
                     ApplicationArea = All;
                     Caption = 'Barcode confirmation';
                     Tooltip = 'Barcode confirmation';
+                    Image = BarCode;
 
                     trigger OnAction()
                     begin

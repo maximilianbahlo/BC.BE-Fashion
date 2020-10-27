@@ -66,8 +66,8 @@ codeunit 5232717 "Ship. Ag. Label UPS"
     var
         SalSetup_LT: Record "Ship. Ag. Label Setup";
         EDIEventJournal_LT: Record "EDI Event Journal";
-        XmlBuffer_LTT: Record "Ship. Ag. Label XML Buffer" temporary;
-        HeaderValue_LTT: Record "Name/Value Buffer" temporary;
+        TempXmlBuffer_LTT: Record "Ship. Ag. Label XML Buffer" temporary;
+        TempHeaderValue_LTT: Record "Name/Value Buffer" temporary;
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         RequestText_L: BigText;
         ResponseText_L: BigText;
@@ -113,9 +113,9 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                     if TempSalLine_GTT."Package No." <> '' then
                         FileNamePart_L := FileNamePart_L + '_' + TempSalLine_GTT."Package No.";
 
-                    BuildRequestBuffer(SalSetup_LT, MsgType_P, XmlBuffer_LTT, Mode_L);
+                    BuildRequestBuffer(SalSetup_LT, MsgType_P, TempXmlBuffer_LTT, Mode_L);
 
-                    RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+                    RequestFileName_L := SalMgt_LC.SaveRequestToFile(TempXmlBuffer_LTT,
                                                                      SalSetup_LT,
                                                                      FileNamePart_L,
                                                                      RequestText_L,
@@ -126,7 +126,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                                                            RequestText_L,
                                                            ResponseText_L,
                                                            HttpMethod_L::POST,
-                                                           HeaderValue_LTT,
+                                                           TempHeaderValue_LTT,
                                                            'text/xml; charset=UTF-8', // Content Type
                                                            false,                     // Show Error
                                                            false) then begin          // Convert CodePage
@@ -143,9 +143,9 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                             if TempSalLine_GTT."Package No." <> '' then
                                 FileNamePart_L := FileNamePart_L + '_' + TempSalLine_GTT."Package No.";
 
-                            BuildRequestBuffer(SalSetup_LT, MsgType_P, XmlBuffer_LTT, Mode_L);
+                            BuildRequestBuffer(SalSetup_LT, MsgType_P, TempXmlBuffer_LTT, Mode_L);
 
-                            RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+                            RequestFileName_L := SalMgt_LC.SaveRequestToFile(TempXmlBuffer_LTT,
                                                                              SalSetup_LT,
                                                                              FileNamePart_L,
                                                                              RequestText_L,
@@ -156,7 +156,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                                                                    RequestText_L,
                                                                    ResponseText_L,
                                                                    HttpMethod_L::POST,
-                                                                   HeaderValue_LTT,
+                                                                   TempHeaderValue_LTT,
                                                                    'text/xml; charset=UTF-8', // Content Type
                                                                    false,                     // Show Error
                                                                    false) then begin          // Convert CodePage
@@ -880,7 +880,7 @@ codeunit 5232717 "Ship. Ag. Label UPS"
 
     local procedure GetRespValues_Ship(var DotNet_XmlDocument_PC: Codeunit DotNet_XmlDocument_FN; SalSetup_PT: Record "Ship. Ag. Label Setup"; LabelFileName_P: Text; var ErrorMsg_P: Text; Mode_P: Text): Boolean
     var
-        SalLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
+        TempSalLine_LTT: Record "Ship. Ag. Label Buffer Line" temporary;
         SalMgt_LC: Codeunit "Ship. Ag. Label Mgt.";
         DotNet_XmlNode_LC: Codeunit DotNet_XmlNode_FN;
         DotNet_XmlNode2_LC: Codeunit DotNet_XmlNode_FN;
@@ -929,11 +929,11 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                     for Loop_L := 1 to DotNet_XmlNodeList_LC.Count() do begin
                         DotNet_XmlNodeList_LC.Item(Loop_L - 1, DotNet_XmlNode_LC);
                         if Loop_L > 1 then begin
-                            SalLine_LTT.Copy(TempSalLine_GTT, true);
-                            SalLine_LTT.Next(Loop_L - 1);
-                            SalLine_LTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
-                            SalLine_LTT."Response - Shipment Number" := TempSalLine_GTT."Response - Shipment Number";
-                            SalLine_LTT.Modify();
+                            TempSalLine_LTT.Copy(TempSalLine_GTT, true);
+                            TempSalLine_LTT.Next(Loop_L - 1);
+                            TempSalLine_LTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
+                            TempSalLine_LTT."Response - Shipment Number" := TempSalLine_GTT."Response - Shipment Number";
+                            TempSalLine_LTT.Modify();
                         end else
                             TempSalLine_GTT."Response - Tracking-ID" := CopyStr(DotNet_XmlNode_LC.InnerText(), 1, 30);
                     end
@@ -952,29 +952,29 @@ codeunit 5232717 "Ship. Ag. Label UPS"
                     for Loop_L := 1 to DotNet_XmlNodeList_LC.Count() do begin
                         DotNet_XmlNodeList_LC.Item(Loop_L - 1, DotNet_XmlNode_LC);
                         if Loop_L > 1 then begin
-                            SalLine_LTT.Copy(TempSalLine_GTT, true);
-                            SalLine_LTT.Next(Loop_L - 1);
-                            if SalLine_LTT."Response - Tracking-ID" <> '' then
-                                SalLine_LTT."Label Path" :=
-                                  LabelFileName_P + Format(SalLine_LTT."Line No.") + '_' + SalLine_LTT."Response - Tracking-ID" + '.' + Format(SalSetup_PT."UPS Label File Type")
+                            TempSalLine_LTT.Copy(TempSalLine_GTT, true);
+                            TempSalLine_LTT.Next(Loop_L - 1);
+                            if TempSalLine_LTT."Response - Tracking-ID" <> '' then
+                                TempSalLine_LTT."Label Path" :=
+                                  LabelFileName_P + Format(TempSalLine_LTT."Line No.") + '_' + TempSalLine_LTT."Response - Tracking-ID" + '.' + Format(SalSetup_PT."UPS Label File Type")
                             else
-                                SalLine_LTT."Label Path" := LabelFileName_P + Format(SalLine_LTT."Line No.") + '.' + Format(SalSetup_PT."UPS Label File Type");
-                            SalLine_LTT.Modify();
+                                TempSalLine_LTT."Label Path" := LabelFileName_P + Format(TempSalLine_LTT."Line No.") + '.' + Format(SalSetup_PT."UPS Label File Type");
+                            TempSalLine_LTT.Modify();
 
                             Clear(Base64_L);
                             Base64_L.AddText(DotNet_XmlNode_LC.InnerText());
-                            SalMgt_LC.Base64ToFile(Base64_L, SalLine_LTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
+                            SalMgt_LC.Base64ToFile(Base64_L, TempSalLine_LTT."Label Path", SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::GIF);
 
                             if TempSalHeader_GTT."Print Label" then begin
                                 if SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::ZPL then
                                     Sleep(2000);   // der Zebradrucker kommt sonst durcheinander
-                                SalMgt_LC.PrintFile(SalSetup_PT, SalLine_LTT."Label Path",
+                                SalMgt_LC.PrintFile(SalSetup_PT, TempSalLine_LTT."Label Path",
                                                     SalMgt_LC.GetPrinter(SalSetup_PT, TempSalHeader_GTT."Interface Type"),
                                                     SalSetup_PT."UPS Label File Type", SalSetup_PT."Interface Type"::UPS, false);
                             end;
                         end else begin
                             TempSalLine_GTT."Label Path" :=
-                              LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '_' + SalLine_LTT."Response - Tracking-ID" + '.' + Format(SalSetup_PT."UPS Label File Type");
+                              LabelFileName_P + Format(TempSalLine_GTT."Line No.") + '_' + TempSalLine_LTT."Response - Tracking-ID" + '.' + Format(SalSetup_PT."UPS Label File Type");
 
                             Clear(Base64_L);
                             Base64_L.AddText(DotNet_XmlNode_LC.InnerText());

@@ -165,6 +165,7 @@ page 5232589 "Stock Value Entries"
                 Tooltip = '&Navigate';
                 Image = Navigate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

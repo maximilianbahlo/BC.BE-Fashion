@@ -16,7 +16,7 @@ page 5407522 "Item Search Variants FactBox"
         {
             repeater(Control5079210)
             {
-                IndentationColumn = ItemVariant_GTT.Indentation;
+                IndentationColumn = TempItemVariant_GTT.Indentation;
                 IndentationControls = ColourText_Ctrl;
                 ShowAsTree = true;
                 ShowCaption = false;
@@ -135,7 +135,7 @@ page 5407522 "Item Search Variants FactBox"
 
     var
         ColoursAssigned_GT: Record "Colours Assigned";
-        ItemVariant_GTT: Record "Item Variant Statistic Buffer" temporary;
+        TempItemVariant_GTT: Record "Item Variant Statistic Buffer" temporary;
         SalesPriceCalcFunctions_GC: Codeunit "Sales Price Calc. Functions";
         UnitPrice_G: Decimal;
         SuggestedRetailPrice_G: Decimal;
@@ -206,19 +206,19 @@ page 5407522 "Item Search Variants FactBox"
     [Scope('OnPrem')]
     procedure CalcPrice(var ItemVariant_PT: Record "Item Variant")
     var
-        SalesLine_LTT: Record "Sales Line" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         FashionSetup_LT: Record "Fashion Setup";
     begin
-        Clear(SalesLine_LTT);
+        Clear(TempSalesLine_LTT);
         Clear(SalesPriceCalcFunctions_GC);
 
         FashionSetup_LT.Get();
 
-        SalesPriceCalcFunctions_GC.GetSalesPrice_FN(SalesLine_LTT, '', ItemVariant_PT."Item No.", ItemVariant_PT, '', '',
+        SalesPriceCalcFunctions_GC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemVariant_PT."Item No.", ItemVariant_PT, '', '',
                                               FashionSetup_LT."Retail Price Group",
                                               WorkDate());
-        UnitPrice_G := SalesLine_LTT."Unit Price";
-        SuggestedRetailPrice_G := SalesLine_LTT."Suggested Retail Price";
+        UnitPrice_G := TempSalesLine_LTT."Unit Price";
+        SuggestedRetailPrice_G := TempSalesLine_LTT."Suggested Retail Price";
     end;
 
     local procedure CalcAvail(ItemVariant_PT: Record "Item Variant")
@@ -249,18 +249,18 @@ page 5407522 "Item Search Variants FactBox"
     [Scope('OnPrem')]
     procedure SetCurrIndentation(CurrIndentation: Boolean)
     begin
-        ItemVariant_GTT.Reset();
-        ItemVariant_GTT.SetRange("Item No.", "Item No.");
-        ItemVariant_GTT.SetRange("Variant Code", Code);
-        if not ItemVariant_GTT.Find('-') then begin
-            ItemVariant_GTT.Init();
-            ItemVariant_GTT."Item No." := "Item No.";
-            ItemVariant_GTT."Variant Code" := Code;
+        TempItemVariant_GTT.Reset();
+        TempItemVariant_GTT.SetRange("Item No.", "Item No.");
+        TempItemVariant_GTT.SetRange("Variant Code", Code);
+        if not TempItemVariant_GTT.Find('-') then begin
+            TempItemVariant_GTT.Init();
+            TempItemVariant_GTT."Item No." := "Item No.";
+            TempItemVariant_GTT."Variant Code" := Code;
             if CurrIndentation = true then
-                ItemVariant_GTT.Indentation := 0
+                TempItemVariant_GTT.Indentation := 0
             else
-                ItemVariant_GTT.Indentation := 1;
-            ItemVariant_GTT.Insert();
+                TempItemVariant_GTT.Indentation := 1;
+            TempItemVariant_GTT.Insert();
         end;
     end;
 }

@@ -74,6 +74,7 @@ page 5079226 "Brands List"
                     Caption = '&Vendors';
                     Image = Vendor;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     RunObject = Page "Brands Assigned";

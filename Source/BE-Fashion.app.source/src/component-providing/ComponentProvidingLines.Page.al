@@ -145,6 +145,7 @@ page 5407837 "Component Providing Lines"
                 Tooltip = 'Card';
                 Image = View;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 RunObject = Page "Component Providing Card";

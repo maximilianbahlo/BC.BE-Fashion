@@ -230,6 +230,7 @@ page 5079220 "EAN Card"
                     ApplicationArea = All;
                     Caption = 'Ledger Entries';
                     Tooltip = 'Show Ledger Entries';
+                    Image = LedgerEntries;
                     RunObject = Page "EAN Remaining Quantity";
                     RunPageLink = "Item No." = FIELD("Item No."),
                                   "Variant Code" = FIELD("Variant Code"),

@@ -268,6 +268,7 @@ page 5079363 Replenishment
                     Tooltip = 'Create Documents';
                     Image = CreateDocument;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
 

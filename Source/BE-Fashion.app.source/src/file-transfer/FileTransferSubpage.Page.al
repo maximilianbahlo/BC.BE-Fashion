@@ -106,6 +106,7 @@ page 5407800 "File Transfer Subpage"
                         Tooltip = 'Open Folder';
                         Image = Filed;
                         Promoted = true;
+                        PromotedOnly = true;
                         PromotedCategory = Process;
 
                         trigger OnAction()

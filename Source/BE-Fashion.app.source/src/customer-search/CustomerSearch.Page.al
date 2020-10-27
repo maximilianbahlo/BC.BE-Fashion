@@ -283,6 +283,7 @@ page 5407526 "Customer Search"
                     Tooltip = 'Card';
                     Image = View;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category5;
                     RunObject = Page "Customer Card";
                     RunPageLink = "No." = FIELD("Customer No.");
@@ -317,6 +318,7 @@ page 5407526 "Customer Search"
                     Tooltip = 'Clear Filters';
                     Image = ClearFilter;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Category4;
 
                     trigger OnAction()
@@ -335,6 +337,7 @@ page 5407526 "Customer Search"
                     Tooltip = 'New Sales Order';
                     Image = Document;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = New;
                     RunObject = Page "Sales Order";
                     RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");

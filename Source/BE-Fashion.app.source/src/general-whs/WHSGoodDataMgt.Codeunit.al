@@ -507,5 +507,74 @@ codeunit 5232650 "WHS Good Data Mgt."
         WarehouseActivityLine_LT.SetFilter("Bin Code", BinCode_P);
     end;
 
+    procedure RegWhseJnlLineAfterPostItemJnlLine(ItemJournalLine_PT: Record "Item Journal Line"; var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var IsHandled_P: Boolean)
+    var
+        WarehouseJournalLine_LT: Record "Warehouse Journal Line";
+        BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
+        Location_LT: Record Location;
+        WarehouseJournalTemplate_LT: Record "Warehouse Journal Template";
+        WarehouseJournalBatch_LT: Record "Warehouse Journal Batch";
+        WhseJnlRegisterBatch_LC: Codeunit "Whse. Jnl.-Register Batch";
+        WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
+    begin
+        // beterna THK 07.05.20
+        if ItemJournalLine_PT."Bin Code" <> '' then begin
+            if Location_LT.Get(WarehouseJournalLine_PT."Location Code") and Location_LT."Directed Put-away and Pick" then begin
+                if ((WarehouseJournalLine_PT."Entry Type" = WarehouseJournalLine_PT."Entry Type"::"Positive Adjmt.") and (Location_LT."Adjustment Bin Code" = WarehouseJournalLine_PT."To Bin Code")) or
+                   ((WarehouseJournalLine_PT."Entry Type" = WarehouseJournalLine_PT."Entry Type"::"Negative Adjmt.") and (Location_LT."Adjustment Bin Code" = WarehouseJournalLine_PT."From Bin Code"))
+                then begin
+                    WhseJnlRegisterLine_LC.Run(WarehouseJournalLine_PT);
+                    IsHandled_P := true;
+
+                    BEWarehouseSetup_LT.Get();
+                    BEWarehouseSetup_LT.TestField("Whse. Cor. J. Template");
+                    BEWarehouseSetup_LT.TestField("Whse. Cor. J. Batch Name");
+                    WarehouseJournalTemplate_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template");
+                    WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", WarehouseJournalLine_PT."Location Code");
+
+                    WarehouseJournalLine_LT.Reset();
+                    WarehouseJournalLine_LT.SetRange("Journal Template Name", BEWarehouseSetup_LT."Whse. Cor. J. Template");
+                    WarehouseJournalLine_LT.SetRange("Journal Batch Name", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name");
+                    WarehouseJournalLine_LT.SetRange("Location Code", WarehouseJournalLine_PT."Location Code");
+                    WarehouseJournalLine_LT.DeleteAll(true);
+
+                    WarehouseJournalLine_LT.Reset();
+                    WarehouseJournalLine_LT.Init();
+                    WarehouseJournalLine_LT."Journal Template Name" := BEWarehouseSetup_LT."Whse. Cor. J. Template";
+                    WarehouseJournalLine_LT."Journal Batch Name" := BEWarehouseSetup_LT."Whse. Cor. J. Batch Name";
+                    WarehouseJournalLine_LT."Location Code" := WarehouseJournalLine_PT."Location Code";
+                    WarehouseJournalLine_LT."Line No." := 10000;
+
+                    WarehouseJournalLine_LT."Source Code" := WarehouseJournalTemplate_LT."Source Code";
+                    WarehouseJournalLine_LT."Reason Code" := WarehouseJournalBatch_LT."Reason Code";
+                    WarehouseJournalLine_LT."Registering No. Series" := WarehouseJournalBatch_LT."Registering No. Series";
+                    WarehouseJournalLine_LT."Entry Type" := WarehouseJournalLine_LT."Entry Type"::"Positive Adjmt.";
+                    WarehouseJournalLine_LT.SetUpAdjustmentBin();
+
+                    WarehouseJournalLine_LT."Registering Date" := WarehouseJournalLine_PT."Registering Date";
+                    WarehouseJournalLine_LT."Whse. Document Type" := WarehouseJournalLine_LT."Whse. Document Type"::"Whse. Journal";
+                    WarehouseJournalLine_LT."Whse. Document No." := ItemJournalLine_PT."Document No.";
+                    WarehouseJournalLine_LT."Source Document" := WarehouseJournalLine_LT."Source Document"::"Item Jnl.";
+                    WarehouseJournalLine_LT."Source No." := ItemJournalLine_PT."Document No.";
+                    WarehouseJournalLine_LT."Reference Document" := WarehouseJournalLine_LT."Reference Document"::"Item Journal";
+                    WarehouseJournalLine_LT."Reference No." := ItemJournalLine_PT."Document No.";
+
+                    WarehouseJournalLine_LT.Validate("Item No.", WarehouseJournalLine_PT."Item No.");
+                    WarehouseJournalLine_LT.Validate("Variant Code", WarehouseJournalLine_PT."Variant Code");
+                    if WarehouseJournalLine_PT."Entry Type" = WarehouseJournalLine_PT."Entry Type"::"Negative Adjmt." then
+                        WarehouseJournalLine_LT.Validate(Quantity, -WarehouseJournalLine_PT.Quantity)
+                    else
+                        WarehouseJournalLine_LT.Validate(Quantity, WarehouseJournalLine_PT.Quantity);
+                    WarehouseJournalLine_LT.Validate("Zone Code", ItemJournalLine_PT."Zone Code");
+                    WarehouseJournalLine_LT.Validate("Bin Code", ItemJournalLine_PT."Bin Code");
+                    WarehouseJournalLine_LT.Insert(true);
+
+                    Clear(WhseJnlRegisterBatch_LC);
+                    WhseJnlRegisterBatch_LC.Run(WarehouseJournalLine_LT);
+                end;
+            end;
+        end;
+    end;
+
 }
 

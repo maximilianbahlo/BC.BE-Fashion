@@ -3,6 +3,7 @@ table 5407653 "Logistic Correction Header"
     // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
     // beterna MTH 15.08.18 div. Optimierungen #1186
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series
+    // beterna THK 05.05.20 - Validierung in "Location Code" gekürzt - stellplatzgeführte Lagerorte möglich
 
     Caption = 'Logistic Correction Header';
     DrillDownPageID = "Logistic Corrections";
@@ -53,12 +54,6 @@ table 5407653 "Logistic Correction Header"
                 if (xRec."Location Code" <> "Location Code") then
                     UpdateLines(FieldCaption("Location Code"), CurrFieldNo <> 0);
 
-                //beterna MTH 15.08.18...
-                if "Location Code" <> '' then begin
-                    Location_LT.Get("Location Code");
-                    Location_LT.TestField("Bin Mandatory", false);
-                end;
-                //...beterna MTH 15.08.18
             end;
         }
         field(5; "Posting Date"; Date)

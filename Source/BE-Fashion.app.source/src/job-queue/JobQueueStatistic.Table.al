@@ -310,12 +310,12 @@ table 5079231 "Job Queue Statistic"
     [Scope('OnPrem')]
     procedure ShowJobQueueStatistic()
     var
-        JobQueueStatistic_LTT: Record "Job Queue Statistic" temporary;
-        JobQueueStatisticFieldNo_LTT: Record "Job Queue Statistic Field No." temporary;
+        TempJobQueueStatistic_LTT: Record "Job Queue Statistic" temporary;
+        TempJobQueueStatisticFieldNo_LTT: Record "Job Queue Statistic Field No." temporary;
         JobQueueStatistic_LP: Page "Job Queue Statistic";
     begin
-        GetJobQueueStatistic(JobQueueStatistic_LTT, JobQueueStatisticFieldNo_LTT);
-        JobQueueStatistic_LP.SetRec(JobQueueStatistic_LTT, JobQueueStatisticFieldNo_LTT);
+        GetJobQueueStatistic(TempJobQueueStatistic_LTT, TempJobQueueStatisticFieldNo_LTT);
+        JobQueueStatistic_LP.SetRec(TempJobQueueStatistic_LTT, TempJobQueueStatisticFieldNo_LTT);
         JobQueueStatistic_LP.Run();
     end;
 

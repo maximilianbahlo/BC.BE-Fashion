@@ -52,7 +52,6 @@ page 5079404 "Item Journal Sale"
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry Type.';
-                    OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.';
                 }
                 field("Document No."; "Document No.")
                 {
@@ -442,6 +441,7 @@ page 5079404 "Item Journal Sale"
                     ApplicationArea = All;
                     Caption = 'Ledger E&ntries';
                     Tooltip = 'Ledger E&ntries';
+                    Image = LedgerEntries;
                     RunObject = Page "Item Ledger Entries";
                     RunPageLink = "Item No." = FIELD("Item No.");
                     RunPageView = SORTING("Item No.");
@@ -504,6 +504,7 @@ page 5079404 "Item Journal Sale"
                         ApplicationArea = All;
                         Caption = 'BOM Level';
                         Tooltip = 'BOM Level';
+                        Image = BOMLevel;
 
                         trigger OnAction()
                         begin
@@ -531,6 +532,7 @@ page 5079404 "Item Journal Sale"
                     ApplicationArea = All;
                     Caption = '&Calculate Whse. Adjustment';
                     Tooltip = '&Calculate Whse. Adjustment';
+                    Image = CalculateWarehouseAdjustment;
                     Ellipsis = true;
 
                     trigger OnAction()

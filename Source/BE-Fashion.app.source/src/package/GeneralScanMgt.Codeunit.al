@@ -12,6 +12,7 @@ codeunit 5407507 "General Scan Mgt."
     var
         IsManualPackage_G: Boolean;
         ShippingUnit_G: Code[20];
+        WarehouseActivityNo_G: Code[20];
 
     [Scope('OnPrem')]
     procedure CreatePackageHeader(WhsShipHeader_PT: Record "Warehouse Shipment Header"; PackageNo_P: Code[20]): Code[20]
@@ -29,7 +30,10 @@ codeunit 5407507 "General Scan Mgt."
         PackageHeader_LT.Validate("Shipment No.", WhsShipHeader_PT."No.");
         if ShippingUnit_G <> '' then
             PackageHeader_LT.Validate("Shipping Unit", ShippingUnit_G);
-
+        // beterna SFI 16.04.20...
+        if WarehouseActivityNo_G <> '' then
+            PackageHeader_LT."Warehouse Activity No." := WarehouseActivityNo_G;
+        // ... beterna SFI 16.04.20
         FillAddionalFieldsPackageHeader(PackageHeader_LT, WhsShipHeader_PT."No.");
         PackageHeader_LT.Insert(true);
 
@@ -411,6 +415,12 @@ codeunit 5407507 "General Scan Mgt."
     procedure SetShippingUnit(ShippingUnit_P: Code[20])
     begin
         ShippingUnit_G := ShippingUnit_P;
+    end;
+
+    procedure SetPickingDocument(WarehouseActivityNo_P: Code[20])
+    begin
+        // beterna SFI 16.04.20 @PMDE
+        WarehouseActivityNo_G := WarehouseActivityNo_P;
     end;
 }
 

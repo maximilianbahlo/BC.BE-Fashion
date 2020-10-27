@@ -105,6 +105,7 @@ page 5232566 "E - Mail Document Entries"
                 Tooltip = 'Reset Entry';
                 Image = ResetStatus;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

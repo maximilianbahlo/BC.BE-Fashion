@@ -1308,15 +1308,14 @@ codeunit 5079203 "Advice Mgt."
 
     local procedure FindWarehouseRequestForAdvice_FN(var WhseRqst_PT: Record "Warehouse Request"; AdviceHeader_PT: Record "Advice Header")
     begin
-        with AdviceHeader_PT do begin
-            TestField(Status, Status::Created);
-            WhseRqst_PT.SetRange(Type, WhseRqst_PT.Type::Inbound);
-            WhseRqst_PT.SetRange("Source Type", Database::"Advice Line");
-            WhseRqst_PT.SetRange("Source Subtype", 0);
-            WhseRqst_PT.SetRange("Source No.", "No.");
-            WhseRqst_PT.SetRange("Document Status", WhseRqst_PT."Document Status"::Released);
-            GetRequireReceiveRqst_FN(WhseRqst_PT);
-        end;
+        AdviceHeader_PT.TestField(AdviceHeader_PT.Status, AdviceHeader_PT.Status::Created);
+        WhseRqst_PT.SetRange(Type, WhseRqst_PT.Type::Inbound);
+        WhseRqst_PT.SetRange("Source Type", Database::"Advice Line");
+        WhseRqst_PT.SetRange("Source Subtype", 0);
+        WhseRqst_PT.SetRange("Source No.", AdviceHeader_PT."No.");
+        WhseRqst_PT.SetRange("Document Status", WhseRqst_PT."Document Status"::Released);
+        GetRequireReceiveRqst_FN(WhseRqst_PT);
+
     end;
 
     local procedure GetRequireReceiveRqst_FN(var WhseRqst_PT: Record "Warehouse Request")

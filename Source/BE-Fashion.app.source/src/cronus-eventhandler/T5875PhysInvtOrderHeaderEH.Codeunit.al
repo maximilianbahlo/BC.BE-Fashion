@@ -13,5 +13,15 @@ codeunit 5407779 T_5875_PhysInvtOrderHeader_EH
             // [phys-invt] 
             PhysInventoryMgt_LC.DeletePhysInvtMgtByInvtOrder(Rec);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Header", 'OnAfterInitRecord', '', false, false)]
+    local procedure OnAfterInitRecord_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    var
+        PhysInventoryMgt_LC: Codeunit "Phys. Inventory Mgt.";
+    begin
+        // [phys-invt] Fill "Gen. Bus. Posting Group" on Phys. Invt. Order Header.
+        PhysInventoryMgt_LC.FillGenBusPostingGroup(PhysInvtOrderHeader);
+    end;
+
 }
 

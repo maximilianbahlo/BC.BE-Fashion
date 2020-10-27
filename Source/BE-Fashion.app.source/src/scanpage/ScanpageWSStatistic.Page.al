@@ -126,6 +126,7 @@ page 5407512 "Scanpage WS Statistic"
                 Tooltip = '&Details';
                 Image = Statistics;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 

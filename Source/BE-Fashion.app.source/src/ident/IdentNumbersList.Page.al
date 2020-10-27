@@ -110,6 +110,7 @@ page 5079202 "Ident Numbers List"
                     Tooltip = '&Statistics';
                     Image = Statistics;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Ident Card Statistic";
                     RunPageLink = "No." = FIELD("No.");
@@ -127,6 +128,7 @@ page 5079202 "Ident Numbers List"
                         Tooltip = '&Remaining Quantity';
                         Image = ItemLedger;
                         Promoted = true;
+                        PromotedOnly = true;
                         PromotedCategory = Process;
 
                         trigger OnAction()
@@ -141,6 +143,7 @@ page 5079202 "Ident Numbers List"
                         Tooltip = '&All Entries';
                         Image = ItemLedger;
                         Promoted = true;
+                        PromotedOnly = true;
                         PromotedCategory = Process;
 
                         trigger OnAction()

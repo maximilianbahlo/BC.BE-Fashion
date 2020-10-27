@@ -1,4 +1,4 @@
-page 5407703 "Item Selection List"
+page 5079302 "Item Selection List"
 {
     // Fashion NOS (Page Action: NOS Abverkaufsposten zum Nachsortieren)
     // Fashion TB (Textbausteine)

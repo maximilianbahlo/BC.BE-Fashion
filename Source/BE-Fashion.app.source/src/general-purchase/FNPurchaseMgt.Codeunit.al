@@ -150,7 +150,7 @@ codeunit 5407684 "FN Purchase Mgt."
     procedure AddPurchLineToWhsReceipt(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         PurchaseLine_LT: Record "Purchase Line";
-        PurchaseLine_LTT: Record "Purchase Line" temporary;
+        TempPurchaseLine_LTT: Record "Purchase Line" temporary;
         PurchaseHeader_LT: Record "Purchase Header";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         WhseCreateSrcDoc_LC: Codeunit "Whse.-Create Source Document";
@@ -172,15 +172,15 @@ codeunit 5407684 "FN Purchase Mgt."
             ReleasePurchaseDocument_LC.Reopen(PurchaseHeader_LT);
             PurchaseLine_LT.Get(PurchaseLine_LT."Document Type", PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.");
 
-            PurchaseLine_LTT := PurchaseLine_LT;
+            TempPurchaseLine_LTT := PurchaseLine_LT;
 
             PurchaseLine_LT.Validate(Quantity, PurchaseLine_LT.Quantity + 1);
 
-            if PurchaseLine_LT."Direct Unit Cost" <> PurchaseLine_LTT."Direct Unit Cost" then
-                PurchaseLine_LT.Validate("Direct Unit Cost", PurchaseLine_LTT."Direct Unit Cost");
+            if PurchaseLine_LT."Direct Unit Cost" <> TempPurchaseLine_LTT."Direct Unit Cost" then
+                PurchaseLine_LT.Validate("Direct Unit Cost", TempPurchaseLine_LTT."Direct Unit Cost");
 
-            if PurchaseLine_LT."Line Discount %" <> PurchaseLine_LTT."Line Discount %" then
-                PurchaseLine_LT.Validate("Line Discount %", PurchaseLine_LTT."Line Discount %");
+            if PurchaseLine_LT."Line Discount %" <> TempPurchaseLine_LTT."Line Discount %" then
+                PurchaseLine_LT.Validate("Line Discount %", TempPurchaseLine_LTT."Line Discount %");
 
             PurchaseLine_LT.Modify();
 

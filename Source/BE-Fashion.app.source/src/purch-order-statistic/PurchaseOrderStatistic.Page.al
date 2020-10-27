@@ -317,6 +317,7 @@ page 5232539 "Purchase Order Statistic"
                     Tooltip = 'Purchase Order';
                     Image = Document;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
                     ShortCutKey = 'Shift+F7';
@@ -369,8 +370,8 @@ page 5232539 "Purchase Order Statistic"
 
     trigger OnDeleteRecord(): Boolean
     begin
-        PurchOrderStatistic_GTT := Rec;
-        PurchOrderStatistic_GTT.Delete();
+        TempPurchOrderStatistic_GTT := Rec;
+        TempPurchOrderStatistic_GTT.Delete();
         exit(false);
     end;
 
@@ -378,9 +379,9 @@ page 5232539 "Purchase Order Statistic"
     var
         Found_L: Boolean;
     begin
-        PurchOrderStatistic_GTT.Copy(Rec);
-        Found_L := PurchOrderStatistic_GTT.Find(Which);
-        Rec := PurchOrderStatistic_GTT;
+        TempPurchOrderStatistic_GTT.Copy(Rec);
+        Found_L := TempPurchOrderStatistic_GTT.Find(Which);
+        Rec := TempPurchOrderStatistic_GTT;
         exit(Found_L);
     end;
 
@@ -388,9 +389,9 @@ page 5232539 "Purchase Order Statistic"
     var
         ResultSteps_L: Integer;
     begin
-        PurchOrderStatistic_GTT.Copy(Rec);
-        ResultSteps_L := PurchOrderStatistic_GTT.Next(Steps);
-        Rec := PurchOrderStatistic_GTT;
+        TempPurchOrderStatistic_GTT.Copy(Rec);
+        ResultSteps_L := TempPurchOrderStatistic_GTT.Next(Steps);
+        Rec := TempPurchOrderStatistic_GTT;
 
         if ResultSteps_L = 0 then
             CalcValues();
@@ -404,7 +405,7 @@ page 5232539 "Purchase Order Statistic"
     end;
 
     var
-        PurchOrderStatistic_GTT: Record "Purchase Order Statistic" temporary;
+        TempPurchOrderStatistic_GTT: Record "Purchase Order Statistic" temporary;
         QuantityTotal_G: Decimal;
         QuantityCanceled_G: Decimal;
         QuantityShipped_G: Decimal;
@@ -593,35 +594,35 @@ page 5232539 "Purchase Order Statistic"
     [Scope('OnPrem')]
     procedure CalcValues()
     begin
-        PurchOrderStatistic_GTT.CalcSums(Quantity, "Quantity Canceled", "Quantity Shipped", "Quantity Invoiced", "Quantity in Whs. Receipt",
+        TempPurchOrderStatistic_GTT.CalcSums(Quantity, "Quantity Canceled", "Quantity Shipped", "Quantity Invoiced", "Quantity in Whs. Receipt",
                              "Quantity Outst. Order", "Quantity received",
                              "Amount (LCY)", "Amount (LCY) Canceled", "Amount (LCY) Shipped", "Amount (LCY) Invoiced",
                              "Amount (LCY) in Whs. Receipt", "Amount (LCY) Outst. Order", "Amount (LCY) received",
                              "Original Quantity");
 
-        QuantityTotal_G := PurchOrderStatistic_GTT.Quantity;
-        QuantityCanceled_G := PurchOrderStatistic_GTT."Quantity Canceled";
-        QuantityShipped_G := PurchOrderStatistic_GTT."Quantity Shipped";
-        QuantityInvoiced_G := PurchOrderStatistic_GTT."Quantity Invoiced";
-        QuantityInWhsRec_G := PurchOrderStatistic_GTT."Quantity in Whs. Receipt";
-        OutstQuantityOrder_G := PurchOrderStatistic_GTT."Quantity Outst. Order";
-        QuantityReceived_G := PurchOrderStatistic_GTT."Quantity received";
+        QuantityTotal_G := TempPurchOrderStatistic_GTT.Quantity;
+        QuantityCanceled_G := TempPurchOrderStatistic_GTT."Quantity Canceled";
+        QuantityShipped_G := TempPurchOrderStatistic_GTT."Quantity Shipped";
+        QuantityInvoiced_G := TempPurchOrderStatistic_GTT."Quantity Invoiced";
+        QuantityInWhsRec_G := TempPurchOrderStatistic_GTT."Quantity in Whs. Receipt";
+        OutstQuantityOrder_G := TempPurchOrderStatistic_GTT."Quantity Outst. Order";
+        QuantityReceived_G := TempPurchOrderStatistic_GTT."Quantity received";
 
-        OriginalQuantity_G := PurchOrderStatistic_GTT."Original Quantity";
+        OriginalQuantity_G := TempPurchOrderStatistic_GTT."Original Quantity";
 
-        AmountLCYTotal_G := PurchOrderStatistic_GTT."Amount (LCY)";
-        AmountLCYCanceled_G := PurchOrderStatistic_GTT."Amount (LCY) Canceled";
-        AmountLCYShipped_G := PurchOrderStatistic_GTT."Amount (LCY) Shipped";
-        AmountLCYInvoiced_G := PurchOrderStatistic_GTT."Amount (LCY) Invoiced";
-        AmountLCYInWhsRec_G := PurchOrderStatistic_GTT."Amount (LCY) in Whs. Receipt";
-        OutstAmountLCYOrder_G := PurchOrderStatistic_GTT."Amount (LCY) Outst. Order";
-        AmountLCYReceived_G := PurchOrderStatistic_GTT."Amount (LCY) received";
+        AmountLCYTotal_G := TempPurchOrderStatistic_GTT."Amount (LCY)";
+        AmountLCYCanceled_G := TempPurchOrderStatistic_GTT."Amount (LCY) Canceled";
+        AmountLCYShipped_G := TempPurchOrderStatistic_GTT."Amount (LCY) Shipped";
+        AmountLCYInvoiced_G := TempPurchOrderStatistic_GTT."Amount (LCY) Invoiced";
+        AmountLCYInWhsRec_G := TempPurchOrderStatistic_GTT."Amount (LCY) in Whs. Receipt";
+        OutstAmountLCYOrder_G := TempPurchOrderStatistic_GTT."Amount (LCY) Outst. Order";
+        AmountLCYReceived_G := TempPurchOrderStatistic_GTT."Amount (LCY) received";
     end;
 
     [Scope('OnPrem')]
     procedure CopyTempRec_FN(var PurchOrderStatistic_PT: Record "Purchase Order Statistic")
     begin
-        PurchOrderStatistic_GTT.Copy(PurchOrderStatistic_PT, true);
+        TempPurchOrderStatistic_GTT.Copy(PurchOrderStatistic_PT, true);
     end;
 }
 

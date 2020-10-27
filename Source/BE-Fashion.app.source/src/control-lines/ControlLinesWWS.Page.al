@@ -57,6 +57,7 @@ page 5232706 "Control Lines WWS"
                 Tooltip = 'Update View';
                 Image = Recalculate;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
 
                 trigger OnAction()

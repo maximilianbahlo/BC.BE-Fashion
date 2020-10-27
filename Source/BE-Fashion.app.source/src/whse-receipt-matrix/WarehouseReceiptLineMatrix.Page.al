@@ -207,6 +207,7 @@ page 5079280 "Warehouse Receipt Line Matrix"
                     Tooltip = 'Set Shipping Qty. to &Zero';
                     Image = ReturnReceipt;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     ShortCutKey = 'Ctrl+N';
 

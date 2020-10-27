@@ -35,6 +35,7 @@ page 5407797 "Admeas. Prod. Rec. Text"
                 Tooltip = 'Edit &Text';
                 Image = EditLines;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 ShortCutKey = 'Ctrl+E';

@@ -406,7 +406,7 @@ tableextension 5232570 "Purchase Header Ext" extends "Purchase Header"
         field(5079447; "Total Quantity Items"; Decimal)
         {
 
-            CalcFormula = Sum ("Purchase Line".Quantity WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Purchase Line".Quantity WHERE("Document Type" = FIELD("Document Type"),
                                                               "Document No." = FIELD("No."),
                                                               Type = CONST(Item)));
             Caption = 'Total Quantity Items';
@@ -417,7 +417,7 @@ tableextension 5232570 "Purchase Header Ext" extends "Purchase Header"
         field(5079448; "Total Outst. Quantity Items"; Decimal)
         {
 
-            CalcFormula = Sum ("Purchase Line"."Outstanding Quantity" WHERE("Document Type" = FIELD("Document Type"),
+            CalcFormula = Sum("Purchase Line"."Outstanding Quantity" WHERE("Document Type" = FIELD("Document Type"),
                                                                             "Document No." = FIELD("No."),
                                                                             Type = CONST(Item)));
             Caption = 'Total Outst. Quantity Items';
@@ -521,7 +521,7 @@ tableextension 5232570 "Purchase Header Ext" extends "Purchase Header"
         field(5079490; "Payment Terms Description"; Text[100])
         {
 
-            CalcFormula = Lookup ("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
+            CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
             Caption = 'Payment Terms Description';
             Description = 'FN USC 30.07.14';
             Editable = false;
@@ -530,7 +530,7 @@ tableextension 5232570 "Purchase Header Ext" extends "Purchase Header"
         field(5079491; "Shipment Method Description"; Text[100])
         {
 
-            CalcFormula = Lookup ("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
+            CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -538,7 +538,7 @@ tableextension 5232570 "Purchase Header Ext" extends "Purchase Header"
         field(5079492; "Payment Method Description"; Text[100])
         {
 
-            CalcFormula = Lookup ("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
+            CalcFormula = Lookup("Payment Method".Description WHERE(Code = FIELD("Payment Method Code")));
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
@@ -737,13 +737,6 @@ tableextension 5232570 "Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Description = 'FN EDI beterna SKe 05.07.2019';
             InitValue = true;
-        }
-        field(5407834; "Stop Create Variants"; Boolean)
-        {
-
-            Caption = 'Stop Create Variants';
-            DataClassification = CustomerContent;
-            Description = 'beterna CLI 08.08.19';
         }
         // #region purchase_header_extended
         field(5407711; "Agency Name"; Text[100])

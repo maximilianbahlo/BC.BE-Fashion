@@ -133,6 +133,7 @@ page 5407598 "Item Properties Cockpit"
                 Tooltip = 'Webshop Item Price';
                 Image = ViewPage;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Process;
                 RunObject = Page "Sales Prices";
                 RunPageLink = "Item No." = FIELD("Item No.");

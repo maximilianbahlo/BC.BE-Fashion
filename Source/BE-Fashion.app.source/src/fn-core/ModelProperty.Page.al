@@ -154,6 +154,7 @@ page 5138708 "Model Property"
                     Tooltip = 'Get &Template';
                     Image = ApplyTemplate;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
 
                     trigger OnAction()

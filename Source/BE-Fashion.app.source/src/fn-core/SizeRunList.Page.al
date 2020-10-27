@@ -419,6 +419,7 @@ page 5079205 "Size Run List"
                     Tooltip = 'Sizes';
                     Image = List;
                     Promoted = true;
+                    PromotedOnly = true;
                     PromotedCategory = Process;
                     RunObject = Page "Sizes Assigned";
                     RunPageLink = "Size Run" = FIELD(Code);

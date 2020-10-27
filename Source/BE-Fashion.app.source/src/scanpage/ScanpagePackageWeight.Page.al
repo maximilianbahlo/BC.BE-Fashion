@@ -176,6 +176,7 @@ page 5407511 "Scanpage Package Weight"
                 Tooltip = 'Scan &Tracking';
                 Image = Track;
                 Promoted = true;
+                PromotedOnly = true;
                 PromotedCategory = Category4;
                 PromotedIsBig = true;
 

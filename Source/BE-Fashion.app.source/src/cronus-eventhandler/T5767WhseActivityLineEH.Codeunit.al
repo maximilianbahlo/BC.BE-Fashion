@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 5767 "Warehouse Activity Line".
-/// Modules: [cronus-object-functions] 
+/// Modules: [cronus-object-functions] [pmde]
 /// </summary>
 codeunit 5232646 T_5767_WhseActivityLine_EH
 {
@@ -51,6 +51,15 @@ codeunit 5232646 T_5767_WhseActivityLine_EH
     begin
         // [cronus-object-functions] Hide Message when Warehouse Activity Line has been deleted.
         WhseActivLineFunctions_LC.HideMessage(IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, 5767, 'OnAfterTransferFromPickWkshLine', '', false, false)]
+    local procedure OnAfterTransferFromPickWkshLine(var WarehouseActivityLine: Record "Warehouse Activity Line"; WhseWorksheetLine: Record "Whse. Worksheet Line")
+    var
+        WhseActivLineFunctions_LC: Codeunit "Whse.Activ.-Line Functions";
+    begin
+        // [pmde]
+        WhseActivLineFunctions_LC.FillPickWkshLine(WarehouseActivityLine, WhseWorksheetLine);
     end;
 }
 
