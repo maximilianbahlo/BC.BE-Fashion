@@ -1,13 +1,4 @@
 # Name: BE-Fashion CI pipeline
-#
-# Desc: - create project configuration
-#       - build project
-#       - pull latest changes
-#       - compile and publish latest changes
-#       - create sql backup
-#       - create artifacts
-# Todo: - automated tests
-#
 
 trigger:
 - master
@@ -15,28 +6,94 @@ trigger:
 pool:
   name: BC.BE-Fashion
 
-steps:
-- checkout: self
-  path: src
-  
-- task: PowerShell@2
-  displayName: 'Get BC.DevToolkit'
-  inputs:
-    filePath: 'CloneDevToolkit.ps1'
-    arguments: '-TargetPath $(Agent.BuildDirectory)'
-    errorActionPreference: 'continue'
-    ignoreLASTEXITCODE: true
-- task: PowerShell@2
-  displayName: 'Remove existing project'
-  inputs:
-    filePath: 'Remove-ExistingNavContainer.ps1'
-    arguments: '-BaseFolder $(Agent.BuildDirectory)'
-    errorActionPreference: 'continue'
-    ignoreLASTEXITCODE: true
-- task: PowerShell@2
-  displayName: 'Call InstallNavContainer'
-  inputs:
-    filePath: 'CallInstallNavContainer.ps1'
-    arguments: '-SourcesDirectory $(Build.SourcesDirectory) -SourceBranchName $(Build.SourceBranchName) -BaseFolder $(Agent.BuildDirectory)'
-    errorActionPreference: 'continue'
-    ignoreLASTEXITCODE: true
+variables:
+- name: devtoolkitdir
+  value: BC.DevToolkit
+- group: be-fashion-17-de-onprem-offset-0
+
+stages:
+- stage: environment
+  displayName: Create BC.DevToolkit containers
+  jobs:
+  - job: Environment
+    steps:
+    - task: InlinePowershell@1
+      displayName: 'Get BC.DevToolkit'
+      inputs:
+        Script: |
+          param (
+              [Parameter(Mandatory=$true)]
+              [ValidateNotNullOrEmpty()]
+              [string] $TargetPath
+          )
+          Set-Location $TargetPath      
+          $env:GIT_REDIRECT_STDERR = '2>&1'
+          $AUTH=[Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes(":$(REPO_PAT)"))
+          if($false -eq (Test-Path -Path ${{ variables.devtoolkitdir }})){
+              git clone $(DevToolkitRepo) ${{ variables.devtoolkitdir }}
+          }
+          Set-Location ${{ variables.devtoolkitdir }}
+          git checkout $(DevToolkitBranch)
+          git pull
+        ScriptArguments: '-TargetPath $(Agent.BuildDirectory)'
+
+    - task: PowerShell@2
+      displayName: 'Compose down project'
+      inputs:
+        filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\Remove-ExistingNavContainer.ps1'
+        arguments: '-BaseFolder $(Agent.BuildDirectory)'
+        errorActionPreference: 'continue'
+        ignoreLASTEXITCODE: true
+        
+    - task: DeleteFiles@1
+      displayName: 'Remove project'
+      inputs:
+        SourceFolder: '$(Agent.BuildDirectory)\$(ProjectName)'
+        Contents: '*'
+        RemoveSourceFolder: true
+
+    - checkout: self
+      path: src
+
+    - task: PowerShell@2
+      displayName: 'InstallNavContainer'
+      inputs:
+        filePath: '$(Agent.BuildDirectory)\${{ variables.devtoolkitdir }}\Dynamics.Developer.Toolkit\src\pipeline\CallInstallNavContainer.ps1'
+        arguments: '-SourcesDirectory $(Build.SourcesDirectory) -SourceBranchName $(Build.SourceBranchName) -BaseFolder $(Agent.BuildDirectory) -DevToolkitDirectory ${{ variables.devtoolkitdir }} -DatabaseBackup $(DatabaseBackup)'
+        errorActionPreference: 'continue'
+        ignoreLASTEXITCODE: true
+        
+- stage: publish
+  displayName: Publish all apps
+  jobs:
+  - job: Publish
+    steps:
+    - task: PowerShell@2
+      displayName: 'PublishAllApps'
+      inputs:
+        filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\PublishAllApps.ps1'    
+        errorActionPreference: 'continue'
+        ignoreLASTEXITCODE: true
+
+- stage: test
+  displayName: Invoke test apps
+  jobs:
+  - job: Befashion
+    displayName: 'BE-Fashion Tests'
+    steps:
+    - task: PowerShell@2
+      displayName: 'Invoke "BE-Fashion Tests"'
+      inputs:
+        filePath: '$(Agent.BuildDirectory)\$(ProjectName)\links\Invoke-Tests.ps1'
+        arguments: '-extensionId "776916b8-9ccb-4b66-9272-c0542e6290de" -XUnitResultFileName $(Agent.BuildDirectory)\TestResults\be-fashion-tests.xml'
+        errorActionPreference: 'continue'
+        ignoreLASTEXITCODE: true
+    - task: PublishTestResults@2
+      displayName: 'Publish test results'
+      inputs:
+        testResultsFormat: 'XUnit'
+        testResultsFiles: '*.xml'
+        searchFolder: '$(Agent.BuildDirectory)\TestResults\'
+        testRunTitle: 'BE-Fashion Tests'
+
+

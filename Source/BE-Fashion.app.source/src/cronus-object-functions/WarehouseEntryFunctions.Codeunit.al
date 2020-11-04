@@ -100,7 +100,7 @@ codeunit 5138667 "Warehouse Entry Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure FillFNFieldsInInsertToBinContent(BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry")
+    procedure FillFNFieldsInInsertToBinContent(var BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry")
     var
         Item_LT: Record Item;
         Zone_LT: Record Zone;

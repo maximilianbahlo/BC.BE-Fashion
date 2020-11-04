@@ -653,6 +653,7 @@ codeunit 5079326 "Commission Mgt."
     procedure UpdateSalesCommissionLines(ChangedFieldName: Text[100]; SalesLine_PT: Record "Sales Line")
     var
         DocumentCommissionLine_LT: Record "Document Commission Line";
+        DocumentCommissionLine2_LT: Record "Document Commission Line";
     begin
         DocumentCommissionLine_LT.Reset();
         DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
@@ -670,11 +671,17 @@ codeunit 5079326 "Commission Mgt."
                 SalesLine_PT.FieldName("Agent No."):
                 repeat
                     // change primary key
-                    DocumentCommissionLine_LT.Rename(DocumentCommissionLine_LT.Type,
-                                                    DocumentCommissionLine_LT."Document Type",
-                                                    DocumentCommissionLine_LT."Document No.",
-                                                    DocumentCommissionLine_LT."Document Line No.",
-                                                    SalesLine_PT."Agent No.");
+                    if not DocumentCommissionLine2_LT.Get(DocumentCommissionLine_LT.Type,
+                                DocumentCommissionLine_LT."Document Type",
+                                DocumentCommissionLine_LT."Document No.",
+                                DocumentCommissionLine_LT."Document Line No.",
+                                SalesLine_PT."Agent No.")
+                                then
+                        DocumentCommissionLine_LT.Rename(DocumentCommissionLine_LT.Type,
+                                                        DocumentCommissionLine_LT."Document Type",
+                                                        DocumentCommissionLine_LT."Document No.",
+                                                        DocumentCommissionLine_LT."Document Line No.",
+                                                        SalesLine_PT."Agent No.");
                 until DocumentCommissionLine_LT.Next() = 0;
             end
         else

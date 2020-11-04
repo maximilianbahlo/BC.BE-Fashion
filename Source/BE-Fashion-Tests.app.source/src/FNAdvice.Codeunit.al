@@ -29,8 +29,7 @@ codeunit 92014 "FN Advice"
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         FNPurchaseDocuments_LC: Codeunit "FN Purchase Documents";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedDocumentNo_L: Code[20];
+
     begin
         // beterna JZw 02.07.2019
         // [FEATURE] [Purchase] [ADVICE]
@@ -47,7 +46,6 @@ codeunit 92014 "FN Advice"
         // lagermitarbeiter anlegen
         LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, FALSE);
         // Nr. für Geb. Einkaufslieferung zwischenspeichern
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), FALSE);
         // EK- Bestellung freigeben
         LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
         // Wareneingang erstellen
@@ -101,9 +99,7 @@ codeunit 92014 "FN Advice"
         WarehouseRequest_LT: Record "Warehouse Request";
         GetSourceAdvices_LR: Report "Get Source Advices";
         FNPurchaseDocuments_LC: Codeunit "FN Purchase Documents";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
-        PostedDocumentNo_L: Code[20];
     begin
         // beterna SKe 24.07.2019
         // [FEATURE] [Purchase] [ADVICE]
@@ -121,9 +117,6 @@ codeunit 92014 "FN Advice"
 
         // lagermitarbeiter anlegen
         LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, FALSE);
-
-        // Nr. für Geb. Einkaufslieferung zwischenspeichern
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), FALSE);
 
         // EK- Bestellung freigeben
         LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
@@ -247,9 +240,7 @@ codeunit 92014 "FN Advice"
         WarehouseRequest_LT: Record "Warehouse Request";
         GetSourceAdvices_LR: Report "Get Source Advices";
         FNPurchaseDocuments_LC: Codeunit "FN Purchase Documents";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
-        PostedDocumentNo_L: Code[20];
         NoOfILE_L: Integer;
         NoOfWE_L: Integer;
     begin
@@ -272,7 +263,6 @@ codeunit 92014 "FN Advice"
 
         LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, Vendor_LT."No.");
         LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, false);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), false);
         LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
 
         // [GIVEN] Wareneingang erstellen
@@ -415,9 +405,7 @@ codeunit 92014 "FN Advice"
         WarehouseRequest_LT: Record "Warehouse Request";
         GetSourceAdvices_LR: Report "Get Source Advices";
         FNPurchaseDocuments_LC: Codeunit "FN Purchase Documents";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
-        PostedDocumentNo_L: Code[20];
         NoOfILE_L: Integer;
         NoOfWE_L: Integer;
     begin
@@ -441,7 +429,6 @@ codeunit 92014 "FN Advice"
 
         LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, Vendor_LT."No.");
         LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, false);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), false);
         LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
 
         // [GIVEN] Wareneingang erstellen
@@ -576,8 +563,6 @@ codeunit 92014 "FN Advice"
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         FNPurchaseDocuments_LC: Codeunit "FN Purchase Documents";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedDocumentNo_L: Code[20];
         Advice_LTP: TestPage Advice;
     begin
         // beterna SKe 10.08.2020
@@ -592,7 +577,6 @@ codeunit 92014 "FN Advice"
 
         LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, Vendor_LT."No.");
         LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, false);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), false);
         LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
 
         LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);

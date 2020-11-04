@@ -17,7 +17,7 @@ codeunit 5407752 C_7301_WhseJnlRegisterLine_EH
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", 'OnBeforeBinContentInsert', '', false, false)]
-    local procedure OnBeforeBinContentInsert(BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry")
+    local procedure OnBeforeBinContentInsert(var BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry")
     var
         WarehouseEntryFunctions_LC: Codeunit "Warehouse Entry Functions";
     begin

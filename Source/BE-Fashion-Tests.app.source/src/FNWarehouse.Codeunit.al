@@ -163,6 +163,39 @@ codeunit 92017 "FN Warehouse"
 
     end;
 
+    [Test]
+    procedure CheckFashionAttributesOnBinContent()
+    var
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        Location_LT: Record Location;
+        Bin_LT: Record Bin;
+        BinContent_LT: Record "Bin Content";
+    begin
+        // beterna SKe 30.10.2020
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Post pos. adj. on bin and check size run, size and colour on the created bin content.
+
+        Initialize();
+
+        // [GIVEN] Create location with bin
+        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
+        LibraryWarehouse_GC.CreateBin(Bin_LT, Location_LT.Code, LibraryUtility_GC.GenerateGUID(), '', '');
+
+        // [WHEN] Post pos. adjustment
+        LibraryInventoryFN_GC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
+        CreateAndPostItemJournalLine(2, Item_LT."No.", ItemVariant_LT.Code, Location_LT.Code, Bin_LT.Code, 1);
+
+        // [THEN] Fashion attributes must be filled on warehouse entry
+        BinContent_LT.Get(Location_LT.Code, Bin_LT.Code, Item_LT."No.", ItemVariant_LT.Code, Item_LT."Base Unit of Measure");
+        BinContent_LT.TestField("Size Run", ItemVariant_LT."Size Run");
+        BinContent_LT.TestField(Size, ItemVariant_LT.Size);
+        BinContent_LT.TestField(Colour, ItemVariant_LT.Colour);
+        BinContent_LT.TestField("Item Category Code", Item_LT."Item Category Code");
+        BinContent_LT.TestField("Item Description", Item_LT.Description);
+        BinContent_LT.TestField("Item No. 2", Item_LT."No. 2");
+    end;
+
     local procedure CreateAndPostItemJournalLine(EntryType: Option; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Bin: Code[20]; Quantity: Decimal)
     var
         ItemJournalLine: Record "Item Journal Line";
