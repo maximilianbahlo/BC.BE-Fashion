@@ -9,7 +9,6 @@ pool:
 variables:
 - name: devtoolkitdir
   value: BC.DevToolkit
-- group: be-fashion-17-de-onprem-offset-0
 
 stages:
 - stage: environment
