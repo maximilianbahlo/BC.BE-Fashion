@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138653 "Planning Entry Info temp."
 {
 

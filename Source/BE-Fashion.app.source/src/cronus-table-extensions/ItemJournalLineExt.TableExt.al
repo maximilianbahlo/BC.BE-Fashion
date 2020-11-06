@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079201 "Item Journal Line Ext" extends "Item Journal Line"
 {
     // Fashion Keys:  Item No.,Variant Code
@@ -648,15 +652,13 @@ tableextension 5079201 "Item Journal Line Ext" extends "Item Journal Line"
             Description = 'FN WHS';
             Editable = false;
         }
-        field(5232655; "Whse. Source Document"; Option)
+        field(5232655; "Whse. Source Document"; Enum "Warehouse Journal Source Document")
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Document';
             Description = 'FN WHS';
             Editable = false;
-            OptionCaption = ',S. Order,S. Invoice,S. Credit Memo,S. Return Order,P. Order,P. Invoice,P. Credit Memo,P. Return Order,Inb. Transfer,Outb. Transfer,Prod. Consumption,Item Jnl.,Phys. Invt. Jnl.,Reclass. Jnl.,Consumption Jnl.,Output Jnl.,BOM Jnl.,Serv Order,Whse. Receipt,Transfer';
-            OptionMembers = ,"S. Order","S. Invoice","S. Credit Memo","S. Return Order","P. Order","P. Invoice","P. Credit Memo","P. Return Order","Inb. Transfer","Outb. Transfer","Prod. Consumption","Item Jnl.","Phys. Invt. Jnl.","Reclass. Jnl.","Consumption Jnl.","Output Jnl.","BOM Jnl.","Serv Order","Whse. Receipt",Transfer;
         }
         field(5232656; "Whse. Source Code"; Code[20])
         {

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079490 "IN DESADV Correction Protocol"
 {
     Caption = 'IN DESADV Correction Protocol';

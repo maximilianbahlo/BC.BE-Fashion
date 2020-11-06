@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138677 "Whse.-Shipment Rele. Functions"
 {
     // [pmde]    

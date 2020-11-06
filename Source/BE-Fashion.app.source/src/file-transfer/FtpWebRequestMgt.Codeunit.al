@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5407596 "Ftp Web Request Mgt."
 {
     // beterna KWE 11.07.19 - angelegt

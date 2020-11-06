@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 codeunit 5079203 "Advice Mgt."
 {
     // Fashion LDIFF

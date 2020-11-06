@@ -1,3 +1,7 @@
+/// <summary>
+/// [collection]
+/// Modules: 
+/// </summary>
 table 5138708 "Collection Header"
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

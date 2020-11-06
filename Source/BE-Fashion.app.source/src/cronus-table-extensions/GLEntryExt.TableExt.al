@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407855 "G/L Entry Ext" extends "G/L Entry"
 {
     fields

@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-costs]
+/// Modules: 
+/// </summary>
 codeunit 5079204 "Whse. Freight Cost Mgt."
 {
     // BEDAV SF 26.02.16 Angelegt

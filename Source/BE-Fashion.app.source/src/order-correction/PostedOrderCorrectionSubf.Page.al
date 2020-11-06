@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-correction]
+/// Modules: 
+/// </summary>
 page 5232571 "Posted Order Correction Subf."
 {
     // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen

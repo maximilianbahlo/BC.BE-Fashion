@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 table 5407596 "Quality Check Criteria"
 {
     Caption = 'Quality Check Criteria';

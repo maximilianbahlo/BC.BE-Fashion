@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 table 5079391 "Calculation Regulation"
 {
     Caption = 'Calculation Regulation';

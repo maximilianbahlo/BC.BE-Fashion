@@ -1,3 +1,7 @@
+/// <summary>
+/// [agent]
+/// Modules: 
+/// </summary>
 page 5232633 "Agents Assigned List"
 {
     ApplicationArea = All;

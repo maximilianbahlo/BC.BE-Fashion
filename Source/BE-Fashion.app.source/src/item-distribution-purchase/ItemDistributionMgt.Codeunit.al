@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-distribution-purchase]
+/// Modules: 
+/// </summary>
 codeunit 5079320 "Item Distribution Mgt."
 {
     // BEDAV CTA MTH 01.07.15 - alle Fkt. aus T5079310 u. T5079311 hierher verschoben

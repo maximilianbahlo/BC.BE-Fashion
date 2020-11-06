@@ -1,3 +1,7 @@
+/// <summary>
+/// [gratification]
+/// Modules: 
+/// </summary>
 page 5079248 "Gratification Lines Subform"
 {
     // BEDAV THK 23.04.14 - komplett überarbeitet

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079421 "OUT INVOIC"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407884 "Purch. Cr. Memo Subform Ext" extends "Purch. Cr. Memo Subform"
 {
     layout

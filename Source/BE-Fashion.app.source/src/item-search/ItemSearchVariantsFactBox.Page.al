@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-search]
+/// Modules: 
+/// </summary>
 page 5407522 "Item Search Variants FactBox"
 {
     // BEDAV USC 14.02.13 aus ML übernommen

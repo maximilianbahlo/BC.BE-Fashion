@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079227 "Warehouse Employees Ext" extends "Warehouse Employees"
 {
     actions

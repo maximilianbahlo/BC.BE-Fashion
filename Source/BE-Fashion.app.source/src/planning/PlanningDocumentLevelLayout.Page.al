@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138645 "Planning Document Level Layout"
 {
     Caption = 'Planning Document Level Layout';

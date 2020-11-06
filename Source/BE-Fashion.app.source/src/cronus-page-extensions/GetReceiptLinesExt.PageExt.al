@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407702 "Get Receipt Lines Ext" extends "Get Receipt Lines"
 {
     layout

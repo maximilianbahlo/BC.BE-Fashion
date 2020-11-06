@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079238 "Whse. Journal Batches Ext" extends "Whse. Journal Batches"
 {
     actions

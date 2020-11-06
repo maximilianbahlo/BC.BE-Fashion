@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 // pageextension 402 "Sales Order Statistics Ext" extends "Sales Order Statistics"
 // {
 //     layout

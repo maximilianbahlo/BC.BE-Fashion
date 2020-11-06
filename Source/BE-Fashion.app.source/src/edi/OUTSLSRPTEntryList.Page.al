@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407767 "OUT SLSRPT Entry List"
 {
     ApplicationArea = All;

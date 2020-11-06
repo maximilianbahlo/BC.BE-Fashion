@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5232664 "RECADV Diff. in Qty. Reason"
 {
     // BEDAV USC 20.03.15 aus Pohland übernommen

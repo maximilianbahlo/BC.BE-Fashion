@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232701 "Sales Price Ext" extends "Sales Price"
 {
     // Fashion Key:

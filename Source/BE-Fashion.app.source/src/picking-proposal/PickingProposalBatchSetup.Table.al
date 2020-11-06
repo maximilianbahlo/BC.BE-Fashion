@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 table 5407839 "Picking Proposal Batch Setup"
 {
     // beterna MTH 01.10.18 Objekt erstellt

@@ -1,4 +1,8 @@
 /// <summary>
+/// [pmde]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [pmde]
 /// </summary>
@@ -13,27 +17,35 @@ page 5407678 "MDE Free Put-away"
     {
         area(content)
         {
-            usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            usercontrol(FocusHandler; "BET FN FocusHandler")
             {
-
-                trigger ControlAddInReady()
-                begin
-                    InitXpansionMDE;
-                end;
-
-                trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-                begin
-                    //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
-                    if eventName = 'init' then
-                        exit;
-
-                    HandleXpansionMDE(nodeID, eventName, value);
-                end;
-
-                trigger CloseRequested()
-                begin
-                end;
+                ApplicationArea = All;
             }
+            usercontrol(SoundHandler; "BET FN SoundHandler")
+            {
+                ApplicationArea = All;
+            }
+            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            // {
+
+            //     trigger ControlAddInReady()
+            //     begin
+            //         InitXpansionMDE;
+            //     end;
+
+            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
+            //     begin
+            //         //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
+            //         if eventName = 'init' then
+            //             exit;
+
+            //         HandleXpansionMDE(nodeID, eventName, value);
+            //     end;
+
+            //     trigger CloseRequested()
+            //     begin
+            //     end;
+            // }
             field("WarehouseEmployee_GT.""Location Code"" + ' | ' +MDEProcess_GTT.""Transfer Bin Scanned Descr."""; WarehouseEmployee_GT."Location Code" + ' | ' + MDEProcess_GTT."Transfer Bin Scanned Descr.")
             {
                 ApplicationArea = All;
@@ -146,7 +158,6 @@ page 5407678 "MDE Free Put-away"
         MDEGeneralMgt_GC: Codeunit "MDE General Mgt.";
         MDEFreeMovementMgt_GC: Codeunit "MDE Free Movement Mgt.";
         XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox;
-        XpansionAudio_G: Option " ",Hint,Success,Error,ErrorScan;
         NodeID_G: Option GuidingButtonID,ResetButtonID,PutBoxID,ToggleSwitch,QuantityField;
         ScannedValueIs_G: Option Fehler,WAH,Bin,EAN,Lagerort,Quantity;
         ErrorOption_G: Option "Ungültiger Wert",Lagerort,"Fehler in CU";
@@ -165,9 +176,9 @@ page 5407678 "MDE Free Put-away"
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         GeneralMDE_LC: Codeunit C_5778_WhseCreatePick_EH;
     begin
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + FreePutAwayLbl + ',width:100%');
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'value:,title:' + ScanLocationLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitch), '', 'value:' + ActivateCancelLbl + ',active:false,disabled:false');
+        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + FreePutAwayLbl + ',width:100%');
+        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'value:,title:' + ScanLocationLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitch), '', 'value:' + ActivateCancelLbl + ',active:false,disabled:false');
     end;
 
     local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
@@ -205,25 +216,14 @@ page 5407678 "MDE Free Put-away"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
     end;
 
-    local procedure PlaySound(XpansionAudio_P: Option " ",Hint,Success,Error,ErrorScan; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET FN AudioType"; Message_P: Text)
     var
         MDEGeneralMgt_LC: Codeunit "MDE General Mgt.";
     begin
-        case XpansionAudio_P of
-            XpansionAudio_P::Error:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::Error));
-            XpansionAudio_P::ErrorScan:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::ErrorScan));
-            XpansionAudio_P::Hint:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::Hint));
-            XpansionAudio_P::Success:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_G::Success));
-            XpansionAudio_P::" ":
-                ;
-        end;
+        CurrPage.SoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         case ErrorOption_G of
@@ -243,25 +243,25 @@ page 5407678 "MDE Free Put-away"
 
     local procedure ActivateScan(Activate_P: Boolean)
     begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'keypressevent', 'false')
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'keypressevent', 'true');
-        end;
+        // if Activate_P then begin
+        //     DeactivateScan_G := not Activate_P;
+        //     CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'keypressevent', 'false')
+        // end else begin
+        //     DeactivateScan_G := Activate_P;
+        //     CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'keypressevent', 'true');
+        // end;
     end;
 
     local procedure UpdatePutBox()
     begin
-        if MDEProcess_GTT."Transfer Bin Code" = '' then begin
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:Scanne/Erfasse Quell-Stellplatz');
-        end else
-            if MDEProcess_GTT.Barcode = '' then begin
-                CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:Scanne/Erfasse Barcode');
-            end else begin
-                CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:Scanne/Erfasse Ziel-Stellplatz');
-            end;
+        // if MDEProcess_GTT."Transfer Bin Code" = '' then begin
+        //     CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:Scanne/Erfasse Quell-Stellplatz');
+        // end else
+        //     if MDEProcess_GTT.Barcode = '' then begin
+        //         CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:Scanne/Erfasse Barcode');
+        //     end else begin
+        //         CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:Scanne/Erfasse Ziel-Stellplatz');
+        //     end;
     end;
 
     local procedure SetScanFactor()
@@ -314,11 +314,11 @@ page 5407678 "MDE Free Put-away"
                 UpdatePutBox;
                 if HasError_P then begin
                     ClearPutBox();
-                    PlaySound(XpansionAudio_G::ErrorScan, StrSubstNo(ScanValueIsNotValidErr, Value_P, MDEFreeMovementMgt_GC.GetFreePutAwayCaption));
+                    PlaySound(Enum::"BET FN AudioType"::ErrorScan, StrSubstNo(ScanValueIsNotValidErr, Value_P, MDEFreeMovementMgt_GC.GetFreePutAwayCaption));
                 end;
             end;
         end else begin
-            PlaySound(XpansionAudio_G::Error, StrSubstNo(ScanValueIsNotValidErr, Value_P, MDEFreeMovementMgt_GC.GetFreePutAwayCaption));
+            PlaySound(Enum::"BET FN AudioType"::Error, StrSubstNo(ScanValueIsNotValidErr, Value_P, MDEFreeMovementMgt_GC.GetFreePutAwayCaption));
         end;
     end;
 
@@ -335,7 +335,7 @@ page 5407678 "MDE Free Put-away"
         if not Evaluate(DecimalBuffer_L, Value_P) then
             Error(EnterADecimalErr);
         MDEProcess_GTT.Quantity := DecimalBuffer_L;
-        CurrPage.Xpansion.Focus(Format(NodeID_G::PutBoxID));
+        CurrPage.FocusHandler.Focus(Format(NodeID_G::PutBoxID));
     end;
 
     local procedure "###Start Scan###"()
@@ -386,7 +386,7 @@ page 5407678 "MDE Free Put-away"
         end;
 
         if not MDEProcess_GTT."Is Cancel" then begin
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::ToggleSwitch), 'init', 'value:Storno Aktiviert/Storno Deaktiviert,active:false,disabled:false');
+            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::ToggleSwitch), 'init', 'value:Storno Aktiviert/Storno Deaktiviert,active:false,disabled:false');
         end;
     end;
 }

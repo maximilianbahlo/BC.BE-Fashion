@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407545 "Dynamic Attribute Export"
 {
     // Fashion BE.Commerce

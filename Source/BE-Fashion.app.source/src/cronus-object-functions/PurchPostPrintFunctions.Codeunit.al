@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079449 "Purch-Post Print Functions"
 {
     // beterna CLI 10.05.19 Objekte angelegt, Code-Isolierung: FN-Code aus COD92 ausgelagert

@@ -1,3 +1,7 @@
+/// <summary>
+/// [job-queue]
+/// Modules: 
+/// </summary>
 codeunit 5232579 "Job Queue Functions"
 {
     trigger OnRun()

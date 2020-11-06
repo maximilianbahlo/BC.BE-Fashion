@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 codeunit 5407641 "Doc. Commission Line Buffer"
 {
     // Single Instance

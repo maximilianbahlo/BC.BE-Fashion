@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079482 "IN DESADV Line"
 {
     Caption = 'IN DESADV Line';

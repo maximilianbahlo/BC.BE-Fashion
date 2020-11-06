@@ -1,4 +1,8 @@
 /// <summary>
+/// [pmde]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [pmde]
 /// </summary>
@@ -16,6 +20,7 @@ codeunit 5407666 "MDE General Mgt."
         Bin_LT: Record Bin;
         EAN_LT: Record EAN;
         ItemCrossReference_LT: Record "Item Cross Reference";
+        ItemReference_LT: Record "Item Reference";
         PackageHeader_LT: Record "Package Header";
         PickingCarriageHeader_PT: Record "Picking Carriage Header";
         PickingCarriageLine_LT: Record "Picking Carriage Line";
@@ -103,15 +108,12 @@ codeunit 5407666 "MDE General Mgt."
         if ItemCrossReference_LT.Count = 1 then
             exit(3);  //wie EAN behandeln
 
-        if CopyStr(Value_P, 1, 1) = 'P' then begin
-            ItemCrossReference_LT.Reset();
-            ItemCrossReference_LT.SetCurrentKey("Cross-Reference Type", "Cross-Reference No.");
-            ItemCrossReference_LT.SetRange("Cross-Reference Type", ItemCrossReference_LT."Cross-Reference Type"::"Bar Code");
-            ItemCrossReference_LT.SetFilter("Cross-Reference No.", '%1', CopyStr(Value_P, 1, StrLen(Value_P) - 1) + '*');
-            if ItemCrossReference_LT.Count = 1 then begin
-                exit(3);  //wie EAN behandeln
-            end;
-        end;
+        ItemReference_LT.Reset();
+        ItemReference_LT.SetCurrentKey("Reference Type", "Reference No.");
+        ItemReference_LT.SetRange("Reference Type", ItemCrossReference_LT."Cross-Reference Type"::"Bar Code");
+        ItemReference_LT.SetRange("Reference No.", Value_P);
+        if ItemReference_LT.Count = 1 then
+            exit(3);  //wie EAN behandeln
 
         if Evaluate(DecimalBuffer_L, Value_P) and
             (DecimalBuffer_L < 99999)
@@ -134,7 +136,7 @@ codeunit 5407666 "MDE General Mgt."
         exit(0);
     end;
 
-
+    [Obsolete('Replaced by GetItemReferenceNo().', '17.0')]
     procedure GetItemVariantFromBarcode(Barcode_P: Code[20]; var ItemVariant_PT: Record "Item Variant"): Boolean
     var
         EAN_LT: Record EAN;
@@ -171,7 +173,29 @@ codeunit 5407666 "MDE General Mgt."
         exit(false);
     end;
 
+    procedure GetItemVariantFromItemReferenceBarcode(Barcode_P: Code[20]; var ItemVariant_PT: Record "Item Variant"): Boolean
+    var
+        EAN_LT: Record EAN;
+        ItemReference_LT: Record "Item Reference";
+        ItemVariant_LT: Record "Item Variant";
+    begin
+        if EAN_LT.Get(Barcode_P) then begin
+            ItemVariant_PT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
+            exit(true);
+        end;
 
+        ItemReference_LT.Reset();
+        ItemReference_LT.SetCurrentKey("Reference Type", "Reference No.");
+        ItemReference_LT.SetRange("Reference Type", ItemReference_LT."Reference Type"::"Bar Code");
+        ItemReference_LT.SetRange("Reference No.", Barcode_P);
+        if ItemReference_LT.FindFirst and (ItemReference_LT.Next() = 0) then begin //gescannter Barcode muss eindeutig sein
+            ItemVariant_PT.Get(ItemReference_LT."Item No.", ItemReference_LT."Variant Code");
+            exit(true);
+        end;
+        exit(false);
+    end;
+
+    [Obsolete('Replaced by GetBarcodeFromItemVariant2().', '17.0')]
     procedure GetBarcodeFromItemVariant(var ItemVariant_PT: Record "Item Variant"; var BarCode_P: Code[20]; var BarcodeType_P: Option " ",EAN,"Barcode Cross Reference")
     var
         EAN_LT: Record EAN;
@@ -195,6 +219,38 @@ codeunit 5407666 "MDE General Mgt."
             if ItemCrossReference_LT.FindLast then begin
                 BarCode_P := ItemCrossReference_LT."Cross-Reference No.";
                 BarcodeType_P := BarcodeType_P::"Barcode Cross Reference";
+                exit;
+            end;
+        end;
+
+        //wenn nichts gefunden wird dann Typ und Barcode zurücksetrzten
+        Clear(BarCode_P);
+        BarcodeType_P := BarcodeType_P::" ";
+    end;
+
+    procedure GetBarcodeFromItemVariant2(var ItemVariant_PT: Record "Item Variant"; var BarCode_P: Code[20]; var BarcodeType_P: Option " ",EAN,"Barcode Item Reference")
+    var
+        EAN_LT: Record EAN;
+        ItemReference_LT: Record "Item Reference";
+    begin
+        EAN_LT.Reset();
+        EAN_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
+        EAN_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
+        EAN_LT.SetRange("Variant Code", ItemVariant_PT.Code);
+        if EAN_LT.FindLast then begin
+            BarCode_P := EAN_LT.Code;
+            BarcodeType_P := BarcodeType_P::EAN;
+            exit;
+        end else begin
+
+            ItemReference_LT.Reset();
+            ItemReference_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure", "Reference Type", "Reference No.", "Discontinue Bar Code");
+            ItemReference_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
+            ItemReference_LT.SetRange("Variant Code", ItemVariant_PT.Code);
+            ItemReference_LT.SetRange("Reference Type", ItemReference_LT."Reference Type"::"Bar Code");
+            if ItemReference_LT.FindLast then begin
+                BarCode_P := ItemReference_LT."Reference No.";
+                BarcodeType_P := BarcodeType_P::"Barcode Item Reference";
                 exit;
             end;
         end;

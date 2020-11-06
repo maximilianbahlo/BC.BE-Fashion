@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407702 "GLN Participants"
 {
     // BEDAV BL 27.05.2016 : keine EDI Adresse mehr in Source Type

@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 report 5079301 "Quality Check Report"
 {
     ApplicationArea = All;

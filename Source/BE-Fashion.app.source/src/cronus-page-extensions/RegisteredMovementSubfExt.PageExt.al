@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407887 "Registered Movement Subf. Ext" extends "Registered Movement Subform"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138649 "Planning View"
 {
     DrillDownPageID = "Model Card";

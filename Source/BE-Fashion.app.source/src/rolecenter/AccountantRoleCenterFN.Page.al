@@ -1,3 +1,7 @@
+/// <summary>
+/// [rolecenter]
+/// Modules: 
+/// </summary>
 page 5232604 "Accountant Role Center FN"
 {
     Caption = 'Accountant Role Center';

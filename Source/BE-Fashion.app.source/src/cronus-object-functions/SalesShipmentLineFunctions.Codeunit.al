@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232561 "Sales Shipment Line Functions"
 {
     // beterna KWE 20.08.2019 - angelegt

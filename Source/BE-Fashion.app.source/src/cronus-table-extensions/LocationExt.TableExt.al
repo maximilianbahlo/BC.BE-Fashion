@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407866 "Location Ext" extends Location
 {
     // Fashion Keys: Ranking,Sequence

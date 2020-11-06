@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5232610 "Logistician Activities"
 {
     // Fashion Scan Kommissionierung

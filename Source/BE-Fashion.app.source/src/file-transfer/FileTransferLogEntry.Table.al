@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 table 5407800 "File Transfer Log Entry"
 {
     // beterna StK 13.10.17 - Erstellt

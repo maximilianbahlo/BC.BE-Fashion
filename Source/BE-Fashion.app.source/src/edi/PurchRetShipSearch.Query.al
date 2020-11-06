@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 query 5407702 "Purch Ret. Ship Search"
 {
 

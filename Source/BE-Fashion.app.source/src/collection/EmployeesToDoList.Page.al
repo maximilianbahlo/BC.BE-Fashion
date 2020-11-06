@@ -1,3 +1,7 @@
+/// <summary>
+/// [collection]
+/// Modules: 
+/// </summary>
 page 5079439 "Employees To Do List"
 {
     ApplicationArea = All;

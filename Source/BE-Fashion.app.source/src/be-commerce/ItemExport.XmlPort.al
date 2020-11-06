@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407541 "Item Export"
 {
     // BEDAV BE.Commerce CW  22.11.13 Objekt angelegt

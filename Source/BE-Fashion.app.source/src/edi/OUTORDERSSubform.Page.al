@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079462 "OUT ORDERS Subform"
 {
     Caption = 'Lines';

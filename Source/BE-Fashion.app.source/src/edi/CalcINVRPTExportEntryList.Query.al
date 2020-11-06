@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 query 5407705 "Calc INVRPT Export Entry List"
 {
     // beterna TSC 21.08.2017 Zusätzlich CreateOUTINVRPTAdjustment_Filt

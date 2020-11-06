@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407720 "Physical Inventory Orders Ext" extends "Physical Inventory Orders"
 {
     actions

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079476 "OUT INVRPT Subform"
 {
     Caption = 'Lines';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [create-item-prices]
+/// Modules: 
+/// </summary>
 codeunit 5079217 "Create Item Prices Mgt."
 {
     trigger OnRun()

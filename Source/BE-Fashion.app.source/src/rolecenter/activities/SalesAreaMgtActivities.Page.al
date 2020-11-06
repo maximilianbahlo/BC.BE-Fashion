@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5232729 "Sales Area Mgt. Activities"
 {
     // BEDAV USC 13.07.16 Rollencenter angelegt, auf Basis Vorlage aus ENTW_FN_Demo_2016 (Ticket 719)

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 page 5232583 "Item Picture Part"
 {
     // Show default picture for item. Use "Picture"-field on item table or fashion documents.

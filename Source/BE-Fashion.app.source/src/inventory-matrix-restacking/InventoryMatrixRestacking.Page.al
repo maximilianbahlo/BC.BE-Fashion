@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix-restacking]
+/// Modules: 
+/// </summary>
 page 5407804 "Inventory Matrix Restacking"
 {
     // //TODO

@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-purchase]
+/// Modules: 
+/// </summary>
 page 5232574 "Purchase Prices ListPart"
 {
     Caption = 'Purchase Prices';

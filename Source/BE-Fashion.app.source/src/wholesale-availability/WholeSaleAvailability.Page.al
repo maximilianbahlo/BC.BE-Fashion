@@ -1,3 +1,7 @@
+/// <summary>
+/// [wholesale-availability]
+/// Modules: 
+/// </summary>
 page 5079307 "Whole Sale Availability"
 {
     // Zeilenarten:

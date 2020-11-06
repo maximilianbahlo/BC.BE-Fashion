@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix-restacking]
+/// Modules: 
+/// </summary>
 table 5407804 "Reg. Inv. Restacking Lines"
 {
     // //### 090219 LINK: Gruppennummer (eine pro Umschichtungsdurchlauf)

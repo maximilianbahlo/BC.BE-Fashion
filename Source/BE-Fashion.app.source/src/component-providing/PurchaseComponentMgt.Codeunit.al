@@ -1,3 +1,7 @@
+/// <summary>
+/// [component-providing]
+/// Modules: 
+/// </summary>
 codeunit 5407730 "Purchase Component Mgt."
 {
     // beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)

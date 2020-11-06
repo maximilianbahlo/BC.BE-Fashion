@@ -1,3 +1,7 @@
+/// <summary>
+/// [redistribution]
+/// Modules: 
+/// </summary>
 table 5079272 "Redistribution Item"
 {
     // BEDAV USC 22.07.15 Description: Text30 => Text50

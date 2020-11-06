@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079429 "CaptionManagement Functions"
 {
 

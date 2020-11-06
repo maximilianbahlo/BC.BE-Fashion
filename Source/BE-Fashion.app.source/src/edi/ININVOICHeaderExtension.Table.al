@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079495 "IN INVOIC Header Extension"
 {
     // BEDAV SK 26.03.12 BTEINV V.15, Zusätzl. Kopfsatz,

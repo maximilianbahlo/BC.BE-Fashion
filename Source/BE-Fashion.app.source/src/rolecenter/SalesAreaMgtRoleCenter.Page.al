@@ -1,3 +1,7 @@
+/// <summary>
+/// [rolecenter]
+/// Modules: 
+/// </summary>
 page 5232728 "Sales Area Mgt. Role Center"
 {
     // BEDAV USC 13.07.16 Rollencenter angelegt, auf Basis Vorlage aus ENTW_FN_Demo_2016 (Ticket 719)

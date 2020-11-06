@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 table 5079257 "Retail Action Assigned"
 {
     // BEDAV USC 22.07.15 Item Description: Text30 => Text50

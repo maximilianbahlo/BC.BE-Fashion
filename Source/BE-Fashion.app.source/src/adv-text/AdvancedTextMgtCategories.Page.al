@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-text]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 page 5232641 "Advanced Text Mgt. Categories"
 {

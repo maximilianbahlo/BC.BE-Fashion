@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 page 5079434 "Ship. Ag. Label URL´s"
 {
     ApplicationArea = All;

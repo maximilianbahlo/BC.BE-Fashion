@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-correction]
+/// Modules: 
+/// </summary>
 table 5079254 "Order Correction Buffer"
 {
     // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen

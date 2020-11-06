@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138669 "Release Sales Document Fcts."
 {
     // beterna SKe 21.05.2019 - erstellt.

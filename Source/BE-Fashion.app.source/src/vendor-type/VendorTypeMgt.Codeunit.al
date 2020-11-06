@@ -1,3 +1,7 @@
+/// <summary>
+/// [vendor-type]
+/// Modules: 
+/// </summary>
 codeunit 5407718 "Vendor Type Mgt."
 {
     // beterna FD 09.03.17  - #867 New object

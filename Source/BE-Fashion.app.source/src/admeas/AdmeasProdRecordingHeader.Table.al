@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 table 5407729 "Admeas. Prod. Recording Header"
 {

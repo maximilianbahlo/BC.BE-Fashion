@@ -1,3 +1,7 @@
+/// <summary>
+/// [job-queue]
+/// Modules: 
+/// </summary>
 table 5079231 "Job Queue Statistic"
 {
     // BEDAV CLI 29.08.16 Fkt. JobQueueStatSetFields --> TODO von Merge

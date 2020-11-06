@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407567 "Dynamic Attributes Ass. Sub"
 {
     // BE.Commerce

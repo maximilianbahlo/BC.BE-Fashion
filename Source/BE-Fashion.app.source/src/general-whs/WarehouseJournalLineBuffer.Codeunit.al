@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-whs]
+/// Modules: 
+/// </summary>
 codeunit 5079417 "Warehouse Journal Line Buffer"
 {
     // Single Instance Lagerplatzbuchung
@@ -167,12 +171,12 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
             TempWhseJnlLine_GTT.Get('', '', PostedWhseReceiptLine_PT."Location Code", PostedWhseReceiptLine_PT."Line No.");
             TempWhseJnlLine_GTT."Line No." := 0;
             TempWhseJnlLine_GTT."Reference No." := PostedWhseReceiptLine_PT."Posted Source No.";
-            // ToDo
             TempWhseJnlLine_GTT."Registering Date" := PostedWhseReceiptLine_PT."Posting Date";
             TempWhseJnlLine_GTT."Whse. Document Type" := TempWhseJnlLine_GTT."Whse. Document Type"::Receipt;
             TempWhseJnlLine_GTT."Whse. Document No." := PostedWhseReceiptLine_PT."No.";
             TempWhseJnlLine_GTT."Whse. Document Line No." := PostedWhseReceiptLine_PT."Line No.";
             TempWhseJnlLine_GTT."Registering No. Series" := PostedWhseReceiptHeader_PT."No. Series";
+            OnBeforeRegisterWhseJnlLines(TempWhseJnlLine_GTT, PostedWhseReceiptHeader_PT, PostedWhseReceiptLine_PT);
 
             ItemTrackingMgt_LC.SplitWhseJnlLine(TempWhseJnlLine_GTT, WhseJnlLine2_LT, TempTrackingSpecification_PTT, false);
             if WhseJnlLine2_LT.Find('-') then
@@ -201,7 +205,6 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
     begin
         // beterna SKe 14.06.2019
         // Analog "Whse.-Post Receipt" InsertWhseItemEntryRelation()
-        // ToDo: in originalfkt. prüfen, wann ItemEntryRelationCreated true ist
         if ItemEntryRelationCreated_G then begin
             if TempWhseItemEntryRelation_LT.Find('-') then begin
                 repeat
@@ -226,13 +229,12 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
 
     local procedure InsertTempWhseJnlLine_FN(PostedWhseRcptLine_PT: Record "Posted Whse. Receipt Line")
     var
-        SourceCodeSetup_LT: Record "Source Code Setup";
+        WhseItemTrackingSetup: Record "Item Tracking Setup";
         Location: Record Location;
+        SourceCodeSetup_LT: Record "Source Code Setup";
         ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
         WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
         WMSMgt_LC: Codeunit "WMS Management";
-        SNRequired: Boolean;
-        LNRequired: Boolean;
     begin
         // beterna SKe 14.06.2019
         // Analog "Whse.-Post Receipt" InsertTempWhseJnlLine()
@@ -296,16 +298,30 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
                       TempWhseJnlLine_GTT."Reference Document"::"Posted T. Receipt";
                 end;
         end;
+
         // analog COD5760 CreateWhseJnlLine
         WhsePostReceiptFN_LC.FillFNFieldsOnWarehouseJournalLine(TempWhseJnlLine_GTT, PostedWhseRcptLine_PT);
+        OnBeforeInsertTempWhseJnlLine(TempWhseJnlLine_GTT, PostedWhseRcptLine_PT);
 
-        ItemTrackingMgt_LC.CheckWhseItemTrkgSetup(PostedWhseRcptLine_PT."Item No.", SNRequired, LNRequired, false);
-        if SNRequired then
-            PostedWhseRcptLine_PT.TestField(PostedWhseRcptLine_PT."Qty. per Unit of Measure", 1);
+        ItemTrackingMgt_LC.GetWhseItemTrkgSetup(PostedWhseRcptLine_PT."Item No.", WhseItemTrackingSetup);
+        if WhseItemTrackingSetup."Serial No. Required" then
+            PostedWhseRcptLine_PT.TestField("Qty. per Unit of Measure", 1);
 
-        WMSMgt_LC.CheckWhseJnlLine(TempWhseJnlLine_GTT, 0, 0, false);
+        CheckWhseJnlLine(TempWhseJnlLine_GTT);
         TempWhseJnlLine_GTT.Insert();
+    end;
 
+    local procedure CheckWhseJnlLine(var TempWhseJnlLine: Record "Warehouse Journal Line" temporary)
+    var
+        IsHandled: Boolean;
+        WMSMgt: Codeunit "WMS Management";
+    begin
+        IsHandled := false;
+        OnBeforeCheckWhseJnlLine(TempWhseJnlLine, IsHandled);
+        if IsHandled then
+            exit;
+
+        WMSMgt.CheckWhseJnlLine(TempWhseJnlLine, 0, 0, false);
     end;
 
     [Scope('OnPrem')]
@@ -390,6 +406,21 @@ codeunit 5079417 "Warehouse Journal Line Buffer"
         Clear(GotFashionSetup_G);
         Clear(GotBEWarehouseSetup_G);
         Clear(ItemEntryRelationCreated_G);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckWhseJnlLine(var TempWhseJnlLine: Record "Warehouse Journal Line" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTempWhseJnlLine(var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; PostedWhseReceiptLine: Record "Posted Whse. Receipt Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRegisterWhseJnlLines(var TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary; var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line")
+    begin
     end;
 }
 

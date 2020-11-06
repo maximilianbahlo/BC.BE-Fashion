@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079433 "Prod. Order Line Ext" extends "Prod. Order Line"
 {
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell

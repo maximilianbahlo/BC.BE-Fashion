@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079247 "Job Queue Entry Card Ext" extends "Job Queue Entry Card"
 {
     layout

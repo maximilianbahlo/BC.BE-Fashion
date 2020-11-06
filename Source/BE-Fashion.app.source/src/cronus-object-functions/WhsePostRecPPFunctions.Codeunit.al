@@ -1,4 +1,8 @@
 /// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [scancheck] [intercompany]
 /// </summary>

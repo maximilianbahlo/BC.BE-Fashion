@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-purchase]
+/// Modules: 
+/// </summary>
 page 5232564 "Get Purch. Receipts"
 {
     // Fashion beterna SFI 06.07.18 Permissions TableData Purch. Rcpt. Header=rm

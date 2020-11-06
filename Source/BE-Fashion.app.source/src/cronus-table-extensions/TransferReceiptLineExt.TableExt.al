@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232673 "Transfer Receipt Line Ext" extends "Transfer Receipt Line"
 {
     // Fashion BE.Commerce (neue Felder 5407541..5407545)

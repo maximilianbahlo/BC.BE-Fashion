@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 table 5407534 "Temp. Phys. Inventory Deviance"
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

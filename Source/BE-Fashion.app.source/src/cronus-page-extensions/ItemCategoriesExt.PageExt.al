@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407708 "Item Categories Ext" extends "Item Categories"
 {
     layout

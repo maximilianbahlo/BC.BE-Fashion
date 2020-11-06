@@ -13,21 +13,17 @@ page 5407675 "MDE Numpad"
     {
         area(content)
         {
-            usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            usercontrol(Numpad; "MDE Numpad")
             {
 
-                trigger ControlAddInReady()
+                trigger OnReady()
                 begin
                     InitXpansionMDENumpad();
                 end;
 
-                trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
+                trigger OnChange(Value: Decimal)
                 begin
-                    HandleXpansionMDENumpad(nodeID, eventName, value);
-                end;
-
-                trigger CloseRequested()
-                begin
+                    HandleXpansionMDENumpad(Value);
                 end;
             }
         }
@@ -40,21 +36,18 @@ page 5407675 "MDE Numpad"
     var
         InitValue_G: Text;
         Value_G: Text;
-        XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox,NumPad;
-        Dummy_G: Text;
-        Height_G: Text;
         RecordQtyLbl: Label 'Input quantity';
 
     local procedure InitXpansionMDENumpad()
     begin
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::NumPad), Format(XpansionElements_G::NumPad), '', 'value:' + InitValue_G + ',' + 'keypress:true');
+        // CurrPage.Numpad.Initialize('value:' + InitValue_G + ',' + 'keypress:true');
     end;
 
-    local procedure HandleXpansionMDENumpad(NodeID_P: Text; EventName_P: Text; Value_P: Text)
+    local procedure HandleXpansionMDENumpad(Value_P: Decimal)
     begin
-        if (Value_P <> '') then begin
-            Value_G := Value_P;
-        end;
+        // if (Value_P <> '') then begin
+        //     Value_G := Value_P;
+        // end;
     end;
 
 
@@ -65,9 +58,9 @@ page 5407675 "MDE Numpad"
         CurrPage.Caption := RecordQtyLbl;
 
         //Ein Datensatz wg. Lookup
-        Init();
-        Number := 1;
-        Insert();
+        Rec.Init();
+        Rec.Number := 1;
+        Rec.Insert();
     end;
 
 

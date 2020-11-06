@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 codeunit 5138634 "Planning Document Filter Mgmt."
 {
     SingleInstance = true;

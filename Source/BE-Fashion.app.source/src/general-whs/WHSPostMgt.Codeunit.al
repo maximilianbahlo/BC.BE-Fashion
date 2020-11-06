@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-whs]
+/// Modules: 
+/// </summary>
 codeunit 5232651 "WHS Post Mgt."
 {
     // BEDAV USC 03.11.14 - EXIT, wenn es keine stellplatzgeführten Lagerorte gibt

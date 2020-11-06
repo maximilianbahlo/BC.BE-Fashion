@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079449 "EDI Brand Conversion"
 {
     ApplicationArea = All;

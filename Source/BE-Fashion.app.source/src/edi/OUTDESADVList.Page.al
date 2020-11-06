@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079498 "OUT DESADV List"
 {
     ApplicationArea = All;

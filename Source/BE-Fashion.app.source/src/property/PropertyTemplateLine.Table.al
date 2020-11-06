@@ -1,3 +1,7 @@
+/// <summary>
+/// [property]
+/// Modules: 
+/// </summary>
 table 5138687 "Property Template Line"
 {
     Caption = 'Property Template Line';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-bonus]
+/// Modules: 
+/// </summary>
 page 5079347 "Sales Bonus"
 {
     ApplicationArea = All;

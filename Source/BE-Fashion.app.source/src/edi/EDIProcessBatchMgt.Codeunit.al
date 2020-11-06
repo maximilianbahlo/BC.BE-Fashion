@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5407701 "EDI Process Batch Mgt."
 {
 

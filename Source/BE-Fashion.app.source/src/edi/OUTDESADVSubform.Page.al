@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079497 "OUT DESADV Subform"
 {
     // BEDAV BL 02.01.2017 : Feld "EPC" eingefügt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079437 "Sales-Post Functions"
 {
     // beterna SKe 15.04.2019 - erstellt (#11605).

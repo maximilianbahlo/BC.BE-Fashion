@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 table 5079310 "Distribution Line Purchase"
 {
     // BEDAV MTH 01.07.15 - Einbindung Filialklassen

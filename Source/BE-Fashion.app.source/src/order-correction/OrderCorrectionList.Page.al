@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-correction]
+/// Modules: 
+/// </summary>
 page 5079263 "Order Correction List"
 {
     ApplicationArea = All;

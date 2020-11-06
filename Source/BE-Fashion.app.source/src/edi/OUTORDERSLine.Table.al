@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079459 "OUT ORDERS Line"
 {
     Caption = 'OUT ORDERS Line';

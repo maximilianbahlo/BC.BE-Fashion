@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407735 "Posted Phys. Invt. Rec. Ext" extends "Posted Phys. Invt. Recording"
 {
     actions

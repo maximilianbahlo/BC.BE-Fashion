@@ -1,3 +1,7 @@
+/// <summary>
+/// [required-components]
+/// Modules: 
+/// </summary>
 table 5138710 "Required Components"
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

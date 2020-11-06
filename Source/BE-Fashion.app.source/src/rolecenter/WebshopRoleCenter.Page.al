@@ -1,3 +1,7 @@
+/// <summary>
+/// [rolecenter]
+/// Modules: 
+/// </summary>
 page 5407556 "Webshop Role Center"
 {
     // BE.Commerce

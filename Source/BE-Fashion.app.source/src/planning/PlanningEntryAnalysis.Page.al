@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138666 "Planning Entry Analysis"
 {
     ApplicationArea = All;

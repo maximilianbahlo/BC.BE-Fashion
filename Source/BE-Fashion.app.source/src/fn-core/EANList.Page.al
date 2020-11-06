@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079221 "EAN List"
 {
     // BEDAV USC 14.10.15 diverse Felder ein- und ausgeblendet

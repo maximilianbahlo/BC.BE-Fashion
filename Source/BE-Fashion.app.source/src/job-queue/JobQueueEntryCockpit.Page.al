@@ -1,3 +1,7 @@
+/// <summary>
+/// [job-queue]
+/// Modules: 
+/// </summary>
 page 5079442 "Job Queue Entry Cockpit"
 {
     ApplicationArea = All;

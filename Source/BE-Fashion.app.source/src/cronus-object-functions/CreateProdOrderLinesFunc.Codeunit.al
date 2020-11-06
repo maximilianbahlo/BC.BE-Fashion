@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138713 "Create Prod. Order Lines Func."
 {
     // beterna CLI 26.07.19 Code-Isolierung: - COD99000787 "Create Prod. Order Lines" kopiert
@@ -50,10 +54,8 @@ codeunit 5138713 "Create Prod. Order Lines Func."
         MfgSetup.Get();
 
         ProdOrder2_PT.TestField("Source No.");
-        ProdOrder2_PT.TestField("Starting Time");
-        ProdOrder2_PT.TestField("Starting Date");
-        ProdOrder2_PT.TestField("Ending Time");
-        ProdOrder2_PT.TestField("Ending Date");
+        ProdOrder2_PT.TestField("Starting Date-Time");
+        ProdOrder2_PT.TestField("Ending Date-Time");
         if Direction_P = Direction_P::Backward then
             ProdOrder2_PT.TestField("Due Date");
 
@@ -251,10 +253,8 @@ codeunit 5138713 "Create Prod. Order Lines Func."
         ProdOrderLine."Scrap %" := Item."Scrap %";
         OnInitProdOrderLineAfterScrap(ProdOrderLine, ProdOrder);
         ProdOrderLine."Due Date" := ProdOrder."Due Date";
-        ProdOrderLine."Starting Date" := ProdOrder."Starting Date";
-        ProdOrderLine."Starting Time" := ProdOrder."Starting Time";
-        ProdOrderLine."Ending Date" := ProdOrder."Ending Date";
-        ProdOrderLine."Ending Time" := ProdOrder."Ending Time";
+        ProdOrderLine."Starting Date-Time" := ProdOrder."Starting Date-Time";
+        ProdOrderLine."Ending Date-Time" := ProdOrder."Ending Date-Time";
         ProdOrderLine."Planning Level Code" := 0;
         ProdOrderLine."Inventory Posting Group" := Item."Inventory Posting Group";
         ProdOrderLine.UpdateDatetime();

@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 table 5079412 "Print Matrix Container Header"
 {
     Caption = 'Print Matrix Container Header';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079468 "IN SLSRPT Subform"
 {
     // BEDAV BL 01.02.2017 : Int. Felder eingeblendet

@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 table 5079406 "Shipment Date"
 {
     Caption = 'Shipment Date';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5407806 "Item Description PDM"
 {
     // beterna KWE 25.04.19 - Code-Isolierung: Dateizugriff und .NET entfernt

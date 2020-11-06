@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-whs]
+/// Modules: 
+/// </summary>
 page 5407737 "Regist. Whse.Activity Requests"
 {
     ApplicationArea = All;

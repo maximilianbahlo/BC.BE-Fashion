@@ -1,3 +1,7 @@
+/// <summary>
+/// [chart]
+/// Modules: 
+/// </summary>
 codeunit 5407511 "Top Ten Items Chart Mgt."
 {
     // BEDAV FD 16.03.16 New object to display top 10 items by sale bar chart

@@ -1,3 +1,7 @@
+/// <summary>
+/// [external-link]
+/// Modules: 
+/// </summary>
 codeunit 5407859 "External Link Mgt."
 {
     // beterna GVO 09.11.2018 - Anlage Objekt

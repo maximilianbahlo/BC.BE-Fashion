@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079483 "IN DESADV Header Archive"
 {
     // BEDAV FL 09.02.17 - Delete Trigger

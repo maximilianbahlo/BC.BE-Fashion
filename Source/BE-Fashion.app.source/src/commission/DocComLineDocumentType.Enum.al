@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 enum 5079200 "Doc. Com. Line Document Type"
 {
     Extensible = true;

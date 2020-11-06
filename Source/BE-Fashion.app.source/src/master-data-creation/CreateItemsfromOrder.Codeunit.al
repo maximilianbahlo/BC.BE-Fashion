@@ -1,3 +1,7 @@
+/// <summary>
+/// [master-data-creation]
+/// Modules: 
+/// </summary>
 codeunit 5079300 "Create Items from Order"
 {
     // BEDAV LW Testfield auf Colour + House Colour ausgebaut

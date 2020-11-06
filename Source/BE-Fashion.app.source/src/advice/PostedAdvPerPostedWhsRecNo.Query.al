@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 query 5407560 "PostedAdv. Per PostedWhsRecNo"
 {
     // Verwendung Avise

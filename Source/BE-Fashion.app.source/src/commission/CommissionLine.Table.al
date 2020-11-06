@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 table 5079325 "Commission Line"
 {
     // Fashion PROV

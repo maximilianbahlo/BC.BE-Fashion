@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407541 "Webshop Setup"
 {
     // BE.Commerce

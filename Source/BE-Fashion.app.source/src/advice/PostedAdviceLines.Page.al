@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 page 5232629 "Posted Advice Lines"
 {
     ApplicationArea = All;

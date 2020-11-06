@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407684 "Comment Line Ext" extends "Comment Line"
 {
     // Fashion NOT,WHS

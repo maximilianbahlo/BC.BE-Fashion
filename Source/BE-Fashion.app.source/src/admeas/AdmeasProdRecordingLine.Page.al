@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 page 5407796 "Admeas. Prod. Recording Line"
 {

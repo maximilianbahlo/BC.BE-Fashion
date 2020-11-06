@@ -1,3 +1,7 @@
+/// <summary>
+/// [ident]
+/// Modules: 
+/// </summary>
 table 5079245 "Label Type"
 {
     // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt

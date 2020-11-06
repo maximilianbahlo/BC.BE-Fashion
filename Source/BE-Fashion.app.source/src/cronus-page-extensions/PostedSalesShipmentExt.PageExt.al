@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407818 "Posted Sales Shipment Ext" extends "Posted Sales Shipment"
 {
     layout

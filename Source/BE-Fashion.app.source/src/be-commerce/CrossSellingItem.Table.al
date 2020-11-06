@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407554 "Cross Selling Item"
 {
     // BE.Commerce

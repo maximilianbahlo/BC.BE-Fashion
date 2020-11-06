@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407747 "Posted Purchase Receipts Ext" extends "Posted Purchase Receipts"
 {
     layout

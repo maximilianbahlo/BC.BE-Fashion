@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079299 "Pstd. Phys. Invt. Ord. Hdr Ext" extends "Pstd. Phys. Invt. Order Hdr"
 {
     // BEDAV SF 29.03.15 Merge

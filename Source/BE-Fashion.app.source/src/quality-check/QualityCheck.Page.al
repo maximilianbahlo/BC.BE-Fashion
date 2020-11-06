@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 page 5232671 "Quality Check"
 {
     // beterna FD 09.03.17  - #867 Agenturverwaltung

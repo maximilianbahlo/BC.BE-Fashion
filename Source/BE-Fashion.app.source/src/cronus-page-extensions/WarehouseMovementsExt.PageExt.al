@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079231 "Warehouse Movements Ext" extends "Warehouse Movements"
 {
     layout

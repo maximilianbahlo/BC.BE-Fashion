@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407684 "Assembly Orders Ext" extends "Assembly Orders"
 {
     layout

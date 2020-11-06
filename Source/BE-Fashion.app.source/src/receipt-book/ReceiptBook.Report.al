@@ -1,3 +1,7 @@
+/// <summary>
+/// [receipt-book]
+/// Modules: 
+/// </summary>
 report 5079390 "Receipt Book"
 {
     ApplicationArea = All;

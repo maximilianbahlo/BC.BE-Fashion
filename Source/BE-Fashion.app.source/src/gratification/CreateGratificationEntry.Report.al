@@ -1,3 +1,7 @@
+/// <summary>
+/// [gratification]
+/// Modules: 
+/// </summary>
 report 5079246 "Create Gratification Entry"
 {
     // BEDAV THK 23.04.14 - komplett überarbeitet

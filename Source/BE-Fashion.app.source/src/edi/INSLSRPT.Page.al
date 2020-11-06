@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079467 "IN SLSRPT"
 {
     // BEDAV BL 01.02.2017 : Page Layout angeglichen

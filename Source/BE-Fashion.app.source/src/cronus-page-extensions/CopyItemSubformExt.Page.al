@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 page 5079231 "Copy Item Subform Ext"
 {
 

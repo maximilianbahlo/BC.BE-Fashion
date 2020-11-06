@@ -1,3 +1,7 @@
+/// <summary>
+/// [master-data-creation]
+/// Modules: 
+/// </summary>
 page 5079369 "Create Variants View"
 {
     // BEDAV   USC 04.11.15 Anpassung an neues Farbdatenmodell

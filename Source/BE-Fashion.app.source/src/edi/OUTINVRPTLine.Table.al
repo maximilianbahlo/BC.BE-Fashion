@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079468 "OUT INVRPT Line"
 {
     Caption = 'OUT INVRPT Line';

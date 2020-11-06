@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407618 "Param. Short Term Profit"
 {
     Caption = 'Parameter Short Term Profit';

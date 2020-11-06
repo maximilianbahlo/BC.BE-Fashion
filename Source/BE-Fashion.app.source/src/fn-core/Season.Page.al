@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079230 Season
 {
     // BEDAV CLI 03.08.15 - Fktn. GetSelectionFilter_FN

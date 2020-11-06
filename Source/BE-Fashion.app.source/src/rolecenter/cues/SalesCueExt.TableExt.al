@@ -1,3 +1,7 @@
+/// <summary>
+/// [cues]
+/// Modules: 
+/// </summary>
 tableextension 5232699 "Sales Cue Ext" extends "Sales Cue"
 {
     // Fashion FK

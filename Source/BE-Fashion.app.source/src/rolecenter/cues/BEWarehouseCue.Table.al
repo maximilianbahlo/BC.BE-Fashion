@@ -1,3 +1,7 @@
+/// <summary>
+/// [cues]
+/// Modules: 
+/// </summary>
 table 5232651 "BE.Warehouse Cue"
 {
     Caption = 'BE.Warehouse Cue';

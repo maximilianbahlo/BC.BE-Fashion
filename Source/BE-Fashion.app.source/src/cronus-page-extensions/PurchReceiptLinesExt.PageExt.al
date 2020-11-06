@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407885 "Purch. Receipt Lines Ext" extends "Purch. Receipt Lines"
 {
     layout

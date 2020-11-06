@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079218 "Statistic Colour"
 {
     // beterna DAN 17.11.17 RGB-Werte für Farbkästchen bei Kreditorfarben = interne Farbe

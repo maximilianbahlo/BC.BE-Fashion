@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138647 "Planning Doc. Date Reference"
 {
     Caption = 'Planning Doc. Date Reference';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079453 "SalesPost Prepayment Functions"
 {
     // beterna CLI 16.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD442 ausgelagert

@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 page 5079298 "Distrib. Attached Order Lines"
 {
     ApplicationArea = All;

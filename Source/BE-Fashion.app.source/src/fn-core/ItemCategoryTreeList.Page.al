@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079242 "Item Category Tree List"
 {
     // BEDAV DAN 01.03.2017 erstellt #885

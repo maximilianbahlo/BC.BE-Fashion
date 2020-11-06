@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232557 "Item Ledger Entry Functions"
 {
     // beterna KWE 20.08.2019 - angelegt

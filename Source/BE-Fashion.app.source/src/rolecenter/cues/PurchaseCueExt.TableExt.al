@@ -1,3 +1,7 @@
+/// <summary>
+/// [cues]
+/// Modules: 
+/// </summary>
 tableextension 5232568 "Purchase Cue Ext" extends "Purchase Cue"
 {
     // BEDAV LT 20.04.15 Field 5079222

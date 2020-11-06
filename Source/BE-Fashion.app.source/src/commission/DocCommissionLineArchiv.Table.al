@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 table 5079337 "Doc. Commission Line Archiv"
 {
     Caption = 'Doc. Commission Line Archiv';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [gratification]
+/// Modules: 
+/// </summary>
 codeunit 5079247 "Post Gratification"
 {
     // BEDAV THK 23.04.14 - komplett überarbeitet

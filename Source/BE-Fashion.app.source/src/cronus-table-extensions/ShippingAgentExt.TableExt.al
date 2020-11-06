@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232679 "Shipping Agent Ext" extends "Shipping Agent"
 {
     // Fashion SAL

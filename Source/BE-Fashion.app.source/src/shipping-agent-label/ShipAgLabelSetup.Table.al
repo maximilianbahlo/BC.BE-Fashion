@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 table 5232727 "Ship. Ag. Label Setup"
 {
     // beterna YB 28.08.17 neue Felder ID 600-691 für Post CH angelegt

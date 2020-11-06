@@ -1,3 +1,7 @@
+/// <summary>
+/// [in-season-controlling]
+/// Modules: 
+/// </summary>
 query 5407661 "GetInSeason Per Location"
 {
 

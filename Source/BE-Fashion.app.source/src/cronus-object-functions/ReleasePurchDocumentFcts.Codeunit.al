@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079421 "Release Purch. Document Fcts."
 {
     // beterna SKe 17.06.2019 - erstellt.

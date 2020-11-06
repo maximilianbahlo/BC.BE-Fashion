@@ -1,3 +1,7 @@
+/// <summary>
+/// [pdm]
+/// Modules: 
+/// </summary>
 page 5079217 "Bundle Card"
 {
     // BEDAV USC 18.09.15 - OptionCaptionML bei Feld "Replenishment System" auf Default zurückgesetzt (Sharepoint Fehler ID 543)
@@ -647,7 +651,7 @@ page 5079217 "Bundle Card"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForMasterData(3, '', "No.", '', '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
                         end;
                     }
                     action("&Warehouse Entries")
@@ -947,14 +951,15 @@ page 5079217 "Bundle Card"
                     RunObject = Page "Item Units of Measure";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
-                action("Cross Re&ferences")
+                action("Item Re&ferences")
                 {
-                    ApplicationArea = All;
-                    Caption = 'Cross Re&ferences';
-                    Tooltip = 'Cross Re&ferences';
+                    ApplicationArea = Basic, Suite;
+                    Caption = 'Item Re&ferences';
+                    Visible = ItemReferenceVisible;
                     Image = Change;
-                    RunObject = Page "Item Cross Reference Entries";
+                    RunObject = Page "Item Reference Entries";
                     RunPageLink = "Item No." = FIELD("No.");
+                    ToolTip = 'Set up a customer''s or vendor''s own identification of the item. Item references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                 }
                 action("Substituti&ons")
                 {
@@ -1433,53 +1438,58 @@ page 5079217 "Bundle Card"
     end;
 
     trigger OnOpenPage()
+    var
+        ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
         FilterGroup(2);
         SetRange(Ingredient, false);
         SetRange("Item Type", "Item Type"::Bundle);
         FilterGroup(0);
+        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
     end;
 
     var
         FashionPlanTab_GT: Record "Product Planning";
-        ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
         CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
+        ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
         ItemCostMgt_GC: Codeunit ItemCostManagement;
-        AverageCostACY_G: Decimal;
-        AverageCostLCY_G: Decimal;
-        DimCaption_G: array[10] of Code[30];
-        DimName_G: array[10] of Text[50];
-        ItemCatDescription_G: Text[50];
-        [InDataSet]
-        TimeBucketEnable_G: Boolean;
-        [InDataSet]
-        SafetyLeadTimeEnable_G: Boolean;
-        [InDataSet]
-        SafetyStockQtyEnable_G: Boolean;
-        [InDataSet]
-        ReorderPointEnable_G: Boolean;
-        [InDataSet]
-        ReorderQtyEnable_G: Boolean;
-        [InDataSet]
-        MaximumInventoryEnable_G: Boolean;
-        [InDataSet]
-        MinimumOrderQtyEnable_G: Boolean;
-        [InDataSet]
-        MaximumOrderQtyEnable_G: Boolean;
-        [InDataSet]
-        OrderMultipleEnable_G: Boolean;
-        [InDataSet]
-        IncludeInventoryEnable_G: Boolean;
-        [InDataSet]
-        ReschedulingPeriodEnable_G: Boolean;
-        [InDataSet]
-        LotAccumulationPeriodEnable_G: Boolean;
         [InDataSet]
         DampenerPeriodEnable_G: Boolean;
         [InDataSet]
         DampenerQtyEnable_G: Boolean;
         [InDataSet]
+        IncludeInventoryEnable_G: Boolean;
+        [InDataSet]
+        ItemReferenceVisible: Boolean;
+        [InDataSet]
+        LotAccumulationPeriodEnable_G: Boolean;
+        [InDataSet]
+        MaximumInventoryEnable_G: Boolean;
+        [InDataSet]
+        MaximumOrderQtyEnable_G: Boolean;
+        [InDataSet]
+        MinimumOrderQtyEnable_G: Boolean;
+        [InDataSet]
+        OrderMultipleEnable_G: Boolean;
+        [InDataSet]
         OverflowLevelEnable_G: Boolean;
+        [InDataSet]
+        ReorderPointEnable_G: Boolean;
+        [InDataSet]
+        ReorderQtyEnable_G: Boolean;
+        [InDataSet]
+        ReschedulingPeriodEnable_G: Boolean;
+        [InDataSet]
+        SafetyLeadTimeEnable_G: Boolean;
+        [InDataSet]
+        SafetyStockQtyEnable_G: Boolean;
+        [InDataSet]
+        TimeBucketEnable_G: Boolean;
+        DimCaption_G: array[10] of Code[30];
+        AverageCostACY_G: Decimal;
+        AverageCostLCY_G: Decimal;
+        DimName_G: array[10] of Text[50];
+        ItemCatDescription_G: Text[50];
 
     [Scope('OnPrem')]
     procedure EnablePlanningControls()

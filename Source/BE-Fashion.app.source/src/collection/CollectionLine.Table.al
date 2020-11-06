@@ -1,3 +1,7 @@
+/// <summary>
+/// [collection]
+/// Modules: 
+/// </summary>
 table 5138709 "Collection Line"
 {
     // BEDAV USC 29.08.13 Funktion CreateItemDummies repariert

@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407542 "Item List Export"
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079436 "Sales-Get Shipment Functions"
 {
     // beterna SKe 09.04.2019 - erstellt (#11601).

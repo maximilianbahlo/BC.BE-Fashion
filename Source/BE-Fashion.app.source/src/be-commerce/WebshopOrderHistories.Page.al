@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407592 "Webshop Order Histories"
 {
     // BE.Commerce

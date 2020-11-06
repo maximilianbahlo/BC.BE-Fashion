@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407707 "Item Bin Contents Ext" extends "Item Bin Contents"
 {
     layout

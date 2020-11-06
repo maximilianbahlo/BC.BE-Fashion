@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232564 "Purch. Inv. Header Ext" extends "Purch. Inv. Header"
 {
     // Fashion IC,KBS

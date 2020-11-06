@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079223 "Vendor List Ext" extends "Vendor List"
 {
     layout

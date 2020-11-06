@@ -1,3 +1,7 @@
+/// <summary>
+/// [washing-labels]
+/// Modules: 
+/// </summary>
 page 5232581 "Ass. Washing Labels FactBox"
 {
     // BEDAV FD 17.03.16 Editable = No

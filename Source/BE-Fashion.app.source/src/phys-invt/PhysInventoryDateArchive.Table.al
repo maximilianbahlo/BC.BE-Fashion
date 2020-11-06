@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 table 5407532 "Phys. Inventory Date Archive"
 {
     // BEDAV OL CZ 04.08.14 aus Demo übernommen

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5407702 "EDI Import Start Mgt."
 {
 

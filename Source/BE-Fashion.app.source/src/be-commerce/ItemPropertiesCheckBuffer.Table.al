@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407574 "Item Properties Check Buffer"
 {
     // BE.Commerce

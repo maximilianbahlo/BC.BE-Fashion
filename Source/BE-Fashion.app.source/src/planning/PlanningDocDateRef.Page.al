@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138642 "Planning Doc. Date Ref."
 {
     ApplicationArea = All;

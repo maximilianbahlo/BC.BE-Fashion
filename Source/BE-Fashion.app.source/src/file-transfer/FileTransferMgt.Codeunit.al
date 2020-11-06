@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5407720 "File Transfer Mgt."
 {
     // beterna StK 12.10.17 - Erstellt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [logistic-correction]
+/// Modules: 
+/// </summary>
 codeunit 5407654 "Post Logistic Correction"
 {
     // beterna MTH 15.08.18 div. Optimierungen #1186

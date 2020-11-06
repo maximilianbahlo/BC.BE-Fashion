@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-list-wholesale]
+/// Modules: 
+/// </summary>
 page 5079406 "Price Lists Lines"
 {
     ApplicationArea = All;

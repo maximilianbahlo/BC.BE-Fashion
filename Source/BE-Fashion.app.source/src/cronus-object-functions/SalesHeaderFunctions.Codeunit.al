@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079400 "Sales Header Functions"
 {
     // beterna USC 01.02.2018 - Objekt angelegt

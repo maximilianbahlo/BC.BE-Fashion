@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 codeunit 5138647 "Planning Functions"
 {
     // 080821 : beim aktivieren/deaktivieren der Bufferelemente evtl. zugehörige Bufferzeilen darunterliegender Ebenen akt./deakt.

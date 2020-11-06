@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407826 "Posted Whse. Receipt Subf. Ext" extends "Posted Whse. Receipt Subform"
 {
     layout

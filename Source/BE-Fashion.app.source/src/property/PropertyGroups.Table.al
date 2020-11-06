@@ -1,3 +1,7 @@
+/// <summary>
+/// [property]
+/// Modules: 
+/// </summary>
 table 5138717 "Property Groups"
 {
     Caption = 'Property Groups';

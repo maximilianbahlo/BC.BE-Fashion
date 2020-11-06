@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407765 "Export Schedule Card"
 {
     ApplicationArea = All;

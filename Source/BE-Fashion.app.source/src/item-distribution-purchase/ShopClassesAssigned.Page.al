@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-distribution-purchase]
+/// Modules: 
+/// </summary>
 page 5079317 "Shop Classes Assigned"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079472 "IN ORDRSP Line Archive"
 {
     // BEDAV BL 02.02.2017 : Feld 1038

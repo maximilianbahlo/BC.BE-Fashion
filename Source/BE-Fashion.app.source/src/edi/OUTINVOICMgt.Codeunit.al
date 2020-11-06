@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079461 "OUT INVOIC Mgt."
 {
     // BEDAV CZ 14.03.16 FinishEventJournalEntry um Parameter erweitert
@@ -1012,7 +1016,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
         OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
         OUTINVOICLine_LT.EAN := SalesInvoiceLine_PT."EAN-Code";
         OUTINVOICLine_LT."Vendor Item No." := SalesInvoiceLine_PT."No.";
-        OUTINVOICLine_LT."Customer Item No." := SalesInvoiceLine_PT."Cross-Reference No.";
+        OUTINVOICLine_LT."Customer Item No." := CopyStr(SalesInvoiceLine_PT."Item Reference No.", 1, MaxStrLen(OUTINVOICLine_LT."Customer Item No."));
         OUTINVOICLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesInvoiceLine_PT."Size Run", SalesInvoiceLine_PT.Size);
         OUTINVOICLine_LT.Colour := SalesInvoiceLine_PT.Colour;
         OUTINVOICLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTINVOICLine_LT."Colour Description")); //BEDAV BL 02.01.2017
@@ -1462,7 +1466,7 @@ codeunit 5079461 "OUT INVOIC Mgt."
         OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
         OUTINVOICLine_LT.EAN := SalesCreditMemoLine_PT."EAN-Code";
         OUTINVOICLine_LT."Vendor Item No." := SalesCreditMemoLine_PT."No.";
-        OUTINVOICLine_LT."Customer Item No." := SalesCreditMemoLine_PT."Cross-Reference No.";
+        OUTINVOICLine_LT."Customer Item No." := CopyStr(SalesCreditMemoLine_PT."Item Reference No.", 1, MaxStrLen(OUTINVOICLine_LT."Customer Item No."));
         OUTINVOICLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesCreditMemoLine_PT."Size Run", SalesCreditMemoLine_PT.Size);
         OUTINVOICLine_LT.Colour := SalesCreditMemoLine_PT.Colour;
         OUTINVOICLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";

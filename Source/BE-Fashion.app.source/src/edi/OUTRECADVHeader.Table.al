@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5232662 "OUT RECADV Header"
 {
     // BEDAV USC 20.03.15 aus Pohland übernommen

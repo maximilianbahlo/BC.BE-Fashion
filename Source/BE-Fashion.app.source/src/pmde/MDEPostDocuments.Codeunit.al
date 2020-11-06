@@ -1,4 +1,8 @@
 /// <summary>
+/// [pmde]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [pmde]
 /// </summary>
@@ -77,7 +81,7 @@ codeunit 5407671 "MDE Post Documents"
         // Reihenfolge immer
         // 1. Barcode
 
-        if MDEGeneralMgt.GetItemVariantFromBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
+        if MDEGeneralMgt.GetItemVariantFromItemReferenceBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
             if MDEProcess_PT."Location Code" = '' then
                 Error(MissingLocationErr);
             if MDEProcess_PT.Quantity = 0 then
@@ -133,7 +137,7 @@ codeunit 5407671 "MDE Post Documents"
         // 2. Stellplatz
 
         //1. Barcode
-        if MDEGeneralMgt_LC.GetItemVariantFromBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
+        if MDEGeneralMgt_LC.GetItemVariantFromItemReferenceBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
             MDEProcess_PT.Barcode := MDEProcess_PT."Scan Input";
             MDEProcess_PT."Item No." := ItemVariant_LT."Item No.";
             MDEProcess_PT."Variant Code" := ItemVariant_LT.Code;
@@ -230,7 +234,7 @@ codeunit 5407671 "MDE Post Documents"
 
         Location_LT.Get(MDEProcess_PT."Location Code");
         if not BinWasScan_L then begin
-            if MDEGeneralMgt_LC.GetItemVariantFromBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
+            if MDEGeneralMgt_LC.GetItemVariantFromItemReferenceBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
                 if MDEProcess_PT."Transfer Bin Code" = '' then
                     Error(MissingTargetBinErr);
                 if MDEProcess_PT."Bin Code" = '' then
@@ -314,7 +318,7 @@ codeunit 5407671 "MDE Post Documents"
         //2. EAN
         Location_LT.Get(MDEProcess_PT."Location Code");
         if not BinWasScan_L then begin
-            if MDEGeneralMgt_LC.GetItemVariantFromBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
+            if MDEGeneralMgt_LC.GetItemVariantFromItemReferenceBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
                 if MDEProcess_PT."Transfer Bin Code" = '' then
                     Error(MissingBinErr);
                 if MDEProcess_PT.Quantity = 0 then
@@ -382,7 +386,7 @@ codeunit 5407671 "MDE Post Documents"
             exit(true);
         end;
 
-        if MDEGeneralMgt_LC.GetItemVariantFromBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
+        if MDEGeneralMgt_LC.GetItemVariantFromItemReferenceBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
             if MDEProcess_PT."Bin Code" = '' then
                 Error(MissingBinErr);
             if MDEProcess_PT.Quantity = 0 then
@@ -473,7 +477,7 @@ codeunit 5407671 "MDE Post Documents"
         end;
 
         //2. EAN
-        if MDEGeneralMgt_LC.GetItemVariantFromBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
+        if MDEGeneralMgt_LC.GetItemVariantFromItemReferenceBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
             if MDEProcess_PT."Bin Code" = '' then
                 Error(MissingBinErr);
             if MDEProcess_PT.Quantity = 0 then
@@ -612,7 +616,7 @@ codeunit 5407671 "MDE Post Documents"
         end;
 
         //3. EAN
-        if MDEGeneralMgt_LC.GetItemVariantFromBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
+        if MDEGeneralMgt_LC.GetItemVariantFromItemReferenceBarcode(MDEProcess_PT."Scan Input", ItemVariant_LT) then begin
             if MDEProcess_PT."Container No." = '' then
                 Error(MissingContNo);
             if MDEProcess_PT."Bin Code" = '' then

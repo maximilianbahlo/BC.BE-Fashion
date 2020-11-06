@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 report 5407611 "Sales Analysis Dynamic"
 {
     // FN CLI 18.01.15 RDLC-Layout angepasst

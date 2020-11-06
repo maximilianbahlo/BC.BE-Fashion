@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138717 "Bin Content Functions"
 {
     // beterna CLI 31.07.19 - Objekt angelegt

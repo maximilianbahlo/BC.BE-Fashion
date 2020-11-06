@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407703 "EDI Error Codes"
 {
     // BEDAV BL 05.04.2016 : Message Name: "IN ORDERS" ergänzt

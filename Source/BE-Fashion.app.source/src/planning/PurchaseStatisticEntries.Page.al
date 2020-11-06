@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138636 "Purchase Statistic Entries"
 {
     ApplicationArea = All;

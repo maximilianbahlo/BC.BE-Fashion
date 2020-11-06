@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 page 5079428 "Prod. BOM Variant"
 {
     ApplicationArea = All;

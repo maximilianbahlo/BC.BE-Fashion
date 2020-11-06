@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-journal]
+/// Modules: 
+/// </summary>
 codeunit 5232570 "Item Journal Template Fcts."
 {
     // beterna KWE 30.08.2019 - angelegt

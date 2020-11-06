@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138667 "Fields List"
 {
     ApplicationArea = All;

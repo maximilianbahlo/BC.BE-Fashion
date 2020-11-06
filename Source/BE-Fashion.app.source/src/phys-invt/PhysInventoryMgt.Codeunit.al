@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 codeunit 5407530 "Phys. Inventory Mgt."
 {
     // aus blutsgeschwister

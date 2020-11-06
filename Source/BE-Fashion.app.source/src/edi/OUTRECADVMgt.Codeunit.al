@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5232661 "OUT RECADV Mgt."
 {
     // BEDAV USC 20.03.15 aus Pohland übernommen

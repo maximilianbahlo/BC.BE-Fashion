@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-order-statistic]
+/// Modules: 
+/// </summary>
 table 5079411 "Sales Order Statistic"
 {
     // BEDAV USC 13.05.14 Colour Text => Colour Description

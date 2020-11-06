@@ -1,3 +1,7 @@
+/// <summary>
+/// [location-group]
+/// Modules: 
+/// </summary>
 table 5079408 "Location Group"
 {
     // Fashion USC 08.01.2014 - Fkt. GetLocationFilter Rückgabewert von 250 auf 1024 erhöht

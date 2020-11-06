@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-correction]
+/// Modules: 
+/// </summary>
 page 5232556 "Correction Entry Item"
 {
     ApplicationArea = All;

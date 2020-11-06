@@ -1,3 +1,7 @@
+/// <summary>
+/// [master-data-creation]
+/// Modules: 
+/// </summary>
 codeunit 5079305 "Create Variants and more"
 {
     // //NL130408 Fehler bei Darstellung

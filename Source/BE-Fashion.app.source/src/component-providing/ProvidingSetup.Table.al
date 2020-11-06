@@ -1,3 +1,7 @@
+/// <summary>
+/// [component-providing]
+/// Modules: 
+/// </summary>
 table 5407830 "Providing Setup"
 {
     // beterna MTH 25.07.18 Erstellt für Komponentenbeistellung (KBS)

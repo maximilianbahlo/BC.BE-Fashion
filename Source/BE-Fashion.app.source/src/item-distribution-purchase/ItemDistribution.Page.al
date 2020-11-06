@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-distribution-purchase]
+/// Modules: 
+/// </summary>
 page 5079310 "Item Distribution"
 {
     // BEDAV YB 29.11.2016 Sollmengen erstellen (Ticket 750)

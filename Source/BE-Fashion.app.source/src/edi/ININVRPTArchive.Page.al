@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407780 "IN INVRPT Archive"
 {
     // BEDAV BL 01.02.2017 : Layout

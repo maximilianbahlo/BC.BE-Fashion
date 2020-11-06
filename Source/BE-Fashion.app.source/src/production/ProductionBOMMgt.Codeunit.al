@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 codeunit 5138650 "Production BOM Mgt."
 {
     // offene Punkte

@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 enum 5079202 "Print Matrix Cont. Doc. Type"
 {
     Extensible = true;

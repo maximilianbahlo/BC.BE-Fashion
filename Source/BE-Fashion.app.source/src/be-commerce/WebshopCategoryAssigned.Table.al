@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407547 "Webshop Category Assigned"
 {
     // BE.Commerce

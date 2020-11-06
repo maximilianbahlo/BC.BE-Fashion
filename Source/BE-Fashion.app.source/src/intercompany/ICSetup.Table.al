@@ -1,3 +1,7 @@
+/// <summary>
+/// [intercompany]
+/// Modules: 
+/// </summary>
 table 5232605 "IC Setup"
 {
     // BEDAV THK 28.02.17 - Feld 11

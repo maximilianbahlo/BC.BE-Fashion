@@ -1,3 +1,7 @@
+/// <summary>
+/// [component-providing]
+/// Modules: 
+/// </summary>
 page 5407838 "Purchase Component Lines List"
 {
     ApplicationArea = All;

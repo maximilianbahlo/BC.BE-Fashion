@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407560 DotNet_Image_FN
 {
     // beterna KWE 22.03.2019 - angelegt

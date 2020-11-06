@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079451 "IN PRICAT Subform"
 {
     // BEDAV OL CZ 11.11.14 Felder für Artikelattribute hinzugefügt

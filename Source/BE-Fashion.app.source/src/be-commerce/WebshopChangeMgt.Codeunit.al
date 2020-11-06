@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 codeunit 5407547 "Webshop Change Mgt."
 {
     // Fashion BE.Commerce

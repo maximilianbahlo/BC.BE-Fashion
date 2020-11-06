@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 table 5138719 "Attachment Type"
 {
 

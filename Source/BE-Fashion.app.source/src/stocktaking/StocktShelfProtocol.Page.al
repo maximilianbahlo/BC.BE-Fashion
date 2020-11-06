@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 page 5079285 "Stockt. Shelf Protocol"
 {
     ApplicationArea = All;

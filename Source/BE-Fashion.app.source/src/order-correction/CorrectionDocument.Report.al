@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-correction]
+/// Modules: 
+/// </summary>
 report 5079261 "Correction Document"
 {
     ApplicationArea = All;

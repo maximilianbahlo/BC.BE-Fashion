@@ -1,3 +1,7 @@
+/// <summary>
+/// [e-mail]
+/// Modules: 
+/// </summary>
 page 5232566 "E - Mail Document Entries"
 {
     ApplicationArea = All;

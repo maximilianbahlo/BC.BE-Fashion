@@ -1,3 +1,7 @@
+/// <summary>
+/// [posted-doc-deletion]
+/// Modules: 
+/// </summary>
 codeunit 5079211 "PostAssembly-Delete"
 {
     trigger OnRun()

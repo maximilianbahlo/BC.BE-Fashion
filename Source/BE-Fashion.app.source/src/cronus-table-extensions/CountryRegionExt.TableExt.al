@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407850 "Country/Region Ext" extends "Country/Region"
 {
     // beterna ROP 29.06.18  #1139, Field 5079201

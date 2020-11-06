@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 report 5079339 "Inventory Adjustment per Item"
 {
     // beterna CLI 03.04.2019 #1296 Objekt angelegt

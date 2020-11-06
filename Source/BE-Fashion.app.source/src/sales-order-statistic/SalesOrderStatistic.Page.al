@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-order-statistic]
+/// Modules: 
+/// </summary>
 page 5232541 "Sales Order Statistic"
 {
     ApplicationArea = All;

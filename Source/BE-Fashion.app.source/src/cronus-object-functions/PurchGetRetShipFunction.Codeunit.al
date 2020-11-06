@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138684 "Purch.-Get Ret. Ship. Function"
 {
     // beterna SKe 18.07.2019 - erstellt.

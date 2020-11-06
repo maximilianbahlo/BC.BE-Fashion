@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407557 "Webshop Item List"
 {
     // BE.Commerce
@@ -9,6 +13,7 @@ page 5407557 "Webshop Item List"
     Editable = false;
     PageType = List;
     SourceTable = Item;
+    PromotedActionCategories = 'New,Process,Report,Item,History,Special Prices & Discounts,Request Approval,Periodic Activities,Inventory,Attributes';
 
     layout
     {
@@ -364,14 +369,19 @@ page 5407557 "Webshop Item List"
                     RunPageLink = Type = CONST(Item),
                                   "No." = FIELD("No.");
                 }
-                action("Cross Re&ferences")
+                action("Item Refe&rences")
                 {
-                    ApplicationArea = All;
-                    Caption = 'Cross Re&ferences';
-                    Tooltip = 'Cross References';
+                    ApplicationArea = Suite;
+                    Caption = 'Item References';
+                    Visible = ItemReferenceVisible;
                     Image = Change;
-                    RunObject = Page "Item Cross Reference Entries";
+                    Promoted = true;
+                    PromotedCategory = Category4;
+                    PromotedOnly = true;
+                    RunObject = Page "Item Reference Entries";
                     RunPageLink = "Item No." = FIELD("No.");
+                    Scope = Repeater;
+                    ToolTip = 'Set up a customer''s or vendor''s own identification of the selected item. Cross-references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                 }
                 action(AdvancedTexts)
                 {
@@ -637,7 +647,7 @@ page 5407557 "Webshop Item List"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForMasterData(3, '', "No.", '', '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
                         end;
                     }
                     action("&Warehouse Entries")
@@ -1204,6 +1214,15 @@ page 5407557 "Webshop Item List"
         CalculateStdCost: Codeunit "Calculate Standard Cost";
         ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
         SkilledResourceList: Page "Skilled Resource List";
+        [InDataSet]
+        ItemReferenceVisible: Boolean;
+
+    trigger OnOpenPage()
+    var
+        ItemReferenceMgt: Codeunit "Item Reference Management";
+    begin
+        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+    end;
 
     [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text

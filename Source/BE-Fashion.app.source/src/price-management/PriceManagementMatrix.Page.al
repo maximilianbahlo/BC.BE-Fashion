@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 page 5232625 "Price Management Matrix"
 {
     // BEDAV CZ Mai 2013 komplett überarbeitet

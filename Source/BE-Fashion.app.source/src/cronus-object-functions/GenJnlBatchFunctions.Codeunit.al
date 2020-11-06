@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138694 "Gen. Jnl. Batch Functions"
 {
     // beterna KWE 19.07.2019 - angelegt

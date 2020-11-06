@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 page 5079331 "Sales Line Matrix"
 {
     // BEDAV   LT  14.08.15 ItemDescr_G von Text 30  auf Text50

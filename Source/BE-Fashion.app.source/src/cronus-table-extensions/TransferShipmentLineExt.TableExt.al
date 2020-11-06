@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232671 "Transfer Shipment Line Ext" extends "Transfer Shipment Line"
 {
     // Fashion BE.Commerce (neue Felder 5407541..5407545)

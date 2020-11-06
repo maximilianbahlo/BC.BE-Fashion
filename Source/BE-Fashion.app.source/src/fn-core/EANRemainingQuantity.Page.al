@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079224 "EAN Remaining Quantity"
 {
     ApplicationArea = All;

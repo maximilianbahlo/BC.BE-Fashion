@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5138689 "Model List"
 {
     // Fashion TB (Textbausteine)
@@ -671,7 +675,7 @@ page 5138689 "Model List"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForMasterData(0, '', "No.", '', '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
                         end;
                     }
                     action("Deducer Entries")
@@ -1036,14 +1040,19 @@ page 5138689 "Model List"
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Variant Code", "Item No.", "Location Code");
                     }
-                    action("Cross Re&ferences")
+                    action("Item Refe&rences")
                     {
-                        ApplicationArea = All;
-                        Caption = 'Cross Re&ferences';
-                        Tooltip = 'Cross References';
+                        ApplicationArea = Suite;
+                        Caption = 'Item References';
+                        Visible = ItemReferenceVisible;
                         Image = Change;
-                        RunObject = Page "Item Cross Reference Entries";
+                        Promoted = true;
+                        PromotedCategory = Category5;
+                        PromotedOnly = true;
+                        RunObject = Page "Item Reference Entries";
                         RunPageLink = "Item No." = FIELD("No.");
+                        Scope = Repeater;
+                        ToolTip = 'Set up a customer''s or vendor''s own identification of the selected item. Cross-references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                     }
                     action("Substituti&ons")
                     {
@@ -1419,31 +1428,6 @@ page 5138689 "Model List"
     var
         ProdPlan_GT: Record "Product Planning";
         ItemAvailFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
-        DimCaption_G: array[10] of Text[30];
-        [InDataSet]
-        ExtDocsNewVisible_G: Boolean;
-        [InDataSet]
-        ExtDocsVisible_G: Boolean;
-        [InDataSet]
-        ProcessChainNewVisible_G: Boolean;
-        [InDataSet]
-        ProcessChainVisible_G: Boolean;
-        [InDataSet]
-        PropertiesNewVisible_G: Boolean;
-        [InDataSet]
-        PropertiesVisible_G: Boolean;
-        [InDataSet]
-        MaterialNewVisible_G: Boolean;
-        [InDataSet]
-        MaterialVisible_G: Boolean;
-        [InDataSet]
-        ColourPosNewVisible_G: Boolean;
-        [InDataSet]
-        ColourPosVisible_G: Boolean;
-        [InDataSet]
-        ColourMatrixNewVisible_G: Boolean;
-        [InDataSet]
-        ColourMatrixVisible_G: Boolean;
         [InDataSet]
         AdmScaleDesignNewVisible_G: Boolean;
         [InDataSet]
@@ -1453,17 +1437,51 @@ page 5138689 "Model List"
         [InDataSet]
         AdmScaleMonitoringVisible_G: Boolean;
         [InDataSet]
+        BOMNewVisible_G: Boolean;
+        [InDataSet]
+        BOMVisible_G: Boolean;
+        [InDataSet]
         CalcNewVisible_G: Boolean;
         [InDataSet]
         CalcVisible_G: Boolean;
         [InDataSet]
+        ColourMatrixNewVisible_G: Boolean;
+        [InDataSet]
+        ColourMatrixVisible_G: Boolean;
+        [InDataSet]
+        ColourPosNewVisible_G: Boolean;
+        [InDataSet]
+        ColourPosVisible_G: Boolean;
+        [InDataSet]
+        ExtDocsNewVisible_G: Boolean;
+        [InDataSet]
+        ExtDocsVisible_G: Boolean;
+        [InDataSet]
+        ItemReferenceVisible: Boolean;
+        [InDataSet]
+        MaterialNewVisible_G: Boolean;
+        [InDataSet]
+        MaterialVisible_G: Boolean;
+        [InDataSet]
+        ProcessChainNewVisible_G: Boolean;
+        [InDataSet]
+        ProcessChainVisible_G: Boolean;
+        [InDataSet]
+        PropertiesNewVisible_G: Boolean;
+        [InDataSet]
+        PropertiesVisible_G: Boolean;
+        [InDataSet]
         RoutingNewVisible_G: Boolean;
         [InDataSet]
         RoutingVisible_G: Boolean;
-        [InDataSet]
-        BOMNewVisible_G: Boolean;
-        [InDataSet]
-        BOMVisible_G: Boolean;
+        DimCaption_G: array[10] of Text[30];
+
+    trigger OnOpenPage()
+    var
+        ItemReferenceMgt: Codeunit "Item Reference Management";
+    begin
+        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+    end;
 
     [Scope('OnPrem')]
     procedure GetSelectionFilter(): Code[80]

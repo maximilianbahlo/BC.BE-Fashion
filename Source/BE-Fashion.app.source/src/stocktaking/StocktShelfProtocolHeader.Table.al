@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 table 5079285 "Stockt. Shelf Protocol Header"
 {
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 7 No. Series

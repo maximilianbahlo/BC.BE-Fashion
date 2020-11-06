@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 enum 5079203 "Webshop Document Type"
 {
     Extensible = true;

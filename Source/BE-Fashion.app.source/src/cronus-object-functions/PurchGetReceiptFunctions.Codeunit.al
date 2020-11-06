@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138674 "Purch.-Get Receipt Functions"
 {
     // beterna SKe 17.07.2019 - erstellt.

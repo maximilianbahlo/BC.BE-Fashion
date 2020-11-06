@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232575 "Warehouse Activity Header Ext" extends "Warehouse Activity Header"
 {
     // Fashion Keys:

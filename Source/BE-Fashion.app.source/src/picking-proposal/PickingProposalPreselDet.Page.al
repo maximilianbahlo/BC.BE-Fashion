@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5232718 "Picking Proposal Presel. Det."
 {
     ApplicationArea = All;

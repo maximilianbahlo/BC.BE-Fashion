@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138639 "Planning Layout Template"
 {
     Caption = 'Planning Layout Template';

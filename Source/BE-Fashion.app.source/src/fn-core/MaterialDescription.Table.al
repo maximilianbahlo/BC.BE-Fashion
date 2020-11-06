@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5138703 "Material Description"
 {
     // BEDAV USC 06.06.13 bei Feld Type den Optionwert Techn.Feature entfernt

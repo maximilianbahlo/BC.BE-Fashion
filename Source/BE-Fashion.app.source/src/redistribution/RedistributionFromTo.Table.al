@@ -1,3 +1,7 @@
+/// <summary>
+/// [redistribution]
+/// Modules: 
+/// </summary>
 table 5079275 "Redistribution From To"
 {
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell

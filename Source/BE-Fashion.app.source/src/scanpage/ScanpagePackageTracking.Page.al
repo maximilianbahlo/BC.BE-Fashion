@@ -1,3 +1,7 @@
+/// <summary>
+/// [scanpage]
+/// Modules: 
+/// </summary>
 page 5407517 "Scanpage Package Tracking"
 {
     Caption = 'Scanpage Package Tracking';

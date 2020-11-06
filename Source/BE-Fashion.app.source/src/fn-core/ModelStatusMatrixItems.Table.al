@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5138699 "Model Status Matrix Items"
 {
     // BEDAV USC 07.10.13 Tabelle für die Spalten in der Page Model Status Matrix

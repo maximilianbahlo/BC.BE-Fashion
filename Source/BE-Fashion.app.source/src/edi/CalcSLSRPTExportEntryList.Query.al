@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 query 5407706 "Calc SLSRPT Export Entry List"
 {
 

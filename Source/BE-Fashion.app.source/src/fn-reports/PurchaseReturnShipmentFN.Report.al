@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079407 "Purchase - Return Shipment FN"
 {
     // FN TB 16.07.14 Bericht 6636 kopiert und angepasst

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 codeunit 5232563 "Get Source Documents Mgt."
 {
     // beterna CLI 05.08.19 - Objekt angelegt.

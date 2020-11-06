@@ -1,3 +1,7 @@
+/// <summary>
+/// [component-providing]
+/// Modules: 
+/// </summary>
 codeunit 5407733 "Post Component Providing Mgt."
 {
     // beterna MTH 25.07.18 Objekt erstellt für Komponentenbeistellung (KBS)

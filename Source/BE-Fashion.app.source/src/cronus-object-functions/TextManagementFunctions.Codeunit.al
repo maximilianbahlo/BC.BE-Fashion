@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079428 "TextManagement Functions"
 {
     // beterna CLI 11.03.19 Objekt erstellt, FN-Fkt. aus COD41 ausgelagert

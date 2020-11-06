@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 table 5079407 "Advice Line"
 {
     // BEDAV USC 13.05.14 Colour Text => Colour Description

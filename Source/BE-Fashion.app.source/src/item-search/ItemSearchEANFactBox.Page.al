@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-search]
+/// Modules: 
+/// </summary>
 page 5407521 "Item Search EAN FactBox"
 {
     // BEDAV USC 17.07.14

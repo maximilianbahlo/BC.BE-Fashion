@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 page 5079319 "Sales Orders by Date"
 {
     ApplicationArea = All;

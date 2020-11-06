@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-correction]
+/// Modules: 
+/// </summary>
 query 5407554 "Item Correction"
 {
 

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 query 5407700 "Purchase Order Search"
 {
     Caption = 'Purchase Order Search';

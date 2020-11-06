@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-price-export]
+/// Modules: 
+/// </summary>
 table 5079304 "Sales Price Liste Export"
 {
     // BEDAV USC 13.05.14 Colour Text => Colour Description

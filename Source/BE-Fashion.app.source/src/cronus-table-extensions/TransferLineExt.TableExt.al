@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079431 "Transfer Line Ext" extends "Transfer Line"
 {
     // Fashion Keys:

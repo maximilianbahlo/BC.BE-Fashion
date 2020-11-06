@@ -1,3 +1,7 @@
+/// <summary>
+/// [cost-of-bom]
+/// Modules: 
+/// </summary>
 table 5138679 "Cost of BOM"
 {
     Caption = 'Cost of BOM';

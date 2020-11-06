@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 table 5232721 "Ship. Agent own Authentication"
 {
     // beterna bsf 01.10.2018 - neue Option "Interface Type"::"DHL Express"

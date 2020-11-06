@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407886 "Registered Movement Ext" extends "Registered Movement"
 {
     layout

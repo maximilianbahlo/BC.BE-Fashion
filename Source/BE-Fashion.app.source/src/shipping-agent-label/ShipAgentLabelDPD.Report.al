@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 report 5232729 "Ship. Agent Label DPD"
 {
     ApplicationArea = All;

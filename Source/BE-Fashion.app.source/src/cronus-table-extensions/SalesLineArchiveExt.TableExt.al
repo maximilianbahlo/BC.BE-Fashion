@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232700 "Sales Line Archive Ext" extends "Sales Line Archive"
 {
     // Fashion Keys:

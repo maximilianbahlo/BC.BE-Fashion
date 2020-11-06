@@ -1,3 +1,7 @@
+/// <summary>
+/// [label-print-job]
+/// Modules: 
+/// </summary>
 codeunit 5079245 "Label Print Job Mgt."
 {
 

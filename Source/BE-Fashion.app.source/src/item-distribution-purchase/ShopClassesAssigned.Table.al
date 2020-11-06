@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-distribution-purchase]
+/// Modules: 
+/// </summary>
 table 5079314 "Shop Classes Assigned"
 {
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code

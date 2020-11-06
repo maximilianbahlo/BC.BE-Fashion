@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079405 "Season Colour"
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

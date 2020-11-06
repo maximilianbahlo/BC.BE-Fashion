@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-document]
+/// Modules: 
+/// </summary>
 page 5079333 "Freight Document Sub"
 {
     Caption = 'Lines';

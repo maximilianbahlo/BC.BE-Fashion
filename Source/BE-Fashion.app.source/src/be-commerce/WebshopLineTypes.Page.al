@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407581 "Webshop Line Types"
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 page 5079216 "Assigned Colours"
 {
     // Fashion NOS (NOS Felder)

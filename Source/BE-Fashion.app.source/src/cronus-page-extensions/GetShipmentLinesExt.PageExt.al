@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407703 "Get Shipment Lines Ext" extends "Get Shipment Lines"
 {
     layout

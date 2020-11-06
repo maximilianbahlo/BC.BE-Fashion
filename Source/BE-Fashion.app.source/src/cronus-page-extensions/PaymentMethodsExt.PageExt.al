@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407718 "Payment Methods Ext" extends "Payment Methods"
 {
     layout

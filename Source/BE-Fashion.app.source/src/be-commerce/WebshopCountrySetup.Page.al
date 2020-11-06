@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407596 "Webshop Country Setup"
 {
     // BE.Commerce

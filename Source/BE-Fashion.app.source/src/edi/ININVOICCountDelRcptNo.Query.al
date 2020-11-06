@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 query 5407707 "IN INVOIC Count Del. Rcpt. No"
 {
 

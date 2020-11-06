@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5232662 "OUT RECADV Subform"
 {
     // BEDAV USC 20.03.15 aus Pohland übernommen

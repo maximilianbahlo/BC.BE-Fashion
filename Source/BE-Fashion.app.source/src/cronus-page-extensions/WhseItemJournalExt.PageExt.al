@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079237 "Whse. Item Journal Ext" extends "Whse. Item Journal"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232562 "SalesInfo-Pane FN Mgt."
 {
     // beterna SKe 19.09.2019 - created.

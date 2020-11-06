@@ -1,3 +1,7 @@
+/// <summary>
+/// [transfer-customer]
+/// Modules: 
+/// </summary>
 codeunit 5232620 "Transfer Customer Buffer"
 {
     SingleInstance = true;

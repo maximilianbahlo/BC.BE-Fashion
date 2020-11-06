@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-search]
+/// Modules: 
+/// </summary>
 page 5407527 "Related Items FactBox"
 {
     // BEDAV USC 23.07.14

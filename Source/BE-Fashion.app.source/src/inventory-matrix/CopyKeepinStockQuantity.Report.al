@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix]
+/// Modules: 
+/// </summary>
 report 5079389 "Copy Keep in Stock Quantity"
 {
     ApplicationArea = All;

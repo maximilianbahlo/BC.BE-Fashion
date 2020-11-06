@@ -1,3 +1,7 @@
+/// <summary>
+/// [replenishment]
+/// Modules: 
+/// </summary>
 page 5079363 Replenishment
 {
     // Fashion NOS

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079470 "IN INVOIC Archive"
 {
     // BEDAV SK 26.03.12 BTE V.15: Neu Felder 2047, 3017, 3018

@@ -1,3 +1,7 @@
+/// <summary>
+/// [model-procedure]
+/// Modules: 
+/// </summary>
 page 5138687 "Model Procedure Card"
 {
     // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part

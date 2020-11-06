@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079214 "Vendor Colours"
 {
     // BEDAV USC 14.10.15

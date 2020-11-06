@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138655 "Dependency Matrix Template"
 {
     Caption = 'Dependency Matrix Template';

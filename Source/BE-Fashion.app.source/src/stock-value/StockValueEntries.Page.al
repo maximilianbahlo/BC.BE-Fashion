@@ -1,3 +1,7 @@
+/// <summary>
+/// [stock-value]
+/// Modules: 
+/// </summary>
 page 5232589 "Stock Value Entries"
 {
     // BEDAV USC 15.11.12

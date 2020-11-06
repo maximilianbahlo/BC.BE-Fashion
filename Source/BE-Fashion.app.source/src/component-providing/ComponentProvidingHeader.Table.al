@@ -1,3 +1,7 @@
+/// <summary>
+/// [component-providing]
+/// Modules: 
+/// </summary>
 table 5407832 "Component Providing Header"
 {
     // beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232672 "Transfer Route Ext" extends "Transfer Route"
 {
     // Fashion WHS

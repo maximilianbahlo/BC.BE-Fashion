@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5407698 "Shipping Units"
 {
     ApplicationArea = All;

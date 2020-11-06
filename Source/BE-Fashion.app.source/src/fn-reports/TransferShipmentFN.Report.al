@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079398 "Transfer Shipment FN"
 {
     // FN      TB  25.06.14 Bericht 5704 kopiert und angepasst

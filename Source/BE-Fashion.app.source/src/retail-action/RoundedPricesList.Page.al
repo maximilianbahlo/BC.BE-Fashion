@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 page 5079237 "Rounded Prices List"
 {
     ApplicationArea = All;

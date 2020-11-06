@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 query 5407709 "Get Pur.Rcpt. OUT SLSRPT Entry"
 {
 

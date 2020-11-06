@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 page 5232631 "Doc. Commission Lines Archive"
 {
     ApplicationArea = All;

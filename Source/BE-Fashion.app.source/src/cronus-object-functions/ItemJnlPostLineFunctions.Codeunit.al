@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079443 "Item Jnl.-Post Line Functions"
 {
     // beterna SKe 30.04.2019 - erstellt.

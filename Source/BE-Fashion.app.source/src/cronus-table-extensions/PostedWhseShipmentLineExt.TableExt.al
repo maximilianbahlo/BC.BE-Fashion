@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079298 "Posted Whse. Shipment Line Ext" extends "Posted Whse. Shipment Line"
 {
     // Fashion Keys:  Item No.

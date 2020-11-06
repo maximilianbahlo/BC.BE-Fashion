@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407713 "EDI Partner Item Hirarchy Conv"
 {
     // BEDAV BL 10.03.2016 : erstellt

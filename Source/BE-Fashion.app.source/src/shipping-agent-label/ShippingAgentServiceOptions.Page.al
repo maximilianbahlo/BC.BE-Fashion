@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 page 5232696 "Shipping Agent Service Options"
 {
     // beterna bsf 29.10.2018 Objekt erstellt

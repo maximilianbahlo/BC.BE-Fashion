@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-purchase]
+/// Modules: 
+/// </summary>
 page 5232543 "Purchase Lines Statistic"
 {
     ApplicationArea = All;

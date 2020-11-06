@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-search]
+/// Modules: 
+/// </summary>
 page 5079391 "Purchase Order Selection List"
 {
     // Fashion NOS Felder: Replenishment No.; NOS Order
@@ -444,7 +448,7 @@ page 5079391 "Purchase Order Selection List"
                     var
                         WorkflowsEntriesBuffer: Record "Workflows Entries Buffer";
                     begin
-                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId(), Database::"Purchase Header", "Document Type", "No.");
+                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId, DATABASE::"Purchase Header", "Document Type".AsInteger(), "No.");
                     end;
                 }
                 action("Co&mments")
@@ -774,30 +778,28 @@ page 5079391 "Purchase Order Selection List"
                     PromotedIsBig = true;
                     ShortCutKey = 'F9';
                     ToolTip = 'Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.';
-                    Visible = false;
 
                     trigger OnAction()
                     var
                         PurchaseHeader: Record "Purchase Header";
                         PurchaseBatchPostMgt: Codeunit "Purchase Batch Post Mgt.";
                         BatchProcessingMgt: Codeunit "Batch Processing Mgt.";
-                        BatchPostParameterTypes: Codeunit "Batch Post Parameter Types";
                         ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
                         LinesInstructionMgt: Codeunit "Lines Instruction Mgt.";
                     begin
-                        if ApplicationAreaMgmtFacade.IsFoundationEnabled() then
+                        if ApplicationAreaMgmtFacade.IsFoundationEnabled then
                             LinesInstructionMgt.PurchaseCheckAllLinesHaveQuantityAssigned(Rec);
 
                         CurrPage.SetSelectionFilter(PurchaseHeader);
 
-                        if PurchaseHeader.Count() > 1 then begin
-                            BatchProcessingMgt.AddParameter(BatchPostParameterTypes.Invoice(), true);
-                            BatchProcessingMgt.AddParameter(BatchPostParameterTypes.Receive(), true);
+                        if PurchaseHeader.Count > 1 then begin
+                            BatchProcessingMgt.SetParameter("Batch Posting Parameter Type"::Invoice, true);
+                            BatchProcessingMgt.SetParameter("Batch Posting Parameter Type"::Receive, true);
 
                             PurchaseBatchPostMgt.SetBatchProcessor(BatchProcessingMgt);
-                            PurchaseBatchPostMgt.RunWithUI(PurchaseHeader, Count(), ReadyToPostQst);
+                            PurchaseBatchPostMgt.RunWithUI(PurchaseHeader, Count, ReadyToPostQst);
                         end else
-                            SendToPosting(Codeunit::"Purch.-Post (Yes/No)");
+                            SendToPosting(CODEUNIT::"Purch.-Post (Yes/No)");
                     end;
                 }
                 action(Preview)

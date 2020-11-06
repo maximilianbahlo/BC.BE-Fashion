@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138731 "Item Variant Functions"
 {
     // beterna CLI 05.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5401 "Item Variant" ausgelagert:

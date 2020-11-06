@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-costs]
+/// Modules: 
+/// </summary>
 page 5079268 "Shipping Costs"
 {
     ApplicationArea = All;

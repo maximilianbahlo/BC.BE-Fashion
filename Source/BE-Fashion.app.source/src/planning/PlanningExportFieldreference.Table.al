@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138640 "Planning Export Fieldreference"
 {
     Caption = 'Planning Export Fieldreference';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232684 "Warehouse Entry Ext" extends "Warehouse Entry"
 {
     // Fashion Keys:

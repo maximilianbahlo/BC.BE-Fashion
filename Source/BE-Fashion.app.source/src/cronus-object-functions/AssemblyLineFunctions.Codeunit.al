@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079418 "Assembly Line Functions"
 {
     // beterna CLI 26.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD903 ausgelagert

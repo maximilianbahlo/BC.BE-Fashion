@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407685 "Assembly Order Subform Ext" extends "Assembly Order Subform"
 {
     layout

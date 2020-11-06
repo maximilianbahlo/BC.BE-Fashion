@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079469 "OUT SLSRPT Mgt."
 {
     // beterna DAN 18.09.17 Fehlerhebung bei Export ohne Zusammenfassen.

@@ -1,0 +1,97 @@
+/* Main colors
+The following colors represent the Dynamics 365 theme main palette.
+*/
+
+.color-primary,
+.color-accent {
+    color: #00B7C3;
+}
+
+.color-secondary {
+    color: #505C6D;
+}
+
+.color-primary-alt {
+    color: #008089;
+}
+
+
+/* Style colors
+The following colors are used to express or accent conditions or user activity in the UI. 
+For example, these colors are used as sentiments, or color indication, on Cues.
+*/
+
+.color-standard,
+.color-strong {
+    color: #212121;
+}
+
+.color-favorable {
+    color: #35AB22;
+}
+
+.color-ambiguous {
+    color: #9F9700;
+}
+
+.color-unfavorable,
+.color-attention {
+    color: #EB6965;
+}
+
+.color-subordinate {
+    color: #A7ADB6;
+}
+
+
+/* More palette colors
+The following table includes additional colors that you can use in the UI.
+*/
+
+.color-yellow {
+    color: #C9C472;
+}
+
+.color-green {
+    color: #88CE81;
+}
+
+.color-red {
+    color: #E97768;
+}
+
+.color-blue {
+    color: #75B5E7;
+}
+
+.color-lightgreen {
+    color: #59CCB4;
+}
+
+.color-sky {
+    color: #75D8E7;
+}
+
+.color-egg {
+    color: #EEEA86;
+}
+
+.color-orange {
+    color: #E89E63;
+}
+
+.color-violet {
+    color: #DBBDEB;
+}
+
+.color-teal {
+    color: #39B294;
+}
+
+.color-grass {
+    color: #73BA5A;
+}
+
+.color-scarlet {
+    color: #E65E6D;
+}

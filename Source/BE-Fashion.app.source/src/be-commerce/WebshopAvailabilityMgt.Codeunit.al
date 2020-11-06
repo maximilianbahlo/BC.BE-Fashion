@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 codeunit 5407549 "Webshop Availability Mgt."
 {
     // Fashion BE.Commerce

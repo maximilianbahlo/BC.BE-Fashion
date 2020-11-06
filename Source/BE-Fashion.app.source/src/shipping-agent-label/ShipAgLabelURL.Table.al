@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 table 5079266 "Ship. Ag. Label URL"
 {
     Caption = 'Shipment Agent Label URL';

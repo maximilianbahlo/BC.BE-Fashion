@@ -1,3 +1,7 @@
+/// <summary>
+/// [create-item-prices]
+/// Modules: 
+/// </summary>
 page 5232573 "Create Item Prices"
 {
     // Create Purchase and Sales Prices from item card

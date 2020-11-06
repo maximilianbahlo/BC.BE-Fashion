@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 codeunit 5407548 "Webshop Daily Sales Price Mgt."
 {
     // Fashion BE.Commerce

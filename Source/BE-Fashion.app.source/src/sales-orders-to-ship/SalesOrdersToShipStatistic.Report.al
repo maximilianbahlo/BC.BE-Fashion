@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-orders-to-ship]
+/// Modules: 
+/// </summary>
 report 5079412 "Sales Orders To Ship Statistic"
 {
     ApplicationArea = All;

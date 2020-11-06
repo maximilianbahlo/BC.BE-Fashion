@@ -1,3 +1,7 @@
+/// <summary>
+/// [collection]
+/// Modules: 
+/// </summary>
 page 5138723 "Collection Themes"
 {
     ApplicationArea = All;

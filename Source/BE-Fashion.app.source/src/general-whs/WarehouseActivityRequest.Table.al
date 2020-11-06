@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-whs]
+/// Modules: 
+/// </summary>
 table 5407674 "Warehouse Activity Request"
 {
     Caption = 'Warehouse Activity Request';

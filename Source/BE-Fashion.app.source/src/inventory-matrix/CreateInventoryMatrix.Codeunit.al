@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix]
+/// Modules: 
+/// </summary>
 codeunit 5079330 "Create Inventory Matrix"
 {
     // Fashion NOS Sollmengen auf geänderten Primärschlüssel geändert, keine Kommentare eingefügt, da sonst nicht lesbar -->entsprechende Fkt. vergleichen

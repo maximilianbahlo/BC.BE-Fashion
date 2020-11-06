@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 page 5079395 "Calculation Regulation"
 {
     ApplicationArea = All;

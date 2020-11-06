@@ -1,3 +1,7 @@
+/// <summary>
+/// [availability]
+/// Modules: 
+/// </summary>
 table 5079307 "Availability Date Buffer"
 {
     Caption = 'Date Buffer';

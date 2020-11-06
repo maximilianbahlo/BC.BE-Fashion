@@ -1,3 +1,7 @@
+/// <summary>
+/// [package]
+/// Modules: 
+/// </summary>
 query 5407550 "Get Packages per Shipment"
 {
 

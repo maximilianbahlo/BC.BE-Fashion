@@ -1,3 +1,7 @@
+/// <summary>
+/// [transfer-order-statistic]
+/// Modules: 
+/// </summary>
 query 5407540 "Transfer Order Statistic"
 {
     Caption = 'Transfer Order Statistic';

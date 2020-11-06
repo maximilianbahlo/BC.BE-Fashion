@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079462 "IN SLSRPT Mgt."
 {
     // BEDAV CZ 14.03.16 RemoveBom

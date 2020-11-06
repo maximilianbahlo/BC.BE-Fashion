@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 report 5079353 "Stocktaking Item Cat/Season"
 {
     ApplicationArea = All;

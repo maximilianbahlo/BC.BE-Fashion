@@ -1,3 +1,7 @@
+/// <summary>
+/// [collection]
+/// Modules: 
+/// </summary>
 table 5138711 "Collection Delivery Terms"
 {
     Caption = 'Collection Delivery Terms';

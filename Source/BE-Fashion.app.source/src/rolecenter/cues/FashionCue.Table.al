@@ -1,3 +1,7 @@
+/// <summary>
+/// [cues]
+/// Modules: 
+/// </summary>
 table 5232580 "Fashion Cue"
 {
     // BEDAV USC 06.05.2013 EDI FlowFields entfernt, es existiert eine separate Tabelle für diese

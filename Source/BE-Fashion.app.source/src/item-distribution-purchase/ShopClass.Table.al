@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-distribution-purchase]
+/// Modules: 
+/// </summary>
 table 5079312 "Shop Class"
 {
     Caption = 'Shop Class';

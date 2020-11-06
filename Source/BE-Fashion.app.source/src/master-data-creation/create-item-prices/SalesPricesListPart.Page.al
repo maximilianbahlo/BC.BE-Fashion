@@ -1,3 +1,7 @@
+/// <summary>
+/// [create-item-prices]
+/// Modules: 
+/// </summary>
 page 5232575 "Sales Prices ListPart"
 {
     Caption = 'Sales Prices';

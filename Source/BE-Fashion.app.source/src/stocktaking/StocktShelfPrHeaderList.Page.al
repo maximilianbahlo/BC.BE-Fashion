@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 page 5079287 "Stockt. Shelf Pr. Header List"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407849 "Contact Ext" extends Contact
 {
     // Fashion Keys:  Name,First Name,City,Post Code,Address  => Contact Selection

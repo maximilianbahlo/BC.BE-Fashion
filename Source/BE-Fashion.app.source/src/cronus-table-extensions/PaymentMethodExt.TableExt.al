@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407867 "Payment Method Ext" extends "Payment Method"
 {
     // Fashion SAL,WHS

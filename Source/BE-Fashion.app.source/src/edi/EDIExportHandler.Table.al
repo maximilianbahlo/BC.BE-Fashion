@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407710 "EDI Export Handler"
 {
     // BEDAV SCH BL 26.01.2017 : Ergänzung OnInsert (#830)

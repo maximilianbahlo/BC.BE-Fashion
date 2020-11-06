@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 report 5079310 "Distribution List"
 {
     ApplicationArea = All;

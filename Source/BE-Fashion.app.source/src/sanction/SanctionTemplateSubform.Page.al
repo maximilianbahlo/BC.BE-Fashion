@@ -1,3 +1,7 @@
+/// <summary>
+/// [sanction]
+/// Modules: 
+/// </summary>
 page 5407669 "Sanction Template Subform"
 {
     AutoSplitKey = true;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 table 5138669 "Calculation Template Line"
 {
     // BEDAV SF 18.07.16 new fields 300..305 #682
@@ -134,14 +138,11 @@ table 5138669 "Calculation Template Line"
             DataClassification = CustomerContent;
             Caption = 'Template Amount 5';
         }
-        field(300; "Sales Type"; Option)
+        field(300; "Sales Type"; Enum "Sales Price Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Type';
             Description = 'BEDAV SF 18.07.16';
-            InitValue = Empty;
-            OptionCaption = 'Customer,Customer Price Group,All Customers,Campaign,,,,,,,,,-----';
-            OptionMembers = Customer,"Customer Price Group","All Customers",Campaign,,,,,,,,,Empty;
 
             trigger OnValidate()
             begin

@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 table 5138668 "Calculation Template Header"
 {
     Caption = 'Calculation Template Header';

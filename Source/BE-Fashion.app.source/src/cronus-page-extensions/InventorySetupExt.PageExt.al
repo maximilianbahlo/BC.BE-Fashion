@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407706 "Inventory Setup Ext" extends "Inventory Setup"
 {
     layout

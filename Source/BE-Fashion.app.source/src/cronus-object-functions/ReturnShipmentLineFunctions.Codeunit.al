@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232588 "Return Shipment Line Functions"
 {
     // beterna KWE 02.09.2019 - angelegt

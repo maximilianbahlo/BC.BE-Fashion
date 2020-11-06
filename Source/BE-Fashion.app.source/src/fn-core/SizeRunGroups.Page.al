@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079372 "Size Run Groups"
 {
     ApplicationArea = All;

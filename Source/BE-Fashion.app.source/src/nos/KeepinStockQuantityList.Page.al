@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 page 5079366 "Keep in Stock Quantity List"
 {
     // Fashion NOS

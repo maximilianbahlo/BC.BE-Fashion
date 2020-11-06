@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407557 "Webshop Properties Assigned"
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 table 5079346 "Stockt. Depr. Age Group"
 {
     Caption = 'Stockt. Depr. Age Group';

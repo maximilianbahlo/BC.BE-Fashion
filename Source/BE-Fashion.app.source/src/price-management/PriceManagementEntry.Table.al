@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 table 5079276 "Price Management Entry"
 {
     // BEDAV CZ Mai 2013 komplett überarbeitet
@@ -100,12 +104,10 @@ table 5079276 "Price Management Entry"
             Caption = 'Equation Location Code';
             TableRelation = Location;
         }
-        field(19; "Item Ledger Entry Type"; Option)
+        field(19; "Item Ledger Entry Type"; Enum "Item Ledger Entry Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry Type';
-            OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output';
-            OptionMembers = Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ","Assembly Consumption","Assembly Output";
         }
     }
 

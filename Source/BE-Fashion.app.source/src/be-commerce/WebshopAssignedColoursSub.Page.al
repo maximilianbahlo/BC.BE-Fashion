@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407575 "Webshop Assigned Colours Sub"
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

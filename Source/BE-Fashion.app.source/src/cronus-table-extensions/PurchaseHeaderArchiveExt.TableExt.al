@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232569 "Purchase Header Archive Ext" extends "Purchase Header Archive"
 {
     // Fashion IC, KBS, NOS, OV, ProcessChain, PROV

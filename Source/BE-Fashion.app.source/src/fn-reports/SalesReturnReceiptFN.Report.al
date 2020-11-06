@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079231 "Sales - Return Receipt FN"
 {
     // BEDAV   SF  18.02.16 Adressfelder (Geeignete Größe-->Abschneiten von Buchstaben wie g etc. vermeiden)

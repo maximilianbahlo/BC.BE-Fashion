@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 table 5079279 "Price Management Location"
 {
     // BEDAV USC 12.06.13 Anpassungen für Entwicklungs-DB vorgenommen

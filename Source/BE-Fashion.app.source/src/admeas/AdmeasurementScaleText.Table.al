@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 table 5138691 "Admeasurement Scale Text"
 {

@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-text]
+/// Modules: 
+/// </summary>
 page 5232638 "Advanced Text Mgt."
 {
     // BEDAV TJ 20.06.13 Weiterentwicklung Textbausteine NAV-Standard

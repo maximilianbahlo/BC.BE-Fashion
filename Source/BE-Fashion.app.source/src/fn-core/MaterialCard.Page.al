@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079342 "Material Card"
 {
     // BEDAV DAN 15.04.2014 Anpassung für FDOC

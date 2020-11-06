@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079493 "IN DESADV"
 {
     // BEDAV BL 27.05.2016 : Aktion "Öffne zugehörige Wareneingänge" angepasst

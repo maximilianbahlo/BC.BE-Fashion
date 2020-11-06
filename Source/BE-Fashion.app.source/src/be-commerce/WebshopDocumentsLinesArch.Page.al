@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407589 "Webshop Documents Lines Arch."
 {
     // BE.Commerce

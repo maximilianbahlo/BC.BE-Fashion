@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 codeunit 5232721 "Ship. Ag. Label DHL Versenden"
 {
     // beterna KWE 09.05.19 - Code-Isolierung: XML gekapselt

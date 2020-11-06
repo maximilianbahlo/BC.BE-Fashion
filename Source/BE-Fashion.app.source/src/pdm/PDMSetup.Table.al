@@ -1,3 +1,7 @@
+/// <summary>
+/// [pdm]
+/// Modules: 
+/// </summary>
 table 5138661 "PDM Setup"
 {
     // BEDAV DAN 22.11.2016 div. Felder für Bild-Pfade entfernt, da durch FDOC abgelöst

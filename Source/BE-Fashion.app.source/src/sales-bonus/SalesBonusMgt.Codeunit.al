@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-bonus]
+/// Modules: 
+/// </summary>
 codeunit 5079228 "Sales Bonus Mgt."
 {
 

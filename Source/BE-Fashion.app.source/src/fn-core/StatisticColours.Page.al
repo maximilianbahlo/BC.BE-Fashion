@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079219 "Statistic Colours"
 {
     // BEDAV USC 14.10.15

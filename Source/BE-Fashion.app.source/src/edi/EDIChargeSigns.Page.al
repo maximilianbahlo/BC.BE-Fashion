@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407788 "EDI Charge Signs"
 {
     ApplicationArea = All;

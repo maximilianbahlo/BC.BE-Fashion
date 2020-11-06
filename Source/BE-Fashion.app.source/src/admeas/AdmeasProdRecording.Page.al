@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 page 5407795 "Admeas. Prod. Recording"
 {
     ApplicationArea = All;

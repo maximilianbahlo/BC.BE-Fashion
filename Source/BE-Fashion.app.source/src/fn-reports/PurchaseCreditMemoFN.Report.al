@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079406 "Purchase - Credit Memo FN"
 {
     // FN TB 11.07.14 Bericht 407 kopiert und angepasst
@@ -481,10 +485,10 @@ report 5079406 "Purchase - Credit Memo FN"
                     column(PrintDescr2_G; PrintDescr2_G)
                     {
                     }
-                    column(CrossRef_Caption; CrossReferenceNoCaption_G)
+                    column(ItemRef_Caption; ItemReferenceNoCaption_G)
                     {
                     }
-                    column(CrossRefNo_PurchCrMemoLine; "Purch. Cr. Memo Line"."Cross-Reference No.")
+                    column(ItemRefNo_PurchCrMemoLine; "Purch. Cr. Memo Line"."Item Reference No.")
                     {
                     }
                     dataitem(DimensionLoop2; "Integer")
@@ -1913,7 +1917,7 @@ report 5079406 "Purchase - Credit Memo FN"
         UseEpostLayout_G: Boolean;
         ReportItemNo_G: Code[20];
         FooterArray_G: array[4, 4] of Text[50];
-        CrossReferenceNoCaption_G: Text[50];
+        ItemReferenceNoCaption_G: Text[50];
         PrintReferenceSize_G: Boolean;
         AppliesToLbl: Label '(Applies to %1 %2)', Comment = '%1 %2';
         CopyLbl: Label 'COPY';

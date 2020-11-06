@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138682 "Undo Return Receipt Line Fcts."
 {
     // beterna SKe 15.07.2019 - erstellt.

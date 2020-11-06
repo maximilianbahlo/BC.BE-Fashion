@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-whs]
+/// Modules: 
+/// </summary>
 page 5407535 "Inventory Journal Batches"
 {
     ApplicationArea = All;

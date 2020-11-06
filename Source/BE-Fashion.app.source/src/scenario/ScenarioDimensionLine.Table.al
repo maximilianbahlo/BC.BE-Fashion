@@ -1,3 +1,7 @@
+/// <summary>
+/// [scenario]
+/// Modules: 
+/// </summary>
 table 5138658 "Scenario Dimension Line"
 {
     Caption = 'Scenario Dimension Line';

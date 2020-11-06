@@ -1,3 +1,7 @@
+/// <summary>
+/// [analysis-view]
+/// Modules: 
+/// </summary>
 table 5079341 "Fashion Analysis View Text"
 {
     Caption = 'Item Analysis View Text';
@@ -40,12 +44,10 @@ table 5079341 "Fashion Analysis View Text"
                     Error(PostingsExistErr);
             end;
         }
-        field(4; "Item Ledger Entry Type"; Option)
+        field(4; "Item Ledger Entry Type"; Enum "Item Ledger Entry Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry Type';
-            OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ';
-            OptionMembers = Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ";
 
             trigger OnValidate()
             begin
@@ -57,7 +59,7 @@ table 5079341 "Fashion Analysis View Text"
         field(5; Amount; Decimal)
         {
 
-            CalcFormula = Sum ("Fashion Analysis View Entry".Amount WHERE("Item Entry Type" = FIELD("Item Analysis View Code"),
+            CalcFormula = Sum("Fashion Analysis View Entry".Amount WHERE("Item Entry Type" = FIELD("Item Analysis View Code"),
                                                                           "Posting Date" = FIELD(TabDatefilter),
                                                                           "Dimension 1 Value Code" = FIELD("Dimension 1 Value Filter"),
                                                                           "Dimension 2 Value Code" = FIELD("Dimension 2 Value Filter"),

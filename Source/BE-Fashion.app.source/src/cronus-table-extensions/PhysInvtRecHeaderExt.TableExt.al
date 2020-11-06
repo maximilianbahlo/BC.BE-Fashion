@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407871 "Phys. Invt. Rec. Header Ext" extends "Phys. Invt. Record Header"
 {
     // BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell

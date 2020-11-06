@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232687 "Serial No. Information Ext" extends "Serial No. Information"
 {
     // Fashion Key:

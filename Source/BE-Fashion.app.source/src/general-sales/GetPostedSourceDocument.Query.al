@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 query 5407547 "Get Posted Source Document"
 {
     // BEDAV SF 24.02.16 Verwendung in C5763 für Rechnungserstellung

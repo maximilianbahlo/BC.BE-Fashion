@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407649 "Param. Order Analysis"
 {
     // FN CLI 22.02.16 Objekt angelegt

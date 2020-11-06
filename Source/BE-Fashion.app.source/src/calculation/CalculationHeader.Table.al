@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 table 5138666 "Calculation Header"
 {
     // BEDAV USC 22.07.15 Item Description: Text30 => Text50

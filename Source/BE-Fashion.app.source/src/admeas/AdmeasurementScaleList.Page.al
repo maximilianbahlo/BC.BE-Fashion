@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 page 5138700 "Admeasurement Scale List"
 {
     // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt

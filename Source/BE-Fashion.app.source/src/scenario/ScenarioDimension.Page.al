@@ -1,3 +1,7 @@
+/// <summary>
+/// [scenario]
+/// Modules: 
+/// </summary>
 page 5138655 "Scenario Dimension"
 {
     Caption = 'Scenario Dimension';

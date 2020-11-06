@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5232587 "IN REMADV Subform"
 {
     // BEDAV FLB 29.03.11 Objekt angelegt

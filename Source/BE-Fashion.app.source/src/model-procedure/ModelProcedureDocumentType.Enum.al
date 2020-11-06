@@ -1,3 +1,7 @@
+/// <summary>
+/// [model-procedure]
+/// Modules: 
+/// </summary>
 enum 5079204 "Model Procedure Document Type"
 {
     Extensible = true;

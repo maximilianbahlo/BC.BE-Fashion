@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix-restacking]
+/// Modules: 
+/// </summary>
 page 5407806 "Reg. Inv. Restacking Lines"
 {
     ApplicationArea = All;

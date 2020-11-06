@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 page 5407800 "File Transfer Subpage"
 {
     // beterna StK 13.10.17 - Erstellt

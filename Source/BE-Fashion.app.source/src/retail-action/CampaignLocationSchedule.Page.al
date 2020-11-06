@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 page 5407859 "Campaign Location Schedule"
 {
     // beterna FD 05.09.18  - Übernommen aus JF/ML

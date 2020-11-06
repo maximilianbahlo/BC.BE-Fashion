@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 page 5079225 "NOS Correction Factor"
 {
     // Fashion NOS

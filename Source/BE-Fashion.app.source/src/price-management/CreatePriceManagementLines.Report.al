@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 report 5079251 "Create Price Management Lines"
 {
     // BEDAV CZ Mai 2013 komplett überarbeitet

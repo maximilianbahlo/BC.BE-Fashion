@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-layout]
+/// Modules: 
+/// </summary>
 codeunit 5407727 "Fashion Layout Mgt."
 {
     // beterna LS 05.06.2018 : Erstellt (für Fußzeilen im Belegdruck)

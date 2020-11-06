@@ -1,3 +1,7 @@
+/// <summary>
+/// [rolecenter]
+/// Modules: 
+/// </summary>
 page 5232601 "Sales Agent Role Center"
 {
     // BEDAV SF 14.03.16 - Aufruf Debitorenstruktur

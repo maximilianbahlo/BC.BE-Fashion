@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 table 5232720 "Picking Prop. Qty. Buffer"
 {
     Caption = 'Picking Prop. Qty. Buffer';

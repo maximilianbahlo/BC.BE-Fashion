@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 page 5079337 "Purchase Photo"
 {
     ApplicationArea = All;

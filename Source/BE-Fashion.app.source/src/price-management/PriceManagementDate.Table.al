@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 table 5079264 "Price Management Date"
 {
     // BEDAV CZ Mai 2013 komplett überarbeitet

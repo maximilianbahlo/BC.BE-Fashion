@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 report 5079386 "Create Stocktaking Shelfs"
 {
     ApplicationArea = All;

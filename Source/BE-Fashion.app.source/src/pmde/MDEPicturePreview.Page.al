@@ -1,4 +1,8 @@
 /// <summary>
+/// [pmde]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [pmde]
 /// </summary>
@@ -14,27 +18,27 @@ page 5407688 "MDE Picture Preview"
     {
         area(content)
         {
-            usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
-            {
+            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            // {
 
-                trigger ControlAddInReady()
-                begin
-                    InitXpansionMDE();
-                end;
+            //     trigger ControlAddInReady()
+            //     begin
+            //         InitXpansionMDE();
+            //     end;
 
-                trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-                begin
-                    //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
-                    if eventName = 'init' then
-                        exit;
+            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
+            //     begin
+            //         //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
+            //         if eventName = 'init' then
+            //             exit;
 
-                    HandleXpansionMDE(nodeID, eventName, value);
-                end;
+            //         HandleXpansionMDE(nodeID, eventName, value);
+            //     end;
 
-                trigger CloseRequested()
-                begin
-                end;
-            }
+            //     trigger CloseRequested()
+            //     begin
+            //     end;
+            // }
         }
     }
 
@@ -61,23 +65,23 @@ page 5407688 "MDE Picture Preview"
         Width_L: Integer;
         Height_L: Integer;
     begin
-        if SetFashionDocFromMDEEntry(Rec, FashionDocument_GT) then begin
-            GetImage(Base64Img_L, Width_L, Height_L);
-            Lenght_L := Base64Img_L.Length;
-            if Lenght_L <> 0 then begin
-                if ShowMorePictures_G then
-                    CurrPage.Xpansion.AddElement(
-                          Format(XpansionElements_G::PushButton),
-                          Format(NodeID_G::NextButtonID),
-                          '', // Parent
-                          'value:' + NextPictureLbl + '');
-                CurrPage.Xpansion.AddElement(
-                  Format(XpansionElements_G::Image),
-                  Format(NodeID_G::ItemPictureID),
-                  '', // Parent
-                  'url:' + Format(Base64Img_L) + ',width:100%,height:auto,caption:' + StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
-            end;
-        end;
+        // if SetFashionDocFromMDEEntry(Rec, FashionDocument_GT) then begin
+        //     GetImage(Base64Img_L, Width_L, Height_L);
+        //     Lenght_L := Base64Img_L.Length;
+        //     if Lenght_L <> 0 then begin
+        //         if ShowMorePictures_G then
+        //             CurrPage.Xpansion.AddElement(
+        //                   Format(XpansionElements_G::PushButton),
+        //                   Format(NodeID_G::NextButtonID),
+        //                   '', // Parent
+        //                   'value:' + NextPictureLbl + '');
+        //         CurrPage.Xpansion.AddElement(
+        //           Format(XpansionElements_G::Image),
+        //           Format(NodeID_G::ItemPictureID),
+        //           '', // Parent
+        //           'url:' + Format(Base64Img_L) + ',width:100%,height:auto,caption:' + StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
+        //     end;
+        // end;
     end;
 
     local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
@@ -149,10 +153,10 @@ page 5407688 "MDE Picture Preview"
             ActualPicture_G += 1;
             if ActualPicture_G > PictureCount_G then
                 ActualPicture_G := 1;
-            CurrPage.Xpansion.UpdateElement(
-              Format(NodeID_G::ItemPictureID),
-              'init',
-              'url:' + Format(Base64Img_L) + ',width:100%,height:auto,caption:' + StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
+            // CurrPage.Xpansion.UpdateElement(
+            //   Format(NodeID_G::ItemPictureID),
+            //   'init',
+            //   'url:' + Format(Base64Img_L) + ',width:100%,height:auto,caption:' + StrSubstNo(PictureNoCountLbl, ActualPicture_G, PictureCount_G));
         end;
     end;
 

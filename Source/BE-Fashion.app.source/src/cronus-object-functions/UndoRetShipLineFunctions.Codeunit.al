@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079423 "Undo Ret. Ship. Line Functions"
 {
     // beterna SKe 21.06.2019 - erstellt.

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079413 "Whse.Activ.-Line Functions"
 {
     // beterna CLI 24.02.19 Objekt erstellt, Code-Isolierung: Code aus COD7313 in Fkt. InsertFashionAttributes_FN ausgelagert

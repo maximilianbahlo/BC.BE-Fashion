@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079440 "EDI Setup"
 {
     // BEDAV USC 28.05.13 REMADV-Felder eingebaut

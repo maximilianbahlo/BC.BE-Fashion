@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 page 5079309 "Phys. Inv. Recording Barcode"
 {
     // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (ColourCode_G Code10 => Code35)

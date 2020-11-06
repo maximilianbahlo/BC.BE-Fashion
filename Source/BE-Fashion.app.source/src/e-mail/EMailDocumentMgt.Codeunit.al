@@ -1,3 +1,7 @@
+/// <summary>
+/// [e-mail]
+/// Modules: 
+/// </summary>
 codeunit 5079207 "E - Mail Document Mgt."
 {
     // beterna SFI 06.07.18 Sortierung NAS, neue Variable MODIFY
@@ -222,6 +226,8 @@ codeunit 5079207 "E - Mail Document Mgt."
         then begin
             Clear(DocumentMailing_LC);
             DocumentMailing_LC.SendAttachmentWithBodyWithExtendedText_FN(EMailDocumentEntry_PT."Source No.",
+                                                                         EMailDocumentEntry_PT."Source Type",
+                                                                         EMailDocumentEntry_PT."Source Subtype",
                                                                          DocTypeCaption_L,
                                                                          SendToAddress_L,
                                                                          SendToName_L,

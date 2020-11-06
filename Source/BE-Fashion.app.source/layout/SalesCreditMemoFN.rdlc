@@ -1322,7 +1322,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CrossRefNo_Caption.Value &amp; ": " &amp; Fields!CrossRefNo_SalesCrMemoLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!ItemRefNo_Caption.Value &amp; ": " &amp; Fields!ItemRefNo_SalesCrMemoLine.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -4651,7 +4651,7 @@
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=Fields!CrossRefNo_SalesCrMemoLine.Value = String.Empty</Hidden>
+                                          <Hidden>=Fields!ItemRefNo_SalesCrMemoLine.Value = String.Empty</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>After</KeepWithGroup>
                                       </TablixMember>
@@ -18279,7 +18279,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=first(Fields!SalesCrMemoLineMatrixEntry_CrossReferenceNo_Caption.Value, "list1_Details_Group") &amp; " " &amp; Fields!SalesCrMemoLineMatrixEntry_CrossReferenceNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=first(Fields!SalesCrMemoLineMatrixEntry_ItemReferenceNo_Caption.Value, "list1_Details_Group") &amp; " " &amp; Fields!SalesCrMemoLineMatrixEntry_CrossReferenceNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -27825,8 +27825,8 @@ End Function
         <Field Name="LineDimensions2Caption">
           <DataField>LineDimensions2Caption</DataField>
         </Field>
-        <Field Name="SalesCrMemoLineMatrixEntry_CrossReferenceNo_Caption">
-          <DataField>SalesCrMemoLineMatrixEntry_CrossReferenceNo_Caption</DataField>
+        <Field Name="SalesCrMemoLineMatrixEntry_ItemReferenceNo_Caption">
+          <DataField>SalesCrMemoLineMatrixEntry_ItemReferenceNo_Caption</DataField>
         </Field>
         <Field Name="VATAmtLineVATCaption">
           <DataField>VATAmtLineVATCaption</DataField>
@@ -28059,11 +28059,11 @@ End Function
         <Field Name="Picture_Item">
           <DataField>Picture_Item</DataField>
         </Field>
-        <Field Name="CrossRefNo_SalesCrMemoLine">
-          <DataField>CrossRefNo_SalesCrMemoLine</DataField>
+        <Field Name="ItemRefNo_SalesCrMemoLine">
+          <DataField>ItemRefNo_SalesCrMemoLine</DataField>
         </Field>
-        <Field Name="CrossRefNo_Caption">
-          <DataField>CrossRefNo_Caption</DataField>
+        <Field Name="ItemRefNo_Caption">
+          <DataField>ItemRefNo_Caption</DataField>
         </Field>
         <Field Name="TempSalesShipmentBufferPostingDate">
           <DataField>TempSalesShipmentBufferPostingDate</DataField>

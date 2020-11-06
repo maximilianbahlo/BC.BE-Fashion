@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407719 "IN INVRPT Header Archive"
 {
     // BEDAV BL 01.02.2017 : div. Felder eingefügt

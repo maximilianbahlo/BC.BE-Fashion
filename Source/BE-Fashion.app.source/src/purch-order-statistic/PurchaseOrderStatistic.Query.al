@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-order-statistic]
+/// Modules: 
+/// </summary>
 query 5407541 "Purchase Order Statistic"
 {
     Caption = 'Transfer Order Statistic';

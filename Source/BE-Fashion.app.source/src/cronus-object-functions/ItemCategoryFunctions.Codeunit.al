@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079411 "Item Category Functions"
 {
     // beterna CLI 02.11.18 Object created

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079399 "Transfer Receipt FN"
 {
     // FN      TB  09.07.14 Bericht 5705 kopiert und angepasst

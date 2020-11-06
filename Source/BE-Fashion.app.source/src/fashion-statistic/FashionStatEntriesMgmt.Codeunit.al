@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-statistic]
+/// Modules: 
+/// </summary>
 codeunit 5138632 "Fashion Stat. Entries Mgmt."
 {
     // BEDAV ASH 130722 : Umstellung auf neues Postenmodell (Artikelposten und VK Lagerwertposten)

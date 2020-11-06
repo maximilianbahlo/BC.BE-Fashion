@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079441 "EDI File Browser"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [receipt-book]
+/// Modules: 
+/// </summary>
 table 5079390 "Receipt Book"
 {
     // BEDAV LT 27.07.09 Vendor Name 30->50

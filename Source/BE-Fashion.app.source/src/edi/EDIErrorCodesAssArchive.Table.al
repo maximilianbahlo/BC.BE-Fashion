@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407706 "EDI Error Codes Ass. Archive"
 {
     // BEDAV FL 09.02.17 - Felder 10001ff

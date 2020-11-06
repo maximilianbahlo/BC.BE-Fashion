@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-distribution-purchase]
+/// Modules: 
+/// </summary>
 table 5079278 "Branch Ranking Lines"
 {
     Caption = 'Branch Ranking Lines';

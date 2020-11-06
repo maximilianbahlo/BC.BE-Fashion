@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232578 "Purch. Cr. Memo Hdr. Ext" extends "Purch. Cr. Memo Hdr."
 {
     // Fashion Key:

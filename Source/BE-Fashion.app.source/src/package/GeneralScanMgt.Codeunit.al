@@ -1,3 +1,7 @@
+/// <summary>
+/// [package]
+/// Modules: 
+/// </summary>
 codeunit 5407507 "General Scan Mgt."
 {
     // Fashion Scan

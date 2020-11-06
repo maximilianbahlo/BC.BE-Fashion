@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-list-wholesale]
+/// Modules: 
+/// </summary>
 report 5079392 "Price List creates Sales Price"
 {
     ApplicationArea = All;

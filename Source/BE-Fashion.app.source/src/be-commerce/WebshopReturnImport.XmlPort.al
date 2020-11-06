@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407556 "Webshop Return Import"
 {
     // Fashion BE.Commerce

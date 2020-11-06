@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232697 "Return Receipt Header Ext" extends "Return Receipt Header"
 {
     // Fashion BC,EDI,IC,PROV

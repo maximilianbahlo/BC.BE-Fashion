@@ -1,3 +1,7 @@
+/// <summary>
+/// [sets]
+/// Modules: 
+/// </summary>
 report 5079300 "Set Item Filter"
 {
     ApplicationArea = All;

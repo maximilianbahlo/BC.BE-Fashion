@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5407700 "EDI Process Mgt."
 {
     // Erstellung einer möglichst generischen CU zur Verarbeitung aller EDI Nachrichtentypen

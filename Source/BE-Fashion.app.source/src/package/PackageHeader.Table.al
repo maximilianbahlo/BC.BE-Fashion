@@ -1,3 +1,7 @@
+/// <summary>
+/// [package]
+/// Modules: 
+/// </summary>
 table 5079415 "Package Header"
 {
     // BEDAV SF 29.02.16 new field 40

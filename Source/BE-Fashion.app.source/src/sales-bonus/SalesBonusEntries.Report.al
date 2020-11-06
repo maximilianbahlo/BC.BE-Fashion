@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-bonus]
+/// Modules: 
+/// </summary>
 report 5079349 "Sales Bonus Entries"
 {
     ApplicationArea = All;

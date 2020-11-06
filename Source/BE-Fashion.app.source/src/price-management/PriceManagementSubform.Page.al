@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 page 5079253 "Price Management Subform"
 {
     // BEDAV CZ Mai 2013 komplett überarbeitet

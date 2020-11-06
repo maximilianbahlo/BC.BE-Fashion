@@ -1,3 +1,7 @@
+/// <summary>
+/// [pdm]
+/// Modules: 
+/// </summary>
 page 5138698 "Price Level"
 {
     ApplicationArea = All;

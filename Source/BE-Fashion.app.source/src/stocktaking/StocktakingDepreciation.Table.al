@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 table 5079350 "Stocktaking Depreciation"
 {
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code

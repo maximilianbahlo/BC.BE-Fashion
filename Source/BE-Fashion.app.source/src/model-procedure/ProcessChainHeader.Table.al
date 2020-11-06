@@ -1,3 +1,7 @@
+/// <summary>
+/// [model-procedure]
+/// Modules: 
+/// </summary>
 table 5138688 "Process Chain Header"
 {
     // Fashion ProcessChain

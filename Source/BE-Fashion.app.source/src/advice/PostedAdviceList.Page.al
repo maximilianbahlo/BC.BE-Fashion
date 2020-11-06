@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 page 5232562 "Posted Advice List"
 {
     // BEDAV LT 14.08.15 Menge

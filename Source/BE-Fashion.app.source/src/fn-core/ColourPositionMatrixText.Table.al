@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5138674 "Colour Position Matrix Text"
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

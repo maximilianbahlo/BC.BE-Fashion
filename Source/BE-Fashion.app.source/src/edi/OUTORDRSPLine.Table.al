@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079474 "OUT ORDRSP Line"
 {
     Caption = 'OUT ORDRSP Line';

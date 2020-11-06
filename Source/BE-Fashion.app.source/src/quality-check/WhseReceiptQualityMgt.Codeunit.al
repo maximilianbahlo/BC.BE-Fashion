@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 codeunit 5079235 "Whse. Receipt Quality Mgt."
 {
     // beterna FD 09.03.17  - Erweiterung QS-Kopf für Agentur und Werk

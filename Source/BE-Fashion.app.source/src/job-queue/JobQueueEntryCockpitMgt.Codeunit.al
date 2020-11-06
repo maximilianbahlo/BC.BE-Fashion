@@ -1,3 +1,7 @@
+/// <summary>
+/// [job-queue]
+/// Modules: 
+/// </summary>
 codeunit 5407710 "Job Queue Entry Cockpit Mgt."
 {
 

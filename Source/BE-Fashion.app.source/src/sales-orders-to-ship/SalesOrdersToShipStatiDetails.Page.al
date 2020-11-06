@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-orders-to-ship]
+/// Modules: 
+/// </summary>
 page 5232549 SalesOrdersToShipStatiDetails
 {
     // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell

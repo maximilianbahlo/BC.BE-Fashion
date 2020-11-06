@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5407706 "Export Schedule Mgt."
 {
     // beterna TSC 22.08.2017 Anp. OUT INVRPT mit Korrekturbuchung

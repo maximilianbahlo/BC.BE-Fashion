@@ -1,3 +1,7 @@
+/// <summary>
+/// [brand]
+/// Modules: 
+/// </summary>
 page 5079226 "Brands List"
 {
     // BEDAV USC 22.07.14 - Fktn. GetSelectionFilter, SetSelection

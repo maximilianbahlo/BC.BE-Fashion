@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-text]
+/// Modules: 
+/// </summary>
 table 5232603 "Advanced Text Mgt. Category"
 {
     // BEDAV FD 26.05.16  - LookupPageID und DrillDownPageID nachgetragen

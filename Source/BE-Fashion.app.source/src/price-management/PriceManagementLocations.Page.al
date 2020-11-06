@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 page 5232628 "Price Management Locations"
 {
     // BEDAV CZ Mai 2013 komplett überarbeitet

@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 report 5079350 "Prepare Stockt. Depreciation"
 {
     ApplicationArea = All;

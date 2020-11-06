@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 codeunit 5138639 "Calculate Top Down"
 {
     // 070731 : Warnmeldung bei Verteilung <> Planwerte detailiert

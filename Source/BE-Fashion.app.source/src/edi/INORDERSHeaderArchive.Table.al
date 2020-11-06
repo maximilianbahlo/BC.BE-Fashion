@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407722 "IN ORDERS Header Archive"
 {
     // BEDAV BL 05.04.2016 : "Error Text" zu FlowField und Text 80 -> 250 , div. interne Felder eingefügt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-purchase]
+/// Modules: 
+/// </summary>
 codeunit 5232637 "Purchase Line Flags"
 {
     // Single Instance 

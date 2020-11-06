@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407904 "Sales Order Archive Subf. Ext" extends "Sales Order Archive Subform"
 {
     layout

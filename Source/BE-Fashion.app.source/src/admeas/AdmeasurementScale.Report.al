@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 report 5138645 "Admeasurement Scale"
 {
     ApplicationArea = All;

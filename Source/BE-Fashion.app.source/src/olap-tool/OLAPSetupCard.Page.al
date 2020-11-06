@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 page 5407614 "OLAP - Setup Card"
 {
     ApplicationArea = All;

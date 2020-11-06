@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 page 5232557 Advice
 {
     // BEDAV bf SF 09.03.16 neue Fkt.Wareneingang erstellen,Lagerbewegung erstellen

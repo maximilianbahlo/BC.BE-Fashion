@@ -1,3 +1,7 @@
+/// <summary>
+/// [availability]
+/// Modules: 
+/// </summary>
 codeunit 5079218 "Item-Check Avail. FN"
 {
 

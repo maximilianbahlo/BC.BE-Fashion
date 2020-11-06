@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-search]
+/// Modules: 
+/// </summary>
 table 5407521 "Related Customers Buffer"
 {
     // BEDAV USC 24.07.14

@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5407723 "Batch File Transfer Job Runner"
 {
     // beterna StK 13.10.17 - Erstellt

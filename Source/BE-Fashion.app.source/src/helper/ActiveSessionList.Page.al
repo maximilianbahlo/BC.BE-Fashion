@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 page 5407613 "Active Session List"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [import-export-interface]
+/// Modules: 
+/// </summary>
 codeunit 5407539 "Import/Export Interface Mgt."
 {
     // # 1077

@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-orders-to-ship]
+/// Modules: 
+/// </summary>
 page 5232548 "Sales Orders To Ship StatLines"
 {
     ApplicationArea = All;

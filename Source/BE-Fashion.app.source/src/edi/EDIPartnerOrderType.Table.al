@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407707 "EDI Partner Order Type"
 {
     Caption = 'EDI Partner Assigned Order Type';

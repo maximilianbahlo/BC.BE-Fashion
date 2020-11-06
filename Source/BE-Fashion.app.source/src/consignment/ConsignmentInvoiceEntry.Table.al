@@ -1,3 +1,7 @@
+/// <summary>
+/// [consignment]
+/// Modules: 
+/// </summary>
 table 5079335 "Consignment Invoice Entry"
 {
     Caption = 'Consignment Invoice Entry';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 codeunit 5138721 "Phys. Invt. Record Line Func."
 {
     // beterna CLI 31.07.19 Objekt angelegt, COde-Isolierung: - FN-Funktionen aus TAB5878 "Phys. Invt. Record Line" ausgelagert, Funktionsaufrufe angepasst:

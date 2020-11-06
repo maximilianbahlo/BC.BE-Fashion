@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 report 5407613 "Short Term Profit"
 {
     // FN CLI 18.01.16 Anpassung RDLC-Layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079467 "IN DESADV Mgt."
 {
     // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)

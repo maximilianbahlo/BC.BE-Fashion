@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 page 5138707 "Fashion Documents"
 {
 

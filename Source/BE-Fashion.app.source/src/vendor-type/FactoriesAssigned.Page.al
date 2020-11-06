@@ -1,3 +1,7 @@
+/// <summary>
+/// [vendor-type]
+/// Modules: 
+/// </summary>
 page 5407793 "Factories Assigned"
 {
     // beterna FD 09.03.17  - #867 New object

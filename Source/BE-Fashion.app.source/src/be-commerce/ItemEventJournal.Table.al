@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407545 "Item Event Journal"
 {
     // BE.Commerce

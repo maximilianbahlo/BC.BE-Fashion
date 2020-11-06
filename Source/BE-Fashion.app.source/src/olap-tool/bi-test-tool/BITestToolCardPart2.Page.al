@@ -1,3 +1,7 @@
+/// <summary>
+/// [bi-test-tool]
+/// Modules: 
+/// </summary>
 page 5407616 "BI Test Tool Card Part 2"
 {
     Caption = 'Comparison Inventory, Order and Key Figures';

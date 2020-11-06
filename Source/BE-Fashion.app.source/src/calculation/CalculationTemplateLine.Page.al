@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 page 5138677 "Calculation Template Line"
 {
     // BEDAV SF 18.07.16 #682 Felder eingeblendet

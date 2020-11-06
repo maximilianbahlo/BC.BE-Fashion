@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 page 5079258 "Retail Action Subform"
 {
     // beterna FD 05.09.18  - Übernahme ML/JF-Erweiterungen

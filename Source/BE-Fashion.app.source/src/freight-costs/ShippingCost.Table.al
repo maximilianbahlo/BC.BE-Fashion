@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-costs]
+/// Modules: 
+/// </summary>
 table 5079268 "Shipping Cost"
 {
     Caption = 'Shipping Cost';

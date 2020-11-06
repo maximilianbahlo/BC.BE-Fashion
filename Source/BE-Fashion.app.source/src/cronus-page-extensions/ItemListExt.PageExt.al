@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407713 "Item List Ext" extends "Item List"
 {
 
@@ -387,7 +391,7 @@ pageextension 5407713 "Item List Ext" extends "Item List"
                 var
                     ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                 begin
-                    ItemTrackingDocMgt.ShowItemTrackingForMasterData(3, '', "No.", '', '', '', '');
+                    ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
                 end;
             }
             action(Action5079230)

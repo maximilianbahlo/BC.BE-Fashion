@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 page 5138705 "Attachment Type"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079466 "IN PRICAT Line Archive"
 {
     // beterna BL 10.05.2017 : "No Process" eingefügt (#820)

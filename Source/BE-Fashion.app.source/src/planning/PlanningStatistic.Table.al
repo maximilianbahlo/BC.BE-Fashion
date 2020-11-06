@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138652 "Planning Statistic"
 {
     // BEDAV LINK 120502 : Filter "Fixiert" auf PlanCube-Feldern aktiviert

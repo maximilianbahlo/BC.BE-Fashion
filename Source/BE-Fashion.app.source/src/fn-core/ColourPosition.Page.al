@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5138679 "Colour Position"
 {
     // BEDAV FD 17.03.16 Actions überarbeitet

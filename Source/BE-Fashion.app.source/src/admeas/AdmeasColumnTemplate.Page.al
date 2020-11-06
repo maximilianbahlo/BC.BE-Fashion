@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 page 5138697 "Admeas. Column Template"
 {

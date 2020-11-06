@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407715 "EDI Partner Product Group Conv"
 {
     // BEDAV BL 10.03.2016 : erstellt

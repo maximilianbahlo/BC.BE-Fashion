@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407565 "Webshop Payment ID"
 {
     // BE.Commerce

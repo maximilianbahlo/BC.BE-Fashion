@@ -1,3 +1,7 @@
+/// <summary>
+/// [rolecenter]
+/// Modules: 
+/// </summary>
 page 5232606 "Business Manager Role CenterFN"
 {
     Caption = 'Buisiness Manager Role Center';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-transfer]
+/// Modules: 
+/// </summary>
 page 5079368 "Transfer Line Matrix"
 {
     // BEDAV   SF  18.03.16 neue Fkt. DisbandMatrix und Trigger OnClosePage() angefügt

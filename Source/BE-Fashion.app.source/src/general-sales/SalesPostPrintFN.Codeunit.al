@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 codeunit 5138680 "Sales-Post + Print FN"
 {
     // beterna SKe 12.07.2019 - erstellt.

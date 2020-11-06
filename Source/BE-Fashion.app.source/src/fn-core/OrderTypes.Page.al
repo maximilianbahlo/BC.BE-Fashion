@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079370 "Order Types"
 {
     // BEDAV CLI 23.02.16 Fkt. GetSelectionFilter_FN eingefügt

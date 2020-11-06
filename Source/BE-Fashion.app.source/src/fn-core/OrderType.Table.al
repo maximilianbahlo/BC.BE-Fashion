@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079204 "Order Type"
 {
     // beterna SFI 09.07.18 Feld 5 "Check Season Colours" hinzugefügt

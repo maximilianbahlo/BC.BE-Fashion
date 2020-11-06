@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079434 "Prepayment Inv. Line Buf. Ext" extends "Prepayment Inv. Line Buffer"
 {
     // BEDAV SF 15.03.16 new fields 5079200..5079202

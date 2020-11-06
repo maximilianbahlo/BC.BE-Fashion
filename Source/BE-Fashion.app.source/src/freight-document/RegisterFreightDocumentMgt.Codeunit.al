@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-document]
+/// Modules: 
+/// </summary>
 codeunit 5407717 "Register Freight Document Mgt."
 {
     TableNo = "Freight Document Header";

@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 codeunit 5407849 T_5079257_RetailActionAss_EH
 {
     // beterna FD 05.09.18  - New Object

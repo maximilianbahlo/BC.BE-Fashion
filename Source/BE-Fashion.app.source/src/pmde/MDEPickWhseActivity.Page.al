@@ -1,4 +1,8 @@
 /// <summary>
+/// [pmde]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [pmde]
 /// </summary>
@@ -20,23 +24,27 @@ page 5407679 "MDE Pick Whse. Activity"
     {
         area(content)
         {
-            usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            usercontrol(SoundHandler; "BET FN SoundHandler")
             {
-
-                trigger ControlAddInReady()
-                begin
-                    InitXpansionMDE;
-                end;
-
-                trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-                begin
-                    HandleXpansionMDE(nodeID, eventName, value);
-                end;
-
-                trigger CloseRequested()
-                begin
-                end;
+                ApplicationArea = All;
             }
+            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            // {
+
+            //     trigger ControlAddInReady()
+            //     begin
+            //         InitXpansionMDE;
+            //     end;
+
+            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
+            //     begin
+            //         HandleXpansionMDE(nodeID, eventName, value);
+            //     end;
+
+            //     trigger CloseRequested()
+            //     begin
+            //     end;
+            // }
             field("MDEProcess_GTT.Quantity"; MDEProcess_GTT.Quantity)
             {
                 ApplicationArea = All;
@@ -254,7 +262,7 @@ page 5407679 "MDE Pick Whse. Activity"
 
                         ErrorOption_G := ErrorOption_G::"Fehler in CU";
                         ClearPutBox;
-                        PlaySound(XpansionAudio_G::ErrorScan, '');
+                        PlaySound(Enum::"BET FN AudioType"::ErrorScan, '');
                         MDEProcess_GTT."Is Stock Out" := false;
                     end;
                     DeactivateScan_G := false;
@@ -289,7 +297,6 @@ page 5407679 "MDE Pick Whse. Activity"
         MDEGeneralMgt_GC: Codeunit "MDE General Mgt.";
         MDEPickWhseMgt_GC: Codeunit "MDE Pick Whse. Mgt.";
         XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox;
-        XpansionAudio_G: Option " ",Hint,Success,Error,ErrorScan;
         NodeID_G: Option GuidingButtonID,ResetButtonID,PutBoxID,ToggleSwitch,PushButton;
         ScannedValueIs_G: Option Error,"Whse.Document",Bin,EAN,Location,Quantity,Package;
         ErrorOption_G: Option "Ungültiger Wert","Fehler in CU","Kein Paket";
@@ -320,25 +327,25 @@ page 5407679 "MDE Pick Whse. Activity"
         GeneralMDE_LC: Codeunit C_5778_WhseCreatePick_EH;
     begin
 
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + PickLbl + ',width:100%');
+        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + PickLbl + ',width:100%');
 
         if FromExternal_G then begin
             if MDEProcess_GTT."Curr. Package to Pick in" = '' then begin
-                CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '',
-                                            'value:,title:' + RegisterPackageLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+                // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '',
+                //                             'value:,title:' + RegisterPackageLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
             end else begin
                 if MDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '',
-                                              'value:,title:' + RecordBinLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+                    // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '',
+                    //                           'value:,title:' + RecordBinLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
                 end else begin
-                    CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '',
-                                              'value:,title:' + RecordBarcodeLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+                    // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '',
+                    //                           'value:,title:' + RecordBarcodeLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
                 end;
             end;
 
-        end else
-            CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'value:,title:' + ScanRecordPickLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
-        //CurrPage.Xpansion.AddElement(FORMAT(XpansionElements_G::ToggleSwitch),FORMAT(NodeID_G::ToggleSwitch),'','value:Storno Aktiviert/Storno Deaktiviert,active:false,disabled:false');
+        end //else
+            // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'value:,title:' + ScanRecordPickLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+            //CurrPage.Xpansion.AddElement(FORMAT(XpansionElements_G::ToggleSwitch),FORMAT(NodeID_G::ToggleSwitch),'','value:Storno Aktiviert/Storno Deaktiviert,active:false,disabled:false');
     end;
 
     local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
@@ -383,30 +390,19 @@ page 5407679 "MDE Pick Whse. Activity"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.Xpansion.UpdateElement(
-             Format(NodeID_G::PutBoxID),
-             'init',
-             'value:');
+        // CurrPage.Xpansion.UpdateElement(
+        //      Format(NodeID_G::PutBoxID),
+        //      'init',
+        //      'value:');
     end;
 
-    local procedure PlaySound(XpansionAudio_P: Option " ",Hint,Success,Error,ErrorScan; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET FN AudioType"; Message_P: Text)
     var
+        MDEGeneralMgt_LC: Codeunit "MDE General Mgt.";
         Text001_L: Label 'Invalid value scanned.';
         Text002_L: Label 'Package or Carrier necessary.';
-        MDEGeneralMgt_LC: Codeunit "MDE General Mgt.";
     begin
-        case XpansionAudio_P of
-            XpansionAudio_P::Error:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::Error));
-            XpansionAudio_P::ErrorScan:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::ErrorScan));
-            XpansionAudio_P::Hint:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::Hint));
-            XpansionAudio_P::Success:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_G::Success));
-            XpansionAudio_P::" ":
-                ;
-        end;
+        CurrPage.SoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         case ErrorOption_G of
@@ -428,16 +424,16 @@ page 5407679 "MDE Pick Whse. Activity"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            CurrPage.Xpansion.UpdateElement(
-              Format(NodeID_G::PutBoxID),
-              'keypressevent',
-              'false')
+            // CurrPage.Xpansion.UpdateElement(
+            //   Format(NodeID_G::PutBoxID),
+            //   'keypressevent',
+            //   'false')
         end else begin
             DeactivateScan_G := Activate_P;
-            CurrPage.Xpansion.UpdateElement(
-              Format(NodeID_G::PutBoxID),
-              'keypressevent',
-              'true');
+            // CurrPage.Xpansion.UpdateElement(
+            //   Format(NodeID_G::PutBoxID),
+            //   'keypressevent',
+            //   'true');
         end;
     end;
 
@@ -452,30 +448,30 @@ page 5407679 "MDE Pick Whse. Activity"
 
     local procedure UpdatePutBoxID()
     begin
-        if MDEProcess_GTT."Source Document No." = '' then begin
-            CurrPage.Xpansion.UpdateElement(
-                          Format(NodeID_G::PutBoxID),
-                          'init',
-                          'value:,title:' + 'Scanne/Erfasse Kommissionierung' + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
-        end else
-            if MDEProcess_GTT."Curr. Package to Pick in" = '' then begin
-                CurrPage.Xpansion.UpdateElement(
-                              Format(NodeID_G::PutBoxID),
-                              'init',
-                              'value:,title:' + 'Registriere Paket' + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
-            end else begin
-                if MDEProcess_GTT."Bin Code" = '' then begin
-                    CurrPage.Xpansion.UpdateElement(
-                                  Format(NodeID_G::PutBoxID),
-                                  'init',
-                                  'value:,title:' + 'Erfasse Stellplatz' + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
-                end else begin
-                    CurrPage.Xpansion.UpdateElement(
-                                  Format(NodeID_G::PutBoxID),
-                                  'init',
-                                  'value:,title:' + 'Erfasse Barcode' + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
-                end;
-            end;
+        // if MDEProcess_GTT."Source Document No." = '' then begin
+        //     CurrPage.Xpansion.UpdateElement(
+        //                   Format(NodeID_G::PutBoxID),
+        //                   'init',
+        //                   'value:,title:' + 'Scanne/Erfasse Kommissionierung' + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+        // end else
+        //     if MDEProcess_GTT."Curr. Package to Pick in" = '' then begin
+        //         CurrPage.Xpansion.UpdateElement(
+        //                       Format(NodeID_G::PutBoxID),
+        //                       'init',
+        //                       'value:,title:' + 'Registriere Paket' + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+        //     end else begin
+        //         if MDEProcess_GTT."Bin Code" = '' then begin
+        //             CurrPage.Xpansion.UpdateElement(
+        //                           Format(NodeID_G::PutBoxID),
+        //                           'init',
+        //                           'value:,title:' + 'Erfasse Stellplatz' + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+        //         end else begin
+        //             CurrPage.Xpansion.UpdateElement(
+        //                           Format(NodeID_G::PutBoxID),
+        //                           'init',
+        //                           'value:,title:' + 'Erfasse Barcode' + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+        //         end;
+        //     end;
     end;
 
 
@@ -636,7 +632,7 @@ page 5407679 "MDE Pick Whse. Activity"
                                 CheckAndCreateAwaitingPackage(MDEProcess_GTT, HasError_P, Value_P);//Paket muss angescannt werden (neu, oder vorhanden)?
                                 if HasError_P then begin
                                     ClearPutBox();
-                                    PlaySound(XpansionAudio_G::ErrorScan, StrSubstNo(Text001_G, Value_P, MDEPickWhseMgt_GC.GetWhseActPickCaption));
+                                    PlaySound(Enum::"BET FN AudioType"::ErrorScan, StrSubstNo(Text001_G, Value_P, MDEPickWhseMgt_GC.GetWhseActPickCaption));
                                 end;
                             end;
                     end;
@@ -647,14 +643,14 @@ page 5407679 "MDE Pick Whse. Activity"
 
                 if HasError_P then begin
                     ClearPutBox();
-                    PlaySound(XpansionAudio_G::ErrorScan, StrSubstNo(Text001_G, Value_P, MDEPickWhseMgt_GC.GetWhseActPickCaption));
+                    PlaySound(Enum::"BET FN AudioType"::ErrorScan, StrSubstNo(Text001_G, Value_P, MDEPickWhseMgt_GC.GetWhseActPickCaption));
                 end else begin
                     UpdatePutBoxID()
                 end;
 
             end;
         end else begin
-            PlaySound(XpansionAudio_G::Error, StrSubstNo(Text001_G, Value_P, MDEPickWhseMgt_GC.GetWhseActPickCaption));
+            PlaySound(Enum::"BET FN AudioType"::Error, StrSubstNo(Text001_G, Value_P, MDEPickWhseMgt_GC.GetWhseActPickCaption));
         end;
     end;
 

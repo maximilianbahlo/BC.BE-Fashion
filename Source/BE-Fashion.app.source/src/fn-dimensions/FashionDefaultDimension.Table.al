@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-dimensions]
+/// Modules: 
+/// </summary>
 table 5079368 "Fashion Default Dimension"
 {
     // BEDAV BSF 12.03.2015 - Funktion "FashDimCaptions" geändert; neue Funktionen "FashDimCapDescr" und "BuildString"

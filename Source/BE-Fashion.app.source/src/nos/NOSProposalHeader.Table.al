@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 table 5079374 "NOS Proposal Header"
 {
     Caption = 'NOS Proposal Header';

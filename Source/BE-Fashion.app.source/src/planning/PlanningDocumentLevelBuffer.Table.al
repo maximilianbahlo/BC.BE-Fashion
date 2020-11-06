@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138645 "Planning Document Level Buffer"
 {
     Caption = 'Planning Document Level Buffer';

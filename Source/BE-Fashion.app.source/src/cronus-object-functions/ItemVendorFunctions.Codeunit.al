@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232548 "Item Vendor Functions"
 {
     // beterna KWE 09.08.2019 - angelegt

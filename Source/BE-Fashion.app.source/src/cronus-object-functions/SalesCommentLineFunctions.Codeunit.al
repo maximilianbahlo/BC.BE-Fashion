@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138708 "Sales Comment Line Functions"
 {
     // beterna KWE 05.08.2019 - angelegt

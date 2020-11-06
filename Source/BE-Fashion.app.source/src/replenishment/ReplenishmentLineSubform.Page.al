@@ -1,3 +1,7 @@
+/// <summary>
+/// [replenishment]
+/// Modules: 
+/// </summary>
 page 5079364 "Replenishment Line Subform"
 {
     // Fashion NOS

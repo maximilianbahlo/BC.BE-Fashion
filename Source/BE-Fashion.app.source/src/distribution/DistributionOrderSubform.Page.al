@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 page 5079294 "Distribution Order Subform"
 {
     // BEDAV DAN #790 12.12.2016 Optimierung Modul

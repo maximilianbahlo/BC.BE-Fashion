@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-document]
+/// Modules: 
+/// </summary>
 table 5079333 "Freight Document Line"
 {
     // BLOCK Start Field 1000 for Archive

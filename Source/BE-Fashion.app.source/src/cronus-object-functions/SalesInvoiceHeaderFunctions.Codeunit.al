@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079422 "Sales Invoice Header Functions"
 {
     // beterna CLI 27.02.19 Objekte erstellt, Code-Isolierung: FN-Code aus COD315 ausgelagert

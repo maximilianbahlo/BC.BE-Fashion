@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 codeunit 5232655 "Key Data Calc. Mgt."
 {
     // Fashion beterna SFI 08.06.18 erstellt Ticket 1118

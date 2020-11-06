@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5232612 "Controlling Activities"
 {
     // Form 9073

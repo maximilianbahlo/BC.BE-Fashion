@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 codeunit 5407528 "Delete Old Datas"
 {
 

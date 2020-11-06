@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232576 "Transfer Receipt Header Ext" extends "Transfer Receipt Header"
 {
     // Fashion BC (neue Felder 5407541..5407543)

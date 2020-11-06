@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079435 "Item Jnl.-Check Line Functions"
 {
     // beterna SKe 03.04.2019 #11588 #11587 Objekt angelegt.

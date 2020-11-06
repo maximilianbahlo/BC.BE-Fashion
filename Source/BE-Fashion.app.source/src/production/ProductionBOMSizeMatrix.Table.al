@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 table 5138663 "Production BOM Size Matrix"
 {
     Caption = 'Production BOM Size Matrix';

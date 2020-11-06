@@ -1,3 +1,7 @@
+/// <summary>
+/// [accessory]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 page 5138720 "Accessory Classes"
 {

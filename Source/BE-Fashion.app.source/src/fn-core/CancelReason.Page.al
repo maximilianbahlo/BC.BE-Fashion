@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5232532 "Cancel Reason"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138637 "Planning Setup"
 {
     // BEDAV ASH 160122 : bei Verwendung von vielen Spalten und nicht fixierbarer Spalten kann das Infofeld eingeblendet werden (zeigt Infos der akt. Zeile)

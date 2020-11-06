@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079425 "SelectionFilterManagement Fct."
 {
     // beterna CLI 27.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt aus COD46 ausgelagert

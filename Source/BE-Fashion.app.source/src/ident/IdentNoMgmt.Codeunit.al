@@ -1,3 +1,7 @@
+/// <summary>
+/// [ident]
+/// Modules: 
+/// </summary>
 codeunit 5079473 "Ident No. Mgmt."
 {
     // beterna DAN 27.08.17 #1011 Neu erstellt für Identnummernfunktionen
@@ -507,7 +511,7 @@ codeunit 5079473 "Ident No. Mgmt."
         ReservationEntry_LT."Quantity Invoiced (Base)" := 0;
         ReservationEntry_LT."Creation Date" := WorkDate();
         ReservationEntry_LT."Created By" := UserId();
-        ReservationEntry_LT."Source Subtype" := ItemJournalLine_PT."Entry Type";
+        ReservationEntry_LT."Source Subtype" := ItemJournalLine_PT."Entry Type".AsInteger();
         ReservationEntry_LT."Source ID" := ItemJournalLine_PT."Journal Template Name";
         ReservationEntry_LT."Source Type" := Database::"Item Journal Line";
         ReservationEntry_LT."Source Ref. No." := ItemJournalLine_PT."Line No.";
@@ -580,11 +584,11 @@ codeunit 5079473 "Ident No. Mgmt."
         ReservationEntry_LT.Init();
         ReservationEntry_LT."Entry No." := LastEntry_L;
         ReservationEntry_LT."Source Type" := Database::"Item Journal Line";
-        ReservationEntry_LT."Source Subtype" := ItemJournalLine_PT."Entry Type";
+        ReservationEntry_LT."Source Subtype" := ItemJournalLine_PT."Entry Type".AsInteger();
         Multiply_L := CreateReservEntry_LC.SignFactor(ReservationEntry_LT);
         ReservQuantity_L := Quantity_P * Multiply_L;
 
-        if ItemTrackingMgt_LC.IsOrderNetworkEntity(83, ItemJournalLine_PT."Entry Type") then
+        if ItemTrackingMgt_LC.IsOrderNetworkEntity(83, ItemJournalLine_PT."Entry Type".AsInteger()) then
             ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus
         else
             ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Prospect;
@@ -614,7 +618,7 @@ codeunit 5079473 "Ident No. Mgmt."
         ReservationEntry_LT."Quantity Invoiced (Base)" := 0;
         ReservationEntry_LT."Creation Date" := WorkDate();
         ReservationEntry_LT."Created By" := UserId();
-        ReservationEntry_LT."Source Subtype" := ItemJournalLine_PT."Entry Type";
+        ReservationEntry_LT."Source Subtype" := ItemJournalLine_PT."Entry Type".AsInteger();
         ReservationEntry_LT."Source ID" := ItemJournalLine_PT."Journal Template Name";
         ReservationEntry_LT."Source Type" := Database::"Item Journal Line";
         ReservationEntry_LT."Source Ref. No." := ItemJournalLine_PT."Line No.";
@@ -634,7 +638,7 @@ codeunit 5079473 "Ident No. Mgmt."
         else
             ReservationEntry_LT."Expected Receipt Date" := ItemJournalLine_PT."Posting Date";
 
-        if ItemJournalLine_PT."Entry Type" = 4 then begin // Transfer/Reclass
+        if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::"Transfer" then begin // Transfer/Reclass
             ReservationEntry_LT."New Serial No." := ReservationEntry_LT."Serial No.";
             ReservationEntry_LT."New Lot No." := ReservationEntry_LT."Lot No.";
         end;

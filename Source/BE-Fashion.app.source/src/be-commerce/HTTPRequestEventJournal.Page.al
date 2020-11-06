@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407602 "HTTP Request Event Journal"
 {
     // BE.Commerce

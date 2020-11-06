@@ -1,3 +1,7 @@
+/// <summary>
+/// [ident]
+/// Modules: 
+/// </summary>
 page 5079283 "Ident No. Reservation Entries"
 {
     // BEDAV USC 12.04.12 BOM Journal Line entfernt

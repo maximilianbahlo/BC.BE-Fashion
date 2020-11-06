@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079449 "EDI Brand Conversion"
 {
     Caption = 'EDI Brand Conversion';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 codeunit 5079229 "Keep In Stock Mgt."
 {
 

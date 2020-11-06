@@ -1,3 +1,7 @@
+/// <summary>
+/// [sanction]
+/// Modules: 
+/// </summary>
 table 5407667 "Sanction Template Header"
 {
     Caption = 'Sanction Template Header';

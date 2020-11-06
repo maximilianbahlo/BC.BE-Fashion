@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-correction]
+/// Modules: 
+/// </summary>
 table 5079262 "Order Correction Line"
 {
     // BEDAV USC 13.05.14 Colour Text => Colour Description

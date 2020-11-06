@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 page 5138673 Calculation
 {
     // BEDAV THK 09.05.16 - Global Var. VendorName_G: Length 30 -> leer

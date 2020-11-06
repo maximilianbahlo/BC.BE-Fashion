@@ -1,3 +1,7 @@
+/// <summary>
+/// [master-data-creation]
+/// Modules: 
+/// </summary>
 table 5079203 "Create Variants"
 {
     // BEDAV   USC 13.05.14 Colour Text => Colour Description

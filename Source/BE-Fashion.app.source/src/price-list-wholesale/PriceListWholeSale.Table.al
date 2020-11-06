@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-list-wholesale]
+/// Modules: 
+/// </summary>
 table 5079392 "Price List Whole Sale"
 {
     Caption = 'Price List Whole Sale';

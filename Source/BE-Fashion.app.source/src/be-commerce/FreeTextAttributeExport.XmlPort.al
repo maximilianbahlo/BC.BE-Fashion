@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407546 "Free Text Attribute Export"
 {
     // Fashion BE.Commerce

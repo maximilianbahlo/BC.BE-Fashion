@@ -1,4 +1,8 @@
 /// <summary>
+/// [pmde]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [pmde]
 /// </summary>
@@ -50,8 +54,5 @@ page 5407691 "MDE Whse. Pick per Bin"
         {
         }
     }
-
-    var
-        XpansionAudio_G: Option " ",Hint,Success,Error,ErrorScan;
 }
 

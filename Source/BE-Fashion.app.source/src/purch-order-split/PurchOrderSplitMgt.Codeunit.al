@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-order-split]
+/// Modules: 
+/// </summary>
 codeunit 5079253 "Purch. Order Split Mgt."
 {
     // BEDAV MTH 07.08.15 Übernahme aus HB

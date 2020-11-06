@@ -1,3 +1,7 @@
+/// <summary>
+/// [gratification]
+/// Modules: 
+/// </summary>
 page 5232701 "Pstd Gratific. Lines Subform"
 {
     // BEDAV THK 23.04.14 - komplett überarbeitet

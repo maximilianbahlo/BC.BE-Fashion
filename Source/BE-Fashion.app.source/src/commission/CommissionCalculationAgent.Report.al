@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 report 5079327 "Commission Calculation Agent"
 {
     ApplicationArea = All;

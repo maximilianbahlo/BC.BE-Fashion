@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 table 5079292 "Distribution Line Sale"
 {
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell

@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 table 5138665 "Production BOM Consumption"
 {
     // BEDAV LT 24.03.15 Field 14

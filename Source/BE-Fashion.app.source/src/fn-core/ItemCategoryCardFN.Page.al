@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079410 "Item Category Card FN"
 {
     // BEDAV CZ 12.02.16 Konsignations Kennzeichen

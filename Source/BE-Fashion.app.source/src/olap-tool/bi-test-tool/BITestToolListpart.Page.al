@@ -1,3 +1,7 @@
+/// <summary>
+/// [bi-test-tool]
+/// Modules: 
+/// </summary>
 page 5407619 "BI Test Tool Listpart"
 {
     Caption = 'BI Test Tool Lines';

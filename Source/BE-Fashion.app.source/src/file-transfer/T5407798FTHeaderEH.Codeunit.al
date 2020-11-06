@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5407721 T_5407798_FTHeader_EH
 {
     // beterna StK 13.10.17 - Erstellt

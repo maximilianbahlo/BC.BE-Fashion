@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 table 5079353 "Stockt. Depr. Inventory"
 {
     // BEDAV USC 13.05.14 Colour Text => Colour Description

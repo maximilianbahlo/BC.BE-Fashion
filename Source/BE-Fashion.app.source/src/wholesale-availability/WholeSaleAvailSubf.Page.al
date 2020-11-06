@@ -1,3 +1,7 @@
+/// <summary>
+/// [wholesale-availability]
+/// Modules: 
+/// </summary>
 page 5079308 "Whole Sale Avail. Subf."
 {
     // beterna ROP 12.06.18 - #1141, Field 21..40

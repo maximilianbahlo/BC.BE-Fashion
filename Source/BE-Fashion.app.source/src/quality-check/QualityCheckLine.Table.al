@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 table 5407591 "Quality Check Line"
 {
     // BEDAV SF 26.07.16 #725

@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 page 5407802 "File Transfer Setup"
 {
     // beterna StK 13.10.17 - Erstellt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [wholesale-availability]
+/// Modules: 
+/// </summary>
 table 5079306 "Whole Sale Availability"
 {
     // BEDAV   LT  20.04.15 Field "Item Description" von 30 auf 50 Zeichen

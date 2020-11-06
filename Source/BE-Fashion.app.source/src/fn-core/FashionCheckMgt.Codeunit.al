@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 codeunit 5079310 "Fashion Check Mgt."
 {
     // BEDAV MTH 25.04.13 - Anp. Fkt. FindLot - auch "0"-Werte erlauben
@@ -191,6 +195,7 @@ codeunit 5079310 "Fashion Check Mgt."
         LotLine_LT: Record "Lot Line";
         SalesPrice_LT: Record "Sales Price";
         ItemCrossRef_LT: Record "Item Cross Reference";
+        ItemReference_LT: Record "Item Reference";
         ItemOversize_LT: Record "Item Oversizes";
         ItemSubstitution_LT: Record "Item Substitution";
         Division_LT: Record Division;
@@ -241,6 +246,8 @@ codeunit 5079310 "Fashion Check Mgt."
                         Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), SalesPrice_LT.TableCaption());
                     FindItemCrossRef(RecRefToDelete_PTR):
                         Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemCrossRef_LT.TableCaption());
+                    FindItemReference(RecRefToDelete_PTR):
+                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemReference_LT.TableCaption());
                     FindItemOversize(RecRefToDelete_PTR):
                         Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemOversize_LT.TableCaption());
                     FindItemSubstitution(RecRefToDelete_PTR):
@@ -403,7 +410,7 @@ codeunit 5079310 "Fashion Check Mgt."
         exit(not SalesPrice_LT.IsEmpty());
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Replaced by FindItemReference().', '17.0')]
     procedure FindItemCrossRef(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ItemVariant_LT: Record "Item Variant";
@@ -418,6 +425,22 @@ codeunit 5079310 "Fashion Check Mgt."
                 end;
         end;
         exit(not ItemCrossRef_LT.IsEmpty());
+    end;
+
+    procedure FindItemReference(RecRefToFindWith_PTR: RecordRef): Boolean
+    var
+        ItemVariant_LT: Record "Item Variant";
+        ItemReference_LT: Record "Item Reference";
+    begin
+        ItemReference_LT.Reset();
+        case RecRefToFindWith_PTR.Name() of
+            ItemVariant_LT.TableName():
+                begin
+                    ItemReference_LT.SetRange("Item No.", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("Item No."))));
+                    ItemReference_LT.SetRange("Variant Code", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo(Code))));
+                end;
+        end;
+        exit(not ItemReference_LT.IsEmpty());
     end;
 
     [Scope('OnPrem')]
@@ -747,6 +770,8 @@ codeunit 5079310 "Fashion Check Mgt."
             FindSalesPrice(RecRefToDelete_LTR):
                 exit(false);
             FindItemCrossRef(RecRefToDelete_LTR):
+                exit(false);
+            FindItemReference(RecRefToDelete_LTR):
                 exit(false);
             FindItemOversize(RecRefToDelete_LTR):
                 exit(false);

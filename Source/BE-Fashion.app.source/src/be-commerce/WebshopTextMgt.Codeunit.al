@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 codeunit 5407544 "Webshop Text Mgt."
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138633 "Purchase Statistic Entry"
 {
     // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)

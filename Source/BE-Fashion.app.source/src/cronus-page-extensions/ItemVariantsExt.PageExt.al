@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079250 "Item Variants Ext" extends "Item Variants"
 {
     layout

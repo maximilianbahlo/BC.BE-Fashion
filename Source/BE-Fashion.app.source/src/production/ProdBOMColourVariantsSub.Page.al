@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 page 5079324 "Prod. BOM Colour Variants Sub."
 {
     Caption = 'Lines';

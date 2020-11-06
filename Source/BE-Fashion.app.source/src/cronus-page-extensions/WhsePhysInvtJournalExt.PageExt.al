@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079239 "Whse. Phys. Invt. Journal Ext" extends "Whse. Phys. Invt. Journal"
 {
     layout

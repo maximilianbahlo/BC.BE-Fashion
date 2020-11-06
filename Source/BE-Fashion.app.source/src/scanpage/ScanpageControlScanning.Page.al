@@ -1,3 +1,7 @@
+/// <summary>
+/// [scanpage]
+/// Modules: 
+/// </summary>
 page 5407509 "Scanpage Control Scanning"
 {
     // beterna MTH 07.03.17 Anp. Caption + AddIn

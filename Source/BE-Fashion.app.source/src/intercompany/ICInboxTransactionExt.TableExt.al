@@ -1,3 +1,7 @@
+/// <summary>
+/// [intercompany]
+/// Modules: 
+/// </summary>
 tableextension 5079203 "IC Inbox Transaction Ext" extends "IC Inbox Transaction"
 {
     // Fashion Keys:  Document No.,Document Type,IC Partner Code  => IC

@@ -1,3 +1,7 @@
+/// <summary>
+/// [scenario]
+/// Modules: 
+/// </summary>
 table 5138656 Scenario
 {
     Caption = 'Scenario';

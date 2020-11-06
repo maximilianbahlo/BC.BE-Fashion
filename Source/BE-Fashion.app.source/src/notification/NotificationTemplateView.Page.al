@@ -1,3 +1,7 @@
+/// <summary>
+/// [notification]
+/// Modules: 
+/// </summary>
 page 5407544 "Notification Template View"
 {
     ApplicationArea = All;

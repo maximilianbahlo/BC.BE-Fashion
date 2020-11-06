@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 page 5232672 "Quality Check Subpage"
 {
     // BEDAV SF 26.07.16 #725

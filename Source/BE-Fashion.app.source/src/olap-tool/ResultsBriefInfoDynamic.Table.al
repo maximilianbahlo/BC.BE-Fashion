@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407617 "Results Brief Info Dynamic"
 {
     Caption = 'Results Brief Info Dynamic';

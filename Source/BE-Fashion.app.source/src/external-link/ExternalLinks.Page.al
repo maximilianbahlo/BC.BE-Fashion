@@ -1,3 +1,7 @@
+/// <summary>
+/// [external-link]
+/// Modules: 
+/// </summary>
 page 5407861 "External Links"
 {
     // beterna GVO 09.11.2018 - Anlage Objekt

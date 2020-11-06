@@ -1,3 +1,7 @@
+/// <summary>
+/// [job-queue]
+/// Modules: 
+/// </summary>
 page 5407552 "Job Queue Entries Changecompan"
 {
     ApplicationArea = All;

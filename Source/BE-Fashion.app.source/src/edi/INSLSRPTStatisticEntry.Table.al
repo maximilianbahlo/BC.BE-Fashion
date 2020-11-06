@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407724 "IN SLSRPT Statistic Entry"
 {
     Caption = 'IN SLSRPT Statistic Entry';

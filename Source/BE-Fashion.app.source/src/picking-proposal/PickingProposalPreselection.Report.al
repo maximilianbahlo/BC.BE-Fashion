@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 report 5232714 "Picking Proposal Preselection"
 {
     // beterna MTH 26.09.18 Kundengruppe

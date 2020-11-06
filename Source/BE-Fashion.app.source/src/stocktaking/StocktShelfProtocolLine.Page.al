@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 page 5079286 "Stockt. Shelf Protocol Line"
 {
     Caption = 'Lines';

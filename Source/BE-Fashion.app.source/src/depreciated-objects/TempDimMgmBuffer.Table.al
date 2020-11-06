@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 table 5079402 "Temp DimMgm Buffer"
 {
     // BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell

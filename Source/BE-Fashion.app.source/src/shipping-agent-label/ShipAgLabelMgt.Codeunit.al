@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 codeunit 5232715 "Ship. Ag. Label Mgt."
 {
     // beterna YB 31.08.17 für Post CH "Create Label"

@@ -1,3 +1,7 @@
+/// <summary>
+/// [package]
+/// Modules: 
+/// </summary>
 table 5407676 "Multipicking Colour"
 {
     // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit entfernt und durch ColorFunctions_GC ersetzt

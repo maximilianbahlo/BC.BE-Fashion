@@ -1,3 +1,7 @@
+/// <summary>
+/// [consignment]
+/// Modules: 
+/// </summary>
 report 5079335 "Create Consignment Invoice"
 {
     ApplicationArea = All;

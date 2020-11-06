@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407565 DotNet_StreamReader_FN
 {
     // beterna KWE 25.03.2019 - angelegt

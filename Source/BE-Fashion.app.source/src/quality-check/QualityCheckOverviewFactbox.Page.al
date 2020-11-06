@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 page 5232678 "Quality Check Overview Factbox"
 {
     Caption = 'Quality Check Overview Factbox';

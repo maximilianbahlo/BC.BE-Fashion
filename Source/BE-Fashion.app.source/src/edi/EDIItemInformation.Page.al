@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407762 "EDI Item Information"
 {
     Caption = 'EDI Item Information';

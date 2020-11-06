@@ -1,3 +1,7 @@
+/// <summary>
+/// [package]
+/// Modules: 
+/// </summary>
 page 5232567 "Package Archive"
 {
     ApplicationArea = All;

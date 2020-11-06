@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 table 5079328 "Commission Calculation Line"
 {
     // BEDAV MTH 06.06.14 - Feld "Attached to Sum Line No."

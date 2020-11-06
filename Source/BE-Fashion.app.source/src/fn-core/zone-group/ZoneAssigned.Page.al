@@ -1,3 +1,7 @@
+/// <summary>
+/// [zone-group]
+/// Modules: 
+/// </summary>
 page 5232657 "Zone Assigned"
 {
     ApplicationArea = All;

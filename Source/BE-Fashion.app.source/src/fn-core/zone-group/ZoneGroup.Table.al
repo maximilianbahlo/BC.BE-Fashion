@@ -1,3 +1,7 @@
+/// <summary>
+/// [zone-group]
+/// Modules: 
+/// </summary>
 table 5232654 "Zone Group"
 {
     Caption = 'Zone Group';

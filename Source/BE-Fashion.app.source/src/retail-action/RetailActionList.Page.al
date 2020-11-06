@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 page 5079289 "Retail Action List"
 {
     ApplicationArea = All;

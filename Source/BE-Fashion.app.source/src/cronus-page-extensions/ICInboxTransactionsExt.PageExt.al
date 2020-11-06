@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407705 "IC Inbox Transactions Ext" extends "IC Inbox Transactions"
 {
     layout

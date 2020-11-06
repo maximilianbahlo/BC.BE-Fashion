@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 report 5079467 "Create Quote as PRICAT Catalog"
 {
     // BEDAV BL 14.03.2016 : Anpassung an Erstelllung über EDI Export Handler

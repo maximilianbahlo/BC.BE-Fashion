@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 table 5138670 "Calculation BOM"
 {
     // BEDAV USC 22.07.15 Description: Text30 => Text50

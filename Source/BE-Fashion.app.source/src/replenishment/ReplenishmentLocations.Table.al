@@ -1,3 +1,7 @@
+/// <summary>
+/// [replenishment]
+/// Modules: 
+/// </summary>
 table 5079373 "Replenishment Locations"
 {
     // Fashion NOS

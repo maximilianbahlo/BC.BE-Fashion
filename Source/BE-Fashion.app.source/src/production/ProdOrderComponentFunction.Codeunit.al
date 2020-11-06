@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 codeunit 5138726 "Prod. Order Component Function"
 {
     // beterna CLI 02.08.19 Code-Isolierung: - FN-Funktionen aus TAB5704 "Prod. Order Component" ausgelagert:

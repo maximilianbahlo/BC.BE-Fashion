@@ -1,3 +1,7 @@
+/// <summary>
+/// [redistribution]
+/// Modules: 
+/// </summary>
 report 5079270 "Prepare Redistribution"
 {
     // //BE-terna TK 05.07.2017 aus Findfirst ein Findset

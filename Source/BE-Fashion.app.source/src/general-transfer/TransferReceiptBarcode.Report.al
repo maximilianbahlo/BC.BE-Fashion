@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-transfer]
+/// Modules: 
+/// </summary>
 report 5407805 "Transfer Receipt Barcode"
 {
     // FN CLI 14.11.17 Report aus Schortmann-DB (ID=64216) übernommen und angepasst

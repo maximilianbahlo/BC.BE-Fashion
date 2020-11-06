@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407599 "Channel Properties Selections"
 {
     ApplicationArea = All;

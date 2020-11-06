@@ -1,3 +1,7 @@
+/// <summary>
+/// [scanpage]
+/// Modules: 
+/// </summary>
 page 5407518 "Cust. Pick Comments FactBox"
 {
     AutoSplitKey = true;

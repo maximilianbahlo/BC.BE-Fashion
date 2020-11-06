@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407723 "IN ORDERS Line Archive"
 {
     // BEDAV BL 05.04.2016 : "Error Text" auf FlowField und Text 80 -> 250 geändert

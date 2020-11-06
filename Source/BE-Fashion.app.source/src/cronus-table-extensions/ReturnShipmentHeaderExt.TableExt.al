@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232561 "Return Shipment Header Ext" extends "Return Shipment Header"
 {
     // Fashion IC

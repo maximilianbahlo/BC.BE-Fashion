@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 codeunit 5138685 "Production Journal Mgt. Fcts"
 {
     // beterna KWE 15.07.2019 - angelegt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407881 "Purchase Quote Subform Ext" extends "Purchase Quote Subform"
 {
     layout

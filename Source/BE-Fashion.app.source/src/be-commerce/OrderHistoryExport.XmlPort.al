@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407552 "Order History Export"
 {
     // Fashion BE.Commerce

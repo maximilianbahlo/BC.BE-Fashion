@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407561 "Table Translations Table"
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407873 "Purchase Invoices Ext" extends "Purchase Invoices"
 {
     layout

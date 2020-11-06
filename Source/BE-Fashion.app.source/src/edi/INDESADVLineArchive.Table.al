@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079484 "IN DESADV Line Archive"
 {
     // BEDAV BL 02.02.2017 : Felder 1028/1029

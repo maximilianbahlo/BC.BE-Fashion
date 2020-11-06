@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407756 "EDI Error Codes Assgined"
 {
     Caption = 'EDI Error Codes Assgined';

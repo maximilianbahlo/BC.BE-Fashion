@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079218 "Transfer Order Ext" extends "Transfer Order"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407688 "Bin Contents List Ext" extends "Bin Contents List"
 {
     layout

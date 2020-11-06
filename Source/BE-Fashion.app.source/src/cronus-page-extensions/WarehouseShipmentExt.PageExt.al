@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079235 "Warehouse Shipment Ext" extends "Warehouse Shipment"
 {
     layout

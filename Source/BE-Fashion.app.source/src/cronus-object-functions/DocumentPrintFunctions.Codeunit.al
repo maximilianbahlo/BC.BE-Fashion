@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079448 "Document Print Functions"
 {
     // beterna CLI 10.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD229 ausgelagert
@@ -36,25 +40,25 @@ codeunit 5079448 "Document Print Functions"
                     DocName_L := '';
             end;
             ReportSelection_LT.SendEmailToVendor(
-              GetPurchDocTypeUsage(PurchHeader_PT), PurchHeader_PT, PurchHeader_PT."No.", DocName_L, true, PurchHeader_PT."Buy-from Vendor No.")
+              GetPurchDocTypeUsage(PurchHeader_PT).AsInteger(), PurchHeader_PT, PurchHeader_PT."No.", DocName_L, true, PurchHeader_PT."Buy-from Vendor No.")
         end else
-            ReportSelection_LT.Print(GetPurchDocTypeUsage(PurchHeader_PT), PurchHeader_PT, PurchHeader_PT.FieldNo("Buy-from Vendor No."));
+            ReportSelection_LT.PrintForCust(GetPurchDocTypeUsage(PurchHeader_PT), PurchHeader_PT, PurchHeader_PT.FieldNo("Buy-from Vendor No."));
     end;
 
-    local procedure GetPurchDocTypeUsage(PurchHeader_PT: Record "Purchase Header"): Integer
+    local procedure GetPurchDocTypeUsage(PurchHeader_PT: Record "Purchase Header"): Enum "Report Selection Usage"
     var
         ReportSelections_LT: Record "Report Selections";
     begin
         // beterna CLI 10.05.19 aus COD229 kopiert
         case PurchHeader_PT."Document Type" of
             PurchHeader_PT."Document Type"::Quote:
-                exit(ReportSelections_LT.Usage::"P.Quote".AsInteger());
+                exit(ReportSelections_LT.Usage::"P.Quote");
             PurchHeader_PT."Document Type"::"Blanket Order":
-                exit(ReportSelections_LT.Usage::"P.Blanket".AsInteger());
+                exit(ReportSelections_LT.Usage::"P.Blanket");
             PurchHeader_PT."Document Type"::Order:
-                exit(ReportSelections_LT.Usage::"P.Order".AsInteger());
+                exit(ReportSelections_LT.Usage::"P.Order");
             PurchHeader_PT."Document Type"::"Return Order":
-                exit(ReportSelections_LT.Usage::"P.Return".AsInteger());
+                exit(ReportSelections_LT.Usage::"P.Return");
             else
                 Error('');
         end;

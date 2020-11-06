@@ -1,3 +1,7 @@
+/// <summary>
+/// [event-subscription]
+/// Modules: 
+/// </summary>
 page 5079203 "Event Subscription Overview"
 {
     // beterna ZN SKe 29.03.2017 erstellt für DEV.

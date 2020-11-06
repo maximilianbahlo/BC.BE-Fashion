@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138636 "Financial Year"
 {
     Caption = 'Financial Year';

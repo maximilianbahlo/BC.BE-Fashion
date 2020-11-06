@@ -1,3 +1,7 @@
+/// <summary>
+/// [ingredient]
+/// Modules: 
+/// </summary>
 page 5232585 "Ingredient List"
 {
     // BEDAV SF 27.04.15 Felder ein/aus etc.
@@ -13,6 +17,7 @@ page 5232585 "Ingredient List"
     SourceTable = Item;
     SourceTableView = WHERE(Ingredient = CONST(true));
     UsageCategory = Lists;
+    PromotedActionCategories = 'New,Process,Report,Item,History,Special Prices & Discounts,Request Approval,Periodic Activities,Inventory,Attributes';
 
     layout
     {
@@ -332,7 +337,7 @@ page 5232585 "Ingredient List"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForMasterData(0, '', "No.", '', '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
                         end;
                     }
                 }
@@ -603,14 +608,19 @@ page 5232585 "Ingredient List"
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", "Variant Code", "Unit of Measure Code");
                     }
-                    action("Cross Re&ferences")
+                    action("Item Refe&rences")
                     {
-                        ApplicationArea = All;
-                        Caption = 'Cross Re&ferences';
-                        Tooltip = 'Cross References';
+                        ApplicationArea = Suite;
+                        Caption = 'Item References';
+                        Visible = ItemReferenceVisible;
                         Image = Change;
-                        RunObject = Page "Item Cross Reference Entries";
+                        Promoted = true;
+                        PromotedCategory = Category4;
+                        PromotedOnly = true;
+                        RunObject = Page "Item Reference Entries";
                         RunPageLink = "Item No." = FIELD("No.");
+                        Scope = Repeater;
+                        ToolTip = 'Set up a customer''s or vendor''s own identification of the selected item. Cross-references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                     }
                     action("Substituti&ons")
                     {
@@ -928,8 +938,17 @@ page 5232585 "Ingredient List"
         ShowDim_FN();
     end;
 
+    trigger OnOpenPage()
+    var
+        ItemReferenceMgt: Codeunit "Item Reference Management";
+    begin
+        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+    end;
+
     var
         CalculateStdCost: Codeunit "Calculate Standard Cost";
+        [InDataSet]
+        ItemReferenceVisible: Boolean;
         DimCaption_G: array[10] of Text[30];
 
     [Scope('OnPrem')]

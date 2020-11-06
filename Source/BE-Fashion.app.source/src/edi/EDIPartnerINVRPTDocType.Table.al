@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407726 "EDI Partner INVRPT Doc. Type"
 {
     Caption = 'EDI PARTNER INVRPT Doc. Type';

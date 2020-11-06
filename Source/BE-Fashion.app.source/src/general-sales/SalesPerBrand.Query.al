@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 query 5407692 "Sales Per Brand"
 {
     // BEDAV FD 08.02.17  - Chartperformance

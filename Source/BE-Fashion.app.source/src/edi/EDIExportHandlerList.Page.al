@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407768 "EDI Export Handler List"
 {
     ApplicationArea = All;

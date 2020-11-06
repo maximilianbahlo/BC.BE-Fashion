@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138637 "Planning Layout Templates"
 {
     ApplicationArea = All;

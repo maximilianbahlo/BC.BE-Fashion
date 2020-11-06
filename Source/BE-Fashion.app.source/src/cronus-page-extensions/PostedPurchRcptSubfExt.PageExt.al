@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407745 "Posted Purch. Rcpt. Subf. Ext" extends "Posted Purchase Rcpt. Subform"
 {
     layout

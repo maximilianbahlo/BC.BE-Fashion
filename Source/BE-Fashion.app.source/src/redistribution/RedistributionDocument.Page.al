@@ -1,3 +1,7 @@
+/// <summary>
+/// [redistribution]
+/// Modules: 
+/// </summary>
 page 5079270 "Redistribution Document"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079220 EAN
 {
     // BEDAV USC 30.07.15 Korrektur in Variant Code - OnValidate

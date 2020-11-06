@@ -1313,7 +1313,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CrossRef_Caption.Value &amp; ": " &amp; Fields!CrossRefNo_PurchCrMemoLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!ItemRef_Caption.Value &amp; ": " &amp; Fields!ItemRefNo_PurchCrMemoLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -4894,7 +4894,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=(Fields!Type_PurchCrMemoLine.Value = 0) OR Fields!PrintDescr2_G.Value OR (Fields!CrossRefNo_PurchCrMemoLine.Value = String.Empty)</Hidden>
+                                          <Hidden>=(Fields!Type_PurchCrMemoLine.Value = 0) OR Fields!PrintDescr2_G.Value OR (Fields!ItemRefNo_PurchCrMemoLine.Value = String.Empty)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>After</KeepWithGroup>
                                       </TablixMember>
@@ -25085,11 +25085,11 @@ End Function</Code>
         <Field Name="PrintDescr2_G">
           <DataField>PrintDescr2_G</DataField>
         </Field>
-        <Field Name="CrossRef_Caption">
-          <DataField>CrossRef_Caption</DataField>
+        <Field Name="ItemRef_Caption">
+          <DataField>ItemRef_Caption</DataField>
         </Field>
-        <Field Name="CrossRefNo_PurchCrMemoLine">
-          <DataField>CrossRefNo_PurchCrMemoLine</DataField>
+        <Field Name="ItemRefNo_PurchCrMemoLine">
+          <DataField>ItemRefNo_PurchCrMemoLine</DataField>
         </Field>
         <Field Name="DimText_DimensionLoop2">
           <DataField>DimText_DimensionLoop2</DataField>

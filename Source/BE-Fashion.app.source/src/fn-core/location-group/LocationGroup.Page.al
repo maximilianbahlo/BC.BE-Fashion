@@ -1,3 +1,7 @@
+/// <summary>
+/// [location-group]
+/// Modules: 
+/// </summary>
 page 5232546 "Location Group"
 {
     ApplicationArea = All;

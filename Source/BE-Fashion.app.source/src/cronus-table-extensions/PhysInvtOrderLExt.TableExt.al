@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407870 "Phys. Invt. Order L. Ext" extends "Phys. Invt. Order Line"
 {
     // Fashion KONSI

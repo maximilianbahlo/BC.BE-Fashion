@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232708 "Sales Cr.Memo Line Ext" extends "Sales Cr.Memo Line"
 {
     // Fashion Keys:

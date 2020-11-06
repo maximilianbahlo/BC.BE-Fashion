@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407872 "Phys. Invt. Rec. L. Ext" extends "Phys. Invt. Record Line"
 {
     // Fashion BEM,KONSI

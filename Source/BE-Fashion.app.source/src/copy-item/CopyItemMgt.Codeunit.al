@@ -1,3 +1,7 @@
+/// <summary>
+/// [copy-item]
+/// Modules: 
+/// </summary>
 codeunit 5079222 "Copy Item Mgt."
 {
     // Codeunit contains additional functions for Cronus codeunit 730 "Copy Item".

@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 page 5138694 "Admeas. Prod. Development List"
 {
     // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt

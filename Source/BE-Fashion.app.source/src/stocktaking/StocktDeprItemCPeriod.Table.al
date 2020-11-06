@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 table 5079351 "Stockt. Depr.% Item C./Period"
 {
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code

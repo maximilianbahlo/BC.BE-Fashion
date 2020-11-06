@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-orders-to-ship]
+/// Modules: 
+/// </summary>
 table 5079414 SalesOrdersToShipStatiDetail
 {
     // BEDAV USC 22.07.15 Item Description: Text30 => Text50

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232677 "Ship-to Address Ext" extends "Ship-to Address"
 {
     // Fashion KS

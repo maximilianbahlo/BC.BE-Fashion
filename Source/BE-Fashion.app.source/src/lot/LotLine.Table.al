@@ -1,3 +1,7 @@
+/// <summary>
+/// [lot]
+/// Modules: 
+/// </summary>
 table 5079212 "Lot Line"
 {
     // BEDAV   USC 06.08.12 - Feld 15 Size Line No. angelegt

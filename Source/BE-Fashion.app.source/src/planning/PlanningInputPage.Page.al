@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138661 "Planning Input Page"
 {
     ApplicationArea = All;

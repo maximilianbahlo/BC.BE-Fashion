@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079438 "Undo Sales Ship. Line Function"
 {
     // beterna SKe 16.04.2019 - erstellt.

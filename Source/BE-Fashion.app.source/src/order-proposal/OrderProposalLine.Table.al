@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-proposal]
+/// Modules: 
+/// </summary>
 table 5232711 "Order Proposal Line"
 {
     // BEDAV USC 13.05.14 Colour Text => Colour Description

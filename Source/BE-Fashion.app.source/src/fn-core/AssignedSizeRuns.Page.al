@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079206 "Assigned Size Runs"
 {
     // beterna MTH 31.05.18 Setzen der Globalen Variablen

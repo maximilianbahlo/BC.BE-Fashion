@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5232690 "Type of Send Doucments"
 {
     ApplicationArea = All;

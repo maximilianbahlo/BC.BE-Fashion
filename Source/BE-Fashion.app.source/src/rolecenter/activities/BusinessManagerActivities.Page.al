@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5232613 "Business Manager Activities"
 {
     // Form 9073

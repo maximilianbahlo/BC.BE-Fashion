@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232706 "Sales Invoice Line Ext" extends "Sales Invoice Line"
 {
     // Fashion Keys:

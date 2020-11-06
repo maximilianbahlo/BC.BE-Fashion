@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407562 DotNet_Graphics_FN
 {
     // beterna KWE 22.03.19 - angelegt

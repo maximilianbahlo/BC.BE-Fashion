@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5138690 "Model Status Matrix"
 {
     // BEDAV USC 07.10.13 aus FN602Demo übernommen und angepasst

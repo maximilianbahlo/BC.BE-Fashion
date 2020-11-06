@@ -1,3 +1,7 @@
+/// <summary>
+/// [brand]
+/// Modules: 
+/// </summary>
 table 5079227 "Brands Assigned"
 {
     Caption = 'Brands Assigned';

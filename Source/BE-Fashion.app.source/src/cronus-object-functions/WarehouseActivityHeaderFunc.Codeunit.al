@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138725 "Warehouse Activity Header Func"
 {
     // beterna CLI 01.08.19 Objekt angelegt, Code-Isolierung: FN-Funktionen aus TAB5766 "Warehouse Activity Header" ausgelagert:

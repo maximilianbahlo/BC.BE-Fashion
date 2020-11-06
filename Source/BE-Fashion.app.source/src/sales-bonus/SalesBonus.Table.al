@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-bonus]
+/// Modules: 
+/// </summary>
 table 5079347 "Sales Bonus"
 {
     Caption = 'Sales Bonus Codes';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079251 "Pstd. Phys. Invt. Ord List Ext" extends "Posted Phys. Invt. Order List"
 {
     actions

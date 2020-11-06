@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5232717 "Picking Proposal"
 {
     // BEDAV USC 29.10.14 - SubPageLink bei FactBox Picking Proposal Details ergänzt

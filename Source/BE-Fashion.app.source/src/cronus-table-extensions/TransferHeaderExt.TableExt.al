@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232703 "Transfer Header Ext" extends "Transfer Header"
 {
     // Fashion Keys:

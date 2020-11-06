@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-upgrade]
+/// Modules: 
+/// </summary>
 report 5079202 "Add Sequence to Item Variant"
 {
     Caption = 'ReportName';

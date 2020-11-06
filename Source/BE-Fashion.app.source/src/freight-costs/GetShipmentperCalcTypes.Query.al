@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-costs]
+/// Modules: 
+/// </summary>
 query 5407551 "Get Shipment per CalcTypes"
 {
 

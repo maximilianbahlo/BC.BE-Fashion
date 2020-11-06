@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 codeunit 5079440 "Item Jnl.-Post Line FN"
 {
     // beterna SKe 30.04.2019 - erstellt.
@@ -152,7 +156,7 @@ codeunit 5079440 "Item Jnl.-Post Line FN"
             else
                 WhseJournalLine_LT."Source Line No." := ItemJnlLine_PT."Line No.";
             WhseJournalLine_LT."Source Subline No." := ItemJnlLine_PT."Whse. Source Subline No.";
-            if ItemJnlLine_PT."Whse. Source Document" <> 0 then
+            if ItemJnlLine_PT."Whse. Source Document" <> Enum::"Warehouse Journal Source Document".FromInteger(0) then
                 WhseJournalLine_LT."Source Document" := ItemJnlLine_PT."Whse. Source Document"
             else
                 WhseJournalLine_LT."Source Document" := WhseJournalLine_LT."Source Document"::"Item Jnl.";
@@ -362,7 +366,7 @@ codeunit 5079440 "Item Jnl.-Post Line FN"
         else
             WhseJournalLine_LT."Source Line No." := ItemJnlLine_PT."Line No.";
         WhseJournalLine_LT."Source Subline No." := ItemJnlLine_PT."Whse. Source Subline No.";
-        if ItemJnlLine_PT."Whse. Source Document" <> 0 then
+        if ItemJnlLine_PT."Whse. Source Document" <> Enum::"Warehouse Journal Source Document".FromInteger(0) then
             WhseJournalLine_LT."Source Document" := ItemJnlLine_PT."Whse. Source Document"
         else
             WhseJournalLine_LT."Source Document" := WhseJournalLine_LT."Source Document"::"Item Jnl.";

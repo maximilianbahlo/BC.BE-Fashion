@@ -1,3 +1,7 @@
+/// <summary>
+/// [analysis-view]
+/// Modules: 
+/// </summary>
 table 5079342 "Fashion Analysis View"
 {
     Caption = 'Item Analysis View';

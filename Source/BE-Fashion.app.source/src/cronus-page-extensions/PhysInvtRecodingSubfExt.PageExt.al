@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407725 "Phys. Invt. Recoding Subf. Ext" extends "Phys. Invt. Recording Subform"
 {
     layout

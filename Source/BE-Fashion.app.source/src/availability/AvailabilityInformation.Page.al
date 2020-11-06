@@ -1,3 +1,7 @@
+/// <summary>
+/// [availability]
+/// Modules: 
+/// </summary>
 page 5079314 "Availability Information"
 {
     // BEDAV   CLI 31.03.16 Breite für das Feld "Text" geändert (55 -> 25)

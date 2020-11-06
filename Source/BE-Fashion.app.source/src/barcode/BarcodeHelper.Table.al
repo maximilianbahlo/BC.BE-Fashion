@@ -1,3 +1,7 @@
+/// <summary>
+/// [barcode]
+/// Modules: 
+/// </summary>
 table 5407858 "Barcode Helper"
 {
     // beterna KWE 06.08.18 - angelegt

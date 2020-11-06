@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-line-matrix]
+/// Modules: 
+/// </summary>
 table 5079330 "Purchase Line Matrix"
 {
     // BEDAV   MTH 25.04.13 Kein löschen von Einkaufszeilen, wenn Menge "0" eingegeben wurde

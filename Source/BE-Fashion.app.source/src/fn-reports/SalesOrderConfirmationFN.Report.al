@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079400 "Sales - Order Confirmation FN"
 {
     // FN TB 23.05.14 Bericht 205 kopiert und für Matrixdruck angepasst
@@ -592,10 +596,10 @@ report 5079400 "Sales - Order Confirmation FN"
                     column(ShipmentDate_SalesLine; Format("Sales Line"."Shipment Date", 0, 7))
                     {
                     }
-                    column(CrossReferenceNo_SalesLine_Caption; CrossReferenceNoCaption_G)
+                    column(ItemReferenceNo_SalesLine_Caption; ItemReferenceNoCaption_G)
                     {
                     }
-                    column(CrossReferenceNo_SalesLine; "Sales Line"."Cross-Reference No.")
+                    column(ItemReferenceNo_SalesLine; "Sales Line"."Item Reference No.")
                     {
                     }
                     dataitem(DimensionLoop2; "Integer")
@@ -763,7 +767,7 @@ report 5079400 "Sales - Order Confirmation FN"
                         // ... FN TB 12.08.14
 
                         // FN TB 22.05.14 ...
-                        CrossReferenceNoCaption_G := FormatDocument.SetText("Sales Line"."Cross-Reference No." = '', CrossReferenceNoLbl); //beterna LS 07.06.2018
+                        ItemReferenceNoCaption_G := FormatDocument.SetText("Sales Line"."Item Reference No." = '', ItemReferenceNoLbl); //beterna LS 07.06.2018
 
                         if not SizesAssigned_LT.Get("Sales Line"."Size Run", "Sales Line".Size) then
                             Clear(SizesAssigned_LT);
@@ -1504,10 +1508,10 @@ report 5079400 "Sales - Order Confirmation FN"
                         column(SalesLineMatrixEntry_Size; TempSalesLine.Size)
                         {
                         }
-                        column(SalesLineMatrixEntry_CrossReferenceNo_Caption; CrossReferenceNoLbl)
+                        column(SalesLineMatrixEntry_ItemReferenceNo_Caption; ItemReferenceNoLbl)
                         {
                         }
-                        column(SalesLineMatrixEntry_CrossReferenceNo; TempSalesLine."Cross-Reference No.")
+                        column(SalesLineMatrixEntry_ItemReferenceNo; TempSalesLine."Item Reference No.")
                         {
                         }
 
@@ -1524,7 +1528,7 @@ report 5079400 "Sales - Order Confirmation FN"
                             TempSalesLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
-                            if TempSalesLine."Cross-Reference No." = '' then
+                            if TempSalesLine."Item Reference No." = '' then
                                 CurrReport.Skip();
 
                             if not SizesAssigned_LT.Get(TempSalesLine."Size Run", TempSalesLine.Size) then
@@ -2593,7 +2597,7 @@ report 5079400 "Sales - Order Confirmation FN"
         PrintCancelledPos_G: Boolean;
         FooterArray_G: array[4, 4] of Text[50];
         ExternalDocumentNoCaption_G: Text[50];
-        CrossReferenceNoCaption_G: Text[50];
+        ItemReferenceNoCaption_G: Text[50];
         SizeFromComment_G: Text[50];
         CurrencyCode_G: Code[10];
         ReportNo_G: Code[20];
@@ -2670,7 +2674,7 @@ report 5079400 "Sales - Order Confirmation FN"
         NoLbl: Label 'No.';
         DescriptionLbl: Label 'Description';
         UnitOfMeasureLbl: Label 'Unit of Measure';
-        CrossReferenceNoLbl: Label 'Cross-Reference No.';
+        ItemReferenceNoLbl: Label 'Item Reference No.';
         SellToCustomerNoLbl: Label 'Sell-to Customer No.';
         QuantityLbl: Label 'Quantity';
         CancelledPosNoCaptionLbl: Label 'No.';

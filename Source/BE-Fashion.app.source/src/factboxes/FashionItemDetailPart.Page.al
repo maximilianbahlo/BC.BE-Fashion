@@ -1,3 +1,7 @@
+/// <summary>
+/// [factboxes]
+/// Modules: 
+/// </summary>
 page 5232584 "Fashion Item Detail Part"
 {
     // BEDAV TK 07.12.12: Felder ergänzt

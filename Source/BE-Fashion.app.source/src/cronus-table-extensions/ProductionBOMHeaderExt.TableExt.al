@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079295 "Production BOM Header Ext" extends "Production BOM Header"
 {
     // Fashion Keys:  Is Template

@@ -1,3 +1,7 @@
+/// <summary>
+/// [rolecenter]
+/// Modules: 
+/// </summary>
 page 5232605 "Controlling Role Center"
 {
     Caption = 'Controlling Role Center';

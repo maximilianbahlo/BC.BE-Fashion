@@ -4199,7 +4199,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!CrossRefNo_Caption.Value, "list1_Details_Group") &amp; ": " &amp; Fields!CrossRefNo_SalesInvoiceLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=First(Fields!ItemRefNo_Caption.Value, "list1_Details_Group") &amp; ": " &amp; Fields!ItemRefNo_SalesInvoiceLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -9250,7 +9250,7 @@
                                           </TablixMember>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=Fields!CrossRefNo_SalesInvoiceLine.Value = String.Empty</Hidden>
+                                              <Hidden>=Fields!ItemRefNo_SalesInvoiceLine.Value = String.Empty</Hidden>
                                             </Visibility>
                                             <KeepWithGroup>After</KeepWithGroup>
                                           </TablixMember>
@@ -19814,7 +19814,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=first(Fields!SalesInvoiceLineMatrixEntry_CrossReferenceNo_Caption.Value, "list1_Details_Group") &amp; " " &amp; Fields!SalesInvoiceLineMatrixEntry_CrossReferenceNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=first(Fields!SalesInvoiceLineMatrixEntry_ItemReferenceNo_Caption.Value, "list1_Details_Group") &amp; " " &amp; Fields!SalesInvoiceLineMatrixEntry_CrossReferenceNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -34402,8 +34402,8 @@ End Function</Code>
         <Field Name="LineDimensions2Caption">
           <DataField>LineDimensions2Caption</DataField>
         </Field>
-        <Field Name="SalesInvoiceLineMatrixEntry_CrossReferenceNo_Caption">
-          <DataField>SalesInvoiceLineMatrixEntry_CrossReferenceNo_Caption</DataField>
+        <Field Name="SalesInvoiceLineMatrixEntry_ItemReferenceNo_Caption">
+          <DataField>SalesInvoiceLineMatrixEntry_ItemReferenceNo_Caption</DataField>
         </Field>
         <Field Name="VATAmntSpecificCaption">
           <DataField>VATAmntSpecificCaption</DataField>
@@ -34483,8 +34483,8 @@ End Function</Code>
         <Field Name="SellToCustNo_SalesInvHdrCaption">
           <DataField>SellToCustNo_SalesInvHdrCaption</DataField>
         </Field>
-        <Field Name="CrossRefNo_Caption">
-          <DataField>CrossRefNo_Caption</DataField>
+        <Field Name="ItemRefNo_Caption">
+          <DataField>ItemRefNo_Caption</DataField>
         </Field>
         <Field Name="Item_TariffNoCaption">
           <DataField>Item_TariffNoCaption</DataField>
@@ -34726,8 +34726,8 @@ End Function</Code>
         <Field Name="PrepaymentLine_SalesInvoiceLine">
           <DataField>PrepaymentLine_SalesInvoiceLine</DataField>
         </Field>
-        <Field Name="CrossRefNo_SalesInvoiceLine">
-          <DataField>CrossRefNo_SalesInvoiceLine</DataField>
+        <Field Name="ItemRefNo_SalesInvoiceLine">
+          <DataField>ItemRefNo_SalesInvoiceLine</DataField>
         </Field>
         <Field Name="SalesShpBufferPostingDate">
           <DataField>SalesShpBufferPostingDate</DataField>

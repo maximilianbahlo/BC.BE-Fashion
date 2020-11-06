@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232570 "Purchase Header Ext" extends "Purchase Header"
 {
     // Fashion Keys:

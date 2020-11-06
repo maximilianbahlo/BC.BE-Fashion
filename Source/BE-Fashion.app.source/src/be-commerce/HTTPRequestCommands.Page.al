@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407601 "HTTP Request Commands"
 {
     // BE.Commerce

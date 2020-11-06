@@ -1,3 +1,7 @@
+/// <summary>
+/// [brand]
+/// Modules: 
+/// </summary>
 page 5079227 "Brands Assigned"
 {
     ApplicationArea = All;

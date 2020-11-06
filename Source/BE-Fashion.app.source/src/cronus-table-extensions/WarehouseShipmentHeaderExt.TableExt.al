@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232682 "Warehouse Shipment Header Ext" extends "Warehouse Shipment Header"
 {
     // Fashion Keys:

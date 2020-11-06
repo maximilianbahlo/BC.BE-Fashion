@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 page 5407533 "Inventory Control"
 {
     ApplicationArea = All;

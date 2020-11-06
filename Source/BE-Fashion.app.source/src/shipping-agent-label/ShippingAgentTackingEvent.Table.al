@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 table 5232713 "Shipping Agent Tacking Event"
 {
     // beterna bsf 07.11.18 Objekt erstellt

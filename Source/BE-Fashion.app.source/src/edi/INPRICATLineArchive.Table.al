@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079452 "IN PRICAT Line Archive"
 {
     // beterna BL 16.03.2017 : OnDelete (#891)

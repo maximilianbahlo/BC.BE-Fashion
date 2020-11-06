@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-zone]
+/// Modules: 
+/// </summary>
 table 5079388 "Sales Zone"
 {
     // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt

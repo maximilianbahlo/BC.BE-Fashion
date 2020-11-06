@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407573 "Webshop Change Queue"
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-bonus]
+/// Modules: 
+/// </summary>
 table 5079348 "Sales Bonus Item"
 {
     // BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell

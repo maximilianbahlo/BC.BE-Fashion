@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407896 "Sales Cr. Memo Subform Ext" extends "Sales Cr. Memo Subform"
 {
     layout

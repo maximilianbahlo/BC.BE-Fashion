@@ -1,3 +1,7 @@
+/// <summary>
+/// [stock-value]
+/// Modules: 
+/// </summary>
 table 5232589 "Stock Value Entry"
 {
     // BEDAV USC
@@ -54,12 +58,10 @@ table 5232589 "Stock Value Entry"
             Caption = 'Item Ledger Entry No.';
             TableRelation = "Item Ledger Entry";
         }
-        field(11; "Item Ledger Entry Type"; Option)
+        field(11; "Item Ledger Entry Type"; Enum "Item Ledger Entry Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry Type';
-            OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output';
-            OptionMembers = Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ","Assembly Consumption","Assembly Output";
         }
         field(12; "Stock Value Entry Type"; Option)
         {

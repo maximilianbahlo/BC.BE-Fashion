@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 page 5079293 "Distribution Order"
 {
     // BEDAV DAN #790 13.12.2016 Optimierung Modul

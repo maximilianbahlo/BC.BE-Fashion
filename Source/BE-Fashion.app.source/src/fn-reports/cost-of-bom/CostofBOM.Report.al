@@ -1,3 +1,7 @@
+/// <summary>
+/// [cost-of-bom]
+/// Modules: 
+/// </summary>
 report 5138644 "Cost of BOM"
 {
     ApplicationArea = All;

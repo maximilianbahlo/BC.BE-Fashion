@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138635 "OTB Statistic Sub"
 {
     Caption = 'Lines';

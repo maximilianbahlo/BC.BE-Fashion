@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 codeunit 5407513 "Adviced Boxes Chart Mgt."
 {
     // BEDAV FD 17.03.16 New object to display adviced boxes (bar chart) with total no. of boxes trend (line chart)

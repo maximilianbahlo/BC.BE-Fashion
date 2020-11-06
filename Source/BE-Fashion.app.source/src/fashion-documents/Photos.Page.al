@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 page 5079338 Photos
 {
     // BEDAV DAN 15.04.2014 Wiederhergestellt für FDOC

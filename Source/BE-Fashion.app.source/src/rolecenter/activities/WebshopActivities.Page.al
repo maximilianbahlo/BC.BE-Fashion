@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5407555 "Webshop Activities"
 {
     // BEDAV SF 16.02.16 neuer Stapel Anzahl Fehlerhafte Websbhop Import versuche

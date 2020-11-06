@@ -1,3 +1,7 @@
+/// <summary>
+/// [property]
+/// Modules: 
+/// </summary>
 page 5138714 "Property Definitions"
 {
     ApplicationArea = All;

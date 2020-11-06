@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407720 "IN INVRPT Line Archive"
 {
     // BEDAV BL 17.01.2017 : Feld 1022 "Whse. Rcpt. Qty." gelöscht --> nicht im Import verwendet (#815)

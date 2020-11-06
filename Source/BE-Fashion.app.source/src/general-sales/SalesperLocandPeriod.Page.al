@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 page 5232730 "Sales per Loc. and Period"
 {
     // #347 BEDAV FL 01.12.16 Objekt NEU

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407712 "EDI Export Line"
 {
     Caption = 'EDI Export Line';

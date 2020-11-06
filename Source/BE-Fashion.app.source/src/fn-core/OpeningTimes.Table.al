@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079265 "Opening Times"
 {
     Caption = 'Opening Times';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [lot]
+/// Modules: 
+/// </summary>
 page 5079212 "Lot Line Subform"
 {
     // BEDAV USC 05.06.14: komplett überarbeitet

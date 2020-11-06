@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-journal]
+/// Modules: 
+/// </summary>
 page 5079404 "Item Journal Sale"
 {
     ApplicationArea = All;
@@ -613,7 +617,7 @@ page 5079404 "Item Journal Sale"
     var
         ItemTypeForbiddenErr: Label 'You cannot use entry type %1 in this journal.', Comment = '%1';
     begin
-        if "Entry Type" > "Entry Type"::"Negative Adjmt." then
+        if "Entry Type".AsInteger() > "Entry Type"::"Negative Adjmt.".AsInteger() then
             Error(ItemTypeForbiddenErr, "Entry Type");
     end;
 

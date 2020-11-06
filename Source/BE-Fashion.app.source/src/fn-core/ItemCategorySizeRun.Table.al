@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079209 "Item Category Size Run"
 {
     // beterna USC 28.02.2018 - #1074 Code10 => Code20 bei Item Category Code

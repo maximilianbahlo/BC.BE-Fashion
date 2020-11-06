@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-search]
+/// Modules: 
+/// </summary>
 table 5407523 "Item Variant Statistic Buffer"
 {
     // BEDAV USC 17.07.14

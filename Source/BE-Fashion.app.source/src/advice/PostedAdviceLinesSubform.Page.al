@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 page 5232561 "Posted Advice Lines Subform"
 {
     Caption = 'Lines';

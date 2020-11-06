@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407564 "Webshop Shipping Agent ID"
 {
     // BE.Commerce

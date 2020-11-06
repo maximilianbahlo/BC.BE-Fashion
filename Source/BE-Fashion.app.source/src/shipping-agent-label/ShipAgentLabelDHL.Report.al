@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 report 5232727 "Ship. Agent Label DHL"
 {
     ApplicationArea = All;

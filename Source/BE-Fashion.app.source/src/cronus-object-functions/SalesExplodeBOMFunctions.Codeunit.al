@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232576 "Sales-Explode BOM Functions"
 {
     // beterna SKe 08.08.2019 - erstellt

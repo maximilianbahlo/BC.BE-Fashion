@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-whs]
+/// Modules: 
+/// </summary>
 page 5407739 "Reg. Whse Mov. Req.PickSubform"
 {
     AutoSplitKey = false;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [lot]
+/// Modules: 
+/// </summary>
 table 5079211 "Lot Header"
 {
     // Fashion EKM

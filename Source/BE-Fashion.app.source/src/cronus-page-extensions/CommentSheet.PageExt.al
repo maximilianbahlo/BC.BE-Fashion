@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407693 "Comment Sheet" extends "Comment Sheet"
 {
     layout

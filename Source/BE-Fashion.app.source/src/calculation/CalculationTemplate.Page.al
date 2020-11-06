@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 page 5138722 "Calculation Template"
 {
     ApplicationArea = All;

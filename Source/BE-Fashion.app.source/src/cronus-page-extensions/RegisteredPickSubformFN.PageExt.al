@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079255 "Registered Pick Subform FN" extends "Registered Pick Subform"
 {
     layout

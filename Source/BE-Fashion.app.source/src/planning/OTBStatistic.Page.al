@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138634 "OTB Statistic"
 {
     ApplicationArea = All;

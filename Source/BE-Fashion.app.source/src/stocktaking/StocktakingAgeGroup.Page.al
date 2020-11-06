@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 page 5079346 "Stocktaking Age Group"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5407698 "Shipping Unit"
 {
     Caption = 'Shipping Unit';

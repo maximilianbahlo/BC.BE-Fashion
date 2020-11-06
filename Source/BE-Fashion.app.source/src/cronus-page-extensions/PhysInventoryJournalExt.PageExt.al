@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407722 "Phys. Inventory Journal Ext" extends "Phys. Inventory Journal"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079452 "IC Outbox Export Functions"
 {
     // beterna CLI 13.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD431 ausgelagert

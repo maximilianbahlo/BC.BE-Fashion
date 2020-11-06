@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-correction]
+/// Modules: 
+/// </summary>
 table 5079261 "Order Correction Header"
 {
     // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen

@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 codeunit 5232556 "Shipping Agent Services Fcts."
 {
     // beterna KWE 20.08.2019 - angelegt

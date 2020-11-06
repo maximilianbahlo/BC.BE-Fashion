@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 table 5232667 "Shipping Agent Service Option"
 {
     // beterna bsf 29.10.2018 Objekt angelegt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 codeunit 5079392 "Phys. Inventory Recording Mgt."
 {
     // BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell

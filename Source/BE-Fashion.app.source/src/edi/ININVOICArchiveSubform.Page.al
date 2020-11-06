@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079436 "IN INVOIC Archive Subform"
 {
     // BEDAV SK 26.03.12 BTE V.15: Neu Felder 1043..1062

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079250 "Item Category Vendor"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 table 5079418 "Advice Header"
 {
     // BEDAV LT 14.08.15 Field 48

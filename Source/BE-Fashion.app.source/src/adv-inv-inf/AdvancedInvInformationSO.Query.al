@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-inv-inf]
+/// Modules: 
+/// </summary>
 query 5407631 "Advanced Inv. Information SO"
 {
     // BEDAV SCH ASH 160120 : "Option Order"

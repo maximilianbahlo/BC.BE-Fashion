@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 table 5079256 "Posted Price Management"
 {
     // BEDAV CZ Mai 2013 komplett überarbeitet

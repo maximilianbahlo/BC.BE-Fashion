@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 table 5079355 "Stockt. Depr. Division"
 {
     Caption = 'Stockt. Depr. Division';

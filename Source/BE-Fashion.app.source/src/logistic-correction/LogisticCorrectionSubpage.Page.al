@@ -1,3 +1,7 @@
+/// <summary>
+/// [logistic-correction]
+/// Modules: 
+/// </summary>
 page 5407659 "Logistic Correction Subpage"
 {
     AutoSplitKey = true;

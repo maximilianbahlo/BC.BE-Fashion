@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407865 "Item Variant Ext" extends "Item Variant"
 {
     // Fashion Keys:  Item No.,Size Run,Size,Colour

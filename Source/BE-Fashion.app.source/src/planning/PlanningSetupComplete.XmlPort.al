@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 xmlport 5138633 "Planning Setup Complete"
 {
     Caption = 'Planning Setup Complete';

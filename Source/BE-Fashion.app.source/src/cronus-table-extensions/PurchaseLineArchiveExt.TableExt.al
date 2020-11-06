@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232572 "Purchase Line Archive Ext" extends "Purchase Line Archive"
 {
     // Fashion Keys:

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407876 "Purchase Order Archive Ext" extends "Purchase Order Archive"
 {
     layout

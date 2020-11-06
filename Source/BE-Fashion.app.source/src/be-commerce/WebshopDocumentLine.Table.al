@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407561 "Webshop Document Line"
 {
     // BE.Commerce

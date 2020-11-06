@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 codeunit 5407551 "Event Journal Mgt."
 {
     // Fashion BE.Commerce

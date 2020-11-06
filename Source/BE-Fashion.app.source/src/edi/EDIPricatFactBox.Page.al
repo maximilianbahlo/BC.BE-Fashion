@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407761 "EDI Pricat FactBox"
 {
     Caption = 'EDI Pricat FactBox';

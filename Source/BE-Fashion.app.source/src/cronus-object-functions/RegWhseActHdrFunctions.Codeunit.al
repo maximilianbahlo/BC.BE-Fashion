@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079441 "Reg. Whse. Act. Hdr. Functions"
 {
     // beterna CLI 26.04.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7307 ausgelagert

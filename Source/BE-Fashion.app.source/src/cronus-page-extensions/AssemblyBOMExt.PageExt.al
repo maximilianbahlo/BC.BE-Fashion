@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407680 "Assembly BOM Ext" extends "Assembly BOM"
 {
     layout

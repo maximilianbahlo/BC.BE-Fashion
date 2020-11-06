@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 report 5079378 "Test Ident No. Inventory"
 {
     ApplicationArea = All;

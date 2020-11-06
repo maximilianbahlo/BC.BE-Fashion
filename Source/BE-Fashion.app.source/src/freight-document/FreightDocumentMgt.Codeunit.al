@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-document]
+/// Modules: 
+/// </summary>
 codeunit 5407716 "Freight Document Mgt."
 {
     // //TODO auf geb. Belegen eventuell Schlüssel anlegen?

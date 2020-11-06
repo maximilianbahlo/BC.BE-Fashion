@@ -1,3 +1,7 @@
+/// <summary>
+/// [rolecenter]
+/// Modules: 
+/// </summary>
 page 5232600 "Store Manager Role Center"
 {
     // #347 BEDAV FL 01.12.16 - Kontrollzeilen

@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 page 5232635 "Commission Calculation Lines"
 {
     ApplicationArea = All;

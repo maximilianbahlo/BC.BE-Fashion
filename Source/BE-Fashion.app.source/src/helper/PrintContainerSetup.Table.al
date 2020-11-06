@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 table 5079400 "Print Container Setup"
 {
     // BEDAV NKD LOS 11.09.12 INS Field: 106

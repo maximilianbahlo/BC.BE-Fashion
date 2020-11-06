@@ -1,3 +1,7 @@
+/// <summary>
+/// [location-group]
+/// Modules: 
+/// </summary>
 table 5079409 "Location assigned"
 {
     Caption = 'Location assigned';

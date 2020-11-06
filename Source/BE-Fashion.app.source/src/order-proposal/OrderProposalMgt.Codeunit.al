@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-proposal]
+/// Modules: 
+/// </summary>
 codeunit 5232710 "Order Proposal Mgt."
 {
     // BEDAV USC 14.10.14 Korrektur in Fkt. BuildBuffer vorgenommen

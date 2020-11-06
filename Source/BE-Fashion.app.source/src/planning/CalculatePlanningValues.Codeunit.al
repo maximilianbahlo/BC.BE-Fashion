@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 codeunit 5138636 "Calculate Planning Values"
 {
     // //### letzte Änderung

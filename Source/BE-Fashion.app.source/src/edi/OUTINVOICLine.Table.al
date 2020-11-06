@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079480 "OUT INVOIC Line"
 {
     Caption = 'OUT INVOIC Line';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407554 "Branch Inventory Export"
 {
     // Fashion BE.Commerce

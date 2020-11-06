@@ -1,3 +1,7 @@
+/// <summary>
+/// [replenishment]
+/// Modules: 
+/// </summary>
 codeunit 5079327 "Replenishment Mgt."
 {
     // Fashion USC 08.01.2014 - Fkt. CalcReplenishmentBuffer: LocationFilter_L auf 1024 erhöht

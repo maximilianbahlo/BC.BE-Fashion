@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-search]
+/// Modules: 
+/// </summary>
 page 5407523 "Related Sales Orders"
 {
     ApplicationArea = All;

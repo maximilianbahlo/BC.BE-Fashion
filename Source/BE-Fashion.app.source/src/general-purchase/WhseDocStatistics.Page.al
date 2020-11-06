@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-purchase]
+/// Modules: 
+/// </summary>
 page 5232534 "Whse. Doc. Statistics"
 {
     // beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "CalculateValues" angepasst

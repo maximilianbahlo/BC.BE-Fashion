@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-warehouse]
+/// Modules: 
+/// </summary>
 table 5407672 "Transport Medium"
 {
     Caption = 'Transport Medium';

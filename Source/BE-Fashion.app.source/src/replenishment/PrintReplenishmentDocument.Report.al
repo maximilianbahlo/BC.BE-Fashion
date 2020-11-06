@@ -1,3 +1,7 @@
+/// <summary>
+/// [replenishment]
+/// Modules: 
+/// </summary>
 report 5079396 "Print Replenishment Document"
 {
     ApplicationArea = All;

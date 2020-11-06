@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407562 "Webshop Document Header Arch."
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232707 "Sales Cr.Memo Header Ext" extends "Sales Cr.Memo Header"
 {
     // Fashion BC,EDI,IC,KBS,PROV

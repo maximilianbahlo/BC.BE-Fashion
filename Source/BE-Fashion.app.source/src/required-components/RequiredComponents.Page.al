@@ -1,3 +1,7 @@
+/// <summary>
+/// [required-components]
+/// Modules: 
+/// </summary>
 page 5079485 "Required Components"
 {
     // beterna CLI 09.12.2018 Feld "ProduktgruppenFilter" im zuge Upgrade auf BC 130 CU1 gelöscht

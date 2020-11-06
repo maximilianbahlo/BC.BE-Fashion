@@ -1,3 +1,7 @@
+/// <summary>
+/// [cues]
+/// Modules: 
+/// </summary>
 table 5232581 "Logistician Cue"
 {
     // BEDAV SF 16.03.16 new fields 60..61

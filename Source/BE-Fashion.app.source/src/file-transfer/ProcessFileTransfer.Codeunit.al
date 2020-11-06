@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5407724 "Process File Transfer"
 {
     // beterna StK 13.10.17 - Erstellt

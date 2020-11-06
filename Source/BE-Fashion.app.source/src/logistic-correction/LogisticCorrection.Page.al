@@ -1,3 +1,7 @@
+/// <summary>
+/// [logistic-correction]
+/// Modules: 
+/// </summary>
 page 5407658 "Logistic Correction"
 {
     // BEDAV FD 29.04.16  LastScanColour_G Code10 -> Code35

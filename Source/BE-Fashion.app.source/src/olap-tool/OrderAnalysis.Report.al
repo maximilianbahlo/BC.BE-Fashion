@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 report 5407617 "Order Analysis"
 {
     ApplicationArea = All;

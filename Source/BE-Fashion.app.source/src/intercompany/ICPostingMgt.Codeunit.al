@@ -1,3 +1,7 @@
+/// <summary>
+/// [intercompany]
+/// Modules: 
+/// </summary>
 codeunit 5232605 "IC Posting Mgt."
 {
     // Migration --> Verwendung innerhalb der Migration um gelieferte & fakturierte Mengen initial zu übertragen
@@ -2509,7 +2513,7 @@ codeunit 5232605 "IC Posting Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CreateAssignmentPurch(PurchaseLine_PT: Record "Purchase Line"; AppliesToDocType_P: Integer; AppliesToDocNo_P: Code[20]; AppliesToDocLineNo_P: Integer; QtyToAssign_P: Decimal)
+    procedure CreateAssignmentPurch(PurchaseLine_PT: Record "Purchase Line"; AppliesToDocType_P: Enum "Purchase Applies-to Document Type"; AppliesToDocNo_P: Code[20]; AppliesToDocLineNo_P: Integer; QtyToAssign_P: Decimal)
     var
         ItemChargeAssignmentPurch_LT: Record "Item Charge Assignment (Purch)";
     begin

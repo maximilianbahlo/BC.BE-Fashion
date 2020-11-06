@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-whs]
+/// Modules: 
+/// </summary>
 table 5407675 "Regist. Whse. Activity Request"
 {
     Caption = 'Regist. Whse. Activity Request';

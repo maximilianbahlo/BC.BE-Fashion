@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 codeunit 5079221 "Whse.-Create Src. Doc. Advice"
 {
     // FN Codeunit analog zu codeunit 5750 "Whse.-Create Source Document"

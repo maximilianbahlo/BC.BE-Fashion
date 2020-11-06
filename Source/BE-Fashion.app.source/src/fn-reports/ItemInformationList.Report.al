@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079370 "Item Information List"
 {
     // beterna USC 05.07.17 Variable CompName_G Text30 => Text50 (#948)

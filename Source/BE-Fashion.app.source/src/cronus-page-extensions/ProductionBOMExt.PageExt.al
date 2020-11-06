@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407867 "Production BOM Ext" extends "Production BOM"
 {
     layout

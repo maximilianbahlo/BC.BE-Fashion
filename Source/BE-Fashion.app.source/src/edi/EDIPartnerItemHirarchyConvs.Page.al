@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407773 "EDI Partner ItemHirarchy Convs"
 {
     // BEDAV BL 10.03.2016 : erstellt

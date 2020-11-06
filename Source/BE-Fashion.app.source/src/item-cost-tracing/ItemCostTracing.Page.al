@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-cost-tracing]
+/// Modules: 
+/// </summary>
 page 5407749 "Item Cost Tracing"
 {
     ApplicationArea = All;

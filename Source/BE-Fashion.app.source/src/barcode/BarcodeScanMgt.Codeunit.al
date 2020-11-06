@@ -1,3 +1,7 @@
+/// <summary>
+/// [barcode]
+/// Modules: 
+/// </summary>
 codeunit 5079472 "Barcode Scan Mgt."
 {
     // BEDAV USC 11.06.13 Funktion InsertPriceMgtDetailLineFromScanfield übernommen

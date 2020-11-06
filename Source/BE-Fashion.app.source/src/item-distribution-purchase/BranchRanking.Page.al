@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-distribution-purchase]
+/// Modules: 
+/// </summary>
 page 5079277 "Branch Ranking"
 {
     ApplicationArea = All;

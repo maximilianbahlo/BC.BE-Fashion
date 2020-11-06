@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 report 5079326 "Create Commission Calculation"
 {
     // BEDAV TBL 05.11.2013 - aus NL übernommen, NL spezifische Felder weggelassen

@@ -1,3 +1,7 @@
+/// <summary>
+/// [whse-receipt-matrix]
+/// Modules: 
+/// </summary>
 codeunit 5079205 "Whse Receipt Line Matrix Mgmt."
 {
     // BEDAV   CLI 27.01.16 Fkt. GetSizesAndOrders erweitert

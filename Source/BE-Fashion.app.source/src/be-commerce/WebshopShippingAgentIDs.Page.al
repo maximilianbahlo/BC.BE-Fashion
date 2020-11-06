@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407590 "Webshop Shipping Agent IDs"
 {
     // BE.Commerce

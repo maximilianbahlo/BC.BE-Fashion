@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-block]
+/// Modules: 
+/// </summary>
 table 5138722 "Customer Block Changelog Entry"
 {
     Caption = 'Customer Block Changelog Entry';

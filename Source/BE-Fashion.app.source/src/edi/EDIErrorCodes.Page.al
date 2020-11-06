@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407754 "EDI Error Codes"
 {
     ApplicationArea = All;

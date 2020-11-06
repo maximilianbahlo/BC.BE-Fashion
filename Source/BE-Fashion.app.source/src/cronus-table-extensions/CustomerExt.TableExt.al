@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407851 "Customer Ext" extends Customer
 {
     // Fashion Key: Head Establishment,Branch No.

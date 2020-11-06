@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079210 "Sales Return Order Subform Ext" extends "Sales Return Order Subform"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079432 "Item Analysis Functions"
 {
     // beterna CLI 20.03.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD7150 ausgelagert

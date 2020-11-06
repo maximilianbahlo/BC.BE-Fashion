@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079335 "Reorganize statistic tables"
 {
     // generell prüfen

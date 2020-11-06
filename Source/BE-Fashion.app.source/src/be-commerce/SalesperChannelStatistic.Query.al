@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 query 5407546 "Sales per Channel Statistic"
 {
     Caption = 'Sales per Channel Statistic';

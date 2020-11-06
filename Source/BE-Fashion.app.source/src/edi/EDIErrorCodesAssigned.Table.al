@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407705 "EDI Error Codes Assigned"
 {
     Caption = 'EDI Error Codes Assigned';

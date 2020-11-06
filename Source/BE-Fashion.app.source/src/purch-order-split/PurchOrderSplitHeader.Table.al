@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-order-split]
+/// Modules: 
+/// </summary>
 table 5407650 "Purch. Order Split Header"
 {
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series

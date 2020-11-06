@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 table 5079398 "NOS Sales Entry to Replenish"
 {
     // Fashion NOS
@@ -25,12 +29,10 @@ table 5079398 "NOS Sales Entry to Replenish"
             DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
-        field(4; "Entry Type"; Option)
+        field(4; "Entry Type"; Enum "Item Ledger Entry Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Entry Type';
-            OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output';
-            OptionMembers = Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ","Assembly Consumption","Assembly Output";
         }
         field(5; "Item No."; Code[20])
         {

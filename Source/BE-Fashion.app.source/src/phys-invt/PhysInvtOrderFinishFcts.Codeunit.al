@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 codeunit 5138697 "Phys. Invt. Order-Finish Fcts."
 {
     // beterna SKe 19.07.2019 - erstellt.

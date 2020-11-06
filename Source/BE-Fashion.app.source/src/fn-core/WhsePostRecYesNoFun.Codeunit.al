@@ -1,4 +1,8 @@
 /// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [scancheck] [intercompany]
 /// </summary>

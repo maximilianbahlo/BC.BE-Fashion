@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-order-split]
+/// Modules: 
+/// </summary>
 table 5407651 "Purch. Order Split Line"
 {
     // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell

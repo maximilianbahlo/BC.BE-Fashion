@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 page 5407860 "Branch Retail Actions"
 {
     // beterna FD 05.09.2018 Objekt angelegt

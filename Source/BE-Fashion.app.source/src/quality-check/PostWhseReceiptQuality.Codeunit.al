@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 codeunit 5079236 "Post Whse. Receipt Quality"
 {
     // beterna CLI 02.07.2019 Code-Isolierung: setzen SuppressCommit vor Ausführung von COD5704 TransferOrder-Post Shipment

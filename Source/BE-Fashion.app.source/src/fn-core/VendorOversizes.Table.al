@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079222 "Vendor Oversizes"
 {
     Caption = 'Vendor Oversizes';

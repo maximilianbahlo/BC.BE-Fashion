@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407571 "HTTP Request Command"
 {
     // BE.Commerce

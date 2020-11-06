@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407889 "Registered Whse. Movements Ext" extends "Registered Whse. Movements"
 {
     layout

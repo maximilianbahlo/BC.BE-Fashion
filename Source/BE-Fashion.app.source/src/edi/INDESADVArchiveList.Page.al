@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079433 "IN DESADV Archive List"
 {
     // BEDAV BL 27.05.2016 : Aktion "öffne geb. Belege" angepasst

@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407559 "Webshop Channel"
 {
     // BE.Commerce

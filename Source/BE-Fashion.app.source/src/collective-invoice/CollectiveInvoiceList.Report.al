@@ -1,3 +1,7 @@
+/// <summary>
+/// [collective-invoice]
+/// Modules: 
+/// </summary>
 report 5407830 "Collective Invoice List"
 {
     // BB DP 28.05.15 - HB Caption entfernt

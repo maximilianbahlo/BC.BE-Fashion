@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079207 "Sizes Total"
 {
     Caption = 'Sizes Total';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [e-mail]
+/// Modules: 
+/// </summary>
 page 5232565 "Report PDF Path Storages"
 {
     ApplicationArea = All;

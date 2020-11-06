@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407786 "IN ORDERS Archive List"
 {
     // BEDAV BL 07.04.2016 : Aktionen bearbeitet

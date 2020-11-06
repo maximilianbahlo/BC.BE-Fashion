@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079410 "Item Category Card Ext" extends "Item Category Card"
 {
     layout

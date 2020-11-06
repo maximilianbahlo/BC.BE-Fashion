@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 codeunit 5407512 "Sales by Brand Chart Mgt."
 {
     // BEDAV FD 16.03.16 New object to display sales by item (bar chart) with total sales trend (line chart)

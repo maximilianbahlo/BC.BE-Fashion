@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407704 "EDI Error Codes Setup"
 {
     // BEDAV BL 05.04.2016 : Error Codes für IN ORDERS eingefügt

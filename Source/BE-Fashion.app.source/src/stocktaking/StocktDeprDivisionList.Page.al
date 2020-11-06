@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 page 5079356 "Stockt. Depr. Division List"
 {
     ApplicationArea = All;

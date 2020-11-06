@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5232715 "Picking Proposal List"
 {
     // BEDAV FLB 02.01.09 Status

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 report 5079468 "Item Proposal PRICAT"
 {
     // Artikel die dem Kunden in einem Zeitraum geliefert wurden vorschlagen,

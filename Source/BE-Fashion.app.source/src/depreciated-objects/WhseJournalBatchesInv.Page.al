@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 page 5232660 "Whse. Journal Batches Inv."
 {
     // Fashion WHS

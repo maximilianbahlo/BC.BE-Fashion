@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232566 "Purch. Rcpt. Header Ext" extends "Purch. Rcpt. Header"
 {
     // Fashion EDI,IC,KBS,NOS,OV

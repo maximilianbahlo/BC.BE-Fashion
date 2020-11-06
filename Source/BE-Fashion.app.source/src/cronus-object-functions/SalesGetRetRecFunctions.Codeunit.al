@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138675 "Sales-Get Ret. Rec. Functions"
 {
     // beterna SKe 18.07.2019 - erstellt.

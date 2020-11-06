@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232702 "Sales Shipment Header Ext" extends "Sales Shipment Header"
 {
     // Fashion Keys:

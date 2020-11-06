@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407657 "Results Order Analysis"
 {
     // FN CLI 22.01.16 Objekt erstellt

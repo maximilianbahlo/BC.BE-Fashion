@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 codeunit 5079206 "Picture Mgt."
 {
 

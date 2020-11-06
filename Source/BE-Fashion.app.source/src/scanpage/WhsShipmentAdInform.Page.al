@@ -1,3 +1,7 @@
+/// <summary>
+/// [scanpage]
+/// Modules: 
+/// </summary>
 page 5407519 "Whs. Shipment Ad Inform."
 {
     ApplicationArea = All;

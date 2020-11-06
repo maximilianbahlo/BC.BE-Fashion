@@ -1,3 +1,7 @@
+/// <summary>
+/// [pdm]
+/// Modules: 
+/// </summary>
 table 5138700 "Bundle Line"
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

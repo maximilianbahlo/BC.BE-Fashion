@@ -1,3 +1,7 @@
+/// <summary>
+/// [availability]
+/// Modules: 
+/// </summary>
 page 5232537 "Availability List"
 {
     // BEDAV LT 20.04.15 Änderung PageType von Worksheet auf Liste wegen Filterung

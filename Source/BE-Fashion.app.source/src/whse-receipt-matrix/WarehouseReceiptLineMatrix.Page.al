@@ -1,3 +1,7 @@
+/// <summary>
+/// [whse-receipt-matrix]
+/// Modules: 
+/// </summary>
 page 5079280 "Warehouse Receipt Line Matrix"
 {
     ApplicationArea = All;

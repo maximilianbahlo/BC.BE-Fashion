@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232577 "Stockkeeping Unit Functions"
 {
     // beterna KWE 19.08.2019 - angelegt

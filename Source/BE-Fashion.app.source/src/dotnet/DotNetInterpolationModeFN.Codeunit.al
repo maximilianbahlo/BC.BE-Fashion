@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407563 DotNet_InterpolationMode_FN
 {
     // beterna KWE 22.03.2019 - angelegt

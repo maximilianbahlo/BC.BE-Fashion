@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407758 "EDI Error Code FactBox"
 {
     Caption = 'EDI Error Code FactBox';

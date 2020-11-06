@@ -1,3 +1,7 @@
+/// <summary>
+/// [washing-labels]
+/// Modules: 
+/// </summary>
 table 5138714 "Washing Labels assigned"
 {
     // BEDAV USC 07.06.13 ValidateTableRelation und TestTableRelation auf wieder auf Default-Wert gesetzt

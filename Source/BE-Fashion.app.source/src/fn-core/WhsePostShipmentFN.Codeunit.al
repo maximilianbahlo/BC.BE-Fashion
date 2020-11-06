@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 codeunit 5138662 "Whse.-Post Shipment FN"
 {
     // Fashion BC,EDI,FK,IC

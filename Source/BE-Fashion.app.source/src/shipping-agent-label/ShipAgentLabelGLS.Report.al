@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 report 5232730 "Ship. Agent Label GLS"
 {
     ApplicationArea = All;

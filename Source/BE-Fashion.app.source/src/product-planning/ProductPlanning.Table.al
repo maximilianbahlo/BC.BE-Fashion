@@ -1,3 +1,7 @@
+/// <summary>
+/// [product-planning]
+/// Modules: 
+/// </summary>
 table 5079305 "Product Planning"
 {
     // BEDAV USC 15.10.15 + 27.10.15 Anpassungen an neues Farbdatenmodell

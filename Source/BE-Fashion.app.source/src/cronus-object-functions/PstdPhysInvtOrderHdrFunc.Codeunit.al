@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138720 "Pstd.Phys.Invt.Order.Hdr. Func"
 {
     // beterna CLI 31.07.19 Objekt angelegt, Code-Isolierung: FN-Funktionen aus TAB5879 "Pstd. Phys. Invt. Order Hdr" ausgelagert:

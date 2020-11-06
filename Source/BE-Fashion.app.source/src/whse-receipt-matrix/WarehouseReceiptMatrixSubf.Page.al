@@ -1,3 +1,7 @@
+/// <summary>
+/// [whse-receipt-matrix]
+/// Modules: 
+/// </summary>
 page 5079281 "Warehouse Receipt Matrix Subf."
 {
     // beterna ROP 13.06.18 - #1141, "Field 21".."Field 40"

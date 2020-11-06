@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138706 "Purch. Comment Line Functions"
 {
     // beterna KWE 05.08.2019 - angelegt

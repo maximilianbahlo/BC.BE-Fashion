@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5407551 "IT Activities"
 {
     // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)

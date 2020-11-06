@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 table 5232719 "Picking Proposal Presel. Det."
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

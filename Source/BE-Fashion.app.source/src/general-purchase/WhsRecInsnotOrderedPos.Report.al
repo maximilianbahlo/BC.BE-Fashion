@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-purchase]
+/// Modules: 
+/// </summary>
 report 5079411 "Whs.Rec. Ins. not Ordered Pos."
 {
     // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell

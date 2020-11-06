@@ -1,3 +1,7 @@
+/// <summary>
+/// [package]
+/// Modules: 
+/// </summary>
 page 5232552 "Package List"
 {
     // BEDAV BSF 31.03.16 - Versandlabel erstellen / löschen

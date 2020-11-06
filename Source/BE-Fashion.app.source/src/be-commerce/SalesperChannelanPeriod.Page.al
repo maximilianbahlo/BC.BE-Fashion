@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407655 "Sales per Channel an Period"
 {
     // BEDAV USC 01.07.14 Übernahme aus Hagemeyer

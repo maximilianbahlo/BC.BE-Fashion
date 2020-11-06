@@ -1,3 +1,7 @@
+/// <summary>
+/// [collective-invoice]
+/// Modules: 
+/// </summary>
 codeunit 5407735 "Collective Invoice List Mgt."
 {
     // beterna MTH 08.10.18 übernommen aus BB

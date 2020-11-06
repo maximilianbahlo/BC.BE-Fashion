@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079212 "Shipment Methods Ext" extends "Shipment Methods"
 {
     layout

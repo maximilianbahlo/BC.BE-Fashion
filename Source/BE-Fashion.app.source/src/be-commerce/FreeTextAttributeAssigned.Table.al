@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407553 "Free Text Attribute Assigned"
 {
     // BE.Commerce

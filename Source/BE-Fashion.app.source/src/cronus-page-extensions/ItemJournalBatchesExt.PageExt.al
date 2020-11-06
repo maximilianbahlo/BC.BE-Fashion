@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407711 "Item Journal Batches Ext" extends "Item Journal Batches"
 {
     layout

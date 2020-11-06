@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138703 "Get Source Doc. Inbound Func."
 {
     // beterna CLI 25.07.19 Objekt angelegt, - Code-Isolierung: Fkt. GetSingleInboundDoc aus COD 5751 kopiert

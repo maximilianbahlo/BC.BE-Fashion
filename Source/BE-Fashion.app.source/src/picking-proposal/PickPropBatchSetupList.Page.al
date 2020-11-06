@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5407853 "Pick. Prop. Batch Setup List"
 {
     // beterna MTH 28.09.2018 Objekt angelegt

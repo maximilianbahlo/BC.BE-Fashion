@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 report 5407614 "Sales Analysis Item Picture"
 {
     // FN CLI 18.01.15 RDLC-Layout angepasst

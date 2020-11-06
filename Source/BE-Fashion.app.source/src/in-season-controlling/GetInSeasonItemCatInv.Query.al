@@ -1,3 +1,7 @@
+/// <summary>
+/// [in-season-controlling]
+/// Modules: 
+/// </summary>
 query 5407660 GetInSeasonItemCat_Inv
 {
     // beterna JF FD 11.10.17  - From_Date_Filter ergänzt

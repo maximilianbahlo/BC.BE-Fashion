@@ -1,3 +1,7 @@
+/// <summary>
+/// [receipt-book]
+/// Modules: 
+/// </summary>
 page 5079393 "Receipt Book Card"
 {
     // BEDAV FD 17.12.15 Mängelliste + Feldeinblendung Herkunftsbeleg + WE errichten (SM)

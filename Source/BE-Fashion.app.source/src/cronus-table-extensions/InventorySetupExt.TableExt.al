@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407856 "Inventory Setup Ext" extends "Inventory Setup"
 {
     fields

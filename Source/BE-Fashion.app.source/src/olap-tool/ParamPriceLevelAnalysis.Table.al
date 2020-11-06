@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407660 "Param. Price Level Analysis"
 {
     // FN CLI 22.02.16 Objekt angelegt

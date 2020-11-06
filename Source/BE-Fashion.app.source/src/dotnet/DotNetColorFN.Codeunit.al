@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407575 DotNet_Color_FN
 {
     // beterna KWE 25.04.19 - angelegt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5138680 "Model Property"
 {
     // BEDAV USC 06.06.13 - isempty

@@ -1,3 +1,7 @@
+/// <summary>
+/// [package]
+/// Modules: 
+/// </summary>
 table 5079423 "Package Header Archive"
 {
     // BEDAV LT 30.10.14 Feld "Posted Ship. No." TableRelation auf Geb. WA statt WA

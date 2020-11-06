@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079249 "Posted Transfer Receipts Ext" extends "Posted Transfer Receipts"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 page 5232673 "Quality Check Setup"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5232721 "Picking Proposal Details"
 {
     Caption = 'Details - Picking Proposal';

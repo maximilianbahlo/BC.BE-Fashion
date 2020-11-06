@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407760 "EDI Participant FactBox"
 {
     Caption = 'EDI Participant FactBox';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138700 "Phys. Invt. Order PP Functions"
 {
     // beterna SKe 23.07.2019 - erstellt.

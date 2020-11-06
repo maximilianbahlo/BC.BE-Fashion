@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-avail-matrix]
+/// Modules: 
+/// </summary>
 page 5232545 "Item Availability Matrix"
 {
     // BEDAV   FD  29.04.16 Colour_P Code10 -> Code35

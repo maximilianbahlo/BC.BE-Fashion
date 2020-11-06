@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix-restacking]
+/// Modules: 
+/// </summary>
 page 5407803 "Inventory MatrixSub Restacking"
 {
     Caption = 'Inventory MatrixSub Restacking';

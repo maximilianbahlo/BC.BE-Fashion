@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079213 "Size Run Group"
 {
     Caption = 'Size Run Group';

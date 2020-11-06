@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-inv-inf]
+/// Modules: 
+/// </summary>
 query 5407632 "Advanced Inv. Information AC"
 {
     // SCH AxS 04.11.15 - Source für Quantity_Provided geä.

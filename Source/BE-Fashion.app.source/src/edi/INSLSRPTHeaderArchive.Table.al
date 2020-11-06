@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407717 "IN SLSRPT Header Archive"
 {
     // BEDAV OL CZ 21.10.14 Salesreport No. als key hinzugefügt

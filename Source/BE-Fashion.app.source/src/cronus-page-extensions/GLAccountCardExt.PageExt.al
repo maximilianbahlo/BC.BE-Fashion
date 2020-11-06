@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407704 "G/L Account Card Ext" extends "G/L Account Card"
 {
     layout

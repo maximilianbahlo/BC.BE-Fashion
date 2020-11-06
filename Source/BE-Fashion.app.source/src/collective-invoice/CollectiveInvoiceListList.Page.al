@@ -1,3 +1,7 @@
+/// <summary>
+/// [collective-invoice]
+/// Modules: 
+/// </summary>
 page 5407839 "Collective Invoice List List"
 {
     // beterna MTH 11.10.2018 Objekt erstellt

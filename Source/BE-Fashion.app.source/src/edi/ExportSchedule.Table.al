@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407708 "Export Schedule"
 {
     Caption = 'Export Schedule';

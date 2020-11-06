@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407714 "EDI Partner Season Conversion"
 {
     // BEDAV BL 10.03.2016 : erstellt

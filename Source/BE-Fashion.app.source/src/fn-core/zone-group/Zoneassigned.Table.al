@@ -1,3 +1,7 @@
+/// <summary>
+/// [zone-group]
+/// Modules: 
+/// </summary>
 table 5232655 "Zone assigned"
 {
     Caption = 'Zone assigned';

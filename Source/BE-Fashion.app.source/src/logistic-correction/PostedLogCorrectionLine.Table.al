@@ -1,3 +1,7 @@
+/// <summary>
+/// [logistic-correction]
+/// Modules: 
+/// </summary>
 table 5407656 "Posted Log. Correction Line"
 {
     // BEDAV FD 29.04.16  - Feldlõnge neues Farbdatenmodell Colour Code10 -> Code35

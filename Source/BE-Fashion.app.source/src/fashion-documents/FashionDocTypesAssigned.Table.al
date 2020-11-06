@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 table 5232723 "Fashion Doc. Types Assigned"
 {
 

@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138633 "Planning Entries (DWH)"
 {
     ApplicationArea = All;

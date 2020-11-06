@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 codeunit 5407609 "OLAP - Management"
 {
     // BEDAV CLI 07.07.15 - Objekt angelegt

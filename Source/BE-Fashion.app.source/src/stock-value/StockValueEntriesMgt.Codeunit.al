@@ -1,3 +1,7 @@
+/// <summary>
+/// [stock-value]
+/// Modules: 
+/// </summary>
 codeunit 5232589 "Stock Value Entries Mgt."
 {
     // BEDAV USC + TK

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232705 "Sales Invoice Header Ext" extends "Sales Invoice Header"
 {
     // Fashion Keys:

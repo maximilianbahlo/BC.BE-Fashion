@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407847 "Campaign Ext" extends Campaign
 {
     // FN beterna FD 05.09.18  - Erweiterungen aus JF/ML

@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407663 "Results Net Sales Daily"
 {
     // FN CLI 23.02.16 Objekt angelegt

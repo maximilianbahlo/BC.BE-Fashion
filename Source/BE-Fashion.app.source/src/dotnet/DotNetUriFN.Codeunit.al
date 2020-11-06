@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407574 DotNet_Uri_FN
 {
     // beterna KWE 10.04.19 - angelegt

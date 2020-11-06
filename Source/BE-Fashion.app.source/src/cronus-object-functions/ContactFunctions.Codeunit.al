@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138729 "Contact Functions"
 {
     // beterna CLI 05.08.19 Objekt angelegt

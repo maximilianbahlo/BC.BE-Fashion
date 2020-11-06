@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-text]
+/// Modules: 
+/// </summary>
 table 5232602 "Advanced Text Mgt. Table"
 {
     Caption = 'Text Management Table';

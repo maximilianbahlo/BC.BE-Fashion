@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 report 5079461 "FASHION FREIER Report 1"
 {
     ApplicationArea = All;

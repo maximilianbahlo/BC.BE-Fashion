@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407598 "Item Properties Cockpit"
 {
     // BE.Commerce

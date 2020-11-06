@@ -1,3 +1,7 @@
+/// <summary>
+/// [pdm]
+/// Modules: 
+/// </summary>
 page 5138670 "PDM Setup"
 {
     // BEDAV USC 21.08.12 Feld "Lookup Page" eingebaut. Dieses steuert, welche Page beim Lookup auf eine Artikelnummer geöffnet wird.

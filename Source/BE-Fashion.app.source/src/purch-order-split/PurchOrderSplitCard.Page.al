@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-order-split]
+/// Modules: 
+/// </summary>
 page 5407536 "Purch. Order Split Card"
 {
     ApplicationArea = All;

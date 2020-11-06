@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138702 "Whse. Rcpt. Line Functions"
 {
     // beterna CLI 24.07.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD5750 ausgelagert:

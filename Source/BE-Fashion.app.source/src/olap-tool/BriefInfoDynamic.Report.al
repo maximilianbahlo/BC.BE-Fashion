@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 report 5407612 "Brief Info Dynamic"
 {
     // FN CLI 18.01.15 Anpassung RDLC-Layout

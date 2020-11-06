@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 page 5232723 "Fashion Doc. Types Assigned"
 {
 

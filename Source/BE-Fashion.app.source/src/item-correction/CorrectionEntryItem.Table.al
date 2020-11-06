@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-correction]
+/// Modules: 
+/// </summary>
 table 5079417 "Correction Entry Item"
 {
     // BEDAV USC 31.05.12 Field 200 Descirption eingefügt

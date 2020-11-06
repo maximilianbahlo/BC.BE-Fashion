@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407696 "Customer Card Ext" extends "Customer Card"
 {
     layout

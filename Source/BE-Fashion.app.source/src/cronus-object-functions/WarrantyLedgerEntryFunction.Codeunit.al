@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232559 "Warranty Ledger Entry Function"
 {
     // beterna CLI 16.08.19 Objekt angelegt, FN-Code aus TAB5908 "Warranty Ledger Entry" ausgelagert

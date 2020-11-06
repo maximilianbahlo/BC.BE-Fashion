@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-search]
+/// Modules: 
+/// </summary>
 page 5407526 "Customer Search"
 {
     // BEDAV USC 23.07.14

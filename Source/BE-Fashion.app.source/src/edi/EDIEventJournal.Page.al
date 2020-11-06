@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079499 "EDI Event Journal"
 {
     // BEDAV OL CZ 21.01.15 "Document Type" hinzugefügt

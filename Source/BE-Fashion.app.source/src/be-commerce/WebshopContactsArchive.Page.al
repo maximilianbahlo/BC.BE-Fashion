@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407610 "Webshop Contacts Archive"
 {
     // BE.Commerce

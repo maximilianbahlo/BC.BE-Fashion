@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407580 DotNet_XmlNameTable_FN
 {
     // beterna KWE 07.05.19 - angelegt

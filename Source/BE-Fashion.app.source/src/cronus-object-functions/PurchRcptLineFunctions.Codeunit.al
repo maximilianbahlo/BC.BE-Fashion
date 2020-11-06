@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232586 "Purch. Rcpt. Line Functions"
 {
     // beterna KWE 09.09.2019 - angelegt

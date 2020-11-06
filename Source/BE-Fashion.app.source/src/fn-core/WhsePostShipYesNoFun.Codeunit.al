@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 codeunit 5138660 "Whse.-Post Ship. (Yes/No) Fun."
 {
 

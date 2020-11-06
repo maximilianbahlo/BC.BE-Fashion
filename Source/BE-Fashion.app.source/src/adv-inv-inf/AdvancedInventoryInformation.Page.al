@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-inv-inf]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 page 5232691 "Advanced InventoryInformation"
 {

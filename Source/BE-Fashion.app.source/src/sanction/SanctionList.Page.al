@@ -1,3 +1,7 @@
+/// <summary>
+/// [sanction]
+/// Modules: 
+/// </summary>
 page 5407667 "Sanction List"
 {
     ApplicationArea = All;

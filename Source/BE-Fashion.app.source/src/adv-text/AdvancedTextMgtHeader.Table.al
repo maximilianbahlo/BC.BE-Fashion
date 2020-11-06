@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-text]
+/// Modules: 
+/// </summary>
 table 5232600 "Advanced Text Mgt. Header"
 {
     // BEDAV TJ 20.06.13 Weiterentwicklung Textbausteine NAV-Standard

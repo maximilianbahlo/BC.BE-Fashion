@@ -1,3 +1,7 @@
+/// <summary>
+/// [import-export-interface]
+/// Modules: 
+/// </summary>
 table 5407539 "Import/Export Path"
 {
     // # 1077

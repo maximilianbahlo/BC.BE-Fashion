@@ -1,3 +1,7 @@
+/// <summary>
+/// [prepayment]
+/// Modules: 
+/// </summary>
 codeunit 5407527 "Prepayment FN Mgt."
 {
     //  BEDAV DP 07.06.16  Approvals Management (CU 439 ex. nicht mehr) durch Approvals Mgmt. ersetzt

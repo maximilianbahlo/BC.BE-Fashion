@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 query 5407555 "Item InventoryQuantPriceGroup"
 {
     // beterna TK 13.09.2017 #1003 Preisgruppe beim Buchen beachten

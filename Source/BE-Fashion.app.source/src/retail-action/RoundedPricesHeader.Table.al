@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 table 5079235 "Rounded Prices Header"
 {
     Caption = 'Rounded Prices Header';

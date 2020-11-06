@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 page 5079360 "Order Fashion Dim."
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 report 5079453 "ORDRSP Comparison"
 {
     ApplicationArea = All;

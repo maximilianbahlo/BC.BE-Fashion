@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079443 "EDI Item Category Conversion"
 {
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code

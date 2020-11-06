@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079255 "Supplier Conditions"
 {
     ApplicationArea = All;

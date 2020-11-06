@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407712 "Item Ledger Entries Ext" extends "Item Ledger Entries"
 {
     layout

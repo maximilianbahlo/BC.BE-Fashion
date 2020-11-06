@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138676 "Complete IC Inbox A. Functions"
 {
     // beterna SKe 05.07.2019 - erstellt.

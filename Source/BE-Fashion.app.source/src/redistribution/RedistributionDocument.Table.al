@@ -1,3 +1,7 @@
+/// <summary>
+/// [redistribution]
+/// Modules: 
+/// </summary>
 table 5079270 "Redistribution Document"
 {
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 9 No. Series

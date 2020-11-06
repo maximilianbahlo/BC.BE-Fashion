@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 codeunit 5138695 "Phys. Invt. Rec.-Finish Funct."
 {
     // beterna SKe 19.07.2019 - erstellt.

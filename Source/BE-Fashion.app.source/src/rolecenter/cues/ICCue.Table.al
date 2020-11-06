@@ -1,3 +1,7 @@
+/// <summary>
+/// [cues]
+/// Modules: 
+/// </summary>
 table 5232607 "IC Cue"
 {
     Caption = 'IC Cue';

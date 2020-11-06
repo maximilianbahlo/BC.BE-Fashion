@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079447 "Item Jnl. Line Functions"
 {
     // beterna CLI 09.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD311 ausgelagert

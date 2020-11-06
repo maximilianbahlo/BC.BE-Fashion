@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079455 "AssemblyInfoPaneMgt. Functions"
 {
     // beterna CLI 17.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD915 ausgelagert

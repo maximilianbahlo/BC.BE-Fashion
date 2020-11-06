@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079459 "EDI Mgt."
 {
     // BEDAV USC 17.10.14 - Korrektur in Fkt. ConvertInternalPrice, gibt ansonsten für alle Werte zwischen 0 und -1 einen falschen Wert zurück
@@ -1062,7 +1066,7 @@ codeunit 5079459 "EDI Mgt."
         end;
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Replaced by GetItemReferenceNo().', '17.0')]
     procedure GetItemCrossRefNo(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UnitOfMeasureCode_P: Code[10]; CustomerNo_P: Code[20]): Code[20]
     var
         ItemCrossReference_LT: Record "Item Cross Reference";
@@ -1079,6 +1083,26 @@ codeunit 5079459 "EDI Mgt."
             ItemCrossReference_LT.SetRange("Variant Code", '');
             if ItemCrossReference_LT.FindFirst() then
                 exit(ItemCrossReference_LT."Cross-Reference No.")
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetItemReferenceNo(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UnitOfMeasureCode_P: Code[10]; CustomerNo_P: Code[20]): Code[50]
+    var
+        ItemReference_LT: Record "Item Reference";
+    begin
+        ItemReference_LT.Reset();
+        ItemReference_LT.SetRange("Item No.", ItemNo_P);
+        ItemReference_LT.SetRange("Variant Code", VariantCode_P);
+        ItemReference_LT.SetRange("Unit of Measure", UnitOfMeasureCode_P);
+        ItemReference_LT.SetRange("Reference Type", ItemReference_LT."Reference Type"::Customer);
+        ItemReference_LT.SetRange("Reference Type No.", CustomerNo_P);
+        if ItemReference_LT.FindFirst() then
+            exit(ItemReference_LT."Reference No.")
+        else begin
+            ItemReference_LT.SetRange("Variant Code", '');
+            if ItemReference_LT.FindFirst() then
+                exit(ItemReference_LT."Reference No.")
         end;
     end;
 

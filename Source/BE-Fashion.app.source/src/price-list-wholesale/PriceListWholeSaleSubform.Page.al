@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-list-wholesale]
+/// Modules: 
+/// </summary>
 page 5079398 "Price List Whole Sale Subform"
 {
     // beterna CLI 09.12.2018 Feld "Product Group Code" im Zuge Upgrade BC 130 CU1 gelöscht

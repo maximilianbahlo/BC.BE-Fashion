@@ -1,3 +1,7 @@
+/// <summary>
+/// [in-season-controlling]
+/// Modules: 
+/// </summary>
 table 5407607 "In-Season Loc. Cont. Matrix"
 {
     // beterna BB GVO 15.11.17 - Feld 67805 "Location Name" hinzugefügt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-price-export]
+/// Modules: 
+/// </summary>
 page 5079304 "Sales Price List Export"
 {
     // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part

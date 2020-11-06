@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 codeunit 5407734 "NAS Picking Proposal Mgt."
 {
     // beterna MTH 26.09.18 Objekt übernommen aus camano

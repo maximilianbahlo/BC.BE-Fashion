@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079408 "Whs.Ship. Delivery Inf. FN"
 {
     // BEDAV HW 12.09.16 Anp. "Warehouse Shipment Header" - OnAfterGetRecord

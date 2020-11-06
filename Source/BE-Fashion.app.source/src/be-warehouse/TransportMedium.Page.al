@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-warehouse]
+/// Modules: 
+/// </summary>
 page 5079299 "Transport Medium"
 {
     ApplicationArea = All;

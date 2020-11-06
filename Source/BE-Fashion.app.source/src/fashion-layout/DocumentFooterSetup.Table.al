@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-layout]
+/// Modules: 
+/// </summary>
 table 5407827 "Document Footer Setup"
 {
     // beterna LS 05.06.2018 : Erstellt

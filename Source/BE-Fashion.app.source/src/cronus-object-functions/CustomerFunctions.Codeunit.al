@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232554 "Customer Functions"
 {
     // beterna KWE 16.08.2019 - angelegt

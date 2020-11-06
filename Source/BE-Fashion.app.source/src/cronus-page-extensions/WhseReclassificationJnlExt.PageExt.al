@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079241 "Whse. Reclassification Jnl Ext" extends "Whse. Reclassification Journal"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 page 5079341 "Material Description"
 {

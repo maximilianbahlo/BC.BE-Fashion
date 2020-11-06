@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 page 5079336 "Prod. BOM Colour Matrix"
 {
     // BEDAV LT 24.03.15 Modelno.2

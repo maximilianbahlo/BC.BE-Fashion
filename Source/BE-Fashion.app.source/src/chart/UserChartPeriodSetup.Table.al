@@ -1,3 +1,7 @@
+/// <summary>
+/// [chart]
+/// Modules: 
+/// </summary>
 table 5407512 "User Chart Period Setup"
 {
     // BEDAV FD 16.03.16 New object to manage selected chart periods by user

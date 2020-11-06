@@ -1,3 +1,7 @@
+/// <summary>
+/// [job-queue]
+/// Modules: 
+/// </summary>
 codeunit 5232538 "Scheduler Error Mgt."
 {
 

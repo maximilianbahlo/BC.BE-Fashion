@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232558 "Ship-to Address Functions"
 {
     // beterna KWE 22.08.2019 - angelegt

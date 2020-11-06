@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079224 "Value Entries Ext" extends "Value Entries"
 {
     layout

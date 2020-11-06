@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 page 5407801 "File Transfer Log Entries"
 {
     // beterna StK 13.10.17 - Erstellt

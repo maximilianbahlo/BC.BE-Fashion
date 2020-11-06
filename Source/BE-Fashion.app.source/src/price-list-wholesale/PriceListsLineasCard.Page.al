@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-list-wholesale]
+/// Modules: 
+/// </summary>
 page 5079405 "Price Lists Line as Card"
 {
     ApplicationArea = All;

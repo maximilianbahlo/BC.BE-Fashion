@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5232579 "Model Assigned Colours FactBox"
 {
     // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell

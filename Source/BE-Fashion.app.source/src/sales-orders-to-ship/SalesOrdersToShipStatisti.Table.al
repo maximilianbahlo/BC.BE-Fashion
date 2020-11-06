@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-orders-to-ship]
+/// Modules: 
+/// </summary>
 table 5079413 "Sales Orders To Ship Statisti"
 {
     Caption = 'Sales Orders To Ship Statistic';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079214 "Vendor Colour"
 {
     // Fashion EDI

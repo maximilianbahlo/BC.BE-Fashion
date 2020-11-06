@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 page 5079350 "Stocktaking Depreciation List"
 {
     ApplicationArea = All;

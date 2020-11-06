@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407695 "Countries/Regions Ext" extends "Countries/Regions"
 {
     layout

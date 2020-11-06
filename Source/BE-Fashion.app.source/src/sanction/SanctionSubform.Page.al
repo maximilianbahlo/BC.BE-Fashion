@@ -1,3 +1,7 @@
+/// <summary>
+/// [sanction]
+/// Modules: 
+/// </summary>
 page 5407666 "Sanction Subform"
 {
     Caption = 'Lines';

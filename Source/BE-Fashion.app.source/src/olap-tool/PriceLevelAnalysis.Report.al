@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 report 5407619 "Price Level Analysis"
 {
     ApplicationArea = All;

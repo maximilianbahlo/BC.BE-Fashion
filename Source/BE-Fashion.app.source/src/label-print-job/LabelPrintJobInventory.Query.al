@@ -1,3 +1,7 @@
+/// <summary>
+/// [label-print-job]
+/// Modules: 
+/// </summary>
 query 5407667 "Label Print Job Inventory"
 {
     Caption = 'Label Print Job Inventory';

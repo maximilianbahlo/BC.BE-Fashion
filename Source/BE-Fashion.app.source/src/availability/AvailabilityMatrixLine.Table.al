@@ -1,3 +1,7 @@
+/// <summary>
+/// [availability]
+/// Modules: 
+/// </summary>
 table 5079313 "Availability Matrix Line"
 {
     // BEDAV   LT  20.04.15 Feld 8 Änderung von Lagerortfilter auf Lagerort

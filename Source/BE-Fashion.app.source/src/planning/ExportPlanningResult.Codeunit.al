@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 codeunit 5138638 "Export Planning Result"
 {
     // //### 070802 : Filter in Hochkommas setzen, wegen Sonderzeichen! (Bsp.: Marken mit '(' !)

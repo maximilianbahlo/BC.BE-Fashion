@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407681 "Pstd. Phys. Invt. Rec. Hdr Ext" extends "Pstd. Phys. Invt. Record Hdr"
 {
     // BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter

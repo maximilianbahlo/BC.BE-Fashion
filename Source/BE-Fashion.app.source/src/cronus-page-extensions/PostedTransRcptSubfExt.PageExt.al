@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407821 "Posted Trans. Rcpt. Subf. Ext" extends "Posted Transfer Rcpt. Subform"
 {
     layout

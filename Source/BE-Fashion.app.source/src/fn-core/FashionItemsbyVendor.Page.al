@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079420 "Fashion Items by Vendor"
 {
     ApplicationArea = All;

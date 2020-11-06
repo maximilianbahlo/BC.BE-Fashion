@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 page 5079257 "Retail Action"
 {
     // beterna FD 05.09.18  - Erweiterungen aus ML/JF

@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 report 5138632 "Planning Document Comparison"
 {
     ApplicationArea = All;

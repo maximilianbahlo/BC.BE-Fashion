@@ -1,3 +1,7 @@
+/// <summary>
+/// [availability]
+/// Modules: 
+/// </summary>
 page 5079457 "Availability Editing"
 {
     // beterna DAN 11.05.17 #811 Umstellung auf echte temporäre Page + Optimierung

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5407709 "EDI Partner Mgt."
 {
     // BEDAV BL 10.03.2016 : Get() Funktionen für Konvertierungstabellen im EDI Partner eingefügt

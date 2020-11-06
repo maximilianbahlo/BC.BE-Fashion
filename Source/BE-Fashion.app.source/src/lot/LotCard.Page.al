@@ -1,3 +1,7 @@
+/// <summary>
+/// [lot]
+/// Modules: 
+/// </summary>
 page 5079211 "Lot Card"
 {
     // BEDAV USC 15.07.15 InsertAllowed auf No gesetzt, da Funktionsaufruf "Errichte Lots" auf Artikelkarte verwendet werden soll

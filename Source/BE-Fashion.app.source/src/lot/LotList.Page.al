@@ -1,3 +1,7 @@
+/// <summary>
+/// [lot]
+/// Modules: 
+/// </summary>
 page 5079213 "Lot List"
 {
     // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell

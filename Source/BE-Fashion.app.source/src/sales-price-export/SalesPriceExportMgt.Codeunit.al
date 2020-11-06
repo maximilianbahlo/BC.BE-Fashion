@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-price-export]
+/// Modules: 
+/// </summary>
 codeunit 5079306 "Sales Price Export Mgt."
 {
 

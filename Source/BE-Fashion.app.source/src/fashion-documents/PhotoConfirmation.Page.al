@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 page 5079339 "Photo Confirmation"
 {
     ApplicationArea = All;

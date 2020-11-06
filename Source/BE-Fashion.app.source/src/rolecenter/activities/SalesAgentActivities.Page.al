@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5232608 "Sales Agent Activities"
 {
     // Form 9073

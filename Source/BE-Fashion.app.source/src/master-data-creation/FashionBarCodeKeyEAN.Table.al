@@ -1,3 +1,7 @@
+/// <summary>
+/// [master-data-creation]
+/// Modules: 
+/// </summary>
 table 5079345 "Fashion Bar Code Key EAN"
 {
     Caption = 'Fashion Bar Code Key';

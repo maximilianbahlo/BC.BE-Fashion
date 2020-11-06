@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079473 "IN INVRPT Subform"
 {
     // BEDAV BL 01.02.2017 : .Anp. Layout

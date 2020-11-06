@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 report 5079375 "Phys. Inventory Diff. List"
 {
     // BEDAV DAN 07.10.16 Anpassung für Identnummern - PostingDate_G statt IdentCard."Posting Date"

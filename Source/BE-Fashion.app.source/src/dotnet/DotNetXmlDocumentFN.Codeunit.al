@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407577 DotNet_XmlDocument_FN
 {
     // beterna KWE 07.05.19 - angelegt

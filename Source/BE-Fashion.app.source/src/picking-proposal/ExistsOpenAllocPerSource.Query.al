@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 query 5407695 "Exists Open Alloc.Per Source"
 {
 

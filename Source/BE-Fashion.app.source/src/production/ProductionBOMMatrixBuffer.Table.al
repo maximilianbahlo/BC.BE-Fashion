@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 table 5138664 "Production BOM Matrix Buffer"
 {
     // BEDAV   LT  24.03.15 Field 505

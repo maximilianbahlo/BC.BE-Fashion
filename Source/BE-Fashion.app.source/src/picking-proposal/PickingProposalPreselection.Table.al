@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 table 5232718 "Picking Proposal Preselection"
 {
     // BEDAV FD 26.01.17 Übertragung von Debitorensperre

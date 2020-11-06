@@ -1,3 +1,7 @@
+/// <summary>
+/// [rolecenter]
+/// Modules: 
+/// </summary>
 page 5407550 "IT Role Center"
 {
     // BEDAV OL BSF 28.07.2014 - aus EB übernommen, MDM+Intercompany hinzugefügt
@@ -100,15 +104,6 @@ page 5407550 "IT Role Center"
                     Tooltip = 'Notification Use Setup View';
                     Image = Setup;
                     RunObject = Page "Notification Use Setup View";
-                }
-                action("SMTP Mail Setup")
-                {
-                    ApplicationArea = All;
-                    Caption = 'SMTP Mail Setup';
-                    Tooltip = 'SMTP Mail Setup';
-                    Image = MailSetup;
-                    Promoted = true;
-                    RunObject = Page "SMTP Mail Setup";
                 }
                 action("Report PDF Path Storages")
                 {

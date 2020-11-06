@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 codeunit 5138651 "Calculation Mgt."
 {
     // BEDAV SF 18.07.16 #682 Feler zuweisen von Template
@@ -790,7 +794,7 @@ codeunit 5138651 "Calculation Mgt."
         end;
     end;
 
-    local procedure InsertSalesPrice(ItemNo_P: Code[20]; SalesType_P: Option; SalesCode_P: Code[20]; Start_P: Date; Currency_P: Code[10]; UnitPrice_P: Decimal)
+    local procedure InsertSalesPrice(ItemNo_P: Code[20]; SalesType_P: Enum "Sales Price Type"; SalesCode_P: Code[20]; Start_P: Date; Currency_P: Code[10]; UnitPrice_P: Decimal)
     var
         SalesPrice_LT: Record "Sales Price";
     begin

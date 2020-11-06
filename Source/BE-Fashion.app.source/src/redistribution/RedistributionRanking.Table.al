@@ -1,3 +1,7 @@
+/// <summary>
+/// [redistribution]
+/// Modules: 
+/// </summary>
 table 5079271 "Redistribution Ranking"
 {
     Caption = 'Redistribution Ranking';

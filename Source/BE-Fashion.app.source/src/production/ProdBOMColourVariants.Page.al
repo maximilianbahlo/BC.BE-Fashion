@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 page 5079284 "Prod. BOM Colour Variants"
 {
     ApplicationArea = All;

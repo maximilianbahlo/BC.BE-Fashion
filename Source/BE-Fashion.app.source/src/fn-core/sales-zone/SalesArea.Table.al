@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-zone]
+/// Modules: 
+/// </summary>
 table 5079389 "Sales Area"
 {
     Caption = 'Sales Area';

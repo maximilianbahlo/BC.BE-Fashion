@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-list-wholesale]
+/// Modules: 
+/// </summary>
 report 5079393 "Price List Whole Sale"
 {
     // beterna CLI 09.12.2018 Element "PrListLine__Product_Group_Code_" gelöscht, Layout angepasst

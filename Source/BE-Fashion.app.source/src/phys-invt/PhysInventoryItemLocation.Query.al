@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 query 5407545 "Phys.Inventory Item Location"
 {
 

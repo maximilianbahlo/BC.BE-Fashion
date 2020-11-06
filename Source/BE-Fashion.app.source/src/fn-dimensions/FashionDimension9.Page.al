@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-dimensions]
+/// Modules: 
+/// </summary>
 page 5079385 "Fashion Dimension 9"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 codeunit 5138666 "Whse.-Post Receipt FN"
 {
     // Fashion EDI,IC

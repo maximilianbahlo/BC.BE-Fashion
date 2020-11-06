@@ -1,3 +1,7 @@
+/// <summary>
+/// [rolecenter]
+/// Modules: 
+/// </summary>
 page 5232615 "EDI Role Center"
 {
     // BEDAV BL 18.03.2016 : Aktionen GLN,GLN Partner und Exportplanung in Einrichtung verschoben, Liste Export Container eingfügt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [ident]
+/// Modules: 
+/// </summary>
 table 5079201 "Ident Card"
 {
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell

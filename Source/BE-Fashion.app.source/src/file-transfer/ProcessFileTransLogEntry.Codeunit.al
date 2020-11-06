@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5407725 "Process File Trans. Log Entry"
 {
     // beterna StK 16.10.17 - Erstellt

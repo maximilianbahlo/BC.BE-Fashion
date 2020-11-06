@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232688 "Purchase Price Ext" extends "Purchase Price"
 {
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell

@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 report 5079200 "Clear Commission Code"
 {
     ApplicationArea = All;

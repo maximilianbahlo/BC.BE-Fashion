@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 table 5079327 "Commission Calculation Header"
 {
     // Fashion PROV

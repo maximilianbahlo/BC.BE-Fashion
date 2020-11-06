@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 codeunit 5079251 "Post Price Management"
 {
     // BEDAV CZ Mai 2013 komplett überarbeitet

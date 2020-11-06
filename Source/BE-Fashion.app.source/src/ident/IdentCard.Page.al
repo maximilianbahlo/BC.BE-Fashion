@@ -1,3 +1,7 @@
+/// <summary>
+/// [ident]
+/// Modules: 
+/// </summary>
 page 5079438 "Ident Card"
 {
     // beterna DAN 27.09.17 #1011 Neu wiederhergestellt für Identnummern

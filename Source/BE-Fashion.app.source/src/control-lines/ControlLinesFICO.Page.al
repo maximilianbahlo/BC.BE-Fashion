@@ -1,3 +1,7 @@
+/// <summary>
+/// [control-lines]
+/// Modules: 
+/// </summary>
 page 5079437 "Control Lines FICO"
 {
     // #807 BE.Terna FL 20.03.17 - Objekt NEU

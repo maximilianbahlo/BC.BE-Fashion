@@ -1,3 +1,7 @@
+/// <summary>
+/// [in-season-controlling]
+/// Modules: 
+/// </summary>
 table 5407606 "In-Season Controlling Matrix"
 {
     // ML FD 10.04.12 aus JF

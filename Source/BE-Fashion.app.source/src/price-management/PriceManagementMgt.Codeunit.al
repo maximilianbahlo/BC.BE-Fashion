@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 codeunit 5079252 "Price Management Mgt."
 {
     // BEDAV FD 18.12.15 Abschriften auf Farbebene --> Variante

@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-search]
+/// Modules: 
+/// </summary>
 page 5079392 "Sales Order Selection List"
 {
     // Fashion KS
@@ -450,7 +454,7 @@ page 5079392 "Sales Order Selection List"
                     var
                         WorkflowsEntriesBuffer: Record "Workflows Entries Buffer";
                     begin
-                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId(), Database::"Sales Header", "Document Type", "No.");
+                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId, DATABASE::"Sales Header", "Document Type".AsInteger(), "No.");
                     end;
                 }
                 action("Co&mments")
@@ -781,17 +785,16 @@ page 5079392 "Sales Order Selection List"
                         SalesHeader: Record "Sales Header";
                         SalesBatchPostMgt: Codeunit "Sales Batch Post Mgt.";
                         BatchProcessingMgt: Codeunit "Batch Processing Mgt.";
-                        BatchPostParameterTypes: Codeunit "Batch Post Parameter Types";
                     begin
                         CurrPage.SetSelectionFilter(SalesHeader);
-                        if SalesHeader.Count() > 1 then begin
-                            BatchProcessingMgt.AddParameter(BatchPostParameterTypes.Invoice(), true);
-                            BatchProcessingMgt.AddParameter(BatchPostParameterTypes.Ship(), true);
+                        if SalesHeader.Count > 1 then begin
+                            BatchProcessingMgt.SetParameter("Batch Posting Parameter Type"::Invoice, true);
+                            BatchProcessingMgt.SetParameter("Batch Posting Parameter Type"::Ship, true);
 
                             SalesBatchPostMgt.SetBatchProcessor(BatchProcessingMgt);
-                            SalesBatchPostMgt.RunWithUI(SalesHeader, Count(), ReadyToPostQst);
+                            SalesBatchPostMgt.RunWithUI(SalesHeader, Count, ReadyToPostQst);
                         end else
-                            PostDocument(Codeunit::"Sales-Post (Yes/No)");
+                            PostDocument(CODEUNIT::"Sales-Post (Yes/No)");
                     end;
                 }
                 action(PostAndSend)

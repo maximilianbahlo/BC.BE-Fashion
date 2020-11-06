@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 table 5079403 "Print Matrix Container"
 {
     // FN TB 22.05.14 neue Felder "VAT Calculation Type", "Inv. Discount Amount"
@@ -1155,14 +1159,12 @@ table 5079403 "Print Matrix Container"
             Editable = false;
             TableRelation = "Statistic Colour";
         }
-        field(70004; "Source Document"; Option)
+        field(70004; "Source Document"; Enum "Warehouse Activity Source Document")
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document';
             Description = 'FN CLI 15.03.18';
             Editable = false;
-            OptionCaption = ',Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer,,,,,,,,Service Order';
-            OptionMembers = ,"Sales Order",,,"Sales Return Order","Purchase Order",,,"Purchase Return Order",,"Outbound Transfer",,,,,,,,"Service Order";
         }
         field(70005; "Source Table"; Integer)
         {
@@ -1796,7 +1798,9 @@ table 5079403 "Print Matrix Container"
             exit(Size_P);
     end;
 
-    [Scope('OnPrem')]
+    #region item cross reference
+
+    [Obsolete('Replaced by GetItemRefSalesOrder().', '17.0')]
     procedure GetCrossRefSalesOrder(var ItemCrossReference_PT: Record "Item Cross Reference"; var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry")
     var
         MatrixMgt_LC: Codeunit "Matrix Mgt.";
@@ -1806,7 +1810,7 @@ table 5079403 "Print Matrix Container"
         MatrixMgt_LC.GetCrossRefSalesOrder_FN(ItemCrossReference_PT, PrintMatrixContainer_PT, PrintMatrixContainerEntry_PT);
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Replaced by GetItemRefSalesInvoice().', '17.0')]
     procedure GetCrossRefSalesInvoice(var ItemCrossReference_PT: Record "Item Cross Reference"; var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry")
     var
         MatrixMgt_LC: Codeunit "Matrix Mgt.";
@@ -1816,7 +1820,7 @@ table 5079403 "Print Matrix Container"
         MatrixMgt_LC.GetCrossRefSalesInvoice_FN(ItemCrossReference_PT, PrintMatrixContainer_PT, PrintMatrixContainerEntry_PT);
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Replaced by GetItemRefSalesCrMemo().', '17.0')]
     procedure GetCrossRefSalesCrMemo(var ItemCrossReference_PT: Record "Item Cross Reference"; var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry")
     var
         MatrixMgt_LC: Codeunit "Matrix Mgt.";
@@ -1826,7 +1830,7 @@ table 5079403 "Print Matrix Container"
         MatrixMgt_LC.GetCrossRefSalesCrMemo_FN(ItemCrossReference_PT, PrintMatrixContainer_PT, PrintMatrixContainerEntry_PT);
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Replaced by GetItemRefPostedWhseShip().', '17.0')]
     procedure GetCrossRefPostedWhseShip(var ItemCrossReference_PT: Record "Item Cross Reference"; var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry")
     var
         MatrixMgt_LC: Codeunit "Matrix Mgt.";
@@ -1836,7 +1840,7 @@ table 5079403 "Print Matrix Container"
         MatrixMgt_LC.GetCrossRefPostedWhseShip_FN(ItemCrossReference_PT, PrintMatrixContainer_PT, PrintMatrixContainerEntry_PT);
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Replaced by GetItemItemVarUOMCrossRef().', '17.0')]
     procedure GetCustItemVarUOMCrossRef(CustomerNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; var ItemCrossReference_PT: Record "Item Cross Reference")
     var
         MatrixMgt_LC: Codeunit "Matrix Mgt.";
@@ -1846,7 +1850,7 @@ table 5079403 "Print Matrix Container"
         MatrixMgt_LC.GetCustItemVarUOMCrossRef_FN(CustomerNo_P, ItemNo_P, VariantCode_P, UOM_P, ItemCrossReference_PT);
     end;
 
-    [Scope('OnPrem')]
+    [Obsolete('Replaced by PutItemRef().', '17.0')]
     procedure PutCrossRef(ItemCrossReference_PT: Record "Item Cross Reference"; var ItemCrossReference_RPT: Record "Item Cross Reference")
     var
         MatrixMgt_LC: Codeunit "Matrix Mgt.";
@@ -1855,5 +1859,59 @@ table 5079403 "Print Matrix Container"
         Clear(MatrixMgt_LC);
         MatrixMgt_LC.PutCrossRef_FN(ItemCrossReference_PT, ItemCrossReference_RPT);
     end;
+
+    #endregion item cross reference
+
+    #region item reference
+
+    procedure GetItemRefSalesOrder(var ItemReference_PT: Record "Item Reference"; var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry")
+    var
+        MatrixMgt_LC: Codeunit "Matrix Mgt.";
+    begin
+        Clear(MatrixMgt_LC);
+        MatrixMgt_LC.GetItemRefSalesOrder(ItemReference_PT, PrintMatrixContainer_PT, PrintMatrixContainerEntry_PT);
+    end;
+
+    procedure GetItemRefSalesInvoice(var ItemReference_PT: Record "Item Reference"; var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry")
+    var
+        MatrixMgt_LC: Codeunit "Matrix Mgt.";
+    begin
+        Clear(MatrixMgt_LC);
+        MatrixMgt_LC.GetItemRefSalesInvoice(ItemReference_PT, PrintMatrixContainer_PT, PrintMatrixContainerEntry_PT);
+    end;
+
+    procedure GetItemRefSalesCrMemo(var ItemReference_PT: Record "Item Reference"; var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry")
+    var
+        MatrixMgt_LC: Codeunit "Matrix Mgt.";
+    begin
+        Clear(MatrixMgt_LC);
+        MatrixMgt_LC.GetItemRefSalesCrMemo(ItemReference_PT, PrintMatrixContainer_PT, PrintMatrixContainerEntry_PT);
+    end;
+
+    procedure GetItemRefPostedWhseShip(var ItemReference_PT: Record "Item Reference"; var PrintMatrixContainer_PT: Record "Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "Print Matrix Container Entry")
+    var
+        MatrixMgt_LC: Codeunit "Matrix Mgt.";
+    begin
+        Clear(MatrixMgt_LC);
+        MatrixMgt_LC.GetItemRefPostedWhseShip(ItemReference_PT, PrintMatrixContainer_PT, PrintMatrixContainerEntry_PT);
+    end;
+
+    procedure GetItemItemVarUOMCrossRef(CustomerNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; var ItemReference_PT: Record "Item Reference")
+    var
+        MatrixMgt_LC: Codeunit "Matrix Mgt.";
+    begin
+        Clear(MatrixMgt_LC);
+        MatrixMgt_LC.GetCustItemVarUOMItemReference(CustomerNo_P, ItemNo_P, VariantCode_P, UOM_P, ItemReference_PT);
+    end;
+
+    procedure PutItemRef(ItemReference_PT: Record "Item Reference"; var ItemReference_RPT: Record "Item Reference")
+    var
+        MatrixMgt_LC: Codeunit "Matrix Mgt.";
+    begin
+        Clear(MatrixMgt_LC);
+        MatrixMgt_LC.PutItemReference(ItemReference_PT, ItemReference_RPT);
+    end;
+
+    #endregion item reference
 }
 

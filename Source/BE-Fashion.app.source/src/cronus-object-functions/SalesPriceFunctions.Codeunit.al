@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232571 "Sales Price Functions"
 {
     // beterna KWE 30.08.2019 - angelegt

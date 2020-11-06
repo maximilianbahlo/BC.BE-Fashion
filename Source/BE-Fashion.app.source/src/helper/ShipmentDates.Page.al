@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 page 5232536 "Shipment Dates"
 {
     ApplicationArea = All;

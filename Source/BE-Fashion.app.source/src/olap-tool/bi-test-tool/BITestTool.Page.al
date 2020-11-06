@@ -1,3 +1,7 @@
+/// <summary>
+/// [bi-test-tool]
+/// Modules: 
+/// </summary>
 page 5407618 "BI Test Tool"
 {
 

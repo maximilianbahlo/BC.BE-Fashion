@@ -1,3 +1,7 @@
+/// <summary>
+/// [ident]
+/// Modules: 
+/// </summary>
 page 5079234 "Ident No. Remaining Quantity"
 {
     // FN CLI 15.12.15 Textlänge für Variable LocName_G geändert Text 30 -> Text 50

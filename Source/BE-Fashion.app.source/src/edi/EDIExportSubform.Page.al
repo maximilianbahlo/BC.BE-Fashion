@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407771 "EDI Export Subform"
 {
     Caption = 'EDI SLSRPT Export Subform';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [bi-test-tool]
+/// Modules: 
+/// </summary>
 page 5407617 "BI Test Tool CardPart"
 {
     Caption = 'Comparison Sales and Purchase';

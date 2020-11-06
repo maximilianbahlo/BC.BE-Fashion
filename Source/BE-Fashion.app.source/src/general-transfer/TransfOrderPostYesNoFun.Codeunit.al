@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5138678 "TransfOrder-Post (Yes/No) Fun."
 {
     // BEDAV USC 04.12.14 - CONFIRM bevor Posting Date auf WorkDate() gesetzt wird

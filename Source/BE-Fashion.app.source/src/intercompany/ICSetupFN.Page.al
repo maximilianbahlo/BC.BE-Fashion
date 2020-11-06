@@ -1,3 +1,7 @@
+/// <summary>
+/// [intercompany]
+/// Modules: 
+/// </summary>
 page 5232645 "IC Setup FN"
 {
     // BEDAV THK 28.02.17 - "Post Purchase Credit Memo" hinzugefügt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 report 5138643 "BOM Selector"
 {
     // BEDAV USC 24.06.16 Ticket 712 œbergabe der Filterwerte korrigiert

@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 page 5079303 "Posted Sales Shipments Select."
 {
     // BEDAV SF 20.04.15 Felder ein/ausgeblendet

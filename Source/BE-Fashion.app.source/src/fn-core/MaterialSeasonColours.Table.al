@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5138704 "Material Season Colours"
 {
     Caption = 'Material Season Colours';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 codeunit 5232720 "Ship. Ag. Label DPD Core"
 {
     // Die Adresse des Versender ist in den Stammdaten eines DPD Core Accounts (Cloud User ID) hinterlegt und kann nicht

@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 table 5079331 "Sales Line Matrix"
 {
     // BEDAV   USC 15.10.15     Anpassungen an neues Farbdatenmodell

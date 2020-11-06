@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-block]
+/// Modules: 
+/// </summary>
 page 5232580 "Cust. Block Changelog Entries"
 {
     ApplicationArea = All;

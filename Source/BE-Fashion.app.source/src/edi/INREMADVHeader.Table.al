@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5232532 "IN REMADV Header"
 {
     // BEDAV FLB 29.03.11 Objekt angelegt

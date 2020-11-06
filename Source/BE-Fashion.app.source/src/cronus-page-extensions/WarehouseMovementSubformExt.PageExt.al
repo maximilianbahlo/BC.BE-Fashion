@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079232 "Warehouse Movement Subform Ext" extends "Warehouse Movement Subform"
 {
     layout

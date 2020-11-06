@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138687 "Copy Document Mgt. Functions"
 {
     // Fashion BC,IC,PROV

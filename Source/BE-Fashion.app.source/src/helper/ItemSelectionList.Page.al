@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 page 5079302 "Item Selection List"
 {
     // Fashion NOS (Page Action: NOS Abverkaufsposten zum Nachsortieren)
@@ -399,21 +403,6 @@ page 5079302 "Item Selection List"
                 Caption = 'Power BI Reports';
                 Visible = PowerBIVisible;
             }
-            part(Control3; "Social Listening FactBox")
-            {
-                ApplicationArea = All;
-                SubPageLink = "Source Type" = CONST(Item),
-                              "Source No." = FIELD("No.");
-                Visible = SocialListeningVisible;
-            }
-            part(Control26; "Social Listening Setup FactBox")
-            {
-                ApplicationArea = All;
-                SubPageLink = "Source Type" = CONST(Item),
-                              "Source No." = FIELD("No.");
-                UpdatePropagation = Both;
-                Visible = SocialListeningSetupVisible;
-            }
             part(Control1901314507; "Item Invoicing FactBox")
             {
                 ApplicationArea = Basic, Suite;
@@ -677,15 +666,16 @@ page 5079302 "Item Selection List"
                     RunPageView = SORTING("Item No.", "Variant Code", "Unit of Measure Code");
                     ToolTip = 'View a unique identifier for each item that you want warehouse employees to keep track of within the warehouse when using handheld devices. The item identifier can include the item number, the variant code and the unit of measure.';
                 }
-                action("Cross Re&ferences")
+                action("Item Refe&rences")
                 {
-                    ApplicationArea = Advanced;
-                    Caption = 'Cross Re&ferences';
+                    ApplicationArea = Suite;
+                    Caption = 'Item References';
+                    Visible = ItemReferenceVisible;
                     Image = Change;
                     Promoted = true;
                     PromotedCategory = Category4;
                     PromotedOnly = true;
-                    RunObject = Page "Item Cross Reference Entries";
+                    RunObject = Page "Item Reference Entries";
                     RunPageLink = "Item No." = FIELD("No.");
                     Scope = Repeater;
                     ToolTip = 'Set up a customer''s or vendor''s own identification of the selected item. Cross-references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
@@ -895,7 +885,7 @@ page 5079302 "Item Selection List"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForMasterData(3, '', "No.", '', '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
                         end;
                     }
                     action("&Warehouse Entries")
@@ -2028,7 +2018,7 @@ page 5079302 "Item Selection List"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForMasterData(3, '', "No.", '', '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
                         end;
                     }
                     action(Action5079230)
@@ -2375,12 +2365,8 @@ page 5079302 "Item Selection List"
     trigger OnAfterGetCurrRecord()
     var
         CRMCouplingManagement: Codeunit "CRM Coupling Management";
-        SocialListeningMgt: Codeunit "Social Listening Management";
         WorkflowWebhookManagement: Codeunit "Workflow Webhook Management";
     begin
-        if SocialListeningSetupVisible then
-            SocialListeningMgt.GetItemFactboxVisibility(Rec, SocialListeningSetupVisible, SocialListeningVisible);
-
         if CRMIntegrationEnabled then
             CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RecordId());
 
@@ -2437,15 +2423,15 @@ page 5079302 "Item Selection List"
 
     trigger OnOpenPage()
     var
-        SocialListeningSetup: Record "Social Listening Setup";
-        CRMIntegrationManagement: Codeunit "CRM Integration Management";
         ClientTypeMgt: Codeunit "Client Type Management";
+        CRMIntegrationManagement: Codeunit "CRM Integration Management";
+        ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
         CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled();
-        SocialListeningSetupVisible := SocialListeningSetup.Get() and SocialListeningSetup."Show on Customers" and SocialListeningSetup."Accept License Agreement" and (SocialListeningSetup."Solution ID" <> '');
         IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled();
         SetWorkflowManagementEnabledState();
         IsOnPhone := ClientTypeMgt.GetCurrentClientType() = ClientType::Phone;
+        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
     end;
 
     var
@@ -2453,32 +2439,30 @@ page 5079302 "Item Selection List"
         TempItemFilteredFromAttributes: Record Item temporary;
         TempItemFilteredFromPickItem: Record Item temporary;
         ApplicationAreaMgmtFacade: Codeunit "Application Area Mgmt. Facade";
-        CalculateStdCost: Codeunit "Calculate Standard Cost";
-        ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
         ApprovalsMgmt: Codeunit "Approvals Mgmt.";
+        CalculateStdCost: Codeunit "Calculate Standard Cost";
         ClientTypeManagement: Codeunit "Client Type Management";
+        ItemAvailFormsMgt: Codeunit "Item Availability Forms Mgt";
         SkilledResourceList: Page "Skilled Resource List";
-        IsFoundationEnabled: Boolean;
-        [InDataSet]
-        SocialListeningSetupVisible: Boolean;
-        [InDataSet]
-        SocialListeningVisible: Boolean;
+        CanCancelApprovalForFlow: Boolean;
+        CanCancelApprovalForRecord: Boolean;
+        CanRequestApprovalForFlow: Boolean;
         CRMIntegrationEnabled: Boolean;
         CRMIsCoupledToRecord: Boolean;
-        OpenApprovalEntriesExist: Boolean;
         EnabledApprovalWorkflowsExist: Boolean;
-        CanCancelApprovalForRecord: Boolean;
-        IsOnPhone: Boolean;
-        RunOnTempRec: Boolean;
-        EventFilter: Text;
-        PowerBIVisible: Boolean;
-        CanRequestApprovalForFlow: Boolean;
-        CanCancelApprovalForFlow: Boolean;
-        [InDataSet]
-        IsNonInventoriable: Boolean;
+        IsFoundationEnabled: Boolean;
         [InDataSet]
         IsInventoriable: Boolean;
+        [InDataSet]
+        IsNonInventoriable: Boolean;
+        IsOnPhone: Boolean;
+        [InDataSet]
+        ItemReferenceVisible: Boolean;
+        OpenApprovalEntriesExist: Boolean;
+        PowerBIVisible: Boolean;
         RunOnPickItem: Boolean;
+        RunOnTempRec: Boolean;
+        EventFilter: Text;
 
     procedure SelectActiveItems(): Text
     var

@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407610 "Param. Brief Info by Month"
 {
     Caption = 'Parameter Brief Info by Months';

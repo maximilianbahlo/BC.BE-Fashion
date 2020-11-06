@@ -1,3 +1,7 @@
+/// <summary>
+/// [label-print-job]
+/// Modules: 
+/// </summary>
 report 5079340 "Item Label"
 {
     ApplicationArea = All;

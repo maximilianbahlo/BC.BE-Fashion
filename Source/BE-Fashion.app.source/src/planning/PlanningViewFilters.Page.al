@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138650 "Planning View Filters"
 {
     ApplicationArea = All;

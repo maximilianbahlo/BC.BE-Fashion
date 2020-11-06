@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138716 "Warehouse Receipt Header Func."
 {
     // beterna CLI 31.07.19 Objekt angelegt, Code-isolierung: FN-Funktionen aus TAB7316 "Warehouse Receipt Header" ausgelagert:

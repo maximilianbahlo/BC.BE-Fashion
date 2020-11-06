@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079437 "Warehouse Receipt Line Ext" extends "Warehouse Receipt Line"
 {
     // Fashion Keys:  No.,Item No.,Source No.,Location Code,Variant Code,Source Type,Source Subtype,Due Date

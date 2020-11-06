@@ -1,3 +1,7 @@
+/// <summary>
+/// [calculation]
+/// Modules: 
+/// </summary>
 page 5138678 "Calculation BOM Subform"
 {
     // beterna CLI 09.12.2018 Feld "Product Group" im Zuge Upgrade BC 130 CU1 gelöscht

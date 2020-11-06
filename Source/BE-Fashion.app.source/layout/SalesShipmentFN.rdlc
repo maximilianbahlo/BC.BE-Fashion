@@ -1174,7 +1174,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CrossRefNo_Caption.Value &amp; ": " &amp; Fields!CrossRefNo_SalesShipmentLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!ItemRefNo_Caption.Value &amp; ": " &amp; Fields!ItemRefNo_SalesShipmentLine.Value</Value>
                                                     <Style>
                                                       <FontStyle>Normal</FontStyle>
                                                       <FontFamily>Segoe UI</FontFamily>
@@ -2442,7 +2442,7 @@
                                           </TablixMember>
                                           <TablixMember>
                                             <Visibility>
-                                              <Hidden>=IIF(Fields!Type_SalesShptLine.Value = "2" OR Fields!Type_SalesShptLine.Value = "4" OR Fields!Type_SalesShptLine.Value = "1" OR Fields!Type_SalesShptLine.Value = "3",Fields!CrossRefNo_SalesShipmentLine.Value = String.Empty,True)</Hidden>
+                                              <Hidden>=IIF(Fields!Type_SalesShptLine.Value = "2" OR Fields!Type_SalesShptLine.Value = "4" OR Fields!Type_SalesShptLine.Value = "1" OR Fields!Type_SalesShptLine.Value = "3",Fields!ItemRefNo_SalesShipmentLine.Value = String.Empty,True)</Hidden>
                                             </Visibility>
                                             <KeepWithGroup>After</KeepWithGroup>
                                           </TablixMember>
@@ -15535,11 +15535,11 @@ End Function
         <Field Name="TotalAmountFormat">
           <DataField>TotalAmountFormat</DataField>
         </Field>
-        <Field Name="CrossRefNo_Caption">
-          <DataField>CrossRefNo_Caption</DataField>
+        <Field Name="ItemRefNo_Caption">
+          <DataField>ItemRefNo_Caption</DataField>
         </Field>
-        <Field Name="CrossRefNo_SalesShipmentLine">
-          <DataField>CrossRefNo_SalesShipmentLine</DataField>
+        <Field Name="ItemRefNo_SalesShipmentLine">
+          <DataField>ItemRefNo_SalesShipmentLine</DataField>
         </Field>
         <Field Name="Number_DimensionLoop2">
           <DataField>Number_DimensionLoop2</DataField>

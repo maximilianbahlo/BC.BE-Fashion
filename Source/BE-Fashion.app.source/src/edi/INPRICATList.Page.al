@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079452 "IN PRICAT List"
 {
     // beterna BL 10.05.2017 : Page nicht editierbar

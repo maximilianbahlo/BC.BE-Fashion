@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 table 5407690 "Receipt Differences"
 {
     Caption = 'Receipt Differences';
@@ -75,12 +79,10 @@ table 5407690 "Receipt Differences"
             Caption = 'Pay-To Vendor No.';
             TableRelation = Vendor;
         }
-        field(12; "Entry Type"; Option)
+        field(12; "Entry Type"; Enum "Item Ledger Entry Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Entry Type';
-            OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output';
-            OptionMembers = Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ","Assembly Consumption","Assembly Output";
             ValuesAllowed = "Positive Adjmt.", "Negative Adjmt.";
         }
         field(13; "Source Item Ledg. Entry No."; Integer)

@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 codeunit 5232716 "Ship. Ag. Label DHL Intraship"
 {
     // beterna KWE 09.05.19 - Code-Isolierung: XML gekapselt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407868 "Phys. Inv. Led. Entry Ext" extends "Phys. Inventory Ledger Entry"
 {
     // Fashion Keys:  Item Category Code,Location Code,Posting Date

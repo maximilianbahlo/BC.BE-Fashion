@@ -1,3 +1,7 @@
+/// <summary>
+/// [consignment]
+/// Modules: 
+/// </summary>
 codeunit 5407708 "Create Consign. Diff. Order"
 {
 

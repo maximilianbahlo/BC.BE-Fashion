@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-costs]
+/// Modules: 
+/// </summary>
 page 5407699 "Posted Whse. Additional Costs"
 {
     ApplicationArea = All;

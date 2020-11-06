@@ -1,3 +1,7 @@
+/// <summary>
+/// [scanpage]
+/// Modules: 
+/// </summary>
 page 5407513 "Scanpage WS Statistic Details"
 {
     ApplicationArea = All;

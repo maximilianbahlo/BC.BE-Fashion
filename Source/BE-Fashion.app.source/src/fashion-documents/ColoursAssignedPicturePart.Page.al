@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 page 5079260 "Colours Assigned Picture Part"
 {
     // Show default picture for assigned colour. Use "Picture"-field on assigned colour table or fashion documents.

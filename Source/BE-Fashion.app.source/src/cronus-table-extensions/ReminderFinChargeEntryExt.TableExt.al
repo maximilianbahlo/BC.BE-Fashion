@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232691 "Reminder/Fin. Charge Entry Ext" extends "Reminder/Fin. Charge Entry"
 {
     fields

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079476 "IN INVOIC Line"
 {
     // BEDAV SK 26.03.12 BTE V.15: Neu Felder 1043..1062

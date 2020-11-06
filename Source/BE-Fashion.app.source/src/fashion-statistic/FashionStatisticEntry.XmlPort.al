@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-statistic]
+/// Modules: 
+/// </summary>
 xmlport 5138632 "Fashion Statistic Entry"
 {
     Caption = 'Fashion Statistic Entry';

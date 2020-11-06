@@ -1,3 +1,7 @@
+/// <summary>
+/// [collective-invoice]
+/// Modules: 
+/// </summary>
 page 5407841 "Collective Inv. List Subform"
 {
     // beterna MTH 24.10.2018 Objekt erstellt

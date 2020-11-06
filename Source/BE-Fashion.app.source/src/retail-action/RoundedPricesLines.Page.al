@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 page 5079236 "Rounded Prices Lines"
 {
     AutoSplitKey = true;

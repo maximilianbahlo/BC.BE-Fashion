@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407845 "Bin Content Ext" extends "Bin Content"
 {
     // Fashion WHS

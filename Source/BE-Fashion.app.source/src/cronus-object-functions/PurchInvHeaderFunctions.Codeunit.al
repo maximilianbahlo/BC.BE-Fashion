@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232551 "Purch. Inv. Header Functions"
 {
     // beterna KWE 15.08.2019 - angelegt

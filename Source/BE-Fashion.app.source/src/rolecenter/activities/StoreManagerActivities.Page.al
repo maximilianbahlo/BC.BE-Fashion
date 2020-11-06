@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5232607 "Store Manager Activities"
 {
     // Form 9073

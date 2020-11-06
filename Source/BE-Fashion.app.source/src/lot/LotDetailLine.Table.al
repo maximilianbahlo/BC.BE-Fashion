@@ -1,3 +1,7 @@
+/// <summary>
+/// [lot]
+/// Modules: 
+/// </summary>
 table 5079210 "Lot Detail Line"
 {
     // BEDAV THK 14.04.16 - Ticket 665: Lotzeileninformationen speichern

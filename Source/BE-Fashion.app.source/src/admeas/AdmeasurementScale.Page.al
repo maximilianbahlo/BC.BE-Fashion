@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 page 5138691 "Admeasurement Scale"
 {
     // BEDAV DAN 15.04.2014 Anpassung für FDOC

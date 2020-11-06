@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407567 DotNet_SmoothingMode_FN
 {
     // beterna KWE 22.07.2020 - angelegt

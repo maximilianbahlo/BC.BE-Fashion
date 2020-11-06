@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232573 "Warehouse Activity Line Ext" extends "Warehouse Activity Line"
 {
     // Fashion WHS

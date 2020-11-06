@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 table 5079338 "Posted Doc. Commission Line"
 {
     // BEDAV SF 20.03.15 new field 20

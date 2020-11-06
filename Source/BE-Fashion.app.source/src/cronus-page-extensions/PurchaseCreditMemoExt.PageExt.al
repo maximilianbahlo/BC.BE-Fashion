@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407872 "Purchase Credit Memo Ext" extends "Purchase Credit Memo"
 {
     layout

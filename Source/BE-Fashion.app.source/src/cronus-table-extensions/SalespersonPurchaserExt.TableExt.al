@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232681 "Salesperson/Purchaser Ext" extends "Salesperson/Purchaser"
 {
     fields

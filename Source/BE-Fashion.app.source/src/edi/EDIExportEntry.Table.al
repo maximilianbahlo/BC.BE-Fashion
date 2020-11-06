@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407709 "EDI Export Entry"
 {
     // beterna TSC 21.08.2017 Zusätzliche Option "Adjustment" Feld "OUT INVRPT Type"
@@ -42,12 +46,10 @@ table 5407709 "EDI Export Entry"
             DataClassification = CustomerContent;
             Caption = 'Value Entry No.';
         }
-        field(7; "Item Ledger Entry Type"; Option)
+        field(7; "Item Ledger Entry Type"; Enum "Item Ledger Entry Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry Type';
-            OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output';
-            OptionMembers = Purchase,Sale,"Positive Adjmt.","Negative Adjmt.",Transfer,Consumption,Output," ","Assembly Consumption","Assembly Output";
         }
         field(10; "Realized Gross Sales Amount"; Decimal)
         {

@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 report 5079354 "Stocktaking Transfer"
 {
     ApplicationArea = All;

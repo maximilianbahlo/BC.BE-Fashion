@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079477 "IN INVOIC Header Archive"
 {
     // BEDAV FL 09.02.17 - Delete Trigger

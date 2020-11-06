@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407725 "EDI Charge Sign "
 {
     Caption = 'EDI Charge Sign';

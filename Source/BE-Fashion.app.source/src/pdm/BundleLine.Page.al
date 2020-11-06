@@ -1,3 +1,7 @@
+/// <summary>
+/// [pdm]
+/// Modules: 
+/// </summary>
 page 5079218 "Bundle Line"
 {
     ApplicationArea = All;

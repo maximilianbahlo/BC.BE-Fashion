@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079458 "IN ORDERS Mgt."
 {
     // CZ 14.03.16 RemoveBom

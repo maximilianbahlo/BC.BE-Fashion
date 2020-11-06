@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix-restacking]
+/// Modules: 
+/// </summary>
 table 5407802 "Inventory Matrix Restacking"
 {
     // beterna CLI 02.11.17 Anpassung Fkt. "PrintInventoryMatrix"

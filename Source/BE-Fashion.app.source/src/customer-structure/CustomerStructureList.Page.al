@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-structure]
+/// Modules: 
+/// </summary>
 page 5407529 "Customer Structure List"
 {
     ApplicationArea = All;

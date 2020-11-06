@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079430 "Sales-PostYesNo Functions"
 {
     trigger OnRun()

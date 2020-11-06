@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232704 "Vendor Ext" extends Vendor
 {
     // Fashion EDI,KBS,KONSI,SM,TB

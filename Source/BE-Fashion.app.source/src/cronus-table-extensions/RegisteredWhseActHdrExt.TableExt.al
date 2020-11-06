@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232689 "Registered Whse. Act. Hdr. Ext" extends "Registered Whse. Activity Hdr."
 {
     // Fashion WHS

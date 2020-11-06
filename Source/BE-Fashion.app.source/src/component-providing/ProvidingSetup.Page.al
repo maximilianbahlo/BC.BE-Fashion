@@ -1,3 +1,7 @@
+/// <summary>
+/// [component-providing]
+/// Modules: 
+/// </summary>
 page 5407830 "Providing Setup"
 {
     // beterna MTH 25.07.18 Erstellt für Materialbeistellung (KBS)

@@ -1,3 +1,7 @@
+/// <summary>
+/// [scanpage]
+/// Modules: 
+/// </summary>
 page 5407511 "Scanpage Package Weight"
 {
     ApplicationArea = All;

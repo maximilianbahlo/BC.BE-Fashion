@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix-restacking]
+/// Modules: 
+/// </summary>
 codeunit 5407726 "Create Inv Matrix Restacking"
 {
     // TODO:

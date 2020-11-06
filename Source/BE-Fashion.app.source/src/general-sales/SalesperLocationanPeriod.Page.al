@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 page 5079412 "Sales per Location an Period"
 {
     // BEDAV USC 01.07.14 Übernahme aus Hagemeyer

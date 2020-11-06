@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 page 5079414 "Purchase per Periode"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 table 5407531 "Phys. Inventory Management"
 {
     // BEDAV USC 19.03.15  Feld 3 Location Name

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407882 "Purchase Return Order Ext" extends "Purchase Return Order"
 {
     layout

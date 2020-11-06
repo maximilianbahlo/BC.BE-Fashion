@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 table 5079293 "Distribution Entry"
 {
     // BEDAV DAN #786 14.12.16 erstellt

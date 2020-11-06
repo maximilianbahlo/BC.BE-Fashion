@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407718 "IN SLSRPT Line Archive"
 {
     // BEDAV BL 01.02.2017 : div. Felder archivieren

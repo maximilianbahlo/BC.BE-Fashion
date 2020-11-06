@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079240 "Price Class Ranges"
 {
     Caption = 'Price Class Ranges';

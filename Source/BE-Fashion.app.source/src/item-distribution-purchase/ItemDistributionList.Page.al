@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-distribution-purchase]
+/// Modules: 
+/// </summary>
 page 5079312 "Item Distribution List"
 {
     // BEDAV DAN #786 23.12.16 Aufruf Verteilerposten

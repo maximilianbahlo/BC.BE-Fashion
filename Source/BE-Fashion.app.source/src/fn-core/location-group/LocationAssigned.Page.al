@@ -1,3 +1,7 @@
+/// <summary>
+/// [location-group]
+/// Modules: 
+/// </summary>
 page 5232554 "Location Assigned"
 {
     ApplicationArea = All;

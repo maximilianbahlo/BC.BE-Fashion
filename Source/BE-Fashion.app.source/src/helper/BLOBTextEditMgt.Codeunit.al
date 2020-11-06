@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 codeunit 5407543 "BLOB TextEdit Mgt."
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [receipt-book]
+/// Modules: 
+/// </summary>
 tableextension 5079207 "Production Order Ext" extends "Production Order"
 {
     fields

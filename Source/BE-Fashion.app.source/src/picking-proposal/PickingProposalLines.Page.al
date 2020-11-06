@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5232714 "Picking Proposal Lines"
 {
     ApplicationArea = All;

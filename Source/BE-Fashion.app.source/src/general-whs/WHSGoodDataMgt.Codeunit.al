@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-whs]
+/// Modules: 
+/// </summary>
 codeunit 5232650 "WHS Good Data Mgt."
 {
     // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell

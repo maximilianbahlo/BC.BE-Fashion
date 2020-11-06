@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407558 "Webshop Reservation Import"
 {
     // Fashion BE.Commerce

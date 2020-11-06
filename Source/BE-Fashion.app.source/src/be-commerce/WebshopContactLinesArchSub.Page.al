@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407612 "Webshop Contact Lines Arch.Sub"
 {
     Caption = 'Webshop Contact Lines Arch.Sub';

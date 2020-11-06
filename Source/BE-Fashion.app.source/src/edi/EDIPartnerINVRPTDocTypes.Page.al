@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407790 "EDI Partner INVRPT Doc. Types"
 {
     ApplicationArea = All;

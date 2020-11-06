@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-structure]
+/// Modules: 
+/// </summary>
 codeunit 5407529 "Customer Structure Mgt."
 {
     // BEDAV LT 01.07.16 UpdateDCAdressData-->EDI Feld nicht mehr vorhanden

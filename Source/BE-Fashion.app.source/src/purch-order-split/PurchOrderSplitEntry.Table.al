@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-order-split]
+/// Modules: 
+/// </summary>
 table 5407652 "Purch. Order Split Entry"
 {
     Caption = 'Purchase Order Split Entry';

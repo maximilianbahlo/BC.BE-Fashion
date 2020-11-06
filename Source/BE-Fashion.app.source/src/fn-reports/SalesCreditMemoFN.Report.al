@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079403 "Sales - Credit Memo FN"
 {
     // FN TB 01.07.14 Bericht 207 kopiert und für Matrixdruck angepasst
@@ -326,7 +330,7 @@ report 5079403 "Sales - Credit Memo FN"
                     column(LineDimensions2Caption; LineDimensionsCaptionLbl)
                     {
                     }
-                    column(SalesCrMemoLineMatrixEntry_CrossReferenceNo_Caption; CrossRefNoLbl)
+                    column(SalesCrMemoLineMatrixEntry_ItemReferenceNo_Caption; ItemRefNoLbl)
                     {
                     }
                     column(VATAmtLineVATCaption; VATAmtLineVATCaptionLbl)
@@ -585,10 +589,10 @@ report 5079403 "Sales - Credit Memo FN"
                     column(Picture_Item; TempTenantMedia_GTT.Content)
                     {
                     }
-                    column(CrossRefNo_SalesCrMemoLine; "Cross-Reference No.")
+                    column(ItemRefNo_SalesCrMemoLine; "Item Reference No.")
                     {
                     }
-                    column(CrossRefNo_Caption; CrossRefNoLbl)
+                    column(ItemRefNo_Caption; ItemRefNoLbl)
                     {
                     }
                     dataitem("Sales Shipment Buffer"; "Integer")
@@ -1362,7 +1366,7 @@ report 5079403 "Sales - Credit Memo FN"
                         column(SalesCrMemoLineMatrixEntry_Size; SalesCrMemoLine_GT.Size)
                         {
                         }
-                        column(SalesCrMemoLineMatrixEntry_CrossReferenceNo; SalesCrMemoLine_GT."Cross-Reference No.")
+                        column(SalesCrMemoLineMatrixEntry_ItemReferenceNo; SalesCrMemoLine_GT."Item Reference No.")
                         {
                         }
 
@@ -1378,7 +1382,7 @@ report 5079403 "Sales - Credit Memo FN"
 
                             SalesCrMemoLine_GT.Get(TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
-                            if SalesCrMemoLine_GT."Cross-Reference No." = '' then
+                            if SalesCrMemoLine_GT."Item Reference No." = '' then
                                 CurrReport.Skip();
 
                             if not SizesAssigned_LT.Get(SalesCrMemoLine_GT."Size Run", SalesCrMemoLine_GT.Size) then
@@ -2100,7 +2104,7 @@ report 5079403 "Sales - Credit Memo FN"
         NumberLbl: Label 'No.';
         DescriptionLbl: Label 'Description';
         VatIdentifierLbl: Label 'VAT Identifier';
-        CrossRefNoLbl: Label 'Cross-Reference No.';
+        ItemRefNoLbl: Label 'Item Reference No.';
         SellToCustNoLbl: Label 'Sell-to Customer No.';
         QuantityLbl: Label 'Quantity';
         ReturnOrderNoLbl: Label 'Return Order No.';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [intercompany]
+/// Modules: 
+/// </summary>
 tableextension 5079204 "IC Outbox Transaction Ext" extends "IC Outbox Transaction"
 {
     fields

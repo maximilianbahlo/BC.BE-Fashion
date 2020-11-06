@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407577 "Webshop Properties Assignments"
 {
     // BE.Commerce

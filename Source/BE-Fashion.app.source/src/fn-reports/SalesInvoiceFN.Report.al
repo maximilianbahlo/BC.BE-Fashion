@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079401 "Sales - Invoice FN"
 {
     // FN TB 02.06.14.. : Bericht 206 kopiert und für Matrixdruck angepasst
@@ -346,7 +350,7 @@ report 5079401 "Sales - Invoice FN"
                     column(LineDimensions2Caption; LineDimensionsCaptionLbl)
                     {
                     }
-                    column(SalesInvoiceLineMatrixEntry_CrossReferenceNo_Caption; CrossRefNoLbl)
+                    column(SalesInvoiceLineMatrixEntry_ItemReferenceNo_Caption; ItemRefNoLbl)
                     {
                     }
                     column(VATAmntSpecificCaption; VATAmntSpecificCaptionLbl)
@@ -427,7 +431,7 @@ report 5079401 "Sales - Invoice FN"
                     column(SellToCustNo_SalesInvHdrCaption; SellToCustNoLbl)
                     {
                     }
-                    column(CrossRefNo_Caption; CrossRefNoLbl)
+                    column(ItemRefNo_Caption; ItemRefNoLbl)
                     {
                     }
                     column(Item_TariffNoCaption; ItemTariffNoLbl)
@@ -697,7 +701,7 @@ report 5079401 "Sales - Invoice FN"
                     column(PrepaymentLine_SalesInvoiceLine; "Sales Invoice Line"."Prepayment Line")
                     {
                     }
-                    column(CrossRefNo_SalesInvoiceLine; "Cross-Reference No.")
+                    column(ItemRefNo_SalesInvoiceLine; "Item Reference No.")
                     {
                     }
                     dataitem("Sales Shipment Buffer"; "Integer")
@@ -886,7 +890,7 @@ report 5079401 "Sales - Invoice FN"
 
                         // FN TB 02.06.14 ...
                         //beterna LS 18.06.2018...
-                        CrossReferenceNoCaption_G := FormatDocument.SetText("Cross-Reference No." <> '', YourRefLbl);
+                        ItemReferenceNoCaption_G := FormatDocument.SetText("Item Reference No." <> '', YourRefLbl);
                         //...beterna LS 18.06.2018 statt:
                         // IF "Cross-Reference No." = '' THEN
                         //  Clear(CrossReferenceNoCaption_G)
@@ -1797,7 +1801,7 @@ report 5079401 "Sales - Invoice FN"
                         column(SalesInvoiceLineMatrixEntry_Size; SalesInvoiceLine_GT.Size)
                         {
                         }
-                        column(SalesInvoiceLineMatrixEntry_CrossReferenceNo; SalesInvoiceLine_GT."Cross-Reference No.")
+                        column(SalesInvoiceLineMatrixEntry_ItemReferenceNo; SalesInvoiceLine_GT."Item Reference No.")
                         {
                         }
 
@@ -1813,7 +1817,7 @@ report 5079401 "Sales - Invoice FN"
 
                             SalesInvoiceLine_GT.Get(TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
-                            if SalesInvoiceLine_GT."Cross-Reference No." = '' then
+                            if SalesInvoiceLine_GT."Item Reference No." = '' then
                                 CurrReport.Skip();
 
                             if not SizesAssigned_LT.Get(SalesInvoiceLine_GT."Size Run", SalesInvoiceLine_GT.Size) then
@@ -2581,7 +2585,7 @@ report 5079401 "Sales - Invoice FN"
         UseEpostLayout_G: Boolean;
         FooterArray_G: array[4, 4] of Text[50];
         ExternalDocumentNoCaption_G: Text[50];
-        CrossReferenceNoCaption_G: Text[50];
+        ItemReferenceNoCaption_G: Text[50];
         SizeFromComment_G: Text[50];
         CurrencyCode_G: Code[10];
         PostedShipmentDate: Date;
@@ -2697,7 +2701,7 @@ report 5079401 "Sales - Invoice FN"
         VatIdentifierLbl: Label 'VAT Identifier';
         NumberLbl: Label 'No.';
         PriceLbl: Label 'Price';
-        CrossRefNoLbl: Label 'Cross-Reference No.';
+        ItemRefNoLbl: Label 'Item Reference No.';
         SellToCustNoLbl: Label 'Sell-to Customer No.';
         PayDate1_G: Date;
         PayDate2_G: Date;

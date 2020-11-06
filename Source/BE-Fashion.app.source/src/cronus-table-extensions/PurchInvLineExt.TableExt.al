@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232565 "Purch. Inv. Line Ext" extends "Purch. Inv. Line"
 {
     // Fashion Key:

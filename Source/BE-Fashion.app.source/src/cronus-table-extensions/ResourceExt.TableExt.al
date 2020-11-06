@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232696 "Resource Ext" extends Resource
 {
     // Fashion EDI

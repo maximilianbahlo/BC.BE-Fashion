@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079499 "Country Size Translation"
 {
     Caption = 'Sizes (Country) Assigned';

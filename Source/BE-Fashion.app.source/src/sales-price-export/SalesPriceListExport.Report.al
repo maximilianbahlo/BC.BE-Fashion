@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-price-export]
+/// Modules: 
+/// </summary>
 report 5079304 "Sales Price List Export"
 {
     ApplicationArea = All;

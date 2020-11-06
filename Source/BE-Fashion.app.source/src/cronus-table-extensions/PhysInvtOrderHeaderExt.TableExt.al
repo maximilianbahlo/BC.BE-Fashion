@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407869 "Phys. Invt. Order Header Ext" extends "Phys. Invt. Order Header"
 {
     // BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe holen

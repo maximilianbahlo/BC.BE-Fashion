@@ -1,3 +1,7 @@
+/// <summary>
+/// [gratification]
+/// Modules: 
+/// </summary>
 page 5079247 "Gratification List"
 {
     // BEDAV THK 23.04.14 - komplett überarbeitet

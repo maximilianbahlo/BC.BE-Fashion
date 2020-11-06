@@ -1,3 +1,7 @@
+/// <summary>
+/// [calendar]
+/// Modules: 
+/// </summary>
 page 5079448 "Calender Subform"
 {
     Caption = 'Lines';

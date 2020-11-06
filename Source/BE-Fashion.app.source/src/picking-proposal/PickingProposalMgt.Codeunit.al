@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 codeunit 5232714 "Picking Proposal Mgt."
 {
     // Fashion FL 12.05.14 Ship-To Felder durchbuchen

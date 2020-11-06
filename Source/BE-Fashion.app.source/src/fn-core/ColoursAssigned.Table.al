@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079216 "Colours Assigned"
 {
     // Fashion BC,NOS

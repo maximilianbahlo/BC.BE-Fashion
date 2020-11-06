@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232670 "Zone Ext" extends Zone
 {
     // Fashion WHS

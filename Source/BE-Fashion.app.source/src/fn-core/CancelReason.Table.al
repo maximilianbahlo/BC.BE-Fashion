@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079404 "Cancel Reason"
 {
     Caption = 'Cancel Reason';

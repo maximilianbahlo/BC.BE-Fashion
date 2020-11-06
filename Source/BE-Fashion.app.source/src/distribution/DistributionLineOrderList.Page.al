@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 page 5079292 "Distribution Line Order List"
 {
     ApplicationArea = All;

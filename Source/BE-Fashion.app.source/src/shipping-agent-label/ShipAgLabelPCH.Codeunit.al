@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 codeunit 5232723 "Ship. Ag. Label PCH"
 {
     // Post CH erforderliche Einstellungen:

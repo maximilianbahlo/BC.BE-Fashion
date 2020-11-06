@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 codeunit 5138661 "Whse.-Post Ship. + Print Func."
 {
 

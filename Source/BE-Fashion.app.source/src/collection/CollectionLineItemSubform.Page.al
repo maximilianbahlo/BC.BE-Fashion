@@ -1,3 +1,7 @@
+/// <summary>
+/// [collection]
+/// Modules: 
+/// </summary>
 page 5138729 "Collection Line Item Subform"
 {
     Caption = 'Prototypes';

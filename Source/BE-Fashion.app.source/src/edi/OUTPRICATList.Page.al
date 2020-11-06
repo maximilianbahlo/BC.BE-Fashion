@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079455 "OUT PRICAT List"
 {
     ApplicationArea = All;

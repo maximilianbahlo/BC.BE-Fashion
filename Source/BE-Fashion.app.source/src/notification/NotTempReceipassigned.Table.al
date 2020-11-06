@@ -1,3 +1,7 @@
+/// <summary>
+/// [notification]
+/// Modules: 
+/// </summary>
 table 5232611 "Not. Temp. Receip. assigned"
 {
     Caption = 'Notification Template Receip. assigned';

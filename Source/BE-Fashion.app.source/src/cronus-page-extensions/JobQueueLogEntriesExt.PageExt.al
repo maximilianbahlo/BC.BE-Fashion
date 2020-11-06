@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079248 "Job Queue Log Entries Ext" extends "Job Queue Log Entries"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 page 5232558 "Advice Lines Subform"
 {
     AutoSplitKey = true;

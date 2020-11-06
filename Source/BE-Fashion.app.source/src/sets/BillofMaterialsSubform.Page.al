@@ -1,3 +1,7 @@
+/// <summary>
+/// [sets]
+/// Modules: 
+/// </summary>
 page 5079367 "Bill of Materials Subform"
 {
     AutoSplitKey = true;

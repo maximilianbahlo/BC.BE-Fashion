@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079420 "Sales Cr.Memo Header Functions"
 {
     // beterna CLI 27.02.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD316 ausgelagert

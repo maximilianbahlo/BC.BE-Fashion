@@ -1,3 +1,7 @@
+/// <summary>
+/// [consignment]
+/// Modules: 
+/// </summary>
 page 5079390 "Consignment Invoice Entry"
 {
     ApplicationArea = All;

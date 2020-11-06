@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079446 "EDI Season Conversion"
 {
     Caption = 'EDI Season Conversion';

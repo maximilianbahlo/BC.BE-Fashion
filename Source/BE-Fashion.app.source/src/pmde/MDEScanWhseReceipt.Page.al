@@ -1,4 +1,8 @@
 /// <summary>
+/// [pmde]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [pmde]
 /// </summary>
@@ -15,26 +19,34 @@ page 5407674 "MDE Scan Whse. Receipt"
     {
         area(content)
         {
-            usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            usercontrol(FocusHandler; "BET FN FocusHandler")
             {
-
-                trigger ControlAddInReady()
-                begin
-                    InitXpansionMDE;
-                end;
-
-                trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-                begin
-                    //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
-                    if eventName = 'init' then
-                        exit;
-                    HandleXpansionMDE(nodeID, eventName, value);
-                end;
-
-                trigger CloseRequested()
-                begin
-                end;
+                ApplicationArea = All;
             }
+            usercontrol(SoundHandler; "BET FN SoundHandler")
+            {
+                ApplicationArea = All;
+            }
+            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            // {
+
+            //     trigger ControlAddInReady()
+            //     begin
+            //         InitXpansionMDE;
+            //     end;
+
+            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
+            //     begin
+            //         //bei Page öffnen wird auch das Event verwendet, und bei Init muss nix ausgeführt werden
+            //         if eventName = 'init' then
+            //             exit;
+            //         HandleXpansionMDE(nodeID, eventName, value);
+            //     end;
+
+            //     trigger CloseRequested()
+            //     begin
+            //     end;
+            // }
             field(Location; FirstLine_G)
             {
                 ApplicationArea = All;
@@ -137,7 +149,6 @@ page 5407674 "MDE Scan Whse. Receipt"
         ErrorOption_G: Option "Ungültiger Wert",Lagerort,"Fehler in CU",Wareneingang;
         ScannedValueIs_G: Option Fehler,WAH,Bin,EAN,Lagerort,Quantity,Paket,Wareneingang;
         XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox;
-        XpansionAudio_G: Option " ",Hint,Success,Error,ErrorScan;
         NodeID_G: Option GuidingButtonID,ResetButtonID,PutBoxID,ToggleSwitch,QuantityField;
         DeactivateScan_G: Boolean;
         ValueIsNotValidErr: Label 'The value %1 is no valid %2.';
@@ -162,9 +173,9 @@ page 5407674 "MDE Scan Whse. Receipt"
     var
         FashionSetup_LT: Record "Fashion Setup";
     begin
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + RecordWhseReceiptLbl + ',width:100%');
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'value:,title:' + ScanLocationLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitch), '', 'value:' + ActivateCancelLbl + ',active:false,disabled:false');
+        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + RecordWhseReceiptLbl + ',width:100%');
+        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'value:,title:' + ScanLocationLbl + ',icon:keyboard,theme:default,keypressevent:true,disabled:true,scanActive:true');
+        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitch), '', 'value:' + ActivateCancelLbl + ',active:false,disabled:false');
     end;
 
     local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
@@ -192,7 +203,7 @@ page 5407674 "MDE Scan Whse. Receipt"
             Format(NodeID_G::QuantityField):
                 NodeID_G := NodeID_G::QuantityField;
             else begin
-                    PlaySound(XpansionAudio_G::ErrorScan, NodeValueNotImplementedErr);
+                    PlaySound(Enum::"BET FN AudioType"::ErrorScan, NodeValueNotImplementedErr);
                     Error(NodeValueNotImplementedErr);
                 end;
         end;
@@ -220,31 +231,20 @@ page 5407674 "MDE Scan Whse. Receipt"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.Xpansion.UpdateElement(
-             Format(NodeID_G::PutBoxID),
-             'init',
-             'value:');
+        // CurrPage.Xpansion.UpdateElement(
+        //      Format(NodeID_G::PutBoxID),
+        //      'init',
+        //      'value:');
     end;
 
-    local procedure PlaySound(XpansionAudio_P: Option " ",Hint,Success,Error,ErrorScan; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET FN AudioType"; Message_P: Text)
     var
+        MDEGeneralMgt_LC: Codeunit "MDE General Mgt.";
         ScanValueIsNotValidErr: Label 'Invalid value scanned.';
         ChooseLocationErr: Label 'Select Location.';
-        MDEGeneralMgt_LC: Codeunit "MDE General Mgt.";
         ChooseWhseReceiptErr: Label 'Wareneingang muss angegeben werden.';
     begin
-        case XpansionAudio_P of
-            XpansionAudio_P::Error:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::Error));
-            XpansionAudio_P::ErrorScan:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::ErrorScan));
-            XpansionAudio_P::Hint:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::Hint));
-            XpansionAudio_P::Success:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_G::Success));
-            XpansionAudio_P::" ":
-                ;
-        end;
+        CurrPage.SoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         case ErrorOption_G of
@@ -268,16 +268,16 @@ page 5407674 "MDE Scan Whse. Receipt"
     begin
         if Activate_P then begin
             DeactivateScan_G := not Activate_P;
-            CurrPage.Xpansion.UpdateElement(
-              Format(NodeID_G::PutBoxID),
-              'keypressevent',
-              'false')
+            // CurrPage.Xpansion.UpdateElement(
+            //   Format(NodeID_G::PutBoxID),
+            //   'keypressevent',
+            //   'false')
         end else begin
             DeactivateScan_G := Activate_P;
-            CurrPage.Xpansion.UpdateElement(
-              Format(NodeID_G::PutBoxID),
-              'keypressevent',
-              'true');
+            // CurrPage.Xpansion.UpdateElement(
+            //   Format(NodeID_G::PutBoxID),
+            //   'keypressevent',
+            //   'true');
         end;
     end;
 
@@ -286,17 +286,17 @@ page 5407674 "MDE Scan Whse. Receipt"
         case true of
             WarehouseReceiptHeader_GT."No." = '':
                 begin
-                    CurrPage.Xpansion.UpdateElement(
-                      Format(NodeID_G::PutBoxID),
-                      'init',
-                      'title:Scanne/Erfasse Wareneingang');
+                    // CurrPage.Xpansion.UpdateElement(
+                    //   Format(NodeID_G::PutBoxID),
+                    //   'init',
+                    //   'title:Scanne/Erfasse Wareneingang');
                 end;
 
             else begin
-                    CurrPage.Xpansion.UpdateElement(
-                      Format(NodeID_G::PutBoxID),
-                      'init',
-                      'title:Scanne/Menge/Barcode');
+                    // CurrPage.Xpansion.UpdateElement(
+                    //   Format(NodeID_G::PutBoxID),
+                    //   'init',
+                    //   'title:Scanne/Menge/Barcode');
                 end;
         end;
     end;
@@ -364,18 +364,18 @@ page 5407674 "MDE Scan Whse. Receipt"
                         else begin
                                 if Value_P <> '' then begin
                                     ClearPutBox();
-                                    PlaySound(XpansionAudio_G::ErrorScan, StrSubstNo(ScanValueNotImplementedErr, Value_P));
+                                    PlaySound(Enum::"BET FN AudioType"::ErrorScan, StrSubstNo(ScanValueNotImplementedErr, Value_P));
                                 end;
                             end;
                     end;
                 end;
                 if HasError_P then begin
                     ClearPutBox();
-                    PlaySound(XpansionAudio_G::ErrorScan, StrSubstNo(ValueIsNotValidErr, Value_P, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption));
+                    PlaySound(Enum::"BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, Value_P, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption));
                 end;
             end;
         end else begin
-            PlaySound(XpansionAudio_G::Error, StrSubstNo(ValueIsNotValidErr, Value_P, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption));
+            PlaySound(Enum::"BET FN AudioType"::Error, StrSubstNo(ValueIsNotValidErr, Value_P, MDEWhseReceiptProcessMgt_GC.GetWhseReceiptCaption));
         end;
     end;
 
@@ -391,7 +391,7 @@ page 5407674 "MDE Scan Whse. Receipt"
         if not Evaluate(DecimalBuffer_L, Value_P) then
             Error(EnterADecimalErr);
         MDEProcess_GTT.Quantity := DecimalBuffer_L;
-        CurrPage.Xpansion.Focus(Format(NodeID_G::PutBoxID));
+        CurrPage.FocusHandler.Focus(Format(NodeID_G::PutBoxID));
     end;
 
     local procedure "##Scan Process###"()
@@ -444,7 +444,7 @@ page 5407674 "MDE Scan Whse. Receipt"
 
         end;
         if not MDEProcess_PTT."Is Cancel" then begin
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::ToggleSwitch), 'init', 'value:Storno Aktiviert/Storno Deaktiviert,active:false,disabled:false');
+            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::ToggleSwitch), 'init', 'value:Storno Aktiviert/Storno Deaktiviert,active:false,disabled:false');
         end;
     end;
 }

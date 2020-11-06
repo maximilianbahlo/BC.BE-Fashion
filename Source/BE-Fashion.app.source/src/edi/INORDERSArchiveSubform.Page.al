@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407785 "IN ORDERS Archive Subform"
 {
     // BEDAV BL 18.04.2016 : Layout

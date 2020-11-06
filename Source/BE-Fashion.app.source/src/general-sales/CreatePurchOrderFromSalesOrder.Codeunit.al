@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 codeunit 5079390 CreatePurchOrderFromSalesOrder
 {
     // beterna DAN 10.08.17 Verhindern mehrfache Erstellung

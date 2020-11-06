@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079445 "EDI Colour Conversion"
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 table 5232716 "Picking Proposal Aggregation"
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

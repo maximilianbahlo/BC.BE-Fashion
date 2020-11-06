@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407577 "Webshop Contact Line Archive"
 {
     Caption = 'Webshop Contact Line Archive';

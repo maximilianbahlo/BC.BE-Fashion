@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407612 "Param. Sales Analysis Item"
 {
     // BEDAV CLI 18.08.15 Felder 20, 21 hinzugefügt

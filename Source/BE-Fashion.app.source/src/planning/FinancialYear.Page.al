@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138648 "Financial Year"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138692 "Whse.Jnl.-Register+Print Fcts."
 {
     // beterna KWE 22.07.2019 - angelegt

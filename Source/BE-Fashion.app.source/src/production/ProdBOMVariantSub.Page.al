@@ -1,3 +1,7 @@
+/// <summary>
+/// [production]
+/// Modules: 
+/// </summary>
 page 5079429 "Prod. BOM Variant Sub."
 {
     // beterna MTH 25.07.18 KBS

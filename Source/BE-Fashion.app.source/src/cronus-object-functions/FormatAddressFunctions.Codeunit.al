@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079419 "Format Address Functions"
 {
     // beterna CLI 27.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD365 ausgelagert

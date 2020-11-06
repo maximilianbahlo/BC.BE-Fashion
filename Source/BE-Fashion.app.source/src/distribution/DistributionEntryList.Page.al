@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 page 5079435 "Distribution Entry List"
 {
     // BEDAV DAN #786 23.12.16 erstellt

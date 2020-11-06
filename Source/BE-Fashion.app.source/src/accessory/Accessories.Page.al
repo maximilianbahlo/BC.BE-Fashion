@@ -1,3 +1,7 @@
+/// <summary>
+/// [accessory]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 page 5138719 Accessories
 {

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138690 "Warehouse Receipt Functions"
 {
     // beterna KWE 25.07.2019 - angelegt

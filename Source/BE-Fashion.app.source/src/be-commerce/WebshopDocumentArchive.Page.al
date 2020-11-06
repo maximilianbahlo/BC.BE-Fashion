@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407587 "Webshop Document Archive"
 {
     // BE.Commerce

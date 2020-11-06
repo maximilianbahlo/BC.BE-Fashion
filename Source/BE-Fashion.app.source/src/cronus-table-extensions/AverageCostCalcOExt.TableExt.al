@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407843 "Average Cost Calc. O. Ext." extends "Average Cost Calc. Overview"
 {
     // Fashion FL 16.03.16 CostTracing Felder

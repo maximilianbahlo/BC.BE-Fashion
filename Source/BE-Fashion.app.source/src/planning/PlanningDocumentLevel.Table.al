@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138643 "Planning Document Level"
 {
     // 090529 : Datumsebene ja/nein muß immer für alle Ebenen gleich sein

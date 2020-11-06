@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079461 "OUT ORDERS"
 {
     // BEDAV BL 27.05.2016 : Aktion "Exportiere in Datei"

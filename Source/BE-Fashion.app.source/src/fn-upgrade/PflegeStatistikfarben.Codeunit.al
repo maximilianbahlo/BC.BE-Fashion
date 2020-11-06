@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-upgrade]
+/// Modules: 
+/// </summary>
 codeunit 5079212 "Pflege Statistikfarben"
 {
     // USC neues Farbdatenmodell

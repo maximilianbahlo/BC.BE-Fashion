@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 table 5079336 "Document Commission Line"
 {
     // BEDAV USC 04.07.13 neuer clustered Key

@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 report 5407618 "Daily Sales Comparison"
 {
     ApplicationArea = All;

@@ -1,0 +1,305 @@
+.booleancontrol-toggle-switch-container .edit-container .input-wrapper {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+}
+
+.input-wrapper {
+    display: inline;
+}
+
+.cursorinherit {
+    cursor: inherit;
+}
+
+.booleancontrol-toggle-switch-container .edit-container input[type=checkbox],
+.grid-selection-column .ms-nav-grid-rowselectioncheckbox {
+    position: absolute;
+    opacity: 0;
+    height: 0;
+    width: 0;
+}
+
+.thm-cont-g0-bgcolor {
+    background-color: transparent !important;
+}
+
+.booleancontrol-edit,
+.booleancontrol-read {
+    padding: 3px 0;
+    margin: 0;
+    color: #444;
+}
+
+.formhost-control .edit-container a,
+.formhost-control .edit-container button,
+.formhost-control .edit-container select,
+.formhost-control .edit-container>.input-wrapper>input,
+.formhost-control .edit-container>input,
+.formhost-control .edit-container>p,
+.formhost-control .edit-container>span,
+.ms-nav-band .edit-container a,
+.ms-nav-band .edit-container button,
+.ms-nav-band .edit-container select,
+.ms-nav-band .edit-container>.input-wrapper>input,
+.ms-nav-band .edit-container>input,
+.ms-nav-band .edit-container>p,
+.ms-nav-band .edit-container>span,
+.ms-nav-cardform>.ms-nav-edit-control-container .edit-container a,
+.ms-nav-cardform>.ms-nav-edit-control-container .edit-container button,
+.ms-nav-cardform>.ms-nav-edit-control-container .edit-container select,
+.ms-nav-cardform>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+.ms-nav-cardform>.ms-nav-edit-control-container .edit-container>input,
+.ms-nav-cardform>.ms-nav-edit-control-container .edit-container>span,
+.ms-nav-cardpartform>.ms-nav-edit-control-container .edit-container a,
+.ms-nav-cardpartform>.ms-nav-edit-control-container .edit-container button,
+.ms-nav-cardpartform>.ms-nav-edit-control-container .edit-container select,
+.ms-nav-cardpartform>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+.ms-nav-cardpartform>.ms-nav-edit-control-container .edit-container>input,
+.ms-nav-cardpartform>.ms-nav-edit-control-container .edit-container>span,
+.ms-nav-dialog a,
+.ms-nav-dialog button,
+.ms-nav-dialog input,
+.ms-nav-dialog p,
+.ms-nav-dialog select,
+.ms-nav-dialog span,
+.ms-nav-group .edit-container a,
+.ms-nav-group .edit-container button,
+.ms-nav-group .edit-container select,
+.ms-nav-group .edit-container>.input-wrapper>input,
+.ms-nav-group .edit-container>input,
+.ms-nav-group .edit-container>p,
+.ms-nav-group .edit-container>span,
+.ms-nav-listpartform>.ms-nav-edit-control-container .edit-container a,
+.ms-nav-listpartform>.ms-nav-edit-control-container .edit-container button,
+.ms-nav-listpartform>.ms-nav-edit-control-container .edit-container select,
+.ms-nav-listpartform>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+.ms-nav-listpartform>.ms-nav-edit-control-container .edit-container>input,
+.ms-nav-listpartform>.ms-nav-edit-control-container .edit-container>span,
+.ms-nav-worksheetform .ms-nav-content-bottom>.ms-nav-edit-control-container .edit-container a,
+.ms-nav-worksheetform .ms-nav-content-bottom>.ms-nav-edit-control-container .edit-container button,
+.ms-nav-worksheetform .ms-nav-content-bottom>.ms-nav-edit-control-container .edit-container select,
+.ms-nav-worksheetform .ms-nav-content-bottom>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+.ms-nav-worksheetform .ms-nav-content-bottom>.ms-nav-edit-control-container .edit-container>input,
+.ms-nav-worksheetform .ms-nav-content-bottom>.ms-nav-edit-control-container .edit-container>span,
+.ms-nav-worksheetform .ms-nav-content-top>.ms-nav-edit-control-container .edit-container a,
+.ms-nav-worksheetform .ms-nav-content-top>.ms-nav-edit-control-container .edit-container button,
+.ms-nav-worksheetform .ms-nav-content-top>.ms-nav-edit-control-container .edit-container select,
+.ms-nav-worksheetform .ms-nav-content-top>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+.ms-nav-worksheetform .ms-nav-content-top>.ms-nav-edit-control-container .edit-container>input,
+.ms-nav-worksheetform .ms-nav-content-top>.ms-nav-edit-control-container .edit-container>span,
+.ms-nav-worksheetform>.ms-nav-edit-control-container .edit-container a,
+.ms-nav-worksheetform>.ms-nav-edit-control-container .edit-container button,
+.ms-nav-worksheetform>.ms-nav-edit-control-container .edit-container select,
+.ms-nav-worksheetform>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+.ms-nav-worksheetform>.ms-nav-edit-control-container .edit-container>input,
+.ms-nav-worksheetform>.ms-nav-edit-control-container .edit-container>span {
+    min-height: 28px;
+}
+
+@media only screen and (min-width: 30.0625em) {
+    .formhost-control .edit-container button,
+    .formhost-control .edit-container select,
+    .formhost-control .edit-container>.input-wrapper>input,
+    .formhost-control .edit-container>input,
+    .formhost-control .edit-container>p,
+    .ms-nav-band .edit-container button,
+    .ms-nav-band .edit-container select,
+    .ms-nav-band .edit-container>.input-wrapper>input,
+    .ms-nav-band .edit-container>input,
+    .ms-nav-band .edit-container>p,
+    .ms-nav-cardform>.ms-nav-edit-control-container .edit-container button,
+    .ms-nav-cardform>.ms-nav-edit-control-container .edit-container select,
+    .ms-nav-cardform>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+    .ms-nav-cardform>.ms-nav-edit-control-container .edit-container>input,
+    .ms-nav-cardpartform>.ms-nav-edit-control-container .edit-container button,
+    .ms-nav-cardpartform>.ms-nav-edit-control-container .edit-container select,
+    .ms-nav-cardpartform>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+    .ms-nav-cardpartform>.ms-nav-edit-control-container .edit-container>input,
+    .ms-nav-dialog button,
+    .ms-nav-dialog input,
+    .ms-nav-dialog p,
+    .ms-nav-dialog select,
+    .ms-nav-group .edit-container button,
+    .ms-nav-group .edit-container select,
+    .ms-nav-group .edit-container>.input-wrapper>input,
+    .ms-nav-group .edit-container>input,
+    .ms-nav-group .edit-container>p,
+    .ms-nav-listpartform>.ms-nav-edit-control-container .edit-container button,
+    .ms-nav-listpartform>.ms-nav-edit-control-container .edit-container select,
+    .ms-nav-listpartform>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+    .ms-nav-listpartform>.ms-nav-edit-control-container .edit-container>input,
+    .ms-nav-worksheetform .ms-nav-content-bottom>.ms-nav-edit-control-container .edit-container button,
+    .ms-nav-worksheetform .ms-nav-content-bottom>.ms-nav-edit-control-container .edit-container select,
+    .ms-nav-worksheetform .ms-nav-content-bottom>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+    .ms-nav-worksheetform .ms-nav-content-bottom>.ms-nav-edit-control-container .edit-container>input,
+    .ms-nav-worksheetform .ms-nav-content-top>.ms-nav-edit-control-container .edit-container button,
+    .ms-nav-worksheetform .ms-nav-content-top>.ms-nav-edit-control-container .edit-container select,
+    .ms-nav-worksheetform .ms-nav-content-top>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+    .ms-nav-worksheetform .ms-nav-content-top>.ms-nav-edit-control-container .edit-container>input,
+    .ms-nav-worksheetform>.ms-nav-edit-control-container .edit-container button,
+    .ms-nav-worksheetform>.ms-nav-edit-control-container .edit-container select,
+    .ms-nav-worksheetform>.ms-nav-edit-control-container .edit-container>.input-wrapper>input,
+    .ms-nav-worksheetform>.ms-nav-edit-control-container .edit-container>input {
+        min-height: 28px;
+    }
+}
+
+
+/* ToggleSwitch disabled */
+
+.booleancontrol-toggle-switch-container .edit-container .booleancontrol-toggle-switch.disabled {
+    cursor: auto;
+}
+
+.thm-cont-g4-bgcolor-3--states_disabled__toggle-off.disabled.toggle-off {
+    background-color: rgb(255, 255, 255) !important;
+}
+
+.booleancontrol-toggle-switch-container .edit-container .booleancontrol-toggle-switch {
+    display: block;
+    box-sizing: border-box;
+    width: 44px;
+    height: 20px;
+    border-radius: 10px;
+    margin: 0;
+    padding: 0;
+    z-index: 0;
+    position: relative;
+    border: 0;
+    cursor: pointer;
+    transition-property: background;
+    transition-duration: 300ms;
+}
+
+.thm-cont-g4-bgcolor-3--states_disabled__toggle-off--pseudo_before.disabled.toggle-off::before {
+    background-color: rgb(255, 255, 255) !important;
+}
+
+.thm-cont-g4-bdrcolor-2--states_disabled__toggle-off--pseudo_before.disabled.toggle-off::before {
+    border-color: rgb(167, 173, 182) !important;
+}
+
+.booleancontrol-toggle-switch-container .edit-container .booleancontrol-toggle-switch:before {
+    content: ' ';
+    box-sizing: border-box;
+    width: 42px;
+    height: 18px;
+    border-radius: 9px;
+    z-index: 1;
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    border-style: solid;
+    border-width: 1px;
+    transition: background-color 300ms;
+}
+
+.thm-cont-g4-bgcolor-2--states_disabled__toggle-off--pseudo_after.disabled.toggle-off::after {
+    background-color: rgb(167, 173, 182) !important;
+}
+
+.booleancontrol-toggle-switch-container .edit-container .booleancontrol-toggle-switch:after {
+    content: ' ';
+    height: 11px;
+    width: 11px;
+    border-radius: 5.5px;
+    z-index: 2;
+    position: absolute;
+    top: 4.5px;
+    left: 4.5px;
+    transition-property: left;
+    transition-duration: 300ms;
+}
+
+.thm-cont-g4-bgcolor-3--hover--states_disabled__toggle-off.disabled.toggle-off:hover {
+    background-color: rgb(255, 255, 255) !important;
+}
+
+.booleancontrol-toggle-switch-container .edit-container .booleancontrol-toggle-switch.disabled {
+    cursor: auto;
+}
+
+.thm-cont-g4-outlinecolor-2--focus:focus:focus:focus {
+    outline-color: rgb(167, 173, 182) !important;
+}
+
+.thm-cont-g4-bgcolor-3--states_disabled__toggle-off--pseudo_before.disabled.toggle-off::before {
+    background-color: rgb(255, 255, 255) !important;
+}
+
+.thm-cont-g4-bdrcolor-2--states_disabled__toggle-off--pseudo_before.disabled.toggle-off::before {
+    border-color: rgb(167, 173, 182) !important;
+}
+
+.booleancontrol-toggle-switch-container .edit-container .booleancontrol-toggle-switch:before {
+    content: ' ';
+    box-sizing: border-box;
+    width: 42px;
+    height: 18px;
+    border-radius: 9px;
+    z-index: 1;
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    border-style: solid;
+    border-width: 1px;
+    transition: background-color 300ms;
+}
+
+.thm-cont-g4-bgcolor-3--states_toggle-off--pseudo_before.toggle-off::before {
+    background-color: rgb(255, 255, 255) !important;
+}
+
+.thm-cont-g4-bgcolor-2--states_disabled--pseudo_before.disabled::before {
+    background-color: rgb(167, 173, 182) !important;
+}
+
+.thm-cont-g4-bgcolor-3--states_disabled--pseudo_before.disabled::before {
+    background-color: rgb(255, 255, 255) !important;
+}
+
+.thm-cont-g4-bdrcolor-4--states_toggle-off--pseudo_before.toggle-off::before {
+    border-color: rgb(80, 92, 109) !important;
+}
+
+.thm-cont-g4-bdrcolor-3--states_disabled--pseudo_before.disabled::before {
+    border-color: rgb(255, 255, 255) !important;
+}
+
+.thm-cont-g4-bgcolor-1--pseudo_before::before {
+    background-color: rgb(0, 131, 143) !important;
+}
+
+.thm-cont-g4-bdrcolor-3--pseudo_before::before {
+    border-color: rgb(255, 255, 255) !important;
+}
+
+.thm-cont-g4-bgcolor-2--states_disabled__toggle-off--pseudo_after.disabled.toggle-off::after {
+    background-color: rgb(167, 173, 182) !important;
+}
+
+.booleancontrol-toggle-switch-container .edit-container .booleancontrol-toggle-switch:after {
+    content: ' ';
+    height: 11px;
+    width: 11px;
+    border-radius: 5.5px;
+    z-index: 2;
+    position: absolute;
+    top: 4.5px;
+    left: 4.5px;
+    transition-property: left;
+    transition-duration: 300ms;
+}
+
+.thm-cont-g4-bgcolor-4--states_toggle-off--pseudo_after.toggle-off::after {
+    background-color: rgb(80, 92, 109) !important;
+}
+
+.thm-cont-g4-bgcolor-3--states_disabled--pseudo_after.disabled::after {
+    background-color: rgb(255, 255, 255) !important;
+}
+
+.thm-cont-g4-bgcolor-3--pseudo_after::after {
+    background-color: rgb(255, 255, 255) !important;
+}

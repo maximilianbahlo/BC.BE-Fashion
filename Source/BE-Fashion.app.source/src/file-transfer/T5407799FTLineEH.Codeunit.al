@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5407722 T_5407799_FTLine_EH
 {
     // beterna StK 13.10.17 - Erstellt

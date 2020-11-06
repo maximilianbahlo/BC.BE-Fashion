@@ -1,3 +1,7 @@
+/// <summary>
+/// [scenario]
+/// Modules: 
+/// </summary>
 codeunit 5138641 "Scenario Mgt."
 {
     // 090624 : Monatswerte des aktuellen Monats werden nur anteilig ermittelt (Bsp.: bei 10.000 Euro Gesamtumsatz

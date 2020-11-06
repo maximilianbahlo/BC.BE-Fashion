@@ -1,3 +1,7 @@
+/// <summary>
+/// [ingredient]
+/// Modules: 
+/// </summary>
 page 5138716 "Ingredient Content"
 {
     ApplicationArea = All;

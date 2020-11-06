@@ -1,4 +1,8 @@
 /// <summary>
+/// [intercompany]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// Codeunit contains functions that are called from: - codeunit 80 "Sales-Post" 
 ///                                                   - codeunit 81 "Sales-Post (Yes/No)".
 /// Module: [intercompany]

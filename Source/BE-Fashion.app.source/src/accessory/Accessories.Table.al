@@ -1,3 +1,7 @@
+/// <summary>
+/// [accessory]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 table 5138701 Accessories
 {

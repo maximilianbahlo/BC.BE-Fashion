@@ -1,3 +1,7 @@
+/// <summary>
+/// [program]
+/// Modules: 
+/// </summary>
 page 5079229 "Programs Assigned"
 {
     ApplicationArea = All;

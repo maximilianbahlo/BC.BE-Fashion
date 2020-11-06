@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079464 "IN PRICAT Mgt."
 {
     // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("IF GUIALLOWED THEN" gelöscht)  (Ticket 758)
@@ -1627,7 +1631,7 @@ codeunit 5079464 "IN PRICAT Mgt."
     end;
 
     [Scope('OnPrem')]
-    procedure CreateSalesPriceForNewVariant(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; CurrencyCode_P: Code[10]; SalesType_P: Integer; SalesCode_P: Code[10]; StartingDate_P: Date; GrSalesPrice_P: Decimal; SuggestedRetailPrice_P: Decimal)
+    procedure CreateSalesPriceForNewVariant(ItemNo_P: Code[20]; VariantCode_P: Code[10]; UOM_P: Code[10]; CurrencyCode_P: Code[10]; SalesType_P: Enum "Sales Price Type"; SalesCode_P: Code[10]; StartingDate_P: Date; GrSalesPrice_P: Decimal; SuggestedRetailPrice_P: Decimal)
     var
         SalesPrice_LT: Record "Sales Price";
     begin

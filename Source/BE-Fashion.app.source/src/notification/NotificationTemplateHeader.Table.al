@@ -1,3 +1,7 @@
+/// <summary>
+/// [notification]
+/// Modules: 
+/// </summary>
 table 5232610 "Notification Template Header"
 {
     // BEDAV SF 11.09.15 Betreff spezifizieren

@@ -1,3 +1,7 @@
+/// <summary>
+/// [transfer-order-statistic]
+/// Modules: 
+/// </summary>
 page 5407540 "Transfer Order Statistic"
 {
     // BEDAV OL FL 10.11.14 Objekt NEU

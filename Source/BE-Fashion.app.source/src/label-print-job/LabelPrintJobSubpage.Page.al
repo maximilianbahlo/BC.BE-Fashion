@@ -1,3 +1,7 @@
+/// <summary>
+/// [label-print-job]
+/// Modules: 
+/// </summary>
 page 5079322 "Label Print Job Subpage"
 {
     AutoSplitKey = true;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079450 "Whse. Document Print Functions"
 {
     // beterna CLI 10.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD5776 ausgelagert

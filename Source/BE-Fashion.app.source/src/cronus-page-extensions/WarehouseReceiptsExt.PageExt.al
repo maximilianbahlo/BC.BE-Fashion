@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079234 "Warehouse Receipts Ext" extends "Warehouse Receipts"
 {
     layout

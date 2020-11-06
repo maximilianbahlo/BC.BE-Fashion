@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 table 5079399 "NOS Correction Factor"
 {
     // Fashion NOS

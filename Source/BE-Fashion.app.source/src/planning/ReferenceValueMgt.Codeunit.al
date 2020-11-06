@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 codeunit 5138637 "Reference Value Mgt."
 {
     // 090612 : Hochrechnung der Anfangsbestände, wenn Plansaison noch nicht angefangen hat

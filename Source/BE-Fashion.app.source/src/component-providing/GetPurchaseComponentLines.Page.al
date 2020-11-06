@@ -1,3 +1,7 @@
+/// <summary>
+/// [component-providing]
+/// Modules: 
+/// </summary>
 page 5407832 "Get Purchase Component Lines"
 {
     // beterna MTH 25.07.18 KBS

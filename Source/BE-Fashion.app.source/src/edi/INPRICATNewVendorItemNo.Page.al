@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079456 "IN PRICAT New Vendor Item No."
 {
     ApplicationArea = All;

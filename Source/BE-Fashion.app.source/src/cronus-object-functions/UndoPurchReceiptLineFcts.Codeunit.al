@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138681 "Undo Purch. Receipt Line Fcts."
 {
     // beterna SKe 12.07.2019 - erstellt.

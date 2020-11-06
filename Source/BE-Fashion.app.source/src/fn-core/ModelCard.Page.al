@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5138671 "Model Card"
 {
     // Fashion TB (Textbausteine)
@@ -941,7 +945,7 @@ page 5138671 "Model Card"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForMasterData(3, '', "No.", '', '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
                         end;
                     }
                     action("Application Worksheet")
@@ -1316,14 +1320,15 @@ page 5138671 "Model Card"
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", "Variant Code", "Location Code", "Starting Date");
                     }
-                    action("Cross Re&ferences")
+                    action("Item Re&ferences")
                     {
-                        ApplicationArea = All;
-                        Caption = 'Cross Re&ferences';
-                        Tooltip = 'Cross References';
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Item Re&ferences';
+                        Visible = ItemReferenceVisible;
                         Image = Change;
-                        RunObject = Page "Item Cross Reference Entries";
+                        RunObject = Page "Item Reference Entries";
                         RunPageLink = "Item No." = FIELD("No.");
+                        ToolTip = 'Set up a customer''s or vendor''s own identification of the item. Item references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                     }
                     action("Substituti&ons")
                     {
@@ -1961,40 +1966,40 @@ page 5138671 "Model Card"
 
     var
         CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
-        ItemCostMgt_GC: Codeunit ItemCostManagement;
         ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
-        AverageCostACY_G: Decimal;
-        AverageCostLCY_G: Decimal;
+        ItemCostMgt_GC: Codeunit ItemCostManagement;
         [InDataSet]
-        TimeBucketEnable: Boolean;
+        AdmScaleDesignNewVisible_G: Boolean;
         [InDataSet]
-        SafetyLeadTimeEnable: Boolean;
+        AdmScaleDesignVisible_G: Boolean;
         [InDataSet]
-        SafetyStockQtyEnable: Boolean;
+        AdmScaleMonitoringNewVisible_G: Boolean;
         [InDataSet]
-        ReorderPointEnable: Boolean;
+        AdmScaleMonitoringVisible_G: Boolean;
         [InDataSet]
-        ReorderQtyEnable: Boolean;
+        BOMNewVisible_G: Boolean;
         [InDataSet]
-        MaximumInventoryEnable: Boolean;
+        BOMVisible_G: Boolean;
         [InDataSet]
-        MinimumOrderQtyEnable: Boolean;
+        CalcNewVisible_G: Boolean;
         [InDataSet]
-        MaximumOrderQtyEnable: Boolean;
+        CalcVisible_G: Boolean;
         [InDataSet]
-        OrderMultipleEnable: Boolean;
+        ColourMatrixNewVisible_G: Boolean;
         [InDataSet]
-        IncludeInventoryEnable: Boolean;
+        ColourMatrixVisible_G: Boolean;
         [InDataSet]
-        ReschedulingPeriodEnable: Boolean;
+        ColourPosNewVisible_G: Boolean;
         [InDataSet]
-        LotAccumulationPeriodEnable: Boolean;
+        ColourPosVisible_G: Boolean;
         [InDataSet]
         DampenerPeriodEnable: Boolean;
         [InDataSet]
         DampenerQtyEnable: Boolean;
         [InDataSet]
-        OverflowLevelEnable: Boolean;
+        ExtDocsNewVisible_G: Boolean;
+        [InDataSet]
+        ExtDocsVisible_G: Boolean;
         [InDataSet]
         FDim1Editable: Boolean;
         [InDataSet]
@@ -2016,9 +2021,25 @@ page 5138671 "Model Card"
         [InDataSet]
         FDim10Editable: Boolean;
         [InDataSet]
-        ExtDocsNewVisible_G: Boolean;
+        IncludeInventoryEnable: Boolean;
         [InDataSet]
-        ExtDocsVisible_G: Boolean;
+        ItemReferenceVisible: Boolean;
+        [InDataSet]
+        LotAccumulationPeriodEnable: Boolean;
+        [InDataSet]
+        MaterialNewVisible_G: Boolean;
+        [InDataSet]
+        MaterialVisible_G: Boolean;
+        [InDataSet]
+        MaximumInventoryEnable: Boolean;
+        [InDataSet]
+        MaximumOrderQtyEnable: Boolean;
+        [InDataSet]
+        MinimumOrderQtyEnable: Boolean;
+        [InDataSet]
+        OrderMultipleEnable: Boolean;
+        [InDataSet]
+        OverflowLevelEnable: Boolean;
         [InDataSet]
         ProcessChainNewVisible_G: Boolean;
         [InDataSet]
@@ -2028,38 +2049,31 @@ page 5138671 "Model Card"
         [InDataSet]
         PropertiesVisible_G: Boolean;
         [InDataSet]
-        MaterialNewVisible_G: Boolean;
+        ReorderPointEnable: Boolean;
         [InDataSet]
-        MaterialVisible_G: Boolean;
+        ReorderQtyEnable: Boolean;
         [InDataSet]
-        ColourPosNewVisible_G: Boolean;
-        [InDataSet]
-        ColourPosVisible_G: Boolean;
-        [InDataSet]
-        ColourMatrixNewVisible_G: Boolean;
-        [InDataSet]
-        ColourMatrixVisible_G: Boolean;
-        [InDataSet]
-        AdmScaleDesignNewVisible_G: Boolean;
-        [InDataSet]
-        AdmScaleDesignVisible_G: Boolean;
-        [InDataSet]
-        AdmScaleMonitoringNewVisible_G: Boolean;
-        [InDataSet]
-        AdmScaleMonitoringVisible_G: Boolean;
-        [InDataSet]
-        CalcNewVisible_G: Boolean;
-        [InDataSet]
-        CalcVisible_G: Boolean;
+        ReschedulingPeriodEnable: Boolean;
         [InDataSet]
         RoutingNewVisible_G: Boolean;
         [InDataSet]
         RoutingVisible_G: Boolean;
         [InDataSet]
-        BOMNewVisible_G: Boolean;
+        SafetyLeadTimeEnable: Boolean;
         [InDataSet]
-        BOMVisible_G: Boolean;
+        SafetyStockQtyEnable: Boolean;
+        [InDataSet]
+        TimeBucketEnable: Boolean;
+        AverageCostACY_G: Decimal;
+        AverageCostLCY_G: Decimal;
         DimCaption_G: array[10] of Text[30];
+
+    trigger OnOpenPage()
+    var
+        ItemReferenceMgt: Codeunit "Item Reference Management";
+    begin
+        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+    end;
 
     [Scope('OnPrem')]
     procedure EnablePlanningControls()

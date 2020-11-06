@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407875 "Posted Whse. Rec. Hd. Ext" extends "Posted Whse. Receipt Header"
 {
     // Fashion EDI,IC

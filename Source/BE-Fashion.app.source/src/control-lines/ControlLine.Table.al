@@ -1,3 +1,7 @@
+/// <summary>
+/// [control-lines]
+/// Modules: 
+/// </summary>
 table 5232609 "Control Line"
 {
     // #347 BEDAV FL 01.12.16 - Objekt NEU

@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 codeunit 5407719 "Retail Action Mgt."
 {
     // beterna FD 05.09.18  Objekt angelegt - übernommen aus JF

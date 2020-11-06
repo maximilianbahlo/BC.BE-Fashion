@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix]
+/// Modules: 
+/// </summary>
 page 5079316 "Inventory Matrix"
 {
     // BEDAV SF 22.04.15 Anp. in LookUps, damit Validierung ausgelöst wird

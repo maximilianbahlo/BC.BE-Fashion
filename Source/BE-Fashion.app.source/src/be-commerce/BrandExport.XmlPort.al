@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407549 "Brand Export"
 {
     // Fashion BE.Commerce

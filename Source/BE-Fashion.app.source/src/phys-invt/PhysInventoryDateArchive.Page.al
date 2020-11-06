@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 page 5407532 "Phys. Inventory Date Archive"
 {
     ApplicationArea = All;

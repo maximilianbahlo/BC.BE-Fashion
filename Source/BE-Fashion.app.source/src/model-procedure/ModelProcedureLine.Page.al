@@ -1,3 +1,7 @@
+/// <summary>
+/// [model-procedure]
+/// Modules: 
+/// </summary>
 page 5138686 "Model Procedure Line"
 {
     ApplicationArea = All;

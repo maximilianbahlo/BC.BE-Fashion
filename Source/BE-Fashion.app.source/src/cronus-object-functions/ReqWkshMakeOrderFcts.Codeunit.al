@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138686 "Req. Wksh.-Make Order Fcts."
 {
     // beterna KWE 15.07.2019 - angelegt

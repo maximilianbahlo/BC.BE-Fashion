@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079425 "OUT SLSRPT Subform"
 {
     Caption = 'Lines';

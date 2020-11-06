@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138711 "Currency Functions"
 {
     // beterna KWE 26.07.2019 - angelegt

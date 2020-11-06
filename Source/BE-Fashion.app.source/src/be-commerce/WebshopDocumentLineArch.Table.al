@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407563 "Webshop Document Line Arch."
 {
     // BE.Commerce

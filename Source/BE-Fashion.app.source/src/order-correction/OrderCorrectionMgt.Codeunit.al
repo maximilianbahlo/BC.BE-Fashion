@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-correction]
+/// Modules: 
+/// </summary>
 codeunit 5079261 "Order Correction Mgt."
 {
     // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen

@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-line-matrix]
+/// Modules: 
+/// </summary>
 page 5079373 "Purch. Line Matrix"
 {
     // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell

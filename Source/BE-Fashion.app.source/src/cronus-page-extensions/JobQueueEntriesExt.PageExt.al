@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079246 "Job Queue Entries Ext" extends "Job Queue Entries"
 {
     actions

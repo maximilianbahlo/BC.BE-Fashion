@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407609 "Webshop Contact Lines Sub"
 {
     Caption = 'Webshop Contact Lines Sub';

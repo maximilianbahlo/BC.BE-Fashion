@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138673 "ICInboxOutboxMgt Functions"
 {
     // beterna SKe 27.06.2019 - erstellt.

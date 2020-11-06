@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-dimensions]
+/// Modules: 
+/// </summary>
 table 5079366 "Fashion Dimension 10"
 {
     Caption = 'Fashion Dimension 10';

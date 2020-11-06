@@ -1,3 +1,7 @@
+/// <summary>
+/// [sanction]
+/// Modules: 
+/// </summary>
 page 5407670 "Sanction Task"
 {
     ApplicationArea = All;

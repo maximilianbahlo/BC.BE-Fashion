@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-order-statistic]
+/// Modules: 
+/// </summary>
 table 5079410 "Purchase Order Statistic"
 {
     // BEDAV USC 13.05.14 Colour Text => Colour Description

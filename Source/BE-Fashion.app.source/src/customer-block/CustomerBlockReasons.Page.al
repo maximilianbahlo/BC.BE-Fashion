@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-block]
+/// Modules: 
+/// </summary>
 page 5407776 "Customer Block Reasons"
 {
     ApplicationArea = All;

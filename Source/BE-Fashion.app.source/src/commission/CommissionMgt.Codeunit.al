@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 codeunit 5079326 "Commission Mgt."
 {
     // Fashion PROV Provisionsabrechnung

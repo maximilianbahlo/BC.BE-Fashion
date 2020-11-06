@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix]
+/// Modules: 
+/// </summary>
 report 5079316 "Print Inventory Inform. Matrix"
 {
     ApplicationArea = All;

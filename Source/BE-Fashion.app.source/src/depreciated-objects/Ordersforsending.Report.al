@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 report 5079454 "Orders for sending"
 {
     ApplicationArea = All;

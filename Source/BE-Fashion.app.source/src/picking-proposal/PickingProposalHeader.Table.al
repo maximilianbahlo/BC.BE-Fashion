@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 table 5232714 "Picking Proposal Header"
 {
     // beterna MTH 26.09.18 Felder 15..16

@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 codeunit 5138633 "Planning Document Mgt."
 {
     // 070810 : ungültige Ebenenkonstellation + Indexkombinationen verhindern (z.B.: WG -> Abt)

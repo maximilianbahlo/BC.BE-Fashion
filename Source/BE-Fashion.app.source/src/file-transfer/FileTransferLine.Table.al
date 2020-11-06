@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 table 5407799 "File Transfer Line"
 {
     // beterna StK 13.10.17 - Erstellt

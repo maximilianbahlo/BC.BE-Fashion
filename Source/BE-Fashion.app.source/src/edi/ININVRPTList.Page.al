@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079474 "IN INVRPT List"
 {
     // beterna BL 30.07.2018 : Layout

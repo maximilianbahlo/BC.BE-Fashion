@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079479 "OUT INVOIC Header"
 {
     // BEDAV BL 25.04.2016 : Source Subtype eingefügt

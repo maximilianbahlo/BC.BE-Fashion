@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix-restacking]
+/// Modules: 
+/// </summary>
 report 5407803 "Print Reg. Inv. Rest. Line"
 {
     // beterna CLI 03.11.17 Objekt aus Schortmann-DB übernommen und angepasst

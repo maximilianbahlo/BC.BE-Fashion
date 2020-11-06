@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 table 5079253 "Price Management Detail Line"
 {
     // BEDAV CZ Mai 2013 komplett überarbeitet

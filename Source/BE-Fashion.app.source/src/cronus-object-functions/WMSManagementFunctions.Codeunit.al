@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079433 "WMS Management Functions"
 {
     // beterna CLI 21.03.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7302 ausgelagert

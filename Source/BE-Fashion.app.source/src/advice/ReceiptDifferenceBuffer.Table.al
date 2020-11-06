@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 table 5407691 "Receipt Difference Buffer"
 {
     // beterna PhK 15.03.18 #1054 Summe unterleifert Pos Adjustment --> NEg Adjustment

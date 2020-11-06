@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407859 "Item Category Ext" extends "Item Category"
 {
     // Fashion Keys:  Division

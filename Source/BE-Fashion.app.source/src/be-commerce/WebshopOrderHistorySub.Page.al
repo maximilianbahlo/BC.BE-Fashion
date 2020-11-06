@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407594 "Webshop Order History Sub"
 {
     Caption = 'Webshop Order History Sub';

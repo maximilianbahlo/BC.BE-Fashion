@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407576 "Webshop Vendor Colours"
 {
     // BE.Commerce

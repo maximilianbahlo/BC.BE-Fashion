@@ -1,3 +1,7 @@
+/// <summary>
+/// [redistribution]
+/// Modules: 
+/// </summary>
 page 5079272 "Redistribution Item"
 {
     AutoSplitKey = true;

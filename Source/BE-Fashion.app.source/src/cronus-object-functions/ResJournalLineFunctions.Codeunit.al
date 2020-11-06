@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079408 "Res. Journal Line Functions"
 {
     // beterna USC 02.02.2018 - Objekt angelegt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [analysis-view]
+/// Modules: 
+/// </summary>
 codeunit 5079250 "Item Update Analysis View"
 {
     Permissions = TableData "Fashion Analysis View" = rm,

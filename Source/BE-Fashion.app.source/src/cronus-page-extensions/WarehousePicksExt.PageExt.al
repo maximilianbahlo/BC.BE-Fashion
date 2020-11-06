@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079256 "Warehouse Picks FN" extends "Warehouse Picks"
 {
     layout

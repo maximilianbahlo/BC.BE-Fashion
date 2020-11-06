@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 table 5079267 "Customer Group"
 {
     Caption = 'Customer Group';

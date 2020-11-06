@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-distribution-purchase]
+/// Modules: 
+/// </summary>
 page 5079311 "Item Distribution Lines"
 {
     // BEDAV USC 01.07.14 Variablen und Quellcode optimiert

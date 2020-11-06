@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-document]
+/// Modules: 
+/// </summary>
 page 5407856 "Freight Document Archive"
 {
     // Cancel_G = ist vorgesehen, aber nicht umgesetzt

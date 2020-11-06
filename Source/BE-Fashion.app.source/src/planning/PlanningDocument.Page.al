@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138640 "Planning Document"
 {
     // BEDAV ASH 141104 : Funktion zum Aktualisieren der Beschreibungsfelder im Beleg

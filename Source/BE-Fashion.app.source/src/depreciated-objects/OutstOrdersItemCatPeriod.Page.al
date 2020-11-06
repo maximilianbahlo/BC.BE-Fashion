@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 page 5079413 "Outst. Orders Item Cat. Period"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [notification]
+/// Modules: 
+/// </summary>
 page 5407545 "Not. Temp. Receip. assigned"
 {
     AutoSplitKey = true;

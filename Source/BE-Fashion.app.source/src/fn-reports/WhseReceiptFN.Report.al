@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079232 "Whse. - Receipt FN"
 {
     // FN      TB  16.07.14 Bericht 7316 kopiert und angepasst

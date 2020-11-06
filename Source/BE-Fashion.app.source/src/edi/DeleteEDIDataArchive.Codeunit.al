@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079471 "Delete EDI Data Archive"
 {
     // BEDAV FL 09.02.17 - Objekt NEU

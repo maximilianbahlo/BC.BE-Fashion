@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407878 "Purchase Order List Ext" extends "Purchase Order List"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232579 "Purch. Cr. Memo Line Ext" extends "Purch. Cr. Memo Line"
 {
     // Fashion Key:

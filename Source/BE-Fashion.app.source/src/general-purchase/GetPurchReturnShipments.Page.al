@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-purchase]
+/// Modules: 
+/// </summary>
 page 5407530 "Get Purch. Return Shipments"
 {
     // Fashion BEDAV USC 28.01.2015 aus Olymp übernommen

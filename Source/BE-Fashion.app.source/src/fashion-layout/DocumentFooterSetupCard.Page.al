@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-layout]
+/// Modules: 
+/// </summary>
 page 5407827 "Document Footer Setup Card"
 {
     ApplicationArea = All;

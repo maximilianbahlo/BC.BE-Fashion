@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232544 "Customer Price Group Functions"
 {
     // beterna KWE 07.08.2019 - angelegt

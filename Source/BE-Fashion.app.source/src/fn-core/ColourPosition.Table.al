@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5138671 "Colour Position"
 {
     Caption = 'Colour Position';

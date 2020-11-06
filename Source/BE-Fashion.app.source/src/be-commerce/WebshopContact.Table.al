@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407568 "Webshop Contact"
 {
     // BE.Commerce

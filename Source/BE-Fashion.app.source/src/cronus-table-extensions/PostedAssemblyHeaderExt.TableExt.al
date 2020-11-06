@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407873 "Posted Assembly Header Ext" extends "Posted Assembly Header"
 {
     // BEDAV SF 20.03.15 new fields 5079200..5079205

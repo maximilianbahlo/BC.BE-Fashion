@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079368 "Location Sales per Day Hour"
 {
     ApplicationArea = All;

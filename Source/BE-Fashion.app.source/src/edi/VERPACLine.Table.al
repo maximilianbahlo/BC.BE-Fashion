@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079492 "VERPAC Line"
 {
     Caption = 'VERPAC Line';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407560 "Webshop Document Header"
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cues]
+/// Modules: 
+/// </summary>
 table 5079491 "EDI Cue"
 {
     // beterna USC 07.03.18 - Feld 5407700 EDI Export Cont. To Export Filter ergänzt um Has Error = No

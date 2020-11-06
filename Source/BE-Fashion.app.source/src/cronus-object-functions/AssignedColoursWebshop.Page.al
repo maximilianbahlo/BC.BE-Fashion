@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 page 5407578 "Assigned Colours Webshop"
 {
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell

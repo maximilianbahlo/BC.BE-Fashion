@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407608 "Webshop Contact"
 {
     ApplicationArea = All;

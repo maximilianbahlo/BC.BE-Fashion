@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079456 "OUT PRICAT Mgt."
 {
     // BEDAV BL 24.03.2016 : Steuerung "empf. VK-Preis Pflicht" bei Feld Prüfung
@@ -719,8 +723,8 @@ codeunit 5079456 "OUT PRICAT Mgt."
         OUTPRICATLine_LT.EAN := EAN_LT.Code;
         OUTPRICATLine_LT."Vendor Item No." := SalesLine_PT."No.";
 
-        OUTPRICATLine_LT."Customer Item No." := EDIMgt_LC.GetItemCrossRefNo(SalesLine_PT."No.", SalesLine_PT."Variant Code",
-                                                                  SalesLine_PT."Unit of Measure Code", SalesLine_PT."Sell-to Customer No.");
+        OUTPRICATLine_LT."Customer Item No." := StrSubstNo(EDIMgt_LC.GetItemReferenceNo(SalesLine_PT."No.", SalesLine_PT."Variant Code",
+                                                                  SalesLine_PT."Unit of Measure Code", SalesLine_PT."Sell-to Customer No."), 1, MaxStrLen(OUTPRICATLine_LT."Customer Item No."));
         OUTPRICATLine_LT."Size 1" := SalesLine_PT."Size Run";
         OUTPRICATLine_LT."Size 2" := SalesLine_PT.Size;
         OUTPRICATLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(ColoursAssigned_LT."Colour Description")); //BEDAV BL 02.01.2017 statt: ColoursAssigned_LT."Colour Description";

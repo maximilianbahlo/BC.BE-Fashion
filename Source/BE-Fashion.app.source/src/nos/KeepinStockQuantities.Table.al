@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 table 5079395 "Keep in Stock Quantities"
 {
     // Fashion NOS

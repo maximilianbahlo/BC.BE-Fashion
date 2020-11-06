@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 page 5232592 "Bigtext Dialog"
 {
     // beterna KWE 09.04.19 - Code-Isolierung: Globale Variable DotNetSpeechFunctions entfernt

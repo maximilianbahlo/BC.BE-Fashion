@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138664 "Planning Statistic Card"
 {
     ApplicationArea = All;

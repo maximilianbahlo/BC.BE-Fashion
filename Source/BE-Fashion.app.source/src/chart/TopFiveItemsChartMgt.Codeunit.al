@@ -1,3 +1,7 @@
+/// <summary>
+/// [chart]
+/// Modules: 
+/// </summary>
 codeunit 5407510 "Top Five Items Chart Mgt."
 {
     // BEDAV FD 16.03.16 New object to display top 5 items by sale pie chart

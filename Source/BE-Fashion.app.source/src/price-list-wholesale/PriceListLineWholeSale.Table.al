@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-list-wholesale]
+/// Modules: 
+/// </summary>
 table 5079393 "Price List Line Whole Sale"
 {
     // BEDAV USC 13.05.14 Colour Text => Colour Description

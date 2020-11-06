@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 table 5407836 "Ship. Ag. Tacking Buffer"
 {
     // beterna bsf 07.11.2018 Objekt erstellt

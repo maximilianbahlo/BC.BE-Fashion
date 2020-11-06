@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232577 "Transfer Shipment Header Ext" extends "Transfer Shipment Header"
 {
     // Fashion BC (neue Felder 5407541..5407543)

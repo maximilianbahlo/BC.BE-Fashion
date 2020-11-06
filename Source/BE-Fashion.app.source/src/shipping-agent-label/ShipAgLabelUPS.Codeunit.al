@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 codeunit 5232717 "Ship. Ag. Label UPS"
 {
     // SERVICE-URL´s

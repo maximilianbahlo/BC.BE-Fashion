@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5138705 "Material Producer"
 {
     Caption = 'Material Producer';

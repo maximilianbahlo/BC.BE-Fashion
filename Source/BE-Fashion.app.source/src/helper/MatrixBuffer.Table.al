@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 table 5079202 "Matrix Buffer"
 {
     // BEDAV   USC 15.10.15 Anpassungen an neues Farbdatenmodell

@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-order-split]
+/// Modules: 
+/// </summary>
 page 5407537 "Purch. Order Split Sub"
 {
     AutoSplitKey = true;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407550 "Dynamic Attribute Assigned"
 {
     // BE.Commerce

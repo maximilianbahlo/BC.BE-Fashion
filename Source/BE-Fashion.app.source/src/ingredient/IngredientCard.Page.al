@@ -1,3 +1,7 @@
+/// <summary>
+/// [ingredient]
+/// Modules: 
+/// </summary>
 page 5138672 "Ingredient Card"
 {
     // Fashion FDOC
@@ -645,7 +649,7 @@ page 5138672 "Ingredient Card"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForMasterData(0, '', "No.", '', '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
                         end;
                     }
                 }
@@ -916,14 +920,15 @@ page 5138672 "Ingredient Card"
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.", "Variant Code", "Unit of Measure Code");
                     }
-                    action("Cross Re&ferences")
+                    action("Item Re&ferences")
                     {
-                        ApplicationArea = All;
-                        Caption = 'Cross Re&ferences';
-                        Tooltip = 'Cross References';
+                        ApplicationArea = Basic, Suite;
+                        Caption = 'Item Re&ferences';
+                        Visible = ItemReferenceVisible;
                         Image = Change;
-                        RunObject = Page "Item Cross Reference Entries";
+                        RunObject = Page "Item Reference Entries";
                         RunPageLink = "Item No." = FIELD("No.");
+                        ToolTip = 'Set up a customer''s or vendor''s own identification of the item. Item references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                     }
                     action("Substituti&ons")
                     {
@@ -1230,17 +1235,22 @@ page 5138672 "Ingredient Card"
     end;
 
     trigger OnOpenPage()
+    var
+        ItemReferenceMgt: Codeunit "Item Reference Management";
     begin
         FilterGroup(2);
         SetRange(Ingredient, true);
         FilterGroup(0);
+        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
     end;
 
     var
-        ItemCostMgt: Codeunit ItemCostManagement;
         CalculateStdCost: Codeunit "Calculate Standard Cost";
-        AverageCostLCY: Decimal;
+        ItemCostMgt: Codeunit ItemCostManagement;
+        [InDataSet]
+        ItemReferenceVisible: Boolean;
         AverageCostACY: Decimal;
+        AverageCostLCY: Decimal;
 
     local procedure AverageCostLCYOnActivate()
     begin

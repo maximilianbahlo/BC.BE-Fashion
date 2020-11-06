@@ -1,3 +1,7 @@
+/// <summary>
+/// [ident]
+/// Modules: 
+/// </summary>
 page 5079245 "Label Type"
 {
     ApplicationArea = All;

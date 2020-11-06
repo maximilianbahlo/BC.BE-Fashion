@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407573 "Webshop Availability"
 {
     // BE.Commerce

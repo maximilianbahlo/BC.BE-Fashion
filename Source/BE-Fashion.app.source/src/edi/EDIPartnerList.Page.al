@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407750 "EDI Partner List"
 {
     // BEDAV BL 10.03.2016 : Aktionen für Umschlüsselungen

@@ -1,3 +1,7 @@
+/// <summary>
+/// [consignment]
+/// Modules: 
+/// </summary>
 query 5407703 "Retail Conign. Purchline Check"
 {
 

@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix]
+/// Modules: 
+/// </summary>
 page 5079315 "Inventory Matrix Subform"
 {
     // BEDAV   USC 19.04.12 InventoryMatrix_GTT ausgebaut, auf Rec mit SourceTableTemporary Yes umgebaut

@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 report 5138634 "Planning Fin. Year 12 Months"
 {
     ApplicationArea = All;

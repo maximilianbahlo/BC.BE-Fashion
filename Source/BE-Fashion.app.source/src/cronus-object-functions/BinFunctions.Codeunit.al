@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232574 "Bin Functions"
 {
     // beterna KWE 26.08.2019 - angelegt

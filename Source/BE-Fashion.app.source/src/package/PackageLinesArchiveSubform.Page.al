@@ -1,3 +1,7 @@
+/// <summary>
+/// [package]
+/// Modules: 
+/// </summary>
 page 5232568 "Package Lines Archive Subform"
 {
     Caption = 'Lines';

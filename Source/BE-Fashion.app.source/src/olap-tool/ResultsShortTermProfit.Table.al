@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407619 "Results Short Term Profit"
 {
     Caption = 'Results Short Term Profit';

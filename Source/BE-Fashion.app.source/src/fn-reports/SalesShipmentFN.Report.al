@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079402 "Sales - Shipment FN"
 {
     // FN TB 17.07.14 Bericht 208 kopiert und angepasst
@@ -380,10 +384,10 @@ report 5079402 "Sales - Shipment FN"
                     column(TotalAmount; TotalAmount_G)
                     {
                     }
-                    column(CrossRefNo_Caption; CrossReferenceNoCaption_G)
+                    column(ItemRefNo_Caption; ItemReferenceNoCaption_G)
                     {
                     }
-                    column(CrossRefNo_SalesShipmentLine; "Cross-Reference No.")
+                    column(ItemRefNo_SalesShipmentLine; "Item Reference No.")
                     {
                     }
                     dataitem(DimensionLoop2; "Integer")
@@ -542,7 +546,7 @@ report 5079402 "Sales - Shipment FN"
                         TotalAmount_G += Quantity * "Unit Price";
                         // ... FN TB 17.07.14
 
-                        CrossReferenceNoCaption_G := FormatDocument.SetText("Cross-Reference No." = '', CrossReferenceNoLbl); //beterna LS 21.06.2018
+                        ItemReferenceNoCaption_G := FormatDocument.SetText("Item Reference No." = '', ItemReferenceNoLbl); //beterna LS 21.06.2018
 
                         ReportNo_G := FashionLayoutMgt_GC.GetItemNo("Sales Shipment Line"."No."); //BEDAV SF 28.03.15
                     end;
@@ -1600,7 +1604,7 @@ report 5079402 "Sales - Shipment FN"
         SizeFromComment_G: Text[50];
         TotalAmountCaption_G: Text[50];
         FooterArray_G: array[4, 4] of Text[50];
-        CrossReferenceNoCaption_G: Text[50];
+        ItemReferenceNoCaption_G: Text[50];
         TotalAmount_G: Decimal;
         [InDataSet]
         PrintMatrix_G: Boolean;
@@ -1685,7 +1689,7 @@ report 5079402 "Sales - Shipment FN"
         NoLbl: Label 'No.';
         DescriptionLbl: Label 'Description';
         BillToCustomerNoLbl: Label 'Bill-to Customer No.';
-        CrossReferenceNoLbl: Label 'Cross-Reference No.';
+        ItemReferenceNoLbl: Label 'Item Reference No.';
         TotalQuantityLbl: Label 'Total Quantity';
 
     [Scope('OnPrem')]

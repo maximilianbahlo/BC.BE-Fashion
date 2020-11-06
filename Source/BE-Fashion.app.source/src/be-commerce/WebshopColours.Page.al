@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407574 "Webshop Colours"
 {
     ApplicationArea = All;

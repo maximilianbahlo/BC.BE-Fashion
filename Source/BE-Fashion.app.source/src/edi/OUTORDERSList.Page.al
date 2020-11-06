@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079463 "OUT ORDERS List"
 {
     ApplicationArea = All;

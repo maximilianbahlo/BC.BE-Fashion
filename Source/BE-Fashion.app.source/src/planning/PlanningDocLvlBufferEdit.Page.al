@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138647 "Planning Doc. Lvl. Buffer Edit"
 {
     ApplicationArea = All;

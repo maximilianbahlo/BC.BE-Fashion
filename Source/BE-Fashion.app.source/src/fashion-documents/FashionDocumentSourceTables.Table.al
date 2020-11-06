@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 table 5232724 "Fashion Document Source Tables"
 {
     // BEDAV DAN 15.04.2014 Neu erstellt für FDOC

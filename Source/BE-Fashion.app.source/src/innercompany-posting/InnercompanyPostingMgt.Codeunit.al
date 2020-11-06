@@ -1,3 +1,7 @@
+/// <summary>
+/// [innercompany-posting]
+/// Modules: 
+/// </summary>
 codeunit 5232606 "Innercompany Posting Mgt."
 {
     // beterna MTH 25.07.18 KBS

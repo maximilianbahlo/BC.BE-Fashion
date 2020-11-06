@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-statistic]
+/// Modules: 
+/// </summary>
 table 5138632 "Fashion Statistic Entry"
 {
     // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)

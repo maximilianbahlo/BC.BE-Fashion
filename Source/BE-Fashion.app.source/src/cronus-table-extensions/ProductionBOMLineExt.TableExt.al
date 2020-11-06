@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079294 "Production BOM Line Ext" extends "Production BOM Line"
 {
     // BEDAV SF 19.03.15 Validate No. Prüfung ob Farb-/Größenmatrix angelegt ist

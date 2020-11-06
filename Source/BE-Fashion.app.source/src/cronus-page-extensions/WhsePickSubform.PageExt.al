@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079254 "Whse. Pick Subform FN" extends "Whse. Pick Subform"
 {
     layout

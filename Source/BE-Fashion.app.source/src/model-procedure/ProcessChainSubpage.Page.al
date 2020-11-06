@@ -1,3 +1,7 @@
+/// <summary>
+/// [model-procedure]
+/// Modules: 
+/// </summary>
 page 5232648 "Process Chain Subpage"
 {
     // BEDAV NKD LOS 20.07.12 Create Object

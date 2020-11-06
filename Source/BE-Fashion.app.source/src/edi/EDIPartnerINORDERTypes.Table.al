@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407721 "EDI Partner IN ORDER Types"
 {
     // 05.04.2016 : erstellt (aus Huber teilweise übernommen)

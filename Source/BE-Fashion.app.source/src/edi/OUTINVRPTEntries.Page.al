@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407772 "OUT INVRPT Entries"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [scanpage]
+/// Modules: 
+/// </summary>
 page 5407516 "Scanpage Whse. Ship. Posting"
 {
     Caption = 'Scanpage Whse. Ship. Posting';

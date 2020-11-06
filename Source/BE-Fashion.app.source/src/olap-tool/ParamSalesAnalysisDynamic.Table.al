@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407614 "Param. Sales Analysis Dynamic"
 {
     Caption = 'Parameter Sales Analysis Dynamic';

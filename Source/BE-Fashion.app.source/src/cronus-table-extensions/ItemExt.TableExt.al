@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407857 "Item Ext" extends Item
 {
     // Fashion Keys: Sorting

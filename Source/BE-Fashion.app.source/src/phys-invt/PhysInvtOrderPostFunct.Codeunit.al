@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 codeunit 5138699 "Phys. Invt. Order-Post Funct."
 {
     // beterna SKe 19.07.2019 - erstellt.

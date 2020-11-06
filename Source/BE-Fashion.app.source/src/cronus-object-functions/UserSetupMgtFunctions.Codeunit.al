@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138670 "User Setup Mgt. Functions"
 {
     trigger OnRun()

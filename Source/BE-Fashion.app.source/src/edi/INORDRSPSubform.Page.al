@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079479 "IN ORDRSP Subform"
 {
     // BEDAV BL 02.02.2017 : Layout

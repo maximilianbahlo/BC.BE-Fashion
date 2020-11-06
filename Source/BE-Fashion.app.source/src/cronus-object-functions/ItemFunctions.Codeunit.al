@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079410 "Item Functions"
 {
     // beterna MTH 27.07.18 #1158

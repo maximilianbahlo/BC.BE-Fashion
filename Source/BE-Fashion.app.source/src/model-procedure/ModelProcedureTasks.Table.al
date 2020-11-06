@@ -1,3 +1,7 @@
+/// <summary>
+/// [model-procedure]
+/// Modules: 
+/// </summary>
 table 5138677 "Model Procedure Tasks"
 {
     // BEDAV FL 22.01.2009 Felder 61700..61704

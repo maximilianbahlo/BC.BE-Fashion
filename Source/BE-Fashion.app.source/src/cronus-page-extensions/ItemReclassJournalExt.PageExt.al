@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407714 "Item Reclass. Journal Ext" extends "Item Reclass. Journal"
 {
     layout

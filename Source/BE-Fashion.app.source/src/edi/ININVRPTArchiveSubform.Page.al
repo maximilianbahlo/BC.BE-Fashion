@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407781 "IN INVRPT Archive Subform"
 {
     // BEDAV OL CZ 05.01.14 "Whse. Rcpt. Qty." hinzugefügt

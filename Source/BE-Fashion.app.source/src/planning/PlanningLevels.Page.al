@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138658 "Planning Levels"
 {
     ApplicationArea = All;

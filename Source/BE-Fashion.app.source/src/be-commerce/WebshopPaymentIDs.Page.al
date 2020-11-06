@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407591 "Webshop Payment IDs"
 {
     // BE.Commerce

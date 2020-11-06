@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 codeunit 5079393 "Substitute Order Mgt."
 {
     //  BEDAV LT 23.06.16 Fashion Sales Order statt Sales Order aufrufen

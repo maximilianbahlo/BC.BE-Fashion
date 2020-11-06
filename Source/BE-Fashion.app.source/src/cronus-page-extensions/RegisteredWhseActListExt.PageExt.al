@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407888 "Registered Whse. Act. List Ext" extends "Registered Whse. Activity List"
 {
     layout

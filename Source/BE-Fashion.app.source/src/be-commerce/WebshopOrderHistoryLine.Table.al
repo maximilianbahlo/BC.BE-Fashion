@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407567 "Webshop Order History Line"
 {
     // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell

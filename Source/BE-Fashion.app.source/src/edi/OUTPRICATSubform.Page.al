@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079454 "OUT PRICAT Subform"
 {
     // BEDAV BL 11.03.2016 Layout

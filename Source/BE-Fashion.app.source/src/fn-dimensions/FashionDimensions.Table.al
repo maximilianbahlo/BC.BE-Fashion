@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-dimensions]
+/// Modules: 
+/// </summary>
 table 5079367 "Fashion Dimensions"
 {
     // BEDAV USC 24.06.14 Fkt. GetFashDimCaption

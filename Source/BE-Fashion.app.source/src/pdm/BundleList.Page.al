@@ -1,3 +1,7 @@
+/// <summary>
+/// [pdm]
+/// Modules: 
+/// </summary>
 page 5079318 "Bundle List"
 {
     ApplicationArea = All;
@@ -9,6 +13,7 @@ page 5079318 "Bundle List"
     SourceTableView = WHERE(Ingredient = CONST(false),
                             "Item Type" = CONST(Bundle));
     UsageCategory = Lists;
+    PromotedActionCategories = 'New,Process,Report,Item,History,Special Prices & Discounts,Request Approval,Periodic Activities,Inventory,Attributes';
 
     layout
     {
@@ -292,7 +297,7 @@ page 5079318 "Bundle List"
                         var
                             ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
                         begin
-                            ItemTrackingDocMgt.ShowItemTrackingForMasterData(3, '', "No.", '', '', '', '');
+                            ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
                         end;
                     }
                     action("&Warehouse Entries")
@@ -600,14 +605,19 @@ page 5079318 "Bundle List"
                     RunObject = Page "Item Units of Measure";
                     RunPageLink = "Item No." = FIELD("No.");
                 }
-                action("Cross Re&ferences")
+                action("Item Refe&rences")
                 {
-                    ApplicationArea = All;
-                    Caption = 'Cross Re&ferences';
-                    Tooltip = 'Cross Re&ferences';
+                    ApplicationArea = Suite;
+                    Caption = 'Item References';
+                    Visible = ItemReferenceVisible;
                     Image = Change;
-                    RunObject = Page "Item Cross Reference Entries";
+                    Promoted = true;
+                    PromotedCategory = Category4;
+                    PromotedOnly = true;
+                    RunObject = Page "Item Reference Entries";
                     RunPageLink = "Item No." = FIELD("No.");
+                    Scope = Repeater;
+                    ToolTip = 'Set up a customer''s or vendor''s own identification of the selected item. Cross-references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                 }
                 action("Substituti&ons")
                 {
@@ -1054,9 +1064,19 @@ page 5079318 "Bundle List"
     end;
 
     var
-        ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
         CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
+        ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
+        [InDataSet]
+        ItemReferenceVisible: Boolean;
         DimCaption_G: array[10] of Text[30];
+
+    trigger OnOpenPage()
+    var
+        ItemReferenceMgt: Codeunit "Item Reference Management";
+    begin
+        ItemReferenceVisible := ItemReferenceMgt.IsEnabled();
+    end;
+
 
     [Scope('OnPrem')]
     procedure GetSelectionFilter(): Code[80]

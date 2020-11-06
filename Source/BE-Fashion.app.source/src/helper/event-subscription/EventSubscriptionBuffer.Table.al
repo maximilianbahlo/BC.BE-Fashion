@@ -1,3 +1,7 @@
+/// <summary>
+/// [event-subscription]
+/// Modules: 
+/// </summary>
 table 5079219 "Event Subscription Buffer"
 {
     // beterna ZN SKe 29.03.2017 erstellt für DEV.

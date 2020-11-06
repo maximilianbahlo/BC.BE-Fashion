@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5138679 "TransfOrder-Post + Print Fun."
 {
     // FN BEDAV USC 02.10.15 Anpassung an CU 11

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138701 "Whse. Shpt. Line Functions"
 {
     // beterna CLI 24.07.19 Objekt angelegt

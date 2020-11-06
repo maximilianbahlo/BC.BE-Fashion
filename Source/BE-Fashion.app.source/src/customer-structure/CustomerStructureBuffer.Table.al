@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-structure]
+/// Modules: 
+/// </summary>
 table 5407529 "Customer Structure Buffer"
 {
     // HB SKe 10.12.14 erstellt.

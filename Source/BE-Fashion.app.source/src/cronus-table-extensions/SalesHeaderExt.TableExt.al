@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079435 "Sales Header Ext" extends "Sales Header"
 {
     // Fashion Keys:

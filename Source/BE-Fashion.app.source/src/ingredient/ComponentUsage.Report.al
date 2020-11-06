@@ -1,3 +1,7 @@
+/// <summary>
+/// [ingredient]
+/// Modules: 
+/// </summary>
 report 5138646 "Component Usage"
 {
     ApplicationArea = All;

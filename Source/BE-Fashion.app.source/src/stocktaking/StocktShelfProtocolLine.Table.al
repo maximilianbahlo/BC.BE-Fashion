@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 table 5079287 "Stockt. Shelf Protocol Line"
 {
     Caption = 'Stockt. Shelf Protocol Line';

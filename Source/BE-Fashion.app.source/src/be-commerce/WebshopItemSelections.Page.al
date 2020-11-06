@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407572 "Webshop Item Selections"
 {
     // BE.Commerce

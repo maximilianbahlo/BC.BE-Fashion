@@ -1,3 +1,7 @@
+/// <summary>
+/// [retail-action]
+/// Modules: 
+/// </summary>
 table 5407732 "Campaign Location Schedule"
 {
     // beterna FD 05.09.18 Objekt erstellt - Übernahme aus JF

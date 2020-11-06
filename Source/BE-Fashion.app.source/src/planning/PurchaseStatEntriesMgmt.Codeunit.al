@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 codeunit 5138640 "Purchase Stat. Entries Mgmt."
 {
 

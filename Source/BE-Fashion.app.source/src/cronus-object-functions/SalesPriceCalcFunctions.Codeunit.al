@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138715 "Sales Price Calc. Functions"
 {
     // beterna SKe 31.07.2019 - erstellt.

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 report 5079463 "EAN Import Protocol"
 {
     ApplicationArea = All;

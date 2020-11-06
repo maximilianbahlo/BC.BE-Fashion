@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079442 "EDI File Browser"
 {
     Caption = 'EDI File Browser';

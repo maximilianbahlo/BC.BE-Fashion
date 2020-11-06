@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079413 "Whse. - Posted Shipment FN"
 {
     // FN TB 09.07.14 Bericht 7309 kopiert und komplett umgebaut

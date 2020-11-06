@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-warehouse]
+/// Modules: 
+/// </summary>
 codeunit 5232652 "Calc. WHS Keydata Mgt."
 {
     // beterna KWE 25.07.2019 - Fkt. "CalcValues" aus PAG7374 ausgelagert

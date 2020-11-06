@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 table 5079339 "Commission Setup"
 {
     // beterna USC 05.02.2018 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)

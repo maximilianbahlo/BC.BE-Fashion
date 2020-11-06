@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5407736 "Test DB Activities"
 {
     Caption = 'Test DB Activities';

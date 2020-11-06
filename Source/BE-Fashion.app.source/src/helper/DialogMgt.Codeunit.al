@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 codeunit 5232540 "Dialog Mgt."
 {
     // BEDAV AxS 07.11.11 - Multiline Dialog

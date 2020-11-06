@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5407597 "Ftp Web Request Helper"
 {
     // beterna KWE 11.07.19 - angelegt

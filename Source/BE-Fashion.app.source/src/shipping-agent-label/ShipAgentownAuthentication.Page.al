@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 page 5232726 "Ship. Agent own Authentication"
 {
     ApplicationArea = All;

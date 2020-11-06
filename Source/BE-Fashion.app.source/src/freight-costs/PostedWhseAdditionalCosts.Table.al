@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-costs]
+/// Modules: 
+/// </summary>
 table 5407699 "Posted Whse. Additional Costs"
 {
     Caption = 'Posted Whse. Additional Costs';

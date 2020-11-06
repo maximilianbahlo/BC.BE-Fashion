@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 table 5232730 "Ship. Ag. Label XML Buffer"
 {
     Caption = 'Ship. Agent Label XML Buffer';

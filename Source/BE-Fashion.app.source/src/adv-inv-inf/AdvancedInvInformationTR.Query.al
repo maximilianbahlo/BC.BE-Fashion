@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-inv-inf]
+/// Modules: 
+/// </summary>
 query 5407634 "Advanced Inv. Information TR"
 {
     Caption = 'Advanced Inv. Information Transfer';

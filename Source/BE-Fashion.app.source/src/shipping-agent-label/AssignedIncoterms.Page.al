@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 page 5232695 "Assigned Incoterms"
 {
     // beterna bsf 29.10.2018 Objekte erstellt

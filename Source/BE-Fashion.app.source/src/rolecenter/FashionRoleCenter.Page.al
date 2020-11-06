@@ -1,3 +1,7 @@
+/// <summary>
+/// [rolecenter]
+/// Modules: 
+/// </summary>
 page 5232620 "Fashion Role Center"
 {
     // BEDAV BSF 11.03.2014 - neue Action für Ordervorschläge

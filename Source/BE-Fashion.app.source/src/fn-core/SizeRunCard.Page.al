@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079207 "Size Run Card"
 {
     // FN ROP 25.06.18 #1139, Action Ländergrößen

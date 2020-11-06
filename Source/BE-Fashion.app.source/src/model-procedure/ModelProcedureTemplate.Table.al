@@ -1,3 +1,7 @@
+/// <summary>
+/// [model-procedure]
+/// Modules: 
+/// </summary>
 table 5138675 "Model Procedure Template"
 {
     // Fashion PK

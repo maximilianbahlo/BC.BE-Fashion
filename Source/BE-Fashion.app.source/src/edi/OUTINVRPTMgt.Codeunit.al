@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079470 "OUT INVRPT Mgt."
 {
     // beterna TSC 22.08.2017 OUT INVRPT auch für Zu-/Abgänge

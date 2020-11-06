@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138663 "Planning View Subpage OTB"
 {
     Caption = 'Total View';

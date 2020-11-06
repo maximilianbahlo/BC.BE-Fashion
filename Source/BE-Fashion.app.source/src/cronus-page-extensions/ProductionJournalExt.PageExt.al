@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407871 "Production Journal Ext" extends "Production Journal"
 {
     layout

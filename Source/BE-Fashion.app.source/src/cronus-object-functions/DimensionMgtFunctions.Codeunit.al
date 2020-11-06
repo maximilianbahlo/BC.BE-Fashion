@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079409 "Dimension Mgt. Functions"
 {
     // beterna USC 07.02.2018 - Objekt angelegt

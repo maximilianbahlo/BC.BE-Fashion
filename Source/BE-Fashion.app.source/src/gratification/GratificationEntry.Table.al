@@ -1,3 +1,7 @@
+/// <summary>
+/// [gratification]
+/// Modules: 
+/// </summary>
 table 5079244 "Gratification Entry"
 {
     // BEDAV THK 23.04.14 - komplett überarbeitet

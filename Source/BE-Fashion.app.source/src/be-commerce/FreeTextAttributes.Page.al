@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407569 "Free Text Attributes"
 {
     // BE.Commerce

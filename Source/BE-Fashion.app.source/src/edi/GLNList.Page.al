@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407752 "GLN List"
 {
     ApplicationArea = All;

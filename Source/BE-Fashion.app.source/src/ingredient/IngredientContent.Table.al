@@ -1,3 +1,7 @@
+/// <summary>
+/// [ingredient]
+/// Modules: 
+/// </summary>
 table 5138712 "Ingredient Content"
 {
     Caption = 'Ingredient Content';

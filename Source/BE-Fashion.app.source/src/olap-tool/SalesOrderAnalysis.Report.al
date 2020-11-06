@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 report 5407615 "Sales Order Analysis"
 {
     // FN CLI 23.02.16 Objekt erstellt

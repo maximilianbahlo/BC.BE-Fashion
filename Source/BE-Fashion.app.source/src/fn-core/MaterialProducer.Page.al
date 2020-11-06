@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5138718 "Material Producer"
 {
     ApplicationArea = All;

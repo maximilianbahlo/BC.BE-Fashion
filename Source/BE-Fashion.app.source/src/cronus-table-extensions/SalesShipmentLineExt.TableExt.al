@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232709 "Sales Shipment Line Ext" extends "Sales Shipment Line"
 {
     // Fashion Keys:

@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 page 5079351 "Stockt. Depr.% Item C./Period"
 {
     Caption = 'Stockt. Depr.% Item C./Period';

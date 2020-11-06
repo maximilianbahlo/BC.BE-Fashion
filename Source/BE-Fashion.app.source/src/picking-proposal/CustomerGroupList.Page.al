@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5079267 "Customer Group List"
 {
     ApplicationArea = All;

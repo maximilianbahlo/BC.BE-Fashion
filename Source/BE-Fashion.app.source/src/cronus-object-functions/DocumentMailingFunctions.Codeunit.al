@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079424 "Document Mailing Functions"
 {
     // beterna CLI 27.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD260 ausgelagert
@@ -13,36 +17,6 @@ codeunit 5079424 "Document Mailing Functions"
         ReportAsPdfFileNameMsg: Label 'Sales %1 %2.pdf', Comment = '%1 = Document Type %2 = Invoice No.';
         EmailSubjectCapTxt: Label '%1 - %2 %3', Comment = '%1 = Customer Name. %2 = Document Type %3 = Invoice No.';
 
-    [Scope('OnPrem')]
-    procedure EmailFileFromPurchHeader_FN(PurchHeader_PT: Record "Purchase Header"; AttachmentFilePath_P: Text[250])
-    begin
-        // Fashion BEDAV USC 10.07.15
-        EmailFilePurch_FN(AttachmentFilePath_P,
-          PurchHeader_PT."No.",
-          PurchHeader_PT."Buy-from Vendor No.",
-          PurchHeader_PT."Buy-from Vendor Name",
-          Format(PurchHeader_PT."Document Type"));
-    end;
-
-    local procedure EmailFilePurch_FN(AttachmentFilePath: Text[250]; PostedDocNo: Code[20]; SendEmaillToVendNo: Code[20]; SendEmaillToVendName: Text[50]; EmailDocName: Text[50])
-    var
-        TempEmailItem: Record "Email Item" temporary;
-        AttachmentFileName: Text[250];
-    begin
-        // Fashion BEDAV USC 26.08.15
-        AttachmentFileName := StrSubstNo(ReportAsPdfFileNameMsg, EmailDocName, PostedDocNo);
-
-        TempEmailItem."Send to" := GetToAddressFromVendor_FN(SendEmaillToVendNo);
-        TempEmailItem.Subject := CopyStr(
-            StrSubstNo(
-              EmailSubjectCapTxt, SendEmaillToVendName, EmailDocName, PostedDocNo), 1,
-            MaxStrLen(TempEmailItem.Subject));
-        TempEmailItem."Attachment File Path" := AttachmentFilePath;
-        TempEmailItem."Attachment Name" := AttachmentFileName;
-        TempEmailItem.Send(false);
-
-    end;
-
     local procedure GetToAddressFromVendor_FN(BuyFromVendorNo: Code[20]): Text[250]
     var
         Vendor: Record Vendor;
@@ -56,7 +30,7 @@ codeunit 5079424 "Document Mailing Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure SendAttachmentWithBodyWithExtendedText_FN(DocumentNo_P: Code[20]; EmailDocType_P: Text[50]; SendTo_P: Text; SendToName_P: Text; ParmAttachmentFilePath: Text; var ExtendedTextLine_PT: Record "Extended Text Line")
+    procedure SendAttachmentWithBodyWithExtendedText_FN(DocumentNo_P: Code[20]; SourceType: Integer; SourceSubtype: Integer; EmailDocType_P: Text[50]; SendTo_P: Text; SendToName_P: Text; ParmAttachmentFilePath: Text; var ExtendedTextLine_PT: Record "Extended Text Line")
     var
         TempEmailItem: Record "Email Item" temporary;
         AttachmentFileName: Text;
@@ -86,7 +60,19 @@ codeunit 5079424 "Document Mailing Functions"
                     TextendedText_L := TextendedText_L + Format(LR_L) + Format(FF_L) + ExtendedTextLine_PT.Text + '<br>';
                 until ExtendedTextLine_PT.Next() = 0;
         TempEmailItem.SetBodyText(TextendedText_L);
-        TempEmailItem.Send(true);
+
+        case SourceType of
+            Database::"Sales Invoice Header":
+                begin
+                    TempEmailItem.Send(true, Enum::"Email Scenario"::"Sales Invoice");
+                end;
+            Database::"Sales Cr.Memo Header":
+                begin
+                    TempEmailItem.Send(true, Enum::"Email Scenario"::"Sales Credit Memo");
+                end;
+            else
+                TempEmailItem.Send(true, Enum::"Email Scenario"::Default);
+        end;
 
     end;
 }

@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407571 "Cross Selling Items Sub"
 {
     // BE.Commerce

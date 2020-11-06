@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407853 "Gen. Journal Line Ext" extends "Gen. Journal Line"
 {
 

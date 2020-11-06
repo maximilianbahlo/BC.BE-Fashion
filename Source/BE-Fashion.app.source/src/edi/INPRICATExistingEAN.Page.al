@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079465 "IN PRICAT Existing EAN"
 {
     ApplicationArea = All;

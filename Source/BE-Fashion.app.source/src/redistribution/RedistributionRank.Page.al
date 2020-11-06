@@ -1,3 +1,7 @@
+/// <summary>
+/// [redistribution]
+/// Modules: 
+/// </summary>
 page 5079271 "Redistribution Rank"
 {
     ApplicationArea = All;

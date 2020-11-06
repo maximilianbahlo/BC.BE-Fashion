@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-correction]
+/// Modules: 
+/// </summary>
 codeunit 5079311 "Correction Mgt. Item"
 {
     // BEDAV MTH 26.04.13 Permission für geb. Belege gesetzt

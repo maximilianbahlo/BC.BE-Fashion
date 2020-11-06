@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-text]
+/// Modules: 
+/// </summary>
 page 5232640 "Adv. Text Mgt. Tables"
 {
     ApplicationArea = All;

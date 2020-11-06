@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-warehouse]
+/// Modules: 
+/// </summary>
 codeunit 5079213 "Einrichtung Logistik NEU Bau"
 {
     // ACHTUNG: NUR Temporäre Verwendung für Testzwecke!!!!!

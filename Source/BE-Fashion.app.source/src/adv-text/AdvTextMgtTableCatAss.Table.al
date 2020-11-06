@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-text]
+/// Modules: 
+/// </summary>
 table 5232604 "Adv. Text Mgt. Table Cat. Ass."
 {
     Caption = 'Text Management Table Categories assigned';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-purchase]
+/// Modules: 
+/// </summary>
 page 5232542 "Purchase Lines Selection"
 {
     // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell

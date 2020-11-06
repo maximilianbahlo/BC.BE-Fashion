@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407564 DotNet_Encoding_FN
 {
     // beterna KWE 25.03.2019 - angelegt

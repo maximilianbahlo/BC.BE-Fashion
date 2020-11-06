@@ -1,3 +1,7 @@
+/// <summary>
+/// [lot]
+/// Modules: 
+/// </summary>
 codeunit 5079210 "Lot Mgt."
 {
     // BEDAV THK 14.04.16 - Ticket 665: Lot-Funktionalitäten in CU ausgelagert

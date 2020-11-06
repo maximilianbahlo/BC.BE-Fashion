@@ -1,3 +1,7 @@
+/// <summary>
+/// [logistic-correction]
+/// Modules: 
+/// </summary>
 page 5407661 "Posted Logistic Correction"
 {
     ApplicationArea = All;

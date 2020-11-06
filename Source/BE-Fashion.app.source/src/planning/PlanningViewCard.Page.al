@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138652 "Planning View Card"
 {
     Caption = 'Planning View Card';

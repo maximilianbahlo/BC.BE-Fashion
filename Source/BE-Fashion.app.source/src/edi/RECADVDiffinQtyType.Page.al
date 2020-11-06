@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5232665 "RECADV Diff. in Qty. Type"
 {
     // BEDAV USC 20.03.15 aus Pohland übernommen

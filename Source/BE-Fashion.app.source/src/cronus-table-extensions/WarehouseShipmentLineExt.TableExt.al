@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079439 "Warehouse Shipment Line Ext" extends "Warehouse Shipment Line"
 {
     // Fashion Keys:   Item No.,Location Code,Size Run,Size,Colour,Header Status,Shipment Date

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407789 "OUT INVOIC Header Ext SubPage"
 {
     // BEDAV BL 23.05.2016 : erstellt

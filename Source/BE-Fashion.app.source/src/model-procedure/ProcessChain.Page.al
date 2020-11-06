@@ -1,3 +1,7 @@
+/// <summary>
+/// [model-procedure]
+/// Modules: 
+/// </summary>
 page 5232647 "Process Chain"
 {
     ApplicationArea = All;

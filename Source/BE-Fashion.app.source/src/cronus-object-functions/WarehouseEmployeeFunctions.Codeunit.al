@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138718 "Warehouse Employee Functions"
 {
     // beterna CLI 31.07.19 Objekt angelegt, Code-Isolierung: FN-Funktion "CreateWhseEmployee_FN" aus TAB7301 "Warehouse Employee" ausgelagert

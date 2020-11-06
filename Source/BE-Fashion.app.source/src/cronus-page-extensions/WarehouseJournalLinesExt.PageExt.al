@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079229 "Warehouse Journal Lines Ext" extends "Warehouse Journal Lines"
 {
     layout

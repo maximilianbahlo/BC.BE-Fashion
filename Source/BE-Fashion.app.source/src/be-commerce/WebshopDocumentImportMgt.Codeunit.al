@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 codeunit 5407552 "Webshop Document Import Mgt."
 {
     // Fashion BE.Commerce

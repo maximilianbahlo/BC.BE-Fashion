@@ -1,3 +1,7 @@
+/// <summary>
+/// [in-season-controlling]
+/// Modules: 
+/// </summary>
 table 5407605 "In-Season Item Tracking"
 {
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code

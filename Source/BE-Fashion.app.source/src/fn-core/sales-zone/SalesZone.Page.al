@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-zone]
+/// Modules: 
+/// </summary>
 page 5079388 "Sales Zone"
 {
     ApplicationArea = All;

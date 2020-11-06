@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407783 "EDI Partner IN ORDERS Types"
 {
     // BEDAV BL 05.04.2016 : erstellt

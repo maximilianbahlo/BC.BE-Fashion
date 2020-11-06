@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232686 "Unit of Measure Ext" extends "Unit of Measure"
 {
     // Fashion Key:

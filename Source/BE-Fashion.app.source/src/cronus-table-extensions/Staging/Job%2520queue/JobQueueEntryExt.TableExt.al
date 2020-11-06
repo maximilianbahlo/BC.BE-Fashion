@@ -1,3 +1,7 @@
+/// <summary>
+/// [Job%2520queue]
+/// Modules: 
+/// </summary>
 tableextension 5232676 "Job Queue Entry Ext" extends "Job Queue Entry"
 {
     // Fashion NOT (Benachrichtigung)

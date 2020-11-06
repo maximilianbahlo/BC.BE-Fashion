@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-block]
+/// Modules: 
+/// </summary>
 table 5407716 "Customer Block Reason"
 {
     // BEDAV FD 26.01.17  New Object
@@ -44,17 +48,15 @@ table 5407716 "Customer Block Reason"
             DataClassification = CustomerContent;
             Caption = 'Block Shipment';
         }
-        field(99; "Customer Block"; Option)
+        field(99; "Customer Block"; Enum "Customer Blocked")
         {
             DataClassification = CustomerContent;
-            Caption = 'Customer Block';
-            OptionCaption = ' ,Ship,Invoice,All';
-            OptionMembers = " ",Ship,Invoice,All;
+            Caption = 'Customer Blocked';
         }
         field(100; "No. of Customers"; Integer)
         {
 
-            CalcFormula = Count (Customer WHERE("Customer Block Reason Code" = FIELD(Code)));
+            CalcFormula = Count(Customer WHERE("Customer Block Reason Code" = FIELD(Code)));
             Caption = 'No. of Customers';
             Editable = false;
             FieldClass = FlowField;

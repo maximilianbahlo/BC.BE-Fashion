@@ -1,3 +1,7 @@
+/// <summary>
+/// [whse-receipt-matrix]
+/// Modules: 
+/// </summary>
 table 5079280 "Warehouse Receipt Line Matrix"
 {
     // BEDAV   USC 13.02.13 Function SetStyle

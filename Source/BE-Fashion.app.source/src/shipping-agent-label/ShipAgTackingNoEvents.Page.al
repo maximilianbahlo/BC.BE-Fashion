@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 page 5407844 "Ship. Ag. Tacking No. Events"
 {
     // beterna bsf 07.11.2018 Objekt angelegt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5232577 "Model Variants FactBox"
 {
     // beterna KWE 26.07.2019 - Control1117300012() ItemFunctions_GC verwendet

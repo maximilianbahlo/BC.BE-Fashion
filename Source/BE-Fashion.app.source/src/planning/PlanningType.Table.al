@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138648 "Planning Type"
 {
     Caption = 'Planning Type';

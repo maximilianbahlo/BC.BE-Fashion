@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-purchase]
+/// Modules: 
+/// </summary>
 codeunit 5138691 "Whse. Doc. Statistics Fcts."
 {
     // beterna KWE 24.07.2019 - angelegt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232549 "Payment Method Functions"
 {
     // beterna KWE 14.08.2019 - angelegt

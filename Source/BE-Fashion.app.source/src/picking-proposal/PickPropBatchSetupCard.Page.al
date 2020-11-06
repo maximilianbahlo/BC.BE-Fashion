@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5407854 "Pick. Prop. Batch Setup Card"
 {
     // beterna MTH 01.10.2018 Objekt angelegt

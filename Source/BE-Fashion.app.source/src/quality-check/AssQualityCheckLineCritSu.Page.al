@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 page 5232677 "Ass. QualityCheckLine Crit. Su"
 {
     Caption = 'Line Criteria';

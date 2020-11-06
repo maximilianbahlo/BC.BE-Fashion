@@ -1,3 +1,7 @@
+/// <summary>
+/// [notification]
+/// Modules: 
+/// </summary>
 page 5407547 "Notification Use Setup View"
 {
     ApplicationArea = All;

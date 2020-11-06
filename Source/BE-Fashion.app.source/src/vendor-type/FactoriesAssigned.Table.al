@@ -1,3 +1,7 @@
+/// <summary>
+/// [vendor-type]
+/// Modules: 
+/// </summary>
 table 5407728 "Factories Assigned"
 {
     // beterna FD 09.03.17  - #867 New object

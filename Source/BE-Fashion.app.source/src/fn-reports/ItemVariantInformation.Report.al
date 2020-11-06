@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079362 "Item Variant Information"
 {
     ApplicationArea = All;

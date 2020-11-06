@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407726 "Planned Prod. Order Lines Ext" extends "Planned Prod. Order Lines"
 {
     layout

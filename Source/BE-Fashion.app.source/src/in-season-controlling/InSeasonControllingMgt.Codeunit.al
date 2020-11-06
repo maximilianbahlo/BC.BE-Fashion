@@ -1,3 +1,7 @@
+/// <summary>
+/// [in-season-controlling]
+/// Modules: 
+/// </summary>
 codeunit 5079237 "In-Season Controlling Mgt."
 {
     // TODO

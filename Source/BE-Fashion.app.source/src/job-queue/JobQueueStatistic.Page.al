@@ -1,3 +1,7 @@
+/// <summary>
+/// [job-queue]
+/// Modules: 
+/// </summary>
 page 5407553 "Job Queue Statistic"
 {
     // BEDAV CLI 29.08.16 Fkt. FieldLookUp auskommentiert -> TODO nach Merge 2017

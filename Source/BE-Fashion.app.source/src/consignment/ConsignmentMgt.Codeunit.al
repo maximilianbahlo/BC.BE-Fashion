@@ -1,3 +1,7 @@
+/// <summary>
+/// [consignment]
+/// Modules: 
+/// </summary>
 codeunit 5407705 "Consignment Mgt."
 {
     // !!!!! KOMPLETE CODEUNIT IST KONSI !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

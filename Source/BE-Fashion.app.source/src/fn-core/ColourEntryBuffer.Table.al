@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079329 "Colour Entry Buffer"
 {
     // Fashion EKM

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407681 "Assembly Lines Ext" extends "Assembly Lines"
 {
     layout

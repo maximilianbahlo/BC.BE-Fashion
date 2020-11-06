@@ -1,3 +1,7 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
 codeunit 5407514 "Adviced Cubage Chart Mgt."
 {
     // BEDAV FD 17.03.16 New object to display adviced volume (bar chart) with total volume trend (line chart)

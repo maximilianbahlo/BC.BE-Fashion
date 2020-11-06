@@ -1,3 +1,7 @@
+/// <summary>
+/// [component-providing]
+/// Modules: 
+/// </summary>
 page 5407837 "Component Providing Lines"
 {
     ApplicationArea = All;

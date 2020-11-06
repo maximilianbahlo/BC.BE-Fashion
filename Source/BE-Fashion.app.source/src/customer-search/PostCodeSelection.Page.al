@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-search]
+/// Modules: 
+/// </summary>
 page 5079301 "Post Code Selection"
 {
     // BEDAV CLI 17.12.15 Fkt. GetSelectionFilterPostCode_FN, GetSelectionFilterCity_FN eingefügt

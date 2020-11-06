@@ -1,3 +1,7 @@
+/// <summary>
+/// [brand]
+/// Modules: 
+/// </summary>
 table 5079226 Brand
 {
     // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt

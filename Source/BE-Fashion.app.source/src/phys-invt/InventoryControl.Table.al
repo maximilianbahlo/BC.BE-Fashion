@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 table 5407533 "Inventory Control"
 {
     Caption = 'Inventory Control';

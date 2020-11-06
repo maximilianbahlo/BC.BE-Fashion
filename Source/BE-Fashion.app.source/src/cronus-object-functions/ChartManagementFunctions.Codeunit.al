@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138663 "Chart Management Functions"
 {
     // Fashion COD1315:

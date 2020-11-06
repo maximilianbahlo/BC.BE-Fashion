@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079366 "Purchase Inventory per Vendor"
 {
     ApplicationArea = All;

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079465 "IN INVRPT Header"
 {
     // BEDAV BL 10.01.2017 : Feld "Location Code" - Caption angepasst alt: Hausnr. (intern)

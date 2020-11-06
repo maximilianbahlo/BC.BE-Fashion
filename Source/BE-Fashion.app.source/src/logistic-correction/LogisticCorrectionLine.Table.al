@@ -1,3 +1,7 @@
+/// <summary>
+/// [logistic-correction]
+/// Modules: 
+/// </summary>
 table 5407654 "Logistic Correction Line"
 {
     // BEDAV SCH ASH 160125 : Basiseinheit von Artikel übernehmen

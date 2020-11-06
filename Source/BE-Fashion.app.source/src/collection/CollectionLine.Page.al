@@ -1,3 +1,7 @@
+/// <summary>
+/// [collection]
+/// Modules: 
+/// </summary>
 page 5138725 "Collection Line"
 {
     ApplicationArea = All;

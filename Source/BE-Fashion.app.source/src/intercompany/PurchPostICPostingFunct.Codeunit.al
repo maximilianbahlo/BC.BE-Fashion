@@ -1,4 +1,8 @@
 /// <summary>
+/// [intercompany]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// Codeunit contains functions that are called from: - codeunit 90 "Purch-Post" 
 /// Module: [intercompany]
 /// </summary>

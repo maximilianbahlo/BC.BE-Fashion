@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 pageextension 5079243 "Whse. Shipment Subform Ext" extends "Whse. Shipment Subform"
 {

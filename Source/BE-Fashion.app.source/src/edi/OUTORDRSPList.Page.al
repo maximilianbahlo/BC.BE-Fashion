@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079488 "OUT ORDRSP List"
 {
     ApplicationArea = All;

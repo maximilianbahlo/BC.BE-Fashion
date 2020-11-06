@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079472 "IN INVRPT"
 {
     // BEDAV BL 17.01.2017 : "Bill-to Address Code" gelöscht, nicht mehr verwendet (#815)

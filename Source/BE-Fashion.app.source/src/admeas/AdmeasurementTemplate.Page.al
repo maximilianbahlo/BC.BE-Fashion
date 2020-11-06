@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 page 5138702 "Admeasurement Template"
 {
     // BEDAV DAN 15.04.2014 Anpassung für FDOC

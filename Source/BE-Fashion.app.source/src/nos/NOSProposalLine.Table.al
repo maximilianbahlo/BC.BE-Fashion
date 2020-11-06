@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 table 5079375 "NOS Proposal Line"
 {
     // BEDAV LT 27.07.09 Vendor Name 30->50

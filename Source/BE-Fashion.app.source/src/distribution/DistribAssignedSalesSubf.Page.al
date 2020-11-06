@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 page 5079297 "Distrib. Assigned Sales Subf."
 {
     Caption = 'Lines';

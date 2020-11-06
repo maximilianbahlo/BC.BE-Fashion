@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 table 5079286 "Stockt. Shelf Protocol Entry"
 {
     // BEDAV DAN 05.10.16 Table Relation für Seriennummer und Lotnummer entfernt

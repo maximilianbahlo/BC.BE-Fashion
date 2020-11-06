@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-inv-inf]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 codeunit 5079208 "Advanced Inv.Information Mgt."
 {

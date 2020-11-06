@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 page 5232533 "Print Container Setup"
 {
     // BEDAV NKD LOS 11.09.12 Show "Purch. Order Lot Compr."

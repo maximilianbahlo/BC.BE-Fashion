@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407709 "Item Journal Ext" extends "Item Journal"
 {
     layout

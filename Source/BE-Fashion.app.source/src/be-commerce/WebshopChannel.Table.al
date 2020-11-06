@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407543 "Webshop Channel"
 {
     // BE.Commerce

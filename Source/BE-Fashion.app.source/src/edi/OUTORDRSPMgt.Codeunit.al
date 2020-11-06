@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079457 "OUT ORDRSP Mgt."
 {
     // BEDAV CZ 14.03.16 FinishEventJournalEntry um Parameter erweitert
@@ -400,7 +404,7 @@ codeunit 5079457 "OUT ORDRSP Mgt."
         OUTORDRSPLine_LT."Activity Type" := '';
         OUTORDRSPLine_LT.EAN := SalesLine_PT."EAN-Code";
         OUTORDRSPLine_LT."Vendor Item No." := SalesLine_PT."No.";
-        OUTORDRSPLine_LT."Customer Item No." := EDIMgt_LC.GetItemCrossRefNo(SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code", SalesLine_PT."Sell-to Customer No.");
+        OUTORDRSPLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetItemReferenceNo(SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code", SalesLine_PT."Sell-to Customer No."), 1, MaxStrLen(OUTORDRSPLine_LT."Customer Item No."));
         OUTORDRSPLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesLine_PT."Size Run", SalesLine_PT.Size);
         OUTORDRSPLine_LT.Colour := SalesLine_PT.Colour;
         OUTORDRSPLine_LT."Colour Description" := SalesLine_PT."Colour Description";

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407891 "Resource Card Ext" extends "Resource Card"
 {
     layout

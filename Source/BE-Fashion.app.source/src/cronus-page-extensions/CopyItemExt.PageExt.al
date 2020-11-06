@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079252 "Copy Item Ext" extends "Copy Item"
 {
     // [copy-item]

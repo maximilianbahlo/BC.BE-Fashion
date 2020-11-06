@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407606 "Webshop Doc. Header Factbox"
 {
     // BE.Commerce

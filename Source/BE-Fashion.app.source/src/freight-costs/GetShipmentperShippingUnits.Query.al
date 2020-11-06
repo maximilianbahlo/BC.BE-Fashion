@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-costs]
+/// Modules: 
+/// </summary>
 query 5407552 "Get Shipment per ShippingUnits"
 {
 

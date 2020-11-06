@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407566 "Webshop Order History Header"
 {
     // BE.Commerce

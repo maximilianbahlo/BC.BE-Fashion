@@ -1,3 +1,7 @@
+/// <summary>
+/// [scenario]
+/// Modules: 
+/// </summary>
 page 5138656 "Scenario Dimension Line"
 {
     ApplicationArea = All;

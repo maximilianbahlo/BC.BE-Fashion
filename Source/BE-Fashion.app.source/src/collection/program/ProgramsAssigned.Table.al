@@ -1,3 +1,7 @@
+/// <summary>
+/// [program]
+/// Modules: 
+/// </summary>
 table 5079229 "Programs Assigned"
 {
     Caption = 'Programs Assigned';

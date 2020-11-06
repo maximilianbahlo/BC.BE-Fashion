@@ -1,3 +1,7 @@
+/// <summary>
+/// [collection]
+/// Modules: 
+/// </summary>
 page 5138730 "Collection Delivery Terms"
 {
     ApplicationArea = All;

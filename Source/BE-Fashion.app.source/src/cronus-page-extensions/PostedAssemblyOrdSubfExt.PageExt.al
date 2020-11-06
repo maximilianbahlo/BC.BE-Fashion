@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407730 "Posted Assembly Ord. Subf. Ext" extends "Posted Assembly Order Subform"
 {
     layout

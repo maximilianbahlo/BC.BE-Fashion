@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079460 "OUT DESADV Mgt."
 {
     // BEDAV CZ 14.03.16 FinishEventJournalEntry um Parameter erweitert

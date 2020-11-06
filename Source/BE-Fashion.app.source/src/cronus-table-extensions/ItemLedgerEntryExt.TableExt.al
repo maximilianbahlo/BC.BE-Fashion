@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407863 "Item Ledger Entry Ext" extends "Item Ledger Entry"
 {
     // Fashion Keys:  Source Type,Source No.,Entry Type,Item No.,Variant Code,Posting Date,Positive

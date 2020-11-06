@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079205 "Size Run List"
 {
     // BEDAV   USC 23.07.14 - Fktn. GetSelectionFilter, SetSelection

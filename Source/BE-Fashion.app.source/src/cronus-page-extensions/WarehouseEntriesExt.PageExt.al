@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079228 "Warehouse Entries Ext" extends "Warehouse Entries"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5079466 "IN ORDRSP Mgt."
 {
     // BEDAV BL 20.07.2016 : EDIPartner.GET in Checkfunktionen in IF umgelagert -> Fehler nur in Fehlerprotokoll nicht als Fehlermeldung bei Prüfung

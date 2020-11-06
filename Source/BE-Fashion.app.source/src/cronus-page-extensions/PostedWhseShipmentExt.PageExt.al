@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407862 "Posted Whse. Shipment Ext" extends "Posted Whse. Shipment"
 {
     layout

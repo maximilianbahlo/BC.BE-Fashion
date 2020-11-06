@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407604 "HTTP Setup List"
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5407590 ColorFunctions_FN
 {
     // beterna KWE 25.04.19 - Code-Isolierung: angelegt

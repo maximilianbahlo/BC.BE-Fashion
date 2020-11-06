@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138653 "Planning View"
 {
     // BEDAV ASH 141103 : nach Top-Down Verteilungsart aktualisieren (VJ --> Plan)

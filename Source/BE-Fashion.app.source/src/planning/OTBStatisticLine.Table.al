@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138635 "OTB Statistic Line"
 {
     Caption = 'OTB Statistic Line';

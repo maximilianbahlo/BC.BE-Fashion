@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 report 5407616 "Chief Executive Info"
 {
     ApplicationArea = All;

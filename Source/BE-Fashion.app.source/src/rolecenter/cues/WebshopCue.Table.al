@@ -1,3 +1,7 @@
+/// <summary>
+/// [cues]
+/// Modules: 
+/// </summary>
 table 5407542 "Webshop Cue"
 {
     // BE.Commerce

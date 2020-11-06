@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079422 "OUT INVOIC Subform"
 {
     Caption = 'Lines';

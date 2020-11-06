@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079205 "Size Runs Total"
 {
     // BEDAV USC 11.06.13 Felder 6..7 angelegt

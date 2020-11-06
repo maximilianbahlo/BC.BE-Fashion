@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407723 "Phys. Inventory Recording Ext" extends "Phys. Inventory Recording"
 {
     layout

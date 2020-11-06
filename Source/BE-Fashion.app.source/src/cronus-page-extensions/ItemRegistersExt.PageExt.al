@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407715 "Item Registers Ext" extends "Item Registers"
 {
     actions

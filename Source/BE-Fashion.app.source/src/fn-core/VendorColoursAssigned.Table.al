@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079217 "Vendor Colours Assigned"
 {
     // BEDAV USC 14.10.15 neues Frabdatenmodell

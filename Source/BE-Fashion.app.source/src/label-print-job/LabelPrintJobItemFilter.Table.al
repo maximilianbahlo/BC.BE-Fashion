@@ -1,3 +1,7 @@
+/// <summary>
+/// [label-print-job]
+/// Modules: 
+/// </summary>
 table 5079323 "Label Print Job Item Filter"
 {
     Caption = 'Label Print Job Item Filter';

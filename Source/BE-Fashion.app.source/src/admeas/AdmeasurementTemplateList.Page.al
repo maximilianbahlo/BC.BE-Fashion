@@ -1,3 +1,7 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
 page 5138701 "Admeasurement Template List"
 {
     // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt

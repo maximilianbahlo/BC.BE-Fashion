@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232692 "Requisition Line Ext" extends "Requisition Line"
 {
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell

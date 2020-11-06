@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079444 "EDI Size Conversion"
 {
     ApplicationArea = All;

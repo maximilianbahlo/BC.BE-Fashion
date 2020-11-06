@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407682 "Pstd. Phys. Invt. Rec Line Ext" extends "Pstd. Phys. Invt. Record Line"
 {
     // Fashion KONSI

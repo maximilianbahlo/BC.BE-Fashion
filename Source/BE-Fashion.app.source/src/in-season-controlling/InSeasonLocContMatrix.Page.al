@@ -1,3 +1,7 @@
+/// <summary>
+/// [in-season-controlling]
+/// Modules: 
+/// </summary>
 page 5232684 "In-Season Loc. Cont. Matrix"
 {
     // beterna BB GVO 15.11.17 - Feld "Location Name" hinzugefügt

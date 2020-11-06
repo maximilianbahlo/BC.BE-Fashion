@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079209 "Sizes Assigned Subform"
 {
     Caption = 'Sizes Assigned';

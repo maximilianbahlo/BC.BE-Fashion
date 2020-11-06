@@ -1,3 +1,7 @@
+/// <summary>
+/// [dotnet]
+/// Modules: 
+/// </summary>
 codeunit 5407578 DotNet_XmlNamespaceManager_FN
 {
     // beterna KWE 07.05.19 - angelegt

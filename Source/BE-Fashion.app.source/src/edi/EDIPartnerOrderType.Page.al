@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407759 "EDI Partner Order Type"
 {
     ApplicationArea = All;

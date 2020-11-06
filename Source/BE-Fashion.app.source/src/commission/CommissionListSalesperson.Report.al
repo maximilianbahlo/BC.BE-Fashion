@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 report 5079373 "Commission List Salesperson"
 {
     // BEDAV DAN 05.10.16 Seriennummer vom Artikelposten holen

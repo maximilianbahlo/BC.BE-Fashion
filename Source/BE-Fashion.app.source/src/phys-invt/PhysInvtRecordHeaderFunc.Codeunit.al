@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 codeunit 5138722 "Phys. Invt. Record Header Func"
 {
     // beterna CLI 01.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5877 "Phys. Invt. Record Header" ausgelagert, Funktionsaufrufe angepasst:

@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 query 5232711 "Inventory per Location"
 {
     // beterna CLI 12.11.2018 #1238 Type_Filter ergänzt

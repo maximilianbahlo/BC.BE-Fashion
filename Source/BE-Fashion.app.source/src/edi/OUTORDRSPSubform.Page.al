@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079487 "OUT ORDRSP Subform"
 {
     Caption = 'Lines';

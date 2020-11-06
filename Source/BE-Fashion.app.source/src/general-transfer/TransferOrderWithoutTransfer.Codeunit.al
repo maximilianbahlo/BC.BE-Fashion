@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5079345 "TransferOrder-Without Transfer"
 {
     // Fashion NOS: alte Funktion (UpdateReplacement) gelöscht

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407808 "Posted Purch. Inv. Subform Ext" extends "Posted Purch. Invoice Subform"
 {
     layout

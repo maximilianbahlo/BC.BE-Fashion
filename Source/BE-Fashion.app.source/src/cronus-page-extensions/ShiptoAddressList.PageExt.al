@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079216 "Ship-to Address List" extends "Ship-to Address List"
 {
     layout

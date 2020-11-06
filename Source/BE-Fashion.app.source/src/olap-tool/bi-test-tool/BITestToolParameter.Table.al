@@ -1,3 +1,7 @@
+/// <summary>
+/// [bi-test-tool]
+/// Modules: 
+/// </summary>
 table 5407643 "BI Test Tool Parameter"
 {
     // BEDAV CLI 27.01.16 Feld hinzugefügt:     7    Processed     Boolean

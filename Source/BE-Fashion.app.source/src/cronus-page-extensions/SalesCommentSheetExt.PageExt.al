@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407893 "Sales Comment Sheet Ext" extends "Sales Comment Sheet"
 {
     layout

@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 codeunit 5138696 "Phys. Invt. Rec.-Reopen Fct."
 {
     // beterna SKe 19.07.2019 - erstellt.

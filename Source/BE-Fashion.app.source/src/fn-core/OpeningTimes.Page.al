@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079265 "Opening Times"
 {
     ApplicationArea = All;

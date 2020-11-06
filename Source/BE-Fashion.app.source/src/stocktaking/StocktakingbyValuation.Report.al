@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 report 5079352 "Stocktaking by Valuation"
 {
     ApplicationArea = All;

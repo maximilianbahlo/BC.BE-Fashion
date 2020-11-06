@@ -1,3 +1,7 @@
+/// <summary>
+/// [scanpage]
+/// Modules: 
+/// </summary>
 page 5407515 "Scanpage Pack. Statistic Det."
 {
     ApplicationArea = All;

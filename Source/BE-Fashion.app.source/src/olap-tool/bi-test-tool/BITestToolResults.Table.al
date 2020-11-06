@@ -1,3 +1,7 @@
+/// <summary>
+/// [bi-test-tool]
+/// Modules: 
+/// </summary>
 table 5407644 "BI Test Tool Results"
 {
     // BEDAV CLI 05.11.2015 neue Felder

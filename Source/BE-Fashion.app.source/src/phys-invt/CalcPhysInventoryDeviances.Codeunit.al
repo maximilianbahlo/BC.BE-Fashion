@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 codeunit 5079231 "Calc Phys.Inventory Deviances"
 {
     // HM CZ 28.08.13 aus ML übernommen

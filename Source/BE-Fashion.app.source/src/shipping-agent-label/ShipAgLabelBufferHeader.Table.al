@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 table 5232728 "Ship. Ag. Label Buffer Header"
 {
     // beterna LF bsf 23.08.2017 - neues Feld "Pickup"

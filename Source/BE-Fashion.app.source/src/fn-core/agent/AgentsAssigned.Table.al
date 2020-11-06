@@ -1,3 +1,7 @@
+/// <summary>
+/// [agent]
+/// Modules: 
+/// </summary>
 table 5079237 "Agents Assigned"
 {
     // Fashion PROV

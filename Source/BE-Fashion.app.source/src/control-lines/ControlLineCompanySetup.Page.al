@@ -1,3 +1,7 @@
+/// <summary>
+/// [control-lines]
+/// Modules: 
+/// </summary>
 page 5232704 "Control Line Company Setup"
 {
     // #347 BEDAV FL 01.12.16 - Objekt NEU

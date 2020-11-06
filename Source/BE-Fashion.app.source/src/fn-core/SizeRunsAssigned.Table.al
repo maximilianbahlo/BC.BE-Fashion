@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079206 "Size Runs Assigned"
 {
     // BEDAV   USC 11.06.13  Felder 4..5 angelegt

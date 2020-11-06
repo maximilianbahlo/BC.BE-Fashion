@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079471 "IN ORDRSP Header Archive"
 {
     // BEDAV FL 09.02.17 - Zeilen löschen im Delete Trigger

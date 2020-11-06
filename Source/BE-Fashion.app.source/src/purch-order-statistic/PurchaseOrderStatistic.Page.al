@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-order-statistic]
+/// Modules: 
+/// </summary>
 page 5232539 "Purchase Order Statistic"
 {
     ApplicationArea = All;

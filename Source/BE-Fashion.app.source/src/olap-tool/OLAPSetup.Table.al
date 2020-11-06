@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407609 "OLAP - Setup"
 {
     Caption = 'OLAP Setup';

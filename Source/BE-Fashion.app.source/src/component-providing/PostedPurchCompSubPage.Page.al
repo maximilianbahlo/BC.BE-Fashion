@@ -1,3 +1,7 @@
+/// <summary>
+/// [component-providing]
+/// Modules: 
+/// </summary>
 page 5407836 "Posted Purch. Comp. SubPage"
 {
     // beterna MTH 25.07.18 KBS

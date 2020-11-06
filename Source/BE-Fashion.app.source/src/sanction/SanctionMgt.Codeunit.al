@@ -1,3 +1,7 @@
+/// <summary>
+/// [sanction]
+/// Modules: 
+/// </summary>
 codeunit 5407665 "Sanction Mgt."
 {
 

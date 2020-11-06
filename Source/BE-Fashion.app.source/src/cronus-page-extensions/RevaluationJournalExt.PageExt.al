@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407892 "Revaluation Journal Ext" extends "Revaluation Journal"
 {
     layout

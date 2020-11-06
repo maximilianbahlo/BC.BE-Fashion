@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232574 "Warehouse Receipt Header Ext" extends "Warehouse Receipt Header"
 {
     // Fashion Key:

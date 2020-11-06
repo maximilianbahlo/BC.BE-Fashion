@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407874 "Purchase Lines Ext" extends "Purchase Lines"
 {
     layout

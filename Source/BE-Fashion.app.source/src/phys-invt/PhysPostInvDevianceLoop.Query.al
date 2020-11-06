@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 query 5407544 "Phys.Post.Inv. Deviance Loop"
 {
     OrderBy = Ascending (ItemCategoryCode), Ascending (ItemNo), Ascending (Colour);

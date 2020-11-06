@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407691 "Blanket Purchase Order Sub Ext" extends "Blanket Purchase Order Subform"
 {
     actions

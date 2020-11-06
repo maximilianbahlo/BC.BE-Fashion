@@ -1,3 +1,7 @@
+/// <summary>
+/// [posted-doc-deletion]
+/// Modules: 
+/// </summary>
 codeunit 5407598 "PostTrans-Delete"
 {
     trigger OnRun()

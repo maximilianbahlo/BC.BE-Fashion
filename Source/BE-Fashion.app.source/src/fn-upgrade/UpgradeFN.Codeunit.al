@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-upgrade]
+/// Modules: 
+/// </summary>
 codeunit 5407699 "Upgrade FN"
 {
     // beterna CLI 15.07.18 Objekt angelegt

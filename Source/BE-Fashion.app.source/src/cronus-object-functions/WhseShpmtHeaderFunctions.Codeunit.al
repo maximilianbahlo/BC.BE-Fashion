@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079426 "Whse. Shpmt. Header Functions"
 {
     // beterna CLI 05.03.19 Objekt angelegt, Code-Isolierung: Code aus COD12 ausgelagert

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5232576 "Model Picture"
 {
     // BEDAV DAN 15.04.2014 Anpassung für FDOC

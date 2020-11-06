@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 codeunit 5138724 "Phys. Invt. Order Header Func."
 {
     // beterna CLI 01.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5875 "Phys. Invt. Order Header" ausgelagert:

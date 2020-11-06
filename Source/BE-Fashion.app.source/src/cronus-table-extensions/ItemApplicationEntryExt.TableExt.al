@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407858 "Item Application Entry Ext" extends "Item Application Entry"
 {
     // Fashion BEDAV USC 09.10.14 - neues Feld 5079200, für Ausgleichspostennr. bei Umlagerung eines Artikels mit Durchschnittspreisbewertung

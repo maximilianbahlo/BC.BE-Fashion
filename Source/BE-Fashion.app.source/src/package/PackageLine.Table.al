@@ -1,3 +1,7 @@
+/// <summary>
+/// [package]
+/// Modules: 
+/// </summary>
 table 5079416 "Package Line"
 {
     // BEDAV USC 13.05.14 Colour Text => Colour Description
@@ -111,13 +115,11 @@ table 5079416 "Package Line"
             Caption = 'Source Line No.';
             Editable = false;
         }
-        field(104; "Source Document"; Option)
+        field(104; "Source Document"; Enum "Warehouse Activity Source Document")
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document';
             Editable = false;
-            OptionCaption = ',Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer';
-            OptionMembers = ,"Sales Order",,,"Sales Return Order","Purchase Order",,,"Purchase Return Order",,"Outbound Transfer";
         }
         field(105; "Create from User"; Code[50])
         {
@@ -138,7 +140,7 @@ table 5079416 "Package Line"
         field(5407507; "Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup ("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = Lookup("Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';

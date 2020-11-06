@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407551 "Contact Export"
 {
     // Fashion BE.Commerce

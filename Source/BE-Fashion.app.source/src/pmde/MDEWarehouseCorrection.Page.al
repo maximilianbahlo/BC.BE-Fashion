@@ -1,4 +1,8 @@
 /// <summary>
+/// [pmde]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [pmde]
 /// </summary>
@@ -18,23 +22,27 @@ page 5407716 "MDE Warehouse Correction"
     {
         area(content)
         {
-            usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            usercontrol(SoundHandler; "BET FN SoundHandler")
             {
-
-                trigger ControlAddInReady()
-                begin
-                    InitXpansionMDE(Rec);
-                end;
-
-                trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-                begin
-                    HandleXpansionMDE(nodeID, eventName, value, Rec);
-                end;
-
-                trigger CloseRequested()
-                begin
-                end;
+                ApplicationArea = All;
             }
+            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            // {
+
+            //     trigger ControlAddInReady()
+            //     begin
+            //         InitXpansionMDE(Rec);
+            //     end;
+
+            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
+            //     begin
+            //         HandleXpansionMDE(nodeID, eventName, value, Rec);
+            //     end;
+
+            //     trigger CloseRequested()
+            //     begin
+            //     end;
+            // }
             field("Reason Code"; "Reason Code")
             {
                 Tooltip = 'Specifies the value of the Reason Code field.';
@@ -193,7 +201,6 @@ page 5407716 "MDE Warehouse Correction"
         ScanState_G: Option Bin,Item,Location;
         XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox,NumPad;
         NodeID_G: Option GuidingButtonID,ToggleSwitchID,PutBoxID,ToggleSwitchID2;
-        XpansionAudio_G: Option " ",Hint,Success,Error,ErrorScan;
         NegativeAdjusmentLbl: Label 'Neg. Adjustment';
         Cancel_G: Boolean;
         NegAdjustment_G: Boolean;
@@ -229,9 +236,9 @@ page 5407716 "MDE Warehouse Correction"
                 ScanState_G := ScanState_G::Bin;
             end;
         end;
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + TextPushButton_L + ',colour:normal');
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'keypressevent:true,title:' + Text_L + ',scanactive:false');
-        CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitchID), '', 'value:' + CancelScanLbl + ',active:false');
+        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + TextPushButton_L + ',colour:normal');
+        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'keypressevent:true,title:' + Text_L + ',scanactive:false');
+        // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitchID), '', 'value:' + CancelScanLbl + ',active:false');
         //CurrPage.Xpansion.AddElement(FORMAT(XpansionElements_G::ToggleSwitch),FORMAT(NodeID_G::ToggleSwitchID2),'','value:' + Text004_L + ',active:false');
         NegAdjustment_G := true;
         Cancel_G := false;
@@ -252,7 +259,7 @@ page 5407716 "MDE Warehouse Correction"
             Format(NodeID_G::PutBoxID):
                 NodeID_G := NodeID_G::PutBoxID;
             else
-                PlaySound(XpansionAudio_G::Error);
+                PlaySound(Enum::"BET FN AudioType"::Error);
                 Error(NodeNotImplementedErr);
         end;
 
@@ -300,22 +307,9 @@ page 5407716 "MDE Warehouse Correction"
         end;
     end;
 
-    local procedure PlaySound(XpansionAudio_P: Option " ",Hint,Success,Error,ErrorScan)
-    var
-        GeneralMDE_LC: Codeunit C_5778_WhseCreatePick_EH;
+    local procedure PlaySound(BETFNAudioType: Enum "BET FN AudioType")
     begin
-        case XpansionAudio_P of
-            XpansionAudio_P::Error:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::Error));
-            XpansionAudio_P::ErrorScan:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::ErrorScan));
-            XpansionAudio_P::Hint:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::Hint));
-            XpansionAudio_P::Success:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_G::Success));
-            XpansionAudio_P::" ":
-                ;
-        end;
+        CurrPage.SoundHandler.Play(BETFNAudioType);
         Sleep(50);
     end;
 
@@ -325,13 +319,13 @@ page 5407716 "MDE Warehouse Correction"
         ErrorMessage_L: Text;
     begin
         if MDEWarehouseCorrectionMgt_LC.BinCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
-            PlaySound(XpansionAudio_G::Success);
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + ItemLbl);
+            PlaySound(Enum::"BET FN AudioType"::Success);
+            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + ItemLbl);
             ScanState_G := ScanState_G::Item;
         end else begin
             Message(ErrorMessage_L);
-            PlaySound(XpansionAudio_G::Error);
+            PlaySound(Enum::"BET FN AudioType"::Error);
         end;
     end;
 
@@ -341,13 +335,13 @@ page 5407716 "MDE Warehouse Correction"
         ErrorMessage_L: Text;
     begin
         if MDEWarehouseCorrectionMgt_LC.ScannedItemCodeIsValid(MDEProcess_PT, MDEProcess_GTT, Value_P, ErrorMessage_L, Cancel_G) then begin
-            PlaySound(XpansionAudio_G::Success);
+            PlaySound(Enum::"BET FN AudioType"::Success);
             UpdateTotals(MDEProcess_PT);
         end else begin
             Message(ErrorMessage_L);
-            PlaySound(XpansionAudio_G::Error);
+            PlaySound(Enum::"BET FN AudioType"::Error);
         end;
-        CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
     end;
 
     local procedure LocationScan(var MDEProcess_PT: Record "MDE Process"; Value_P: Text)
@@ -359,7 +353,7 @@ page 5407716 "MDE Warehouse Correction"
         TextPushButton_L: Text;
     begin
         if MDEWarehouseCorrectionMgt_LC.LocationCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
-            PlaySound(XpansionAudio_G::Success);
+            PlaySound(Enum::"BET FN AudioType"::Success);
 
             Text_L := ItemLbl;
             TextPushButton_L := PostLbl;
@@ -369,16 +363,16 @@ page 5407716 "MDE Warehouse Correction"
                 ScanState_G := ScanState_G::Bin;
             end;
 
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::GuidingButtonID), 'init', 'value:' + PostLbl);
+            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::GuidingButtonID), 'init', 'value:' + PostLbl);
 
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + BinLbl);
+            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + BinLbl);
             ScanState_G := ScanState_G::Bin;
         end else begin
             Message(ErrorMessage_L);
-            PlaySound(XpansionAudio_G::Error);
+            PlaySound(Enum::"BET FN AudioType"::Error);
         end;
-        CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+        // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
     end;
 
     local procedure ShowScanResult(var MDEProcess_PT: Record "MDE Process")
@@ -420,7 +414,7 @@ page 5407716 "MDE Warehouse Correction"
         if MDEWarehouseCorrectionMgt_LC.CreateAndPostWhseCorrection(MDEProcess_PT, MDEProcess_GTT, ErrorMessage_L, NegAdjustment_G) then begin
             Message(WasPostedMsg);
             SetScanStateFromLocation(MDEProcess_PT);
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::ToggleSwitchID), 'init', 'active:false');
+            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::ToggleSwitchID), 'init', 'active:false');
             Cancel_G := false;
         end else
             if ErrorMessage_L <> '' then
@@ -432,7 +426,7 @@ page 5407716 "MDE Warehouse Correction"
         MDEWarehouseCorrectionMgt_LC: Codeunit "MDE Warehouse Correction Mgt.";
     begin
         if MDEWarehouseCorrectionMgt_LC.SelectLocation(MDEProcess_PT) then begin
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
+            // CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'value:');
             SetScanStateFromLocation(MDEProcess_PT);
         end;
     end;
@@ -449,14 +443,14 @@ page 5407716 "MDE Warehouse Correction"
     var
         Location_LT: Record Location;
     begin
-        Location_LT.Get(MDEProcess_PT."Location Code");
-        if Location_LT."Bin Mandatory" then begin
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + BinLbl);
-            ScanState_G := ScanState_G::Bin;
-        end else begin
-            CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + ItemLbl);
-            ScanState_G := ScanState_G::Item;
-        end;
+        //     Location_LT.Get(MDEProcess_PT."Location Code");
+        //     if Location_LT."Bin Mandatory" then begin
+        //         CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + BinLbl);
+        //         ScanState_G := ScanState_G::Bin;
+        //     end else begin
+        //         CurrPage.Xpansion.UpdateElement(Format(NodeID_G::PutBoxID), 'init', 'title:' + ItemLbl);
+        //         ScanState_G := ScanState_G::Item;
+        //     end;
     end;
 
     local procedure SelectReasonCode(var MDEProcess_PT: Record "MDE Process")

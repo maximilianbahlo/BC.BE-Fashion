@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079360 "Outstanding Orders"
 {
     // BEDAV CLI 08.04.16 Ticket 516 -> Bericht kompilierbar gemacht, Feld PurchaseLine."Quantity (Single)" entfernt

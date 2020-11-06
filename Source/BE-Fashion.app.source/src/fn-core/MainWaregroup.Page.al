@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079282 "Main Waregroup"
 {
     // BEDAV USC 22.07.14 - Fktn. GetSelectionFilter, SetSelection

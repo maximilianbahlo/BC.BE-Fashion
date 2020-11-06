@@ -1,3 +1,7 @@
+/// <summary>
+/// [logistic-correction]
+/// Modules: 
+/// </summary>
 codeunit 5407653 "Logistic Correction Mgt."
 {
 

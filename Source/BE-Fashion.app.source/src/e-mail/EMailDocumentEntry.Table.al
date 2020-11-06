@@ -1,3 +1,7 @@
+/// <summary>
+/// [e-mail]
+/// Modules: 
+/// </summary>
 table 5079422 "E - Mail Document Entry"
 {
     Caption = 'E - Mail Document Entry';

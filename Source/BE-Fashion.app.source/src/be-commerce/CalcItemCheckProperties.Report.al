@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 report 5407541 "Calc Item Check Properties"
 {
     ApplicationArea = All;

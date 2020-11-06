@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079210 "Item Category Size Runs"
 {
     ApplicationArea = All;

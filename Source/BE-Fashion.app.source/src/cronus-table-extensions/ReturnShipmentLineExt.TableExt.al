@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232562 "Return Shipment Line Ext" extends "Return Shipment Line"
 {
     // Fashion Key:

@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-proposal]
+/// Modules: 
+/// </summary>
 table 5232710 "Order Proposal Header"
 {
     // beterna MTH 25.07.18 KBS

@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-block]
+/// Modules: 
+/// </summary>
 codeunit 5138653 "Customer Block Reason Mgt."
 {
     // BEDAV FD 26.01.17 New Object

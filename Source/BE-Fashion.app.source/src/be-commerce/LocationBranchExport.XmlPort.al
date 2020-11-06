@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407553 "Location Branch Export"
 {
     // Fashion BE.Commerce

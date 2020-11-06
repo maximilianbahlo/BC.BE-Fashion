@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079430 "Type of Send Document"
 {
     Caption = 'Type of Send Document';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-proposal]
+/// Modules: 
+/// </summary>
 page 5232713 "Order Proposal"
 {
     // beterna MTH 25.07.18 KBS

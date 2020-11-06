@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079206 "Sales Quote Subform Ext" extends "Sales Quote Subform"
 {
     layout

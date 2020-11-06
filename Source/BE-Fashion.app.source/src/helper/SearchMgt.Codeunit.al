@@ -1,3 +1,7 @@
+/// <summary>
+/// [helper]
+/// Modules: 
+/// </summary>
 codeunit 5407520 "Search Mgt."
 {
     // BEDAV USC 17.07.14

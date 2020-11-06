@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138727 "Prod. Order Line Functions"
 {
     // beterna CLI 02.08.19 Code-Isolierung: FN-Funktionen aus TAB5406 "Prod. Order Line" ausgelagert

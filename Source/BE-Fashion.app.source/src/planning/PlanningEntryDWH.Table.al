@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 table 5138634 "Planning Entry (DWH)"
 {
     // BEDAV LINK 110330 : 3 separate Felder für Speicherung des Anfangsbestandes

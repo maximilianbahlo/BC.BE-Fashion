@@ -1,3 +1,7 @@
+/// <summary>
+/// [label-print-job]
+/// Modules: 
+/// </summary>
 query 5407668 "Label Print Job Bin Content"
 {
     Caption = 'Label Print Job Bin Content';

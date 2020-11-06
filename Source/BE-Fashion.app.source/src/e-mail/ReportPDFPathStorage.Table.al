@@ -1,3 +1,7 @@
+/// <summary>
+/// [e-mail]
+/// Modules: 
+/// </summary>
 table 5079421 "Report PDF Path Storage"
 {
     Caption = 'Report PDF Path Storage';

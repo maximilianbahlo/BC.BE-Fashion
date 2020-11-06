@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5079495 "IN DESADV List"
 {
     // BEDAV BL 02.02.2017 : Layout

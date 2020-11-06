@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-search]
+/// Modules: 
+/// </summary>
 table 5407522 "Related Sales Order Buffer"
 {
     // BEDAV USC 17.07.14

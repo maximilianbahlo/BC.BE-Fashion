@@ -1,3 +1,7 @@
+/// <summary>
+/// [order-proposal]
+/// Modules: 
+/// </summary>
 query 5232710 "Sales Line OrdProp"
 {
     // beterna MTH 10.09.18 Umstellung auf Basismengen

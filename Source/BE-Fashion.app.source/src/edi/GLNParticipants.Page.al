@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407753 "GLN Participants"
 {
     ApplicationArea = All;

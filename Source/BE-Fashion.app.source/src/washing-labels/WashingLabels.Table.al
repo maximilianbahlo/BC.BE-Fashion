@@ -1,3 +1,7 @@
+/// <summary>
+/// [washing-labels]
+/// Modules: 
+/// </summary>
 table 5138713 "Washing Labels"
 {
     // beterna FD 09.03.17  - #864 Reihenfolgefeld für korrekte Sortierung lt. Textilkennzeichnungsgesetz

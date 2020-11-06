@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5138681 "Colour Position Text"
 {
     ApplicationArea = All;

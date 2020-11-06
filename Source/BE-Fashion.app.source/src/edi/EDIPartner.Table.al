@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5407700 "EDI Partner"
 {
     // BEDAV BL 08.03.2016 : neues Feld "Create OUT PRICAT"

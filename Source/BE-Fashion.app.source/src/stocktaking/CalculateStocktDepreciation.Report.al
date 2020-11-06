@@ -1,3 +1,7 @@
+/// <summary>
+/// [stocktaking]
+/// Modules: 
+/// </summary>
 report 5079351 "Calculate Stockt. Depreciation"
 {
     ApplicationArea = All;

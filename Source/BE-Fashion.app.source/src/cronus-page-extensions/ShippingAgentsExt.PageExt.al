@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079213 "Shipping Agents Ext" extends "Shipping Agents"
 {
     layout

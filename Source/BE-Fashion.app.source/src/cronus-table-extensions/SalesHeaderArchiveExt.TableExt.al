@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232698 "Sales Header Archive Ext" extends "Sales Header Archive"
 {
     // Fashion BC,EDI,IC,FK,KBS

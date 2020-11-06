@@ -1,3 +1,7 @@
+/// <summary>
+/// [price-management]
+/// Modules: 
+/// </summary>
 report 5079252 "Gross Sales Price Mod."
 {
     // BEDAV TB 16.01.15 komplett Überarbeitung

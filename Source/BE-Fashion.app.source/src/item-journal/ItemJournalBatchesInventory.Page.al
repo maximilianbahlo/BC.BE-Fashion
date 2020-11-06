@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-journal]
+/// Modules: 
+/// </summary>
 page 5232658 "Item Journal Batches Inventory"
 {
     ApplicationArea = All;

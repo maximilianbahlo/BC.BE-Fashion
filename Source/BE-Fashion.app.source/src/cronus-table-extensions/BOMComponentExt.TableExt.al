@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407846 "BOM Component Ext" extends "BOM Component"
 {
     // Fashion:  Parent Variant Code added to Primary Key

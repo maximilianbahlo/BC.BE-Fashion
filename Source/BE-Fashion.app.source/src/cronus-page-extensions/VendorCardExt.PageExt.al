@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079222 "Vendor Card Ext" extends "Vendor Card"
 {
     layout

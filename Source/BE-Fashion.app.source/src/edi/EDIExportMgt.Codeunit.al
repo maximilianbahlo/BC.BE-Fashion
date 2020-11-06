@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 codeunit 5407707 "EDI Export Mgt."
 {
     // BEDAV BL 24.05.2016 : OpenSourceDocuments OUT DESADV/OUT INVOIC

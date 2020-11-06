@@ -1,3 +1,7 @@
+/// <summary>
+/// [in-season-controlling]
+/// Modules: 
+/// </summary>
 page 5232689 "In-Season Controlling Matrix"
 {
     // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part

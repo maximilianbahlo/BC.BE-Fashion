@@ -1,4 +1,8 @@
 /// <summary>
+/// [scancheck]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [scancheck] [pmde]
 /// </summary>
@@ -62,7 +66,7 @@ page 5407685 "Scan Check Brick"
                         Clear(Scan_G);
                         Cancel_G := false;
                         CurrPage.Update(false);
-                        CurrPage.Xpansion.Focus(BarcodeScanCap_G);
+                        CurrPage.FocusHandler.Focus(BarcodeScanCap_G);
 
                     end;
                 }
@@ -216,21 +220,9 @@ page 5407685 "Scan Check Brick"
                         BlankZero = true;
                         Caption = 'Differenzmenge';
                     }
-                    usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+                    usercontrol(FocusHandler; "BET FN FocusHandler")
                     {
-
-                        trigger ControlAddInReady()
-                        begin
-                            CurrPage.Xpansion.Focus(BarcodeScanCap_G);
-                        end;
-
-                        trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-                        begin
-                        end;
-
-                        trigger CloseRequested()
-                        begin
-                        end;
+                        ApplicationArea = All;
                     }
                 }
             }
@@ -700,6 +692,7 @@ page 5407685 "Scan Check Brick"
     begin
         Qty_G := 1;
         SetGlobals(ScanCheckHeader_GT);
+        CurrPage.FocusHandler.Focus(BarcodeScanCap_G);
     end;
 
     var

@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 codeunit 5407550 "Webshop Import Error Mgt."
 {
     // Fashion BE.Commerce

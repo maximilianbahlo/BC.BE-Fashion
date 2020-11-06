@@ -1,3 +1,7 @@
+/// <summary>
+/// [in-season-controlling]
+/// Modules: 
+/// </summary>
 page 5232688 "In-Season Subpage"
 {
     // beterna FD 04.09.18  - Merge JF/ML-Erweiterungen

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 report 5079440 "Intialize OUT SLSRPT Entries"
 {
     // Initialisiert nachtrõglich OUT SLSRPT Posten fü³r einen Lieferanten

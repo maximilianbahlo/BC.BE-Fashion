@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5232725 "Picking Proposal Line FactBox"
 {
     Caption = 'Picking Proposal Line FactBox';

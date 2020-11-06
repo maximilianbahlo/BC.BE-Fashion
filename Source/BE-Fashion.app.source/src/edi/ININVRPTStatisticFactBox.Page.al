@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407791 "IN INVRPT Statistic FactBox"
 {
     Caption = 'IN INVRPT Statistic';

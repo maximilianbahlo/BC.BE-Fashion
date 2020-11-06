@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 page 5079313 "Sls. Line Matrix"
 {
     // BEDAV   SF 18.03.16  neue Fkt. DisbandMatrix und Trigger OnClosePage() angefügt

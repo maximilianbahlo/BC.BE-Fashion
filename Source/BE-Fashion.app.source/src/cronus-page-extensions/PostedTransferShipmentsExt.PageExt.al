@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407822 "Posted Transfer Shipments Ext" extends "Posted Transfer Shipments"
 {
     layout

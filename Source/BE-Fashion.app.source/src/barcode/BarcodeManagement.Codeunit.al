@@ -1,3 +1,7 @@
+/// <summary>
+/// [barcode]
+/// Modules: 
+/// </summary>
 codeunit 5407858 "Barcode Management"
 {
     // beterna KWE 06.08.18 - angelegt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138683 "ArchiveManagement Functions"
 {
     // beterna SKe 16.07.2019 - erstellt.

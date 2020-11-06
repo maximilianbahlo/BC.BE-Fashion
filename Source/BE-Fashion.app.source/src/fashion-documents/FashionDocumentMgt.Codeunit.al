@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-documents]
+/// Modules: 
+/// </summary>
 codeunit 5232724 "Fashion Document Mgt."
 {
     trigger OnRun()

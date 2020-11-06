@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 codeunit 5407595 "Ftp Management"
 {
     // beterna KWE 11.07.19 - angelegt

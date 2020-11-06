@@ -1,3 +1,7 @@
+/// <summary>
+/// [depreciated-objects]
+/// Modules: 
+/// </summary>
 table 5407530 "Item Inventory Built"
 {
     Caption = 'Item Inventory Built';

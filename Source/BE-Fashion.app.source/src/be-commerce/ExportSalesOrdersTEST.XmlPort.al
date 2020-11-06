@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 xmlport 5407560 "Export Sales Orders TEST"
 {
     // Fashion BE.Commerce

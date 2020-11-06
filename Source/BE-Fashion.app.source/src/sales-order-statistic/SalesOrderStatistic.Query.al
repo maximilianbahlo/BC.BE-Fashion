@@ -1,3 +1,7 @@
+/// <summary>
+/// [sales-order-statistic]
+/// Modules: 
+/// </summary>
 query 5407542 "Sales Order Statistic"
 {
     Caption = 'Sales Order Statistic';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5232720 "Picking Prpsl. Order Subf."
 {
     // BEDAV FD 26.01.17 Felder Sperrcode und Beschreibung eingeblendet

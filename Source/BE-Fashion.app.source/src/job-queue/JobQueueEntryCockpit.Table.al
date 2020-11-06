@@ -1,3 +1,7 @@
+/// <summary>
+/// [job-queue]
+/// Modules: 
+/// </summary>
 table 5079441 "Job Queue Entry Cockpit"
 {
     Caption = 'Job Queue Entry Cockpit';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 page 5079329 "Commission Calculation Subform"
 {
     // BEDAV USC 14.11.14

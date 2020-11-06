@@ -1,3 +1,7 @@
+/// <summary>
+/// [item-search]
+/// Modules: 
+/// </summary>
 page 5407520 "Item Search"
 {
     // BEDAV USC 17.07.14

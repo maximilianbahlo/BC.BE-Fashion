@@ -1,3 +1,7 @@
+/// <summary>
+/// [sanction]
+/// Modules: 
+/// </summary>
 table 5407666 "Sanction Line"
 {
     Caption = 'Sanction Line';

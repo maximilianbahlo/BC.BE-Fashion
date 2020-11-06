@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079455 "OUT PRICAT Line"
 {
     // BEDAV BL 10.03.2016 : neue Felder 1091 - 1095

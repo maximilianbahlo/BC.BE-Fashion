@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138659 "Planning View Subpage"
 {
     // BEDAV ASH 160107 : Umsatzanteile

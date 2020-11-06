@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 codeunit 5079200 "Fashion Initialize"
 {
     // BEDAV USC 07.06.13 Erweiterungen aus Fashion Setup eingebaut

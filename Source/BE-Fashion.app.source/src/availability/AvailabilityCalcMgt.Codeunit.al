@@ -1,3 +1,7 @@
+/// <summary>
+/// [availability]
+/// Modules: 
+/// </summary>
 codeunit 5079201 "Availability Calc. Mgt."
 {
     // Fashion NAS,WHS

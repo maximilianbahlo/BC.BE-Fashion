@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079440 "EDI Setup"
 {
     // BEDAV USC 28.05.13 Felder 151 + 152 aus Terrax übernommen

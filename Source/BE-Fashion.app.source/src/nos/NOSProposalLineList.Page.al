@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 page 5079377 "NOS Proposal Line List"
 {
     ApplicationArea = All;

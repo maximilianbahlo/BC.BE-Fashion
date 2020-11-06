@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5232609 "Purchaser Activities"
 {
     // Form 9073

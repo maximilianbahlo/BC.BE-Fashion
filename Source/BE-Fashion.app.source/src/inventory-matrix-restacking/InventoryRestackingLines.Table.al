@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix-restacking]
+/// Modules: 
+/// </summary>
 table 5407803 "Inventory Restacking Lines"
 {
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code

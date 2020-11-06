@@ -1,3 +1,7 @@
+/// <summary>
+/// [collection]
+/// Modules: 
+/// </summary>
 page 5138728 "Collection Line Group Subform"
 {
     Caption = 'Inits';

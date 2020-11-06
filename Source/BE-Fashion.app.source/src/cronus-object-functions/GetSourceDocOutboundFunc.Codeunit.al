@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5138704 "Get Source Doc. Outbound Func."
 {
     // beterna CLI 25.07.19 Objekt angelegt, Fkt. CreateFromSalesOrderForLogist_FN gelöscht

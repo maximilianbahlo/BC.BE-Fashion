@@ -1,3 +1,7 @@
+/// <summary>
+/// [label-print-job]
+/// Modules: 
+/// </summary>
 table 5079322 "Label Print Job Tracking Line"
 {
 

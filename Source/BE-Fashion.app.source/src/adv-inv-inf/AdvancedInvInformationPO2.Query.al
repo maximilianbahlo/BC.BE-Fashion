@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-inv-inf]
+/// Modules: 
+/// </summary>
 query 5079200 "Advanced Inv. Information PO 2"
 {
     // BEDAV SCH ASH 151209 : HEader mit eingebaut für Beschreibung

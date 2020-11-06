@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-line-matrix]
+/// Modules: 
+/// </summary>
 page 5079330 "Purchase Line Matrix"
 {
     // BEDAV   CLI 06.08.15 - PageAction AddNewColour hinzugefügt

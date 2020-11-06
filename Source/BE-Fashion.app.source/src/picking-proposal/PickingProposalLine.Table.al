@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 table 5232715 "Picking Proposal Line"
 {
     // BEDAV USC 29.10.14 - Felder 90..94

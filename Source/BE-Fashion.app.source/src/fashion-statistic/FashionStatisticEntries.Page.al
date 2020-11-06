@@ -1,3 +1,7 @@
+/// <summary>
+/// [fashion-statistic]
+/// Modules: 
+/// </summary>
 page 5138632 "Fashion Statistic Entries"
 {
     ApplicationArea = All;

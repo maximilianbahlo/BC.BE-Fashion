@@ -1,3 +1,7 @@
+/// <summary>
+/// [commission]
+/// Modules: 
+/// </summary>
 page 5232630 "Document Commission Lines"
 {
     // BEDAV SF 04.05.15 manuell Prov Zeilen

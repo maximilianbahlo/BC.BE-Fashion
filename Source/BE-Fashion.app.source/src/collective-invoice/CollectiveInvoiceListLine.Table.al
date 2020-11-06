@@ -1,3 +1,7 @@
+/// <summary>
+/// [collective-invoice]
+/// Modules: 
+/// </summary>
 table 5407838 "Collective Invoice List Line"
 {
     // beterna MTH 08.10.18 Objekt erstellt aus bb

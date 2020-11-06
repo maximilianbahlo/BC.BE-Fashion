@@ -1,3 +1,7 @@
+/// <summary>
+/// [distribution]
+/// Modules: 
+/// </summary>
 table 5079291 "Distribution Header Sale"
 {
     // BEDAV USC 13.05.14 Colour Text => Colour Description

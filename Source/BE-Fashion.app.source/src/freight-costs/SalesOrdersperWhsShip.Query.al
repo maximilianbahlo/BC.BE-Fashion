@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-costs]
+/// Modules: 
+/// </summary>
 query 5407549 "Sales Orders per WhsShip"
 {
     // BEDAV SF 26.02.16 Verwendung in C64

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079486 "OUT DESADV Line"
 {
     // BEDAV BL 02.01.2017 : Feld 1028 lt. Schnittstellenbeschreibung ergänzt

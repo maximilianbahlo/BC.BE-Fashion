@@ -1,3 +1,7 @@
+/// <summary>
+/// [customer-search]
+/// Modules: 
+/// </summary>
 page 5407528 "Related Sales Orders FactBox"
 {
     Caption = 'Related Orders';

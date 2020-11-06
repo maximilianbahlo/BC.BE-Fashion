@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407820 "Posted Sales Shpt. Subform Ext" extends "Posted Sales Shpt. Subform"
 {
     layout

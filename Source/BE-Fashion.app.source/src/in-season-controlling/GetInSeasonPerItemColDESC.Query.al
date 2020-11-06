@@ -1,3 +1,7 @@
+/// <summary>
+/// [in-season-controlling]
+/// Modules: 
+/// </summary>
 query 5407656 "GetInSeason Per Item Col. DESC"
 {
     // beterna FD 04.09.18  - Merge aus JF/ML-Erweiterungen

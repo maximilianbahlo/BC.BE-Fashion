@@ -1,3 +1,7 @@
+/// <summary>
+/// [label-print-job]
+/// Modules: 
+/// </summary>
 page 5079323 "Label Print Job Tracking Lines"
 {
     ApplicationArea = All;

@@ -1517,7 +1517,7 @@
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!CrossReferenceNo_SalesLine_Caption.Value &amp; ": " &amp; Fields!CrossReferenceNo_SalesLine.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!ItemReferenceNo_SalesLine_Caption.Value &amp; ": " &amp; Fields!ItemReferenceNo_SalesLine.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -5653,7 +5653,7 @@
                                       </TablixMember>
                                       <TablixMember>
                                         <Visibility>
-                                          <Hidden>=(Fields!CrossReferenceNo_SalesLine.Value = String.Empty) OR (Fields!Qty_SalesLine.Value = 0)</Hidden>
+                                          <Hidden>=(Fields!ItemReferenceNo_SalesLine.Value = String.Empty) OR (Fields!Qty_SalesLine.Value = 0)</Hidden>
                                         </Visibility>
                                         <KeepWithGroup>After</KeepWithGroup>
                                       </TablixMember>
@@ -21545,14 +21545,14 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                       <TablixCell />
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="SalesLineMatrixEntry_CrossReferenceNo">
+                                          <Textbox Name="SalesLineMatrixEntry_ItemReferenceNo">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=Fields!SalesLineMatrixEntry_CrossReferenceNo_Caption.Value &amp; " " &amp; Fields!SalesLineMatrixEntry_CrossReferenceNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=Fields!SalesLineMatrixEntry_ItemReferenceNo_Caption.Value &amp; " " &amp; Fields!SalesLineMatrixEntry_ItemReferenceNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -21562,7 +21562,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>SalesLineMatrixEntry_CrossReferenceNo</rd:DefaultName>
+                                            <rd:DefaultName>SalesLineMatrixEntry_ItemReferenceNo</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -29845,7 +29845,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                             <Group Name="CrossReferenceLines">
                                               <Filters>
                                                 <Filter>
-                                                  <FilterExpression>Fields!SalesLineMatrixEntry_CrossReferenceNo.Value</FilterExpression>
+                                                  <FilterExpression>Fields!SalesLineMatrixEntry_ItemReferenceNo.Value</FilterExpression>
                                                   <Operator>GreaterThan</Operator>
                                                   <FilterValues>
                                                     <FilterValue>""</FilterValue>
@@ -29854,7 +29854,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                               </Filters>
                                             </Group>
                                             <Visibility>
-                                              <Hidden>=isnothing(Fields!SalesLineMatrixEntry_CrossReferenceNo.Value)</Hidden>
+                                              <Hidden>=isnothing(Fields!SalesLineMatrixEntry_ItemReferenceNo.Value)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                           <TablixMember>
@@ -30366,7 +30366,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=First(Fields!CancelReasonCaption_CancelledSalesLine.Value)</Value>
+                                                    <Value EvaluationMode="Auto">=First(Fields!CancelReasonCaptionLbl_CancelledSalesLine.Value)</Value>
                                                     <Style>
                                                       <FontFamily>segoe uI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -32420,11 +32420,11 @@ End Function</Code>
         <Field Name="ShipmentDate_SalesLine">
           <DataField>ShipmentDate_SalesLine</DataField>
         </Field>
-        <Field Name="CrossReferenceNo_SalesLine_Caption">
-          <DataField>CrossReferenceNo_SalesLine_Caption</DataField>
+        <Field Name="ItemReferenceNo_SalesLine_Caption">
+          <DataField>ItemReferenceNo_SalesLine_Caption</DataField>
         </Field>
-        <Field Name="CrossReferenceNo_SalesLine">
-          <DataField>CrossReferenceNo_SalesLine</DataField>
+        <Field Name="ItemReferenceNo_SalesLine">
+          <DataField>ItemReferenceNo_SalesLine</DataField>
         </Field>
         <Field Name="DimensionLoop2_Number">
           <DataField>DimensionLoop2_Number</DataField>
@@ -33188,11 +33188,11 @@ End Function</Code>
         <Field Name="SalesLineMatrixEntry_Size">
           <DataField>SalesLineMatrixEntry_Size</DataField>
         </Field>
-        <Field Name="SalesLineMatrixEntry_CrossReferenceNo_Caption">
-          <DataField>SalesLineMatrixEntry_CrossReferenceNo_Caption</DataField>
+        <Field Name="SalesLineMatrixEntry_ItemReferenceNo_Caption">
+          <DataField>SalesLineMatrixEntry_ItemReferenceNo_Caption</DataField>
         </Field>
-        <Field Name="SalesLineMatrixEntry_CrossReferenceNo">
-          <DataField>SalesLineMatrixEntry_CrossReferenceNo</DataField>
+        <Field Name="SalesLineMatrixEntry_ItemReferenceNo">
+          <DataField>SalesLineMatrixEntry_ItemReferenceNo</DataField>
         </Field>
         <Field Name="VATCounter_Number">
           <DataField>VATCounter_Number</DataField>

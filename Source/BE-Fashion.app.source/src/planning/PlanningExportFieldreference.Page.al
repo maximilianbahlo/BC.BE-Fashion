@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138641 "Planning Export Fieldreference"
 {
     ApplicationArea = All;

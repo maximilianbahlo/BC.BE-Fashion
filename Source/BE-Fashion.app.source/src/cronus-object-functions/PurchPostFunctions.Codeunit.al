@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079444 "Purch-Post Functions"
 {
     // beterna SKe 06.05.2019 - erstellt.

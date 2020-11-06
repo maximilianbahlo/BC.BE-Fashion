@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 page 5407843 "Shipping Agent Tacking Nos."
 {
     // beterna bsf 07.11.2018 Objekt angelegt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232585 "Production BOM Line Functions"
 {
     // beterna KWE 03.01.2020 - angelegt

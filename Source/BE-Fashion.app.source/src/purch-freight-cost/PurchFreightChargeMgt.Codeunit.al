@@ -1,4 +1,8 @@
 /// <summary>
+/// [purch-freight-cost]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// Codeunit contains functions to add a freight cost line to the document.
 /// Modules: [freight-cost-line]
 /// </summary>

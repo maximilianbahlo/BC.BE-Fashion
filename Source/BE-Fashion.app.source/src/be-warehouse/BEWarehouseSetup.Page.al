@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-warehouse]
+/// Modules: 
+/// </summary>
 page 5232650 "BE.Warehouse Setup"
 {
     // beterna SFI 26.04.20 diverse Felder gelöscht, siehe Tabelle

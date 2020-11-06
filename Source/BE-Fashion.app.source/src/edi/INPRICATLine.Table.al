@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079451 "IN PRICAT Line"
 {
     // beterna BL 10.05.2017 : Caption Feld 5407726 angepasst (einheitlich in allen Nachrichtenarten) ALT: "DEU=Keine Verarbeitung;ENU=No Process" (#820)

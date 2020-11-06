@@ -1,3 +1,7 @@
+/// <summary>
+/// [property]
+/// Modules: 
+/// </summary>
 page 5138710 "Property Text Line"
 {
     ApplicationArea = All;

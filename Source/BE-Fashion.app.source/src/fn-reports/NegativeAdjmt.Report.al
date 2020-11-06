@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079383 "Negative Adjmt"
 {
     ApplicationArea = All;

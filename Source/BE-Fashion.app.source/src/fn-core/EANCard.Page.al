@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 page 5079220 "EAN Card"
 {
     // BEDAV USC 14.10.15 diverse Felder ein- und ausgeblendet

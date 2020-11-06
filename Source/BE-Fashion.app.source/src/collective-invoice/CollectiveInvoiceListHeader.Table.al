@@ -1,3 +1,7 @@
+/// <summary>
+/// [collective-invoice]
+/// Modules: 
+/// </summary>
 table 5407837 "Collective Invoice List Header"
 {
     // beterna MTH 08.10.18 Objekt erstellt aus BB

@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5232653 "BE.Warehouse Activities"
 {
     // beterna USC 05.07.17 Fkt. "Stapel einrichten" eingebaut (#960)

@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 codeunit 5407546 "Webshop Item Selection Mgt."
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5079445 "Whse.-Post Shipment Functions"
 {
     // beterna SKe 10.05.2019 - erstellt.

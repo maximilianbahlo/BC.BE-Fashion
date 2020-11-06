@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407683 "Posted Whse. Shipment Hdr. Ext" extends "Posted Whse. Shipment Header"
 {
     // FASHION KEYS:  Destination No.,Destination Type

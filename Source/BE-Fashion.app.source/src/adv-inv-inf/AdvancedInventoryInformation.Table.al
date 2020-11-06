@@ -1,3 +1,7 @@
+/// <summary>
+/// [adv-inv-inf]
+/// Modules: 
+/// </summary>
 //#pragma implicitwith disable
 table 5079282 "Advanced Inventory Information"
 {

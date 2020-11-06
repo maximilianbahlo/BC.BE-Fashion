@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232683 "Warehouse Journal Line Ext" extends "Warehouse Journal Line"
 {
     // Fashion Key:

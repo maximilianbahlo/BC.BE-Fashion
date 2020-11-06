@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5232611 "Accountant Activities FN"
 {
     // Form 9073

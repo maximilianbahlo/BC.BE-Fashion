@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407862 "Item Journal Template Ext" extends "Item Journal Template"
 {
     // Fashion BEDAV USC 18.03.15 - Field 5407530 "Phys. Inventory"

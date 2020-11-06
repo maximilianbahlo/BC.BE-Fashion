@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
 table 5079255 "Supplier Condition"
 {
     // BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen

@@ -1,3 +1,7 @@
+/// <summary>
+/// [fn-reports]
+/// Modules: 
+/// </summary>
 report 5079405 "Purchase - Invoice FN"
 {
     // <changelog>

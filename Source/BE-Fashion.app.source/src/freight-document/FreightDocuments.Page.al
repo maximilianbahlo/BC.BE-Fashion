@@ -1,3 +1,7 @@
+/// <summary>
+/// [freight-document]
+/// Modules: 
+/// </summary>
 page 5079334 "Freight Documents"
 {
     ApplicationArea = All;

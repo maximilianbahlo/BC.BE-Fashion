@@ -1,3 +1,7 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
 report 5079377 "Phys. Inv. List Loc./Item Cat."
 {
     ApplicationArea = All;

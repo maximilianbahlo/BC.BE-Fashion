@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 query 5232713 "Picking Proposal Order Aggr"
 {
     Caption = 'Picking Proposal Order Aggr';

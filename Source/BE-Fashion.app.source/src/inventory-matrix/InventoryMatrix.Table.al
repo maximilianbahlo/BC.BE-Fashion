@@ -1,3 +1,7 @@
+/// <summary>
+/// [inventory-matrix]
+/// Modules: 
+/// </summary>
 table 5079315 "Inventory Matrix"
 {
     // BEDAV   USC 16.05.14 Field 1 ... Field 20: Property Numeric auf <No> gesetzt

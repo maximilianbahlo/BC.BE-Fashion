@@ -1,3 +1,7 @@
+/// <summary>
+/// [quality-check]
+/// Modules: 
+/// </summary>
 table 5407590 "Quality Check Header"
 {
     // BEDAV DAN 21.10.16 #766 Item Description von 30 auf 50 geändert

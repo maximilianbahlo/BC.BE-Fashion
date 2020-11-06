@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 page 5138651 "Planning Buffer Selection"
 {
     ApplicationArea = All;

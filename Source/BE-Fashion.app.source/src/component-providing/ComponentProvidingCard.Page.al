@@ -1,3 +1,7 @@
+/// <summary>
+/// [component-providing]
+/// Modules: 
+/// </summary>
 page 5407834 "Component Providing Card"
 {
     // beterna MTH 25.07.18 KBS

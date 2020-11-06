@@ -1,3 +1,7 @@
+/// <summary>
+/// [purch-order-split]
+/// Modules: 
+/// </summary>
 page 5407538 "Purch. Order Split List"
 {
     // HB HW 26.06.14 Übernahme aus ML

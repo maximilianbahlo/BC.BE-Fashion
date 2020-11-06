@@ -1,3 +1,7 @@
+/// <summary>
+/// [property]
+/// Modules: 
+/// </summary>
 table 5138684 "Property Text Header"
 {
     Caption = 'Property Text Header';

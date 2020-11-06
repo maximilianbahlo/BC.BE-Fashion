@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232680 "Shipment Method Ext" extends "Shipment Method"
 {
     // Fashion FK

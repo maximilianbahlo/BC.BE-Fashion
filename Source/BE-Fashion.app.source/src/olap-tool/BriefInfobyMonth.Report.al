@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 report 5407609 "Brief Info by Month"
 {
     // FN CLI 15.10.15 ReportID wird in Textkonstante Text003_G angegeben!!!

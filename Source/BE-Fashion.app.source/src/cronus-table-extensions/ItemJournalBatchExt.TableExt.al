@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407861 "Item Journal Batch Ext" extends "Item Journal Batch"
 {
     fields

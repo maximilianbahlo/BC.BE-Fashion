@@ -1,3 +1,7 @@
+/// <summary>
+/// [washing-labels]
+/// Modules: 
+/// </summary>
 page 5079344 "Washing Labels"
 {
     // USC 28.07.11 neue Pflegesymbole-Page

@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 report 5079387 "NOS Proposal Create"
 {
     ApplicationArea = All;

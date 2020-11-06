@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5232560 "Sales Comment Line Ext" extends "Sales Comment Line"
 {
     // Fashion Key:

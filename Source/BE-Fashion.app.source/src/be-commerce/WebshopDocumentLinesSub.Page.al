@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407584 "Webshop Document Lines Sub"
 {
     // Fashion BE.Commerce

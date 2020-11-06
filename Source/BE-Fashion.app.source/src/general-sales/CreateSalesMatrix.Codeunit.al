@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-sales]
+/// Modules: 
+/// </summary>
 codeunit 5079331 "Create Sales Matrix"
 {
     // BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell

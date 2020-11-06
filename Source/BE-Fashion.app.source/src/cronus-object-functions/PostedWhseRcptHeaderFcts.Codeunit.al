@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232572 "Posted Whse Rcpt Header Fcts."
 {
     // beterna KWE 27.08.2019 - angelegt

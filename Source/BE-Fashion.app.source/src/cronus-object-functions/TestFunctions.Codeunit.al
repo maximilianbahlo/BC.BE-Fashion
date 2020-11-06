@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5407683 "Test Functions"
 {
     // beterna CLI 18.11.2018 Variable Session_LT in Funktion SalesOrder_Random gelöscht
@@ -140,7 +144,7 @@ codeunit 5407683 "Test Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure Post_Random(EntryType_P: Option; var Item_PT: Record Item; LocationCode_P: Code[10]; MaxNoOfItemVariants_P: Integer; MaxNoOfPostsPerItemVariant_P: Integer; MaxInventorQuantityPerPosting_P: Integer; ShowDialog_P: Boolean)
+    procedure Post_Random(EntryType_P: Enum "Item Ledger Entry Type"; var Item_PT: Record Item; LocationCode_P: Code[10]; MaxNoOfItemVariants_P: Integer; MaxNoOfPostsPerItemVariant_P: Integer; MaxInventorQuantityPerPosting_P: Integer; ShowDialog_P: Boolean)
     var
         ItemVariant_LT: Record "Item Variant";
         ItemJournalLine_LT: Record "Item Journal Line";

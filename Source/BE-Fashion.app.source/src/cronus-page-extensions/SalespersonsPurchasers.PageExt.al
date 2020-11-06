@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079201 "Salespersons/Purchasers" extends "Salespersons/Purchasers"
 {
     actions

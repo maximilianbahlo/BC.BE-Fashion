@@ -1,3 +1,7 @@
+/// <summary>
+/// [transfer-customer]
+/// Modules: 
+/// </summary>
 codeunit 5232621 "Transfer Customer Mgt."
 {
 

@@ -1,3 +1,7 @@
+/// <summary>
+/// [planning]
+/// Modules: 
+/// </summary>
 codeunit 5138635 "Control Document Mgt."
 {
     // //### 070803 : Layout 'LIMIT' beim Erstellen der Einkaufsplanung übernehmen

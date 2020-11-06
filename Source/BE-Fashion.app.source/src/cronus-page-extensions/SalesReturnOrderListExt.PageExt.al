@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079208 "Sales Return Order List Ext" extends "Sales Return Order List"
 {
     layout

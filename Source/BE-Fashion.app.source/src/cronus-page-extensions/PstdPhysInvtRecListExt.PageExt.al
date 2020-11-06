@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407732 "Pstd Phys. Invt. Rec. List Ext" extends "Posted Phys. Invt. Rec. List"
 {
     trigger OnOpenPage()

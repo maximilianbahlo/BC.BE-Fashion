@@ -1,3 +1,7 @@
+/// <summary>
+/// [shipping-agent-label]
+/// Modules: 
+/// </summary>
 report 5232728 "Ship. Agent Label UPS"
 {
     ApplicationArea = All;

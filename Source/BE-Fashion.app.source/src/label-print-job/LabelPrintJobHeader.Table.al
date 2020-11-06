@@ -1,3 +1,7 @@
+/// <summary>
+/// [label-print-job]
+/// Modules: 
+/// </summary>
 table 5079320 "Label Print Job Header"
 {
     Caption = 'Label Print Job Header';

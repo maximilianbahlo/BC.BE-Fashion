@@ -1,3 +1,7 @@
+/// <summary>
+/// [intercompany]
+/// Modules: 
+/// </summary>
 table 5079303 "IC Inbox Item Charge As."
 {
     Caption = 'IC Inbox Item Charge Assignment';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 table 5079463 "OUT SLSRPT Line"
 {
     Caption = 'OUT SLSRPT Line';

@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5079208 "Copy Item Buffer Ext" extends "Copy Item Buffer"
 {
 

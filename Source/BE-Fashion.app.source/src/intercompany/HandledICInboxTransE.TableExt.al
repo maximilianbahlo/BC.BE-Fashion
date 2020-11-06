@@ -1,3 +1,7 @@
+/// <summary>
+/// [intercompany]
+/// Modules: 
+/// </summary>
 tableextension 5079205 "Handled IC Inbox Trans. E." extends "Handled IC Inbox Trans."
 {
     // Fashion Keys:  Whse. Receipt No.  => IC

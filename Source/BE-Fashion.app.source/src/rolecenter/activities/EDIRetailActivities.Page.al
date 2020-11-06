@@ -1,3 +1,7 @@
+/// <summary>
+/// [activities]
+/// Modules: 
+/// </summary>
 page 5232616 "EDI Retail Activities"
 {
     // BEDAV USC 19.07.13 OnOpenPage-Trigger

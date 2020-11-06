@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5079226 "Warehouse Activity List Ext" extends "Warehouse Activity List"
 {
     layout

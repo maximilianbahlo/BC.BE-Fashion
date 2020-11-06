@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
 codeunit 5232575 "Purch. Price Calc. Functions"
 {
     // beterna SKe 07.08.2019 - erstellt.

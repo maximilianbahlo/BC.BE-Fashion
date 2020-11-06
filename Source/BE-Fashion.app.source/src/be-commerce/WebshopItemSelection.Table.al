@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 table 5407555 "Webshop Item Selection"
 {
     // BE.Commerce

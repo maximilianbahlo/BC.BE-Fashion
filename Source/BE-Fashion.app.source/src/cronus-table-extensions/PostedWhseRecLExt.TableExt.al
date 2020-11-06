@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-table-extensions]
+/// Modules: 
+/// </summary>
 tableextension 5407876 "Posted Whse. Rec. L. Ext" extends "Posted Whse. Receipt Line"
 {
     // Fashion IC,KONSI

@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407658 "Param. Daily Sales Comparison"
 {
     // FN CLI 22.02.16 Objekt angelegt

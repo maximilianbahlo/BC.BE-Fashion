@@ -1,3 +1,7 @@
+/// <summary>
+/// [file-transfer]
+/// Modules: 
+/// </summary>
 table 5407798 "File Transfer Header"
 {
     // beterna StK 13.10.17 - Erstellt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5232594 "IN REMADV List"
 {
     // BEDAV FLB 29.03.11 Objekt angelegt

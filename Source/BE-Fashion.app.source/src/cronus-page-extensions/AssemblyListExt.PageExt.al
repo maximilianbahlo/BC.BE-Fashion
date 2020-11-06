@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407682 "Assembly List Ext" extends "Assembly List"
 {
     layout

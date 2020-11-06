@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5407775 "EDI Partner Product Grp Convs"
 {
     // BEDAV BL 10.03.2016 : erstellt

@@ -1,3 +1,7 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
 page 5232595 "IN REMADV Lines"
 {
     // BEDAV FLB 29.03.11 Objekt angelegt

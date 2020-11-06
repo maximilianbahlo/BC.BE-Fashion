@@ -1,3 +1,7 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
 page 5232719 "Picking Prpsl. CustOrder Subf."
 {
     // BEDAV FD 26.01.17 Felder Sperrcode und Beschreibung sichtbar, aber nicht editierbar

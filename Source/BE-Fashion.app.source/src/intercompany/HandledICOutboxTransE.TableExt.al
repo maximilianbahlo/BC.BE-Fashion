@@ -1,3 +1,7 @@
+/// <summary>
+/// [intercompany]
+/// Modules: 
+/// </summary>
 tableextension 5079206 "Handled IC Outbox Trans. E." extends "Handled IC Outbox Trans."
 {
     fields

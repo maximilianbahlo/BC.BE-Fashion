@@ -1,4 +1,8 @@
 /// <summary>
+/// [pmde]
+/// Modules: 
+/// </summary>
+/// <summary>
 /// 
 /// Modules: [pmde]
 /// </summary>
@@ -15,23 +19,27 @@ page 5407725 "MDE PickingCarriageInformation"
     {
         area(content)
         {
-            usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            usercontrol(SoundHandler; "BET FN SoundHandler")
             {
-
-                trigger ControlAddInReady()
-                begin
-                    InitXpansionMDE;
-                end;
-
-                trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
-                begin
-                    HandleXpansionMDE(nodeID, eventName, value);
-                end;
-
-                trigger CloseRequested()
-                begin
-                end;
+                ApplicationArea = All;
             }
+            // usercontrol(Xpansion; "Beterna.NavAddins.Xpansion")
+            // {
+
+            //     trigger ControlAddInReady()
+            //     begin
+            //         InitXpansionMDE;
+            //     end;
+
+            //     trigger XpansionControlEvent(nodeID: Text; eventName: Text; value: Text)
+            //     begin
+            //         HandleXpansionMDE(nodeID, eventName, value);
+            //     end;
+
+            //     trigger CloseRequested()
+            //     begin
+            //     end;
+            // }
             field("No."; "No.")
             {
                 ApplicationArea = All;
@@ -109,7 +117,6 @@ page 5407725 "MDE PickingCarriageInformation"
         MDEInformationMgt_GC: Codeunit "MDE Information Mgt.";
         MDEMultiPickWhseMgt_GC: Codeunit "MDE Multi Pick Whse. Mgt.";
         XpansionElements_G: Option " ",CheckBox,RadioButton,PushButton,ToggleSwitch,TextInput,ComboBox,DropDown,Tab,Label,PutBox;
-        XpansionAudio_G: Option " ",Hint,Success,Error,ErrorScan;
         NodeID_G: Option GuidingButtonID,ResetButtonID,PutBoxID;
         DeactivateScan_G: Boolean;
         LocationCode_G: Code[10];
@@ -124,17 +131,17 @@ page 5407725 "MDE PickingCarriageInformation"
 
     local procedure InitXpansionMDE()
     begin
-        CurrPage.Xpansion.AddElement(
-          Format(XpansionElements_G::PushButton),
-          Format(NodeID_G::GuidingButtonID),
-          '', // Parent
-          'value:' + 'Kommissionierwagen' + ',width:100%');
+        // CurrPage.Xpansion.AddElement(
+        //   Format(XpansionElements_G::PushButton),
+        //   Format(NodeID_G::GuidingButtonID),
+        //   '', // Parent
+        //   'value:' + 'Kommissionierwagen' + ',width:100%');
 
-        CurrPage.Xpansion.AddElement(
-          Format(XpansionElements_G::PutBox),
-          Format(NodeID_G::PutBoxID),
-          '', // Parent
-          'value:,title:' + MDEInformationMgt_GC.GetPickingCarriageCaption + ',icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true0');
+        // CurrPage.Xpansion.AddElement(
+        //   Format(XpansionElements_G::PutBox),
+        //   Format(NodeID_G::PutBoxID),
+        //   '', // Parent
+        //   'value:,title:' + MDEInformationMgt_GC.GetPickingCarriageCaption + ',icon:keyboard,theme:default,keypressevent:true,disabled:false,scanActive:true0');
     end;
 
     local procedure HandleXpansionMDE(NodeID_P: Text; EventName_P: Text; Value_P: Text)
@@ -165,26 +172,15 @@ page 5407725 "MDE PickingCarriageInformation"
 
     local procedure ClearPutBox()
     begin
-        CurrPage.Xpansion.UpdateElement(
-             Format(NodeID_G::PutBoxID),
-             'init',
-             'value:');
+        // CurrPage.Xpansion.UpdateElement(
+        //      Format(NodeID_G::PutBoxID),
+        //      'init',
+        //      'value:');
     end;
 
-    local procedure PlaySound(XpansionAudio_P: Option " ",Hint,Success,Error,ErrorScan; Message_P: Text)
+    local procedure PlaySound(BETFNAudioType: Enum "BET FN AudioType"; Message_P: Text)
     begin
-        case XpansionAudio_P of
-            XpansionAudio_P::Error:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::Error));
-            XpansionAudio_P::ErrorScan:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::ErrorScan));
-            XpansionAudio_P::Hint:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_P::Hint));
-            XpansionAudio_P::Success:
-                CurrPage.Xpansion.PlaySound(Format(XpansionAudio_G::Success));
-            XpansionAudio_P::" ":
-                ;
-        end;
+        CurrPage.SoundHandler.Play(BETFNAudioType);
         Sleep(50); // Sound vollständig abspielen
 
         if Message_P <> '' then begin
@@ -195,19 +191,19 @@ page 5407725 "MDE PickingCarriageInformation"
 
     local procedure ActivateScan(Activate_P: Boolean)
     begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.Xpansion.UpdateElement(
-              Format(NodeID_G::PutBoxID),
-              'keypressevent',
-              'false')
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.Xpansion.UpdateElement(
-              Format(NodeID_G::PutBoxID),
-              'keypressevent',
-              'true');
-        end;
+        // if Activate_P then begin
+        //     DeactivateScan_G := not Activate_P;
+        //     CurrPage.Xpansion.UpdateElement(
+        //       Format(NodeID_G::PutBoxID),
+        //       'keypressevent',
+        //       'false')
+        // end else begin
+        //     DeactivateScan_G := Activate_P;
+        //     CurrPage.Xpansion.UpdateElement(
+        //       Format(NodeID_G::PutBoxID),
+        //       'keypressevent',
+        //       'true');
+        // end;
     end;
 
     local procedure "###Node###"()
@@ -228,14 +224,14 @@ page 5407725 "MDE PickingCarriageInformation"
             Clear(Rec);
             if Value_P <> '' then begin
                 if not MDEMultiPickWhseMgt_GC.LookupPickingCarriage(PickingCarriageHeader_GT, Value_P, 6) then begin
-                    PlaySound(XpansionAudio_G::ErrorScan, StrSubstNo(ValueIsNotValidErr, MDEInformationMgt_GC.GetPickingCarriageCaption, Value_P));
+                    PlaySound(Enum::"BET FN AudioType"::ErrorScan, StrSubstNo(ValueIsNotValidErr, MDEInformationMgt_GC.GetPickingCarriageCaption, Value_P));
                 end else begin
                     InsertPickingCarriageToShow;
                 end;
 
             end;
         end else begin
-            PlaySound(XpansionAudio_G::Error, '');
+            PlaySound(Enum::"BET FN AudioType"::Error, '');
         end;
     end;
 

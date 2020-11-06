@@ -1,3 +1,7 @@
+/// <summary>
+/// [job-queue]
+/// Modules: 
+/// </summary>
 table 5079232 "Job Queue Statistic Field No."
 {
     Caption = 'Job Queue Statistic';

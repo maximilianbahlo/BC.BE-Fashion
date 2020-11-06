@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 page 5407564 "Webshop Categories Ass. Sub"
 {
     // BE.Commerce

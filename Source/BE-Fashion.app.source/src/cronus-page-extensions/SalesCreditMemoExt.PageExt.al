@@ -1,3 +1,7 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
 pageextension 5407894 "Sales Credit Memo Ext" extends "Sales Credit Memo"
 {
     layout

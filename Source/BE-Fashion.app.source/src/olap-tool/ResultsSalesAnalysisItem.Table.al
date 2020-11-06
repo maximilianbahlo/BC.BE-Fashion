@@ -1,3 +1,7 @@
+/// <summary>
+/// [olap-tool]
+/// Modules: 
+/// </summary>
 table 5407613 "Results Sales Analysis Item"
 {
     // BEDAV CLI 18.08.15 Felder 114, 115, 214, 215 hinzugefügt

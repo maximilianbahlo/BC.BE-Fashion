@@ -1,3 +1,7 @@
+/// <summary>
+/// [nos]
+/// Modules: 
+/// </summary>
 page 5079365 "NOS Sales Entry to Replenish"
 {
     // Fashion NOS

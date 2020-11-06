@@ -1,3 +1,7 @@
+/// <summary>
+/// [be-commerce]
+/// Modules: 
+/// </summary>
 codeunit 5407545 "Webshop Release Mgt."
 {
     // BE.Commerce

@@ -1,3 +1,7 @@
+/// <summary>
+/// [general-whs]
+/// Modules: 
+/// </summary>
 page 5079300 "Warehouse Activity Requests"
 {
     ApplicationArea = All;
