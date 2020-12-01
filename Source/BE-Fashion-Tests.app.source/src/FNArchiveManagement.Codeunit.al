@@ -1,3 +1,4 @@
+// [FEATURE] [Sales] [Purchase] [Archive]
 codeunit 92016 "FN Archive Management"
 {
     Subtype = Test;
@@ -5,26 +6,25 @@ codeunit 92016 "FN Archive Management"
 
     trigger OnRun()
     begin
-        // [FEATURE] [Sales] [Purchase] [Archive]
     end;
 
     var
-        LibrarySales_GC: Codeunit "Library - Sales";
-        LibrarySalesFN_GC: Codeunit "Library - Sales FN";
+        LibrarySales: Codeunit "Library - Sales";
+        LibrarySalesFN: Codeunit "Library - Sales FN";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
-        LibraryWarehouse_GC: Codeunit "Library - Warehouse";
-        LibraryPurchaseFN_GC: Codeunit "Library - Purchase FN";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibraryPurchaseFN: Codeunit "Library - Purchase FN";
         isInitialized: Boolean;
 
     [Test]
     procedure ArchivePurchaseOrder()
     var
-        Location_LT: Record Location;
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeaderArchive_LT: Record "Purchase Header Archive";
-        PurchaseLineArchive_LT: Record "Purchase Line Archive";
-        ArchiveManagement_LC: Codeunit ArchiveManagement;
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeaderArchive: Record "Purchase Header Archive";
+        PurchaseLineArchive: Record "Purchase Line Archive";
+        ArchiveManagement: Codeunit ArchiveManagement;
     begin
         // beterna SKe 04.06.2019
         // [FEATURE] [Purchase] [Archive]
@@ -34,59 +34,59 @@ codeunit 92016 "FN Archive Management"
         Initialize();
 
         // [GIVEN] Einkaufsbestellung anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Einkaufsbestellung 2x archivieren
-        ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_LT, FALSE);
-        ArchiveManagement_LC.StorePurchDocument(PurchaseHeader_LT, FALSE);
+        ArchiveManagement.StorePurchDocument(PurchaseHeader, FALSE);
+        ArchiveManagement.StorePurchDocument(PurchaseHeader, FALSE);
 
         // [THEN] Verkaufsauftrag muss 2x archiviert sein
         // [THEN] 1. Version muss den Haken "Last archieved version" = false haben.
-        PurchaseHeaderArchive_LT.Reset();
-        PurchaseHeaderArchive_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseHeaderArchive_LT.SetRange("No.", PurchaseHeader_LT."No.");
-        PurchaseHeaderArchive_LT.SetRange("Doc. No. Occurrence", PurchaseHeader_LT."Doc. No. Occurrence");
-        PurchaseHeaderArchive_LT.SetRange("Version No.", 1);
-        PurchaseHeaderArchive_LT.FindFirst();
-        PurchaseHeaderArchive_LT.TESTFIELD("Last archieved version", FALSE);
+        PurchaseHeaderArchive.Reset();
+        PurchaseHeaderArchive.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseHeaderArchive.SetRange("No.", PurchaseHeader."No.");
+        PurchaseHeaderArchive.SetRange("Doc. No. Occurrence", PurchaseHeader."Doc. No. Occurrence");
+        PurchaseHeaderArchive.SetRange("Version No.", 1);
+        PurchaseHeaderArchive.FindFirst();
+        PurchaseHeaderArchive.TESTFIELD("Last archieved version", FALSE);
 
-        PurchaseLineArchive_LT.SetRange("Document Type", PurchaseHeaderArchive_LT."Document Type");
-        PurchaseLineArchive_LT.SetRange("Document No.", PurchaseHeaderArchive_LT."No.");
-        PurchaseLineArchive_LT.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive_LT."Doc. No. Occurrence");
-        PurchaseLineArchive_LT.SetRange("Version No.", PurchaseHeaderArchive_LT."Version No.");
-        PurchaseLineArchive_LT.FindSet();
+        PurchaseLineArchive.SetRange("Document Type", PurchaseHeaderArchive."Document Type");
+        PurchaseLineArchive.SetRange("Document No.", PurchaseHeaderArchive."No.");
+        PurchaseLineArchive.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive."Doc. No. Occurrence");
+        PurchaseLineArchive.SetRange("Version No.", PurchaseHeaderArchive."Version No.");
+        PurchaseLineArchive.FindSet();
         REPEAT
-            PurchaseLineArchive_LT.TESTFIELD("Last archieved version", FALSE);
-        UNTIL PurchaseLineArchive_LT.Next() = 0;
+            PurchaseLineArchive.TESTFIELD("Last archieved version", FALSE);
+        UNTIL PurchaseLineArchive.Next() = 0;
 
         // [THEN] 2. Version muss den Haken "Last archieved version" = true haben.
-        PurchaseHeaderArchive_LT.Reset();
-        PurchaseHeaderArchive_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseHeaderArchive_LT.SetRange("No.", PurchaseHeader_LT."No.");
-        PurchaseHeaderArchive_LT.SetRange("Doc. No. Occurrence", PurchaseHeader_LT."Doc. No. Occurrence");
-        PurchaseHeaderArchive_LT.SetRange("Version No.", 2);
-        PurchaseHeaderArchive_LT.FindFirst();
-        PurchaseHeaderArchive_LT.TESTFIELD("Last archieved version", TRUE);
+        PurchaseHeaderArchive.Reset();
+        PurchaseHeaderArchive.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseHeaderArchive.SetRange("No.", PurchaseHeader."No.");
+        PurchaseHeaderArchive.SetRange("Doc. No. Occurrence", PurchaseHeader."Doc. No. Occurrence");
+        PurchaseHeaderArchive.SetRange("Version No.", 2);
+        PurchaseHeaderArchive.FindFirst();
+        PurchaseHeaderArchive.TESTFIELD("Last archieved version", TRUE);
 
-        PurchaseLineArchive_LT.SetRange("Document Type", PurchaseHeaderArchive_LT."Document Type");
-        PurchaseLineArchive_LT.SetRange("Document No.", PurchaseHeaderArchive_LT."No.");
-        PurchaseLineArchive_LT.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive_LT."Doc. No. Occurrence");
-        PurchaseLineArchive_LT.SetRange("Version No.", PurchaseHeaderArchive_LT."Version No.");
-        PurchaseLineArchive_LT.FindSet();
+        PurchaseLineArchive.SetRange("Document Type", PurchaseHeaderArchive."Document Type");
+        PurchaseLineArchive.SetRange("Document No.", PurchaseHeaderArchive."No.");
+        PurchaseLineArchive.SetRange("Doc. No. Occurrence", PurchaseHeaderArchive."Doc. No. Occurrence");
+        PurchaseLineArchive.SetRange("Version No.", PurchaseHeaderArchive."Version No.");
+        PurchaseLineArchive.FindSet();
         REPEAT
-            PurchaseLineArchive_LT.TESTFIELD("Last archieved version", TRUE);
-        UNTIL PurchaseLineArchive_LT.Next() = 0;
+            PurchaseLineArchive.TESTFIELD("Last archieved version", TRUE);
+        UNTIL PurchaseLineArchive.Next() = 0;
     end;
 
     [Test]
     procedure ArchiveSalesOrder()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        SalesLineArchive_LT: Record "Sales Line Archive";
-        ArchiveManagement_LC: Codeunit ArchiveManagement;
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesHeaderArchive: Record "Sales Header Archive";
+        SalesLineArchive: Record "Sales Line Archive";
+        ArchiveManagement: Codeunit ArchiveManagement;
     begin
         // beterna SKe 17.07.2019
         // [FEATURE] [Sales] [Archive]
@@ -96,59 +96,59 @@ codeunit 92016 "FN Archive Management"
         Initialize();
 
         // [GIVEN] Verkaufsauftrag anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Verkaufsauftrag 2x archivieren
-        ArchiveManagement_LC.StoreSalesDocument(SalesHeader_LT, FALSE);
-        ArchiveManagement_LC.StoreSalesDocument(SalesHeader_LT, FALSE);
+        ArchiveManagement.StoreSalesDocument(SalesHeader, FALSE);
+        ArchiveManagement.StoreSalesDocument(SalesHeader, FALSE);
 
         // [THEN] Verkaufsauftrag muss 2x archiviert sein
         // [THEN] 1. Version muss den Haken "Last archieved version" = false haben.
-        SalesHeaderArchive_LT.Reset();
-        SalesHeaderArchive_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesHeaderArchive_LT.SetRange("No.", SalesHeader_LT."No.");
-        SalesHeaderArchive_LT.SetRange("Doc. No. Occurrence", SalesHeader_LT."Doc. No. Occurrence");
-        SalesHeaderArchive_LT.SetRange("Version No.", 1);
-        SalesHeaderArchive_LT.FindFirst();
-        SalesHeaderArchive_LT.TESTFIELD("Last archieved version", FALSE);
+        SalesHeaderArchive.Reset();
+        SalesHeaderArchive.SetRange("Document Type", SalesHeader."Document Type");
+        SalesHeaderArchive.SetRange("No.", SalesHeader."No.");
+        SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
+        SalesHeaderArchive.SetRange("Version No.", 1);
+        SalesHeaderArchive.FindFirst();
+        SalesHeaderArchive.TESTFIELD("Last archieved version", FALSE);
 
-        SalesLineArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type");
-        SalesLineArchive_LT.SetRange("Document No.", SalesHeaderArchive_LT."No.");
-        SalesLineArchive_LT.SetRange("Doc. No. Occurrence", SalesHeaderArchive_LT."Doc. No. Occurrence");
-        SalesLineArchive_LT.SetRange("Version No.", SalesHeaderArchive_LT."Version No.");
-        SalesLineArchive_LT.FindSet();
+        SalesLineArchive.SetRange("Document Type", SalesHeaderArchive."Document Type");
+        SalesLineArchive.SetRange("Document No.", SalesHeaderArchive."No.");
+        SalesLineArchive.SetRange("Doc. No. Occurrence", SalesHeaderArchive."Doc. No. Occurrence");
+        SalesLineArchive.SetRange("Version No.", SalesHeaderArchive."Version No.");
+        SalesLineArchive.FindSet();
         REPEAT
-            SalesLineArchive_LT.TESTFIELD("Last archieved version", FALSE);
-        UNTIL SalesLineArchive_LT.Next() = 0;
+            SalesLineArchive.TESTFIELD("Last archieved version", FALSE);
+        UNTIL SalesLineArchive.Next() = 0;
 
         // [THEN] 2. Version muss den Haken "Last archieved version" = true haben.
-        SalesHeaderArchive_LT.Reset();
-        SalesHeaderArchive_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesHeaderArchive_LT.SetRange("No.", SalesHeader_LT."No.");
-        SalesHeaderArchive_LT.SetRange("Doc. No. Occurrence", SalesHeader_LT."Doc. No. Occurrence");
-        SalesHeaderArchive_LT.SetRange("Version No.", 2);
-        SalesHeaderArchive_LT.FindFirst();
-        SalesHeaderArchive_LT.TESTFIELD("Last archieved version", TRUE);
+        SalesHeaderArchive.Reset();
+        SalesHeaderArchive.SetRange("Document Type", SalesHeader."Document Type");
+        SalesHeaderArchive.SetRange("No.", SalesHeader."No.");
+        SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
+        SalesHeaderArchive.SetRange("Version No.", 2);
+        SalesHeaderArchive.FindFirst();
+        SalesHeaderArchive.TESTFIELD("Last archieved version", TRUE);
 
-        SalesLineArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type");
-        SalesLineArchive_LT.SetRange("Document No.", SalesHeaderArchive_LT."No.");
-        SalesLineArchive_LT.SetRange("Doc. No. Occurrence", SalesHeaderArchive_LT."Doc. No. Occurrence");
-        SalesLineArchive_LT.SetRange("Version No.", SalesHeaderArchive_LT."Version No.");
-        SalesLineArchive_LT.FindSet();
+        SalesLineArchive.SetRange("Document Type", SalesHeaderArchive."Document Type");
+        SalesLineArchive.SetRange("Document No.", SalesHeaderArchive."No.");
+        SalesLineArchive.SetRange("Doc. No. Occurrence", SalesHeaderArchive."Doc. No. Occurrence");
+        SalesLineArchive.SetRange("Version No.", SalesHeaderArchive."Version No.");
+        SalesLineArchive.FindSet();
         REPEAT
-            SalesLineArchive_LT.TESTFIELD("Last archieved version", TRUE);
-        UNTIL SalesLineArchive_LT.Next() = 0;
+            SalesLineArchive.TESTFIELD("Last archieved version", TRUE);
+        UNTIL SalesLineArchive.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
     end;
 
     local procedure Initialize()
     var
         SalesHeader: Record "Sales Header";
-        CreateFNTestData_LC: Codeunit "Create Fashion Demo Data";
-        InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
+        CreateFashionDemoData: Codeunit "Create Fashion Demo Data";
+        InitializeBeFashion: Codeunit "Initialize Be-Fashion";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
@@ -161,13 +161,13 @@ codeunit 92016 "FN Archive Management"
             EXIT;
 
         // Create FN Demo Data
-        CreateFNTestData_LC.Run();
+        CreateFashionDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion_LC.EnableDefaultFNChecks();
+        InitializeBeFashion.EnableDefaultFNChecks();
 
         // Artikel-BuchblŽñtter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion_LC.DeleteItemJournalLines();
+        InitializeBeFashion.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

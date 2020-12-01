@@ -30,15 +30,5 @@ tableextension 5079204 "IC Outbox Transaction Ext" extends "IC Outbox Transactio
             Caption = 'Delete Purch. Order No.';
             Description = 'FN IC';
         }
-        field(5232608; "Document Type FN"; Option)
-        {
-            DataClassification = CustomerContent;
-            // analog "Document Type" (Cronus)
-            Caption = 'Document Type FN';
-            Description = 'FN IC: Posted Shipment/Receipt,Posted Return Shipment/Receipt';
-            Editable = false;
-            OptionCaption = ' ,Payment,Invoice,Credit Memo,Refund,Order,Return Order,Posted Shipment/Receipt,Posted Return Shipment/Receipt';
-            OptionMembers = " ",Payment,Invoice,"Credit Memo",Refund,"Order","Return Order","Posted Shipment/Receipt","Posted Return Shipment/Receipt";
-        }
     }
 }

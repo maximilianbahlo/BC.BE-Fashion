@@ -1,5 +1,6 @@
 /// <summary>
 /// [cronus-object-functions]
+/// Codeunit contains functions that are related to table "Assembly Header".
 /// Modules: 
 /// </summary>
 codeunit 5138728 "Assembly Header Functions"
@@ -13,17 +14,19 @@ codeunit 5138728 "Assembly Header Functions"
     //                          "OnValidateVariantCodeOnBeforeValidateDates_FN", "OnValidateVariantCodeOnBeforeUpdateAssemblyLines_FN" angelegt
     // beterna KWE 03.09.2019 - "OnValidateItemNoOnBeforeValidateDates_FN", "OnValidateItemNoOnAfterGetDefaultBin_FN" aus TAB900 ausgelagert
 
-
     trigger OnRun()
     begin
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Set size run, size and colour on the assembly header.
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    /// <param name="CalledByFieldNo_P"></param>
     procedure VerifyFashionAttributes_FN(var AssemblyHeader_PT: Record "Assembly Header"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 05.08.19 aus TAB900 Assembly Header
         case true of
             CalledByFieldNo_P in [AssemblyHeader_PT.FieldNo("Variant Code")]:
                 if AssemblyHeader_PT."Variant Code" <> '' then begin
@@ -58,13 +61,20 @@ codeunit 5138728 "Assembly Header Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Return an item variant for the given parameters.
+    /// </summary>
+    /// <param name="ItemVariant_PT"></param>
+    /// <param name="ItemNo_P"></param>
+    /// <param name="SizeRunCode_P"></param>
+    /// <param name="SizeCode_P"></param>
+    /// <param name="ColourCode_P"></param>
+    /// <param name="ThrowError_P"></param>
+    /// <returns></returns>
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
     begin
-        // beterna CLI 05.08.19 aus TAB900 Assembly Header
-        // BEDAV USC 15.10.15 Colour_P Code10 => Code35
         ItemVariant_PT.Reset();
         ItemVariant_PT.SetCurrentKey("Item No.", "Size Run", Size, Colour);
         ItemVariant_PT.SetRange("Item No.", ItemNo_P);
@@ -85,12 +95,14 @@ codeunit 5138728 "Assembly Header Functions"
                 exit(false);
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Returns an EAN for the item no. and variant code of the assembly header.
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
     procedure GetEAN_FN(var AssemblyHeader_PT: Record "Assembly Header")
     var
         EAN_LT: Record EAN;
     begin
-        // beterna CLI 05.08.19 aus TAB900 Assembly Header
         if (AssemblyHeader_PT."Variant Code" = '') or (AssemblyHeader_PT."Item No." = '') then
             exit;
 
@@ -102,28 +114,39 @@ codeunit 5138728 "Assembly Header Functions"
             AssemblyHeader_PT."EAN-Code" := EAN_LT.Code
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Übernommen aus TAB900 "Assembly Header" Quantity - OnValidate().
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    /// <param name="xAssemblyHeader_PT"></param>
+    /// <param name="CurrFieldNo_P"></param>
     procedure CallUpdateUnitCost(var AssemblyHeader_PT: Record "Assembly Header"; var xAssemblyHeader_PT: Record "Assembly Header"; CurrFieldNo_P: Integer)
     begin
-        // beterna 23.08.2019
-        // Übernommen aus TAB900 "Assembly Header" Quantity - OnValidate().
-
         if AssemblyHeader_PT.Quantity <> 0 then
             AssemblyHeader_PT.UpdateUnitCost();
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Übernommen aus TAB900 "Assembly Header" Variant Code - OnValidate().
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    /// <param name="xAssemblyHeader_PT"></param>
+    /// <param name="CurrFieldNo_P"></param>
     procedure OnAfterValidateVariantCode_FN(var AssemblyHeader_PT: Record "Assembly Header"; var xAssemblyHeader_PT: Record "Assembly Header"; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 23.08.2019
-        // Übernommen aus TAB900 "Assembly Header" Variant Code - OnValidate().
         VerifyFashionAttributes_FN(AssemblyHeader_PT, AssemblyHeader_PT.FieldNo(AssemblyHeader_PT."Variant Code"));
         if AssemblyHeader_PT.Quantity <> 0 then
             AssemblyHeader_PT.UpdateUnitCost();
 
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Übernommen aus TAB900 "Assembly Header" ReplaceLinesFromBOM().
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    /// <param name="xAssemblyHeader_PT"></param>
+    /// <param name="ReturnValue_P"></param>
+    /// <param name="IsHandled_P"></param>
     procedure OnBeforeReplaceLinesFromBOM_FN(var AssemblyHeader_PT: Record "Assembly Header"; var xAssemblyHeader_PT: Record "Assembly Header"; var ReturnValue_P: Boolean; var IsHandled_P: Boolean)
     var
         NoLinesWerePresent_L: Boolean;
@@ -131,8 +154,6 @@ codeunit 5138728 "Assembly Header Functions"
         DeleteLines_L: Boolean;
         VariantPresent_L: Boolean;
     begin
-        // beterna KWE 02.09.2019
-        // Übernommen aus TAB900 "Assembly Header" ReplaceLinesFromBOM().
         NoLinesWerePresent_L := (xAssemblyHeader_PT.Quantity * xAssemblyHeader_PT."Qty. per Unit of Measure" = 0);
         LinesPresent_L := (AssemblyHeader_PT.Quantity * AssemblyHeader_PT."Qty. per Unit of Measure" <> 0);
         DeleteLines_L := (AssemblyHeader_PT.Quantity = 0);
@@ -143,11 +164,13 @@ codeunit 5138728 "Assembly Header Functions"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Übernommen aus TAB900 "Assembly Header" Variant Code - OnValidate().
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    /// <param name="IsHandled_P"></param>
     procedure OnValidateVariantCodeOnBeforeValidateDates_FN(var AssemblyHeader_PT: Record "Assembly Header"; var IsHandled_P: Boolean)
     begin
-        // beterna KWE 02.09.2019
-        // Übernommen aus TAB900 "Assembly Header" Variant Code - OnValidate().
         if AssemblyHeader_PT."Variant Code" <> '' then
             GetEAN_FN(AssemblyHeader_PT);
 
@@ -157,38 +180,43 @@ codeunit 5138728 "Assembly Header Functions"
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Übernommen aus TAB900 "Assembly Header" Variant Code - OnValidate().
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    /// <param name="xAssemblyHeader_PT"></param>
+    /// <param name="CurrFieldNo_P"></param>
+    /// <param name="CurrFieldNum_P"></param>
+    /// <param name="IsHandled_P"></param>
     procedure OnValidateVariantCodeOnBeforeUpdateAssemblyLines_FN(var AssemblyHeader_PT: Record "Assembly Header"; xAssemblyHeader_PT: Record "Assembly Header"; CurrFieldNo_P: Integer; CurrFieldNum_P: Integer; var IsHandled_P: Boolean)
     var
         AssemblyLineMgt_LC: Codeunit "Assembly Line Management";
     begin
-        // beterna KWE 02.09.2019
-        // Übernommen aus TAB900 "Assembly Header" Variant Code - OnValidate().
-
         AssemblyLineMgt_LC.UpdateAssemblyLines(AssemblyHeader_PT, xAssemblyHeader_PT, AssemblyHeader_PT.FieldNo(AssemblyHeader_PT."Variant Code"), true, CurrFieldNo_P, CurrFieldNum_P);//BEDAV SF 26.03.15 Montagezeilen aufbauen!!!
 
         IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Übernommen aus TAB900 "Assembly Header" Item No. - OnValidate().
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    /// <param name="IsHandled_P"></param>
     procedure OnValidateItemNoOnBeforeValidateDates_FN(var AssemblyHeader_PT: Record "Assembly Header"; var IsHandled_P: Boolean)
     begin
-        // beterna KWE 03.09.2019
-        // Übernommen aus TAB900 "Assembly Header" Item No. - OnValidate().
-
         AssemblyHeader_PT.ValidateDates(AssemblyHeader_PT.FieldNo(AssemblyHeader_PT."Starting Date"), true);
-
-        IsHandled_P := true;
+             IsHandled_P := true;
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Übernommen aus TAB900 "Assemby Header" Item No. - OnValidate().
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    /// <param name="Item_PT"></param>
     procedure OnValidateItemNoOnAfterGetDefaultBin_FN(var AssemblyHeader_PT: Record "Assembly Header"; Item_PT: Record Item)
     begin
-        // beterna KWE 03.09.2019
-        // Übernommen aus TAB900 "Assemby Header" Item No. - OnValidate().
         AssemblyHeader_PT."Item No. 2" := Item_PT."No. 2";
         GetEAN_FN(AssemblyHeader_PT);
-
     end;
 }
 

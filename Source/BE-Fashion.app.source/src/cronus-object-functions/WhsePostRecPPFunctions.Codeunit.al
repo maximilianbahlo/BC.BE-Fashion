@@ -1,9 +1,5 @@
 /// <summary>
 /// [cronus-object-functions]
-/// Modules: 
-/// </summary>
-/// <summary>
-/// 
 /// Modules: [scancheck] [intercompany]
 /// </summary>
 codeunit 5138668 "Whse.-Post Rec. PP Functions"

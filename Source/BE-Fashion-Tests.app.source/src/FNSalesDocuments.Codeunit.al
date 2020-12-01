@@ -1,35 +1,36 @@
+// [FEATURE] [Sales] [Invoice] [Return] [Credit Memo] [Archive] [Transfer Customer] [EDI] [FN WHS] [Commission] [Substitute] [AdvText]
 codeunit 92003 "FN Sales Documents"
 {
     Subtype = Test;
     TestPermissions = NonRestrictive;
 
+    var
+        Assert: Codeunit Assert;
+        LibraryEDIFN: Codeunit "Library - EDI FN";
+        LibraryInventory: Codeunit "Library - Inventory";
+        LibraryInventoryFN: Codeunit "Library - Inventory FN";
+        LibraryPurchase: Codeunit "Library - Purchase";
+        LibraryRandom: Codeunit "Library - Random";
+        LibrarySales: Codeunit "Library - Sales";
+        LibrarySalesFN: Codeunit "Library - Sales FN";
+        LibrarySetupStorage: Codeunit "Library - Setup Storage";
+        LibraryUtility: Codeunit "Library - Utility";
+        LibraryVariableStorage: Codeunit "Library - Variable Storage";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
+        isInitialized: Boolean;
+        AmountErr: Label '%1 must be %2 in %3.', Comment = '%1 = field, %2 = value, %3  = table';
+        FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
+
     trigger OnRun()
     begin
-        // [FEATURE] [Sales] [Invoice] [Return] [Credit Memo] [Archive] [Transfer Customer] [EDI] [FN WHS] [Commission] [Substitute] [AdvText]
     end;
-
-    var
-        Assert_GC: Codeunit Assert;
-        LibrarySales_GC: Codeunit "Library - Sales";
-        LibrarySalesFN_GC: Codeunit "Library - Sales FN";
-        LibraryInventory_GC: Codeunit "Library - Inventory";
-        LibraryVariableStorage: Codeunit "Library - Variable Storage";
-        LibraryUtility: Codeunit "Library - Utility";
-        LibrarySetupStorage: Codeunit "Library - Setup Storage";
-        LibraryWarehouse_GC: Codeunit "Library - Warehouse";
-        LibraryEDIFN_GC: Codeunit "Library - EDI FN";
-        LibraryRandom_GC: Codeunit "Library - Random";
-        LibraryInventoryFN_GC: Codeunit "Library - Inventory FN";
-        isInitialized: Boolean;
-        FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
-        AmountErr: Label '%1 must be %2 in %3.', Comment = '%1 = field, %2 = value, %3  = table';
 
     [Test]
     procedure SalesOrderCreation()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
@@ -39,32 +40,32 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create Location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
 
         // [WHEN] Create Sales Order.
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [THEN] Verify Sales Order created.
-        SalesHeader_LT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.");
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindFirst();
-        SalesLine_LT.TESTFIELD("Size Run");
-        SalesLine_LT.TESTFIELD(Size);
-        SalesLine_LT.TESTFIELD(Colour);
-        SalesLine_LT.TESTFIELD(Division);
-        SalesLine_LT.TESTFIELD("Main Waregroup");
-        SalesLine_LT.TESTFIELD("Item Category Code");
+        SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindFirst();
+        SalesLine.TESTFIELD("Size Run");
+        SalesLine.TESTFIELD(Size);
+        SalesLine.TESTFIELD(Colour);
+        SalesLine.TESTFIELD(Division);
+        SalesLine.TESTFIELD("Main Waregroup");
+        SalesLine.TESTFIELD("Item Category Code");
     end;
 
     [Test]
     procedure SalesOrderDeletion()
     var
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        SalesHeader_LT: Record "Sales Header";
-        Location_LT: Record Location;
-        SalesReceivablesSetup_LT: Record "Sales & Receivables Setup";
+        SalesHeaderArchive: Record "Sales Header Archive";
+        SalesHeader: Record "Sales Header";
+        Location: Record Location;
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
     begin
         // beterna SKe 02.09.2019
         // [FEATURE] [Sales]
@@ -74,35 +75,34 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Ativate "Archive Orders in Sales & Receivables Setup.
-        SalesReceivablesSetup_LT.Get();
-        SalesReceivablesSetup_LT."Archive Orders" := TRUE;
-        SalesReceivablesSetup_LT.Modify();
+        SalesReceivablesSetup.Get();
+        SalesReceivablesSetup."Archive Orders" := TRUE;
+        SalesReceivablesSetup.Modify();
 
         // [GIVEN] Create Location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
 
         // [GIVEN] Create Sales Order.
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Delete Sales Order.
-        SalesHeader_LT.DELETE(TRUE);
+        SalesHeader.DELETE(TRUE);
 
         // [THEN] Verify that archived sales order is "Deleted manually".
-        SalesHeaderArchive_LT.Reset();
-        SalesHeaderArchive_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesHeaderArchive_LT.SetRange("No.", SalesHeader_LT."No.");
-        SalesHeaderArchive_LT.SetRange("Doc. No. Occurrence", SalesHeader_LT."Doc. No. Occurrence");
-        SalesHeaderArchive_LT.SetRange("Version No.", 1);
-        SalesHeaderArchive_LT.FindFirst();
-        SalesHeaderArchive_LT.TESTFIELD("Deleted manually", TRUE);
+        SalesHeaderArchive.Reset();
+        SalesHeaderArchive.SetRange("Document Type", SalesHeader."Document Type");
+        SalesHeaderArchive.SetRange("No.", SalesHeader."No.");
+        SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
+        SalesHeaderArchive.SetRange("Version No.", 1);
+        SalesHeaderArchive.FindFirst();
+        SalesHeaderArchive.TESTFIELD("Deleted manually", TRUE);
     end;
 
     [Test]
     procedure SalesOrderCreationAndRelease()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
@@ -112,28 +112,28 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN_LC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Release sales order.
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
 
         // [THEN] Sales order status must be released
-        SalesHeader_LT.TESTFIELD(Status, SalesHeader_LT.Status::Released);
+        SalesHeader.TESTFIELD(Status, SalesHeader.Status::Released);
     end;
 
     [Test]
     procedure SalesOrderAsShip_FN()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        Location_LT: Record Location;
-        SalesLineCount_L: Integer;
-        PostedSaleShipmentNo_L: Code[20];
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        Location: Record Location;
+        SalesLineCount: Integer;
+        PostedSaleShipmentNo: Code[20];
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
@@ -143,33 +143,33 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
 
         // [GIVEN] Create sales Order.
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-        SalesLineCount_L := SalesLine_LT.Count;
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
+        SalesLineCount := SalesLine.Count;
 
         // [WHEN] Ship sales order (post).
-        PostedSaleShipmentNo_L := LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, FALSE);
+        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
 
         // [THEN] No. of Sales shipment lines must be equal with No. of sales lines.
-        SalesShipmentHeader_LT.Get(PostedSaleShipmentNo_L);
-        SalesShipmentLine_LT.SetRange("Document No.", SalesShipmentHeader_LT."No.");
-        Assert_GC.AreEqual(SalesLineCount_L, SalesShipmentLine_LT.COUNT, STRSUBSTNO(FieldErr, SalesLine_LT.TABLECAPTION,
-            SalesShipmentLine_LT.TABLECAPTION));
+        SalesShipmentHeader.Get(PostedSaleShipmentNo);
+        SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+        Assert.AreEqual(SalesLineCount, SalesShipmentLine.COUNT, STRSUBSTNO(FieldErr, SalesLine.TABLECAPTION,
+            SalesShipmentLine.TABLECAPTION));
     end;
 
     [Test]
     procedure SalesOrderAsInvoice_FN()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        PostedSaleInvoiceNo_L: Code[20];
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        PostedSaleInvoiceNo: Code[20];
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
@@ -179,33 +179,33 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Post sales order as ship and invoice.
-        PostedSaleInvoiceNo_L := LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, TRUE);
+        PostedSaleInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE);
 
         // [THEN] Verify posted GL Entries, VAT Entries, Value Entries and Customer Ledger Entries.
-        SalesInvoiceHeader_LT.Get(PostedSaleInvoiceNo_L);
-        SalesInvoiceHeader_LT.CALCFIELDS(Amount, "Amount Including VAT");
-        VerifyGLEntry(PostedSaleInvoiceNo_L, SalesInvoiceHeader_LT."Amount Including VAT");
-        VerifyCustomerLedgerEntry(PostedSaleInvoiceNo_L, SalesInvoiceHeader_LT."Amount Including VAT");
-        VerifyVATEntry(PostedSaleInvoiceNo_L, SalesInvoiceHeader_LT."Amount Including VAT");
-        VerifyValueEntry(PostedSaleInvoiceNo_L, SalesInvoiceHeader_LT.Amount);
+        SalesInvoiceHeader.Get(PostedSaleInvoiceNo);
+        SalesInvoiceHeader.CALCFIELDS(Amount, "Amount Including VAT");
+        VerifyGLEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
+        VerifyCustomerLedgerEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
+        VerifyVATEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
+        VerifyValueEntry(PostedSaleInvoiceNo, SalesInvoiceHeader.Amount);
     end;
 
     [Test]
     procedure SalesOrderForWarehouseLocation_FN()
     var
-        Location_LT: Record Location;
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedSaleShipmentNo_L: Code[20];
+        Location: Record Location;
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        PostedSaleShipmentNo: Code[20];
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
@@ -213,55 +213,55 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
-        LibrarySales_GC.SetStockoutWarning(FALSE);
+        LibrarySales.SetStockoutWarning(FALSE);
 
         // [GIVEN] Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Release sales order, create & post warehouse shipment.
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        PostedSaleShipmentNo_L := NoSeriesManagement_LC.GetNextNo(SalesHeader_LT."Shipping No. Series", WorkDate(), FALSE);
+        PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
         // Post warehouse document as ship.
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, FALSE);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
 
         // [THEN] Verify posted quantity in shipment document. Compare posted whse shipment line and sales line.
-        SalesShipmentLine_LT.SetRange("Document No.", PostedSaleShipmentNo_L);
-        SalesShipmentLine_LT.FindFirst();
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-        SalesLine_LT.FindSet();
+        SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
+        SalesShipmentLine.FindFirst();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
+        SalesLine.FindSet();
         REPEAT
-            PostedWhseShipmentLine_LT.Reset();
-            PostedWhseShipmentLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-            PostedWhseShipmentLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
-            PostedWhseShipmentLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            PostedWhseShipmentLine_LT.FindFirst();
-            Assert_GC.AreEqual(SalesLine_LT."Quantity Shipped", PostedWhseShipmentLine_LT.Quantity, STRSUBSTNO(FieldErr, SalesLine_LT.TABLECAPTION,
-                SalesShipmentLine_LT.TABLECAPTION));
-        UNTIL SalesLine_LT.Next() = 0;
+            PostedWhseShipmentLine.Reset();
+            PostedWhseShipmentLine.SetRange("Source Type", DATABASE::"Sales Line");
+            PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+            PostedWhseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+            PostedWhseShipmentLine.FindFirst();
+            Assert.AreEqual(SalesLine."Quantity Shipped", PostedWhseShipmentLine.Quantity, STRSUBSTNO(FieldErr, SalesLine.TABLECAPTION,
+                SalesShipmentLine.TABLECAPTION));
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure SalesOrderForWarehouseLocationAndPostSalesInvoice()
     var
-        Location_LT: Record Location;
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        SalesHeader_LT: Record "Sales Header";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesLine2_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedSaleInvoiceNo_L: Code[20];
-        PostedSaleShipmentNo_L: Code[20];
+        Location: Record Location;
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+        SalesHeader: Record "Sales Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        SalesLine: Record "Sales Line";
+        SalesLine2: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        PostedSaleInvoiceNo: Code[20];
+        PostedSaleShipmentNo: Code[20];
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales]
@@ -269,69 +269,68 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
-        LibrarySales_GC.SetStockoutWarning(FALSE);
+        LibrarySales.SetStockoutWarning(FALSE);
 
         // [GIVEN] Create sales order and post warehouse shipment with sales invoice creation.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with shipment
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with shipment
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        PostedSaleShipmentNo_L := NoSeriesManagement_LC.GetNextNo(SalesHeader_LT."Shipping No. Series", WorkDate(), FALSE);
+        PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
         // Post warehouse document as ship.
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, TRUE);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, TRUE);
 
         // [THEN] Verify "Quantity Posted" in shipment document.
-        SalesShipmentLine_LT.SetRange("Document No.", PostedSaleShipmentNo_L);
-        SalesShipmentLine_LT.FindFirst();
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-        SalesLine_LT.FindSet();
+        SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
+        SalesShipmentLine.FindFirst();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
+        SalesLine.FindSet();
         REPEAT
             // [THEN] Compare posted whse shipment line and sales line.
-            PostedWhseShipmentLine_LT.Reset();
-            PostedWhseShipmentLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-            PostedWhseShipmentLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
-            PostedWhseShipmentLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            PostedWhseShipmentLine_LT.FindFirst();
-            Assert_GC.AreEqual(SalesLine_LT."Quantity Shipped", PostedWhseShipmentLine_LT.Quantity, STRSUBSTNO(FieldErr, SalesLine_LT.TABLECAPTION,
-                SalesShipmentLine_LT.TABLECAPTION));
+            PostedWhseShipmentLine.Reset();
+            PostedWhseShipmentLine.SetRange("Source Type", DATABASE::"Sales Line");
+            PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+            PostedWhseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+            PostedWhseShipmentLine.FindFirst();
+            Assert.AreEqual(SalesLine."Quantity Shipped", PostedWhseShipmentLine.Quantity, STRSUBSTNO(FieldErr, SalesLine.TABLECAPTION,
+                SalesShipmentLine.TABLECAPTION));
             // [THEN] Check sales invoice line exists.
-            SalesLine2_LT.Reset();
-            SalesLine2_LT.SetRange("Posted Whs. Shipm. No.", PostedWhseShipmentLine_LT."No."); // ToDo wird nicht gefŽ‰llt in FN
-            SalesLine2_LT.SetRange("Posted Whs. Shipm. Line No.", PostedWhseShipmentLine_LT."Line No.");
-            SalesLine2_LT.FindFirst();
+            SalesLine2.Reset();
+            SalesLine2.SetRange("Posted Whs. Shipm. No.", PostedWhseShipmentLine."No."); // ToDo wird nicht gefŽ‰llt in FN
+            SalesLine2.SetRange("Posted Whs. Shipm. Line No.", PostedWhseShipmentLine."Line No.");
+            SalesLine2.FindFirst();
             // [THEN] Compare "qty. in invoice" and shipped qty.
-            Assert_GC.AreEqual(SalesLine2_LT.Quantity, PostedWhseShipmentLine_LT.Quantity, STRSUBSTNO(FieldErr, SalesLine2_LT.TABLECAPTION,
-                PostedWhseShipmentLine_LT.TABLECAPTION));
-        UNTIL SalesLine_LT.Next() = 0;
+            Assert.AreEqual(SalesLine2.Quantity, PostedWhseShipmentLine.Quantity, STRSUBSTNO(FieldErr, SalesLine2.TABLECAPTION,
+                PostedWhseShipmentLine.TABLECAPTION));
+        UNTIL SalesLine.Next() = 0;
 
         // [WHEN] Post sales invoice
-        SalesHeader_LT.Get(SalesLine2_LT."Document Type", SalesLine2_LT."Document No.");
-        PostedSaleInvoiceNo_L := LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, TRUE);
+        SalesHeader.Get(SalesLine2."Document Type", SalesLine2."Document No.");
+        PostedSaleInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE);
 
         // [THEN] Verify: GL Entry, VAT Entry, Value Entry and Customer Ledger Entry.
-        SalesInvoiceHeader_LT.Get(PostedSaleInvoiceNo_L);
-        SalesInvoiceHeader_LT.CALCFIELDS(Amount, "Amount Including VAT");
-        VerifyGLEntry(PostedSaleInvoiceNo_L, SalesInvoiceHeader_LT."Amount Including VAT");
-        VerifyCustomerLedgerEntry(PostedSaleInvoiceNo_L, SalesInvoiceHeader_LT."Amount Including VAT");
-        VerifyVATEntry(PostedSaleInvoiceNo_L, SalesInvoiceHeader_LT."Amount Including VAT");
-        VerifyValueEntry(PostedSaleInvoiceNo_L, SalesInvoiceHeader_LT.Amount);
+        SalesInvoiceHeader.Get(PostedSaleInvoiceNo);
+        SalesInvoiceHeader.CALCFIELDS(Amount, "Amount Including VAT");
+        VerifyGLEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
+        VerifyCustomerLedgerEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
+        VerifyVATEntry(PostedSaleInvoiceNo, SalesInvoiceHeader."Amount Including VAT");
+        VerifyValueEntry(PostedSaleInvoiceNo, SalesInvoiceHeader.Amount);
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
     end;
 
     [Test]
     procedure SalesReturnOrderCreation()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Return]
@@ -341,23 +340,22 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [WHEN] Create sales return order.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_LC.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [THEN] Verify that sales return order was created.
-        SalesHeader_LT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.");
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        Assert_GC.RecordIsNotEmpty(SalesLine_LT);
+        SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        Assert.RecordIsNotEmpty(SalesLine);
     end;
 
     [Test]
     procedure SalesReturnOrderCreationAndRelease()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Return]
@@ -367,21 +365,21 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create Sales Return Order.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_LC.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [WHEN] Release Sales Return Order.
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
 
         // [THEN] Sales Return Order Status must be released.
-        SalesHeader_LT.TESTFIELD(Status, SalesHeader_LT.Status::Released);
+        SalesHeader.TESTFIELD(Status, SalesHeader.Status::Released);
     end;
 
     [Test]
     procedure SalesReturnOrderRecieveandInvoice()
     var
-        SalesHeader_LT: Record "Sales Header";
-        Location_LT: Record Location;
+        SalesHeader: Record "Sales Header";
+        Location: Record Location;
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Return] [Credit Memo]
@@ -391,9 +389,9 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [WHEN] Create Sales Return Order and post & invoice.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_GC.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
-        LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, TRUE); // Ship, Invoice
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE); // Ship, Invoice
 
         // [THEN] Verify posting of Sales Return Order, G/L Entry, Customer Ledger Entry, Value Entry and VAT Entry.
         // #todo
@@ -404,17 +402,17 @@ codeunit 92003 "FN Sales Documents"
     [Test]
     procedure SalesOrderAsShipWithFNWhsePosting_FN()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        Location_LT: Record Location;
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        WarehouseEntry_LT: Record "Warehouse Entry";
-        SalesLineCount_L: Integer;
-        PostedSaleShipmentNo_L: Code[20];
-        ILECountBeforePosting_L: Integer;
-        WhseEntryCountBeforePosting_L: Integer;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        Location: Record Location;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        WarehouseEntry: Record "Warehouse Entry";
+        SalesLineCount: Integer;
+        PostedSaleShipmentNo: Code[20];
+        ILECountBeforePosting: Integer;
+        WhseEntryCountBeforePosting: Integer;
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS]
@@ -425,81 +423,81 @@ codeunit 92003 "FN Sales Documents"
         EnableFNWhseEntryPosting();
 
         // [GIVEN] Lagerort mit Lagerplätzen anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
+        LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
 
         // [GIVEN] Verkaufsauftrag anlegen
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, TRUE, ''); // Use Bins
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-        SalesLineCount_L := SalesLine_LT.Count;
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, TRUE, ''); // Use Bins
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
+        SalesLineCount := SalesLine.Count;
 
-        WhseEntryCountBeforePosting_L := WarehouseEntry_LT.Count;
-        ILECountBeforePosting_L := ItemLedgerEntry_LT.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count;
+        ILECountBeforePosting := ItemLedgerEntry.Count;
 
         // [WHEN] Verkaufsauftrag liefern
-        PostedSaleShipmentNo_L := LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, FALSE);
+        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
 
         // [THEN] Anzahl Verkaufsauftragszeilen muss gleich der Verkaufslieferzeilen sein
-        SalesShipmentHeader_LT.Get(PostedSaleShipmentNo_L);
-        SalesShipmentLine_LT.SetRange("Document No.", SalesShipmentHeader_LT."No.");
-        Assert_GC.AreEqual(SalesLineCount_L, SalesShipmentLine_LT.COUNT, STRSUBSTNO(FieldErr, SalesLine_LT.TABLECAPTION,
-            SalesShipmentLine_LT.TABLECAPTION));
+        SalesShipmentHeader.Get(PostedSaleShipmentNo);
+        SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+        Assert.AreEqual(SalesLineCount, SalesShipmentLine.COUNT, STRSUBSTNO(FieldErr, SalesLine.TABLECAPTION,
+            SalesShipmentLine.TABLECAPTION));
 
-        SalesShipmentLine_LT.Reset();
-        SalesShipmentLine_LT.SetRange("Document No.", SalesShipmentHeader_LT."No.");
-        SalesShipmentLine_LT.FindSet();
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+        SalesShipmentLine.FindSet();
         REPEAT
             // [THEN] Artikelposten für Verkaufslieferung muss existieren
-            ItemLedgerEntry_LT.Reset();
-            ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Sale);
-            ItemLedgerEntry_LT.SetRange("Document No.", SalesShipmentLine_LT."Document No.");
-            ItemLedgerEntry_LT.SetRange("Document Line No.", SalesShipmentLine_LT."Line No.");
-            ItemLedgerEntry_LT.SetRange("Item No.", SalesShipmentLine_LT."No.");
-            ItemLedgerEntry_LT.SetRange("Variant Code", SalesShipmentLine_LT."Variant Code");
-            ItemLedgerEntry_LT.SetRange(Quantity, SalesShipmentLine_LT.Quantity * (-1)); // Sale is negative
-            ItemLedgerEntry_LT.FindFirst();
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
+            ItemLedgerEntry.SetRange("Document No.", SalesShipmentLine."Document No.");
+            ItemLedgerEntry.SetRange("Document Line No.", SalesShipmentLine."Line No.");
+            ItemLedgerEntry.SetRange("Item No.", SalesShipmentLine."No.");
+            ItemLedgerEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+            ItemLedgerEntry.SetRange(Quantity, SalesShipmentLine.Quantity * (-1)); // Sale is negative
+            ItemLedgerEntry.FindFirst();
 
             // [THEN] Lagerplatzposten für Verkaufslieferung muss existieren
-            WarehouseEntry_LT.Reset();
-            WarehouseEntry_LT.SetRange("Reference No.", SalesShipmentLine_LT."Document No.");
-            WarehouseEntry_LT.SetRange("Source Document", WarehouseEntry_LT."Source Document"::"S. Order");
-            WarehouseEntry_LT.SetRange("Source No.", SalesShipmentLine_LT."Order No.");
-            WarehouseEntry_LT.SetRange("Source Line No.", SalesShipmentLine_LT."Order Line No.");
-            WarehouseEntry_LT.SetRange("Bin Code", SalesShipmentLine_LT."Bin Code");
-            WarehouseEntry_LT.SetRange("Item No.", SalesShipmentLine_LT."No.");
-            WarehouseEntry_LT.SetRange("Variant Code", SalesShipmentLine_LT."Variant Code");
-            WarehouseEntry_LT.SetRange(Quantity, SalesShipmentLine_LT.Quantity * (-1)); // Sale is negative
-            WarehouseEntry_LT.FindFirst();
-        UNTIL SalesShipmentLine_LT.Next() = 0;
+            WarehouseEntry.Reset();
+            WarehouseEntry.SetRange("Reference No.", SalesShipmentLine."Document No.");
+            WarehouseEntry.SetRange("Source Document", WarehouseEntry."Source Document"::"S. Order");
+            WarehouseEntry.SetRange("Source No.", SalesShipmentLine."Order No.");
+            WarehouseEntry.SetRange("Source Line No.", SalesShipmentLine."Order Line No.");
+            WarehouseEntry.SetRange("Bin Code", SalesShipmentLine."Bin Code");
+            WarehouseEntry.SetRange("Item No.", SalesShipmentLine."No.");
+            WarehouseEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+            WarehouseEntry.SetRange(Quantity, SalesShipmentLine.Quantity * (-1)); // Sale is negative
+            WarehouseEntry.FindFirst();
+        UNTIL SalesShipmentLine.Next() = 0;
 
         // [THEN] Die globalen Buffer der Single Instance Buffer CODs müssen korrekt geleert werden. Es dürfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
-        ItemLedgerEntry_LT.Reset();
-        Assert_GC.AreEqual(ILECountBeforePosting_L + SalesLineCount_L, ItemLedgerEntry_LT.COUNT, 'Abweichung in Posten');
+        ItemLedgerEntry.Reset();
+        Assert.AreEqual(ILECountBeforePosting + SalesLineCount, ItemLedgerEntry.COUNT, 'Abweichung in Posten');
 
-        WarehouseEntry_LT.Reset();
-        Assert_GC.AreEqual(WhseEntryCountBeforePosting_L + SalesLineCount_L, WarehouseEntry_LT.COUNT, 'Abweichung in Posten');
+        WarehouseEntry.Reset();
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.COUNT, 'Abweichung in Posten');
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
         DisableFNWhseEntryPosting();
     end;
 
     [Test]
     procedure SalesOrderWarehouseShipmentWithFNWhsePosting_FN()
     var
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        WarehouseEntry_LT: Record "Warehouse Entry";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedSaleShipmentNo_L: Code[20];
-        ILECountBeforePosting_L: Integer;
-        SalesLineCount_L: Integer;
-        WhseEntryCountBeforePosting_L: Integer;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        WarehouseEntry: Record "Warehouse Entry";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        PostedSaleShipmentNo: Code[20];
+        ILECountBeforePosting: Integer;
+        SalesLineCount: Integer;
+        WhseEntryCountBeforePosting: Integer;
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS]
@@ -510,96 +508,96 @@ codeunit 92003 "FN Sales Documents"
         EnableFNWhseEntryPosting();
 
         // [GIVEN] Lagerort mit Lagerplätzen anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, TRUE, FALSE, FALSE, FALSE, TRUE); // Simple Location w Shipment; Bin Mandatory
+        LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, TRUE); // Simple Location w Shipment; Bin Mandatory
 
         // [GIVEN] Verkaufsauftrag anlegen
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, TRUE, ''); // Use Bins
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-        SalesLineCount_L := SalesLine_LT.Count;
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, TRUE, ''); // Use Bins
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
+        SalesLineCount := SalesLine.Count;
 
-        WhseEntryCountBeforePosting_L := WarehouseEntry_LT.Count;
-        ILECountBeforePosting_L := ItemLedgerEntry_LT.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count;
+        ILECountBeforePosting := ItemLedgerEntry.Count;
 
         // [WHEN] Post Sales Order with Warehouse Shipment.
-        PostedSaleShipmentNo_L := NoSeriesManagement_LC.GetNextNo(SalesHeader_LT."Shipping No. Series", WorkDate(), FALSE);
+        PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // Post Warehouse Document as Ship.
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, FALSE);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
 
         // [THEN] Verify Sales Shipment Line Count with Sales Line Count.
-        SalesShipmentHeader_LT.Get(PostedSaleShipmentNo_L);
-        SalesShipmentLine_LT.SetRange("Document No.", SalesShipmentHeader_LT."No.");
-        Assert_GC.AreEqual(SalesLineCount_L, SalesShipmentLine_LT.COUNT, STRSUBSTNO(FieldErr, SalesLine_LT.TABLECAPTION,
-            SalesShipmentLine_LT.TABLECAPTION));
+        SalesShipmentHeader.Get(PostedSaleShipmentNo);
+        SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+        Assert.AreEqual(SalesLineCount, SalesShipmentLine.COUNT, STRSUBSTNO(FieldErr, SalesLine.TABLECAPTION,
+            SalesShipmentLine.TABLECAPTION));
 
-        SalesShipmentLine_LT.Reset();
-        SalesShipmentLine_LT.SetRange("Document No.", SalesShipmentHeader_LT."No.");
-        SalesShipmentLine_LT.FindSet();
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+        SalesShipmentLine.FindSet();
         REPEAT
             // [THEN] Check Item Ledger Entries
-            ItemLedgerEntry_LT.Reset();
-            ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Sale);
-            ItemLedgerEntry_LT.SetRange("Document No.", SalesShipmentLine_LT."Document No.");
-            ItemLedgerEntry_LT.SetRange("Document Line No.", SalesShipmentLine_LT."Line No.");
-            ItemLedgerEntry_LT.SetRange("Item No.", SalesShipmentLine_LT."No.");
-            ItemLedgerEntry_LT.SetRange("Variant Code", SalesShipmentLine_LT."Variant Code");
-            ItemLedgerEntry_LT.SetRange(Quantity, SalesShipmentLine_LT.Quantity * (-1)); // Sale is negative
-            ItemLedgerEntry_LT.FindFirst();
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
+            ItemLedgerEntry.SetRange("Document No.", SalesShipmentLine."Document No.");
+            ItemLedgerEntry.SetRange("Document Line No.", SalesShipmentLine."Line No.");
+            ItemLedgerEntry.SetRange("Item No.", SalesShipmentLine."No.");
+            ItemLedgerEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+            ItemLedgerEntry.SetRange(Quantity, SalesShipmentLine.Quantity * (-1)); // Sale is negative
+            ItemLedgerEntry.FindFirst();
 
             // [THEN] Check Warehouse Entries
-            WarehouseEntry_LT.Reset();
-            WarehouseEntry_LT.SetRange("Reference No.", SalesShipmentLine_LT."Document No.");
-            WarehouseEntry_LT.SetRange("Source Document", WarehouseEntry_LT."Source Document"::"S. Order");
-            WarehouseEntry_LT.SetRange("Source No.", SalesShipmentLine_LT."Order No.");
-            WarehouseEntry_LT.SetRange("Source Line No.", SalesShipmentLine_LT."Order Line No.");
-            WarehouseEntry_LT.SetRange("Bin Code", SalesShipmentLine_LT."Bin Code");
-            WarehouseEntry_LT.SetRange("Item No.", SalesShipmentLine_LT."No.");
-            WarehouseEntry_LT.SetRange("Variant Code", SalesShipmentLine_LT."Variant Code");
-            WarehouseEntry_LT.SetRange(Quantity, SalesShipmentLine_LT.Quantity * (-1)); // Sale is negative
-            WarehouseEntry_LT.FindFirst();
-        UNTIL SalesShipmentLine_LT.Next() = 0;
+            WarehouseEntry.Reset();
+            WarehouseEntry.SetRange("Reference No.", SalesShipmentLine."Document No.");
+            WarehouseEntry.SetRange("Source Document", WarehouseEntry."Source Document"::"S. Order");
+            WarehouseEntry.SetRange("Source No.", SalesShipmentLine."Order No.");
+            WarehouseEntry.SetRange("Source Line No.", SalesShipmentLine."Order Line No.");
+            WarehouseEntry.SetRange("Bin Code", SalesShipmentLine."Bin Code");
+            WarehouseEntry.SetRange("Item No.", SalesShipmentLine."No.");
+            WarehouseEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+            WarehouseEntry.SetRange(Quantity, SalesShipmentLine.Quantity * (-1)); // Sale is negative
+            WarehouseEntry.FindFirst();
+        UNTIL SalesShipmentLine.Next() = 0;
 
         // [THEN] Die globalen Buffer der Single Instance Buffer CODs müssen korrekt geleert werden. Es dürfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
-        ItemLedgerEntry_LT.Reset();
-        Assert_GC.AreEqual(ILECountBeforePosting_L + SalesLineCount_L, ItemLedgerEntry_LT.COUNT, 'Abweichung in Posten');
+        ItemLedgerEntry.Reset();
+        Assert.AreEqual(ILECountBeforePosting + SalesLineCount, ItemLedgerEntry.COUNT, 'Abweichung in Posten');
 
-        WarehouseEntry_LT.Reset();
-        Assert_GC.AreEqual(WhseEntryCountBeforePosting_L + SalesLineCount_L, WarehouseEntry_LT.COUNT, 'Abweichung in Posten');
+        WarehouseEntry.Reset();
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.COUNT, 'Abweichung in Posten');
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
         DisableFNWhseEntryPosting();
     end;
 
     [Test]
     procedure MultipleSalesOrderWarehouseShipmentWithFNWhsePosting_FN()
     var
-        BinContent_LT: Record "Bin Content";
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeader2_LT: Record "Sales Header";
-        SalesHeader3_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        WarehouseEntry_LT: Record "Warehouse Entry";
-        WarehouseJournalLine_LTT: Record "Warehouse Journal Line";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        WarehouseSourceFilter_LT: Record "Warehouse Source Filter";
-        WarehouseJournalLineBuffer_LC: Codeunit "Warehouse Journal Line Buffer";
-        ILECountBeforePosting_L: Integer;
-        SalesLineCount_L: Integer;
-        SalesLineCount2_L: Integer;
-        SalesLineCount3_L: Integer;
-        WhseEntryCountBeforePosting_L: Integer;
+        BinContent: Record "Bin Content";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        SalesHeader3: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        WarehouseEntry: Record "Warehouse Entry";
+        WarehouseJournalLine: Record "Warehouse Journal Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WarehouseSourceFilter: Record "Warehouse Source Filter";
+        WarehouseJournalLineBuffer: Codeunit "Warehouse Journal Line Buffer";
+        ILECountBeforePosting: Integer;
+        SalesLineCount: Integer;
+        SalesLineCount2: Integer;
+        SalesLineCount3: Integer;
+        WhseEntryCountBeforePosting: Integer;
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS]
@@ -610,121 +608,121 @@ codeunit 92003 "FN Sales Documents"
         EnableFNWhseEntryPosting();
 
         // [GIVEN] 3 Verkaufsaufträge anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, TRUE, FALSE, FALSE, FALSE, TRUE); // Simple Location w Shipment; Bin Mandatory
+        LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, TRUE); // Simple Location w Shipment; Bin Mandatory
         // 1st Sales Order
-        SalesHeader3_LT.SetHideValidationDialog(TRUE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, TRUE, ''); // Use Bins
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-        SalesLineCount_L := SalesLine_LT.Count;
+        SalesHeader3.SetHideValidationDialog(TRUE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, TRUE, ''); // Use Bins
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
+        SalesLineCount := SalesLine.Count;
 
         // 2nd Sales Order
-        SalesHeader3_LT.SetHideValidationDialog(TRUE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader2_LT, Location_LT.Code, TRUE, ''); // Use Bins
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader2_LT);
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader2_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader2_LT."Document Type"::Order);
-        SalesLineCount2_L := SalesLine_LT.Count;
+        SalesHeader3.SetHideValidationDialog(TRUE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader2, Location.Code, TRUE, ''); // Use Bins
+        LibrarySales.ReleaseSalesDocument(SalesHeader2);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader2."No.");
+        SalesLine.SetRange("Document Type", SalesHeader2."Document Type"::Order);
+        SalesLineCount2 := SalesLine.Count;
 
         // 3rd Sales Order
-        CLEAR(LibrarySalesFN_GC);
-        SalesHeader3_LT.SetHideValidationDialog(TRUE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader3_LT, Location_LT.Code, TRUE, ''); // Use Bins
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader3_LT);
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader3_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader3_LT."Document Type"::Order);
-        SalesLineCount3_L := SalesLine_LT.Count;
+        CLEAR(LibrarySalesFN);
+        SalesHeader3.SetHideValidationDialog(TRUE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader3, Location.Code, TRUE, ''); // Use Bins
+        LibrarySales.ReleaseSalesDocument(SalesHeader3);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader3."No.");
+        SalesLine.SetRange("Document Type", SalesHeader3."Document Type"::Order);
+        SalesLineCount3 := SalesLine.Count;
 
-        WhseEntryCountBeforePosting_L := WarehouseEntry_LT.Count;
-        ILECountBeforePosting_L := ItemLedgerEntry_LT.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count;
+        ILECountBeforePosting := ItemLedgerEntry.Count;
 
         // [WHEN] Create and Post Warehouse Shipment for multiple Sales Orders
-        LibrarySalesFN_GC.CreateWarehouseShipmentHeader_FN(WarehouseShipmentHeader_LT, SalesHeader_LT."Location Code");
-        LibraryWarehouse_GC.CreateWarehouseSourceFilter(WarehouseSourceFilter_LT, WarehouseSourceFilter_LT.Type::Outbound);
-        WarehouseSourceFilter_LT.Validate("Source No. Filter", SalesHeader_LT."No." + '|' + SalesHeader2_LT."No." + '|' + SalesHeader3_LT."No.");
-        WarehouseSourceFilter_LT.Modify();
-        LibraryWarehouse_GC.GetSourceDocumentsShipment(WarehouseShipmentHeader_LT, WarehouseSourceFilter_LT, SalesHeader_LT."Location Code");
+        LibrarySalesFN.CreateWarehouseShipmentHeader_FN(WarehouseShipmentHeader, SalesHeader."Location Code");
+        LibraryWarehouse.CreateWarehouseSourceFilter(WarehouseSourceFilter, WarehouseSourceFilter.Type::Outbound);
+        WarehouseSourceFilter.Validate("Source No. Filter", SalesHeader."No." + '|' + SalesHeader2."No." + '|' + SalesHeader3."No.");
+        WarehouseSourceFilter.Modify();
+        LibraryWarehouse.GetSourceDocumentsShipment(WarehouseShipmentHeader, WarehouseSourceFilter, SalesHeader."Location Code");
 
         // Set Bin to first Bin Content
-        WarehouseShipmentLine_LT.Reset();
-        WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_LT."No.");
-        WarehouseShipmentLine_LT.FindSet();
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
+        WarehouseShipmentLine.FindSet();
         REPEAT
-            BinContent_LT.Reset();
-            BinContent_LT.SetRange("Location Code", WarehouseShipmentLine_LT."Location Code");
-            BinContent_LT.SetRange("Item No.", WarehouseShipmentLine_LT."Item No.");
-            BinContent_LT.SetRange("Variant Code", WarehouseShipmentLine_LT."Variant Code");
-            BinContent_LT.FindFirst();
-            WarehouseShipmentLine_LT.Validate("Bin Code", BinContent_LT."Bin Code");
-            WarehouseShipmentLine_LT.Modify();
-        UNTIL WarehouseShipmentLine_LT.Next() = 0;
+            BinContent.Reset();
+            BinContent.SetRange("Location Code", WarehouseShipmentLine."Location Code");
+            BinContent.SetRange("Item No.", WarehouseShipmentLine."Item No.");
+            BinContent.SetRange("Variant Code", WarehouseShipmentLine."Variant Code");
+            BinContent.FindFirst();
+            WarehouseShipmentLine.Validate("Bin Code", BinContent."Bin Code");
+            WarehouseShipmentLine.Modify();
+        UNTIL WarehouseShipmentLine.Next() = 0;
 
         // Post Warehouse Shipment.
-        PostWarehouseShipment(WarehouseShipmentHeader_LT."No.", FALSE);
+        PostWarehouseShipment(WarehouseShipmentHeader."No.", FALSE);
 
         // [THEN] Global Buffer is empty after posting
-        WarehouseJournalLineBuffer_LC.GetWhseJnlLinesFromBuffer_FN(WarehouseJournalLine_LTT);
-        Assert_GC.Compare(WarehouseJournalLine_LTT.COUNT, 0);
+        WarehouseJournalLineBuffer.GetWhseJnlLinesFromBuffer_FN(WarehouseJournalLine);
+        Assert.Compare(WarehouseJournalLine.COUNT, 0);
 
         // [THEN] Find 3 Sales Shipments
-        SalesShipmentHeader_LT.Reset();
-        SalesShipmentHeader_LT.SETFILTER("Order No.", SalesHeader_LT."No." + '|' + SalesHeader2_LT."No." + '|' + SalesHeader3_LT."No.");
-        SalesShipmentHeader_LT.FindSet();
-        Assert_GC.Compare(SalesShipmentHeader_LT.COUNT, 3);
+        SalesShipmentHeader.Reset();
+        SalesShipmentHeader.SETFILTER("Order No.", SalesHeader."No." + '|' + SalesHeader2."No." + '|' + SalesHeader3."No.");
+        SalesShipmentHeader.FindSet();
+        Assert.Compare(SalesShipmentHeader.COUNT, 3);
         REPEAT
-            SalesShipmentLine_LT.Reset();
-            SalesShipmentLine_LT.SetRange("Document No.", SalesShipmentHeader_LT."No.");
-            SalesShipmentLine_LT.FindSet();
+            SalesShipmentLine.Reset();
+            SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+            SalesShipmentLine.FindSet();
             REPEAT
                 // [THEN] Check Item Ledger Entries
-                ItemLedgerEntry_LT.Reset();
-                ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Sale);
-                ItemLedgerEntry_LT.SetRange("Document No.", SalesShipmentLine_LT."Document No.");
-                ItemLedgerEntry_LT.SetRange("Document Line No.", SalesShipmentLine_LT."Line No.");
-                ItemLedgerEntry_LT.SetRange("Item No.", SalesShipmentLine_LT."No.");
-                ItemLedgerEntry_LT.SetRange("Variant Code", SalesShipmentLine_LT."Variant Code");
-                ItemLedgerEntry_LT.SetRange(Quantity, SalesShipmentLine_LT.Quantity * (-1)); // Sale is negative
-                ItemLedgerEntry_LT.FindFirst();
+                ItemLedgerEntry.Reset();
+                ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
+                ItemLedgerEntry.SetRange("Document No.", SalesShipmentLine."Document No.");
+                ItemLedgerEntry.SetRange("Document Line No.", SalesShipmentLine."Line No.");
+                ItemLedgerEntry.SetRange("Item No.", SalesShipmentLine."No.");
+                ItemLedgerEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+                ItemLedgerEntry.SetRange(Quantity, SalesShipmentLine.Quantity * (-1)); // Sale is negative
+                ItemLedgerEntry.FindFirst();
 
                 // [THEN] Check Warehouse Entries
-                WarehouseEntry_LT.Reset();
-                WarehouseEntry_LT.SetRange("Reference No.", SalesShipmentLine_LT."Document No.");
-                WarehouseEntry_LT.SetRange("Source Document", WarehouseEntry_LT."Source Document"::"S. Order");
-                WarehouseEntry_LT.SetRange("Source No.", SalesShipmentLine_LT."Order No.");
-                WarehouseEntry_LT.SetRange("Source Line No.", SalesShipmentLine_LT."Order Line No.");
-                WarehouseEntry_LT.SetRange("Bin Code", SalesShipmentLine_LT."Bin Code");
-                WarehouseEntry_LT.SetRange("Item No.", SalesShipmentLine_LT."No.");
-                WarehouseEntry_LT.SetRange("Variant Code", SalesShipmentLine_LT."Variant Code");
-                WarehouseEntry_LT.SetRange(Quantity, SalesShipmentLine_LT.Quantity * (-1)); // Sale is negative
-                WarehouseEntry_LT.FindFirst();
-            UNTIL SalesShipmentLine_LT.Next() = 0;
-        UNTIL SalesShipmentHeader_LT.Next() = 0;
+                WarehouseEntry.Reset();
+                WarehouseEntry.SetRange("Reference No.", SalesShipmentLine."Document No.");
+                WarehouseEntry.SetRange("Source Document", WarehouseEntry."Source Document"::"S. Order");
+                WarehouseEntry.SetRange("Source No.", SalesShipmentLine."Order No.");
+                WarehouseEntry.SetRange("Source Line No.", SalesShipmentLine."Order Line No.");
+                WarehouseEntry.SetRange("Bin Code", SalesShipmentLine."Bin Code");
+                WarehouseEntry.SetRange("Item No.", SalesShipmentLine."No.");
+                WarehouseEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+                WarehouseEntry.SetRange(Quantity, SalesShipmentLine.Quantity * (-1)); // Sale is negative
+                WarehouseEntry.FindFirst();
+            UNTIL SalesShipmentLine.Next() = 0;
+        UNTIL SalesShipmentHeader.Next() = 0;
 
         // [THEN] die globalen Buffer der Single Instance Buffer CODs müssen korrekt geleert werden. Es düfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
-        ItemLedgerEntry_LT.Reset();
-        Assert_GC.AreEqual(ILECountBeforePosting_L + SalesLineCount_L + SalesLineCount2_L + SalesLineCount3_L, ItemLedgerEntry_LT.COUNT, 'Abweichung in Posten');
+        ItemLedgerEntry.Reset();
+        Assert.AreEqual(ILECountBeforePosting + SalesLineCount + SalesLineCount2 + SalesLineCount3, ItemLedgerEntry.COUNT, 'Abweichung in Posten');
 
-        WarehouseEntry_LT.Reset();
-        Assert_GC.AreEqual(WhseEntryCountBeforePosting_L + SalesLineCount_L + SalesLineCount2_L + SalesLineCount3_L, WarehouseEntry_LT.COUNT, 'Abweichung in Posten');
+        WarehouseEntry.Reset();
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount + SalesLineCount2 + SalesLineCount3, WarehouseEntry.COUNT, 'Abweichung in Posten');
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
         DisableFNWhseEntryPosting();
     end;
 
     [Test]
     procedure SalesOrderWhseShipmentReleaseChecks()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
-        WhseShipNo_L: Code[20];
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        InitializeBeFashion: Codeunit "Initialize Be-Fashion";
+        WhseShipNo: Code[20];
     begin
         // beterna SKe 11.07.2019
         // [FEATURE] [Sales]
@@ -732,42 +730,41 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
-        LibrarySales_GC.SetStockoutWarning(FALSE);
-        InitializeBeFashion_LC.EnableInitQtyToShipInWhseShipment();
+        LibrarySales.SetStockoutWarning(FALSE);
+        InitializeBeFashion.EnableInitQtyToShipInWhseShipment();
 
         // [WHEN] Create sales order and create/release warehouse shipment
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
-        WhseShipNo_L := ReleaseWarehouseDocument(SalesHeader_LT."No.");
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        WhseShipNo := ReleaseWarehouseDocument(SalesHeader."No.");
 
         // [THEN] warehouse shipment header is released
-        WarehouseShipmentHeader_LT.Get(WhseShipNo_L);
-        WarehouseShipmentHeader_LT.testfield(Status, WarehouseShipmentHeader_LT.Status::Released);
+        WarehouseShipmentHeader.Get(WhseShipNo);
+        WarehouseShipmentHeader.testfield(Status, WarehouseShipmentHeader.Status::Released);
 
-        WarehouseShipmentLine_LT.Reset();
-        WarehouseShipmentLine_LT.SetRange("No.", WhseShipNo_L);
-        WarehouseShipmentLine_LT.FindSet();
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", WhseShipNo);
+        WarehouseShipmentLine.FindSet();
         REPEAT
             // [THEN] warehouse shipment lines are released
-            WarehouseShipmentLine_LT.TESTFIELD("Header Status", WarehouseShipmentHeader_LT.Status);
-        UNTIL WarehouseShipmentHeader_LT.Next() = 0;
+            WarehouseShipmentLine.TESTFIELD("Header Status", WarehouseShipmentHeader.Status);
+        UNTIL WarehouseShipmentHeader.Next() = 0;
 
-
-        LibrarySales_GC.SetStockoutWarning(TRUE);
-        InitializeBeFashion_LC.DisableInitQtyToShipInWhseShipment();
+        // Tear Down: Cleanup of Setup Done.
+        LibrarySales.SetStockoutWarning(TRUE);
+        InitializeBeFashion.DisableInitQtyToShipInWhseShipment();
     end;
 
     [Test]
     procedure SalesOrderWhseShipmentForBlockedCustomer()
     var
-        Customer_LT: Record Customer;
-        CustomerBlockReason_LT: Record "Customer Block Reason";
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedSaleShipmentNo_L: Code[20];
+        Customer: Record Customer;
+        CustomerBlockReason: Record "Customer Block Reason";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
         ExpErrorMsgENLbl: Label 'Customer';
         ExpErrorMsgDELbl: Label 'Debitor';
     begin
@@ -777,24 +774,24 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
-        LibrarySales_GC.SetStockoutWarning(FALSE);
+        LibrarySales.SetStockoutWarning(FALSE);
 
         // [GIVEN] Verkaufsauftrag Debitor mit Sperrgrund für erstellen.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        Customer_LT.Get(LibrarySales_GC.CreateCustomerNo());
-        LibrarySalesFN_GC.CreateCustomerBlockReason(CustomerBlockReason_LT, FALSE, FALSE, TRUE, 0);
-        Customer_LT."Customer Block Reason Code" := CustomerBlockReason_LT.Code;
-        Customer_LT.Modify();
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
+        Customer.Get(LibrarySales.CreateCustomerNo());
+        LibrarySalesFN.CreateCustomerBlockReason(CustomerBlockReason, FALSE, FALSE, TRUE, 0);
+        Customer."Customer Block Reason Code" := CustomerBlockReason.Code;
+        Customer.Modify();
 
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, Customer_LT."No.");
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, Customer."No.");
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        PostedSaleShipmentNo_L := NoSeriesManagement_LC.GetNextNo(SalesHeader_LT."Shipping No. Series", WorkDate(), FALSE);
+        NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
         // [WHEN] WA freigeben/buchen
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        ASSERTERROR LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, FALSE);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        ASSERTERROR LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
 
         // [THEN] Fehlermeldung verhindert Freigabe
         if System.GlobalLanguage() = 1031 then begin // support de-de error message
@@ -804,22 +801,19 @@ codeunit 92003 "FN Sales Documents"
             IF COPYSTR(GETLASTERRORTEXT, 1, 5) <> COPYSTR(ExpErrorMsgENLbl, 1, 5) THEN
                 ERROR('Unexpected error: %1', GETLASTERRORTEXT);
 
-
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
     end;
 
     [Test]
     procedure CreateOUTORDRSPOnWarehouseRelease()
     var
-        Customer_LT: Record Customer;
-        EDIExportHandler_LT: Record "EDI Export Handler";
-        EDIPartner_LT: Record "EDI Partner";
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedSaleShipmentNo_L: Code[20];
-        WhseShipNo_L: Code[20];
+        Customer: Record Customer;
+        EDIExportHandler: Record "EDI Export Handler";
+        EDIPartner: Record "EDI Partner";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
     begin
         // beterna SKe 11.07.2019
         // [FEATURE] [Sales] [EDI]
@@ -827,48 +821,47 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
-        LibrarySales_GC.SetStockoutWarning(FALSE);
+        LibrarySales.SetStockoutWarning(FALSE);
 
         // [GIVEN] Verkaufsauftrag & Warenausgang für Debitor mit EDI Partner und aktiver OUT ORDRSP Erstellung anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        Customer_LT.Get(LibrarySales_GC.CreateCustomerNo());
-        LibraryEDIFN_GC.CreateEDIPartner(EDIPartner_LT);
-        Customer_LT."EDI Partner Code" := EDIPartner_LT.Code;
-        Customer_LT.Modify();
-        EDIPartner_LT."Create OUT ORDRSP" := TRUE;
-        EDIPartner_LT.Modify();
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
+        Customer.Get(LibrarySales.CreateCustomerNo());
+        LibraryEDIFN.CreateEDIPartner(EDIPartner);
+        Customer."EDI Partner Code" := EDIPartner.Code;
+        Customer.Modify();
+        EDIPartner."Create OUT ORDRSP" := TRUE;
+        EDIPartner.Modify();
 
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, Customer_LT."No.");
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, Customer."No.");
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        PostedSaleShipmentNo_L := NoSeriesManagement_LC.GetNextNo(SalesHeader_LT."Shipping No. Series", WorkDate(), FALSE);
+        NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
         // [WHEN] WA Freigabe
-        WhseShipNo_L := ReleaseWarehouseDocument(SalesHeader_LT."No.");
+        ReleaseWarehouseDocument(SalesHeader."No.");
 
         // [THEN] Es wurde ein EDI Export Posten erstellt
-        EDIExportHandler_LT.Reset();
-        EDIExportHandler_LT.SetRange("Source Type", DATABASE::"Sales Header");
-        EDIExportHandler_LT.SetRange("Source Subtype", SalesHeader_LT."Document Type");
-        EDIExportHandler_LT.SetRange("Source No.", SalesHeader_LT."No.");
-        Assert_GC.RecordIsNotEmpty(EDIExportHandler_LT);
+        EDIExportHandler.Reset();
+        EDIExportHandler.SetRange("Source Type", DATABASE::"Sales Header");
+        EDIExportHandler.SetRange("Source Subtype", SalesHeader."Document Type");
+        EDIExportHandler.SetRange("Source No.", SalesHeader."No.");
+        Assert.RecordIsNotEmpty(EDIExportHandler);
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
     end;
 
     [Test]
     procedure CheckSalesPrice()
     var
-        Customer_LT: Record Customer;
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesPrice_LT: Record "Sales Price";
-        LibraryInventoryFN_LC: Codeunit "Library - Inventory FN";
-        CustomerNo_L: Code[20];
+        Customer: Record Customer;
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesPrice: Record "Sales Price";
+        CustomerNo: Code[20];
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
@@ -878,50 +871,49 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create Item. Sales Price has Suggested Retail Price.
-        LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Create Customer with same Customer Price Group as Sales Price
-        CustomerNo_L := LibrarySales_GC.CreateCustomerNo();
+        CustomerNo := LibrarySales.CreateCustomerNo();
 
-        SalesPrice_LT.Reset();
-        SalesPrice_LT.SetRange("Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
-        SalesPrice_LT.SetRange("Item No.", Item_LT."No.");
-        SalesPrice_LT.SetRange("Price Includes VAT", TRUE);
-        SalesPrice_LT.FindFirst();
+        SalesPrice.Reset();
+        SalesPrice.SetRange("Sales Type", SalesPrice."Sales Type"::"Customer Price Group");
+        SalesPrice.SetRange("Item No.", Item."No.");
+        SalesPrice.SetRange("Price Includes VAT", TRUE);
+        SalesPrice.FindFirst();
 
-        Customer_LT.Get(CustomerNo_L);
-        Customer_LT.Validate("Customer Price Group", SalesPrice_LT."Sales Code");
-        Customer_LT.Modify();
+        Customer.Get(CustomerNo);
+        Customer.Validate("Customer Price Group", SalesPrice."Sales Code");
+        Customer.Modify();
 
         // [GIVEN] Create Sales Order Header.
-        SalesHeader_LT.SetHideValidationDialog(true);
-        LibrarySales_GC.CreateSalesHeader(SalesHeader_LT, SalesHeader_LT."Document Type"::Order, CustomerNo_L);
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerNo);
 
         // [WHEN] Create Sales Line for Item Variant.
-        LibrarySales_GC.CreateSalesLine(SalesLine_LT, SalesHeader_LT, SalesLine_LT.Type::Item, Item_LT."No.", 1);
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
 
         // [THEN] Verify Suggested Retail Price. on Sales Line.
-        SalesLine_LT.TESTFIELD("Unit Price");
-        SalesLine_LT.TESTFIELD("Suggested Retail Price");
+        SalesLine.TESTFIELD("Unit Price");
+        SalesLine.TESTFIELD("Suggested Retail Price");
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
     end;
 
     [Test]
     procedure CheckSalesPricePerShipmentDate()
     var
-        Customer_LT: Record Customer;
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesLine2_LT: Record "Sales Line";
-        SalesPrice_LT: Record "Sales Price";
-        SalesPrice2_LT: Record "Sales Price";
-        InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
-        LibraryInventoryFN_LC: Codeunit "Library - Inventory FN";
-        CustomerNo_L: Code[20];
+        Customer: Record Customer;
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesLine2: Record "Sales Line";
+        SalesPrice: Record "Sales Price";
+        SalesPrice2: Record "Sales Price";
+        InitializeBeFashion: Codeunit "Initialize Be-Fashion";
+        CustomerNo: Code[20];
     begin
         // beterna SKe 06.08.2019
         // [FEATURE] [Sales]
@@ -929,52 +921,52 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Setup FN demonstration data..
         Initialize();
-        InitializeBeFashion_LC.EnableSalesPricePerShipmentDate();
+        InitializeBeFashion.EnableSalesPricePerShipmentDate();
 
         // [GIVEN] Create item with 2 sales prices for same customer price group. 1st starts today and end today+6d, 2nd starts in today+7d.
-        LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
-        SalesPrice_LT.Reset();
-        SalesPrice_LT.SetRange("Item No.", Item_LT."No.");
-        SalesPrice_LT.SetRange("Price Includes VAT", TRUE);
-        SalesPrice_LT.FindFirst();
-        SalesPrice_LT."Ending Date" := CALCDATE('<+6d>', WorkDate());
-        SalesPrice_LT.Modify();
-        LibraryInventoryFN_LC.CreateSalesPrice(SalesPrice2_LT, Item_LT."No.", SalesPrice_LT."Sales Type"::"Customer Price Group", SalesPrice_LT."Sales Code", CALCDATE('<+7d>', WorkDate()), '', '', '', 0, LibraryRandom_GC.RandDecInRange(101, 120, 2));
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        SalesPrice.Reset();
+        SalesPrice.SetRange("Item No.", Item."No.");
+        SalesPrice.SetRange("Price Includes VAT", TRUE);
+        SalesPrice.FindFirst();
+        SalesPrice."Ending Date" := CALCDATE('<+6d>', WorkDate());
+        SalesPrice.Modify();
+        LibraryInventoryFN.CreateSalesPrice(SalesPrice2, Item."No.", SalesPrice."Sales Type"::"Customer Price Group", SalesPrice."Sales Code", CALCDATE('<+7d>', WorkDate()), '', '', '', 0, LibraryRandom.RandDecInRange(101, 120, 2));
 
         // [GIVEN] Create Customer with same customer price group as sales prices
-        CustomerNo_L := LibrarySales_GC.CreateCustomerNo();
+        CustomerNo := LibrarySales.CreateCustomerNo();
 
-        Customer_LT.Get(CustomerNo_L);
-        Customer_LT.Validate("Customer Price Group", SalesPrice_LT."Sales Code");
-        Customer_LT.Validate("Prices Including VAT", TRUE);
-        Customer_LT.Modify();
+        Customer.Get(CustomerNo);
+        Customer.Validate("Customer Price Group", SalesPrice."Sales Code");
+        Customer.Validate("Prices Including VAT", TRUE);
+        Customer.Modify();
 
         // [WHEN] Create sales order with 2 sales lines. 1st line shipment date today, 2nd shipment date today
-        SalesHeader_LT.SetHideValidationDialog(true);
-        LibrarySales_GC.CreateSalesHeader(SalesHeader_LT, SalesHeader_LT."Document Type"::Order, CustomerNo_L);
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerNo);
 
-        LibrarySales_GC.CreateSalesLine(SalesLine_LT, SalesHeader_LT, SalesLine_LT.Type::Item, Item_LT."No.", 1);
-        SalesLine_LT.Validate("Shipment Date", SalesPrice_LT."Starting Date"); // Workdate
-        SalesLine_LT.Modify();
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
+        SalesLine.Validate("Shipment Date", SalesPrice."Starting Date"); // Workdate
+        SalesLine.Modify();
 
-        LibrarySales_GC.CreateSalesLine(SalesLine2_LT, SalesHeader_LT, SalesLine_LT.Type::Item, Item_LT."No.", 1);
-        SalesLine2_LT.Validate("Shipment Date", SalesPrice2_LT."Starting Date"); // +7
-        SalesLine2_LT.Modify();
+        LibrarySales.CreateSalesLine(SalesLine2, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
+        SalesLine2.Validate("Shipment Date", SalesPrice2."Starting Date"); // +7
+        SalesLine2.Modify();
 
         // [THEN] 1st sales line must have sales line with sales price starting today
-        SalesLine_LT.TESTFIELD("Unit Price", SalesPrice_LT."Unit Price");
+        SalesLine.TESTFIELD("Unit Price", SalesPrice."Unit Price");
 
         // [THEN] 2nd sales line must have sales line with sales price starting today+7d
-        SalesLine2_LT.TESTFIELD("Unit Price", SalesPrice2_LT."Unit Price");
+        SalesLine2.TESTFIELD("Unit Price", SalesPrice2."Unit Price");
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
+        InitializeBeFashion.DisableSalesPricePerShipmentDate();
     end;
 
-    local procedure CreateBinAndBinContent(var Bin: Record Bin; LocationCode: Code[10]; ItemNo: Code[20]; UnitOfMeasure: Code[10]; IsDefault: Boolean)
+    procedure CreateBinAndBinContent(var Bin: Record Bin; LocationCode: Code[10]; ItemNo: Code[20]; UnitOfMeasure: Code[10]; IsDefault: Boolean)
     var
         BinContent: Record "Bin Content";
-        LibraryWarehouse: Codeunit "Library - Warehouse";
     begin
         // beterna SKe 06.06.2019
         // Bin und Bin
@@ -987,13 +979,13 @@ codeunit 92003 "FN Sales Documents"
     [Test]
     procedure SalesOrderCreationWithCommission()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        Agent_LT: Record Agent;
-        DocCommissionLine_LT: Record "Document Commission Line";
-        NoOfDocComLines_L: Decimal;
-        NoOfSalesLines_L: Decimal;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        Agent: Record Agent;
+        DocumentCommissionLine: Record "Document Commission Line";
+        NoOfDocComLines: Decimal;
+        NoOfSalesLines: Decimal;
     begin
         // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [Commission]
@@ -1004,58 +996,58 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create sales order with agent.
         // Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN_GC.CreateAgent(Agent_LT);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        SalesHeader_LT.Validate("Agent No.", Agent_LT.Code);
-        SalesHeader_LT.Modify();
+        LibrarySalesFN.CreateAgent(Agent);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        SalesHeader.Validate("Agent No.", Agent.Code);
+        SalesHeader.Modify();
 
         // [WHEN] Release sales order
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
 
         // [THEN] commission lines created and calculated.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         REPEAT
-            SalesLine_LT.TESTFIELD("Agent No.", SalesHeader_LT."Agent No.");
+            SalesLine.TESTFIELD("Agent No.", SalesHeader."Agent No.");
 
             // check existance (on sales line insert)
-            DocCommissionLine_LT.Reset();
-            DocCommissionLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-            DocCommissionLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-            DocCommissionLine_LT.SetRange("Document Line No.", SalesLine_LT."Line No.");
-            DocCommissionLine_LT.FindFirst();
-            DocCommissionLine_LT.TESTFIELD("Agent No.", SalesLine_LT."Agent No.");
+            DocumentCommissionLine.Reset();
+            DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
+            DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
+            DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
+            DocumentCommissionLine.FindFirst();
+            DocumentCommissionLine.TESTFIELD("Agent No.", SalesLine."Agent No.");
 
             // check calculation (on release)
-            DocCommissionLine_LT.TESTFIELD(Amount, SalesLine_LT.Amount);
-            DocCommissionLine_LT.TESTFIELD("Amount Including VAT", SalesLine_LT."Amount Including VAT");
-            DocCommissionLine_LT.TESTFIELD("Discount %", SalesLine_LT."Line Discount %");
+            DocumentCommissionLine.TESTFIELD(Amount, SalesLine.Amount);
+            DocumentCommissionLine.TESTFIELD("Amount Including VAT", SalesLine."Amount Including VAT");
+            DocumentCommissionLine.TESTFIELD("Discount %", SalesLine."Line Discount %");
 
-        UNTIL SalesLine_LT.Next() = 0;
+        UNTIL SalesLine.Next() = 0;
 
-        DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        DocCommissionLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        NoOfDocComLines_L := DocCommissionLine_LT.Count;
-        NoOfSalesLines_L := SalesLine_LT.Count;
-        Assert_GC.AreEqual(NoOfSalesLines_L, NoOfDocComLines_L, 'no. of commission lines not identical');
+        DocumentCommissionLine.Reset();
+        DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
+        DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
+        NoOfDocComLines := DocumentCommissionLine.Count;
+        NoOfSalesLines := SalesLine.Count;
+        Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
     end;
 
     [Test]
     procedure SalesOrderCreationWithCommissionAndReopenSO()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        Agent_LT: Record Agent;
-        DocCommissionLine_LT: Record "Document Commission Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        Agent: Record Agent;
+        DocumentCommissionLine: Record "Document Commission Line";
     begin
         // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [Commission]
@@ -1066,59 +1058,59 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create sales order with agent.
         // Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN_GC.CreateAgent(Agent_LT);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        SalesHeader_LT.Validate("Agent No.", Agent_LT.Code);
-        SalesHeader_LT.Modify();
+        LibrarySalesFN.CreateAgent(Agent);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        SalesHeader.Validate("Agent No.", Agent.Code);
+        SalesHeader.Modify();
 
         // [GIVEN] Release sales order
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
 
         // [WHEN] Reopen sales order
-        LibrarySales_GC.ReopenSalesDocument(SalesHeader_LT);
+        LibrarySales.ReopenSalesDocument(SalesHeader);
 
         // [THEN] Comm. lines values must be resetted
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         repeat
-            DocCommissionLine_LT.Reset();
-            DocCommissionLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-            DocCommissionLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-            DocCommissionLine_LT.SetRange("Document Line No.", SalesLine_LT."Line No.");
-            DocCommissionLine_LT.FindSet();
+            DocumentCommissionLine.Reset();
+            DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
+            DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
+            DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
+            DocumentCommissionLine.FindSet();
             repeat
-                DocCommissionLine_LT.TestField(Amount, 0);
-                DocCommissionLine_LT.TestField("Amount Including VAT", 0);
-                DocCommissionLine_LT.TestField("Discount Amount", 0);
-                DocCommissionLine_LT.TestField("Currency Code", '');
-                DocCommissionLine_LT.TestField("Posting Date", 0D);
-                DocCommissionLine_LT.TestField("Calculated Commission %", 0);
-                DocCommissionLine_LT.TestField("Commission Amount", 0);
-                DocCommissionLine_LT.TestField("Base Amount", 0);
-                DocCommissionLine_LT.TestField(Status, DocCommissionLine_LT.Status::Open);
-            until DocCommissionLine_LT.Next() = 0;
-        until SalesLine_LT.Next() = 0;
+                DocumentCommissionLine.TestField(Amount, 0);
+                DocumentCommissionLine.TestField("Amount Including VAT", 0);
+                DocumentCommissionLine.TestField("Discount Amount", 0);
+                DocumentCommissionLine.TestField("Currency Code", '');
+                DocumentCommissionLine.TestField("Posting Date", 0D);
+                DocumentCommissionLine.TestField("Calculated Commission %", 0);
+                DocumentCommissionLine.TestField("Commission Amount", 0);
+                DocumentCommissionLine.TestField("Base Amount", 0);
+                DocumentCommissionLine.TestField(Status, DocumentCommissionLine.Status::Open);
+            until DocumentCommissionLine.Next() = 0;
+        until SalesLine.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(TRUE);
+        LibrarySales.SetStockoutWarning(TRUE);
     end;
 
     [Test]
     procedure SalesOrderCreationWithCommissionAndRecreateSalesLines()
     var
-        Customer_LT: Record Customer;
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesLine2_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        Agent_LT: Record Agent;
-        DocCommissionLine_LT: Record "Document Commission Line";
-        NoOfSalesLines_L: Decimal;
-        NoOfDocComLines_L: Decimal;
+        Customer: Record Customer;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesLine2: Record "Sales Line";
+        Location: Record Location;
+        Agent: Record Agent;
+        DocumentCommissionLine: Record "Document Commission Line";
+        NoOfSalesLines: Decimal;
+        NoOfDocComLines: Decimal;
     begin
         // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [Commission]
@@ -1129,68 +1121,68 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create sales order with agent.
         // Create location
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, false, false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         // Create agent
-        LibrarySalesFN_GC.CreateAgent(Agent_LT);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, false, '');
+        LibrarySalesFN.CreateAgent(Agent);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // [GIVEN] Renumber sales line line nos (simulate AutoSplitKey).
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         repeat
-            SalesLine2_LT := SalesLine_LT;
-            SalesLine2_LT."Line No." := SalesLine_LT."Line No." / 2;
-            SalesLine2_LT.Insert(true);
-            SalesLine_LT.Delete();
-        until SalesLine_LT.Next() = 0;
+            SalesLine2 := SalesLine;
+            SalesLine2."Line No." := SalesLine."Line No." / 2;
+            SalesLine2.Insert(true);
+            SalesLine.Delete();
+        until SalesLine.Next() = 0;
 
-        NoOfSalesLines_L := SalesLine_LT.Count;
+        NoOfSalesLines := SalesLine.Count;
 
         // validate agent no. to trigger commission line creation
-        SalesHeader_LT.Validate("Agent No.", Agent_LT.Code);
-        SalesHeader_LT.Modify();
+        SalesHeader.Validate("Agent No.", Agent.Code);
+        SalesHeader.Modify();
 
         // [WHEN] Trigger RecreateSalesLines() by validating new customer no.
-        SalesHeader_LT.SetHideValidationDialog(true);
-        Customer_LT.Get(LibrarySales_GC.CreateCustomerNo());
-        Customer_LT.Validate("Agent No.", Agent_LT.Code);
-        Customer_LT.Modify();
-        SalesHeader_LT.Validate("Sell-to Customer No.", Customer_LT."No.");
-        SalesHeader_LT.Modify();
+        SalesHeader.SetHideValidationDialog(true);
+        Customer.Get(LibrarySales.CreateCustomerNo());
+        Customer.Validate("Agent No.", Agent.Code);
+        Customer.Modify();
+        SalesHeader.Validate("Sell-to Customer No.", Customer."No.");
+        SalesHeader.Modify();
 
         // [THEN] Commission lines must be created for new sales line line nos.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         repeat
-            DocCommissionLine_LT.Reset();
-            DocCommissionLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-            DocCommissionLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-            DocCommissionLine_LT.SetRange("Document Line No.", SalesLine_LT."Line No.");
-            DocCommissionLine_LT.FindFirst();
-        until SalesLine_LT.Next() = 0;
+            DocumentCommissionLine.Reset();
+            DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
+            DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
+            DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
+            DocumentCommissionLine.FindFirst();
+        until SalesLine.Next() = 0;
 
-        DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        DocCommissionLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        NoOfDocComLines_L := DocCommissionLine_LT.Count;
-        Assert_GC.AreEqual(NoOfSalesLines_L, NoOfDocComLines_L, 'no. of commission lines not identical');
+        DocumentCommissionLine.Reset();
+        DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
+        DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
+        NoOfDocComLines := DocumentCommissionLine.Count;
+        Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
 
         // Tear Down: Cleanup of Setup Done.
-        LibrarySales_GC.SetStockoutWarning(true);
+        LibrarySales.SetStockoutWarning(true);
     end;
 
     [Test]
     procedure SalesOrderCreationWithCommissionAndLineUpdates()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        Agent_LT: Record Agent;
-        DocCommissionLine_LT: Record "Document Commission Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        Agent: Record Agent;
+        DocumentCommissionLine: Record "Document Commission Line";
     begin
         // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [Commission]
@@ -1201,44 +1193,43 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create sales order with agent.
         // Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN_GC.CreateAgent(Agent_LT);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        SalesHeader_LT.Validate("Agent No.", Agent_LT.Code);
-        SalesHeader_LT.Modify();
+        LibrarySalesFN.CreateAgent(Agent);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        SalesHeader.Validate("Agent No.", Agent.Code);
+        SalesHeader.Modify();
 
         // [WHEN] Change agent on first sales line.
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindFirst();
-        CLEAR(Agent_LT);
-        LibrarySalesFN_GC.CreateAgent(Agent_LT);
-        SalesLine_LT.Validate("Agent No.", Agent_LT.Code);
-        SalesLine_LT.Modify();
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindFirst();
+        CLEAR(Agent);
+        LibrarySalesFN.CreateAgent(Agent);
+        SalesLine.Validate("Agent No.", Agent.Code);
+        SalesLine.Modify();
 
         // [THEN] commission line must be updated with new agent.
-        DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        DocCommissionLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        DocCommissionLine_LT.SetRange("Document Line No.", SalesLine_LT."Line No.");
-        DocCommissionLine_LT.FindFirst();
-        Assert_GC.AreEqual(Agent_LT."Commission %", DocCommissionLine_LT."Commission %", 'Commission % not identical');
-        Assert_GC.AreEqual(SalesLine_LT."Agent No.", DocCommissionLine_LT."Agent No.", 'Agent No.not identical');
+        DocumentCommissionLine.Reset();
+        DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
+        DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
+        DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
+        DocumentCommissionLine.FindFirst();
+        Assert.AreEqual(Agent."Commission %", DocumentCommissionLine."Commission %", 'Commission % not identical');
+        Assert.AreEqual(SalesLine."Agent No.", DocumentCommissionLine."Agent No.", 'Agent No.not identical');
     end;
 
     [Test]
     procedure CreateSubstituteOrder()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeader2_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesLine2_LT: Record "Sales Line";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
-        SubstituteOrderMgt_LC: Codeunit "Substitute Order Mgt.";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesLine2: Record "Sales Line";
+        SubstituteOrderMgt: Codeunit "Substitute Order Mgt.";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
@@ -1248,50 +1239,49 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create sales return order.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_LC.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [WHEN] Create substitute order for all sales return order lines (page action on subform).
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SubstituteOrderMgt_LC.CreateSubstOrderFromReturnOrd(SalesHeader_LT, SalesLine_LT, TRUE);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, TRUE);
 
         // [THEN] Verify substitute order created.
-        SalesHeader2_LT.Reset();
-        SalesHeader2_LT.SetRange("Substitute Order", TRUE);
-        SalesHeader2_LT.SetRange("From Return Order No.", SalesHeader_LT."No.");
-        SalesHeader2_LT.FindFirst();
+        SalesHeader2.Reset();
+        SalesHeader2.SetRange("Substitute Order", TRUE);
+        SalesHeader2.SetRange("From Return Order No.", SalesHeader."No.");
+        SalesHeader2.FindFirst();
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         REPEAT
             // find substitute order line.
-            SalesLine2_LT.Reset();
-            SalesLine2_LT.SetRange("Document Type", SalesHeader2_LT."Document Type");
-            SalesLine2_LT.SetRange("From Return Order No.", SalesLine_LT."Document No.");
-            SalesLine2_LT.SetRange("From Return Order Line No.", SalesLine_LT."Line No.");
-            SalesLine2_LT.FindFirst();
-            SalesLine2_LT.TESTFIELD(Type, SalesLine_LT.Type);
-            SalesLine2_LT.TESTFIELD("No.", SalesLine_LT."No.");
-            SalesLine2_LT.TESTFIELD("Variant Code", SalesLine_LT."Variant Code");
+            SalesLine2.Reset();
+            SalesLine2.SetRange("Document Type", SalesHeader2."Document Type");
+            SalesLine2.SetRange("From Return Order No.", SalesLine."Document No.");
+            SalesLine2.SetRange("From Return Order Line No.", SalesLine."Line No.");
+            SalesLine2.FindFirst();
+            SalesLine2.TESTFIELD(Type, SalesLine.Type);
+            SalesLine2.TESTFIELD("No.", SalesLine."No.");
+            SalesLine2.TESTFIELD("Variant Code", SalesLine."Variant Code");
 
-            SalesLine_LT.TESTFIELD("Substitute Order No.", SalesLine2_LT."Document No.");
-            SalesLine_LT.TESTFIELD("Substitute Order Line No.", SalesLine2_LT."Line No.");
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.TESTFIELD("Substitute Order No.", SalesLine2."Document No.");
+            SalesLine.TESTFIELD("Substitute Order Line No.", SalesLine2."Line No.");
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure CreateSubstituteOrderAndDeleteIt()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeader2_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
-        SubstituteOrderMgt_LC: Codeunit "Substitute Order Mgt.";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SubstituteOrderMgt: Codeunit "Substitute Order Mgt.";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
@@ -1301,42 +1291,41 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create sales return order.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_LC.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Create substitute order for all sales return order lines (page action on subform).
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SubstituteOrderMgt_LC.CreateSubstOrderFromReturnOrd(SalesHeader_LT, SalesLine_LT, TRUE);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, TRUE);
 
         // [WHEN] Delete substitute order.
-        SalesHeader2_LT.Reset();
-        SalesHeader2_LT.SetRange("Substitute Order", TRUE);
-        SalesHeader2_LT.SetRange("From Return Order No.", SalesHeader_LT."No.");
-        SalesHeader2_LT.FindFirst();
-        SalesHeader2_LT.DELETE(TRUE);
+        SalesHeader2.Reset();
+        SalesHeader2.SetRange("Substitute Order", TRUE);
+        SalesHeader2.SetRange("From Return Order No.", SalesHeader."No.");
+        SalesHeader2.FindFirst();
+        SalesHeader2.DELETE(TRUE);
 
         // [THEN] Linked fields on source sales line must be cleared.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         REPEAT
-            SalesLine_LT.TESTFIELD("Substitute Order No.", '');
-            SalesLine_LT.TESTFIELD("Substitute Order Line No.", 0);
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.TESTFIELD("Substitute Order No.", '');
+            SalesLine.TESTFIELD("Substitute Order Line No.", 0);
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure CreateSubstituteOrderAndDeleteReturnOrder()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeader2_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
-        SubstituteOrderMgt_LC: Codeunit "Substitute Order Mgt.";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SubstituteOrderMgt: Codeunit "Substitute Order Mgt.";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
@@ -1346,44 +1335,44 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create sales return order.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_LC.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Create substitute order for all sales return order lines (page action on subform).
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SubstituteOrderMgt_LC.CreateSubstOrderFromReturnOrd(SalesHeader_LT, SalesLine_LT, TRUE);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SubstituteOrderMgt.CreateSubstOrderFromReturnOrd(SalesHeader, SalesLine, TRUE);
 
         // [WHEN] Delete source sales order.
-        SalesHeader_LT.DELETE(TRUE);
+        SalesHeader.DELETE(TRUE);
 
         // [THEN] Linked fields on substitute order sales line must be cleared.
-        SalesHeader2_LT.Reset();
-        SalesHeader2_LT.SetRange("Substitute Order", TRUE);
-        SalesHeader2_LT.SetRange("From Return Order No.", SalesHeader_LT."No.");
-        SalesHeader2_LT.FindFirst();
+        SalesHeader2.Reset();
+        SalesHeader2.SetRange("Substitute Order", TRUE);
+        SalesHeader2.SetRange("From Return Order No.", SalesHeader."No.");
+        SalesHeader2.FindFirst();
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader2_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader2_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader2."No.");
+        SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
+        SalesLine.FindSet();
         REPEAT
-            SalesLine_LT.TESTFIELD("From Return Order No.", '');
-            SalesLine_LT.TESTFIELD("From Return Order Line No.", 0);
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.TESTFIELD("From Return Order No.", '');
+            SalesLine.TESTFIELD("From Return Order Line No.", 0);
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure SetSalesShipmentQtyInInvoice()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeader2_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShpmtLine_LT: Record "Sales Shipment Line";
-        SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
-        PostedSaleShipmentNo_L: Code[20];
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShpmtLine: Record "Sales Shipment Line";
+        SalesGetShipment: Codeunit "Sales-Get Shipment";
+        PostedSaleShipmentNo: Code[20];
     begin
         // beterna SKe 09.09.2019
         // [FEATURE] [Sales] [Invoice]
@@ -1393,44 +1382,44 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create sales order and ship.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        PostedSaleShipmentNo_L := LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
 
         // [WHEN] Create sales invoice and add all shipment lines.
-        SalesHeader2_LT.SetHideValidationDialog(true);
-        LibrarySales_GC.CreateSalesHeader(SalesHeader2_LT, SalesHeader2_LT."Document Type"::Invoice, SalesHeader_LT."Sell-to Customer No.");
-        SalesGetShipment_LC.SetSalesHeader(SalesHeader2_LT);
-        SalesShpmtLine_LT.Reset();
-        SalesShpmtLine_LT.SetRange("Document No.", PostedSaleShipmentNo_L);
-        IF NOT SalesShpmtLine_LT.ISEMPTY THEN
-            SalesGetShipment_LC.CreateInvLines(SalesShpmtLine_LT);
+        SalesHeader2.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
+        SalesGetShipment.SetSalesHeader(SalesHeader2);
+        SalesShpmtLine.Reset();
+        SalesShpmtLine.SetRange("Document No.", PostedSaleShipmentNo);
+        IF NOT SalesShpmtLine.ISEMPTY THEN
+            SalesGetShipment.CreateInvLines(SalesShpmtLine);
 
         // [THEN] Sales shipment line is complete in invoice.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         REPEAT
-            SalesShpmtLine_LT.Reset();
-            SalesShpmtLine_LT.SetRange("Order No.", SalesLine_LT."Document No.");
-            SalesShpmtLine_LT.SetRange("Order Line No.", SalesLine_LT."Line No.");
-            SalesShpmtLine_LT.FindFirst();
-            SalesShpmtLine_LT.TESTFIELD("Complete in Invoice", TRUE);
-            SalesShpmtLine_LT.TESTFIELD("Quantity in Invoice", SalesLine_LT.Quantity);
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesShpmtLine.Reset();
+            SalesShpmtLine.SetRange("Order No.", SalesLine."Document No.");
+            SalesShpmtLine.SetRange("Order Line No.", SalesLine."Line No.");
+            SalesShpmtLine.FindFirst();
+            SalesShpmtLine.TESTFIELD("Complete in Invoice", TRUE);
+            SalesShpmtLine.TESTFIELD("Quantity in Invoice", SalesLine.Quantity);
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure UpdateSalesShipmentQtyInInvoice()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeader2_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShpmtLine_LT: Record "Sales Shipment Line";
-        SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
-        PostedSaleShipmentNo_L: Code[20];
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShpmtLine: Record "Sales Shipment Line";
+        SalesGetShipment: Codeunit "Sales-Get Shipment";
+        PostedSaleShipmentNo: Code[20];
     begin
         // beterna SKe 09.09.2019
         // [FEATURE] [Sales] [Invoice]
@@ -1440,51 +1429,51 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create sales order and ship.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        PostedSaleShipmentNo_L := LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
 
         // [GIVEN] Create sales invoice and add all shipment lines.
-        SalesHeader2_LT.SetHideValidationDialog(true);
-        LibrarySales_GC.CreateSalesHeader(SalesHeader2_LT, SalesHeader2_LT."Document Type"::Invoice, SalesHeader_LT."Sell-to Customer No.");
-        SalesGetShipment_LC.SetSalesHeader(SalesHeader2_LT);
-        SalesShpmtLine_LT.Reset();
-        SalesShpmtLine_LT.SetRange("Document No.", PostedSaleShipmentNo_L);
-        SalesGetShipment_LC.CreateInvLines(SalesShpmtLine_LT);
+        SalesHeader2.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
+        SalesGetShipment.SetSalesHeader(SalesHeader2);
+        SalesShpmtLine.Reset();
+        SalesShpmtLine.SetRange("Document No.", PostedSaleShipmentNo);
+        SalesGetShipment.CreateInvLines(SalesShpmtLine);
 
         // [WHEN] Delete first sales line (invoice).
-        SalesShpmtLine_LT.Reset();
-        SalesShpmtLine_LT.SetRange("Order No.", SalesHeader_LT."No.");
-        SalesShpmtLine_LT.SetRange("Order Line No.", 10000);
-        SalesShpmtLine_LT.FindFirst();
+        SalesShpmtLine.Reset();
+        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
+        SalesShpmtLine.SetRange("Order Line No.", 10000);
+        SalesShpmtLine.FindFirst();
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader2_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader2_LT."Document Type");
-        SalesLine_LT.SetRange("Shipment No.", SalesShpmtLine_LT."Document No.");
-        SalesLine_LT.SetRange("Shipment Line No.", SalesShpmtLine_LT."Line No.");
-        SalesLine_LT.FindFirst();
-        SalesLine_LT.DELETE(TRUE);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader2."No.");
+        SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
+        SalesLine.SetRange("Shipment No.", SalesShpmtLine."Document No.");
+        SalesLine.SetRange("Shipment Line No.", SalesShpmtLine."Line No.");
+        SalesLine.FindFirst();
+        SalesLine.DELETE(TRUE);
 
         // [THEN] Sales shipment line is not "complete in invoice" and "quantity in invoice" is zero.
-        SalesShpmtLine_LT.Reset();
-        SalesShpmtLine_LT.SetRange("Order No.", SalesHeader_LT."No.");
-        SalesShpmtLine_LT.SetRange("Order Line No.", 10000);
-        SalesShpmtLine_LT.FindFirst();
-        SalesShpmtLine_LT.TESTFIELD("Complete in Invoice", FALSE);
-        SalesShpmtLine_LT.TESTFIELD("Quantity in Invoice", 0);
+        SalesShpmtLine.Reset();
+        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
+        SalesShpmtLine.SetRange("Order Line No.", 10000);
+        SalesShpmtLine.FindFirst();
+        SalesShpmtLine.TESTFIELD("Complete in Invoice", FALSE);
+        SalesShpmtLine.TESTFIELD("Quantity in Invoice", 0);
     end;
 
     [Test]
     procedure UpdateSalesInvoiceQtyAndCheckSalesShipQtyInInvoice()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeader2_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShpmtLine_LT: Record "Sales Shipment Line";
-        SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
-        PostedSaleShipmentNo_L: Code[20];
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShpmtLine: Record "Sales Shipment Line";
+        SalesGetShipment: Codeunit "Sales-Get Shipment";
+        PostedSaleShipmentNo: Code[20];
     begin
         // beterna SKe 11.09.2019
         // [FEATURE] [Sales] [Invoice]
@@ -1494,49 +1483,49 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create sales order and ship.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        PostedSaleShipmentNo_L := LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
 
         // [GIVEN] Create sales invoice and add all shipment lines.
-        SalesHeader2_LT.SetHideValidationDialog(true);
-        LibrarySales_GC.CreateSalesHeader(SalesHeader2_LT, SalesHeader2_LT."Document Type"::Invoice, SalesHeader_LT."Sell-to Customer No.");
-        SalesGetShipment_LC.SetSalesHeader(SalesHeader2_LT);
-        SalesShpmtLine_LT.Reset();
-        SalesShpmtLine_LT.SetRange("Document No.", PostedSaleShipmentNo_L);
-        SalesGetShipment_LC.CreateInvLines(SalesShpmtLine_LT);
+        SalesHeader2.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
+        SalesGetShipment.SetSalesHeader(SalesHeader2);
+        SalesShpmtLine.Reset();
+        SalesShpmtLine.SetRange("Document No.", PostedSaleShipmentNo);
+        SalesGetShipment.CreateInvLines(SalesShpmtLine);
 
         // [WHEN] Update quantity in sales line (invoice).
-        SalesShpmtLine_LT.Reset();
-        SalesShpmtLine_LT.SetRange("Order No.", SalesHeader_LT."No.");
-        SalesShpmtLine_LT.SetRange("Order Line No.", 10000);
-        SalesShpmtLine_LT.FindFirst();
+        SalesShpmtLine.Reset();
+        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
+        SalesShpmtLine.SetRange("Order Line No.", 10000);
+        SalesShpmtLine.FindFirst();
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader2_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader2_LT."Document Type");
-        SalesLine_LT.SetRange("Shipment No.", SalesShpmtLine_LT."Document No.");
-        SalesLine_LT.SetRange("Shipment Line No.", SalesShpmtLine_LT."Line No.");
-        SalesLine_LT.FindFirst();
-        SalesLine_LT.Validate(Quantity, SalesLine_LT.Quantity - 1);
-        SalesLine_LT.MODIFY(TRUE);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader2."No.");
+        SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
+        SalesLine.SetRange("Shipment No.", SalesShpmtLine."Document No.");
+        SalesLine.SetRange("Shipment Line No.", SalesShpmtLine."Line No.");
+        SalesLine.FindFirst();
+        SalesLine.Validate(Quantity, SalesLine.Quantity - 1);
+        SalesLine.MODIFY(TRUE);
 
         // [THEN] Sales shipment line quantity is updated.
-        SalesShpmtLine_LT.Reset();
-        SalesShpmtLine_LT.SetRange("Order No.", SalesHeader_LT."No.");
-        SalesShpmtLine_LT.SetRange("Order Line No.", 10000);
-        SalesShpmtLine_LT.FindFirst();
-        SalesShpmtLine_LT.TESTFIELD("Complete in Invoice", FALSE);
-        SalesShpmtLine_LT.TESTFIELD("Quantity in Invoice", SalesLine_LT.Quantity);
+        SalesShpmtLine.Reset();
+        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
+        SalesShpmtLine.SetRange("Order Line No.", 10000);
+        SalesShpmtLine.FindFirst();
+        SalesShpmtLine.TESTFIELD("Complete in Invoice", FALSE);
+        SalesShpmtLine.TESTFIELD("Quantity in Invoice", SalesLine.Quantity);
     end;
 
     [Test]
     procedure SetReturnReceiptLineQtyInCrMemo()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 09.09.2019
         // [FEATURE] [Return] [Credit Memo]
@@ -1546,41 +1535,41 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create Sales Return Order and ship.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_GC.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
-        LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, FALSE); // Ship, Invoice
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE); // Ship, Invoice
 
         // [WHEN] Create sales cr. memo and add all return receipt lines.
 
         // FN erstellt credit memo automatisch. #ToDo refactoring + angleichen an Standard (CreateSalesCrMemo_FN)
-        // LibrarySales_GC.CreateSalesHeader(SalesHeader2_LT,SalesHeader2_LT."Document Type"::"Credit Memo",SalesHeader_LT."Sell-to Customer No.");
-        // SalesGetReturnReceipts_LC.SetSalesHeader(SalesHeader2_LT);
-        // ReturnReceiptLine_LT.Reset();
-        // ReturnReceiptLine_LT.SetRange("Return Order No.",SalesHeader_LT."No.");
-        // SalesGetReturnReceipts_LC.CreateInvLines(ReturnReceiptLine_LT);
+        // LibrarySales.CreateSalesHeader(SalesHeader2,SalesHeader2."Document Type"::"Credit Memo",SalesHeader."Sell-to Customer No.");
+        // SalesGetReturnReceipts.SetSalesHeader(SalesHeader2);
+        // ReturnReceiptLine.Reset();
+        // ReturnReceiptLine.SetRange("Return Order No.",SalesHeader."No.");
+        // SalesGetReturnReceipts.CreateInvLines(ReturnReceiptLine);
 
         // [THEN] Return receipt line is complete in sales cr. memo.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         REPEAT
-            ReturnReceiptLine_LT.Reset();
-            ReturnReceiptLine_LT.SetRange("Return Order No.", SalesLine_LT."Document No.");
-            ReturnReceiptLine_LT.SetRange("Return Order Line No.", SalesLine_LT."Line No.");
-            ReturnReceiptLine_LT.FindFirst();
-            ReturnReceiptLine_LT.TESTFIELD("Complete in Cr. Memo", TRUE);
-            ReturnReceiptLine_LT.TESTFIELD("Quantity in Cr. Memo", SalesLine_LT.Quantity);
-        UNTIL SalesLine_LT.Next() = 0;
+            ReturnReceiptLine.Reset();
+            ReturnReceiptLine.SetRange("Return Order No.", SalesLine."Document No.");
+            ReturnReceiptLine.SetRange("Return Order Line No.", SalesLine."Line No.");
+            ReturnReceiptLine.FindFirst();
+            ReturnReceiptLine.TESTFIELD("Complete in Cr. Memo", TRUE);
+            ReturnReceiptLine.TESTFIELD("Quantity in Cr. Memo", SalesLine.Quantity);
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure UpdateReturnReceiptLineQtyInCrMemo()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 10.09.2019
         // [FEATURE] [Return] [Credit Memo]
@@ -1590,47 +1579,47 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create Sales Return Order and ship.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_GC.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
-        LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, FALSE); // Ship, Invoice
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE); // Ship, Invoice
 
         // [WHEN] Create sales cr. memo and add all return receipt lines.
 
         // FN erstellt credit memo automatisch. #ToDo refactoring + angleichen an Standard (CreateSalesCrMemo_FN)
-        // LibrarySales_GC.CreateSalesHeader(SalesHeader2_LT,SalesHeader2_LT."Document Type"::"Credit Memo",SalesHeader_LT."Sell-to Customer No.");
-        // SalesGetReturnReceipts_LC.SetSalesHeader(SalesHeader2_LT);
-        // ReturnReceiptLine_LT.Reset();
-        // ReturnReceiptLine_LT.SetRange("Return Order No.",SalesHeader_LT."No.");
-        // SalesGetReturnReceipts_LC.CreateInvLines(ReturnReceiptLine_LT);
+        // LibrarySales.CreateSalesHeader(SalesHeader2,SalesHeader2."Document Type"::"Credit Memo",SalesHeader."Sell-to Customer No.");
+        // SalesGetReturnReceipts.SetSalesHeader(SalesHeader2);
+        // ReturnReceiptLine.Reset();
+        // ReturnReceiptLine.SetRange("Return Order No.",SalesHeader."No.");
+        // SalesGetReturnReceipts.CreateInvLines(ReturnReceiptLine);
 
         // [WHEN] Delete first cr. memo line (invoice).
-        ReturnReceiptLine_LT.Reset();
-        ReturnReceiptLine_LT.SetRange("Return Order No.", SalesHeader_LT."No.");
-        ReturnReceiptLine_LT.SetRange("Return Order Line No.", 10000);
-        ReturnReceiptLine_LT.FindFirst();
+        ReturnReceiptLine.Reset();
+        ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
+        ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
+        ReturnReceiptLine.FindFirst();
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Return Receipt No.", ReturnReceiptLine_LT."Document No.");
-        SalesLine_LT.SetRange("Return Receipt Line No.", ReturnReceiptLine_LT."Line No.");
-        SalesLine_LT.FindFirst();
-        SalesLine_LT.DELETE(TRUE);
+        SalesLine.Reset();
+        SalesLine.SetRange("Return Receipt No.", ReturnReceiptLine."Document No.");
+        SalesLine.SetRange("Return Receipt Line No.", ReturnReceiptLine."Line No.");
+        SalesLine.FindFirst();
+        SalesLine.DELETE(TRUE);
 
         // [THEN] Return receipt line is not "complete in cr. memo" and "quantity in cr. memo" is zero.
-        ReturnReceiptLine_LT.Reset();
-        ReturnReceiptLine_LT.SetRange("Return Order No.", SalesHeader_LT."No.");
-        ReturnReceiptLine_LT.SetRange("Return Order Line No.", 10000);
-        ReturnReceiptLine_LT.FindFirst();
-        ReturnReceiptLine_LT.TESTFIELD("Complete in Cr. Memo", FALSE);
-        ReturnReceiptLine_LT.TESTFIELD("Quantity in Cr. Memo", 0);
+        ReturnReceiptLine.Reset();
+        ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
+        ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
+        ReturnReceiptLine.FindFirst();
+        ReturnReceiptLine.TESTFIELD("Complete in Cr. Memo", FALSE);
+        ReturnReceiptLine.TESTFIELD("Quantity in Cr. Memo", 0);
     end;
 
     [Test]
     procedure UpdateSalesCrMemoQtyAndCheckReturnReceiptLineQtyInCrMemo()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 10.09.2019
         // [FEATURE] [Return] [Credit Memo]
@@ -1640,48 +1629,47 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create Sales Return Order and ship.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_GC.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
-        LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, FALSE); // Ship, Invoice
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
+        LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE); // Ship, Invoice
 
         // [WHEN] Create sales cr. memo and add all return receipt lines.
 
         // FN erstellt credit memo automatisch. #ToDo refactoring + angleichen an Standard (CreateSalesCrMemo_FN)
-        // LibrarySales_GC.CreateSalesHeader(SalesHeader2_LT,SalesHeader2_LT."Document Type"::"Credit Memo",SalesHeader_LT."Sell-to Customer No.");
-        // SalesGetReturnReceipts_LC.SetSalesHeader(SalesHeader2_LT);
-        // ReturnReceiptLine_LT.Reset();
-        // ReturnReceiptLine_LT.SetRange("Return Order No.",SalesHeader_LT."No.");
-        // SalesGetReturnReceipts_LC.CreateInvLines(ReturnReceiptLine_LT);
+        // LibrarySales.CreateSalesHeader(SalesHeader2,SalesHeader2."Document Type"::"Credit Memo",SalesHeader."Sell-to Customer No.");
+        // SalesGetReturnReceipts.SetSalesHeader(SalesHeader2);
+        // ReturnReceiptLine.Reset();
+        // ReturnReceiptLine.SetRange("Return Order No.",SalesHeader."No.");
+        // SalesGetReturnReceipts.CreateInvLines(ReturnReceiptLine);
 
         // [WHEN] Update qty in first cr. memo line (invoice).
-        ReturnReceiptLine_LT.Reset();
-        ReturnReceiptLine_LT.SetRange("Return Order No.", SalesHeader_LT."No.");
-        ReturnReceiptLine_LT.SetRange("Return Order Line No.", 10000);
-        ReturnReceiptLine_LT.FindFirst();
+        ReturnReceiptLine.Reset();
+        ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
+        ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
+        ReturnReceiptLine.FindFirst();
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Return Receipt No.", ReturnReceiptLine_LT."Document No.");
-        SalesLine_LT.SetRange("Return Receipt Line No.", ReturnReceiptLine_LT."Line No.");
-        SalesLine_LT.FindFirst();
-        SalesLine_LT.Validate(Quantity, SalesLine_LT.Quantity - 1);
-        SalesLine_LT.MODIFY(TRUE);
+        SalesLine.Reset();
+        SalesLine.SetRange("Return Receipt No.", ReturnReceiptLine."Document No.");
+        SalesLine.SetRange("Return Receipt Line No.", ReturnReceiptLine."Line No.");
+        SalesLine.FindFirst();
+        SalesLine.Validate(Quantity, SalesLine.Quantity - 1);
+        SalesLine.MODIFY(TRUE);
 
         // [THEN] Return receipt line "quantity in cr. memo" is updated to sales line quantity.
-        ReturnReceiptLine_LT.Reset();
-        ReturnReceiptLine_LT.SetRange("Return Order No.", SalesHeader_LT."No.");
-        ReturnReceiptLine_LT.SetRange("Return Order Line No.", 10000);
-        ReturnReceiptLine_LT.FindFirst();
-        ReturnReceiptLine_LT.TESTFIELD("Complete in Cr. Memo", FALSE);
-        ReturnReceiptLine_LT.TESTFIELD("Quantity in Cr. Memo", SalesLine_LT.Quantity);
+        ReturnReceiptLine.Reset();
+        ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
+        ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
+        ReturnReceiptLine.FindFirst();
+        ReturnReceiptLine.TESTFIELD("Complete in Cr. Memo", FALSE);
+        ReturnReceiptLine.TESTFIELD("Quantity in Cr. Memo", SalesLine.Quantity);
     end;
 
     [Test]
     procedure CheckGrossSalesPrice()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
     begin
         // beterna SKe 10.09.2019
         // [FEATURE] [Sales]
@@ -1690,30 +1678,30 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create location with customer price group 'RETAIL'.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        Location_LT.Validate("Location Price Group", 'RETAIL');
-        Location_LT.Modify();
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        Location.Validate("Location Price Group", 'RETAIL');
+        Location.Modify();
 
         // [GIVEN] Create Sales Order.
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Find first created sales line
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        SalesLine_LT.FindFirst();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLine.FindFirst();
 
         // [THEN] "Gross Sales Price (LCY)" must be calculated.
-        SalesLine_LT.TESTFIELD("Gross Sales Price (LCY)");
+        SalesLine.TESTFIELD("Gross Sales Price (LCY)");
     end;
 
     [Test]
     procedure CalcFNAmountFields()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
@@ -1722,34 +1710,34 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create Sales Order.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Trigger amount calculation
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            SalesLine_LT.UpdateAmounts();
-        until SalesLine_LT.Next() = 0;
+            SalesLine.UpdateAmounts();
+        until SalesLine.Next() = 0;
 
         // [THEN] Amount Fields must be populated.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindFirst();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindFirst();
 
-        SalesLine_LT.TESTFIELD("Amount (LCY)", SalesLine_LT.Amount);
-        SalesLine_LT.TESTFIELD("Inv. Discount Amount (LCY)", SalesLine_LT."Inv. Discount Amount");
+        SalesLine.TESTFIELD("Amount (LCY)", SalesLine.Amount);
+        SalesLine.TESTFIELD("Inv. Discount Amount (LCY)", SalesLine."Inv. Discount Amount");
     end;
 
     [Test]
     procedure ResetFNAmountFields()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
@@ -1758,37 +1746,37 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create Sales Order.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Trigger amount calculation
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            SalesLine_LT.UpdateAmounts();
-        until SalesLine_LT.Next() = 0;
+            SalesLine.UpdateAmounts();
+        until SalesLine.Next() = 0;
 
         // [THEN] Amount Fields must be populated.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindFirst();
-        SalesLine_LT.Validate(Quantity, 0);
-        SalesLine_LT.MODIFY(TRUE);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindFirst();
+        SalesLine.Validate(Quantity, 0);
+        SalesLine.MODIFY(TRUE);
 
-        SalesLine_LT.TESTFIELD("Amount (LCY)", 0);
-        SalesLine_LT.TESTFIELD("Inv. Discount Amount (LCY)", 0);
+        SalesLine.TESTFIELD("Amount (LCY)", 0);
+        SalesLine.TESTFIELD("Inv. Discount Amount (LCY)", 0);
     end;
 
     [Test]
     procedure CheckCanceledAmountLCYOnSalesLine()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        AmountLCYBuffer_L: Decimal;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        AmountLCYBuffer: Decimal;
     begin
         // beterna SKe 11.09.2019
         // [FEATURE] [Sales]
@@ -1797,29 +1785,29 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create Sales Order.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Cancel sales order.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            AmountLCYBuffer_L := SalesLine_LT."Amount (LCY)";
-            SalesLine_LT.Validate(Canceled, TRUE);
+            AmountLCYBuffer := SalesLine."Amount (LCY)";
+            SalesLine.Validate(Canceled, TRUE);
             // [THEN] canceled amount equals former line amount.
-            SalesLine_LT.TESTFIELD("Canceled Amount (LCY)", AmountLCYBuffer_L);
-            SalesLine_LT.Modify();
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.TESTFIELD("Canceled Amount (LCY)", AmountLCYBuffer);
+            SalesLine.Modify();
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure CheckRealizedGrossSalesPriceCalculation()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
     begin
         // beterna SKe 12.09.2019
         // [FEATURE] [Sales]
@@ -1827,14 +1815,14 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create Sales Order.
         Initialize();
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [WHEN] Find first sales line.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        Assert_GC.RecordIsNotEmpty(SalesLine_LT);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        Assert.RecordIsNotEmpty(SalesLine);
 
         // [THEN] "Realized Gross Sales Price (L." must be calculated.
         // #todo
@@ -1843,10 +1831,10 @@ codeunit 92003 "FN Sales Documents"
     [Test]
     procedure CreateSalesOrderWithItemWithAdvText()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        AdvancedTextMgtHeader_LT: Record "Advanced Text Mgt. Header";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
     begin
         // beterna SKe 12.09.2019
         // [FEATURE] [Sales] [AdvText]
@@ -1855,31 +1843,31 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create sales order for items with adv text.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader, Location.Code, '');
 
         // [WHEN] Loop through sales lines.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
             // [THEN] Adv text must be copied to sales line.
-            AdvancedTextMgtHeader_LT.Reset();
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 1", '1');
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 2", SalesLine_LT."Document No.");
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 3", FORMAT(SalesLine_LT."Line No."));
-            Assert_GC.RecordIsNotEmpty(AdvancedTextMgtHeader_LT);
-        UNTIL SalesLine_LT.Next() = 0;
+            AdvancedTextMgtHeader.Reset();
+            AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
+            AdvancedTextMgtHeader.SetRange("Source Field 2", SalesLine."Document No.");
+            AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+            Assert.RecordIsNotEmpty(AdvancedTextMgtHeader);
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure CreateSalesOrderWithItemWithAdvTextAndDeleteSalesLine()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        AdvancedTextMgtHeader_LT: Record "Advanced Text Mgt. Header";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
     begin
         // beterna SKe 12.09.2019
         // [FEATURE] [Sales] [AdvText]
@@ -1887,45 +1875,45 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create sales order for items with adv text.
         Initialize();
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Adv texts must be copied to sales lines.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            AdvancedTextMgtHeader_LT.Reset();
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 1", '1');
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 2", SalesLine_LT."Document No.");
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 3", FORMAT(SalesLine_LT."Line No."));
-            AdvancedTextMgtHeader_LT.FindFirst();
-        UNTIL SalesLine_LT.Next() = 0;
+            AdvancedTextMgtHeader.Reset();
+            AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
+            AdvancedTextMgtHeader.SetRange("Source Field 2", SalesLine."Document No.");
+            AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+            AdvancedTextMgtHeader.FindFirst();
+        UNTIL SalesLine.Next() = 0;
 
         // [WHEN] Delete sales line.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.DELETEALL(TRUE);
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.DELETEALL(TRUE);
 
         // [THEN] Adv text must be deleted.
-        AdvancedTextMgtHeader_LT.Reset();
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 1", '1');
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 2", SalesLine_LT."Document No.");
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 3", FORMAT(SalesLine_LT."Line No."));
-        Assert_GC.RecordIsEmpty(AdvancedTextMgtHeader_LT);
+        AdvancedTextMgtHeader.Reset();
+        AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
+        AdvancedTextMgtHeader.SetRange("Source Field 2", SalesLine."Document No.");
+        AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+        Assert.RecordIsEmpty(AdvancedTextMgtHeader);
     end;
 
     [Test]
     procedure CreateSalesOrderWithItemWithAdvTextAndUpdateSalesLine()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        Item_LT: Record Item;
-        AdvancedTextMgtHeader_LT: Record "Advanced Text Mgt. Header";
-        ItemVariant_LT: Record "Item Variant";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        Item: Record Item;
+        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
+        ItemVariant: Record "Item Variant";
     begin
         // beterna SKe 12.09.2019
         // [FEATURE] [Sales] [AdvText]
@@ -1933,34 +1921,34 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create sales order for items with adv text.
         Initialize();
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrderWithAdvTextItemLine_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Create new item.
-        LibraryInventoryFN_GC.CreateItemFN(Item_LT, ItemVariant_LT);
+        LibraryInventoryFN.CreateItemFN(Item, ItemVariant);
 
         // [WHEN] Find first sales line and change item no.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindFirst();
-        SalesLine_LT.Validate("No.", Item_LT."No.");
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindFirst();
+        SalesLine.Validate("No.", Item."No.");
 
         // [THEN] Adv text for sales line must be deleted because new item has no adv. text.
-        AdvancedTextMgtHeader_LT.Reset();
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 1", '1');
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 2", SalesLine_LT."Document No.");
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 3", FORMAT(SalesLine_LT."Line No."));
-        Assert_GC.RecordIsEmpty(AdvancedTextMgtHeader_LT);
+        AdvancedTextMgtHeader.Reset();
+        AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
+        AdvancedTextMgtHeader.SetRange("Source Field 2", SalesLine."Document No.");
+        AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(SalesLine."Line No."));
+        Assert.RecordIsEmpty(AdvancedTextMgtHeader);
     end;
 
     [Test]
     procedure CheckWeightsFromItemVariantOnSalesLine()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        ItemVariant_LT: Record "Item Variant";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        ItemVariant: Record "Item Variant";
     begin
         // beterna SKe 18.09.2019
         // [FEATURE] [Sales]
@@ -1968,37 +1956,37 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create Sales Order.
         Initialize();
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [GIVEN] Add weights to item variant in last sales line.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindLast();
-        ItemVariant_LT.Get(SalesLine_LT."No.", SalesLine_LT."Variant Code");
-        ItemVariant_LT."Net Weight" := 1;
-        ItemVariant_LT."Tara Weight" := 1;
-        ItemVariant_LT."Gross Weight" := 1;
-        ItemVariant_LT.Modify();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindLast();
+        ItemVariant.Get(SalesLine."No.", SalesLine."Variant Code");
+        ItemVariant."Net Weight" := 1;
+        ItemVariant."Tara Weight" := 1;
+        ItemVariant."Gross Weight" := 1;
+        ItemVariant.Modify();
 
         // [WHEN] Validate variant code.
-        SalesLine_LT.Validate("Variant Code");
-        SalesLine_LT.MODIFY(TRUE);
+        SalesLine.Validate("Variant Code");
+        SalesLine.MODIFY(TRUE);
 
         // [THEN] Weights mus be calculated on sales line.
-        WITH SalesLine_LT DO BEGIN
-            TESTFIELD("Gross Weight", ItemVariant_LT."Gross Weight" * "Qty. per Unit of Measure");
-            TESTFIELD("Net Weight", ItemVariant_LT."Net Weight" * "Qty. per Unit of Measure");
+        WITH SalesLine DO BEGIN
+            TESTFIELD("Gross Weight", ItemVariant."Gross Weight" * "Qty. per Unit of Measure");
+            TESTFIELD("Net Weight", ItemVariant."Net Weight" * "Qty. per Unit of Measure");
         END;
     end;
 
     [Test]
     procedure CheckNetOutstandingAmounts()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Sales]
@@ -2006,53 +1994,52 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create Sales Order.
         Initialize();
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [GIVEN] Outstanding amount equals amount.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            Assert_GC.AreNearlyEqual(SalesLine_LT."Net Outstanding Amount",
-              (SalesLine_LT.Amount * SalesLine_LT."Outstanding Quantity" / SalesLine_LT.Quantity), 0.1, SalesLine_LT.FIELDCAPTION("Net Outstanding Amount"));
+            Assert.AreNearlyEqual(SalesLine."Net Outstanding Amount",
+              (SalesLine.Amount * SalesLine."Outstanding Quantity" / SalesLine.Quantity), 0.1, SalesLine.FIELDCAPTION("Net Outstanding Amount"));
 
-            Assert_GC.AreNearlyEqual(SalesLine_LT."Net Outstanding Amount (LCY)",
-              (SalesLine_LT.Amount * SalesLine_LT."Outstanding Quantity" / SalesLine_LT.Quantity), 0.1, SalesLine_LT.FIELDCAPTION("Net Outstanding Amount (LCY)"));
-        UNTIL SalesLine_LT.Next() = 0;
+            Assert.AreNearlyEqual(SalesLine."Net Outstanding Amount (LCY)",
+              (SalesLine.Amount * SalesLine."Outstanding Quantity" / SalesLine.Quantity), 0.1, SalesLine.FIELDCAPTION("Net Outstanding Amount (LCY)"));
+        UNTIL SalesLine.Next() = 0;
 
         // [WHEN] Set quantity to zero.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            SalesLine_LT.Validate(Quantity, 0);
-            SalesLine_LT.MODIFY(TRUE);
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.Validate(Quantity, 0);
+            SalesLine.MODIFY(TRUE);
+        UNTIL SalesLine.Next() = 0;
 
         // [THEN] Outstanding amounts must be zero.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            SalesLine_LT.TESTFIELD("Net Outstanding Amount", 0);
-            SalesLine_LT.TESTFIELD("Net Outstanding Amount (LCY)", 0);
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.TESTFIELD("Net Outstanding Amount", 0);
+            SalesLine.TESTFIELD("Net Outstanding Amount (LCY)", 0);
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure GetUnitPriceForReturnOrderFromLastPostedInvoice()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesRetOrdHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        PostedSaleInvoiceNo_L: Code[20];
-        AddToUnitPrice_L: Decimal;
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesRetOrdHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        AddToUnitPrice: Decimal;
     begin
         // beterna SKe 19.09.2019
         // [FEATURE] [Sales]
@@ -2060,63 +2047,62 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create sales order.
         Initialize();
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
 
         // [GIVEN] Add +10.00 to unit price for all order lines.
-        AddToUnitPrice_L := 10;
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        AddToUnitPrice := 10;
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            SalesLine_LT.Validate("Unit Price", SalesLine_LT."Unit Price" + AddToUnitPrice_L);
-            SalesLine_LT.Modify();
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.Validate("Unit Price", SalesLine."Unit Price" + AddToUnitPrice);
+            SalesLine.Modify();
+        UNTIL SalesLine.Next() = 0;
 
         // [GIVEN] Post sales order as ship and invoice.
-        PostedSaleInvoiceNo_L := LibrarySales_GC.PostSalesDocument(SalesHeader_LT, TRUE, TRUE);
+        LibrarySales.PostSalesDocument(SalesHeader, TRUE, TRUE);
 
         // [GIVEN] Sales invoice unit price is +10 higher than regular sales price of item
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            SalesInvoiceLine_LT.Reset();
-            SalesInvoiceLine_LT.SetRange("Order No.", SalesLine_LT."Document No.");
-            SalesInvoiceLine_LT.SetRange("Order Line No.", SalesLine_LT."Line No.");
-            SalesInvoiceLine_LT.FindFirst();
-            SalesInvoiceLine_LT.TESTFIELD("Unit Price", SalesLine_LT."Unit Price");
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesInvoiceLine.Reset();
+            SalesInvoiceLine.SetRange("Order No.", SalesLine."Document No.");
+            SalesInvoiceLine.SetRange("Order Line No.", SalesLine."Line No.");
+            SalesInvoiceLine.FindFirst();
+            SalesInvoiceLine.TESTFIELD("Unit Price", SalesLine."Unit Price");
+        UNTIL SalesLine.Next() = 0;
 
         // [WHEN] Create fashion sales return order for sales order.
-        LibrarySalesFN_GC.CreateSalesReturnOrderForSalesOrder_FN(SalesRetOrdHeader_LT, SalesHeader_LT);
+        LibrarySalesFN.CreateSalesReturnOrderForSalesOrder_FN(SalesRetOrdHeader, SalesHeader);
 
         // [THEN] Sales return order line must use unit price from posted sales invoice instead of regular price.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesRetOrdHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesRetOrdHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesRetOrdHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesRetOrdHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            SalesLine_LT.TESTFIELD("Price from Sls. Inv. No.");
-            SalesLine_LT.TESTFIELD("Price from Sls. Inv. Line No.");
-            SalesInvoiceLine_LT.Reset();
-            SalesInvoiceLine_LT.SetRange("Document No.", SalesLine_LT."Price from Sls. Inv. No.");
-            SalesInvoiceLine_LT.SetRange("Line No.", SalesLine_LT."Price from Sls. Inv. Line No.");
-            SalesInvoiceLine_LT.FindFirst();
-            SalesLine_LT.TESTFIELD("Unit Price", SalesInvoiceLine_LT."Unit Price"); // should be regular price + 10.00
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.TESTFIELD("Price from Sls. Inv. No.");
+            SalesLine.TESTFIELD("Price from Sls. Inv. Line No.");
+            SalesInvoiceLine.Reset();
+            SalesInvoiceLine.SetRange("Document No.", SalesLine."Price from Sls. Inv. No.");
+            SalesInvoiceLine.SetRange("Line No.", SalesLine."Price from Sls. Inv. Line No.");
+            SalesInvoiceLine.FindFirst();
+            SalesLine.TESTFIELD("Unit Price", SalesInvoiceLine."Unit Price"); // should be regular price + 10.00
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure CheckWholeDiscountForSalesReturnOrder()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
-        Discount_L: Decimal;
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Discount: Decimal;
     begin
         // beterna SKe 19.09.2019
         // [FEATURE] [Return]
@@ -2124,52 +2110,51 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create sales return order.
         Initialize();
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN_LC.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
+        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
 
         // [GIVEN] Add 10% whole discount.
-        Discount_L := 10.0;
-        SalesHeader_LT.Validate("Whole Discount %", Discount_L);
-        SalesHeader_LT.MODIFY(TRUE);
+        Discount := 10.0;
+        SalesHeader.Validate("Whole Discount %", Discount);
+        SalesHeader.MODIFY(TRUE);
 
         // [GIVEN] Sales lines have 10% line discount.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            SalesLine_LT.TESTFIELD("Line Discount %", Discount_L);
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.TESTFIELD("Line Discount %", Discount);
+        UNTIL SalesLine.Next() = 0;
 
         // [WHEN] Call UpdateUnitPrice() to trigger "Line Discount %"-modification.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            SalesLine_LT.UpdateUnitPrice(0);
-            SalesLine_LT.MODIFY(TRUE);
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.UpdateUnitPrice(0);
+            SalesLine.MODIFY(TRUE);
+        UNTIL SalesLine.Next() = 0;
 
         // [THEN] Sales lines still have 10% line discount.
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         REPEAT
-            SalesLine_LT.TESTFIELD("Line Discount %", Discount_L);
-        UNTIL SalesLine_LT.Next() = 0;
+            SalesLine.TESTFIELD("Line Discount %", Discount);
+        UNTIL SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure CheckDoCompleteWhseShipments()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        FashionSetup_LT: Record "Fashion Setup";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
     begin
         // beterna SKe 11.05.2020
         // [FEATURE] [Sales]
@@ -2177,58 +2162,53 @@ codeunit 92003 "FN Sales Documents"
 
         Initialize();
 
-        // [GIVEN] Enable FashionSetup_LT."Complete Whse. Shipment"
-        FashionSetup_LT.Get();
-        FashionSetup_LT."Complete Whse. Shipment" := true;
-        FashionSetup_LT."Init. Whse. Qty. to Ship" := false;
-        FashionSetup_LT.Modify();
-
         // [GIVEN] Create sales order with warehouse shipment
-        LibrarySales_GC.SetStockoutWarning(false);
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, false, true);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, false, '');
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.SetStockoutWarning(false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [GIVEN] Set "Qty. to Ship" to "1" on warehouse shipment line (partial delivery).
-        WarehouseShipmentHeader_LT.Reset();
-        WarehouseShipmentHeader_LT.FindLast();
+        WarehouseShipmentHeader.Reset();
+        WarehouseShipmentHeader.FindLast();
 
-        WarehouseShipmentLine_LT.Reset();
-        WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_LT."No.");
-        WarehouseShipmentLine_LT.FindSet();
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
+        WarehouseShipmentLine.FindSet();
         repeat
-            WarehouseShipmentLine_LT.Validate("Qty. to Ship", 1);
-            WarehouseShipmentLine_LT.Modify();
-        until WarehouseShipmentLine_LT.Next() = 0;
+            WarehouseShipmentLine.Validate("Qty. to Ship", 1);
+            WarehouseShipmentLine.Modify();
+        until WarehouseShipmentLine.Next() = 0;
 
         // [WHEN] Post warehouse shipment
-        LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Warehouse shipment must be deleted
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         repeat
-            WarehouseShipmentLine_LT.Reset();
-            WarehouseShipmentLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-            WarehouseShipmentLine_LT.SetRange("Source Document", WarehouseShipmentLine_LT."Source Document"::"Sales Order");
-            WarehouseShipmentLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
-            WarehouseShipmentLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            Assert_GC.RecordIsEmpty(WarehouseShipmentLine_LT);
-        until SalesLine_LT.Next() = 0;
+            WarehouseShipmentLine.Reset();
+            WarehouseShipmentLine.SetRange("Source Type", DATABASE::"Sales Line");
+            WarehouseShipmentLine.SetRange("Source Document", WarehouseShipmentLine."Source Document"::"Sales Order");
+            WarehouseShipmentLine.SetRange("Source No.", SalesLine."Document No.");
+            WarehouseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+            Assert.RecordIsEmpty(WarehouseShipmentLine);
+        until SalesLine.Next() = 0;
+
     end;
 
     [Test]
     procedure CheckDoNotCompleteWhseShipments()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        FashionSetup_LT: Record "Fashion Setup";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        InitializeBeFashion: Codeunit "Initialize Be-Fashion";
     begin
         // beterna SKe 11.05.2020
         // [FEATURE] [Sales]
@@ -2236,56 +2216,56 @@ codeunit 92003 "FN Sales Documents"
 
         Initialize();
 
-        // [GIVEN] Disable FashionSetup_LT."Complete Whse. Shipment"
-        FashionSetup_LT.Get();
-        FashionSetup_LT."Complete Whse. Shipment" := false;
-        FashionSetup_LT."Init. Whse. Qty. to Ship" := false;
-        FashionSetup_LT.Modify();
+        // [GIVEN] Disable FashionSetup."Complete Whse. Shipment"
+        InitializeBeFashion.DisableCompleteWhseShipment();
 
         // [GIVEN] Create sales order with warehouse shipment
-        LibrarySales_GC.SetStockoutWarning(false);
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, false, true);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, false, '');
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.SetStockoutWarning(false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [GIVEN] Set "Qty. to Ship" to "1" on warehouse shipment line (partial delivery).
-        WarehouseShipmentHeader_LT.Reset();
-        WarehouseShipmentHeader_LT.FindLast();
+        WarehouseShipmentHeader.Reset();
+        WarehouseShipmentHeader.FindLast();
 
-        WarehouseShipmentLine_LT.Reset();
-        WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_LT."No.");
-        WarehouseShipmentLine_LT.FindSet();
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
+        WarehouseShipmentLine.FindSet();
         repeat
-            WarehouseShipmentLine_LT.Validate("Qty. to Ship", 1);
-            WarehouseShipmentLine_LT.Modify();
-        until WarehouseShipmentLine_LT.Next() = 0;
+            WarehouseShipmentLine.Validate("Qty. to Ship", 1);
+            WarehouseShipmentLine.Modify();
+        until WarehouseShipmentLine.Next() = 0;
 
         // [WHEN] Post warehouse shipment
-        LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Warehouse shipment must NOT be deleted
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         repeat
-            WarehouseShipmentLine_LT.Reset();
-            WarehouseShipmentLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-            WarehouseShipmentLine_LT.SetRange("Source Document", WarehouseShipmentLine_LT."Source Document"::"Sales Order");
-            WarehouseShipmentLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
-            WarehouseShipmentLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            Assert_GC.RecordIsNotEmpty(WarehouseShipmentLine_LT);
-        until SalesLine_LT.Next() = 0;
+            WarehouseShipmentLine.Reset();
+            WarehouseShipmentLine.SetRange("Source Type", DATABASE::"Sales Line");
+            WarehouseShipmentLine.SetRange("Source Document", WarehouseShipmentLine."Source Document"::"Sales Order");
+            WarehouseShipmentLine.SetRange("Source No.", SalesLine."Document No.");
+            WarehouseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+            Assert.RecordIsNotEmpty(WarehouseShipmentLine);
+        until SalesLine.Next() = 0;
+
+        // Tear Down: Cleanup of Setup Done.
+        InitializeBeFashion.EnableCompleteWhseShipment();
     end;
 
     [Test]
     procedure CheckFNFieldsOnPostedWhseShptLine()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
     begin
         // beterna SKe 12.05.2020
         // [FEATURE] [Sales]
@@ -2294,52 +2274,52 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create sales order with warehouse shipment
-        LibrarySales_GC.SetStockoutWarning(false);
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, false, true);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, false, '');
+        LibrarySales.SetStockoutWarning(false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
         // add a line discount
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         repeat
-            SalesLine_LT.Validate("Line Discount %", 10);
-            SalesLine_LT.Modify();
-        until SalesLine_LT.Next() = 0;
+            SalesLine.Validate("Line Discount %", 10);
+            SalesLine.Modify();
+        until SalesLine.Next() = 0;
 
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Post warehouse shipment
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] FN fields on posted warehouse shipment lines must be filled
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         repeat
-            PostedWhseShipmentLine_LT.Reset();
-            PostedWhseShipmentLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-            PostedWhseShipmentLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
-            PostedWhseShipmentLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            PostedWhseShipmentLine_LT.FindFirst();
-            PostedWhseShipmentLine_LT.TestField("Unit Price");
-            PostedWhseShipmentLine_LT.TestField("Line Discount %");
-            PostedWhseShipmentLine_LT.TestField(Amount);
-            PostedWhseShipmentLine_LT.TestField("Amount (LCY)");
-        until SalesLine_LT.Next() = 0;
+            PostedWhseShipmentLine.Reset();
+            PostedWhseShipmentLine.SetRange("Source Type", DATABASE::"Sales Line");
+            PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+            PostedWhseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+            PostedWhseShipmentLine.FindFirst();
+            PostedWhseShipmentLine.TestField("Unit Price");
+            PostedWhseShipmentLine.TestField("Line Discount %");
+            PostedWhseShipmentLine.TestField(Amount);
+            PostedWhseShipmentLine.TestField("Amount (LCY)");
+        until SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure CheckFNFieldsOnPostedWhseShpHeader()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
     begin
         // beterna SKe 12.05.2020
         // [FEATURE] [Sales]
@@ -2348,75 +2328,75 @@ codeunit 92003 "FN Sales Documents"
         Initialize();
 
         // [GIVEN] Create sales order with warehouse shipment
-        LibrarySales_GC.SetStockoutWarning(false);
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, false, true);
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, false, '');
+        LibrarySales.SetStockoutWarning(false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
 
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Post warehouse shipment
         // save warehouse shipment header before posting to compare values
-        WarehouseShipmentHeader_LT.Reset();
-        WarehouseShipmentHeader_LT.SetRange("Source Document", WarehouseShipmentHeader_LT."Source Document"::"Sales Order");
-        WarehouseShipmentHeader_LT.SetRange("Source No.", SalesHeader_LT."No.");
-        WarehouseShipmentHeader_LT.FindLast();
+        WarehouseShipmentHeader.Reset();
+        WarehouseShipmentHeader.SetRange("Source Document", WarehouseShipmentHeader."Source Document"::"Sales Order");
+        WarehouseShipmentHeader.SetRange("Source No.", SalesHeader."No.");
+        WarehouseShipmentHeader.FindLast();
 
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] FN fields on posted warehouse shipment header must be filled
-        PostedWhseShipmentHeader_LT.Reset();
-        PostedWhseShipmentHeader_LT.SetRange("Source Document", PostedWhseShipmentHeader_LT."Source Document"::"Sales Order");
-        PostedWhseShipmentHeader_LT.SetRange("Source No.", SalesHeader_LT."No.");
-        PostedWhseShipmentHeader_LT.FindLast();
+        PostedWhseShipmentHeader.Reset();
+        PostedWhseShipmentHeader.SetRange("Source Document", PostedWhseShipmentHeader."Source Document"::"Sales Order");
+        PostedWhseShipmentHeader.SetRange("Source No.", SalesHeader."No.");
+        PostedWhseShipmentHeader.FindLast();
 
-        PostedWhseShipmentHeader_LT.TestField("Allocation Document No.", WarehouseShipmentHeader_LT."Allocation Document No.");
-        PostedWhseShipmentHeader_LT.TestField("Source Type", WarehouseShipmentHeader_LT."Source Type");
-        PostedWhseShipmentHeader_LT.TestField("Source Subtype", WarehouseShipmentHeader_LT."Source Subtype");
-        PostedWhseShipmentHeader_LT.TestField("Source No.", WarehouseShipmentHeader_LT."Source No.");
-        PostedWhseShipmentHeader_LT.TestField("Source Document", WarehouseShipmentHeader_LT."Source Document");
-        PostedWhseShipmentHeader_LT.TestField("Destination Type", WarehouseShipmentHeader_LT."Destination Type");
-        PostedWhseShipmentHeader_LT.TestField("Destination No.", WarehouseShipmentHeader_LT."Destination No.");
-        PostedWhseShipmentHeader_LT.TestField("Payment Terms Code", WarehouseShipmentHeader_LT."Payment Terms Code");
-        PostedWhseShipmentHeader_LT.TestField("Payment Method Code", WarehouseShipmentHeader_LT."Payment Method Code");
-        PostedWhseShipmentHeader_LT.TestField("Currency Code", WarehouseShipmentHeader_LT."Currency Code");
-        PostedWhseShipmentHeader_LT.TestField("Pickinglist Printed", WarehouseShipmentHeader_LT."Pickinglist Printed");
-        PostedWhseShipmentHeader_LT.TestField("First Printdate Pickinglist", WarehouseShipmentHeader_LT."First Printdate Pickinglist");
-        PostedWhseShipmentHeader_LT.TestField("No. Printed", WarehouseShipmentHeader_LT."No. Printed");
-        PostedWhseShipmentHeader_LT.TestField("Ship-to Code", WarehouseShipmentHeader_LT."Ship-to Code");
+        PostedWhseShipmentHeader.TestField("Allocation Document No.", WarehouseShipmentHeader."Allocation Document No.");
+        PostedWhseShipmentHeader.TestField("Source Type", WarehouseShipmentHeader."Source Type");
+        PostedWhseShipmentHeader.TestField("Source Subtype", WarehouseShipmentHeader."Source Subtype");
+        PostedWhseShipmentHeader.TestField("Source No.", WarehouseShipmentHeader."Source No.");
+        PostedWhseShipmentHeader.TestField("Source Document", WarehouseShipmentHeader."Source Document");
+        PostedWhseShipmentHeader.TestField("Destination Type", WarehouseShipmentHeader."Destination Type");
+        PostedWhseShipmentHeader.TestField("Destination No.", WarehouseShipmentHeader."Destination No.");
+        PostedWhseShipmentHeader.TestField("Payment Terms Code", WarehouseShipmentHeader."Payment Terms Code");
+        PostedWhseShipmentHeader.TestField("Payment Method Code", WarehouseShipmentHeader."Payment Method Code");
+        PostedWhseShipmentHeader.TestField("Currency Code", WarehouseShipmentHeader."Currency Code");
+        PostedWhseShipmentHeader.TestField("Pickinglist Printed", WarehouseShipmentHeader."Pickinglist Printed");
+        PostedWhseShipmentHeader.TestField("First Printdate Pickinglist", WarehouseShipmentHeader."First Printdate Pickinglist");
+        PostedWhseShipmentHeader.TestField("No. Printed", WarehouseShipmentHeader."No. Printed");
+        PostedWhseShipmentHeader.TestField("Ship-to Code", WarehouseShipmentHeader."Ship-to Code");
 
-        PostedWhseShipmentHeader_LT.TestField("Ship-to Name", WarehouseShipmentHeader_LT."Ship-to Name");
-        PostedWhseShipmentHeader_LT.TestField("Ship-to Name 2", WarehouseShipmentHeader_LT."Ship-to Name 2");
-        PostedWhseShipmentHeader_LT.TestField("Ship-to Address", WarehouseShipmentHeader_LT."Ship-to Address");
-        PostedWhseShipmentHeader_LT.TestField("Ship-to Address 2", WarehouseShipmentHeader_LT."Ship-to Address 2");
-        PostedWhseShipmentHeader_LT.TestField("Ship-to City", WarehouseShipmentHeader_LT."Ship-to City");
-        PostedWhseShipmentHeader_LT.TestField("Ship-to Contact", WarehouseShipmentHeader_LT."Ship-to Contact");
-        PostedWhseShipmentHeader_LT.TestField("Ship-to Post Code", WarehouseShipmentHeader_LT."Ship-to Post Code");
-        PostedWhseShipmentHeader_LT.TestField("Ship-to County", WarehouseShipmentHeader_LT."Ship-to County");
-        PostedWhseShipmentHeader_LT.TestField("Ship-to Country/Region Code", WarehouseShipmentHeader_LT."Ship-to Country/Region Code");
+        PostedWhseShipmentHeader.TestField("Ship-to Name", WarehouseShipmentHeader."Ship-to Name");
+        PostedWhseShipmentHeader.TestField("Ship-to Name 2", WarehouseShipmentHeader."Ship-to Name 2");
+        PostedWhseShipmentHeader.TestField("Ship-to Address", WarehouseShipmentHeader."Ship-to Address");
+        PostedWhseShipmentHeader.TestField("Ship-to Address 2", WarehouseShipmentHeader."Ship-to Address 2");
+        PostedWhseShipmentHeader.TestField("Ship-to City", WarehouseShipmentHeader."Ship-to City");
+        PostedWhseShipmentHeader.TestField("Ship-to Contact", WarehouseShipmentHeader."Ship-to Contact");
+        PostedWhseShipmentHeader.TestField("Ship-to Post Code", WarehouseShipmentHeader."Ship-to Post Code");
+        PostedWhseShipmentHeader.TestField("Ship-to County", WarehouseShipmentHeader."Ship-to County");
+        PostedWhseShipmentHeader.TestField("Ship-to Country/Region Code", WarehouseShipmentHeader."Ship-to Country/Region Code");
 
-        PostedWhseShipmentHeader_LT.TestField("Prepayment Necessary", WarehouseShipmentHeader_LT."Prepayment Necessary");
-        PostedWhseShipmentHeader_LT.TestField("Prepayment Invoice Posted", WarehouseShipmentHeader_LT."Prepayment Invoice Posted");
-        PostedWhseShipmentHeader_LT.TestField("Prepayment Cr. Memo Posted", WarehouseShipmentHeader_LT."Prepayment Cr. Memo Posted");
-        PostedWhseShipmentHeader_LT.TestField("Advance Prepayments", WarehouseShipmentHeader_LT."Advance Prepayments");
-        PostedWhseShipmentHeader_LT.TestField("Advance Prepayments from", WarehouseShipmentHeader_LT."Advance Prepayments from");
-        PostedWhseShipmentHeader_LT.TestField("Advance Prepayments at", WarehouseShipmentHeader_LT."Advance Prepayments at");
+        PostedWhseShipmentHeader.TestField("Prepayment Necessary", WarehouseShipmentHeader."Prepayment Necessary");
+        PostedWhseShipmentHeader.TestField("Prepayment Invoice Posted", WarehouseShipmentHeader."Prepayment Invoice Posted");
+        PostedWhseShipmentHeader.TestField("Prepayment Cr. Memo Posted", WarehouseShipmentHeader."Prepayment Cr. Memo Posted");
+        PostedWhseShipmentHeader.TestField("Advance Prepayments", WarehouseShipmentHeader."Advance Prepayments");
+        PostedWhseShipmentHeader.TestField("Advance Prepayments from", WarehouseShipmentHeader."Advance Prepayments from");
+        PostedWhseShipmentHeader.TestField("Advance Prepayments at", WarehouseShipmentHeader."Advance Prepayments at");
 
-        PostedWhseShipmentHeader_LT.TestField("Last Tracking ID", WarehouseShipmentHeader_LT."Last Tracking ID");
+        PostedWhseShipmentHeader.TestField("Last Tracking ID", WarehouseShipmentHeader."Last Tracking ID");
 
-        // PostedWhseShipmentHeader_LT.TestField("Picking Type", WarehouseShipmentHeader_LT."Picking Type");
+        // PostedWhseShipmentHeader.TestField("Picking Type", WarehouseShipmentHeader."Picking Type");
     end;
 
     [Test]
     procedure CheckFNFieldsOnWhseEntriesPostedFromWarehouseShipment()
     var
-        Item_LT: Record Item;
-        Location_LT: Record Location;
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        WarehouseEntry_LT: Record "Warehouse Entry";
+        Item: Record Item;
+        Location: Record Location;
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        WarehouseEntry: Record "Warehouse Entry";
     begin
         // beterna SKe 12.05.2020
         // [FEATURE] [Sales] [FN WHS]
@@ -2425,51 +2405,51 @@ codeunit 92003 "FN Sales Documents"
         // [GIVEN] Create sales order
         Initialize();
         DisableFNWhseEntryPosting();
-        //EnableFNWhseEntryPosting();
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, true, ''); // Use Bins
+
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
 
         // [WHEN] Post Sales Order with Warehouse Shipment.
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
-        // [THEN] Check Warehouse Entries
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.FindSet();
+        // [THEN] Check warehouse entries
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
         repeat
-            PostedWhseShipmentLine_LT.Reset();
-            PostedWhseShipmentLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-            PostedWhseShipmentLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
-            PostedWhseShipmentLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            PostedWhseShipmentLine_LT.FindFirst();
-            WarehouseEntry_LT.Reset();
-            WarehouseEntry_LT.SetRange("Whse. Document Type", WarehouseEntry_LT."Whse. Document Type"::Shipment);
-            WarehouseEntry_LT.SetRange("Whse. Document No.", PostedWhseShipmentLine_LT."No.");
-            WarehouseEntry_LT.SetRange("Whse. Document Line No.", PostedWhseShipmentLine_LT."Line No.");
-            WarehouseEntry_LT.FindFirst();
-            WarehouseEntry_LT.TestField("Size Run", PostedWhseShipmentLine_LT."Size Run");
-            WarehouseEntry_LT.TestField(Size, PostedWhseShipmentLine_LT.Size);
-            WarehouseEntry_LT.TestField(Colour, PostedWhseShipmentLine_LT.Colour);
-            WarehouseEntry_LT.TestField("Item Category Code", PostedWhseShipmentLine_LT."Item Category Code");
-            Item_LT.Get(PostedWhseShipmentLine_LT."Item No.");
-            WarehouseEntry_LT.TestField("Vendor Item No.", Item_LT."Vendor Item No.");
-            WarehouseEntry_LT.TestField("Item No. 2", Item_LT."No. 2");
-        until SalesLine_LT.Next() = 0;
+            PostedWhseShipmentLine.Reset();
+            PostedWhseShipmentLine.SetRange("Source Type", DATABASE::"Sales Line");
+            PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+            PostedWhseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+            PostedWhseShipmentLine.FindFirst();
+            WarehouseEntry.Reset();
+            WarehouseEntry.SetRange("Whse. Document Type", WarehouseEntry."Whse. Document Type"::Shipment);
+            WarehouseEntry.SetRange("Whse. Document No.", PostedWhseShipmentLine."No.");
+            WarehouseEntry.SetRange("Whse. Document Line No.", PostedWhseShipmentLine."Line No.");
+            WarehouseEntry.FindFirst();
+            WarehouseEntry.TestField("Size Run", PostedWhseShipmentLine."Size Run");
+            WarehouseEntry.TestField(Size, PostedWhseShipmentLine.Size);
+            WarehouseEntry.TestField(Colour, PostedWhseShipmentLine.Colour);
+            WarehouseEntry.TestField("Item Category Code", PostedWhseShipmentLine."Item Category Code");
+            Item.Get(PostedWhseShipmentLine."Item No.");
+            WarehouseEntry.TestField("Vendor Item No.", Item."Vendor Item No.");
+            WarehouseEntry.TestField("Item No. 2", Item."No. 2");
+        until SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure CheckFNFieldsOnWhseEntriesPostedFromWarehouseShipmentWithFNWhsePosting()
     var
-        Item_LT: Record Item;
-        Location_LT: Record Location;
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        WarehouseEntry_LT: Record "Warehouse Entry";
+        Item: Record Item;
+        Location: Record Location;
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        WarehouseEntry: Record "Warehouse Entry";
     begin
         // beterna SKe 12.05.2020
         // [FEATURE] [Sales] [FN WHS]
@@ -2478,159 +2458,225 @@ codeunit 92003 "FN Sales Documents"
         // [GIVEN] Create sales order
         Initialize();
         EnableFNWhseEntryPosting();
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, true, ''); // Use Bins
+
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
 
         // [WHEN] Post Sales Order with Warehouse Shipment.
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Check Warehouse Entries
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
+        repeat
+            PostedWhseShipmentLine.Reset();
+            PostedWhseShipmentLine.SetRange("Source Type", DATABASE::"Sales Line");
+            PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+            PostedWhseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+            PostedWhseShipmentLine.FindFirst();
+            WarehouseEntry.Reset();
+            WarehouseEntry.SetRange("Whse. Document Type", WarehouseEntry."Whse. Document Type"::Shipment);
+            WarehouseEntry.SetRange("Whse. Document No.", PostedWhseShipmentLine."No.");
+            WarehouseEntry.SetRange("Whse. Document Line No.", PostedWhseShipmentLine."Line No.");
+            WarehouseEntry.FindFirst();
+            WarehouseEntry.TestField("Size Run", PostedWhseShipmentLine."Size Run");
+            WarehouseEntry.TestField(Size, PostedWhseShipmentLine.Size);
+            WarehouseEntry.TestField(Colour, PostedWhseShipmentLine.Colour);
+            WarehouseEntry.TestField("Item Category Code", PostedWhseShipmentLine."Item Category Code");
+            Item.Get(PostedWhseShipmentLine."Item No.");
+            WarehouseEntry.TestField("Vendor Item No.", Item."Vendor Item No.");
+            WarehouseEntry.TestField("Item No. 2", Item."No. 2");
+        until SalesLine.Next() = 0;
+
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmChangedSalesLineHandler,SalesListPageHandler')]
+    procedure DropShipmentWithShipToCodeAndPurchOrderPost()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+    begin
+        // beterna SKe 11.11.2020
+        // [FEATURE] [Sales] [Purchase] [Drop Shipment]
+        // [SCENARIO] Create sales order with direct shipment. Post the purchase order and check the fn fields on sales shipment header and line.
+
+        Initialize();
+
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
+
+        // [GIVEN] Create drop shipment sales Order.
+        LibrarySalesFN.CreateSalesOrderWithShipToAddress(SalesHeader, Location.Code, '');
+
+        SalesHeader."Invoice Discount Calculation" := SalesHeader."Invoice Discount Calculation"::Amount;
+        SalesHeader."Invoice Discount Value" := 1.0;
+        SalesHeader.Validate("Currency Code", LibrarySalesFN.CreateCurrency());
+        SalesHeader.Modify();
+
+        LibrarySalesFN.CreateDropShipmentSalesLines(SalesHeader);
+
+        // [GIVEN] Create drop shipment purchase order.
+        LibrarySalesFN.CreateDropShipmentPurchaseOrder(PurchaseHeader, SalesHeader);
+
+        // [WHEN] Receive purchase order (post).
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, true, false);
+
+        // [THEN] Check fn fields on sales shipment header
+        SalesShipmentHeader.SetRange("Order No.", SalesHeader."No.");
+        SalesShipmentHeader.FindLast();
+
+        SalesShipmentHeader.TestField("Invoice Discount Calculation", SalesHeader."Invoice Discount Calculation");
+        SalesShipmentHeader.TestField("Invoice Discount Value", SalesHeader."Invoice Discount Value");
+        SalesShipmentHeader.TestField("Shipped Not Invoiced", true);
+
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+        SalesShipmentLine.FindSet();
+        repeat
+            SalesShipmentLine.TestField("Item Charge Base Amount");
+            SalesShipmentLine.TestField("Currency Code Normal");
+            SalesShipmentLine.TestField("Amount (LCY)");
+        until SalesShipmentLine.Next() = 0;
+    end;
+
+    [Test]
+    procedure ShipmentDateWithoutCalendar()
+    var
+        InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
+        Location_LT: Record Location;
+    begin
+        // beterna SKe 16.11.2020
+        // [FEATURE] [Sales]
+        // [SCENARIO] Create sales order and do not use calendar. Check if shipment date has been transfered from header to lines.
+
+        // [GIVEN] Set "Use Calendar for Sale" = false in fashion setup.
+        Initialize();
+        InitializeBeFashion_LC.DisableUseCalendarForSale();
+
+        // [WHEN] Create sales order.
+        LibraryWarehouse.CreateLocationWMS(Location_LT, false, false, false, false, false);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, false, '');
+        SalesHeader_LT.Validate("Shipment Date", Today);
+        SalesHeader_LT.Modify();
+
+        // [THEN] Check if sales lines have the same shipment date as the sales header
+        SalesHeader_LT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.");
         SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
         SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
         SalesLine_LT.FindSet();
         repeat
-            PostedWhseShipmentLine_LT.Reset();
-            PostedWhseShipmentLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-            PostedWhseShipmentLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
-            PostedWhseShipmentLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            PostedWhseShipmentLine_LT.FindFirst();
-            WarehouseEntry_LT.Reset();
-            WarehouseEntry_LT.SetRange("Whse. Document Type", WarehouseEntry_LT."Whse. Document Type"::Shipment);
-            WarehouseEntry_LT.SetRange("Whse. Document No.", PostedWhseShipmentLine_LT."No.");
-            WarehouseEntry_LT.SetRange("Whse. Document Line No.", PostedWhseShipmentLine_LT."Line No.");
-            WarehouseEntry_LT.FindFirst();
-            WarehouseEntry_LT.TestField("Size Run", PostedWhseShipmentLine_LT."Size Run");
-            WarehouseEntry_LT.TestField(Size, PostedWhseShipmentLine_LT.Size);
-            WarehouseEntry_LT.TestField(Colour, PostedWhseShipmentLine_LT.Colour);
-            WarehouseEntry_LT.TestField("Item Category Code", PostedWhseShipmentLine_LT."Item Category Code");
-            Item_LT.Get(PostedWhseShipmentLine_LT."Item No.");
-            WarehouseEntry_LT.TestField("Vendor Item No.", Item_LT."Vendor Item No.");
-            WarehouseEntry_LT.TestField("Item No. 2", Item_LT."No. 2");
+            SalesLine_LT.TestField("Shipment Date", SalesHeader_LT."Shipment Date");
         until SalesLine_LT.Next() = 0;
+
+        // Teardown
+        InitializeBeFashion_LC.EnableUseCalendarForSale();
     end;
 
-    // helpers
+    #region helpers
 
-    local procedure FillQtyToShipInWarehouseDocument(DocumentNo_P: Code[20]; LineNo_P: Integer)
+    /// <summary>
+    /// // Menge zu liefern füllen - FN initialisiert diese im Gegensatz zu CRONUS mit 0
+    /// </summary>
+    /// <param name="DocumentNo"></param>
+    /// <param name="LineNo_P"></param>
+    local procedure FillQtyToShipInWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer)
     var
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
     begin
-        // beterna SKe 07.06.2019
-        // Menge zu liefern füllen - FN initialisiert diese im Gegensatz zu CRONUS mit 0
-        WarehouseShipmentLine_LT.Reset();
-        WarehouseShipmentLine_LT.SetRange("Source No.", DocumentNo_P);
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
         IF LineNo_P > 0 THEN
-            WarehouseShipmentLine_LT.SetRange("Source Line No.", LineNo_P);
-        WarehouseShipmentLine_LT.FindSet();
+            WarehouseShipmentLine.SetRange("Source Line No.", LineNo_P);
+        WarehouseShipmentLine.FindSet();
         REPEAT
-            WarehouseShipmentLine_LT.Validate("Qty. to Ship", WarehouseShipmentLine_LT.Quantity);
-            WarehouseShipmentLine_LT.Modify();
-        UNTIL WarehouseShipmentLine_LT.Next() = 0;
+            WarehouseShipmentLine.Validate("Qty. to Ship", WarehouseShipmentLine.Quantity);
+            WarehouseShipmentLine.Modify();
+        UNTIL WarehouseShipmentLine.Next() = 0;
     end;
 
-    local procedure ReleaseWarehouseDocument(DocumentNo_P: Code[20]): Code[20]
+    local procedure ReleaseWarehouseDocument(DocumentNo: Code[20]): Code[20]
     var
-        ShippingAgent_LT: Record "Shipping Agent";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        ShippingAgent: Record "Shipping Agent";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         // beterna SKe 20.06.2019
         // WA freigeben
-        WarehouseShipmentLine_LT.SetRange("Source No.", DocumentNo_P);
-        WarehouseShipmentLine_LT.FindFirst();
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
+        WarehouseShipmentLine.FindFirst();
 
         // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung
-        LibraryInventory_GC.CreateShippingAgent(ShippingAgent_LT);
-        WarehouseShipmentHeader_LT.Get(WarehouseShipmentLine_LT."No.");
-        WarehouseShipmentHeader_LT.Validate("Shipping Agent Code", ShippingAgent_LT.Code);
-        WarehouseShipmentHeader_LT.Modify();
+        LibraryInventory.CreateShippingAgent(ShippingAgent);
+        WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
+        WarehouseShipmentHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
+        WarehouseShipmentHeader.Modify();
 
-        WhseShipmentRelease.Release(WarehouseShipmentHeader_LT);
+        WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        EXIT(WarehouseShipmentHeader_LT."No.");
+        EXIT(WarehouseShipmentHeader."No.");
     end;
 
-
-    procedure PostWarehouseShipment(DocumentNo_P: Code[20]; CreateInvoice_P: Boolean)
+    procedure PostWarehouseShipment(DocumentNo: Code[20]; CreateInvoice_P: Boolean)
     var
-        ShippingAgent_LT: Record "Shipping Agent";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";
+        ShippingAgent: Record "Shipping Agent";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WhsePostShipmentFN: Codeunit "Whse.-Post Shipment FN";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
-        // beterna SKe 20.06.2019
         // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung
-        LibraryInventory_GC.CreateShippingAgent(ShippingAgent_LT);
-        WarehouseShipmentHeader_LT.Get(DocumentNo_P);
-        WarehouseShipmentHeader_LT.Validate("Shipping Agent Code", ShippingAgent_LT.Code);
-        WarehouseShipmentHeader_LT.Modify();
-        WhseShipmentRelease.Release(WarehouseShipmentHeader_LT);
+        LibraryInventory.CreateShippingAgent(ShippingAgent);
+        WarehouseShipmentHeader.Get(DocumentNo);
+        WarehouseShipmentHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
+        WarehouseShipmentHeader.Modify();
+        WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
         // Set Quantity To Ship
-        WarehouseShipmentLine_LT.Reset();
-        WarehouseShipmentLine_LT.SetRange("No.", DocumentNo_P);
-        WarehouseShipmentLine_LT.AutofillQtyToHandle(WarehouseShipmentLine_LT);
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", DocumentNo);
+        WarehouseShipmentLine.AutofillQtyToHandle(WarehouseShipmentLine);
 
-        WarehouseShipmentLine_LT.Reset();
-        WarehouseShipmentLine_LT.SetRange("No.", DocumentNo_P);
-        WarehouseShipmentLine_LT.FindFirst();
-        WhsePostShipmentFN_LC.SetCreateInvoice_FN(CreateInvoice_P);
-        WhsePostShipmentFN_LC.RUN(WarehouseShipmentLine_LT);  // FN Buchungsfunktion
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", DocumentNo);
+        WarehouseShipmentLine.FindFirst();
+        WhsePostShipmentFN.SetCreateInvoice_FN(CreateInvoice_P);
+        WhsePostShipmentFN.RUN(WarehouseShipmentLine);  // FN Buchungsfunktion
     end;
 
-    local procedure CreateAndPostItemJrnlWithLocationAndCost(EntryType: Option; ItemNo: Code[20]; ItemVariantCode_P: Code[10]; Qty: Decimal; Cost: Decimal; LocationCode: Code[10])
-    var
-        ItemJournalLine: Record "Item Journal Line";
-    begin
-        CreateItemJrnl(ItemJournalLine, EntryType, ItemNo, Qty);
-        WITH ItemJournalLine DO BEGIN
-            VALIDATE("Variant Code", ItemVariantCode_P);
-            VALIDATE("Location Code", LocationCode);
-            VALIDATE("Unit Cost", Cost);
-            MODIFY(TRUE);
-        END;
-        LibraryInventory_GC.PostItemJournalLine(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name");
-    end;
-
-    local procedure CreateItemJrnl(var ItemJournalLine: Record "Item Journal Line"; EntryType: Option; ItemNo: Code[20]; Qty: Decimal)
-    var
-        ItemJournalTemplate: Record "Item Journal Template";
-        ItemJournalBatch: Record "Item Journal Batch";
-    begin
-        LibraryInventory_GC.SelectItemJournalTemplateName(ItemJournalTemplate, ItemJournalTemplate.Type::Item);
-        LibraryInventory_GC.SelectItemJournalBatchName(ItemJournalBatch, ItemJournalTemplate.Type::Item, ItemJournalTemplate.Name);
-        LibraryInventory_GC.CreateItemJournalLine(
-          ItemJournalLine, ItemJournalBatch."Journal Template Name", ItemJournalBatch.Name, EntryType, ItemNo, Qty);
-    end;
-
-
+    /// <summary>
+    /// Nachgelagerte FN Whse Buchung aktivieren
+    /// </summary>
     procedure EnableFNWhseEntryPosting()
     var
-        BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BE.Warehouse Setup";
     begin
-        // beterna SKe 06.06.2019
-        // Nachgelagerte FN Whse Buchung aktivieren
-        BEWarehouseSetup_LT.Get();
-        BEWarehouseSetup_LT."Fashion Whse. Entry Posting" := true;
-        BEWarehouseSetup_LT.Modify();
+        BEWarehouseSetup.Get();
+        BEWarehouseSetup."Fashion Whse. Entry Posting" := true;
+        BEWarehouseSetup.Modify();
     end;
 
-
+    /// <summary>
+    /// Nachgelagerte FN Whse Buchung aktivieren
+    /// </summary>
     procedure DisableFNWhseEntryPosting()
     var
-        BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BE.Warehouse Setup";
     begin
-        // beterna SKe 06.06.2019
-        // Nachgelagerte FN Whse Buchung aktivieren
-        BEWarehouseSetup_LT.Get();
-        BEWarehouseSetup_LT."Fashion Whse. Entry Posting" := false;
-        BEWarehouseSetup_LT.Modify();
+        BEWarehouseSetup.Get();
+        BEWarehouseSetup."Fashion Whse. Entry Posting" := false;
+        BEWarehouseSetup.Modify();
     end;
 
     local procedure VerifyGLEntry(DocumentNo: Code[20]; Amount: Decimal)
@@ -2644,7 +2690,7 @@ codeunit 92003 "FN Sales Documents"
         GLEntry.SETFILTER(Amount, '>0');
         GLEntry.CALCSUMS(Amount);
         TotalGLAmount += GLEntry.Amount;
-        Assert_GC.AreNearlyEqual(
+        Assert.AreNearlyEqual(
           Amount, TotalGLAmount, GeneralLedgerSetup."Amount Rounding Precision",
           STRSUBSTNO(AmountErr, GLEntry.FIELDCAPTION(Amount), Amount, GLEntry.TABLECAPTION));
     end;
@@ -2658,7 +2704,7 @@ codeunit 92003 "FN Sales Documents"
         CustLedgerEntry.SetRange("Document No.", DocumentNo);
         CustLedgerEntry.FindFirst();
         CustLedgerEntry.CALCFIELDS("Amount (LCY)");
-        Assert_GC.AreNearlyEqual(
+        Assert.AreNearlyEqual(
           Amount, CustLedgerEntry."Amount (LCY)", GeneralLedgerSetup."Amount Rounding Precision",
           STRSUBSTNO(AmountErr, CustLedgerEntry.FIELDCAPTION("Amount (LCY)"), Amount, CustLedgerEntry.TABLECAPTION));
     end;
@@ -2673,7 +2719,7 @@ codeunit 92003 "FN Sales Documents"
         VATEntry.SetRange("Document No.", DocumentNo);
         VATEntry.CALCSUMS(Base, Amount);
         TotalVATAmount += ABS(VATEntry.Base + VATEntry.Amount);
-        Assert_GC.AreNearlyEqual(
+        Assert.AreNearlyEqual(
           Amount, TotalVATAmount, GeneralLedgerSetup."Amount Rounding Precision",
           STRSUBSTNO(AmountErr, VATEntry.FIELDCAPTION(Amount), Amount, VATEntry.TABLECAPTION));
     end;
@@ -2688,24 +2734,44 @@ codeunit 92003 "FN Sales Documents"
         ValueEntry.SetRange("Document No.", DocumentNo);
         ValueEntry.CALCSUMS("Sales Amount (Actual)");
         SalesAmount += ValueEntry."Sales Amount (Actual)";
-        Assert_GC.AreNearlyEqual(
+        Assert.AreNearlyEqual(
           Amount, SalesAmount, GeneralLedgerSetup."Amount Rounding Precision",
           STRSUBSTNO(AmountErr, ValueEntry.FIELDCAPTION("Sales Amount (Actual)"), Amount, ValueEntry.TABLECAPTION));
     end;
 
-    // handler
+    #endregion helpers
+
+    #region handler
+
     [MessageHandler]
     procedure MessageHandler(Message: Text[1024])
     begin
         ;
     end;
 
+    /// <summary>
+    /// Handles confirm: "Confirm If you change %1, the existing sales lines will be deleted and new sales lines based on the new information 
+    /// on the header will be created.\\Do you want to continue?"
+    /// </summary>
+    [ConfirmHandler]
+    procedure ConfirmChangedSalesLineHandler(Question: Text; var Reply: Boolean)
+    begin
+        Reply := true;
+    end;
+
+    [ModalPageHandler]
+    procedure SalesListPageHandler(var SalesList: TestPage "Sales List")
+    begin
+        SalesList.OK().Invoke();
+    end;
+
+    #endregion handler
+
     local procedure Initialize()
     var
-        FashionSetup_LT: Record "Fashion Setup";
         SalesHeader: Record "Sales Header";
-        CreateFNTestData_LC: Codeunit "Create Fashion Demo Data";
-        InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
+        CreateFashionDemoData: Codeunit "Create Fashion Demo Data";
+        InitializeBeFashion: Codeunit "Initialize Be-Fashion";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
@@ -2718,24 +2784,22 @@ codeunit 92003 "FN Sales Documents"
             EXIT;
 
         // Create FN Demo Data
-        CreateFNTestData_LC.Run();
+        CreateFashionDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion_LC.EnableDefaultFNChecks();
-        InitializeBeFashion_LC.DisableInitQtyToShipInWhseShipment();
+        InitializeBeFashion.EnableDefaultFNChecks();
+        InitializeBeFashion.DisableInitQtyToShipInWhseShipment();
 
         // No unique bin codes
-        InitializeBeFashion_LC.DisableUniqueBinCode();
+        InitializeBeFashion.DisableUniqueBinCode();
 
-        FashionSetup_LT.Get(); // #todo refactoring als fkt. in InitializeBeFashion_LC
-        FashionSetup_LT."Complete Whse. Shipment" := false;
-        FashionSetup_LT.Modify();
+        InitializeBeFashion.EnableCompleteWhseShipment();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion_LC.EnableNonGrossSalesPricenecess();
+        InitializeBeFashion.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion_LC.DeleteItemJournalLines();
+        InitializeBeFashion.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

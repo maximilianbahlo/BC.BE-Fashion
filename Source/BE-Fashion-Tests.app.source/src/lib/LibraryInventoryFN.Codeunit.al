@@ -1,292 +1,337 @@
 codeunit 92001 "Library - Inventory FN"
 {
-    // beterna SKe 23.05.2019 - erstellt
-
+    var
+        LibraryUtility: Codeunit "Library - Utility";
+        LibraryRandom: Codeunit "Library - Random";
+        LibrarySales: Codeunit "Library - Sales";
 
     trigger OnRun()
     begin
     end;
 
+    /// <summary>
+    /// Create Fashion item.
+    /// </summary>
+    procedure CreateItemFN(var Item: Record Item; var ItemVariant: Record "Item Variant")
     var
-        LibraryUtility_GC: Codeunit "Library - Utility";
-        LibraryRandom_GC: Codeunit "Library - Random";
-
-    procedure CreateItemFN(var Item_PT: Record Item; var ItemVariant_PT: Record "Item Variant")
-    var
-        Brand_LT: Record Brand;
-        CustomerPriceGroup_LT: Record "Customer Price Group";
-        ItemCategory_LT: Record "Item Category";
-        SalesPrice_LT: Record "Sales Price";
-        Season_LT: Record Season;
-        LibraryInventory_LC: Codeunit "Library - Inventory";
+        Brand: Record Brand;
+        CustomerPriceGroup: Record "Customer Price Group";
+        ItemCategory: Record "Item Category";
+        SalesPrice: Record "Sales Price";
+        Season: Record Season;
+        LibraryInventory: Codeunit "Library - Inventory";
     begin
-        // beterna SKe 23.05.2019
-        // Create Fashion Item
-        LibraryInventory_LC.CreateItem(Item_PT);
+        LibraryInventory.CreateItem(Item);
 
-        Item_PT.Description := copystr(LibraryRandom_GC.RandText(MAXSTRLEN(Item_PT.Description)), 1, MaxStrLen(Item_PT.Description));
-        Item_PT."Description 2" := copystr(LibraryRandom_GC.RandText(MAXSTRLEN(Item_PT."Description 2")), 1, MaxStrLen(Item_PT."Description 2"));
+        Item.Description := copystr(LibraryRandom.RandText(MAXSTRLEN(Item.Description)), 1, MaxStrLen(Item.Description));
+        Item."Description 2" := copystr(LibraryRandom.RandText(MAXSTRLEN(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
 
         // Fashion AG Buchungsgruppen
-        Item_PT.Validate("Gen. Prod. Posting Group", 'HANDEL');
-        Item_PT.Validate("VAT Prod. Posting Group", 'VAT19');
-        Item_PT.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
-        Item_PT.Validate("Inventory Posting Group", '1');
+        Item.Validate("Gen. Prod. Posting Group", 'HANDEL');
+        Item.Validate("VAT Prod. Posting Group", 'VAT19');
+        Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
+        Item.Validate("Inventory Posting Group", '1');
 
-        CreateBrand(Brand_LT);
-        Item_PT.Validate(Brand, Brand_LT.Code);
+        CreateBrand(Brand);
+        Item.Validate(Brand, Brand.Code);
 
-        CreateSeason(Season_LT);
-        Item_PT.Validate(Season, Season_LT.Code);
+        CreateSeason(Season);
+        Item.Validate(Season, Season.Code);
 
-        CreateItemCategory(ItemCategory_LT, Item_PT);
-        Item_PT.Validate(Division, ItemCategory_LT.Division);
-        Item_PT.Validate("Main Waregroup", ItemCategory_LT."Main Waregroup");
-        Item_PT.Validate("Item Category Code", ItemCategory_LT.Code);
+        CreateItemCategory(ItemCategory, Item);
+        Item.Validate(Division, ItemCategory.Division);
+        Item.Validate("Main Waregroup", ItemCategory."Main Waregroup");
+        Item.Validate("Item Category Code", ItemCategory.Code);
 
         // Purchase Price
-        Item_PT.Validate("Unit Cost", LibraryRandom_GC.RandDecInRange(1, 50, 2));
-        Item_PT."Last Direct Cost" := Item_PT."Unit Cost";
+        Item.Validate("Unit Cost", LibraryRandom.RandDecInRange(1, 50, 2));
+        Item."Last Direct Cost" := Item."Unit Cost";
 
         // VK-Preis
-        CustomerPriceGroup_LT.Get('RETAIL');
-        CreateSalesPrice(SalesPrice_LT, Item_PT."No.", SalesPrice_LT."Sales Type"::"Customer Price Group", CustomerPriceGroup_LT.Code, WorkDate(), '', '', '', 0, LibraryRandom_GC.RandDecInRange(71, 100, 2));
+        CustomerPriceGroup.Get('RETAIL');
+        CreateSalesPrice(SalesPrice, Item."No.", SalesPrice."Sales Type"::"Customer Price Group", CustomerPriceGroup.Code, WorkDate(), '', '', '', 0, LibraryRandom.RandDecInRange(71, 100, 2));
 
-        CustomerPriceGroup_LT.Get('WS');
-        CreateSalesPrice(SalesPrice_LT, Item_PT."No.", SalesPrice_LT."Sales Type"::"Customer Price Group", CustomerPriceGroup_LT.Code, WorkDate(), '', '', '', 0, LibraryRandom_GC.RandDecInRange(51, 70, 2));
+        CustomerPriceGroup.Get('WS');
+        CreateSalesPrice(SalesPrice, Item."No.", SalesPrice."Sales Type"::"Customer Price Group", CustomerPriceGroup.Code, WorkDate(), '', '', '', 0, LibraryRandom.RandDecInRange(51, 70, 2));
 
-        Item_PT.MODIFY(TRUE);
+        Item.MODIFY(TRUE);
     end;
 
-    procedure CreateItemVariantFN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10])
+    /// <summary>
+    /// Create item variant
+    /// </summary>
+    procedure CreateItemVariantFN(var ItemVariant: Record "Item Variant"; ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10])
     var
-        CreateVariantsandmore_LC: Codeunit "Create Variants and more";
-        VariantCode_L: Code[10];
+        CreateVariantsandmore: Codeunit "Create Variants and more";
+        VariantCode: Code[10];
     begin
-        // beterna SKe 23.05.2019
-        // Create Item Variant
-        VariantCode_L := CreateVariantsandmore_LC.CreateNewVariant(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P);
-        ItemVariant_PT.Reset();
-        ItemVariant_PT.SetRange("Item No.", ItemNo_P);
-        ItemVariant_PT.SetRange(Code, VariantCode_L);
-        ItemVariant_PT.FindFirst();
+        VariantCode := CreateVariantsandmore.CreateNewVariant(ItemNo, ColourCode, SizeRunCode, SizeCode);
+        ItemVariant.Reset();
+        ItemVariant.SetRange("Item No.", ItemNo);
+        ItemVariant.SetRange(Code, VariantCode);
+        ItemVariant.FindFirst();
     end;
 
-    procedure CreateItemWithVariant(var Item_PT: Record Item; var ItemVariant_PT: Record "Item Variant")
+    /// <summary>
+    /// Create fashion item with item variant (be-fashion data model).
+    /// </summary>
+    /// <param name="Item"></param>
+    /// <param name="ItemVariant"></param>
+    procedure CreateItemWithVariant(var Item: Record Item; var ItemVariant: Record "Item Variant")
     var
-        Colour_LT: Record "Colour";
-        ColoursAssigned_LT: Record "Colours Assigned";
-        EAN_LT: Record "EAN";
-        SizeRunsAssigned_LT: Record "Size Runs Assigned";
-        SizeRunsTotal_LT: Record "Size Runs Total";
-        SizesTotal_LT: Record "Sizes Total";
+        Colour: Record "Colour";
+        ColoursAssigned: Record "Colours Assigned";
+        EAN: Record "EAN";
+        SizeRunsAssigned: Record "Size Runs Assigned";
+        SizeRunsTotal: Record "Size Runs Total";
+        SizesTotal: Record "Sizes Total";
     begin
-        // beterna SKe 23.05.2019
-        // Create fashion item with item variant (be-fashion data model)
         // Item
-        CreateItemFN(Item_PT, ItemVariant_PT);
+        CreateItemFN(Item, ItemVariant);
 
         // Size Run, Sizes
-        CreateFullSizeRun(SizesTotal_LT, SizeRunsTotal_LT);
-        SizeRunsAssigned_LT.Init();
-        SizeRunsAssigned_LT."Size Run" := SizeRunsTotal_LT.Code;
-        SizeRunsAssigned_LT."Item No." := Item_PT."No.";
-        SizeRunsAssigned_LT.Insert(true);
+        CreateFullSizeRun(SizesTotal, SizeRunsTotal);
+        SizeRunsAssigned.Init();
+        SizeRunsAssigned."Size Run" := SizeRunsTotal.Code;
+        SizeRunsAssigned."Item No." := Item."No.";
+        SizeRunsAssigned.Insert(true);
 
         // Colour
-        CreateColour(Colour_LT);
-        CreateAssignedColour(ColoursAssigned_LT, Item_PT, Colour_LT);
+        CreateColour(Colour);
+        CreateAssignedColour(ColoursAssigned, Item, Colour);
 
-        CreateItemVariantFN(ItemVariant_PT, Item_PT."No.", Colour_LT.Code, SizeRunsTotal_LT.Code, SizesTotal_LT.Code);
+        CreateItemVariantFN(ItemVariant, Item."No.", Colour.Code, SizeRunsTotal.Code, SizesTotal.Code);
 
         // EAN
-        CreateEAN(ItemVariant_PT, EAN_LT);
+        CreateEAN(ItemVariant, EAN);
     end;
 
-    procedure CreateItemWithDifferentVariants(var Item_PT: Record Item; var ItemVariant_PT: Record "Item Variant")
+    /// <summary>
+    /// Create fashion item with different item variants (be-fashion data model).
+    /// </summary>
+    /// <param name="Item"></param>
+    /// <param name="ItemVariant"></param>
+    procedure CreateItemWithDifferentVariants(var Item: Record Item; var ItemVariant: Record "Item Variant")
     var
-        Colour_LT: Record "Colour";
-        ColoursAssigned_LT: Record "Colours Assigned";
-        EAN_LT: Record "EAN";
-        SizeRunsAssigned_LT: Record "Size Runs Assigned";
-        SizeRunsTotal_LT: Record "Size Runs Total";
-        SizesTotal_LT: Record "Sizes Total";
-        Counter_L: Integer;
-        CountMax_L: Integer;
+        Colour: Record "Colour";
+        ColoursAssigned: Record "Colours Assigned";
+        EAN: Record "EAN";
+        SizeRunsAssigned: Record "Size Runs Assigned";
+        SizeRunsTotal: Record "Size Runs Total";
+        SizesTotal: Record "Sizes Total";
+        Counter: Integer;
+        CountMax: Integer;
     begin
-        // beterna CLI 26.02.20
-        // Create fashion item with different item variants (be-fashion data model)
         // Item
-        CreateItemFN(Item_PT, ItemVariant_PT);
+        CreateItemFN(Item, ItemVariant);
 
         // Size Run, Sizes
-        CreateFullSizeRun(SizesTotal_LT, SizeRunsTotal_LT);
-        SizeRunsAssigned_LT.Init();
-        SizeRunsAssigned_LT."Size Run" := SizeRunsTotal_LT.Code;
-        SizeRunsAssigned_LT."Item No." := Item_PT."No.";
-        SizeRunsAssigned_LT.Insert(true);
+        CreateFullSizeRun(SizesTotal, SizeRunsTotal);
+        SizeRunsAssigned.Init();
+        SizeRunsAssigned."Size Run" := SizeRunsTotal.Code;
+        SizeRunsAssigned."Item No." := Item."No.";
+        SizeRunsAssigned.Insert(true);
 
-        CountMax_L := LibraryRandom_GC.RandIntInRange(11, 20);
-        for Counter_L := 1 to CountMax_L do begin
+        CountMax := LibraryRandom.RandIntInRange(11, 20);
+        for Counter := 1 to CountMax do begin
             // Colour
-            CreateColour(Colour_LT);
-            CreateAssignedColour(ColoursAssigned_LT, Item_PT, Colour_LT);
-            CreateItemVariantFN(ItemVariant_PT, Item_PT."No.", Colour_LT.Code, SizeRunsTotal_LT.Code, SizesTotal_LT.Code);
+            CreateColour(Colour);
+            CreateAssignedColour(ColoursAssigned, Item, Colour);
+            CreateItemVariantFN(ItemVariant, Item."No.", Colour.Code, SizeRunsTotal.Code, SizesTotal.Code);
 
             // EAN
-            CreateEAN(ItemVariant_PT, EAN_LT);
+            CreateEAN(ItemVariant, EAN);
         end;
     end;
 
-    procedure CreateSize(var SizesTotal_PT: Record "Sizes Total")
+    /// <summary>
+    /// Create Size
+    /// </summary>
+    procedure CreateSize(var SizesTotal: Record "Sizes Total")
     begin
-        // beterna SKe 23.05.2019
-        // Create Size
-        SizesTotal_PT.Init();
-        SizesTotal_PT.Validate(Code, LibraryUtility_GC.GenerateRandomCode(SizesTotal_PT.FIELDNO(Code), DATABASE::"Sizes Total"));
-        SizesTotal_PT.Insert(true);
+        SizesTotal.Init();
+        SizesTotal.Validate(Code, LibraryUtility.GenerateRandomCode(SizesTotal.FIELDNO(Code), DATABASE::"Sizes Total"));
+        SizesTotal.Insert(true);
     end;
 
-    procedure CreateSizeRun(var SizeRunsTotal_PT: Record "Size Runs Total")
+    /// <summary>
+    /// Create Size Run
+    /// </summary>
+    procedure CreateSizeRun(var SizeRunsTotal: Record "Size Runs Total")
     begin
-        // beterna SKe 23.05.2019
-        // Create Size Run
-        SizeRunsTotal_PT.Init();
-        SizeRunsTotal_PT.Validate(Code, LibraryUtility_GC.GenerateRandomCode(SizeRunsTotal_PT.FIELDNO(Code), DATABASE::"Size Runs Total"));
-        SizeRunsTotal_PT.Insert(true);
+        SizeRunsTotal.Init();
+        SizeRunsTotal.Validate(Code, LibraryUtility.GenerateRandomCode(SizeRunsTotal.FIELDNO(Code), DATABASE::"Size Runs Total"));
+        SizeRunsTotal.Insert(true);
     end;
 
-    procedure CreateFullSizeRun(var SizesTotal_PT: Record "Sizes Total"; var SizeRunsTotal_PT: Record "Size Runs Total")
+    /// <summary>
+    /// Create Size Run with Sizes.
+    /// </summary>
+    procedure CreateFullSizeRun(var SizesTotal: Record "Sizes Total"; var SizeRunsTotal: Record "Size Runs Total")
     var
-        SizesAssigned_LT: Record "Sizes Assigned";
+        SizesAssigned: Record "Sizes Assigned";
     begin
         // beterna SKe 23.05.2019
         // Create Size Run with Sizes
         // Size Run
-        CreateSizeRun(SizeRunsTotal_PT);
+        CreateSizeRun(SizeRunsTotal);
 
         // Size
-        CreateSize(SizesTotal_PT);
+        CreateSize(SizesTotal);
 
         // Assigned sizes
-        SizesAssigned_LT.Init();
-        SizesAssigned_LT."Size Run" := SizeRunsTotal_PT.Code;
-        SizesAssigned_LT.Size := SizesTotal_PT.Code;
-        SizesAssigned_LT.Insert(true);
+        SizesAssigned.Init();
+        SizesAssigned."Size Run" := SizeRunsTotal.Code;
+        SizesAssigned.Size := SizesTotal.Code;
+        SizesAssigned.Insert(true);
     end;
 
-    procedure CreateColour(var Colour_PT: Record "Colour")
+    /// <summary>
+    /// Create Colour
+    /// </summary>
+    /// <param name="Colour"></param>
+    procedure CreateColour(var Colour: Record "Colour")
     begin
-        // beterna SKe 23.05.2019
-        // Create Colour
-        Colour_PT.Init();
-        Colour_PT.Validate(Code, LibraryUtility_GC.GenerateRandomCode(Colour_PT.FIELDNO(Code), DATABASE::Colour));
-        Colour_PT.Insert(true);
+        Colour.Init();
+        Colour.Validate(Code, LibraryUtility.GenerateRandomCode(Colour.FIELDNO(Code), DATABASE::Colour));
+        Colour.Insert(true);
     end;
 
-    procedure CreateStatisticColour(var StatisticColour_PT: Record "Statistic Colour")
+    /// <summary>
+    /// Create Statistic Colour.
+    /// </summary>
+    /// <param name="StatisticColour"></param>
+    procedure CreateStatisticColour(var StatisticColour: Record "Statistic Colour")
     begin
-        // beterna SKe 23.05.2019
-        // Create Statistic Colour
-        StatisticColour_PT.Init();
-        StatisticColour_PT.Validate(Code, LibraryUtility_GC.GenerateRandomCode(StatisticColour_PT.FIELDNO(Code), DATABASE::"Statistic Colour"));
-        StatisticColour_PT.Insert();
+        StatisticColour.Init();
+        StatisticColour.Validate(Code, LibraryUtility.GenerateRandomCode(StatisticColour.FIELDNO(Code), DATABASE::"Statistic Colour"));
+        StatisticColour.Insert();
     end;
 
-    procedure CreateAssignedColour(var ColoursAssigned_PT: Record "Colours Assigned"; Item_PT: Record Item; Colour_PT: Record "Colour")
+    /// <summary>
+    /// Create Colour Assigned.
+    /// </summary>
+    /// <param name="ColoursAssigned"></param>
+    /// <param name="Item"></param>
+    /// <param name="Colour"></param>
+    procedure CreateAssignedColour(var ColoursAssigned: Record "Colours Assigned"; Item: Record Item; Colour: Record "Colour")
     begin
-        // beterna SKe 23.05.2019
-        // Create Colour Assigned
-        ColoursAssigned_PT.Init();
-        ColoursAssigned_PT.Validate("Item No.", Item_PT."No.");
-        ColoursAssigned_PT.Validate("Colour Code", Colour_PT.Code);
-        ColoursAssigned_PT.Insert(true);
+        ColoursAssigned.Init();
+        ColoursAssigned.Validate("Item No.", Item."No.");
+        ColoursAssigned.Validate("Colour Code", Colour.Code);
+        ColoursAssigned.Insert(true);
     end;
 
-    procedure CreateBrand(var Brand_PT: Record Brand)
+    /// <summary>
+    /// Create a brand.
+    /// </summary>
+    /// <param name="Brand"></param>
+    procedure CreateBrand(var Brand: Record Brand)
     begin
-        // beterna SKe 23.05.2019
-        // Brand
-        Brand_PT.Init();
-        Brand_PT.Validate(Code, LibraryUtility_GC.GenerateRandomCode(Brand_PT.FIELDNO(Code), DATABASE::Brand));
-        Brand_PT.Insert(true);
+        Brand.Init();
+        Brand.Validate(Code, LibraryUtility.GenerateRandomCode(Brand.FIELDNO(Code), DATABASE::Brand));
+        Brand.Insert(true);
     end;
 
-    procedure CreateSeason(var Season_PT: Record Season)
+    /// <summary>
+    /// Create Season
+    /// </summary>
+    /// <param name="Season"></param>
+    procedure CreateSeason(var Season: Record Season)
     begin
-        // beterna SKe 23.05.2019
-        // Season
-        Season_PT.Init();
-        Season_PT.Validate(Code, LibraryUtility_GC.GenerateRandomCode(Season_PT.FIELDNO(Code), DATABASE::Season));
-        Season_PT.Insert(true);
+        Season.Init();
+        Season.Validate(Code, LibraryUtility.GenerateRandomCode(Season.FIELDNO(Code), DATABASE::Season));
+        Season.Insert(true);
     end;
 
-    procedure CreateDivision(var Division_PT: Record Division)
+    /// <summary>
+    /// Division
+    /// </summary>
+    procedure CreateDivision(var Division: Record Division)
     begin
-        // beterna SKe 23.05.2019
-        // Division
-        Division_PT.Init();
-        Division_PT.Validate(Code, LibraryUtility_GC.GenerateRandomCode(Division_PT.FIELDNO(Code), DATABASE::Division));
-        Division_PT.Insert(true);
+        Division.Init();
+        Division.Validate(Code, LibraryUtility.GenerateRandomCode(Division.FIELDNO(Code), DATABASE::Division));
+        Division.Insert(true);
     end;
 
-    procedure CreateMainWaregroup(var MainWaregroup_PT: Record "Main Waregroup")
+    /// <summary>
+    /// Create Main Waregroup
+    /// </summary>
+    /// <param name="MainWaregroup"></param>
+    procedure CreateMainWaregroup(var MainWaregroup: Record "Main Waregroup")
     var
-        Division_LT: Record Division;
+        Division: Record Division;
     begin
-        // beterna SKe 23.05.2019
-        // Create Main Waregroup
-        CreateDivision(Division_LT);
-        MainWaregroup_PT.Init();
-        MainWaregroup_PT.Validate(Code, LibraryUtility_GC.GenerateRandomCode(MainWaregroup_PT.FIELDNO(Code), DATABASE::"Main Waregroup"));
-        MainWaregroup_PT.Validate(Division, Division_LT.Code);
-        MainWaregroup_PT.Insert();
+        CreateDivision(Division);
+        MainWaregroup.Init();
+        MainWaregroup.Validate(Code, LibraryUtility.GenerateRandomCode(MainWaregroup.FIELDNO(Code), DATABASE::"Main Waregroup"));
+        MainWaregroup.Validate(Division, Division.Code);
+        MainWaregroup.Insert();
     end;
 
-    procedure CreateItemCategory(var ItemCategory_PT: Record "Item Category"; Item_PT: Record Item)
+    /// <summary>
+    /// Create Item Category,
+    /// </summary>
+    procedure CreateItemCategory(var ItemCategory: Record "Item Category"; Item: Record Item)
     var
-        MainWaregroup_LT: Record "Main Waregroup";
+        MainWaregroup: Record "Main Waregroup";
     begin
-        // beterna SKe 23.05.2019
-        // Create Item Category
-        CreateMainWaregroup(MainWaregroup_LT);
-        ItemCategory_PT.Init();
-        ItemCategory_PT.Validate(Division, MainWaregroup_LT.Division);
-        ItemCategory_PT.Validate("Main Waregroup", MainWaregroup_LT.Code);
-        ItemCategory_PT.Validate(Code, LibraryUtility_GC.GenerateRandomCode(ItemCategory_PT.FIELDNO(Code), DATABASE::"Item Category"));
-        ItemCategory_PT.Validate("Def. Gen. Prod. Posting Group", Item_PT."Gen. Prod. Posting Group");
-        ItemCategory_PT.Validate("Def. Inventory Posting Group", Item_PT."Inventory Posting Group");
-        ItemCategory_PT.Validate("Def. VAT Bus. PostingGr.(Pr.)", Item_PT."VAT Bus. Posting Gr. (Price)");
-        ItemCategory_PT.Validate("Def. Inventory Posting Group", Item_PT."Inventory Posting Group");
-        ItemCategory_PT.Insert(true);
+        CreateMainWaregroup(MainWaregroup);
+        ItemCategory.Init();
+        ItemCategory.Validate(Division, MainWaregroup.Division);
+        ItemCategory.Validate("Main Waregroup", MainWaregroup.Code);
+        ItemCategory.Validate(Code, LibraryUtility.GenerateRandomCode(ItemCategory.FIELDNO(Code), DATABASE::"Item Category"));
+        ItemCategory.Validate("Def. Gen. Prod. Posting Group", Item."Gen. Prod. Posting Group");
+        ItemCategory.Validate("Def. Inventory Posting Group", Item."Inventory Posting Group");
+        ItemCategory.Validate("Def. VAT Bus. PostingGr.(Pr.)", Item."VAT Bus. Posting Gr. (Price)");
+        ItemCategory.Validate("Def. Inventory Posting Group", Item."Inventory Posting Group");
+        ItemCategory.Insert(true);
     end;
 
-    procedure CreateCustomerPriceGroup(var CustomerPriceGroup_PT: Record "Customer Price Group"; Code_P: Code[10]; Description_P: Text[100]; CurrencyCode_P: Code[10]; VATProdPostGrPrice_P: Code[10]; AllowInvoiceDisc_P: Boolean; AllowLineDisc_P: Boolean; PriceInclVAT_P: Boolean)
+    /// <summary>
+    /// Create Customer Price Group
+    /// </summary>
+    /// <param name="CustomerPriceGroup"></param>
+    /// <param name="Code"></param>
+    /// <param name="Description_P"></param>
+    /// <param name="CurrencyCode"></param>
+    /// <param name="VATProdPostGrPrice_P"></param>
+    /// <param name="AllowInvoiceDisc_P"></param>
+    /// <param name="AllowLineDisc_P"></param>
+    /// <param name="PriceInclVAT_P"></param>
+    procedure CreateCustomerPriceGroup(var CustomerPriceGroup: Record "Customer Price Group"; Code: Code[10]; Description_P: Text[100]; CurrencyCode: Code[10]; VATProdPostGrPrice_P: Code[10]; AllowInvoiceDisc_P: Boolean; AllowLineDisc_P: Boolean; PriceInclVAT_P: Boolean)
     begin
-        // beterna SKe 05.08.2019
-        // Create Customer Price Group
-        if not CustomerPriceGroup_PT.Get(Code_P) then begin
-            CustomerPriceGroup_PT.Init();
-            CustomerPriceGroup_PT.Validate(Code, Code_P);
-            CustomerPriceGroup_PT.Validate(Description, Description_P);
-            if CurrencyCode_P <> '' then
-                CustomerPriceGroup_PT.Validate("Currency Code", CurrencyCode_P);
-            CustomerPriceGroup_PT.Validate("Price Includes VAT", PriceInclVAT_P);
-            CustomerPriceGroup_PT.Validate("Allow Invoice Disc.", AllowInvoiceDisc_P);
-            CustomerPriceGroup_PT.Validate("Allow Line Disc.", AllowLineDisc_P);
+        if not CustomerPriceGroup.Get(Code) then begin
+            CustomerPriceGroup.Init();
+            CustomerPriceGroup.Validate(Code, Code);
+            CustomerPriceGroup.Validate(Description, Description_P);
+            if CurrencyCode <> '' then
+                CustomerPriceGroup.Validate("Currency Code", CurrencyCode);
+            CustomerPriceGroup.Validate("Price Includes VAT", PriceInclVAT_P);
+            CustomerPriceGroup.Validate("Allow Invoice Disc.", AllowInvoiceDisc_P);
+            CustomerPriceGroup.Validate("Allow Line Disc.", AllowLineDisc_P);
             if VATProdPostGrPrice_P <> '' then
-                CustomerPriceGroup_PT.Validate("VAT Bus. Posting Gr. (Price)", VATProdPostGrPrice_P);
-            CustomerPriceGroup_PT.Insert(true);
+                CustomerPriceGroup.Validate("VAT Bus. Posting Gr. (Price)", VATProdPostGrPrice_P);
+            CustomerPriceGroup.Insert(true);
         end;
     end;
 
+    /// <summary>
+    /// Create Sales Price
+    /// </summary>
+    /// <param name="SalesPrice"></param>
+    /// <param name="ItemNo"></param>
+    /// <param name="SalesType"></param>
+    /// <param name="SalesCode"></param>
+    /// <param name="StartingDate"></param>
+    /// <param name="CurrencyCode"></param>
+    /// <param name="VariantCode"></param>
+    /// <param name="UOMCode"></param>
+    /// <param name="MinQty"></param>
+    /// <param name="UnitPrice"></param>
     procedure CreateSalesPrice(var SalesPrice: Record "Sales Price"; ItemNo: Code[20]; SalesType: Option; SalesCode: Code[20]; StartingDate: Date; CurrencyCode: Code[10]; VariantCode: Code[10]; UOMCode: Code[10]; MinQty: Decimal; UnitPrice: Decimal)
-    var
-        LibrarySales_LC: Codeunit "Library - Sales";
     begin
-        // beterna SKe 05.08.2019
-        // Create Sales Price
-        LibrarySales_LC.CreateSalesPrice(SalesPrice, ItemNo, SalesType, SalesCode, StartingDate, CurrencyCode, VariantCode, UOMCode, MinQty, UnitPrice);
+        LibrarySales.CreateSalesPrice(SalesPrice, ItemNo, SalesType, SalesCode, StartingDate, CurrencyCode, VariantCode, UOMCode, MinQty, UnitPrice);
 
         // FN fields
         SalesPrice."Origin Price incl. VAT" := UnitPrice;
@@ -295,82 +340,85 @@ codeunit 92001 "Library - Inventory FN"
         SalesPrice.MODIFY(TRUE);
     end;
 
-
-    procedure DisableUnitCostRequired(var Location_PT: Record Location)
+    /// <summary>
+    /// Deactivate unit cost check for location
+    /// </summary>
+    /// <param name="Location"></param>
+    procedure DisableUnitCostRequired(var Location: Record Location)
     begin
-        // beterna SKe 17.06.2019
-        // Deactivate unit cost check for location
-        Location_PT."No Check Unit Cost necessary" := TRUE;
-        Location_PT.Modify();
+        Location."No Check Unit Cost necessary" := TRUE;
+        Location.Modify();
     end;
 
-
-    procedure CreateAdvTextMgtForItem(var Item_PT: Record Item; var AdvancedTextMgtHeader_PT: Record "Advanced Text Mgt. Header"; var AdvancedTextMgtLine_PT: Record "Advanced Text Mgt. Line")
+    /// <summary>
+    /// Create Advanced Text Mgt (Textbaustein)
+    /// </summary>
+    /// <param name="Item"></param>
+    /// <param name="AdvancedTextMgtHeader"></param>
+    /// <param name="AdvancedTextMgtLine"></param>
+    procedure CreateAdvTextMgtForItem(var Item: Record Item; var AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header"; var AdvancedTextMgtLine: Record "Advanced Text Mgt. Line")
     begin
-        // beterna SKe 12.09.2019
-        // Create Advanced Text Mgt (Textbaustein)
-        Item_PT."Automatic Ext. Texts" := TRUE;
-        Item_PT.Modify();
+        Item."Automatic Ext. Texts" := TRUE;
+        Item.Modify();
 
-        AdvancedTextMgtHeader_PT.Init();
-        AdvancedTextMgtHeader_PT."Entry No." := 0;
-        AdvancedTextMgtHeader_PT.Insert(true);
-        AdvancedTextMgtHeader_PT."Manually Text" := TRUE;
-        AdvancedTextMgtHeader_PT."Originally Table No." := DATABASE::Item;
-        AdvancedTextMgtHeader_PT."Source Table" := DATABASE::Item;
-        AdvancedTextMgtHeader_PT."Source Field 1" := Item_PT."No.";
-        AdvancedTextMgtHeader_PT."Text Category Code" := 'FNTEST';
-        AdvancedTextMgtHeader_PT.Validate("All Language Codes", TRUE);
-        AdvancedTextMgtHeader_PT."Sales Quote" := TRUE;
-        AdvancedTextMgtHeader_PT."Sales Invoice" := TRUE;
-        AdvancedTextMgtHeader_PT."Sales Order" := TRUE;
-        AdvancedTextMgtHeader_PT."Sales Credit Memo" := TRUE;
-        AdvancedTextMgtHeader_PT."Sales Blanket Order" := TRUE;
-        AdvancedTextMgtHeader_PT."Sales Return Order" := TRUE;
-        AdvancedTextMgtHeader_PT."Prepmt. Sales Invoice" := TRUE;
-        AdvancedTextMgtHeader_PT."Prepmt. Sales Credit Memo" := TRUE;
-        AdvancedTextMgtHeader_PT."Purchase Quote" := TRUE;
-        AdvancedTextMgtHeader_PT."Purchase Invoice" := TRUE;
-        AdvancedTextMgtHeader_PT."Purchase Order" := TRUE;
-        AdvancedTextMgtHeader_PT."Purchase Credit Memo" := TRUE;
-        AdvancedTextMgtHeader_PT."Purchase Blanket Order" := TRUE;
-        AdvancedTextMgtHeader_PT."Purchase Return Order" := TRUE;
-        AdvancedTextMgtHeader_PT."Prepmt. Purchase Invoice" := TRUE;
-        AdvancedTextMgtHeader_PT."Prepmt. Purchase Credit Memo" := TRUE;
-        AdvancedTextMgtHeader_PT.Modify();
+        AdvancedTextMgtHeader.Init();
+        AdvancedTextMgtHeader."Entry No." := 0;
+        AdvancedTextMgtHeader.Insert(true);
+        AdvancedTextMgtHeader."Manually Text" := TRUE;
+        AdvancedTextMgtHeader."Originally Table No." := DATABASE::Item;
+        AdvancedTextMgtHeader."Source Table" := DATABASE::Item;
+        AdvancedTextMgtHeader."Source Field 1" := Item."No.";
+        AdvancedTextMgtHeader."Text Category Code" := 'FNTEST';
+        AdvancedTextMgtHeader.Validate("All Language Codes", TRUE);
+        AdvancedTextMgtHeader."Sales Quote" := TRUE;
+        AdvancedTextMgtHeader."Sales Invoice" := TRUE;
+        AdvancedTextMgtHeader."Sales Order" := TRUE;
+        AdvancedTextMgtHeader."Sales Credit Memo" := TRUE;
+        AdvancedTextMgtHeader."Sales Blanket Order" := TRUE;
+        AdvancedTextMgtHeader."Sales Return Order" := TRUE;
+        AdvancedTextMgtHeader."Prepmt. Sales Invoice" := TRUE;
+        AdvancedTextMgtHeader."Prepmt. Sales Credit Memo" := TRUE;
+        AdvancedTextMgtHeader."Purchase Quote" := TRUE;
+        AdvancedTextMgtHeader."Purchase Invoice" := TRUE;
+        AdvancedTextMgtHeader."Purchase Order" := TRUE;
+        AdvancedTextMgtHeader."Purchase Credit Memo" := TRUE;
+        AdvancedTextMgtHeader."Purchase Blanket Order" := TRUE;
+        AdvancedTextMgtHeader."Purchase Return Order" := TRUE;
+        AdvancedTextMgtHeader."Prepmt. Purchase Invoice" := TRUE;
+        AdvancedTextMgtHeader."Prepmt. Purchase Credit Memo" := TRUE;
+        AdvancedTextMgtHeader.Modify();
 
-        AdvancedTextMgtLine_PT.Init();
-        AdvancedTextMgtLine_PT."Advanced Text Mgt. No." := AdvancedTextMgtHeader_PT."Entry No.";
-        AdvancedTextMgtLine_PT.Text := copystr(LibraryRandom_GC.RandText(MAXSTRLEN(AdvancedTextMgtLine_PT.Text)), 1, MaxStrLen(AdvancedTextMgtLine_PT.Text));
-        AdvancedTextMgtLine_PT.Insert(true);
+        AdvancedTextMgtLine.Init();
+        AdvancedTextMgtLine."Advanced Text Mgt. No." := AdvancedTextMgtHeader."Entry No.";
+        AdvancedTextMgtLine.Text := copystr(LibraryRandom.RandText(MAXSTRLEN(AdvancedTextMgtLine.Text)), 1, MaxStrLen(AdvancedTextMgtLine.Text));
+        AdvancedTextMgtLine.Insert(true);
     end;
 
-
-    procedure CreateEAN(ItemVariant_PT: Record "Item Variant"; EAN_PT: Record "EAN")
+    /// <summary>
+    /// Create internal "instore EAN" for item variant
+    /// https://de.wikipedia.org/wiki/European_Article_Number#Instore-Artikelnummern_(ehem._EAN-Codes)
+    /// </summary>
+    procedure CreateEAN(ItemVariant: Record "Item Variant"; EAN: Record "EAN")
     var
-        // EAN_LT: Record "EAN";
-        StrNumber_L: Text;
-        // Weight_L: Text[12];
-        // CheckSum_L: Text;
-        i_L: Integer;
-    // IntBuffer_L: Integer;
+        // EAN: Record "EAN";
+        StrNumber: Text;
+        // Weight: Text[12];
+        // CheckSum: Text;
+        i: Integer;
+    // IntBuffer: Integer;
     begin
-        // beterna SKe 12.09.2019
-        // Create internal "instore EAN" for item variant
-        // https://de.wikipedia.org/wiki/European_Article_Number#Instore-Artikelnummern_(ehem._EAN-Codes)
-
         //init random function with guid
-        LibraryRandom_GC.Init();
+        LibraryRandom.Init();
 
-        if ItemVariant_PT.Sequence < 10 then begin
-            StrNumber_L := '200' + COPYSTR(ItemVariant_PT."Item No.", 8, 3); // last 3 digits of item no.
-            StrNumber_L := StrNumber_L + COPYSTR(ItemVariant_PT.Code, 1, 1); // first digit of variant code
+        if ItemVariant.Sequence < 10 then begin
+            StrNumber := '200' + COPYSTR(ItemVariant."Item No.", 8, 3); // last 3 digits of item no.
+            StrNumber := StrNumber + COPYSTR(ItemVariant.Code, 1, 1); // first digit of variant code
         end else begin
-            StrNumber_L := '200' + COPYSTR(ItemVariant_PT."Item No.", 9, 2); // last 2 digits of item no.
-            StrNumber_L := StrNumber_L + COPYSTR(ItemVariant_PT.Code, 1, 2); // first 2 digit of variant code
+            StrNumber := '200' + COPYSTR(ItemVariant."Item No.", 9, 2); // last 2 digits of item no.
+            StrNumber := StrNumber + COPYSTR(ItemVariant.Code, 1, 2); // first 2 digit of variant code
         end;
-        FOR i_L := 0 TO 4 DO
-            StrNumber_L := StrNumber_L + FORMAT(LibraryRandom_GC.RandIntInRange(0, 9));
+        FOR i := 0 TO 4 DO
+            StrNumber := StrNumber + FORMAT(LibraryRandom.RandIntInRange(0, 9));
 
         // FakeEAN[1] := '0557993286992';
         // FakeEAN[2] := '5035838306616';
@@ -473,17 +521,22 @@ codeunit 92001 "Library - Inventory FN"
         // FakeEAN[99] := '1761277913019';
         // FakeEAN[100] := '5892948171370';
 
-        EAN_PT.Init();
-        EAN_PT.Validate(Code, StrNumber_L);
-        EAN_PT."Item No." := ItemVariant_PT."Item No.";
-        EAN_PT."Variant Code" := ItemVariant_PT.Code;
-        EAN_PT.Insert(true);
+        EAN.Init();
+        EAN.Validate(Code, StrNumber);
+        EAN."Item No." := ItemVariant."Item No.";
+        EAN."Variant Code" := ItemVariant.Code;
+        EAN.Insert(true);
     end;
 
+    /// <summary>
+    /// Create Unit Of Measure Code.
+    /// </summary>
+    /// <param name="UnitOfMeasure"></param>
+    /// <param name="UOMCode"></param>
+    /// <param name="Description"></param>
+    /// <param name="EDIUOMCode"></param>
     procedure CreateUnitOfMeasureCode(var UnitOfMeasure: Record "Unit of Measure"; UOMCode: Code[10]; Description: Text[50]; EDIUOMCode: Code[3])
     begin
-        // beterna SKe 18.12.2019
-        // Create Unit Of Measure Code
         if not UnitOfMeasure.Get(UOMCode) then begin
             UnitOfMeasure.Init();
             UnitOfMeasure.Code := UOMCode;
@@ -494,10 +547,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create VAT Product Posting Group
+    /// </summary>
     procedure CreateVATProdPostingGroup(var VATProdPostingGroup: Record "VAT Product Posting Group"; VATProdPostGrCode: Code[20]; Description: Text[50])
     begin
-        // beterna SKe 18.12.2019
-        // Create VAT Product Posting Group
         if not VATProdPostingGroup.Get(VATProdPostGrCode) then begin
             VATProdPostingGroup.Init();
             VATProdPostingGroup.Validate(Code, VATProdPostGrCode);
@@ -506,10 +560,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create Gen. Product Posting Group.
+    /// </summary>
     procedure CreateGenProdPostingGroup(var GenProdPostingGroup: Record "Gen. Product Posting Group"; GenProdPostGroupCode: Code[20]; Description: Text[50]; DefVATPrPostGrCode: Code[10]; AutoInsertDefault: Boolean)
     begin
-        // beterna SKe 18.12.2019
-        // Create Gen. Product Posting Group
         if not GenProdPostingGroup.Get(GenProdPostGroupCode) then begin
             GenProdPostingGroup.Init();
             GenProdPostingGroup.Validate(Code, GenProdPostGroupCode);
@@ -520,10 +575,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create VAT Business Posting Group
+    /// </summary>
     procedure CreateVATBusinessPostingGroup(var VATBusinessPostingGroup: Record "VAT Business Posting Group"; VATBusPostGrCode: Code[20]; Description: Text[50])
     begin
-        // beterna SKe 18.12.2019
-        // Create VAT Business Posting Group
         if not VATBusinessPostingGroup.Get(VATBusPostGrCode) then begin
             VATBusinessPostingGroup.Init();
             VATBusinessPostingGroup.Validate(Code, VATBusPostGrCode);
@@ -532,10 +588,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create Inventory Posting Group
+    /// </summary>
     procedure CreateInventoryPostingGroup(var InventoryPostingGroup: Record "Inventory Posting Group"; InvPostGroupCode: Code[20]; Description: Text[50])
     begin
-        // beterna SKe 18.12.2019
-        // Create Inventory Posting Group
         if not InventoryPostingGroup.Get(InvPostGroupCode) then begin
             InventoryPostingGroup.Init();
             InventoryPostingGroup.Validate(Code, InvPostGroupCode);
@@ -544,10 +601,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create Currency
+    /// </summary>
     procedure CreateCurrency(var Currency: Record Currency; CurrCode: Code[10]; Description: Text[30])
     begin
-        // beterna SKe 18.12.2019
-        // Create Currency
         if not Currency.Get(CurrCode) then begin
             Currency.Init();
             Currency.Validate(Code, CurrCode);
@@ -556,13 +614,13 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create No Series Code
+    /// </summary>
     procedure CreateNoSeriesCode(var NoSeries: Record "No. Series"; NoSeriesCode: Code[20]; Description: Text[50]; DefaultNos: Boolean; ManualNos: Boolean; StartingNo: Code[20]; EndingNo: Code[20])
     var
         NoSeriesLine: Record "No. Series Line";
-        LibraryUtility: Codeunit "Library - Utility";
     begin
-        // beterna SKe 18.12.2019
-        // Create No Series Code
         if not NoSeries.Get(NoSeriesCode) then begin
             NoSeries.Init();
             NoSeries.Validate(Code, NoSeriesCode);
@@ -574,10 +632,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create VAT Posting Setup
+    /// </summary>
     procedure CreateVATPostingSetup(var VATPostingSetup: Record "VAT Posting Setup"; VATBusPostGrCode: Code[20]; VATProdPostGrCode: Code[20]; VATPercent: Decimal; VATIdentifier: Code[20])
     begin
-        // beterna SKe 19.12.2019
-        // Create VAT Posting Setup
         if not VATPostingSetup.Get(VATBusPostGrCode, VATProdPostGrCode) then begin
             VATPostingSetup.Init();
             VATPostingSetup.Validate("VAT Bus. Posting Group", VATBusPostGrCode);
@@ -588,10 +647,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create VAT Product Posting Group
+    /// </summary>
     procedure CreateVATProductPostingGroup(var VATProductPostingGroup: Record "VAT Product Posting Group"; VATProdPostGroupCode: Code[20]; Description: Text[50])
     begin
-        // beterna SKe 19.12.2019 
-        // Create VAT Product Posting Group
         if not VATProductPostingGroup.Get(VATProdPostGroupCode) then begin
             VATProductPostingGroup.Init();
             VATProductPostingGroup.Validate(Code, VATProdPostGroupCode);
@@ -600,10 +660,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create Gen. Business Posting Group
+    /// </summary>
     procedure CreateGenBusPostingGroup(var GenBusinessPostingGroup: Record "Gen. Business Posting Group"; GenBusPostGrCode: Code[20]; Description: Text[50]; DefVATBusPostGrCode: Code[20])
     begin
-        // beterna SKe 19.12.2019
-        // Create Gen. Business Posting Group
         if not GenBusinessPostingGroup.Get(GenBusPostGrCode) then begin
             GenBusinessPostingGroup.Init();
             GenBusinessPostingGroup.Validate(Code, GenBusPostGrCode);
@@ -614,10 +675,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create Order Type
+    /// </summary>
     procedure CreateOrderType(var OrderType: Record "Order Type"; OrderTypeType: Option Purchase,Sale; OrdTypeCode: Code[10]; Description: Text[30]; CheckAvail: Boolean; CheckSeasCol: Boolean)
     begin
-        // beterna SKe 20.12.2019
-        // Create Order Type
         if not OrderType.Get(OrderTypeType, OrdTypeCode) then begin
             OrderType.Init();
             OrderType.Code := OrdTypeCode;
@@ -629,10 +691,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create Location
+    /// </summary>
     procedure CreateLocation(var Location: Record Location; LocCode: Code[10]; Desc: Text[50]; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
     begin
-        // beterna SKe 20.12.2019
-        // Create Location
         if not Location.Get(LocCode) then begin
             Location.Init();
             Location.Validate(Code, LocCode);
@@ -650,10 +713,14 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create Customer Posting Group
+    /// </summary>
+    /// <param name="CustomerPostingGroup"></param>
+    /// <param name="CustPostGrCode"></param>
+    /// <param name="Desc"></param>
     procedure CreateCustomerPostingGroup(var CustomerPostingGroup: Record "Customer Posting Group"; CustPostGrCode: Code[20]; Desc: Text[50])
     begin
-        // beterna SKe 20.12.2019
-        // Create Customer Posting Group
         if not CustomerPostingGroup.Get(CustPostGrCode) then begin
             CustomerPostingGroup.Init();
             CustomerPostingGroup.Validate(Code, CustPostGrCode);
@@ -675,10 +742,11 @@ codeunit 92001 "Library - Inventory FN"
         end;
     end;
 
+    /// <summary>
+    /// Create General Posting Setup
+    /// </summary>
     procedure CreateGeneralPostingSetup(var GeneralPostingSetup: Record "General Posting Setup"; GenBusPostingGroup: Code[20]; GenProdPostingGroup: Code[20])
     begin
-        // beterna SKe 17.02.2020
-        // Create General Posting Setup
         if not GeneralPostingSetup.Get(GenBusPostingGroup, GenProdPostingGroup) then begin
             GeneralPostingSetup.Init();
             GeneralPostingSetup.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);

@@ -1,23 +1,20 @@
 codeunit 92012 "Library - EDI FN"
 {
-    // beterna SKe 05.07.2019 - erstellt.
-
+    var
+        LibraryUtility: Codeunit "Library - Utility";
 
     trigger OnRun()
     begin
     end;
 
-    var
-        LibraryUtility_GC: Codeunit "Library - Utility";
-
-
-    procedure CreateEDIPartner(var EDIPartner_PT: Record "EDI Partner")
+    /// <summary>
+    /// EDI Partner anlegen
+    /// </summary>
+    procedure CreateEDIPartner(var EDIPartner: Record "EDI Partner")
     begin
-        // beterna SKe 05.07.2019
-        // EDI Partner anlegen
-        EDIPartner_PT.Init();
-        EDIPartner_PT.Code := LibraryUtility_GC.GenerateRandomCode(EDIPartner_PT.FIELDNO(Code), DATABASE::"EDI Partner");
-        EDIPartner_PT.Insert();
+        EDIPartner.Init();
+        EDIPartner.Code := LibraryUtility.GenerateRandomCode(EDIPartner.FIELDNO(Code), DATABASE::"EDI Partner");
+        EDIPartner.Insert();
     end;
 }
 

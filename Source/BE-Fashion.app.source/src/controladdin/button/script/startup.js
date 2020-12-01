@@ -1,3 +1,1 @@
-document.addEventListener("DOMContentLoaded", function() {
-    Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnReady", []);
-});
+Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnReady", []);

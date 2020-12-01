@@ -1,10 +1,6 @@
 /// <summary>
 /// [pmde]
-/// Modules: 
-/// </summary>
-/// <summary>
-/// 
-/// Modules: [pmde]
+/// Modules:
 /// </summary>
 codeunit 5407670 "MDE Pick Whse. Mgt."
 {

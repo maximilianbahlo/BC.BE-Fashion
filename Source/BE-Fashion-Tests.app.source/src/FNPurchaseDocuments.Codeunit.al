@@ -1,36 +1,34 @@
+// [FEATURE] [Purchase] [Invoice] [Return] [Credit Memo] [Archive] [EDI] [FN WHS] [AdvText]
 codeunit 92005 "FN Purchase Documents"
 {
-    // beterna SKe 04.06.2019 - erstellt.
-
     Subtype = Test;
     TestPermissions = NonRestrictive;
 
-    trigger OnRun()
-    begin
-        // [FEATURE] [Purchase] [Invoice] [Return] [Credit Memo] [Archive] [EDI] [FN WHS] [AdvText]
-    end;
-
     var
-        Assert_GC: Codeunit Assert;
-        LibraryPurchase_GC: Codeunit "Library - Purchase";
-        LibraryWarehouse_GC: Codeunit "Library - Warehouse";
-        LibraryUtility_GC: Codeunit "Library - Utility";
+        Assert: Codeunit Assert;
+        LibraryPurchase: Codeunit "Library - Purchase";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
-        LibraryPurchaseFN_GC: Codeunit "Library - Purchase FN";
-        LibraryEDIFN_GC: Codeunit "Library - EDI FN";
-        LibraryInventoryFN_GC: Codeunit "Library - Inventory FN";
-        LibraryCosting_GC: Codeunit "Library - Costing";
+        LibraryPurchaseFN: Codeunit "Library - Purchase FN";
+        LibraryEDIFN: Codeunit "Library - EDI FN";
+        LibraryInventoryFN: Codeunit "Library - Inventory FN";
+        LibraryCosting: Codeunit "Library - Costing";
         isInitialized: Boolean;
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
         AmountErr: Label '%1 must be %2 in %3.', Comment = '%1,%2,%3';
 
+    trigger OnRun()
+    begin
+    end;
+
     [Test]
     procedure PurchaseOrderCreation()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
     begin
         // beterna SKe 04.06.2019
         // [FEATURE] [Purchase]
@@ -40,23 +38,23 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [WHEN] Einkaufsbestellung anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [THEN] Einkaufsbestellung muss angelegt sein
-        PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        Assert_GC.RecordIsNotEmpty(PurchaseLine_LT);
+        PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        Assert.RecordIsNotEmpty(PurchaseLine);
     end;
 
     [Test]
     procedure PurchaseOrderCreationAndRelease()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
     begin
         // beterna SKe 04.06.2019
         // [FEATURE] [Purchase]
@@ -66,31 +64,31 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Einkaufsbestellung errichten
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Einkaufsbestellung freigegeben
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [THEN] Einkaufsbestellung muss auf Kopf und Zeilen Status "freigegeben" haben
-        PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type", PurchaseHeader_LT."No.");
-        PurchaseHeader_LT.TESTFIELD(Status, PurchaseHeader_LT.Status::Released);
+        PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
+        PurchaseHeader.TESTFIELD(Status, PurchaseHeader.Status::Released);
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         REPEAT
-            PurchaseLine_LT.TESTFIELD(Status, PurchaseLine_LT.Status::Released);
-        UNTIL PurchaseLine_LT.Next() = 0;
+            PurchaseLine.TESTFIELD(Status, PurchaseLine.Status::Released);
+        UNTIL PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure PurchaseOrderReleaseAndReopen()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
     begin
         // beterna SKe 05.07.2019
         // [FEATURE] [Purchase]
@@ -100,42 +98,42 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Einkaufsbestellung anlegen und freigeben
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
-        PurchaseHeader_LT.TESTFIELD(Status, PurchaseHeader_LT.Status::Released);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        PurchaseHeader.TESTFIELD(Status, PurchaseHeader.Status::Released);
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         REPEAT
-            PurchaseLine_LT.TESTFIELD(Status, PurchaseLine_LT.Status::Released);
-        UNTIL PurchaseLine_LT.Next() = 0;
+            PurchaseLine.TESTFIELD(Status, PurchaseLine.Status::Released);
+        UNTIL PurchaseLine.Next() = 0;
 
         // [WHEN] Einkaufsbestellung zurücksetzen
-        LibraryPurchase_GC.ReopenPurchaseDocument(PurchaseHeader_LT);
+        LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
 
         // [THEN] Status der Einkaufsbestellung muss auf Kopf un Zeilen "Offen" sein
-        PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type", PurchaseHeader_LT."No.");
-        PurchaseHeader_LT.TESTFIELD(Status, PurchaseHeader_LT.Status::Open);
+        PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
+        PurchaseHeader.TESTFIELD(Status, PurchaseHeader.Status::Open);
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         REPEAT
-            PurchaseLine_LT.TESTFIELD(Status, PurchaseLine_LT.Status::Open);
-        UNTIL PurchaseLine_LT.Next() = 0;
+            PurchaseLine.TESTFIELD(Status, PurchaseLine.Status::Open);
+        UNTIL PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure PurchaseOrderDeletion()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeaderArchive_LT: Record "Purchase Header Archive";
-        Location_LT: Record Location;
-        PurchasesPayablesSetup_LT: Record "Purchases & Payables Setup";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeaderArchive: Record "Purchase Header Archive";
+        Location: Record Location;
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
     begin
         // beterna SKe 04.09.2019
         // [FEATURE] [Purchase]
@@ -145,37 +143,37 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Set AutoArchive for Sales Orders on deletion.
-        PurchasesPayablesSetup_LT.Get();
-        PurchasesPayablesSetup_LT."Archive Orders" := TRUE;
-        PurchasesPayablesSetup_LT.Modify();
+        PurchasesPayablesSetup.Get();
+        PurchasesPayablesSetup."Archive Orders" := TRUE;
+        PurchasesPayablesSetup.Modify();
 
         // [GIVEN] Einkaufsbestellung anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Delete Purchase Order.
-        PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type", PurchaseHeader_LT."No.");
-        PurchaseHeader_LT.DELETE(TRUE);
+        PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
+        PurchaseHeader.DELETE(TRUE);
 
         // [THEN] Verify Purchase Order Archive is "Deleted manually".
-        PurchaseHeaderArchive_LT.Reset();
-        PurchaseHeaderArchive_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseHeaderArchive_LT.SetRange("No.", PurchaseHeader_LT."No.");
-        PurchaseHeaderArchive_LT.SetRange("Doc. No. Occurrence", PurchaseHeader_LT."Doc. No. Occurrence");
-        PurchaseHeaderArchive_LT.SetRange("Version No.", 1);
-        PurchaseHeaderArchive_LT.FindFirst();
-        PurchaseHeaderArchive_LT.TESTFIELD("Deleted manually", TRUE);
+        PurchaseHeaderArchive.Reset();
+        PurchaseHeaderArchive.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseHeaderArchive.SetRange("No.", PurchaseHeader."No.");
+        PurchaseHeaderArchive.SetRange("Doc. No. Occurrence", PurchaseHeader."Doc. No. Occurrence");
+        PurchaseHeaderArchive.SetRange("Version No.", 1);
+        PurchaseHeaderArchive.FindFirst();
+        PurchaseHeaderArchive.TESTFIELD("Deleted manually", TRUE);
     end;
 
     [Test]
     procedure PurchaseOrderAsReceive_FN()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchaseLineCount_L: Integer;
-        PostedDocumentNo_L: Code[20];
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchaseLineCount: Integer;
+        PostedDocumentNo: Code[20];
     begin
         // beterna SKe 04.06.2019
         // [FEATURE] [Purchase]
@@ -185,32 +183,31 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Einkaufsbestellung anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLineCount_L := PurchaseLine_LT.Count;
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLineCount := PurchaseLine.Count;
 
         // [WHEN] Einkaufsbestellung buchen (liefern)
-        PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT, TRUE, FALSE);
+        PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
 
         // [THEN] Abzahl Bestellzeilen entspricht Anzahl Lieferzeilen
-        PurchRcptLine_LT.Reset();
-        PurchRcptLine_LT.SetRange("Document No.", PostedDocumentNo_L);
-        Assert_GC.AreEqual(
-          PurchaseLineCount_L, PurchRcptLine_LT.COUNT, STRSUBSTNO(FieldErr, PurchaseLine_LT.TABLECAPTION, PurchRcptLine_LT.TABLECAPTION));
+        PurchRcptLine.Reset();
+        PurchRcptLine.SetRange("Document No.", PostedDocumentNo);
+        Assert.AreEqual(
+          PurchaseLineCount, PurchRcptLine.COUNT, STRSUBSTNO(FieldErr, PurchaseLine.TABLECAPTION, PurchRcptLine.TABLECAPTION));
     end;
 
     [Test]
     procedure PurchaseOrderAsInvoice_FN()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
-        PurchInvHeader_LT: Record "Purch. Inv. Header";
-        PurchaseLineCount_L: Integer;
-        PostedDocumentNo_L: Code[20];
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
+        PurchInvHeader: Record "Purch. Inv. Header";
+        PostedDocumentNo: Code[20];
     begin
         // beterna SKe 04.06.2019
         // [FEATURE] [Purchase]
@@ -220,37 +217,37 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Einkaufsbestellung anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLineCount_L := PurchaseLine_LT.Count;
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+
 
         // [WHEN] Einkaufsbestellung buchen (liefern & fakturieren)
-        PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT, TRUE, TRUE);
+        PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, TRUE);
 
         // [THEN] Prüfe GL Entry, Vendor Ledger Entry, Value Entry and VAT Entry.
-        PurchInvHeader_LT.Get(PostedDocumentNo_L);
-        PurchInvHeader_LT.CALCFIELDS(Amount, "Amount Including VAT");
-        VerifyGLEntry(PostedDocumentNo_L, PurchInvHeader_LT."Amount Including VAT");
-        VerifyVendorLedgerEntry(PostedDocumentNo_L, PurchInvHeader_LT."Amount Including VAT");
-        VerifyVATEntry(PostedDocumentNo_L, PurchInvHeader_LT."Amount Including VAT");
-        VerifyValueEntry(PostedDocumentNo_L, PurchInvHeader_LT.Amount);
+        PurchInvHeader.Get(PostedDocumentNo);
+        PurchInvHeader.CALCFIELDS(Amount, "Amount Including VAT");
+        VerifyGLEntry(PostedDocumentNo, PurchInvHeader."Amount Including VAT");
+        VerifyVendorLedgerEntry(PostedDocumentNo, PurchInvHeader."Amount Including VAT");
+        VerifyVATEntry(PostedDocumentNo, PurchInvHeader."Amount Including VAT");
+        VerifyValueEntry(PostedDocumentNo, PurchInvHeader.Amount);
     end;
 
     [Test]
     procedure PurchaseOrderForWhseLocation_FN()
     var
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        Location_LT: Record Location;
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        WarehouseEmployee_LT: Record "Warehouse Employee";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedDocumentNo_L: Code[20];
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        Location: Record Location;
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        WarehouseEmployee: Record "Warehouse Employee";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        PostedDocumentNo: Code[20];
     begin
         // beterna SKe 06.06.2019
         // [FEATURE] [Purchase]
@@ -260,112 +257,112 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Einkaufsbestellung mit Wareneingang anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, TRUE, FALSE); // Require Receive
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, FALSE);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), FALSE);
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, TRUE, FALSE); // Require Receive
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
+        PostedDocumentNo := NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), FALSE);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
         // [WHEN] Wareneingang buchen
-        ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.", 0, FALSE);
+        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, FALSE);
 
         // Verify Quantity Posted Receipt Document.
         // [THEN] EK-Lieferung muss existieren
-        PurchRcptLine_LT.Reset();
-        PurchRcptLine_LT.SetRange("Document No.", PostedDocumentNo_L);
-        PurchRcptLine_LT.FindFirst();
+        PurchRcptLine.Reset();
+        PurchRcptLine.SetRange("Document No.", PostedDocumentNo);
+        PurchRcptLine.FindFirst();
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         REPEAT
             // [THEN] Prüfe EK-Lieferungszeilen (Artikel, Mengen etc.)
-            PurchRcptLine_LT.Reset();
-            PurchRcptLine_LT.SetRange("Order No.", PurchaseLine_LT."Document No.");
-            PurchRcptLine_LT.SetRange("Order Line No.", PurchaseLine_LT."Line No.");
-            PurchRcptLine_LT.FindFirst();
-            Assert_GC.AreEqual(
-            PurchaseLine_LT."Quantity Received", PurchRcptLine_LT.Quantity, STRSUBSTNO(FieldErr, PurchaseLine_LT.TABLECAPTION,
-              PurchRcptLine_LT.TABLECAPTION));
-            PurchRcptLine_LT.TESTFIELD("No.", PurchaseLine_LT."No.");
-            PurchRcptLine_LT.TESTFIELD("Variant Code", PurchaseLine_LT."Variant Code");
-            PurchRcptLine_LT.TESTFIELD("Item Category Code", PurchaseLine_LT."Item Category Code");
-            PurchRcptLine_LT.TESTFIELD("Size Run", PurchaseLine_LT."Size Run");
-            PurchRcptLine_LT.TESTFIELD(Size, PurchaseLine_LT.Size);
-            PurchRcptLine_LT.TESTFIELD("Statistic Colour Code", PurchaseLine_LT."Statistic Colour Code");
-            PurchRcptLine_LT.TESTFIELD(Colour, PurchaseLine_LT.Colour);
-            PurchRcptLine_LT.TESTFIELD(Season, PurchaseLine_LT.Season);
-            PurchRcptLine_LT.TESTFIELD("Order Season", PurchaseLine_LT."Order Season");
-            PurchRcptLine_LT.TESTFIELD(Brand, PurchaseLine_LT.Brand);
-            PurchRcptLine_LT.TESTFIELD("Order Type (variable)", PurchaseLine_LT."Order Type (variable)");
-            PurchRcptLine_LT.TESTFIELD(Division, PurchaseLine_LT.Division);
-            PurchRcptLine_LT.TESTFIELD("Main Waregroup", PurchaseLine_LT."Main Waregroup");
-            PurchRcptLine_LT.TESTFIELD("Agent No.", PurchaseLine_LT."Agent No.");
-            PurchRcptLine_LT.TESTFIELD("Purchaser Code", PurchaseLine_LT."Purchaser Code");
+            PurchRcptLine.Reset();
+            PurchRcptLine.SetRange("Order No.", PurchaseLine."Document No.");
+            PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
+            PurchRcptLine.FindFirst();
+            Assert.AreEqual(
+            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, STRSUBSTNO(FieldErr, PurchaseLine.TABLECAPTION,
+              PurchRcptLine.TABLECAPTION));
+            PurchRcptLine.TESTFIELD("No.", PurchaseLine."No.");
+            PurchRcptLine.TESTFIELD("Variant Code", PurchaseLine."Variant Code");
+            PurchRcptLine.TESTFIELD("Item Category Code", PurchaseLine."Item Category Code");
+            PurchRcptLine.TESTFIELD("Size Run", PurchaseLine."Size Run");
+            PurchRcptLine.TESTFIELD(Size, PurchaseLine.Size);
+            PurchRcptLine.TESTFIELD("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
+            PurchRcptLine.TESTFIELD(Colour, PurchaseLine.Colour);
+            PurchRcptLine.TESTFIELD(Season, PurchaseLine.Season);
+            PurchRcptLine.TESTFIELD("Order Season", PurchaseLine."Order Season");
+            PurchRcptLine.TESTFIELD(Brand, PurchaseLine.Brand);
+            PurchRcptLine.TESTFIELD("Order Type (variable)", PurchaseLine."Order Type (variable)");
+            PurchRcptLine.TESTFIELD(Division, PurchaseLine.Division);
+            PurchRcptLine.TESTFIELD("Main Waregroup", PurchaseLine."Main Waregroup");
+            PurchRcptLine.TESTFIELD("Agent No.", PurchaseLine."Agent No.");
+            PurchRcptLine.TESTFIELD("Purchaser Code", PurchaseLine."Purchaser Code");
 
             // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
-            PostedWhseReceiptLine_LT.Reset();
-            PostedWhseReceiptLine_LT.SetRange("Source Type", DATABASE::"Purchase Line");
-            PostedWhseReceiptLine_LT.SetRange("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Purchase Order");
-            PostedWhseReceiptLine_LT.SetRange("Source No.", PurchaseLine_LT."Document No.");
-            PostedWhseReceiptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
-            PostedWhseReceiptLine_LT.FindFirst();
-            Assert_GC.AreEqual(
-            PurchaseLine_LT."Quantity Received", PostedWhseReceiptLine_LT.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine_LT.TABLECAPTION,
-              PostedWhseReceiptLine_LT.TABLECAPTION));
-            PostedWhseReceiptLine_LT.TESTFIELD("Item No.", PurchaseLine_LT."No.");
-            PostedWhseReceiptLine_LT.TESTFIELD("Item No. 2", PurchaseLine_LT."No. 2");
-            PostedWhseReceiptLine_LT.TESTFIELD("Variant Code", PurchaseLine_LT."Variant Code");
-            PostedWhseReceiptLine_LT.TESTFIELD("Size Run", PurchaseLine_LT."Size Run");
-            PostedWhseReceiptLine_LT.TESTFIELD(Size, PurchaseLine_LT.Size);
-            PostedWhseReceiptLine_LT.TESTFIELD("Statistic Colour Code", PurchaseLine_LT."Statistic Colour Code");
-            PostedWhseReceiptLine_LT.TESTFIELD(Colour, PurchaseLine_LT.Colour);
+            PostedWhseReceiptLine.Reset();
+            PostedWhseReceiptLine.SetRange("Source Type", DATABASE::"Purchase Line");
+            PostedWhseReceiptLine.SetRange("Source Document", PostedWhseReceiptLine."Source Document"::"Purchase Order");
+            PostedWhseReceiptLine.SetRange("Source No.", PurchaseLine."Document No.");
+            PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
+            PostedWhseReceiptLine.FindFirst();
+            Assert.AreEqual(
+            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine.TABLECAPTION,
+              PostedWhseReceiptLine.TABLECAPTION));
+            PostedWhseReceiptLine.TESTFIELD("Item No.", PurchaseLine."No.");
+            PostedWhseReceiptLine.TESTFIELD("Item No. 2", PurchaseLine."No. 2");
+            PostedWhseReceiptLine.TESTFIELD("Variant Code", PurchaseLine."Variant Code");
+            PostedWhseReceiptLine.TESTFIELD("Size Run", PurchaseLine."Size Run");
+            PostedWhseReceiptLine.TESTFIELD(Size, PurchaseLine.Size);
+            PostedWhseReceiptLine.TESTFIELD("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
+            PostedWhseReceiptLine.TESTFIELD(Colour, PurchaseLine.Colour);
 
-            PurchRcptLine_LT.TESTFIELD("Posted Whs. Receipt No.", PostedWhseReceiptLine_LT."No.");
-            PurchRcptLine_LT.TESTFIELD("Posted Whs. Receipt Line No.", PostedWhseReceiptLine_LT."Line No.");
+            PurchRcptLine.TESTFIELD("Posted Whs. Receipt No.", PostedWhseReceiptLine."No.");
+            PurchRcptLine.TESTFIELD("Posted Whs. Receipt Line No.", PostedWhseReceiptLine."Line No.");
 
             // [THEN] Prüfe Artikelposten (Artikel, Mengen etc.)
-            ItemLedgerEntry_LT.Reset();
-            ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Purchase);
-            ItemLedgerEntry_LT.SetRange("Location Code", PurchRcptLine_LT."Location Code");
-            ItemLedgerEntry_LT.SetRange("Document No.", PostedDocumentNo_L);
-            ItemLedgerEntry_LT.SetRange("Item No.", PurchRcptLine_LT."No.");
-            ItemLedgerEntry_LT.SetRange("Variant Code", PurchRcptLine_LT."Variant Code");
-            ItemLedgerEntry_LT.SetRange(Quantity, PurchRcptLine_LT.Quantity);
-            ItemLedgerEntry_LT.FindFirst();
-            ItemLedgerEntry_LT.TESTFIELD("Item No.", PurchRcptLine_LT."No.");
-            ItemLedgerEntry_LT.TESTFIELD("Variant Code", PurchRcptLine_LT."Variant Code");
-            ItemLedgerEntry_LT.TESTFIELD("Item Category Code", PurchRcptLine_LT."Item Category Code");
-            ItemLedgerEntry_LT.TESTFIELD("Size Run", PurchRcptLine_LT."Size Run");
-            ItemLedgerEntry_LT.TESTFIELD(Size, PurchRcptLine_LT.Size);
-            ItemLedgerEntry_LT.TESTFIELD("Statistic Colour Code", PurchRcptLine_LT."Statistic Colour Code");
-            ItemLedgerEntry_LT.TESTFIELD(Colour, PurchRcptLine_LT.Colour);
-            ItemLedgerEntry_LT.TESTFIELD(Season, PurchRcptLine_LT.Season);
-            ItemLedgerEntry_LT.TESTFIELD("Order Season", PurchRcptLine_LT."Order Season");
-            ItemLedgerEntry_LT.TESTFIELD(Brand, PurchRcptLine_LT.Brand);
-            ItemLedgerEntry_LT.TESTFIELD("Order Type (variable)", PurchRcptLine_LT."Order Type (variable)");
-            ItemLedgerEntry_LT.TESTFIELD(Division, PurchRcptLine_LT.Division);
-            ItemLedgerEntry_LT.TESTFIELD("Main Waregroup", PurchRcptLine_LT."Main Waregroup");
-            ItemLedgerEntry_LT.TESTFIELD("Agent No.", PurchRcptLine_LT."Agent No.");
-        UNTIL PurchaseLine_LT.Next() = 0;
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
+            ItemLedgerEntry.SetRange("Location Code", PurchRcptLine."Location Code");
+            ItemLedgerEntry.SetRange("Document No.", PostedDocumentNo);
+            ItemLedgerEntry.SetRange("Item No.", PurchRcptLine."No.");
+            ItemLedgerEntry.SetRange("Variant Code", PurchRcptLine."Variant Code");
+            ItemLedgerEntry.SetRange(Quantity, PurchRcptLine.Quantity);
+            ItemLedgerEntry.FindFirst();
+            ItemLedgerEntry.TESTFIELD("Item No.", PurchRcptLine."No.");
+            ItemLedgerEntry.TESTFIELD("Variant Code", PurchRcptLine."Variant Code");
+            ItemLedgerEntry.TESTFIELD("Item Category Code", PurchRcptLine."Item Category Code");
+            ItemLedgerEntry.TESTFIELD("Size Run", PurchRcptLine."Size Run");
+            ItemLedgerEntry.TESTFIELD(Size, PurchRcptLine.Size);
+            ItemLedgerEntry.TESTFIELD("Statistic Colour Code", PurchRcptLine."Statistic Colour Code");
+            ItemLedgerEntry.TESTFIELD(Colour, PurchRcptLine.Colour);
+            ItemLedgerEntry.TESTFIELD(Season, PurchRcptLine.Season);
+            ItemLedgerEntry.TESTFIELD("Order Season", PurchRcptLine."Order Season");
+            ItemLedgerEntry.TESTFIELD(Brand, PurchRcptLine.Brand);
+            ItemLedgerEntry.TESTFIELD("Order Type (variable)", PurchRcptLine."Order Type (variable)");
+            ItemLedgerEntry.TESTFIELD(Division, PurchRcptLine.Division);
+            ItemLedgerEntry.TESTFIELD("Main Waregroup", PurchRcptLine."Main Waregroup");
+            ItemLedgerEntry.TESTFIELD("Agent No.", PurchRcptLine."Agent No.");
+        UNTIL PurchaseLine.Next() = 0;
     end;
 
     [Test]
     [HandlerFunctions('PurchInvoicesPageHandler')]
     procedure PurchaseOrderForWhseLocationAndCreatePurchaseInvoice_FN()
     var
-        Location_LT: Record Location;
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeader2_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        WarehouseEmployee_LT: Record "Warehouse Employee";
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedDocumentNo_L: Code[20];
+        Location: Record Location;
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeader2: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        WarehouseEmployee: Record "Warehouse Employee";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        PostedDocumentNo: Code[20];
     begin
         // beterna SKe 06.06.2019
         // [FEATURE] [Purchase]
@@ -375,82 +372,82 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Einkaufsbestellung mit Wareneingang anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, TRUE, FALSE); // Require Receive
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, FALSE);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), FALSE);
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, TRUE, FALSE); // Require Receive
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
+        PostedDocumentNo := NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), FALSE);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
-        WarehouseReceiptHeader_LT.Reset();
-        WarehouseReceiptHeader_LT.FindLast();
-        WarehouseReceiptHeader_LT.Validate("Vendor Invoice No.", LibraryUtility_GC.GenerateRandomCode(WarehouseReceiptHeader_LT.FIELDNO("Vendor Invoice No."), DATABASE::"Warehouse Receipt Header"));
-        WarehouseReceiptHeader_LT.Modify();
+        WarehouseReceiptHeader.Reset();
+        WarehouseReceiptHeader.FindLast();
+        WarehouseReceiptHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FIELDNO("Vendor Invoice No."), DATABASE::"Warehouse Receipt Header"));
+        WarehouseReceiptHeader.Modify();
 
         // [WHEN] Wareneingang buchen
-        ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.", 0, TRUE);
+        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, TRUE);
 
         // [THEN] EK-Lieferung muss existieren
-        PurchRcptLine_LT.Reset();
-        PurchRcptLine_LT.SetRange("Document No.", PostedDocumentNo_L);
-        PurchRcptLine_LT.FindFirst();
+        PurchRcptLine.Reset();
+        PurchRcptLine.SetRange("Document No.", PostedDocumentNo);
+        PurchRcptLine.FindFirst();
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         REPEAT
             // [THEN] Prüfe EK-Lieferungszeilen (Artikel, Mengen etc.)
-            PurchRcptLine_LT.Reset();
-            PurchRcptLine_LT.SetRange("Order No.", PurchaseLine_LT."Document No.");
-            PurchRcptLine_LT.SetRange("Order Line No.", PurchaseLine_LT."Line No.");
-            PurchRcptLine_LT.FindFirst();
-            Assert_GC.AreEqual(
-            PurchaseLine_LT."Quantity Received", PurchRcptLine_LT.Quantity, STRSUBSTNO(FieldErr, PurchaseLine_LT.TABLECAPTION,
-              PurchRcptLine_LT.TABLECAPTION));
+            PurchRcptLine.Reset();
+            PurchRcptLine.SetRange("Order No.", PurchaseLine."Document No.");
+            PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
+            PurchRcptLine.FindFirst();
+            Assert.AreEqual(
+            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, STRSUBSTNO(FieldErr, PurchaseLine.TABLECAPTION,
+              PurchRcptLine.TABLECAPTION));
 
             // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
-            PostedWhseReceiptLine_LT.Reset();
-            PostedWhseReceiptLine_LT.SetRange("Source Type", DATABASE::"Purchase Line");
-            PostedWhseReceiptLine_LT.SetRange("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Purchase Order");
-            PostedWhseReceiptLine_LT.SetRange("Source No.", PurchaseLine_LT."Document No.");
-            PostedWhseReceiptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
-            PostedWhseReceiptLine_LT.FindFirst();
-            Assert_GC.AreEqual(
-            PurchaseLine_LT."Quantity Received", PostedWhseReceiptLine_LT.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine_LT.TABLECAPTION,
-              PostedWhseReceiptLine_LT.TABLECAPTION));
+            PostedWhseReceiptLine.Reset();
+            PostedWhseReceiptLine.SetRange("Source Type", DATABASE::"Purchase Line");
+            PostedWhseReceiptLine.SetRange("Source Document", PostedWhseReceiptLine."Source Document"::"Purchase Order");
+            PostedWhseReceiptLine.SetRange("Source No.", PurchaseLine."Document No.");
+            PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
+            PostedWhseReceiptLine.FindFirst();
+            Assert.AreEqual(
+            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine.TABLECAPTION,
+              PostedWhseReceiptLine.TABLECAPTION));
 
             // [THEN] Prüfe ob Einkaufsrechnung erstellt ist
-            PurchaseHeader2_LT.Reset();
-            PurchaseHeader2_LT.SetRange("Document Type", PurchaseHeader2_LT."Document Type"::Invoice);
-            PurchaseHeader2_LT.SetRange("Whse. Receipt No.", PostedWhseReceiptLine_LT."Whse. Receipt No.");
-            PurchaseHeader2_LT.FindSet();
+            PurchaseHeader2.Reset();
+            PurchaseHeader2.SetRange("Document Type", PurchaseHeader2."Document Type"::Invoice);
+            PurchaseHeader2.SetRange("Whse. Receipt No.", PostedWhseReceiptLine."Whse. Receipt No.");
+            PurchaseHeader2.FindSet();
             REPEAT
             // Pro Bestellung eine Rechnung für ggf. weitere Testfunktionen
-            UNTIL PurchaseHeader2_LT.Next() = 0;
+            UNTIL PurchaseHeader2.Next() = 0;
 
-        UNTIL PurchaseLine_LT.Next() = 0;
+        UNTIL PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure PurchaseOrderWarehouseReceiveWithFNWhsePosting_FN()
     var
-        BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
-        Bin_LT: Record Bin;
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        Location_LT: Record Location;
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        WarehouseEmployee_LT: Record "Warehouse Employee";
-        WarehouseEntry_LT: Record "Warehouse Entry";
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedDocumentNo_L: Code[20];
-        ILECountBeforePosting_L: Integer;
-        WhseEntryCountBeforePosting_L: Integer;
+        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        Bin: Record Bin;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        Location: Record Location;
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        WarehouseEmployee: Record "Warehouse Employee";
+        WarehouseEntry: Record "Warehouse Entry";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        PostedDocumentNo: Code[20];
+        ILECountBeforePosting: Integer;
+        WhseEntryCountBeforePosting: Integer;
     begin
         // beterna SKe 14.06.2019
         // [FEATURE] [Purchase] [FN WHS]
@@ -460,181 +457,180 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // Disable FN posting
-        BEWarehouseSetup_LT.Get();
-        BEWarehouseSetup_LT."Fashion Whse. Entry Posting" := true;
-        BEWarehouseSetup_LT.Modify();
+        BEWarehouseSetup.Get();
+        BEWarehouseSetup."Fashion Whse. Entry Posting" := true;
+        BEWarehouseSetup.Modify();
 
         // [GIVEN] Einkaufsbestellung und Lagerort mit Lagerplätzen anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, TRUE, FALSE, FALSE, TRUE, FALSE); // Require Receive
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, TRUE, FALSE); // Require Receive
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         // Create Bin for each Purchase Line
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        LibraryWarehouse_GC.CreateNumberOfBins(Location_LT.Code, '', '', PurchaseLine_LT.COUNT + 1, FALSE); // min 2 bins
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        LibraryWarehouse.CreateNumberOfBins(Location.Code, '', '', PurchaseLine.COUNT + 1, FALSE); // min 2 bins
 
         // [GIVEN] Wareneingang erstellen
-        LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, FALSE);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), FALSE);
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
+        PostedDocumentNo := NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), FALSE);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
-        WarehouseReceiptHeader_LT.Reset();
-        WarehouseReceiptHeader_LT.FindLast();
-        WarehouseReceiptHeader_LT.Validate("Vendor Invoice No.", LibraryUtility_GC.GenerateRandomCode(WarehouseReceiptHeader_LT.FIELDNO("Vendor Invoice No."), DATABASE::"Warehouse Receipt Header"));
-        WarehouseReceiptHeader_LT.Modify();
+        WarehouseReceiptHeader.Reset();
+        WarehouseReceiptHeader.FindLast();
+        WarehouseReceiptHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FIELDNO("Vendor Invoice No."), DATABASE::"Warehouse Receipt Header"));
+        WarehouseReceiptHeader.Modify();
 
         // [GIVEN] Lagerplätze auf WE-Zeilen zuweisen
-        Bin_LT.Reset();
-        Bin_LT.SetRange("Location Code", Location_LT.Code);
-        Bin_LT.FindSet();
-        WarehouseReceiptLine_LT.Reset();
-        WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_LT."No.");
-        WarehouseReceiptLine_LT.FindSet();
+        Bin.Reset();
+        Bin.SetRange("Location Code", Location.Code);
+        Bin.FindSet();
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+        WarehouseReceiptLine.FindSet();
         REPEAT
-            WarehouseReceiptLine_LT.Validate("Bin Code", Bin_LT.Code);
-            WarehouseReceiptLine_LT.Modify();
-            Bin_LT.Next();
-        UNTIL WarehouseReceiptLine_LT.Next() = 0;
+            WarehouseReceiptLine.Validate("Bin Code", Bin.Code);
+            WarehouseReceiptLine.Modify();
+            Bin.Next();
+        UNTIL WarehouseReceiptLine.Next() = 0;
 
-        WarehouseEntry_LT.Reset();
-        WhseEntryCountBeforePosting_L := WarehouseEntry_LT.Count;
+        WarehouseEntry.Reset();
+        WhseEntryCountBeforePosting := WarehouseEntry.Count;
 
-        ItemLedgerEntry_LT.Reset();
-        ILECountBeforePosting_L := ItemLedgerEntry_LT.Count;
+        ItemLedgerEntry.Reset();
+        ILECountBeforePosting := ItemLedgerEntry.Count;
 
         // [WHEN] Wareneingang buchen
-        ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.", 0, FALSE);
+        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, FALSE);
 
         // [THEN] EK-Lieferung muss existieren
-        PurchRcptLine_LT.Reset();
-        PurchRcptLine_LT.SetRange("Document No.", PostedDocumentNo_L);
-        PurchRcptLine_LT.FindFirst();
+        PurchRcptLine.Reset();
+        PurchRcptLine.SetRange("Document No.", PostedDocumentNo);
+        PurchRcptLine.FindFirst();
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         REPEAT
             // [THEN] Prüfe EK-Lieferungszeilen (Artikel, Mengen etc.)
-            PurchRcptLine_LT.Reset();
-            PurchRcptLine_LT.SetRange("Order No.", PurchaseLine_LT."Document No.");
-            PurchRcptLine_LT.SetRange("Order Line No.", PurchaseLine_LT."Line No.");
-            PurchRcptLine_LT.FindFirst();
-            Assert_GC.AreEqual(
-            PurchaseLine_LT."Quantity Received", PurchRcptLine_LT.Quantity, STRSUBSTNO(FieldErr, PurchaseLine_LT.TABLECAPTION,
-              PurchRcptLine_LT.TABLECAPTION));
-            PurchRcptLine_LT.TESTFIELD("No.", PurchaseLine_LT."No.");
-            PurchRcptLine_LT.TESTFIELD("Variant Code", PurchaseLine_LT."Variant Code");
-            PurchRcptLine_LT.TESTFIELD("Item Category Code", PurchaseLine_LT."Item Category Code");
-            PurchRcptLine_LT.TESTFIELD("Size Run", PurchaseLine_LT."Size Run");
-            PurchRcptLine_LT.TESTFIELD(Size, PurchaseLine_LT.Size);
-            PurchRcptLine_LT.TESTFIELD("Statistic Colour Code", PurchaseLine_LT."Statistic Colour Code");
-            PurchRcptLine_LT.TESTFIELD(Colour, PurchaseLine_LT.Colour);
-            PurchRcptLine_LT.TESTFIELD(Season, PurchaseLine_LT.Season);
-            PurchRcptLine_LT.TESTFIELD("Order Season", PurchaseLine_LT."Order Season");
-            PurchRcptLine_LT.TESTFIELD(Brand, PurchaseLine_LT.Brand);
-            PurchRcptLine_LT.TESTFIELD("Order Type (variable)", PurchaseLine_LT."Order Type (variable)");
-            PurchRcptLine_LT.TESTFIELD(Division, PurchaseLine_LT.Division);
-            PurchRcptLine_LT.TESTFIELD("Main Waregroup", PurchaseLine_LT."Main Waregroup");
-            PurchRcptLine_LT.TESTFIELD("Agent No.", PurchaseLine_LT."Agent No.");
-            PurchRcptLine_LT.TESTFIELD("Purchaser Code", PurchaseLine_LT."Purchaser Code");
+            PurchRcptLine.Reset();
+            PurchRcptLine.SetRange("Order No.", PurchaseLine."Document No.");
+            PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
+            PurchRcptLine.FindFirst();
+            Assert.AreEqual(
+            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, STRSUBSTNO(FieldErr, PurchaseLine.TABLECAPTION,
+              PurchRcptLine.TABLECAPTION));
+            PurchRcptLine.TESTFIELD("No.", PurchaseLine."No.");
+            PurchRcptLine.TESTFIELD("Variant Code", PurchaseLine."Variant Code");
+            PurchRcptLine.TESTFIELD("Item Category Code", PurchaseLine."Item Category Code");
+            PurchRcptLine.TESTFIELD("Size Run", PurchaseLine."Size Run");
+            PurchRcptLine.TESTFIELD(Size, PurchaseLine.Size);
+            PurchRcptLine.TESTFIELD("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
+            PurchRcptLine.TESTFIELD(Colour, PurchaseLine.Colour);
+            PurchRcptLine.TESTFIELD(Season, PurchaseLine.Season);
+            PurchRcptLine.TESTFIELD("Order Season", PurchaseLine."Order Season");
+            PurchRcptLine.TESTFIELD(Brand, PurchaseLine.Brand);
+            PurchRcptLine.TESTFIELD("Order Type (variable)", PurchaseLine."Order Type (variable)");
+            PurchRcptLine.TESTFIELD(Division, PurchaseLine.Division);
+            PurchRcptLine.TESTFIELD("Main Waregroup", PurchaseLine."Main Waregroup");
+            PurchRcptLine.TESTFIELD("Agent No.", PurchaseLine."Agent No.");
+            PurchRcptLine.TESTFIELD("Purchaser Code", PurchaseLine."Purchaser Code");
 
             // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
-            PostedWhseReceiptLine_LT.Reset();
-            PostedWhseReceiptLine_LT.SetRange("Source Type", DATABASE::"Purchase Line");
-            PostedWhseReceiptLine_LT.SetRange("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Purchase Order");
-            PostedWhseReceiptLine_LT.SetRange("Source No.", PurchaseLine_LT."Document No.");
-            PostedWhseReceiptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
-            PostedWhseReceiptLine_LT.FindFirst();
-            Assert_GC.AreEqual(
-            PurchaseLine_LT."Quantity Received", PostedWhseReceiptLine_LT.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine_LT.TABLECAPTION,
-              PostedWhseReceiptLine_LT.TABLECAPTION));
-            PostedWhseReceiptLine_LT.TESTFIELD("Item No.", PurchaseLine_LT."No.");
-            PostedWhseReceiptLine_LT.TESTFIELD("Item No. 2", PurchaseLine_LT."No. 2");
-            PostedWhseReceiptLine_LT.TESTFIELD("Variant Code", PurchaseLine_LT."Variant Code");
-            PostedWhseReceiptLine_LT.TESTFIELD("Size Run", PurchaseLine_LT."Size Run");
-            PostedWhseReceiptLine_LT.TESTFIELD(Size, PurchaseLine_LT.Size);
-            PostedWhseReceiptLine_LT.TESTFIELD("Statistic Colour Code", PurchaseLine_LT."Statistic Colour Code");
-            PostedWhseReceiptLine_LT.TESTFIELD(Colour, PurchaseLine_LT.Colour);
+            PostedWhseReceiptLine.Reset();
+            PostedWhseReceiptLine.SetRange("Source Type", DATABASE::"Purchase Line");
+            PostedWhseReceiptLine.SetRange("Source Document", PostedWhseReceiptLine."Source Document"::"Purchase Order");
+            PostedWhseReceiptLine.SetRange("Source No.", PurchaseLine."Document No.");
+            PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
+            PostedWhseReceiptLine.FindFirst();
+            Assert.AreEqual(
+            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine.TABLECAPTION,
+              PostedWhseReceiptLine.TABLECAPTION));
+            PostedWhseReceiptLine.TESTFIELD("Item No.", PurchaseLine."No.");
+            PostedWhseReceiptLine.TESTFIELD("Item No. 2", PurchaseLine."No. 2");
+            PostedWhseReceiptLine.TESTFIELD("Variant Code", PurchaseLine."Variant Code");
+            PostedWhseReceiptLine.TESTFIELD("Size Run", PurchaseLine."Size Run");
+            PostedWhseReceiptLine.TESTFIELD(Size, PurchaseLine.Size);
+            PostedWhseReceiptLine.TESTFIELD("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
+            PostedWhseReceiptLine.TESTFIELD(Colour, PurchaseLine.Colour);
 
-            PurchRcptLine_LT.TESTFIELD("Posted Whs. Receipt No.", PostedWhseReceiptLine_LT."No.");
-            PurchRcptLine_LT.TESTFIELD("Posted Whs. Receipt Line No.", PostedWhseReceiptLine_LT."Line No.");
+            PurchRcptLine.TESTFIELD("Posted Whs. Receipt No.", PostedWhseReceiptLine."No.");
+            PurchRcptLine.TESTFIELD("Posted Whs. Receipt Line No.", PostedWhseReceiptLine."Line No.");
 
             // [THEN] Prüfe Artikelposten (Artikel, Mengen etc.)
-            ItemLedgerEntry_LT.Reset();
-            ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Purchase);
-            ItemLedgerEntry_LT.SetRange("Location Code", PurchRcptLine_LT."Location Code");
-            ItemLedgerEntry_LT.SetRange("Document No.", PostedDocumentNo_L);
-            ItemLedgerEntry_LT.SetRange("Item No.", PurchRcptLine_LT."No.");
-            ItemLedgerEntry_LT.SetRange("Variant Code", PurchRcptLine_LT."Variant Code");
-            ItemLedgerEntry_LT.SetRange(Quantity, PurchRcptLine_LT.Quantity);
-            ItemLedgerEntry_LT.FindFirst();
-            ItemLedgerEntry_LT.TESTFIELD("Item No.", PurchRcptLine_LT."No.");
-            ItemLedgerEntry_LT.TESTFIELD("Variant Code", PurchRcptLine_LT."Variant Code");
-            ItemLedgerEntry_LT.TESTFIELD("Item Category Code", PurchRcptLine_LT."Item Category Code");
-            ItemLedgerEntry_LT.TESTFIELD("Size Run", PurchRcptLine_LT."Size Run");
-            ItemLedgerEntry_LT.TESTFIELD(Size, PurchRcptLine_LT.Size);
-            ItemLedgerEntry_LT.TESTFIELD("Statistic Colour Code", PurchRcptLine_LT."Statistic Colour Code");
-            ItemLedgerEntry_LT.TESTFIELD(Colour, PurchRcptLine_LT.Colour);
-            ItemLedgerEntry_LT.TESTFIELD(Season, PurchRcptLine_LT.Season);
-            ItemLedgerEntry_LT.TESTFIELD("Order Season", PurchRcptLine_LT."Order Season");
-            ItemLedgerEntry_LT.TESTFIELD(Brand, PurchRcptLine_LT.Brand);
-            ItemLedgerEntry_LT.TESTFIELD("Order Type (variable)", PurchRcptLine_LT."Order Type (variable)");
-            ItemLedgerEntry_LT.TESTFIELD(Division, PurchRcptLine_LT.Division);
-            ItemLedgerEntry_LT.TESTFIELD("Main Waregroup", PurchRcptLine_LT."Main Waregroup");
-            ItemLedgerEntry_LT.TESTFIELD("Agent No.", PurchRcptLine_LT."Agent No.");
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
+            ItemLedgerEntry.SetRange("Location Code", PurchRcptLine."Location Code");
+            ItemLedgerEntry.SetRange("Document No.", PostedDocumentNo);
+            ItemLedgerEntry.SetRange("Item No.", PurchRcptLine."No.");
+            ItemLedgerEntry.SetRange("Variant Code", PurchRcptLine."Variant Code");
+            ItemLedgerEntry.SetRange(Quantity, PurchRcptLine.Quantity);
+            ItemLedgerEntry.FindFirst();
+            ItemLedgerEntry.TESTFIELD("Item No.", PurchRcptLine."No.");
+            ItemLedgerEntry.TESTFIELD("Variant Code", PurchRcptLine."Variant Code");
+            ItemLedgerEntry.TESTFIELD("Item Category Code", PurchRcptLine."Item Category Code");
+            ItemLedgerEntry.TESTFIELD("Size Run", PurchRcptLine."Size Run");
+            ItemLedgerEntry.TESTFIELD(Size, PurchRcptLine.Size);
+            ItemLedgerEntry.TESTFIELD("Statistic Colour Code", PurchRcptLine."Statistic Colour Code");
+            ItemLedgerEntry.TESTFIELD(Colour, PurchRcptLine.Colour);
+            ItemLedgerEntry.TESTFIELD(Season, PurchRcptLine.Season);
+            ItemLedgerEntry.TESTFIELD("Order Season", PurchRcptLine."Order Season");
+            ItemLedgerEntry.TESTFIELD(Brand, PurchRcptLine.Brand);
+            ItemLedgerEntry.TESTFIELD("Order Type (variable)", PurchRcptLine."Order Type (variable)");
+            ItemLedgerEntry.TESTFIELD(Division, PurchRcptLine.Division);
+            ItemLedgerEntry.TESTFIELD("Main Waregroup", PurchRcptLine."Main Waregroup");
+            ItemLedgerEntry.TESTFIELD("Agent No.", PurchRcptLine."Agent No.");
 
             // [THEN] Prüfe Lagerplatzposten (Artikel, Mengen etc.)
-            WarehouseEntry_LT.Reset();
-            WarehouseEntry_LT.SetRange("Reference No.", PurchRcptLine_LT."Document No.");
-            WarehouseEntry_LT.SetRange("Source Document", WarehouseEntry_LT."Source Document"::"P. Order");
-            WarehouseEntry_LT.SetRange("Source No.", PurchRcptLine_LT."Order No.");
-            WarehouseEntry_LT.SetRange("Source Line No.", PurchRcptLine_LT."Order Line No.");
-            WarehouseEntry_LT.SetRange("Bin Code", PurchRcptLine_LT."Bin Code");
-            WarehouseEntry_LT.SetRange("Item No.", PurchRcptLine_LT."No.");
-            WarehouseEntry_LT.SetRange("Variant Code", PurchRcptLine_LT."Variant Code");
-            WarehouseEntry_LT.SetRange(Quantity, PurchRcptLine_LT.Quantity);
-            WarehouseEntry_LT.FindFirst();
-            WarehouseEntry_LT.TestField("Size Run", PurchaseLine_LT."Size Run");
-            WarehouseEntry_LT.TestField(Size, PurchaseLine_LT.Size);
-            WarehouseEntry_LT.TestField(Colour, PurchaseLine_LT.Colour);
-            // WarehouseEntry_LT.TESTFIELD("EAN Code", PurchaseLine_LT."EAN-Code");
-            WarehouseEntry_LT.TestField("Vendor Item No.", PurchaseLine_LT."Vendor Item No.");
-            WarehouseEntry_LT.TestField("Item Category Code", PurchaseLine_LT."Item Category Code");
-            WarehouseEntry_LT.TestField("Item No. 2", PurchaseLine_LT."No. 2");
+            WarehouseEntry.Reset();
+            WarehouseEntry.SetRange("Reference No.", PurchRcptLine."Document No.");
+            WarehouseEntry.SetRange("Source Document", WarehouseEntry."Source Document"::"P. Order");
+            WarehouseEntry.SetRange("Source No.", PurchRcptLine."Order No.");
+            WarehouseEntry.SetRange("Source Line No.", PurchRcptLine."Order Line No.");
+            WarehouseEntry.SetRange("Bin Code", PurchRcptLine."Bin Code");
+            WarehouseEntry.SetRange("Item No.", PurchRcptLine."No.");
+            WarehouseEntry.SetRange("Variant Code", PurchRcptLine."Variant Code");
+            WarehouseEntry.SetRange(Quantity, PurchRcptLine.Quantity);
+            WarehouseEntry.FindFirst();
+            WarehouseEntry.TestField("Size Run", PurchaseLine."Size Run");
+            WarehouseEntry.TestField(Size, PurchaseLine.Size);
+            WarehouseEntry.TestField(Colour, PurchaseLine.Colour);
+            // WarehouseEntry.TESTFIELD("EAN Code", PurchaseLine."EAN-Code");
+            WarehouseEntry.TestField("Vendor Item No.", PurchaseLine."Vendor Item No.");
+            WarehouseEntry.TestField("Item Category Code", PurchaseLine."Item Category Code");
+            WarehouseEntry.TestField("Item No. 2", PurchaseLine."No. 2");
 
-        UNTIL PurchaseLine_LT.Next() = 0;
+        UNTIL PurchaseLine.Next() = 0;
 
         // [THEN] Die globalen Buffer der Single Instance Buffer CODs müssen korrekt geleert werden. Es dürfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
-        ItemLedgerEntry_LT.Reset();
-        IF NOT Assert_GC.Compare(ILECountBeforePosting_L + PurchaseLine_LT.COUNT, ItemLedgerEntry_LT.COUNT) THEN
+        ItemLedgerEntry.Reset();
+        IF NOT Assert.Compare(ILECountBeforePosting + PurchaseLine.COUNT, ItemLedgerEntry.COUNT) THEN
             ERROR('Anzahl Posten abweichend');
 
-        WarehouseEntry_LT.Reset();
-        IF NOT Assert_GC.Compare(WhseEntryCountBeforePosting_L + PurchaseLine_LT.COUNT, WarehouseEntry_LT.COUNT) THEN
+        WarehouseEntry.Reset();
+        IF NOT Assert.Compare(WhseEntryCountBeforePosting + PurchaseLine.COUNT, WarehouseEntry.COUNT) THEN
             ERROR('Anzahl Posten abweichend');
     end;
 
     [Test]
     procedure PurchaseOrderWarehouseReceiveWithBins()
     var
-        BEWarehouseSetup_LT: Record "BE.Warehouse Setup";
-        Bin_LT: Record Bin;
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        Location_LT: Record Location;
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        WarehouseEmployee_LT: Record "Warehouse Employee";
-        WarehouseEntry_LT: Record "Warehouse Entry";
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedDocumentNo_L: Code[20];
-        ILECountBeforePosting_L: Integer;
-        WhseEntryCountBeforePosting_L: Integer;
+        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        Bin: Record Bin;
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        Location: Record Location;
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        WarehouseEmployee: Record "Warehouse Employee";
+        WarehouseEntry: Record "Warehouse Entry";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        PostedDocumentNo: Code[20];
+        WhseEntryCountBeforePosting: Integer;
     begin
         // beterna SKe 14.06.2019
         // [FEATURE] [Purchase] [FN WHS]
@@ -643,167 +639,164 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // Disable FN posting
-        BEWarehouseSetup_LT.Get();
-        BEWarehouseSetup_LT."Fashion Whse. Entry Posting" := false;
-        BEWarehouseSetup_LT.Modify();
+        BEWarehouseSetup.Get();
+        BEWarehouseSetup."Fashion Whse. Entry Posting" := false;
+        BEWarehouseSetup.Modify();
 
         // [GIVEN] Einkaufsbestellung und Lagerort mit Lagerplätzen anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, true, false, false, true, false); // Require Receive
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, true, false); // Require Receive
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         // Create Bin for each Purchase Line
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        LibraryWarehouse_GC.CreateNumberOfBins(Location_LT.Code, '', '', PurchaseLine_LT.Count + 1, false); // min 2 bins
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        LibraryWarehouse.CreateNumberOfBins(Location.Code, '', '', PurchaseLine.Count + 1, false); // min 2 bins
 
         // [GIVEN] Wareneingang erstellen
-        LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, false);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), false);
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        PostedDocumentNo := NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
-        WarehouseReceiptHeader_LT.Reset();
-        WarehouseReceiptHeader_LT.FindLast();
-        WarehouseReceiptHeader_LT.Validate("Vendor Invoice No.", LibraryUtility_GC.GenerateRandomCode(WarehouseReceiptHeader_LT.FieldNo("Vendor Invoice No."), DATABASE::"Warehouse Receipt Header"));
-        WarehouseReceiptHeader_LT.Modify();
+        WarehouseReceiptHeader.Reset();
+        WarehouseReceiptHeader.FindLast();
+        WarehouseReceiptHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FieldNo("Vendor Invoice No."), DATABASE::"Warehouse Receipt Header"));
+        WarehouseReceiptHeader.Modify();
 
         // [GIVEN] Lagerplätze auf WE-Zeilen zuweisen
-        Bin_LT.Reset();
-        Bin_LT.SetRange("Location Code", Location_LT.Code);
-        Bin_LT.FindSet();
-        WarehouseReceiptLine_LT.Reset();
-        WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_LT."No.");
-        WarehouseReceiptLine_LT.FindSet();
+        Bin.Reset();
+        Bin.SetRange("Location Code", Location.Code);
+        Bin.FindSet();
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+        WarehouseReceiptLine.FindSet();
         repeat
-            WarehouseReceiptLine_LT.Validate("Bin Code", Bin_LT.Code);
-            WarehouseReceiptLine_LT.Modify();
-            Bin_LT.Next();
-        until WarehouseReceiptLine_LT.Next() = 0;
+            WarehouseReceiptLine.Validate("Bin Code", Bin.Code);
+            WarehouseReceiptLine.Modify();
+            Bin.Next();
+        until WarehouseReceiptLine.Next() = 0;
 
-        WarehouseEntry_LT.Reset();
-        WhseEntryCountBeforePosting_L := WarehouseEntry_LT.Count;
-
-        ItemLedgerEntry_LT.Reset();
-        ILECountBeforePosting_L := ItemLedgerEntry_LT.Count;
+        WarehouseEntry.Reset();
+        WhseEntryCountBeforePosting := WarehouseEntry.Count;
 
         // [WHEN] Wareneingang buchen
-        ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.", 0, false);
+        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] EK-Lieferung muss existieren
-        PurchRcptLine_LT.Reset();
-        PurchRcptLine_LT.SetRange("Document No.", PostedDocumentNo_L);
-        PurchRcptLine_LT.FindFirst();
+        PurchRcptLine.Reset();
+        PurchRcptLine.SetRange("Document No.", PostedDocumentNo);
+        PurchRcptLine.FindFirst();
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         repeat
             // [THEN] Prüfe EK-Lieferungszeilen (Artikel, Mengen etc.)
-            PurchRcptLine_LT.Reset();
-            PurchRcptLine_LT.SetRange("Order No.", PurchaseLine_LT."Document No.");
-            PurchRcptLine_LT.SetRange("Order Line No.", PurchaseLine_LT."Line No.");
-            PurchRcptLine_LT.FindFirst();
-            Assert_GC.AreEqual(
-            PurchaseLine_LT."Quantity Received", PurchRcptLine_LT.Quantity, StrSubstNo(FieldErr, PurchaseLine_LT.TableCaption,
-              PurchRcptLine_LT.TableCaption));
-            PurchRcptLine_LT.TestField("No.", PurchaseLine_LT."No.");
-            PurchRcptLine_LT.TestField("Variant Code", PurchaseLine_LT."Variant Code");
-            PurchRcptLine_LT.TestField("Item Category Code", PurchaseLine_LT."Item Category Code");
-            PurchRcptLine_LT.TestField("Size Run", PurchaseLine_LT."Size Run");
-            PurchRcptLine_LT.TestField(Size, PurchaseLine_LT.Size);
-            PurchRcptLine_LT.TestField("Statistic Colour Code", PurchaseLine_LT."Statistic Colour Code");
-            PurchRcptLine_LT.TestField(Colour, PurchaseLine_LT.Colour);
-            PurchRcptLine_LT.TestField(Season, PurchaseLine_LT.Season);
-            PurchRcptLine_LT.TestField("Order Season", PurchaseLine_LT."Order Season");
-            PurchRcptLine_LT.TestField(Brand, PurchaseLine_LT.Brand);
-            PurchRcptLine_LT.TestField("Order Type (variable)", PurchaseLine_LT."Order Type (variable)");
-            PurchRcptLine_LT.TestField(Division, PurchaseLine_LT.Division);
-            PurchRcptLine_LT.TestField("Main Waregroup", PurchaseLine_LT."Main Waregroup");
-            PurchRcptLine_LT.TestField("Agent No.", PurchaseLine_LT."Agent No.");
-            PurchRcptLine_LT.TestField("Purchaser Code", PurchaseLine_LT."Purchaser Code");
+            PurchRcptLine.Reset();
+            PurchRcptLine.SetRange("Order No.", PurchaseLine."Document No.");
+            PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
+            PurchRcptLine.FindFirst();
+            Assert.AreEqual(
+            PurchaseLine."Quantity Received", PurchRcptLine.Quantity, StrSubstNo(FieldErr, PurchaseLine.TableCaption,
+              PurchRcptLine.TableCaption));
+            PurchRcptLine.TestField("No.", PurchaseLine."No.");
+            PurchRcptLine.TestField("Variant Code", PurchaseLine."Variant Code");
+            PurchRcptLine.TestField("Item Category Code", PurchaseLine."Item Category Code");
+            PurchRcptLine.TestField("Size Run", PurchaseLine."Size Run");
+            PurchRcptLine.TestField(Size, PurchaseLine.Size);
+            PurchRcptLine.TestField("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
+            PurchRcptLine.TestField(Colour, PurchaseLine.Colour);
+            PurchRcptLine.TestField(Season, PurchaseLine.Season);
+            PurchRcptLine.TestField("Order Season", PurchaseLine."Order Season");
+            PurchRcptLine.TestField(Brand, PurchaseLine.Brand);
+            PurchRcptLine.TestField("Order Type (variable)", PurchaseLine."Order Type (variable)");
+            PurchRcptLine.TestField(Division, PurchaseLine.Division);
+            PurchRcptLine.TestField("Main Waregroup", PurchaseLine."Main Waregroup");
+            PurchRcptLine.TestField("Agent No.", PurchaseLine."Agent No.");
+            PurchRcptLine.TestField("Purchaser Code", PurchaseLine."Purchaser Code");
 
             // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
-            PostedWhseReceiptLine_LT.Reset();
-            PostedWhseReceiptLine_LT.SetRange("Source Type", DATABASE::"Purchase Line");
-            PostedWhseReceiptLine_LT.SetRange("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Purchase Order");
-            PostedWhseReceiptLine_LT.SetRange("Source No.", PurchaseLine_LT."Document No.");
-            PostedWhseReceiptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
-            PostedWhseReceiptLine_LT.FindFirst();
-            Assert_GC.AreEqual(
-            PurchaseLine_LT."Quantity Received", PostedWhseReceiptLine_LT.Quantity, StrSubstNo(FieldErr, PostedWhseReceiptLine_LT.TableCaption,
-              PostedWhseReceiptLine_LT.TableCaption));
-            PostedWhseReceiptLine_LT.TestField("Item No.", PurchaseLine_LT."No.");
-            PostedWhseReceiptLine_LT.TestField("Item No. 2", PurchaseLine_LT."No. 2");
-            PostedWhseReceiptLine_LT.TestField("Variant Code", PurchaseLine_LT."Variant Code");
-            PostedWhseReceiptLine_LT.TestField("Size Run", PurchaseLine_LT."Size Run");
-            PostedWhseReceiptLine_LT.TestField(Size, PurchaseLine_LT.Size);
-            PostedWhseReceiptLine_LT.TestField("Statistic Colour Code", PurchaseLine_LT."Statistic Colour Code");
-            PostedWhseReceiptLine_LT.TestField(Colour, PurchaseLine_LT.Colour);
+            PostedWhseReceiptLine.Reset();
+            PostedWhseReceiptLine.SetRange("Source Type", DATABASE::"Purchase Line");
+            PostedWhseReceiptLine.SetRange("Source Document", PostedWhseReceiptLine."Source Document"::"Purchase Order");
+            PostedWhseReceiptLine.SetRange("Source No.", PurchaseLine."Document No.");
+            PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
+            PostedWhseReceiptLine.FindFirst();
+            Assert.AreEqual(
+            PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, StrSubstNo(FieldErr, PostedWhseReceiptLine.TableCaption,
+              PostedWhseReceiptLine.TableCaption));
+            PostedWhseReceiptLine.TestField("Item No.", PurchaseLine."No.");
+            PostedWhseReceiptLine.TestField("Item No. 2", PurchaseLine."No. 2");
+            PostedWhseReceiptLine.TestField("Variant Code", PurchaseLine."Variant Code");
+            PostedWhseReceiptLine.TestField("Size Run", PurchaseLine."Size Run");
+            PostedWhseReceiptLine.TestField(Size, PurchaseLine.Size);
+            PostedWhseReceiptLine.TestField("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
+            PostedWhseReceiptLine.TestField(Colour, PurchaseLine.Colour);
 
-            PurchRcptLine_LT.TestField("Posted Whs. Receipt No.", PostedWhseReceiptLine_LT."No.");
-            PurchRcptLine_LT.TestField("Posted Whs. Receipt Line No.", PostedWhseReceiptLine_LT."Line No.");
+            PurchRcptLine.TestField("Posted Whs. Receipt No.", PostedWhseReceiptLine."No.");
+            PurchRcptLine.TestField("Posted Whs. Receipt Line No.", PostedWhseReceiptLine."Line No.");
 
             // [THEN] Prüfe Artikelposten (Artikel, Mengen etc.)
-            ItemLedgerEntry_LT.Reset();
-            ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Purchase);
-            ItemLedgerEntry_LT.SetRange("Location Code", PurchRcptLine_LT."Location Code");
-            ItemLedgerEntry_LT.SetRange("Document No.", PostedDocumentNo_L);
-            ItemLedgerEntry_LT.SetRange("Item No.", PurchRcptLine_LT."No.");
-            ItemLedgerEntry_LT.SetRange("Variant Code", PurchRcptLine_LT."Variant Code");
-            ItemLedgerEntry_LT.SetRange(Quantity, PurchRcptLine_LT.Quantity);
-            ItemLedgerEntry_LT.FindFirst();
-            ItemLedgerEntry_LT.TestField("Item No.", PurchRcptLine_LT."No.");
-            ItemLedgerEntry_LT.TestField("Variant Code", PurchRcptLine_LT."Variant Code");
-            ItemLedgerEntry_LT.TestField("Item Category Code", PurchRcptLine_LT."Item Category Code");
-            ItemLedgerEntry_LT.TestField("Size Run", PurchRcptLine_LT."Size Run");
-            ItemLedgerEntry_LT.TestField(Size, PurchRcptLine_LT.Size);
-            ItemLedgerEntry_LT.TestField("Statistic Colour Code", PurchRcptLine_LT."Statistic Colour Code");
-            ItemLedgerEntry_LT.TestField(Colour, PurchRcptLine_LT.Colour);
-            ItemLedgerEntry_LT.TestField(Season, PurchRcptLine_LT.Season);
-            ItemLedgerEntry_LT.TestField("Order Season", PurchRcptLine_LT."Order Season");
-            ItemLedgerEntry_LT.TestField(Brand, PurchRcptLine_LT.Brand);
-            ItemLedgerEntry_LT.TestField("Order Type (variable)", PurchRcptLine_LT."Order Type (variable)");
-            ItemLedgerEntry_LT.TestField(Division, PurchRcptLine_LT.Division);
-            ItemLedgerEntry_LT.TestField("Main Waregroup", PurchRcptLine_LT."Main Waregroup");
-            ItemLedgerEntry_LT.TestField("Agent No.", PurchRcptLine_LT."Agent No.");
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Purchase);
+            ItemLedgerEntry.SetRange("Location Code", PurchRcptLine."Location Code");
+            ItemLedgerEntry.SetRange("Document No.", PostedDocumentNo);
+            ItemLedgerEntry.SetRange("Item No.", PurchRcptLine."No.");
+            ItemLedgerEntry.SetRange("Variant Code", PurchRcptLine."Variant Code");
+            ItemLedgerEntry.SetRange(Quantity, PurchRcptLine.Quantity);
+            ItemLedgerEntry.FindFirst();
+            ItemLedgerEntry.TestField("Item No.", PurchRcptLine."No.");
+            ItemLedgerEntry.TestField("Variant Code", PurchRcptLine."Variant Code");
+            ItemLedgerEntry.TestField("Item Category Code", PurchRcptLine."Item Category Code");
+            ItemLedgerEntry.TestField("Size Run", PurchRcptLine."Size Run");
+            ItemLedgerEntry.TestField(Size, PurchRcptLine.Size);
+            ItemLedgerEntry.TestField("Statistic Colour Code", PurchRcptLine."Statistic Colour Code");
+            ItemLedgerEntry.TestField(Colour, PurchRcptLine.Colour);
+            ItemLedgerEntry.TestField(Season, PurchRcptLine.Season);
+            ItemLedgerEntry.TestField("Order Season", PurchRcptLine."Order Season");
+            ItemLedgerEntry.TestField(Brand, PurchRcptLine.Brand);
+            ItemLedgerEntry.TestField("Order Type (variable)", PurchRcptLine."Order Type (variable)");
+            ItemLedgerEntry.TestField(Division, PurchRcptLine.Division);
+            ItemLedgerEntry.TestField("Main Waregroup", PurchRcptLine."Main Waregroup");
+            ItemLedgerEntry.TestField("Agent No.", PurchRcptLine."Agent No.");
 
             // [THEN] Prüfe Lagerplatzposten (Artikel, Mengen etc.)
-            WarehouseEntry_LT.Reset();
-            WarehouseEntry_LT.SetRange("Reference No.", PurchRcptLine_LT."Document No.");
-            WarehouseEntry_LT.SetRange("Source Document", WarehouseEntry_LT."Source Document"::"P. Order");
-            WarehouseEntry_LT.SetRange("Source No.", PurchRcptLine_LT."Order No.");
-            WarehouseEntry_LT.SetRange("Source Line No.", PurchRcptLine_LT."Order Line No.");
-            WarehouseEntry_LT.SetRange("Bin Code", PurchRcptLine_LT."Bin Code");
-            WarehouseEntry_LT.SetRange("Item No.", PurchRcptLine_LT."No.");
-            WarehouseEntry_LT.SetRange("Variant Code", PurchRcptLine_LT."Variant Code");
-            WarehouseEntry_LT.SetRange(Quantity, PurchRcptLine_LT.Quantity);
-            WarehouseEntry_LT.FindFirst();
-            WarehouseEntry_LT.TestField("Size Run", PurchaseLine_LT."Size Run");
-            WarehouseEntry_LT.TestField(Size, PurchaseLine_LT.Size);
-            WarehouseEntry_LT.TestField(Colour, PurchaseLine_LT.Colour);
-            // WarehouseEntry_LT.TESTFIELD("EAN Code", PurchaseLine_LT."EAN-Code");
-            WarehouseEntry_LT.TestField("Vendor Item No.", PurchaseLine_LT."Vendor Item No.");
-            WarehouseEntry_LT.TestField("Item Category Code", PurchaseLine_LT."Item Category Code");
-            WarehouseEntry_LT.TestField("Item No. 2", PurchaseLine_LT."No. 2");
+            WarehouseEntry.Reset();
+            WarehouseEntry.SetRange("Reference No.", PurchRcptLine."Document No.");
+            WarehouseEntry.SetRange("Source Document", WarehouseEntry."Source Document"::"P. Order");
+            WarehouseEntry.SetRange("Source No.", PurchRcptLine."Order No.");
+            WarehouseEntry.SetRange("Source Line No.", PurchRcptLine."Order Line No.");
+            WarehouseEntry.SetRange("Bin Code", PurchRcptLine."Bin Code");
+            WarehouseEntry.SetRange("Item No.", PurchRcptLine."No.");
+            WarehouseEntry.SetRange("Variant Code", PurchRcptLine."Variant Code");
+            WarehouseEntry.SetRange(Quantity, PurchRcptLine.Quantity);
+            WarehouseEntry.FindFirst();
+            WarehouseEntry.TestField("Size Run", PurchaseLine."Size Run");
+            WarehouseEntry.TestField(Size, PurchaseLine.Size);
+            WarehouseEntry.TestField(Colour, PurchaseLine.Colour);
+            // WarehouseEntry.TESTFIELD("EAN Code", PurchaseLine."EAN-Code");
+            WarehouseEntry.TestField("Vendor Item No.", PurchaseLine."Vendor Item No.");
+            WarehouseEntry.TestField("Item Category Code", PurchaseLine."Item Category Code");
+            WarehouseEntry.TestField("Item No. 2", PurchaseLine."No. 2");
 
-        until PurchaseLine_LT.Next() = 0;
+        until PurchaseLine.Next() = 0;
 
         // [THEN] Es düfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
-        WarehouseEntry_LT.Reset();
-        if not Assert_GC.Compare(WhseEntryCountBeforePosting_L + PurchaseLine_LT.Count, WarehouseEntry_LT.Count) then
+        WarehouseEntry.Reset();
+        if not Assert.Compare(WhseEntryCountBeforePosting + PurchaseLine.Count, WarehouseEntry.Count) then
             Error('Anzahl Posten abweichend');
     end;
 
     [Test]
     procedure CreateOUTORDER()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        Vendor_LT: Record Vendor;
-        EDIPartner_LT: Record "EDI Partner";
-        EDIPartnerOrderType_LT: Record "EDI Partner Order Type";
-        EDIExportHandler_LT: Record "EDI Export Handler";
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        Vendor: Record Vendor;
+        EDIPartner: Record "EDI Partner";
+        EDIPartnerOrderType: Record "EDI Partner Order Type";
+        EDIExportHandler: Record "EDI Export Handler";
     begin
         // beterna SKe 05.07.2019
         // [FEATURE] [Purchase] [EDI]
@@ -813,45 +806,45 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Kreditor mit EDI Partner und "Create OUT ORDER" = true
-        Vendor_LT.Get(LibraryPurchase_GC.CreateVendorNo());
-        LibraryEDIFN_GC.CreateEDIPartner(EDIPartner_LT);
-        Vendor_LT."EDI Partner Code" := EDIPartner_LT.Code;
-        Vendor_LT.Modify();
+        Vendor.Get(LibraryPurchase.CreateVendorNo());
+        LibraryEDIFN.CreateEDIPartner(EDIPartner);
+        Vendor."EDI Partner Code" := EDIPartner.Code;
+        Vendor.Modify();
 
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, Vendor_LT."No.");
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
 
-        EDIPartner_LT."Create OUT ORDER" := TRUE;
-        EDIPartner_LT.Modify();
+        EDIPartner."Create OUT ORDER" := TRUE;
+        EDIPartner.Modify();
 
         // AUftragsart EDI Partner zuordnen
-        EDIPartnerOrderType_LT.Init();
-        EDIPartnerOrderType_LT."EDI Partner Code" := EDIPartner_LT.Code;
-        EDIPartnerOrderType_LT."Order Type" := EDIPartnerOrderType_LT."Order Type"::Purchase;
-        EDIPartnerOrderType_LT."Order Code" := PurchaseHeader_LT."Order Type (variable)";
-        EDIPartnerOrderType_LT."Create OUT ORDER" := EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release";
-        EDIPartnerOrderType_LT.Insert();
+        EDIPartnerOrderType.Init();
+        EDIPartnerOrderType."EDI Partner Code" := EDIPartner.Code;
+        EDIPartnerOrderType."Order Type" := EDIPartnerOrderType."Order Type"::Purchase;
+        EDIPartnerOrderType."Order Code" := PurchaseHeader."Order Type (variable)";
+        EDIPartnerOrderType."Create OUT ORDER" := EDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release";
+        EDIPartnerOrderType.Insert();
 
         // [WHEN] Freigabe der Einkaufsbestellung
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [THEN] EDI Export Posten erstellt
-        EDIExportHandler_LT.Reset();
-        EDIExportHandler_LT.SetRange("Source Type", DATABASE::"Purchase Header");
-        EDIExportHandler_LT.SetRange("Source Subtype", PurchaseHeader_LT."Document Type");
-        EDIExportHandler_LT.SetRange("Source No.", PurchaseHeader_LT."No.");
-        Assert_GC.RecordIsNotEmpty(EDIExportHandler_LT);
+        EDIExportHandler.Reset();
+        EDIExportHandler.SetRange("Source Type", DATABASE::"Purchase Header");
+        EDIExportHandler.SetRange("Source Subtype", PurchaseHeader."Document Type");
+        EDIExportHandler.SetRange("Source No.", PurchaseHeader."No.");
+        Assert.RecordIsNotEmpty(EDIExportHandler);
     end;
 
     [Test]
     procedure CreatePurchOrderForEDIVendorAndSkipEDI()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        Vendor_LT: Record Vendor;
-        EDIPartner_LT: Record "EDI Partner";
-        EDIPartnerOrderType_LT: Record "EDI Partner Order Type";
-        EDIExportHandler_LT: Record "EDI Export Handler";
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        Vendor: Record Vendor;
+        EDIPartner: Record "EDI Partner";
+        EDIPartnerOrderType: Record "EDI Partner Order Type";
+        EDIExportHandler: Record "EDI Export Handler";
     begin
         // beterna SKe 05.07.2019
         // [FEATURE] [Purchase]
@@ -861,51 +854,51 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Kreditor mit EDI Partner und "Create OUT ORDER" = true
-        Vendor_LT.Get(LibraryPurchase_GC.CreateVendorNo());
-        LibraryEDIFN_GC.CreateEDIPartner(EDIPartner_LT);
-        Vendor_LT."EDI Partner Code" := EDIPartner_LT.Code;
-        Vendor_LT.Modify();
+        Vendor.Get(LibraryPurchase.CreateVendorNo());
+        LibraryEDIFN.CreateEDIPartner(EDIPartner);
+        Vendor."EDI Partner Code" := EDIPartner.Code;
+        Vendor.Modify();
 
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, Vendor_LT."No.");
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
 
-        EDIPartner_LT."Create OUT ORDER" := TRUE;
-        EDIPartner_LT.Modify();
+        EDIPartner."Create OUT ORDER" := TRUE;
+        EDIPartner.Modify();
 
         // AUftragsart EDI Partner zuordnen
-        EDIPartnerOrderType_LT.Init();
-        EDIPartnerOrderType_LT."EDI Partner Code" := EDIPartner_LT.Code;
-        EDIPartnerOrderType_LT."Order Type" := EDIPartnerOrderType_LT."Order Type"::Purchase;
-        EDIPartnerOrderType_LT."Order Code" := PurchaseHeader_LT."Order Type (variable)";
-        EDIPartnerOrderType_LT."Create OUT ORDER" := EDIPartnerOrderType_LT."Create OUT ORDER"::"Purchase Order Release";
-        EDIPartnerOrderType_LT.Insert();
+        EDIPartnerOrderType.Init();
+        EDIPartnerOrderType."EDI Partner Code" := EDIPartner.Code;
+        EDIPartnerOrderType."Order Type" := EDIPartnerOrderType."Order Type"::Purchase;
+        EDIPartnerOrderType."Order Code" := PurchaseHeader."Order Type (variable)";
+        EDIPartnerOrderType."Create OUT ORDER" := EDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release";
+        EDIPartnerOrderType.Insert();
 
         // [GIVEN] Einkaufsbestellung mit "Send as EDI" = false markieren
-        PurchaseHeader_LT."Send as EDI" := FALSE;
-        PurchaseHeader_LT.Modify();
+        PurchaseHeader."Send as EDI" := FALSE;
+        PurchaseHeader.Modify();
 
         // [WHEN] Freigabe der Einkaufsbestellung
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [THEN] EDI Export Posten erstellt
-        EDIExportHandler_LT.Reset();
-        EDIExportHandler_LT.SetRange("Source Type", DATABASE::"Purchase Header");
-        EDIExportHandler_LT.SetRange("Source Subtype", PurchaseHeader_LT."Document Type");
-        EDIExportHandler_LT.SetRange("Source No.", PurchaseHeader_LT."No.");
-        Assert_GC.RecordIsEmpty(EDIExportHandler_LT);
+        EDIExportHandler.Reset();
+        EDIExportHandler.SetRange("Source Type", DATABASE::"Purchase Header");
+        EDIExportHandler.SetRange("Source Subtype", PurchaseHeader."Document Type");
+        EDIExportHandler.SetRange("Source No.", PurchaseHeader."No.");
+        Assert.RecordIsEmpty(EDIExportHandler);
     end;
 
     [Test]
     procedure UndoPurchaseReceipt()
     var
-        Location_LT: Record Location;
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchRcptLine2_LT: Record "Purch. Rcpt. Line";
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        UndoPurchaseReceiptLine_LC: Codeunit "Undo Purchase Receipt Line";
-        PostedDocumentNo_L: Code[20];
-        PurchaseLineCount_L: Integer;
+        Location: Record Location;
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchRcptLine2: Record "Purch. Rcpt. Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        UndoPurchaseReceiptLine: Codeunit "Undo Purchase Receipt Line";
+        PostedDocumentNo: Code[20];
+        PurchaseLineCount: Integer;
     begin
         // beterna SKe 12.07.2019
         // [FEATURE] [Purchase]
@@ -915,50 +908,50 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Einkaufsbestellung anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLineCount_L := PurchaseLine_LT.Count;
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLineCount := PurchaseLine.Count;
 
         // [GIVEN] Einkaufsbestellung buchen (liefern)
-        PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT, TRUE, FALSE);
+        PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
 
         // [WHEN] Einkaufslieferung stornieren
-        PurchRcptLine_LT.Reset();
-        PurchRcptLine_LT.SetRange("Order No.", PurchaseHeader_LT."No.");
-        UndoPurchaseReceiptLine_LC.SetHideDialog(TRUE);
-        UndoPurchaseReceiptLine_LC.RUN(PurchRcptLine_LT);
+        PurchRcptLine.Reset();
+        PurchRcptLine.SetRange("Order No.", PurchaseHeader."No.");
+        UndoPurchaseReceiptLine.SetHideDialog(TRUE);
+        UndoPurchaseReceiptLine.RUN(PurchRcptLine);
 
         // [THEN] Einkaufslieferung muss storniert sein
 
         // [THEN] Doppelt so viele Lieferzeilen wie Bestellzeilen müssen existieren
-        PurchRcptLine_LT.Reset();
-        PurchRcptLine_LT.SetRange("Document No.", PostedDocumentNo_L);
-        Assert_GC.AreEqual(
-          PurchaseLineCount_L, PurchRcptLine_LT.COUNT / 2, STRSUBSTNO(FieldErr, PurchaseLine_LT.TABLECAPTION, PurchRcptLine_LT.TABLECAPTION));
+        PurchRcptLine.Reset();
+        PurchRcptLine.SetRange("Document No.", PostedDocumentNo);
+        Assert.AreEqual(
+          PurchaseLineCount, PurchRcptLine.COUNT / 2, STRSUBSTNO(FieldErr, PurchaseLine.TABLECAPTION, PurchRcptLine.TABLECAPTION));
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.FindSet();
         REPEAT
             // [THEN] Einkaufslieferzeile mit positiver Menge muss existieren
-            PurchRcptLine_LT.Reset();
-            PurchRcptLine_LT.SetRange("Order No.", PurchaseLine_LT."Document No.");
-            PurchRcptLine_LT.SetRange("Order Line No.", PurchaseLine_LT."Line No.");
-            PurchRcptLine_LT.SetRange(Quantity, PurchaseLine_LT.Quantity);
-            PurchRcptLine_LT.FindFirst();
+            PurchRcptLine.Reset();
+            PurchRcptLine.SetRange("Order No.", PurchaseLine."Document No.");
+            PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
+            PurchRcptLine.SetRange(Quantity, PurchaseLine.Quantity);
+            PurchRcptLine.FindFirst();
 
             // [THEN] Einkaufslieferzeile mit negativer Menge (Storno) muss existieren
-            PurchRcptLine2_LT.Reset();
-            PurchRcptLine2_LT.SetRange("Order No.", PurchaseLine_LT."Document No.");
-            PurchRcptLine2_LT.SetRange("Order Line No.", PurchaseLine_LT."Line No.");
-            PurchRcptLine2_LT.SetRange(Quantity, PurchaseLine_LT.Quantity * (-1));
-            PurchRcptLine2_LT.FindFirst();
-            PurchRcptLine2_LT.TESTFIELD(Amount, PurchRcptLine_LT.Amount * (-1));
-        UNTIL PurchaseLine_LT.Next() = 0;
+            PurchRcptLine2.Reset();
+            PurchRcptLine2.SetRange("Order No.", PurchaseLine."Document No.");
+            PurchRcptLine2.SetRange("Order Line No.", PurchaseLine."Line No.");
+            PurchRcptLine2.SetRange(Quantity, PurchaseLine.Quantity * (-1));
+            PurchRcptLine2.FindFirst();
+            PurchRcptLine2.TESTFIELD(Amount, PurchRcptLine.Amount * (-1));
+        UNTIL PurchaseLine.Next() = 0;
     end;
 
     [Test]
@@ -976,25 +969,25 @@ codeunit 92005 "FN Purchase Documents"
         // Initialize();
 
         // // [GIVEN] Einkaufsbestellung anlegen
-        // LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        // LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        // PurchaseLine_LT.Reset();
-        // PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        // PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        // PurchaseLineCount_L := PurchaseLine_LT.Count;
+        // LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        // LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        // PurchaseLine.Reset();
+        // PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        // PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        // PurchaseLineCount := PurchaseLine.Count;
 
         // // [GIVEN] Einkaufsbestellung buchen (liefern)
-        // PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT, TRUE, TRUE);
+        // PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, TRUE);
 
-        // PurchRcptLine_LT.Reset();
-        // PurchRcptLine_LT.SetRange("Order No.", PurchaseHeader_LT."No.");
-        // PurchRcptLine_LT.FindFirst();
-        // PurchRcptHeader_LT.Get(PurchRcptLine_LT."Document No.");
-        // PurchRcptHeader_LT.TESTFIELD("Received Not Invoiced", FALSE);
+        // PurchRcptLine.Reset();
+        // PurchRcptLine.SetRange("Order No.", PurchaseHeader."No.");
+        // PurchRcptLine.FindFirst();
+        // PurchRcptHeader.Get(PurchRcptLine."Document No.");
+        // PurchRcptHeader.TESTFIELD("Received Not Invoiced", FALSE);
 
         // // [WHEN] Einkaufslieferung stornieren
-        // UndoPurchaseReceiptLine_LC.SetHideDialog(TRUE);
-        // UndoPurchaseReceiptLine_LC.RUN(PurchRcptLine_LT);
+        // UndoPurchaseReceiptLine.SetHideDialog(TRUE);
+        // UndoPurchaseReceiptLine.RUN(PurchRcptLine);
 
         // // [THEN] Einkaufslieferung muss storniert sein
     end;
@@ -1002,10 +995,10 @@ codeunit 92005 "FN Purchase Documents"
     [Test]
     procedure CreatePurchaseOrderWithItemWithAdvText()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
-        AdvancedTextMgtHeader_LT: Record "Advanced Text Mgt. Header";
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
+        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [AdvText]
@@ -1014,31 +1007,31 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create purchase order for items with adv text
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Loop through sales lines
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.FindSet();
         REPEAT
             // [THEN] Adv text must be copied to purchase line
-            AdvancedTextMgtHeader_LT.Reset();
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 1", '1');
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 2", PurchaseLine_LT."Document No.");
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 3", FORMAT(PurchaseLine_LT."Line No."));
-            Assert_GC.RecordIsNotEmpty(AdvancedTextMgtHeader_LT);
-        UNTIL PurchaseLine_LT.Next() = 0;
+            AdvancedTextMgtHeader.Reset();
+            AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
+            AdvancedTextMgtHeader.SetRange("Source Field 2", PurchaseLine."Document No.");
+            AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+            Assert.RecordIsNotEmpty(AdvancedTextMgtHeader);
+        UNTIL PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure CreatePurchaseOrderWithItemWithAdvTextAndDeletePurchLine()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
-        AdvancedTextMgtHeader_LT: Record "Advanced Text Mgt. Header";
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
+        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [AdvText]
@@ -1047,45 +1040,45 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create purchase order for items with adv text
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader, Location.Code, '');
 
         // [GIVEN] Adv texts must be copied to purchase lines
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.FindSet();
         REPEAT
-            AdvancedTextMgtHeader_LT.Reset();
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 1", '1');
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 2", PurchaseLine_LT."Document No.");
-            AdvancedTextMgtHeader_LT.SetRange("Source Field 3", FORMAT(PurchaseLine_LT."Line No."));
-            AdvancedTextMgtHeader_LT.FindFirst();
-        UNTIL PurchaseLine_LT.Next() = 0;
+            AdvancedTextMgtHeader.Reset();
+            AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
+            AdvancedTextMgtHeader.SetRange("Source Field 2", PurchaseLine."Document No.");
+            AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+            AdvancedTextMgtHeader.FindFirst();
+        UNTIL PurchaseLine.Next() = 0;
 
         // [WHEN] Delete purchase line
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.DELETEALL(TRUE);
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.DELETEALL(TRUE);
 
         // [THEN] Adv text must be deleted
-        AdvancedTextMgtHeader_LT.Reset();
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 1", '1');
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 2", PurchaseLine_LT."Document No.");
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 3", FORMAT(PurchaseLine_LT."Line No."));
-        Assert_GC.RecordIsEmpty(AdvancedTextMgtHeader_LT);
+        AdvancedTextMgtHeader.Reset();
+        AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
+        AdvancedTextMgtHeader.SetRange("Source Field 2", PurchaseLine."Document No.");
+        AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+        Assert.RecordIsEmpty(AdvancedTextMgtHeader);
     end;
 
     [Test]
     procedure CreatePurchaseOrderWithItemWithAdvTextAndUpdatePurchLine()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
-        AdvancedTextMgtHeader_LT: Record "Advanced Text Mgt. Header";
-        ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record Item;
+        PurchaseHeader: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
+        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
+        ItemVariant: Record "Item Variant";
+        Item: Record Item;
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [AdvText]
@@ -1094,37 +1087,37 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create purchase order for items with adv text
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrderWithAdvTextItemLine_FN(PurchaseHeader, Location.Code, '');
 
         // [GIVEN] Create new item without Adv Texts
-        LibraryInventoryFN_GC.CreateItemFN(Item_LT, ItemVariant_LT);
+        LibraryInventoryFN.CreateItemFN(Item, ItemVariant);
 
         // [WHEN] Find first sales line and change item no.
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.FindFirst();
-        PurchaseLine_LT.Validate("No.", Item_LT."No.");
-        PurchaseLine_LT.MODIFY(TRUE);
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.FindFirst();
+        PurchaseLine.Validate("No.", Item."No.");
+        PurchaseLine.MODIFY(TRUE);
 
         // [THEN] Adv text for sales line must be deleted because new item has no adv. text
-        AdvancedTextMgtHeader_LT.Reset();
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 1", '1');
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 2", PurchaseLine_LT."Document No.");
-        AdvancedTextMgtHeader_LT.SetRange("Source Field 3", FORMAT(PurchaseLine_LT."Line No."));
-        Assert_GC.RecordIsEmpty(AdvancedTextMgtHeader_LT);
+        AdvancedTextMgtHeader.Reset();
+        AdvancedTextMgtHeader.SetRange("Source Field 1", '1');
+        AdvancedTextMgtHeader.SetRange("Source Field 2", PurchaseLine."Document No.");
+        AdvancedTextMgtHeader.SetRange("Source Field 3", FORMAT(PurchaseLine."Line No."));
+        Assert.RecordIsEmpty(AdvancedTextMgtHeader);
     end;
 
     [Test]
     procedure CheckGetPurchPrice_FN()
     var
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        PurchaseLine_LT: Record "Purchase Line";
-        PurchasePrice_LT: Record "Purchase Price";
-        Vendor_LT: Record Vendor;
-        PurchPriceCalcFunctions_LC: Codeunit "Purch. Price Calc. Functions";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PurchaseLine: Record "Purchase Line";
+        PurchasePrice: Record "Purchase Price";
+        Vendor: Record Vendor;
+        PurchPriceCalcFunctions: Codeunit "Purch. Price Calc. Functions";
     begin
         // beterna SKe 30.09.2019
         // [SCENARIO] Check fashion purchase price finding
@@ -1132,32 +1125,31 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create item
-        LibraryInventoryFN_GC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
 
         // [GIVEN] Create vendor
-        LibraryPurchase_GC.CreateVendor(Vendor_LT);
+        LibraryPurchase.CreateVendor(Vendor);
 
         // [GIVEN] Create purchase price for item and vendor
-        LibraryCosting_GC.CreatePurchasePrice(PurchasePrice_LT, Vendor_LT."No.", Item_LT."No.", WorkDate(), '', '', '', 0);
-        PurchasePrice_LT."Direct Unit Cost" := Item_LT."Unit Cost";
-        PurchasePrice_LT.Modify();
+        LibraryCosting.CreatePurchasePrice(PurchasePrice, Vendor."No.", Item."No.", WorkDate(), '', '', '', 0);
+        PurchasePrice."Direct Unit Cost" := Item."Unit Cost";
+        PurchasePrice.Modify();
 
         // [WHEN] Execute GetPurchPrice_FN()
-        PurchPriceCalcFunctions_LC.GetPurchPrice_FN(PurchaseLine_LT, Vendor_LT."No.", Item_LT."No.", ItemVariant_LT, '', WorkDate(), '', '');
+        PurchPriceCalcFunctions.GetPurchPrice_FN(PurchaseLine, Vendor."No.", Item."No.", ItemVariant, '', WorkDate(), '', '');
 
         // [THEN] Purchase price equals purchase price on item
-        Assert_GC.AreEqual(Item_LT."Unit Cost", PurchaseLine_LT."Direct Unit Cost", 'Unit Prices not equal');
+        Assert.AreEqual(Item."Unit Cost", PurchaseLine."Direct Unit Cost", 'Unit Prices not equal');
     end;
 
     [Test]
     procedure SetPurchRcptLineQtyInInvoice_FN()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeader2_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PostedDocumentNo_L: Code[20];
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeader2: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [Invoice]
@@ -1166,37 +1158,36 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create purchase order and receive
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
 
         // [WHEN] Create new purchase invoice and add all purchase receipt lines
-        LibraryPurchaseFN_GC.InvoicePostedPurchaseOrder_FN(PurchaseHeader2_LT, PurchaseHeader_LT);
+        LibraryPurchaseFN.InvoicePostedPurchaseOrder_FN(PurchaseHeader2, PurchaseHeader);
 
         // [THEN] Purchase receipt lines are complete in purchase invoice
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.FindSet();
         REPEAT
-            PurchRcptLine_LT.Reset();
-            PurchRcptLine_LT.SetRange("Order No.", PurchaseLine_LT."Document No.");
-            PurchRcptLine_LT.SetRange("Order Line No.", PurchaseLine_LT."Line No.");
-            PurchRcptLine_LT.FindFirst();
-            PurchRcptLine_LT.TESTFIELD("Complete in Invoice", TRUE);
-            PurchRcptLine_LT.TESTFIELD("Quantity in Invoice", PurchaseLine_LT.Quantity);
-        UNTIL PurchaseLine_LT.Next() = 0;
+            PurchRcptLine.Reset();
+            PurchRcptLine.SetRange("Order No.", PurchaseLine."Document No.");
+            PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
+            PurchRcptLine.FindFirst();
+            PurchRcptLine.TESTFIELD("Complete in Invoice", TRUE);
+            PurchRcptLine.TESTFIELD("Quantity in Invoice", PurchaseLine.Quantity);
+        UNTIL PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure UpdatePurchRcptLineQtyInInvoice_FN()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeader2_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PostedDocumentNo_L: Code[20];
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeader2: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [Invoice]
@@ -1205,44 +1196,43 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create purchase order and receive
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
 
         // [GIVEN] Create new purchase invoice and add all purchase receipt lines
-        LibraryPurchaseFN_GC.InvoicePostedPurchaseOrder_FN(PurchaseHeader2_LT, PurchaseHeader_LT);
+        LibraryPurchaseFN.InvoicePostedPurchaseOrder_FN(PurchaseHeader2, PurchaseHeader);
 
         // [WHEN] Delete first purchase line (invoice)
-        PurchRcptLine_LT.Reset();
-        PurchRcptLine_LT.SetRange("Order No.", PurchaseHeader_LT."No.");
-        PurchRcptLine_LT.SetRange("Order Line No.", 10000);
-        PurchRcptLine_LT.FindFirst();
+        PurchRcptLine.Reset();
+        PurchRcptLine.SetRange("Order No.", PurchaseHeader."No.");
+        PurchRcptLine.SetRange("Order Line No.", 10000);
+        PurchRcptLine.FindFirst();
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader2_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader2_LT."No.");
-        PurchaseLine_LT.SetRange("Receipt No.", PurchRcptLine_LT."Document No.");
-        PurchaseLine_LT.SetRange("Receipt Line No.", PurchRcptLine_LT."Line No.");
-        PurchaseLine_LT.FindFirst();
-        PurchaseLine_LT.DELETE(TRUE);
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader2."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader2."No.");
+        PurchaseLine.SetRange("Receipt No.", PurchRcptLine."Document No.");
+        PurchaseLine.SetRange("Receipt Line No.", PurchRcptLine."Line No.");
+        PurchaseLine.FindFirst();
+        PurchaseLine.DELETE(TRUE);
 
         // [THEN] Purchase receipt line is not complete in purchase invoice "quantity in invoice" is zero.
-        PurchRcptLine_LT.Reset();
-        PurchRcptLine_LT.SetRange("Order No.", PurchaseHeader_LT."No.");
-        PurchRcptLine_LT.SetRange("Order Line No.", 10000);
-        PurchRcptLine_LT.FindFirst();
-        PurchRcptLine_LT.TESTFIELD("Complete in Invoice", FALSE);
-        PurchRcptLine_LT.TESTFIELD("Quantity in Invoice", 0);
+        PurchRcptLine.Reset();
+        PurchRcptLine.SetRange("Order No.", PurchaseHeader."No.");
+        PurchRcptLine.SetRange("Order Line No.", 10000);
+        PurchRcptLine.FindFirst();
+        PurchRcptLine.TESTFIELD("Complete in Invoice", FALSE);
+        PurchRcptLine.TESTFIELD("Quantity in Invoice", 0);
     end;
 
     [Test]
     procedure InsertDescLineWithOrderNoInInvoice()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeader2_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
-        PostedDocumentNo_L: Code[20];
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeader2: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
     begin
         // beterna SKe 02.01.2020
         // [FEATURE] [Purchase] [Invoice]
@@ -1251,32 +1241,31 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create purchase order and receive
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
 
         // [WHEN] Create new purchase invoice and add all purchase receipt lines
-        LibraryPurchaseFN_GC.InvoicePostedPurchaseOrder_FN(PurchaseHeader2_LT, PurchaseHeader_LT);
+        LibraryPurchaseFN.InvoicePostedPurchaseOrder_FN(PurchaseHeader2, PurchaseHeader);
 
         // [THEN] First line of purchase invoice must be a description line
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader2_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader2_LT."No.");
-        PurchaseLine_LT.SetRange("Line No.", 10000);
-        PurchaseLine_LT.FindFirst();
-        PurchaseLine_LT.TestField(Type, PurchaseLine_LT.Type::" ");
-        PurchaseLine_LT.TestField(Description);
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader2."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader2."No.");
+        PurchaseLine.SetRange("Line No.", 10000);
+        PurchaseLine.FindFirst();
+        PurchaseLine.TestField(Type, PurchaseLine.Type::" ");
+        PurchaseLine.TestField(Description);
     end;
 
     [Test]
     procedure SetReturnShipmentLineQtyInCrMemo_FN()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeader2_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
-        PostedDocumentNo_L: Code[20];
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeader2: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
+        ReturnShipmentLine: Record "Return Shipment Line";
     begin
         // beterna SKe 01.10.2019
         // [FEATURE] [Purchase] [Credit Memo]
@@ -1285,45 +1274,44 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create purchase return order and ship
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseReturnOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseReturnOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
 
         // [GIVEN] Create new purchase credit memo and add all return shipment lines
-        LibraryPurchaseFN_GC.InvoicePostedPurchaseReturnOrder_FN(PurchaseHeader2_LT, PurchaseHeader_LT);
+        LibraryPurchaseFN.InvoicePostedPurchaseReturnOrder_FN(PurchaseHeader2, PurchaseHeader);
 
         // [WHEN] Delete first purchase line (credit memo)
-        ReturnShipmentLine_LT.Reset();
-        ReturnShipmentLine_LT.SetRange("Return Order No.", PurchaseHeader_LT."No.");
-        ReturnShipmentLine_LT.SetRange("Return Order Line No.", 10000);
-        ReturnShipmentLine_LT.FindFirst();
+        ReturnShipmentLine.Reset();
+        ReturnShipmentLine.SetRange("Return Order No.", PurchaseHeader."No.");
+        ReturnShipmentLine.SetRange("Return Order Line No.", 10000);
+        ReturnShipmentLine.FindFirst();
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader2_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader2_LT."No.");
-        PurchaseLine_LT.SetRange("Return Shipment No.", ReturnShipmentLine_LT."Document No.");
-        PurchaseLine_LT.SetRange("Return Shipment Line No.", ReturnShipmentLine_LT."Line No.");
-        PurchaseLine_LT.FindFirst();
-        PurchaseLine_LT.DELETE(TRUE);
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader2."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader2."No.");
+        PurchaseLine.SetRange("Return Shipment No.", ReturnShipmentLine."Document No.");
+        PurchaseLine.SetRange("Return Shipment Line No.", ReturnShipmentLine."Line No.");
+        PurchaseLine.FindFirst();
+        PurchaseLine.DELETE(TRUE);
 
         // [THEN] Purchase receipt line is not complete in purchase invoice "quantity in invoice" is zero.
-        ReturnShipmentLine_LT.Reset();
-        ReturnShipmentLine_LT.SetRange("Return Order No.", PurchaseHeader_LT."No.");
-        ReturnShipmentLine_LT.SetRange("Return Order Line No.", 10000);
-        ReturnShipmentLine_LT.FindFirst();
-        ReturnShipmentLine_LT.TESTFIELD("Complete in Cr. Memo", FALSE);
-        ReturnShipmentLine_LT.TESTFIELD("Quantity in Cr. Memo", 0);
+        ReturnShipmentLine.Reset();
+        ReturnShipmentLine.SetRange("Return Order No.", PurchaseHeader."No.");
+        ReturnShipmentLine.SetRange("Return Order Line No.", 10000);
+        ReturnShipmentLine.FindFirst();
+        ReturnShipmentLine.TESTFIELD("Complete in Cr. Memo", FALSE);
+        ReturnShipmentLine.TESTFIELD("Quantity in Cr. Memo", 0);
     end;
 
     [Test]
     procedure UpdateReturnShipmentLineQtyInCrMemo_FN()
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeader2_LT: Record "Purchase Header";
-        Location_LT: Record Location;
-        PurchaseLine_LT: Record "Purchase Line";
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
-        PostedDocumentNo_L: Code[20];
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeader2: Record "Purchase Header";
+        Location: Record Location;
+        PurchaseLine: Record "Purchase Line";
+        ReturnShipmentLine: Record "Return Shipment Line";
     begin
         // beterna SKe 01.10.2019
         // [FEATURE] [Purchase] [Credit Memo]
@@ -1333,39 +1321,39 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create purchase return order and ship
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibraryPurchaseFN_GC.CreatePurchaseReturnOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        PostedDocumentNo_L := LibraryPurchase_GC.PostPurchaseDocument(PurchaseHeader_LT, TRUE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryPurchaseFN.CreatePurchaseReturnOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryPurchase.PostPurchaseDocument(PurchaseHeader, TRUE, FALSE);
 
         // [WHEN] Create new purchase credit memo and add all return shipment lines
-        LibraryPurchaseFN_GC.InvoicePostedPurchaseReturnOrder_FN(PurchaseHeader2_LT, PurchaseHeader_LT);
+        LibraryPurchaseFN.InvoicePostedPurchaseReturnOrder_FN(PurchaseHeader2, PurchaseHeader);
 
         // [THEN] Return receipt lines are complete in purchase credit memo
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.FindSet();
         REPEAT
-            ReturnShipmentLine_LT.Reset();
-            ReturnShipmentLine_LT.SetRange("Return Order No.", PurchaseLine_LT."Document No.");
-            ReturnShipmentLine_LT.SetRange("Return Order Line No.", PurchaseLine_LT."Line No.");
-            ReturnShipmentLine_LT.FindFirst();
-            ReturnShipmentLine_LT.TESTFIELD("Complete in Cr. Memo", TRUE);
-            ReturnShipmentLine_LT.TESTFIELD("Quantity in Cr. Memo", PurchaseLine_LT.Quantity);
-        UNTIL PurchaseLine_LT.Next() = 0;
+            ReturnShipmentLine.Reset();
+            ReturnShipmentLine.SetRange("Return Order No.", PurchaseLine."Document No.");
+            ReturnShipmentLine.SetRange("Return Order Line No.", PurchaseLine."Line No.");
+            ReturnShipmentLine.FindFirst();
+            ReturnShipmentLine.TESTFIELD("Complete in Cr. Memo", TRUE);
+            ReturnShipmentLine.TESTFIELD("Quantity in Cr. Memo", PurchaseLine.Quantity);
+        UNTIL PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure PurchaseOrderCreationWithCommission()
     var
-        Agent_LT: Record Agent;
-        DocCommissionLine_LT: Record "Document Commission Line";
-        Location_LT: Record Location;
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
-        NoOfDocComLines_L: Decimal;
-        NoOfPurchLines_L: Decimal;
+        Agent: Record Agent;
+        DocumentCommissionLine: Record "Document Commission Line";
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        LibrarySalesFN: Codeunit "Library - Sales FN";
+        NoOfDocComLines: Decimal;
+        NoOfPurchLines: Decimal;
     begin
         // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [Commission]
@@ -1375,56 +1363,56 @@ codeunit 92005 "FN Purchase Documents"
 
         // [GIVEN] Create purchase order with agent.
         // Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN_LC.CreateAgent(Agent_LT);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        PurchaseHeader_LT.Validate("Agent No.", Agent_LT.Code);
-        PurchaseHeader_LT.Modify();
+        LibrarySalesFN.CreateAgent(Agent);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        PurchaseHeader.Validate("Agent No.", Agent.Code);
+        PurchaseHeader.Modify();
 
         // [WHEN] Release purchase order
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [THEN] commission lines created and calculated.
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         REPEAT
-            PurchaseLine_LT.TESTFIELD("Agent No.", PurchaseHeader_LT."Agent No.");
+            PurchaseLine.TESTFIELD("Agent No.", PurchaseHeader."Agent No.");
 
             // check existance (on purchase line insert)
-            DocCommissionLine_LT.Reset();
-            DocCommissionLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-            DocCommissionLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-            DocCommissionLine_LT.SetRange("Document Line No.", PurchaseLine_LT."Line No.");
-            DocCommissionLine_LT.FindFirst();
-            DocCommissionLine_LT.TESTFIELD("Agent No.", PurchaseLine_LT."Agent No.");
+            DocumentCommissionLine.Reset();
+            DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
+            DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
+            DocumentCommissionLine.SetRange("Document Line No.", PurchaseLine."Line No.");
+            DocumentCommissionLine.FindFirst();
+            DocumentCommissionLine.TESTFIELD("Agent No.", PurchaseLine."Agent No.");
 
             // check calculation (on release)
-            DocCommissionLine_LT.TESTFIELD(Amount, PurchaseLine_LT.Amount);
-            DocCommissionLine_LT.TESTFIELD("Amount Including VAT", PurchaseLine_LT."Amount Including VAT");
-            DocCommissionLine_LT.TESTFIELD("Discount %", PurchaseLine_LT."Line Discount %");
+            DocumentCommissionLine.TESTFIELD(Amount, PurchaseLine.Amount);
+            DocumentCommissionLine.TESTFIELD("Amount Including VAT", PurchaseLine."Amount Including VAT");
+            DocumentCommissionLine.TESTFIELD("Discount %", PurchaseLine."Line Discount %");
 
-        UNTIL PurchaseLine_LT.Next() = 0;
+        UNTIL PurchaseLine.Next() = 0;
 
-        DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        DocCommissionLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        NoOfDocComLines_L := DocCommissionLine_LT.Count;
-        NoOfPurchLines_L := PurchaseLine_LT.Count;
-        Assert_GC.AreEqual(NoOfPurchLines_L, NoOfDocComLines_L, 'no. of commission lines not identical');
+        DocumentCommissionLine.Reset();
+        DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
+        NoOfDocComLines := DocumentCommissionLine.Count;
+        NoOfPurchLines := PurchaseLine.Count;
+        Assert.AreEqual(NoOfPurchLines, NoOfDocComLines, 'no. of commission lines not identical');
     end;
 
     [Test]
     procedure PurchaseOrderCreationWithCommissionAndReopenSO()
     var
-        Agent_LT: Record Agent;
-        DocCommissionLine_LT: Record "Document Commission Line";
-        Location_LT: Record Location;
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
+        Agent: Record Agent;
+        DocumentCommissionLine: Record "Document Commission Line";
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        LibrarySalesFN: Codeunit "Library - Sales FN";
     begin
         // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [Commission]
@@ -1434,56 +1422,56 @@ codeunit 92005 "FN Purchase Documents"
 
         // [GIVEN] Create purchase order with agent.
         // Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN_LC.CreateAgent(Agent_LT);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        PurchaseHeader_LT.Validate("Agent No.", Agent_LT.Code);
-        PurchaseHeader_LT.Modify();
+        LibrarySalesFN.CreateAgent(Agent);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        PurchaseHeader.Validate("Agent No.", Agent.Code);
+        PurchaseHeader.Modify();
 
         // [GIVEN] Release purchase order
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [WHEN] Reopen purchase order
-        LibraryPurchase_GC.ReopenPurchaseDocument(PurchaseHeader_LT);
+        LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
 
         // [THEN] No comm. lines existing
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         repeat
-            DocCommissionLine_LT.Reset();
-            DocCommissionLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-            DocCommissionLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-            DocCommissionLine_LT.SetRange("Document Line No.", PurchaseLine_LT."Line No.");
-            DocCommissionLine_LT.FindSet();
+            DocumentCommissionLine.Reset();
+            DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
+            DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
+            DocumentCommissionLine.SetRange("Document Line No.", PurchaseLine."Line No.");
+            DocumentCommissionLine.FindSet();
             repeat
-                DocCommissionLine_LT.TestField(Amount, 0);
-                DocCommissionLine_LT.TestField("Amount Including VAT", 0);
-                DocCommissionLine_LT.TestField("Discount Amount", 0);
-                DocCommissionLine_LT.TestField("Currency Code", '');
-                DocCommissionLine_LT.TestField("Posting Date", 0D);
-                DocCommissionLine_LT.TestField("Calculated Commission %", 0);
-                DocCommissionLine_LT.TestField("Commission Amount", 0);
-                DocCommissionLine_LT.TestField("Base Amount", 0);
-                DocCommissionLine_LT.TestField(Status, DocCommissionLine_LT.Status::Open);
-            until DocCommissionLine_LT.Next() = 0;
-        until PurchaseLine_LT.Next() = 0;
+                DocumentCommissionLine.TestField(Amount, 0);
+                DocumentCommissionLine.TestField("Amount Including VAT", 0);
+                DocumentCommissionLine.TestField("Discount Amount", 0);
+                DocumentCommissionLine.TestField("Currency Code", '');
+                DocumentCommissionLine.TestField("Posting Date", 0D);
+                DocumentCommissionLine.TestField("Calculated Commission %", 0);
+                DocumentCommissionLine.TestField("Commission Amount", 0);
+                DocumentCommissionLine.TestField("Base Amount", 0);
+                DocumentCommissionLine.TestField(Status, DocumentCommissionLine.Status::Open);
+            until DocumentCommissionLine.Next() = 0;
+        until PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure PurchaseOrderCreationWithCommissionAndRecreatePurchaseLines()
     var
-        Agent_LT: Record Agent;
-        DocCommissionLine_LT: Record "Document Commission Line";
-        Location_LT: Record Location;
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        PurchaseLine2_LT: Record "Purchase Line";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
-        NoOfDocComLines_L: Decimal;
-        NoOfPurchLines_L: Decimal;
+        Agent: Record Agent;
+        DocumentCommissionLine: Record "Document Commission Line";
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        PurchaseLine2: Record "Purchase Line";
+        LibrarySalesFN: Codeunit "Library - Sales FN";
+        NoOfDocComLines: Decimal;
+        NoOfPurchLines: Decimal;
     begin
         // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [Commission]
@@ -1493,63 +1481,63 @@ codeunit 92005 "FN Purchase Documents"
 
         // [GIVEN] Create purchase order with agent.
         // Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN_LC.CreateAgent(Agent_LT);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibrarySalesFN.CreateAgent(Agent);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [GIVEN] Renumber purchase line line nos (simulate AutoSplitKey).
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         repeat
-            PurchaseLine2_LT := PurchaseLine_LT;
-            PurchaseLine2_LT."Line No." := PurchaseLine_LT."Line No." / 2;
-            PurchaseLine2_LT.Insert(true);
-            PurchaseLine_LT.Delete();
-        until PurchaseLine_LT.Next() = 0;
+            PurchaseLine2 := PurchaseLine;
+            PurchaseLine2."Line No." := PurchaseLine."Line No." / 2;
+            PurchaseLine2.Insert(true);
+            PurchaseLine.Delete();
+        until PurchaseLine.Next() = 0;
 
-        NoOfPurchLines_L := PurchaseLine_LT.Count;
+        NoOfPurchLines := PurchaseLine.Count;
 
         // validate agent no. to trigger commission line creation
-        PurchaseHeader_LT.Validate("Agent No.", Agent_LT.Code);
-        PurchaseHeader_LT.Modify();
+        PurchaseHeader.Validate("Agent No.", Agent.Code);
+        PurchaseHeader.Modify();
 
         // [WHEN] Trigger RecreateSalesLines() by validating new customer no. Store existing comm. lines in buffer
-        PurchaseHeader_LT.SetHideValidationDialog(true);
-        PurchaseHeader_LT.Validate("Pay-to Vendor No.", LibraryPurchase_GC.CreateVendorNo());
-        PurchaseHeader_LT.Modify();
+        PurchaseHeader.SetHideValidationDialog(true);
+        PurchaseHeader.Validate("Pay-to Vendor No.", LibraryPurchase.CreateVendorNo());
+        PurchaseHeader.Modify();
 
         // [THEN] Commission lines must be restored for new purchase line line nos (using 10000-steps).
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         repeat
-            DocCommissionLine_LT.Reset();
-            DocCommissionLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-            DocCommissionLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-            DocCommissionLine_LT.SetRange("Document Line No.", PurchaseLine_LT."Line No.");
-            DocCommissionLine_LT.FindFirst();
-        until PurchaseLine_LT.Next() = 0;
+            DocumentCommissionLine.Reset();
+            DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
+            DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
+            DocumentCommissionLine.SetRange("Document Line No.", PurchaseLine."Line No.");
+            DocumentCommissionLine.FindFirst();
+        until PurchaseLine.Next() = 0;
 
-        DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        DocCommissionLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        NoOfDocComLines_L := DocCommissionLine_LT.Count;
-        Assert_GC.AreEqual(NoOfPurchLines_L, NoOfDocComLines_L, 'no. of commission lines not identical');
+        DocumentCommissionLine.Reset();
+        DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
+        NoOfDocComLines := DocumentCommissionLine.Count;
+        Assert.AreEqual(NoOfPurchLines, NoOfDocComLines, 'no. of commission lines not identical');
     end;
 
     [Test]
     procedure PurchaseOrderCreationWithCommissionAndLineUpdates()
     var
-        Agent_LT: Record Agent;
-        DocCommissionLine_LT: Record "Document Commission Line";
-        Location_LT: Record Location;
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        LibrarySalesFN_LC: Codeunit "Library - Sales FN";
+        Agent: Record Agent;
+        DocumentCommissionLine: Record "Document Commission Line";
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        LibrarySalesFN: Codeunit "Library - Sales FN";
     begin
         // beterna SKe 06.02.2020
         // [FEATURE] [Purchase] [Commission]
@@ -1559,44 +1547,43 @@ codeunit 92005 "FN Purchase Documents"
 
         // [GIVEN] Create purchase order with agent.
         // Create location.
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
         // Create agent
-        LibrarySalesFN_LC.CreateAgent(Agent_LT);
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
+        LibrarySalesFN.CreateAgent(Agent);
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Change agent on first purchase line.
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindFirst();
-        CLEAR(Agent_LT);
-        LibrarySalesFN_LC.CreateAgent(Agent_LT);
-        PurchaseLine_LT.Validate("Agent No.", Agent_LT.Code);
-        PurchaseLine_LT.Modify();
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindFirst();
+        CLEAR(Agent);
+        LibrarySalesFN.CreateAgent(Agent);
+        PurchaseLine.Validate("Agent No.", Agent.Code);
+        PurchaseLine.Modify();
 
         // [THEN] commission line must be updated with new agent.
-        DocCommissionLine_LT.Reset();
-        DocCommissionLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        DocCommissionLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        DocCommissionLine_LT.SetRange("Document Line No.", PurchaseLine_LT."Line No.");
-        DocCommissionLine_LT.FindFirst();
-        Assert_GC.AreEqual(Agent_LT."Commission %", DocCommissionLine_LT."Commission %", 'Commission % not identical');
-        Assert_GC.AreEqual(PurchaseLine_LT."Agent No.", DocCommissionLine_LT."Agent No.", 'Agent No.not identical');
+        DocumentCommissionLine.Reset();
+        DocumentCommissionLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
+        DocumentCommissionLine.SetRange("Document Line No.", PurchaseLine."Line No.");
+        DocumentCommissionLine.FindFirst();
+        Assert.AreEqual(Agent."Commission %", DocumentCommissionLine."Commission %", 'Commission % not identical');
+        Assert.AreEqual(PurchaseLine."Agent No.", DocumentCommissionLine."Agent No.", 'Agent No.not identical');
     end;
 
     [Test]
     procedure CheckCompleteWhseReceipts()
     var
-        FashionSetup_LT: Record "Fashion Setup";
-        Location_LT: Record Location;
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        WarehouseEmployee_LT: Record "Warehouse Employee";
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedDocumentNo_L: Code[20];
+        FashionSetup: Record "Fashion Setup";
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        WarehouseEmployee: Record "Warehouse Employee";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
     begin
         // beterna SKe 22.04.2020
         // [FEATURE] [Purchase]
@@ -1604,61 +1591,60 @@ codeunit 92005 "FN Purchase Documents"
 
         Initialize();
 
-        // [GIVEN] Enable FashionSetup_LT."Complete Whse. Receipts"
-        FashionSetup_LT.Get();
-        FashionSetup_LT."Complete Whse. Receipts" := true;
-        FashionSetup_LT.Modify();
+        // [GIVEN] Enable FashionSetup."Complete Whse. Receipts"
+        FashionSetup.Get();
+        FashionSetup."Complete Whse. Receipts" := true;
+        FashionSetup.Modify();
 
         // [GIVEN] Create Purchase Order with warehouse receipt
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, true, false); // Require Receive
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, false);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), false);
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
         // [GIVEN] Set "Qty. to Receive" to "1" on warehouse receipt line (partial delivery).
-        WarehouseReceiptHeader_LT.Reset();
-        WarehouseReceiptHeader_LT.FindLast();
+        WarehouseReceiptHeader.Reset();
+        WarehouseReceiptHeader.FindLast();
 
-        WarehouseReceiptLine_LT.Reset();
-        WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_LT."No.");
-        WarehouseReceiptLine_LT.FindSet();
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+        WarehouseReceiptLine.FindSet();
         repeat
-            WarehouseReceiptLine_LT.Validate("Qty. to Receive", 1);
-            WarehouseReceiptLine_LT.Modify();
-        until WarehouseReceiptLine_LT.Next() = 0;
+            WarehouseReceiptLine.Validate("Qty. to Receive", 1);
+            WarehouseReceiptLine.Modify();
+        until WarehouseReceiptLine.Next() = 0;
 
         // [WHEN] Post warehouse receipt
-        ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.", 0, false);
+        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] Warehouse shipment must be deleted
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         repeat
-            WarehouseReceiptLine_LT.Reset();
-            WarehouseReceiptLine_LT.SetRange("Source Type", DATABASE::"Purchase Line");
-            WarehouseReceiptLine_LT.SetRange("Source Document", WarehouseReceiptLine_LT."Source Document"::"Purchase Order");
-            WarehouseReceiptLine_LT.SetRange("Source No.", PurchaseLine_LT."Document No.");
-            WarehouseReceiptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
-            Assert_GC.RecordIsEmpty(WarehouseReceiptLine_LT);
-        until PurchaseLine_LT.Next() = 0;
+            WarehouseReceiptLine.Reset();
+            WarehouseReceiptLine.SetRange("Source Type", DATABASE::"Purchase Line");
+            WarehouseReceiptLine.SetRange("Source Document", WarehouseReceiptLine."Source Document"::"Purchase Order");
+            WarehouseReceiptLine.SetRange("Source No.", PurchaseLine."Document No.");
+            WarehouseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
+            Assert.RecordIsEmpty(WarehouseReceiptLine);
+        until PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure CheckDoNotCompleteWhseReceipts()
     var
-        FashionSetup_LT: Record "Fashion Setup";
-        Location_LT: Record Location;
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        WarehouseEmployee_LT: Record "Warehouse Employee";
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedDocumentNo_L: Code[20];
+        FashionSetup: Record "Fashion Setup";
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        WarehouseEmployee: Record "Warehouse Employee";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
     begin
         // beterna SKe 22.04.2020
         // [FEATURE] [Purchase]
@@ -1666,59 +1652,58 @@ codeunit 92005 "FN Purchase Documents"
 
         Initialize();
 
-        // [GIVEN] Disable FashionSetup_LT."Complete Whse. Receipts"
-        FashionSetup_LT.Get();
-        FashionSetup_LT."Complete Whse. Receipts" := false;
-        FashionSetup_LT.Modify();
+        // [GIVEN] Disable FashionSetup."Complete Whse. Receipts"
+        FashionSetup.Get();
+        FashionSetup."Complete Whse. Receipts" := false;
+        FashionSetup.Modify();
 
         // [GIVEN] Create Purchase Order with warehouse receipt
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, true, false); // Require Receive
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, false);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), false);
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
         // [GIVEN] Set "Qty. to Receive" to "1" on warehouse receipt line (partial delivery).
-        WarehouseReceiptHeader_LT.Reset();
-        WarehouseReceiptHeader_LT.FindLast();
+        WarehouseReceiptHeader.Reset();
+        WarehouseReceiptHeader.FindLast();
 
-        WarehouseReceiptLine_LT.Reset();
-        WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_LT."No.");
-        WarehouseReceiptLine_LT.FindSet();
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+        WarehouseReceiptLine.FindSet();
         repeat
-            WarehouseReceiptLine_LT.Validate("Qty. to Receive", 1);
-            WarehouseReceiptLine_LT.Modify();
-        until WarehouseReceiptLine_LT.Next() = 0;
+            WarehouseReceiptLine.Validate("Qty. to Receive", 1);
+            WarehouseReceiptLine.Modify();
+        until WarehouseReceiptLine.Next() = 0;
 
         // [WHEN] Post warehouse receipt
-        ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.", 0, false);
+        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] Warehouse receipt must NOT be deleted
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         repeat
-            WarehouseReceiptLine_LT.Reset();
-            WarehouseReceiptLine_LT.SetRange("Source Type", DATABASE::"Purchase Line");
-            WarehouseReceiptLine_LT.SetRange("Source Document", WarehouseReceiptLine_LT."Source Document"::"Purchase Order");
-            WarehouseReceiptLine_LT.SetRange("Source No.", PurchaseLine_LT."Document No.");
-            WarehouseReceiptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
-            Assert_GC.RecordIsNotEmpty(WarehouseReceiptLine_LT);
-        until PurchaseLine_LT.Next() = 0;
+            WarehouseReceiptLine.Reset();
+            WarehouseReceiptLine.SetRange("Source Type", DATABASE::"Purchase Line");
+            WarehouseReceiptLine.SetRange("Source Document", WarehouseReceiptLine."Source Document"::"Purchase Order");
+            WarehouseReceiptLine.SetRange("Source No.", PurchaseLine."Document No.");
+            WarehouseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
+            Assert.RecordIsNotEmpty(WarehouseReceiptLine);
+        until PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure CheckLCYAmountsOnWhseReceipt()
     var
-        Location_LT: Record Location;
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        WarehouseEmployee_LT: Record "Warehouse Employee";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedDocumentNo_L: Code[20];
+        Location: Record Location;
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        WarehouseEmployee: Record "Warehouse Employee";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
     begin
         // beterna SKe 06.06.2019
         // [FEATURE] [Purchase]
@@ -1727,49 +1712,48 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create Purchase Order
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, true, false); // Require Receive
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, false);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), false);
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
         // [WHEN] Post Warehouse Receipt
-        ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.", 0, false);
+        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] Amount LCY fields must be calculated.
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         repeat
             // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
-            PostedWhseReceiptLine_LT.Reset();
-            PostedWhseReceiptLine_LT.SetRange("Source Type", DATABASE::"Purchase Line");
-            PostedWhseReceiptLine_LT.SetRange("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Purchase Order");
-            PostedWhseReceiptLine_LT.SetRange("Source No.", PurchaseLine_LT."Document No.");
-            PostedWhseReceiptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
-            PostedWhseReceiptLine_LT.FindFirst();
+            PostedWhseReceiptLine.Reset();
+            PostedWhseReceiptLine.SetRange("Source Type", DATABASE::"Purchase Line");
+            PostedWhseReceiptLine.SetRange("Source Document", PostedWhseReceiptLine."Source Document"::"Purchase Order");
+            PostedWhseReceiptLine.SetRange("Source No.", PurchaseLine."Document No.");
+            PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
+            PostedWhseReceiptLine.FindFirst();
             // Direct Unit Cost must be filled
-            Assert_GC.AreNotEqual(PostedWhseReceiptLine_LT."Direct Unit Cost", 0, 'Dir. Unit Cost is zero');
+            Assert.AreNotEqual(PostedWhseReceiptLine."Direct Unit Cost", 0, 'Dir. Unit Cost is zero');
             // Use Currency code of company
-            Assert_GC.AreEqual(PostedWhseReceiptLine_LT."Currency Code", '', 'Currency Code differs');
+            Assert.AreEqual(PostedWhseReceiptLine."Currency Code", '', 'Currency Code differs');
             // Check Amount fields
-            Assert_GC.AreEqual(PostedWhseReceiptLine_LT."Amount (LCY)", PostedWhseReceiptLine_LT.Amount, '"Amount (LCY)" differs');
+            Assert.AreEqual(PostedWhseReceiptLine."Amount (LCY)", PostedWhseReceiptLine.Amount, '"Amount (LCY)" differs');
 
-        until PurchaseLine_LT.Next() = 0;
+        until PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure CheckLCYAmountsOnWhseReceiptWithoutDirUnitCost()
     var
-        Location_LT: Record Location;
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
-        WarehouseEmployee_LT: Record "Warehouse Employee";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        PostedDocumentNo_L: Code[20];
+        Location: Record Location;
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        WarehouseEmployee: Record "Warehouse Employee";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
     begin
         // beterna SKe 06.06.2019
         // [FEATURE] [Purchase]
@@ -1778,71 +1762,63 @@ codeunit 92005 "FN Purchase Documents"
         Initialize();
 
         // [GIVEN] Create Purchase Order without direct unit cost
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, true, false); // Require Receive
-        LibraryPurchaseFN_GC.CreatePurchaseOrder_FN(PurchaseHeader_LT, Location_LT.Code, '');
-        LibraryWarehouse_GC.CreateWarehouseEmployee(WarehouseEmployee_LT, Location_LT.Code, false);
-        PostedDocumentNo_L := NoSeriesManagement_LC.GetNextNo(PurchaseHeader_LT."Receiving No. Series", WorkDate(), false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
 
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         repeat
-            PurchaseLine_LT.Validate("Direct Unit Cost", 0);
-            PurchaseLine_LT.Modify();
-        until PurchaseLine_LT.Next() = 0;
+            PurchaseLine.Validate("Direct Unit Cost", 0);
+            PurchaseLine.Modify();
+        until PurchaseLine.Next() = 0;
 
-        LibraryPurchase_GC.ReleasePurchaseDocument(PurchaseHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromPO(PurchaseHeader_LT);
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
         // [WHEN] Post Warehouse Receipt
-        ReceiveWarehouseDocument_FN(PurchaseHeader_LT."No.", 0, false);
+        LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // [THEN] Amount LCY fields must be zero.
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_LT."No.");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_LT."Document Type");
-        PurchaseLine_LT.FindSet();
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.FindSet();
         repeat
             // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
-            PostedWhseReceiptLine_LT.Reset();
-            PostedWhseReceiptLine_LT.SetRange("Source Type", DATABASE::"Purchase Line");
-            PostedWhseReceiptLine_LT.SetRange("Source Document", PostedWhseReceiptLine_LT."Source Document"::"Purchase Order");
-            PostedWhseReceiptLine_LT.SetRange("Source No.", PurchaseLine_LT."Document No.");
-            PostedWhseReceiptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
-            PostedWhseReceiptLine_LT.FindFirst();
+            PostedWhseReceiptLine.Reset();
+            PostedWhseReceiptLine.SetRange("Source Type", DATABASE::"Purchase Line");
+            PostedWhseReceiptLine.SetRange("Source Document", PostedWhseReceiptLine."Source Document"::"Purchase Order");
+            PostedWhseReceiptLine.SetRange("Source No.", PurchaseLine."Document No.");
+            PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
+            PostedWhseReceiptLine.FindFirst();
             // Direct Unit Cost must be filled
-            Assert_GC.AreEqual(PostedWhseReceiptLine_LT."Direct Unit Cost", 0, 'Dir. Unit Cost not zero');
+            Assert.AreEqual(PostedWhseReceiptLine."Direct Unit Cost", 0, 'Dir. Unit Cost not zero');
             // Use Currency code of company
-            Assert_GC.AreEqual(PostedWhseReceiptLine_LT."Currency Code", '', 'Currency Code differs');
+            Assert.AreEqual(PostedWhseReceiptLine."Currency Code", '', 'Currency Code differs');
             // Check Amount fields
-            Assert_GC.AreEqual(PostedWhseReceiptLine_LT."Amount (LCY)", 0, '"Amount (LCY)" not zero');
-        until PurchaseLine_LT.Next() = 0;
+            Assert.AreEqual(PostedWhseReceiptLine."Amount (LCY)", 0, '"Amount (LCY)" not zero');
+        until PurchaseLine.Next() = 0;
     end;
 
+    #region handler
+
+    /// <summary>
+    /// Handler Einkaufsrechnung
+    /// </summary>
+    /// <param name="PurchaseInvoices"></param>
     [PageHandler]
     procedure PurchInvoicesPageHandler(var PurchaseInvoices: TestPage "Purchase Invoices")
     begin
-        // beterna SKe 14.06.2019
-        // Handler Einkaufsrechnung
         PurchaseInvoices.Close();
     end;
 
-    procedure ReceiveWarehouseDocument_FN(DocumentNo_P: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
-    var
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
-    begin
-        // beterna SKe 06.06.2019
-        // WE buchen mit FN Buchungsfunktion
-        WarehouseReceiptLine_LT.Reset();
-        WarehouseReceiptLine_LT.SetRange("Source No.", DocumentNo_P);
-        IF LineNo_P > 0 THEN
-            WarehouseReceiptLine_LT.SetRange("Source Line No.", LineNo_P);
-        WarehouseReceiptLine_LT.FindFirst();
-        WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_P);
-        WhsePostReceiptFN_LC.RUN(WarehouseReceiptLine_LT);
-    end;
+    #endregion handler
+
+    #region helpers
 
     local procedure VerifyGLEntry(DocumentNo: Code[20]; Amount: Decimal)
     var
@@ -1858,7 +1834,7 @@ codeunit 92005 "FN Purchase Documents"
         REPEAT
             TotalGLAmount += GLEntry.Amount;
         UNTIL GLEntry.Next() = 0;
-        Assert_GC.AreNearlyEqual(
+        Assert.AreNearlyEqual(
           Amount, TotalGLAmount, GeneralLedgerSetup."Amount Rounding Precision",
           STRSUBSTNO(AmountErr, GLEntry.FIELDCAPTION(Amount), Amount, GLEntry.TABLECAPTION));
     end;
@@ -1873,7 +1849,7 @@ codeunit 92005 "FN Purchase Documents"
         VendorLedgerEntry.SetRange("Document Type", VendorLedgerEntry."Document Type"::Invoice);
         VendorLedgerEntry.FindFirst();
         VendorLedgerEntry.CALCFIELDS("Amount (LCY)");
-        Assert_GC.AreNearlyEqual(
+        Assert.AreNearlyEqual(
           Amount, ABS(VendorLedgerEntry."Amount (LCY)"), GeneralLedgerSetup."Amount Rounding Precision",
           STRSUBSTNO(AmountErr, VendorLedgerEntry.FIELDCAPTION("Amount (LCY)"), Amount, VendorLedgerEntry.TABLECAPTION));
     end;
@@ -1890,7 +1866,7 @@ codeunit 92005 "FN Purchase Documents"
         REPEAT
             PurchaseAmount += ValueEntry."Purchase Amount (Actual)";
         UNTIL ValueEntry.Next() = 0;
-        Assert_GC.AreNearlyEqual(
+        Assert.AreNearlyEqual(
           Amount, PurchaseAmount, GeneralLedgerSetup."Amount Rounding Precision",
           STRSUBSTNO(AmountErr, ValueEntry.FIELDCAPTION("Purchase Amount (Actual)"), Amount, ValueEntry.TABLECAPTION));
     end;
@@ -1904,16 +1880,18 @@ codeunit 92005 "FN Purchase Documents"
         VATEntry.SetRange("Document No.", DocumentNo);
         VATEntry.SetRange("Document Type", VATEntry."Document Type"::Invoice);
         VATEntry.FindFirst();
-        Assert_GC.AreNearlyEqual(
+        Assert.AreNearlyEqual(
           Amount, ABS(VATEntry.Base + VATEntry.Amount), GeneralLedgerSetup."Amount Rounding Precision",
           STRSUBSTNO(AmountErr, VATEntry.FIELDCAPTION(Amount), Amount, VATEntry.TABLECAPTION));
     end;
 
+    #endregion helpers
+
     local procedure Initialize()
     var
         PurchaseHeader: Record "Purchase Header";
-        CreateFNTestData_LC: Codeunit "Create Fashion Demo Data";
-        InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
+        CreateFashionDemoData: Codeunit "Create Fashion Demo Data";
+        InitializeBeFashion: Codeunit "Initialize Be-Fashion";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
         LibraryVariableStorage.Clear();
@@ -1926,19 +1904,19 @@ codeunit 92005 "FN Purchase Documents"
             EXIT;
 
         // Create FN Demo Data
-        CreateFNTestData_LC.Run();
+        CreateFashionDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion_LC.EnableDefaultFNChecks();
+        InitializeBeFashion.EnableDefaultFNChecks();
 
         // No unique bin codes
-        InitializeBeFashion_LC.DisableUniqueBinCode();
+        InitializeBeFashion.DisableUniqueBinCode();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion_LC.EnableNonGrossSalesPricenecess();
+        InitializeBeFashion.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion_LC.DeleteItemJournalLines();
+        InitializeBeFashion.DeleteItemJournalLines();
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();

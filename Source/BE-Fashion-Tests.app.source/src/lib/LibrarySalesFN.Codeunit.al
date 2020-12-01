@@ -1,589 +1,611 @@
 codeunit 92000 "Library - Sales FN"
 {
-
-    Subtype = Normal;
+    var
+        LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibraryPurchase: Codeunit "Library - Purchase";
+        LibraryUtility: Codeunit "Library - Utility";
+        LibraryInventory: Codeunit "Library - Inventory";
+        LibraryVariableStorage: Codeunit "Library - Variable Storage";
+        LibraryInventoryFN: Codeunit "Library - Inventory FN";
+        LibraryRandom: Codeunit "Library - Random";
+        LibraryERM: Codeunit "Library - ERM";
+        LibrarySales: Codeunit "Library - Sales";
 
     trigger OnRun()
     begin
     end;
 
+    /// <summary>
+    /// Create Fashion Sales Order
+    /// </summary>
+    procedure CreateSalesOrder_FN(var SalesHeader: Record "Sales Header"; LocationCode: Code[10]; UseBins_P: Boolean; CustomerCode_P: Code[20])
     var
-        LibraryWarehouse_GC: Codeunit "Library - Warehouse";
-        LibraryPurchase_GC: Codeunit "Library - Purchase";
-        LibraryUtility_GC: Codeunit "Library - Utility";
-        LibraryInventory_GC: Codeunit "Library - Inventory";
-        LibraryVariableStorage_GC: Codeunit "Library - Variable Storage";
-        LibraryInventoryFN_GC: Codeunit "Library - Inventory FN";
-        LibraryRandom_GC: Codeunit "Library - Random";
-
-    procedure CreateSalesOrder_FN(var SalesHeader_PT: Record "Sales Header"; LocationCode_P: Code[10]; UseBins_P: Boolean; CustomerCode_P: Code[20])
-    var
-        Bin_LT: Record Bin;
-        FashionSetup_LT: Record "Fashion Setup";
-        Item_LT: Record Item;
-        ItemJournalLine_LT: Record "Item Journal Line";
-        ItemVariant_LT: Record "Item Variant";
-        OrderType_LT: Record "Order Type";
-        SalesLine_LT: Record "Sales Line";
-        LibraryInventoryFN_LC: Codeunit "Library - Inventory FN";
-        LibraryRandom_LC: Codeunit "Library - Random";
-        LibrarySales_LC: Codeunit "Library - Sales";
-        Quantity_L: Decimal;
-        Counter_L: Integer;
+        Bin: Record Bin;
+        FashionSetup: Record "Fashion Setup";
+        Item: Record Item;
+        ItemJournalLine: Record "Item Journal Line";
+        ItemVariant: Record "Item Variant";
+        OrderType: Record "Order Type";
+        SalesLine: Record "Sales Line";
+        Quantity: Decimal;
+        Counter: Integer;
     begin
-        // beterna SKe 23.05.2019
-        // Create Fashion Sales Order
         IF CustomerCode_P = '' THEN
-            CustomerCode_P := LibrarySales_LC.CreateCustomerNo();
+            CustomerCode_P := LibrarySales.CreateCustomerNo();
 
-        SalesHeader_PT.SetHideValidationDialog(true);
-        LibrarySales_LC.CreateSalesHeader(SalesHeader_PT, SalesHeader_PT."Document Type"::Order, CustomerCode_P);
-        CreateOrderType_FN(OrderType_LT, TRUE);
-        SalesHeader_PT."Order Type (variable)" := OrderType_LT.Code;
-        SalesHeader_PT.Validate("Location Code", LocationCode_P);
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerCode_P);
+        CreateOrderType_FN(OrderType, TRUE);
+        SalesHeader."Order Type (variable)" := OrderType.Code;
+        SalesHeader.Validate("Location Code", LocationCode);
 
         // Use retail customer price group
-        IF SalesHeader_PT."Customer Price Group" = '' THEN BEGIN
-            FashionSetup_LT.Get();
-            SalesHeader_PT.Validate("Customer Price Group", FashionSetup_LT."Retail Price Group");
+        IF SalesHeader."Customer Price Group" = '' THEN BEGIN
+            FashionSetup.Get();
+            SalesHeader.Validate("Customer Price Group", FashionSetup."Retail Price Group");
         END;
-        SalesHeader_PT.Modify();
+        SalesHeader.Modify();
 
-        FOR Counter_L := 1 TO 1 + LibraryRandom_LC.RandInt(8) DO BEGIN
-            LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
-            Quantity_L := LibraryRandom_LC.RandInt(100);
+        FOR Counter := 1 TO 1 + LibraryRandom.RandInt(8) DO BEGIN
+            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            Quantity := LibraryRandom.RandInt(100);
             IF UseBins_P THEN BEGIN
                 // Create new bin
-                LibraryWarehouse_GC.CreateBin(Bin_LT, LocationCode_P, LibraryUtility_GC.GenerateGUID(), '', '');
+                LibraryWarehouse.CreateBin(Bin, LocationCode, LibraryUtility.GenerateGUID(), '', '');
                 // Post positive adjustment
-                LibraryInventory_GC.CreateItemJournalLineInItemTemplate(ItemJournalLine_LT, Item_LT."No.", LocationCode_P, Bin_LT.Code, Quantity_L);
-                ItemJournalLine_LT.Validate("Variant Code", ItemVariant_LT.Code);
-                ItemJournalLine_LT.Validate("Bin Code", Bin_LT.Code);
-                ItemJournalLine_LT.Validate("Valuation Price", 1);
-                ItemJournalLine_LT.Modify();
-                CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine_LT);
+                LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", LocationCode, Bin.Code, Quantity);
+                ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
+                ItemJournalLine.Validate("Bin Code", Bin.Code);
+                ItemJournalLine.Validate("Valuation Price", 1);
+                ItemJournalLine.Modify();
+                CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
             END;
-            CreateSalesLine_FN(SalesLine_LT, SalesHeader_PT, SalesLine_LT.Type::Item, Item_LT."No.", ItemVariant_LT.Code, Quantity_L, 0);
+            CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
         END;
     end;
 
-    procedure CreateSalesReturnOrder_FN(var SalesHeader_PT: Record "Sales Header"; LocationCode_P: Code[10]; CustomerCode_P: Code[20])
+    /// <summary>
+    /// Create Fashion Sales Return Order
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="CustomerCode_P"></param>
+    procedure CreateSalesReturnOrder_FN(var SalesHeader: Record "Sales Header"; LocationCode: Code[10]; CustomerCode_P: Code[20])
     var
-        FashionSetup_LT: Record "Fashion Setup";
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        ReturnReason_LT: Record "Return Reason";
-        SalesLine_LT: Record "Sales Line";
-        LibraryERM_LC: Codeunit "Library - ERM";
-        LibraryInventoryFN_LC: Codeunit "Library - Inventory FN";
-        LibraryRandom_LC: Codeunit "Library - Random";
-        LibrarySales_LC: Codeunit "Library - Sales";
-        Counter_L: Integer;
+        FashionSetup: Record "Fashion Setup";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        ReturnReason: Record "Return Reason";
+        SalesLine: Record "Sales Line";
+        Counter: Integer;
     begin
-        // beterna SKe 29.05.2019
-        // Create Fashion Sales Return Order
         IF CustomerCode_P = '' THEN
-            CustomerCode_P := LibrarySales_LC.CreateCustomerNo();
+            CustomerCode_P := LibrarySales.CreateCustomerNo();
 
-        SalesHeader_PT.SetHideValidationDialog(true);
-        LibrarySales_LC.CreateSalesHeader(SalesHeader_PT, SalesHeader_PT."Document Type"::"Return Order", LibrarySales_LC.CreateCustomerNo());
-        SalesHeader_PT.Validate("Location Code", LocationCode_P);
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::"Return Order", LibrarySales.CreateCustomerNo());
+        SalesHeader.Validate("Location Code", LocationCode);
 
         // Use retail customer price group
-        IF SalesHeader_PT."Customer Price Group" = '' THEN BEGIN
-            FashionSetup_LT.Get();
-            SalesHeader_PT.Validate("Customer Price Group", FashionSetup_LT."Retail Price Group");
+        IF SalesHeader."Customer Price Group" = '' THEN BEGIN
+            FashionSetup.Get();
+            SalesHeader.Validate("Customer Price Group", FashionSetup."Retail Price Group");
         END;
 
-        SalesHeader_PT.Modify();
+        SalesHeader.Modify();
 
-        LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
-        LibraryERM_LC.CreateReturnReasonCode(ReturnReason_LT);
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        LibraryERM.CreateReturnReasonCode(ReturnReason);
 
-        FOR Counter_L := 1 TO 1 + LibraryRandom_LC.RandInt(8) DO BEGIN
-            CreateSalesLine_FN(SalesLine_LT, SalesHeader_PT, SalesLine_LT.Type::Item, Item_LT."No.", ItemVariant_LT.Code, LibraryRandom_LC.RandInt(100), 0);
-            SalesLine_LT.Validate("Return Reason Code", ReturnReason_LT.Code);
-            SalesLine_LT.Modify();
+        FOR Counter := 1 TO 1 + LibraryRandom.RandInt(8) DO BEGIN
+            CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+            SalesLine.Validate("Return Reason Code", ReturnReason.Code);
+            SalesLine.Modify();
         END;
     end;
 
-
-    procedure CreateSalesReturnOrderForSalesOrder_FN(var SalesHeader_PT: Record "Sales Header"; SalesOrderHeader_PT: Record "Sales Header")
+    /// <summary>
+    /// Create fashion sales return order for existing sales order
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    /// <param name="SalesOrderHeader"></param>
+    procedure CreateSalesReturnOrderForSalesOrder_FN(var SalesHeader: Record "Sales Header"; SalesOrderHeader: Record "Sales Header")
     var
-        FashionSetup_LT: Record "Fashion Setup";
-        ReturnReason_LT: Record "Return Reason";
-        SalesLine_LT: Record "Sales Line";
-        SalesLineOrder_LT: Record "Sales Line";
-        LibraryERM_LC: Codeunit "Library - ERM";
-        LibrarySales_LC: Codeunit "Library - Sales";
+        FashionSetup: Record "Fashion Setup";
+        ReturnReason: Record "Return Reason";
+        SalesLine: Record "Sales Line";
+        SalesLineOrder: Record "Sales Line";
     begin
-        // beterna SKe 19.09.2019
-        // Create fashion sales return order for existing sales order
-        SalesHeader_PT.SetHideValidationDialog(true);
-        LibrarySales_LC.CreateSalesHeader(SalesHeader_PT, SalesHeader_PT."Document Type"::"Return Order", SalesOrderHeader_PT."Sell-to Customer No.");
-        SalesHeader_PT.Validate("Location Code", SalesOrderHeader_PT."Location Code");
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::"Return Order", SalesOrderHeader."Sell-to Customer No.");
+        SalesHeader.Validate("Location Code", SalesOrderHeader."Location Code");
 
         // Use retail customer price group
-        IF SalesHeader_PT."Customer Price Group" = '' THEN BEGIN
-            FashionSetup_LT.Get();
-            SalesHeader_PT.Validate("Customer Price Group", FashionSetup_LT."Retail Price Group");
+        IF SalesHeader."Customer Price Group" = '' THEN BEGIN
+            FashionSetup.Get();
+            SalesHeader.Validate("Customer Price Group", FashionSetup."Retail Price Group");
         END;
-        SalesHeader_PT.Modify();
+        SalesHeader.Modify();
 
-        LibraryERM_LC.CreateReturnReasonCode(ReturnReason_LT);
-        SalesLineOrder_LT.Reset();
-        SalesLineOrder_LT.SetRange("Document Type", SalesOrderHeader_PT."Document Type");
-        SalesLineOrder_LT.SetRange("Document No.", SalesOrderHeader_PT."No.");
-        SalesLineOrder_LT.FindSet();
+        LibraryERM.CreateReturnReasonCode(ReturnReason);
+        SalesLineOrder.Reset();
+        SalesLineOrder.SetRange("Document Type", SalesOrderHeader."Document Type");
+        SalesLineOrder.SetRange("Document No.", SalesOrderHeader."No.");
+        SalesLineOrder.FindSet();
         REPEAT
-            CreateSalesLine_FN(SalesLine_LT, SalesHeader_PT, SalesLine_LT.Type::Item, SalesLineOrder_LT."No.", SalesLineOrder_LT."Variant Code", SalesLineOrder_LT.Quantity, 0);
-            SalesLine_LT.Validate("Return Reason Code", ReturnReason_LT.Code);
-            SalesLine_LT.Modify();
-        UNTIL SalesLineOrder_LT.Next() = 0;
+            CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, SalesLineOrder."No.", SalesLineOrder."Variant Code", SalesLineOrder.Quantity, 0);
+            SalesLine.Validate("Return Reason Code", ReturnReason.Code);
+            SalesLine.Modify();
+        UNTIL SalesLineOrder.Next() = 0;
     end;
 
-    procedure CreateSalesLine_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; Type: Option; No: Code[20]; VariantCode: Code[10]; Quantity: Decimal; UnitPrice_P: Decimal)
-    var
-        LibrarySales_LC: Codeunit "Library - Sales";
+    /// <summary>
+    /// Create Fashion Sales Order Line
+    /// </summary>
+    procedure CreateSalesLine_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; Type: Option; No: Code[20]; VariantCode: Code[10]; Quantity: Decimal; UnitPrice: Decimal)
     begin
-        // beterna SKe 23.05.2019
-        // Create Fashion Sales Order Line
-        LibrarySales_LC.CreateSalesLineWithShipmentDate(SalesLine, SalesHeader, Type, No, SalesHeader."Shipment Date", Quantity);
+        LibrarySales.CreateSalesLineWithShipmentDate(SalesLine, SalesHeader, Type, No, SalesHeader."Shipment Date", Quantity);
         SalesLine.Validate("Variant Code", VariantCode);
-        IF UnitPrice_P <> 0 THEN
-            SalesLine.Validate("Unit Price", UnitPrice_P);
+        IF UnitPrice <> 0 THEN
+            SalesLine.Validate("Unit Price", UnitPrice);
         SalesLine.Modify();
     end;
 
-
+    /// <summary>
+    /// Create Warehouse Shipment
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader"></param>
+    /// <param name="LocationCode"></param>
     procedure CreateWarehouseShipmentHeader_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; LocationCode: Code[10])
     var
         Bin: Record Bin;
     begin
-        // beterna SKe 13.06.2019
-        // Create Warehouse Shipment
-        LibraryWarehouse_GC.CreateWarehouseShipmentHeader(WarehouseShipmentHeader);
+        LibraryWarehouse.CreateWarehouseShipmentHeader(WarehouseShipmentHeader);
         WarehouseShipmentHeader.Validate("Location Code", LocationCode);
-        LibraryWarehouse_GC.FindBin(Bin, LocationCode, '', 2);
+        LibraryWarehouse.FindBin(Bin, LocationCode, '', 2);
         WarehouseShipmentHeader.Validate("Bin Code", Bin.Code);
         WarehouseShipmentHeader.MODIFY(TRUE);
     end;
-
 
     procedure GetSourceDocumentOutbound_FN(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesHeader: Record "Sales Header")
     var
         GetSourceDocOutbound: Codeunit "Get Source Doc. Outbound";
     begin
         // beterna SKe 13.06.2019
-        LibraryVariableStorage_GC.Enqueue(DATABASE::"Sales Line");
-        LibraryVariableStorage_GC.Enqueue(SalesHeader."Document Type");
-        LibraryVariableStorage_GC.Enqueue(SalesHeader."No.");
+        LibraryVariableStorage.Enqueue(DATABASE::"Sales Line");
+        LibraryVariableStorage.Enqueue(SalesHeader."Document Type");
+        LibraryVariableStorage.Enqueue(SalesHeader."No.");
         GetSourceDocOutbound.GetSingleOutboundDoc(WarehouseShipmentHeader);
     end;
 
-
-    procedure CreateOrderType_FN(var OrderType_PT: Record "Order Type"; UpdateFashionSetup_P: Boolean)
+    /// <summary>
+    /// Create Order Type
+    /// </summary>
+    procedure CreateOrderType_FN(var OrderType: Record "Order Type"; UpdateFashionSetup: Boolean)
     var
-        FashionSetup_LT: Record "Fashion Setup";
+        FashionSetup: Record "Fashion Setup";
     begin
-        // beterna JZw 18.06.2019
-        // Create Order Type
-        OrderType_PT.Init();
-        OrderType_PT.Code := LibraryUtility_GC.GenerateRandomCode(OrderType_PT.FIELDNO(Code), DATABASE::"Order Type");
-        OrderType_PT.Type := OrderType_PT.Type::Sale;
-        OrderType_PT.Insert();
+        OrderType.Init();
+        OrderType.Code := LibraryUtility.GenerateRandomCode(OrderType.FIELDNO(Code), DATABASE::"Order Type");
+        OrderType.Type := OrderType.Type::Sale;
+        OrderType.Insert();
 
         // Update FN Setup
-        IF UpdateFashionSetup_P THEN BEGIN
-            FashionSetup_LT.Get();
-            FashionSetup_LT."Sales Preorder Order Type" := OrderType_PT.Code;
-            FashionSetup_LT."Sales Reorder Order Type" := OrderType_PT.Code;
-            FashionSetup_LT.Modify();
+        IF UpdateFashionSetup THEN BEGIN
+            FashionSetup.Get();
+            FashionSetup."Sales Preorder Order Type" := OrderType.Code;
+            FashionSetup."Sales Reorder Order Type" := OrderType.Code;
+            FashionSetup.Modify();
         END;
     end;
 
-
-    procedure CreateTypeOfSendDocument_FN(var TypeofSendDocument_PT: Record "Type of Send Document"; Type_P: Option Invoice,"Cr.Memo"; InPackage_P: Boolean; Letter_P: Boolean; EMail_P: Boolean; EDI_P: Boolean)
+    /// <summary>
+    /// Create Type of Send Document for Customer
+    /// </summary>
+    procedure CreateTypeOfSendDocument_FN(var TypeofSendDocument: Record "Type of Send Document"; Type: Option Invoice,"Cr.Memo"; InPackage_P: Boolean; Letter_P: Boolean; EMail_P: Boolean; EDI_P: Boolean)
     begin
-        // beterna SKe 24.06.2019
-        // Create Type of Send Document for Customer
-        TypeofSendDocument_PT.Init();
-        TypeofSendDocument_PT.Code := LibraryUtility_GC.GenerateRandomCode(TypeofSendDocument_PT.FIELDNO(Code), DATABASE::"Type of Send Document");
-        TypeofSendDocument_PT.Type := Type_P;
-        TypeofSendDocument_PT."In Package" := InPackage_P;
-        TypeofSendDocument_PT.Letter := Letter_P;
-        TypeofSendDocument_PT."E-Mail" := EMail_P;
-        TypeofSendDocument_PT.EDI := EDI_P;
-        TypeofSendDocument_PT.Insert();
+        TypeofSendDocument.Init();
+        TypeofSendDocument.Code := LibraryUtility.GenerateRandomCode(TypeofSendDocument.FIELDNO(Code), DATABASE::"Type of Send Document");
+        TypeofSendDocument.Type := Type;
+        TypeofSendDocument."In Package" := InPackage_P;
+        TypeofSendDocument.Letter := Letter_P;
+        TypeofSendDocument."E-Mail" := EMail_P;
+        TypeofSendDocument.EDI := EDI_P;
+        TypeofSendDocument.Insert();
     end;
 
-
-    procedure CreateCustomerBlockReason(var CustomerBlockReason_PT: Record "Customer Block Reason"; BlockOrder_P: Boolean; BlockAllocation_P: Boolean; BlockShipment_P: Boolean; CustomerBlock_P: Integer)
+    /// <summary>
+    /// Create Customer Block Reason
+    /// </summary>
+    procedure CreateCustomerBlockReason(var CustomerBlockReason: Record "Customer Block Reason"; BlockOrder: Boolean; BlockAllocation_P: Boolean; BlockShipment_P: Boolean; CustomerBlock_P: Integer)
     begin
-        // beterna SKe 11.07.2019
-        // Create Customer Block Reason
-        CustomerBlockReason_PT.Init();
-        CustomerBlockReason_PT.Code := LibraryUtility_GC.GenerateRandomCode(CustomerBlockReason_PT.FIELDNO(Code), DATABASE::"Customer Block Reason");
-        CustomerBlockReason_PT."Block Order" := BlockOrder_P;
-        CustomerBlockReason_PT."Block Allocation" := BlockAllocation_P;
-        CustomerBlockReason_PT."Block Shipment" := BlockShipment_P;
-        CustomerBlockReason_PT."Customer Block" := CustomerBlock_P; // ,Ship,Invoice,All
-        CustomerBlockReason_PT.Insert();
+        CustomerBlockReason.Init();
+        CustomerBlockReason.Code := LibraryUtility.GenerateRandomCode(CustomerBlockReason.FIELDNO(Code), DATABASE::"Customer Block Reason");
+        CustomerBlockReason."Block Order" := BlockOrder;
+        CustomerBlockReason."Block Allocation" := BlockAllocation_P;
+        CustomerBlockReason."Block Shipment" := BlockShipment_P;
+        CustomerBlockReason."Customer Block" := CustomerBlock_P; // ,Ship,Invoice,All
+        CustomerBlockReason.Insert();
     end;
 
-
-    procedure CreateAgent(var Agent_PT: Record Agent)
+    /// <summary>
+    /// Create Agent
+    /// </summary>
+    /// <param name="Agent"></param>
+    procedure CreateAgent(var Agent: Record Agent)
     begin
-        // beterna SKe 05.09.2019
-        // Create Agent
-        Agent_PT.Init();
-        Agent_PT.Code := LibraryUtility_GC.GenerateRandomCode(Agent_PT.FIELDNO(Code), DATABASE::Agent);
-        Agent_PT."Commission %" := 1; // 1%
-        // Agent_PT."Commission Code"
-        // Agent_PT."Accounting Type"
-        // Agent_PT."Assigned No."
-        // Agent_PT."G/L Account Commission"
-        Agent_PT.Insert();
+        Agent.Init();
+        Agent.Code := LibraryUtility.GenerateRandomCode(Agent.FIELDNO(Code), DATABASE::Agent);
+        Agent."Commission %" := 1; // 1%
+        // Agent."Commission Code"
+        // Agent."Accounting Type"
+        // Agent."Assigned No."
+        // Agent."G/L Account Commission"
+        Agent.Insert();
     end;
 
-    procedure CreateSalesOrderWithAdvTextItemLine_FN(var SalesHeader_PT: Record "Sales Header"; LocationCode_P: Code[10]; CustomerCode_P: Code[20])
+    /// <summary>
+    /// Create fashion sales order with a single item sales order line. Item has Adv. Text Mgt lines (textbausteine).
+    /// </summary>
+    procedure CreateSalesOrderWithAdvTextItemLine_FN(var SalesHeader: Record "Sales Header"; LocationCode: Code[10]; CustomerCode_P: Code[20])
     var
-        ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record Item;
-        SalesLine_LT: Record "Sales Line";
-        AdvancedTextMgtHeader_LT: Record "Advanced Text Mgt. Header";
-        AdvancedTextMgtLine_LT: Record "Advanced Text Mgt. Line";
-        Counter_L: Integer;
-        Quantity_L: Decimal;
+        ItemVariant: Record "Item Variant";
+        Item: Record Item;
+        SalesLine: Record "Sales Line";
+        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
+        AdvancedTextMgtLine: Record "Advanced Text Mgt. Line";
+        Counter: Integer;
+        Quantity: Decimal;
     begin
-        // beterna SKe 23.05.2019
-        // Create fashion sales order with a single item sales order line. Item has Adv. Text Mgt lines (textbausteine).
-        CreateSalesOrder_FN(SalesHeader_PT, LocationCode_P, FALSE, CustomerCode_P);
+        CreateSalesOrder_FN(SalesHeader, LocationCode, FALSE, CustomerCode_P);
 
         // Delete existing sales line and create new ones for items with adv texts
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.DeleteAll();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.DeleteAll();
 
-        FOR Counter_L := 1 TO 1 DO BEGIN
-            LibraryInventoryFN_GC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
-            LibraryInventoryFN_GC.CreateAdvTextMgtForItem(Item_LT, AdvancedTextMgtHeader_LT, AdvancedTextMgtLine_LT);
-            Quantity_L := 1;
-            CreateSalesLine_FN(SalesLine_LT, SalesHeader_PT, SalesLine_LT.Type::Item, Item_LT."No.", ItemVariant_LT.Code, Quantity_L, 0);
+        FOR Counter := 1 TO 1 DO BEGIN
+            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            LibraryInventoryFN.CreateAdvTextMgtForItem(Item, AdvancedTextMgtHeader, AdvancedTextMgtLine);
+            Quantity := 1;
+            CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
         END;
     end;
 
-    procedure GetFirstWhseShipmentForSalesOrder(DocumentNo_P: Code[20]; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    /// <summary>
+    /// Get first Whse Shipment for Sales Order
+    /// </summary>
+    procedure GetFirstWhseShipmentForSalesOrder(DocumentNo: Code[20]; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
 
     begin
-        // beterna SKe 20.06.2019
-        // Get first Whse Shipment for Sales Order
-        WarehouseShipmentLine_LT.SetRange("Source No.", DocumentNo_P);
-        WarehouseShipmentLine_LT.FindFirst();
-        WarehouseShipmentHeader_PT.Get(WarehouseShipmentLine_LT."No.");
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
+        WarehouseShipmentLine.FindFirst();
+        WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
     end;
 
-    procedure ShipWarehouseDocument(DocumentNo_P: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
+    /// <summary>
+    /// WA buchen
+    /// </summary>
+    procedure ShipWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
     var
-        ShippingAgent_LT: Record "Shipping Agent";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";
+        ShippingAgent: Record "Shipping Agent";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WhsePostShipmentFN: Codeunit "Whse.-Post Shipment FN";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
-        // beterna SKe 20.06.2019
-        // WA buchen
-        WarehouseShipmentLine_LT.SetRange("Source No.", DocumentNo_P);
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
         IF LineNo_P > 0 THEN
-            WarehouseShipmentLine_LT.SetRange("Source Line No.", LineNo_P);
-        WarehouseShipmentLine_LT.FindFirst();
+            WarehouseShipmentLine.SetRange("Source Line No.", LineNo_P);
+        WarehouseShipmentLine.FindFirst();
 
         // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung
-        LibraryInventory_GC.CreateShippingAgent(ShippingAgent_LT);
-        WarehouseShipmentHeader_LT.Get(WarehouseShipmentLine_LT."No.");
-        WarehouseShipmentHeader_LT.Validate("Shipping Agent Code", ShippingAgent_LT.Code);
-        WarehouseShipmentHeader_LT.Modify();
+        LibraryInventory.CreateShippingAgent(ShippingAgent);
+        WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
+        WarehouseShipmentHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
+        WarehouseShipmentHeader.Modify();
 
-        WhseShipmentRelease.Release(WarehouseShipmentHeader_LT);
+        WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        WhsePostShipmentFN_LC.SetCreateInvoice_FN(CreateInvoice_P);
-        WhsePostShipmentFN_LC.RUN(WarehouseShipmentLine_LT);  // FN Buchungsfunktion
+        WhsePostShipmentFN.SetCreateInvoice_FN(CreateInvoice_P);
+        WhsePostShipmentFN.RUN(WarehouseShipmentLine);  // FN Buchungsfunktion
     end;
 
-    procedure CreateSalesOrderTransferCustomer_FN(var SalesHeader_PT: Record "Sales Header"; TransfWithInvoiceCrMemo_P: Boolean; UseBins_P: Boolean)
+    /// <summary>
+    /// CreateFashion Sales Order for Transfer Customer
+    /// </summary>
+    procedure CreateSalesOrderTransferCustomer_FN(var SalesHeader: Record "Sales Header"; TransfWithInvoiceCrMemo: Boolean; UseBins_P: Boolean)
     var
-        Bin_LT: Record Bin;
-        Customer_LT: Record Customer;
-        FashionSetup_LT: Record "Fashion Setup";
-        Item_LT: Record Item;
-        ItemJournalLine_LT: Record "Item Journal Line";
-        ItemVariant_LT: Record "Item Variant";
-        Location_LT: Record Location;
-        Location2_LT: Record Location;
-        OrderType_LT: Record "Order Type";
-        SalesLine_LT: Record "Sales Line";
-        LibraryInventoryFN_LC: Codeunit "Library - Inventory FN";
-        LibraryRandom_LC: Codeunit "Library - Random";
-        LibrarySales_LC: Codeunit "Library - Sales";
-        Quantity_L: Decimal;
-        Counter_L: Integer;
+        Bin: Record Bin;
+        Customer: Record Customer;
+        FashionSetup: Record "Fashion Setup";
+        Item: Record Item;
+        ItemJournalLine: Record "Item Journal Line";
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        Location2: Record Location;
+        OrderType: Record "Order Type";
+        SalesLine: Record "Sales Line";
+        Quantity: Decimal;
+        Counter: Integer;
     begin
-        // beterna SKe 03.06.2019
-        // CreateFashion Sales Order for Transfer Customer
         // Create two locations
         // Transfer-to
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, false, false);
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         // Transfer-from  -> require Shipment
         if UseBins_P then
-            LibraryWarehouse_GC.CreateLocationWMS(Location2_LT, true, false, false, true, true)
+            LibraryWarehouse.CreateLocationWMS(Location2, true, false, false, true, true)
         else
-            LibraryWarehouse_GC.CreateLocationWMS(Location2_LT, false, false, false, false, true);
+            LibraryWarehouse.CreateLocationWMS(Location2, false, false, false, false, true);
 
         // Create customer with transfer location code
-        Customer_LT.Get(LibrarySales_LC.CreateCustomerNo());
-        Customer_LT."Transfer Customer" := true;
-        Customer_LT."Transfer Cust. Location Code" := Location_LT.Code;
-        Customer_LT.Modify();
+        Customer.Get(LibrarySales.CreateCustomerNo());
+        Customer."Transfer Customer" := true;
+        Customer."Transfer Cust. Location Code" := Location.Code;
+        Customer.Modify();
 
         // Set "Transfer with Invoice/Cr. Memo"
-        if TransfWithInvoiceCrMemo_P then begin
-            Location_LT.Validate("Buy-from Vendor No.", LibraryPurchase_GC.CreateVendorNo());
-            Location_LT.Validate("Sell-to Customer No.", Customer_LT."No.");
-            Location_LT."Transfer with Invoice/Cr. Memo" := true;
-            Location_LT.Modify();
+        if TransfWithInvoiceCrMemo then begin
+            Location.Validate("Buy-from Vendor No.", LibraryPurchase.CreateVendorNo());
+            Location.Validate("Sell-to Customer No.", Customer."No.");
+            Location."Transfer with Invoice/Cr. Memo" := true;
+            Location.Modify();
         end;
 
-        LibrarySales_LC.CreateSalesHeader(SalesHeader_PT, SalesHeader_PT."Document Type"::Order, Customer_LT."No.");
-        OrderType_LT.Reset();
-        OrderType_LT.SetRange(Type, OrderType_LT.Type::Sale);
-        OrderType_LT.SetRange("Check Availability", false);
-        CreateOrderType_FN(OrderType_LT, true);
-        SalesHeader_PT."Order Type (variable)" := OrderType_LT.Code;
-        SalesHeader_PT.Validate("Location Code", Location2_LT.Code);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, Customer."No.");
+        OrderType.Reset();
+        OrderType.SetRange(Type, OrderType.Type::Sale);
+        OrderType.SetRange("Check Availability", false);
+        CreateOrderType_FN(OrderType, true);
+        SalesHeader."Order Type (variable)" := OrderType.Code;
+        SalesHeader.Validate("Location Code", Location2.Code);
 
         // Use retail customer price group
-        if SalesHeader_PT."Customer Price Group" = '' then begin
-            FashionSetup_LT.Get();
-            SalesHeader_PT.Validate("Customer Price Group", FashionSetup_LT."Retail Price Group");
+        if SalesHeader."Customer Price Group" = '' then begin
+            FashionSetup.Get();
+            SalesHeader.Validate("Customer Price Group", FashionSetup."Retail Price Group");
         end;
-        SalesHeader_PT.Modify();
+        SalesHeader.Modify();
 
-        for Counter_L := 1 to 1 + LibraryRandom_LC.RandInt(8) do begin
-            LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
-            Quantity_L := LibraryRandom_LC.RandInt(100);
+        for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
+            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            Quantity := LibraryRandom.RandInt(100);
             // Post positive adjustment
-            LibraryInventory_GC.CreateItemJournalLineInItemTemplate(ItemJournalLine_LT, Item_LT."No.", SalesHeader_PT."Location Code", Bin_LT.Code, Quantity_L);
-            ItemJournalLine_LT.Validate("Variant Code", ItemVariant_LT.Code);
+            LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", SalesHeader."Location Code", Bin.Code, Quantity);
+            ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
             if UseBins_P then begin
                 // Create new bin
-                LibraryWarehouse_GC.CreateBin(Bin_LT, SalesHeader_PT."Location Code", LibraryUtility_GC.GenerateGUID(), '', '');
-                ItemJournalLine_LT.Validate("Bin Code", Bin_LT.Code);
+                LibraryWarehouse.CreateBin(Bin, SalesHeader."Location Code", LibraryUtility.GenerateGUID(), '', '');
+                ItemJournalLine.Validate("Bin Code", Bin.Code);
             end;
-            ItemJournalLine_LT.Modify();
-            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine_LT);
-            CreateSalesLine_FN(SalesLine_LT, SalesHeader_PT, SalesLine_LT.Type::Item, Item_LT."No.", ItemVariant_LT.Code, Quantity_L, 0);
+            ItemJournalLine.Modify();
+            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
+            CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
         end;
     end;
 
-    procedure CreateSalesReturnOrderForTransferCustomer_FN(var SalesHeader_PT: Record "Sales Header"; TransfWithInvoiceCrMemo_P: Boolean; UseBins_P: Boolean)
+    /// <summary>
+    /// Create fashion sales return order for transfer customer
+    /// </summary>
+    procedure CreateSalesReturnOrderForTransferCustomer_FN(var SalesHeader: Record "Sales Header"; TransfWithInvoiceCrMemo: Boolean; UseBins_P: Boolean)
     var
-        Bin_LT: Record Bin;
-        Customer_LT: Record Customer;
-        FashionSetup_LT: Record "Fashion Setup";
-        Item_LT: Record Item;
-        ItemJournalLine_LT: Record "Item Journal Line";
-        ItemVariant_LT: Record "Item Variant";
-        Location_LT: Record Location;
-        Location2_LT: Record Location;
-        ReturnReason_LT: Record "Return Reason";
-        SalesLine_LT: Record "Sales Line";
-        LibraryERM_LC: Codeunit "Library - ERM";
-        LibraryInventoryFN_LC: Codeunit "Library - Inventory FN";
-        LibraryRandom_LC: Codeunit "Library - Random";
-        LibrarySales_LC: Codeunit "Library - Sales";
-        Quantity_L: Decimal;
-        Counter_L: Integer;
+        Bin: Record Bin;
+        Customer: Record Customer;
+        FashionSetup: Record "Fashion Setup";
+        Item: Record Item;
+        ItemJournalLine: Record "Item Journal Line";
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        Location2: Record Location;
+        ReturnReason: Record "Return Reason";
+        SalesLine: Record "Sales Line";
+        Quantity: Decimal;
+        Counter: Integer;
     begin
-        // beterna SKe 29.05.2019
-        // Create fashion sales return order for transfer customer
         // Create two locations
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, false, false, false, false, false); // Transfer-from
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Transfer-from
         if UseBins_P then
-            LibraryWarehouse_GC.CreateLocationWMS(Location2_LT, true, false, false, true, false)  // Transfer-to  -> require receive, bin mandatory
+            LibraryWarehouse.CreateLocationWMS(Location2, true, false, false, true, false)  // Transfer-to  -> require receive, bin mandatory
         else
-            LibraryWarehouse_GC.CreateLocationWMS(Location2_LT, false, false, false, true, false);  // Transfer-to  -> require receive yyy
+            LibraryWarehouse.CreateLocationWMS(Location2, false, false, false, true, false);  // Transfer-to  -> require receive yyy
 
         // Create customer with transfer location code
-        Customer_LT.Get(LibrarySales_LC.CreateCustomerNo());
-        Customer_LT."Transfer Customer" := true;
-        Customer_LT."Transfer Cust. Location Code" := Location_LT.Code;
-        Customer_LT.Modify();
+        Customer.Get(LibrarySales.CreateCustomerNo());
+        Customer."Transfer Customer" := true;
+        Customer."Transfer Cust. Location Code" := Location.Code;
+        Customer.Modify();
 
         // Set "Transfer with Invoice/Cr. Memo"
-        if TransfWithInvoiceCrMemo_P then begin
-            Location_LT.Validate("Buy-from Vendor No.", LibraryPurchase_GC.CreateVendorNo());
-            Location_LT.Validate("Sell-to Customer No.", Customer_LT."No.");
-            Location_LT."Transfer with Invoice/Cr. Memo" := true;
-            Location_LT.Modify();
+        if TransfWithInvoiceCrMemo then begin
+            Location.Validate("Buy-from Vendor No.", LibraryPurchase.CreateVendorNo());
+            Location.Validate("Sell-to Customer No.", Customer."No.");
+            Location."Transfer with Invoice/Cr. Memo" := true;
+            Location.Modify();
         end;
 
-        LibrarySales_LC.CreateSalesHeader(SalesHeader_PT, SalesHeader_PT."Document Type"::"Return Order", Customer_LT."No.");
-        SalesHeader_PT.Validate("Location Code", Location2_LT.Code);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::"Return Order", Customer."No.");
+        SalesHeader.Validate("Location Code", Location2.Code);
 
         // Use retail customer price group
-        if SalesHeader_PT."Customer Price Group" = '' then begin
-            FashionSetup_LT.Get();
-            SalesHeader_PT.Validate("Customer Price Group", FashionSetup_LT."Retail Price Group");
+        if SalesHeader."Customer Price Group" = '' then begin
+            FashionSetup.Get();
+            SalesHeader.Validate("Customer Price Group", FashionSetup."Retail Price Group");
         end;
 
-        SalesHeader_PT.Modify();
+        SalesHeader.Modify();
 
-        LibraryERM_LC.CreateReturnReasonCode(ReturnReason_LT);
+        LibraryERM.CreateReturnReasonCode(ReturnReason);
 
-        for Counter_L := 1 to 1 + LibraryRandom_LC.RandInt(8) do begin
-            LibraryInventoryFN_LC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
-            Quantity_L := LibraryRandom_LC.RandInt(100);
+        for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
+            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            Quantity := LibraryRandom.RandInt(100);
             // Post positive adjustment to transfer customer location code
-            LibraryInventory_GC.CreateItemJournalLineInItemTemplate(ItemJournalLine_LT, Item_LT."No.", SalesHeader_PT."Transfer Cust. Location Code", '', Quantity_L);
-            ItemJournalLine_LT.Validate("Variant Code", ItemVariant_LT.Code);
-            ItemJournalLine_LT.Modify();
-            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine_LT);
+            LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", SalesHeader."Transfer Cust. Location Code", '', Quantity);
+            ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
+            ItemJournalLine.Modify();
+            CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
 
-            CreateSalesLine_FN(SalesLine_LT, SalesHeader_PT, SalesLine_LT.Type::Item, Item_LT."No.", ItemVariant_LT.Code, Quantity_L, 0);
-            SalesLine_LT.Validate("Return Reason Code", ReturnReason_LT.Code);
+            CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
+            SalesLine.Validate("Return Reason Code", ReturnReason.Code);
             if UseBins_P then begin
-                LibraryWarehouse_GC.CreateBin(Bin_LT, SalesHeader_PT."Location Code", LibraryUtility_GC.GenerateGUID(), '', '');
-                SalesLine_LT."Bin Code" := Bin_LT.Code; // skip validation to hide UI Message
+                LibraryWarehouse.CreateBin(Bin, SalesHeader."Location Code", LibraryUtility.GenerateGUID(), '', '');
+                SalesLine."Bin Code" := Bin.Code; // skip validation to hide UI Message
             end;
-            SalesLine_LT.Modify();
+            SalesLine.Modify();
         end;
     end;
 
-    [Normal]
-    procedure SetQtyToShip(SalesHeader_PT: Record "Sales Header"; Qty_P: Decimal)
+    procedure SetQtyToShip(SalesHeader: Record "Sales Header"; Qty: Decimal)
     var
-        SalesLine_LT: Record "Sales Line";
+        SalesLine: Record "Sales Line";
     begin
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            SalesLine_LT.Validate("Qty. to Ship", Qty_P);
-            SalesLine_LT.Modify();
-        until SalesLine_LT.Next() = 0;
+            SalesLine.Validate("Qty. to Ship", Qty);
+            SalesLine.Modify();
+        until SalesLine.Next() = 0;
     end;
 
-    [Normal]
-    procedure SetReturnQtyToReceive(SalesHeader_PT: Record "Sales Header"; Qty_P: Decimal)
+    procedure SetReturnQtyToReceive(SalesHeader: Record "Sales Header"; Qty: Decimal)
     var
-        SalesLine_LT: Record "Sales Line";
+        SalesLine: Record "Sales Line";
     begin
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            SalesLine_LT.Validate("Return Qty. to Receive", Qty_P);
-            SalesLine_LT.Modify();
-        until SalesLine_LT.Next() = 0;
+            SalesLine.Validate("Return Qty. to Receive", Qty);
+            SalesLine.Modify();
+        until SalesLine.Next() = 0;
     end;
 
-    procedure SetPartDeliveryOnSalesOrderLines(SalesHeader_PT: Record "Sales Header")
+    /// <summary>
+    /// Init "Qty. to Ship" only on the first sales order line
+    /// </summary>
+    procedure SetPartDeliveryOnSalesOrderLines(SalesHeader: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
+        SalesLine: Record "Sales Line";
     begin
-        // Init "Qty. to Ship" only on the first sales order line
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.SetFilter("Line No.", '>%1', 10000);
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetFilter("Line No.", '>%1', 10000);
+        SalesLine.FindSet();
         repeat
-            SalesLine_LT.Validate("Qty. to Ship", 0);
-            SalesLine_LT.Modify();
-        until SalesLine_LT.Next() = 0;
+            SalesLine.Validate("Qty. to Ship", 0);
+            SalesLine.Modify();
+        until SalesLine.Next() = 0;
 
-        SalesLine_LT.SetRange("Line No.", 10000);
-        SalesLine_LT.FindFirst();
+        SalesLine.SetRange("Line No.", 10000);
+        SalesLine.FindFirst();
         repeat
-            SalesLine_LT.InitQtyToShip();
-            SalesLine_LT.Modify();
-        until SalesLine_LT.Next() = 0;
+            SalesLine.InitQtyToShip();
+            SalesLine.Modify();
+        until SalesLine.Next() = 0;
     end;
 
-    procedure InitQtyToShipInSalesOrder(SalesHeader_PT: Record "Sales Header")
+    procedure InitQtyToShipInSalesOrder(SalesHeader: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
+        SalesLine: Record "Sales Line";
     begin
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            SalesLine_LT.InitQtyToShip();
-            SalesLine_LT.Modify();
-        until SalesLine_LT.Next() = 0;
+            SalesLine.InitQtyToShip();
+            SalesLine.Modify();
+        until SalesLine.Next() = 0;
     end;
 
-    procedure InitReturnQtyToReceiveInSalesReturnOrder(SalesHeader_PT: Record "Sales Header")
+    procedure InitReturnQtyToReceiveInSalesReturnOrder(SalesHeader: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
+        SalesLine: Record "Sales Line";
     begin
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            SalesLine_LT.InitQtyToReceive();
-            SalesLine_LT.Modify();
-        until SalesLine_LT.Next() = 0;
+            SalesLine.InitQtyToReceive();
+            SalesLine.Modify();
+        until SalesLine.Next() = 0;
     end;
 
-    [Normal]
-    local procedure AddInventoryForSalesDocument(SalesHeader_PT: Record "Sales Header"; LocationCode_P: Code[10])
+    procedure CreateCurrency(): Code[10]
     var
-        ItemJournalLine_LT: Record "Item Journal Line";
-        SalesLine_LT: Record "Sales Line";
+        Currency: Record Currency;
     begin
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.FindSet();
+        LibraryERM.CreateCurrency(Currency);
+        LibraryERM.SetCurrencyGainLossAccounts(Currency);
+        Currency.Validate("Residual Gains Account", Currency."Realized Gains Acc.");
+        Currency.Validate("Residual Losses Account", Currency."Realized Losses Acc.");
+        Currency.Modify(true);
+        LibraryERM.CreateRandomExchangeRate(Currency.Code);
+        exit(Currency.Code);
+    end;
+
+    procedure CreateShipToAddress(CountryCode: Code[10]; CustNo: Code[20]): Code[10]
+    var
+        ShipToAddress: Record "Ship-to Address";
+    begin
+        ShipToAddress.Init();
+        ShipToAddress."Customer No." := CustNo;
+        ShipToAddress.Code := LibraryUtility.GenerateRandomCode(ShipToAddress.FieldNo(Code), DATABASE::"Ship-to Address");
+        ShipToAddress."Country/Region Code" := CountryCode;
+        ShipToAddress.Insert();
+        exit(ShipToAddress.Code);
+    end;
+
+    /// <summary>
+    /// Create a sales order with a ship-to address.
+    /// </summary>
+    procedure CreateSalesOrderWithShipToAddress(var SalesHeader: Record "Sales Header"; LocationCode: Code[10]; CustomerCode: Code[20])
+    begin
+        CreateSalesOrder_FN(SalesHeader, LocationCode, false, CustomerCode);
+        SalesHeader.Validate("Ship-to Code", CreateShipToAddress(SalesHeader."Sell-to Country/Region Code", SalesHeader."Sell-to Customer No."));
+        SalesHeader.Modify();
+    end;
+
+    /// <summary>
+    /// Add "Drop Shipment" to all sales lines.
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    procedure CreateDropShipmentSalesLines(var SalesHeader: Record "Sales Header")
+    var
+        SalesLine: Record "Sales Line";
+    begin
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CreateAndPostItemJrnlWithLocationAndCost(
-              ItemJournalLine_LT."Entry Type"::"Positive Adjmt.", SalesLine_LT."No.", SalesLine_LT."Variant Code", SalesLine_LT.Quantity,
-              LibraryRandom_GC.RandIntInRange(10, 20), LocationCode_P);
-        until SalesLine_LT.Next() = 0;
+            SalesLine.Validate("Drop Shipment", true);
+            SalesLine.Modify();
+        until SalesLine.Next() = 0;
     end;
 
-    local procedure CreateAndPostItemJrnlWithLocationAndCost(EntryType: Option; ItemNo: Code[20]; ItemVariantCode_P: Code[10]; Qty: Decimal; Cost: Decimal; LocationCode: Code[10])
-    var
-        ItemJournalLine: Record "Item Journal Line";
+    /// <summary>
+    /// Create drop shipment purchase order
+    /// </summary>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="SalesHeader"></param>
+    procedure CreateDropShipmentPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header")
     begin
-        CreateItemJrnl(ItemJournalLine, EntryType, ItemNo, Qty);
-        with ItemJournalLine do begin
-            Validate("Variant Code", ItemVariantCode_P);
-            Validate("Location Code", LocationCode);
-            Validate("Unit Cost", Cost);
-            Modify(true);
-        end;
-        LibraryInventory_GC.PostItemJournalLine(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name");
-    end;
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, '');
+        PurchaseHeader.Validate("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
+        PurchaseHeader.Validate("Ship-to Code", SalesHeader."Ship-to Code");
+        PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
+        PurchaseHeader.Modify(true);
 
-    local procedure CreateItemJrnl(var ItemJournalLine: Record "Item Journal Line"; EntryType: Option; ItemNo: Code[20]; Qty: Decimal)
-    var
-        ItemJournalTemplate: Record "Item Journal Template";
-        ItemJournalBatch: Record "Item Journal Batch";
-    begin
-        LibraryInventory_GC.SelectItemJournalTemplateName(ItemJournalTemplate, ItemJournalTemplate.Type::Item);
-        LibraryInventory_GC.SelectItemJournalBatchName(ItemJournalBatch, ItemJournalTemplate.Type::Item, ItemJournalTemplate.Name);
-        LibraryInventory_GC.CreateItemJournalLine(
-          ItemJournalLine, ItemJournalBatch."Journal Template Name", ItemJournalBatch.Name, EntryType, ItemNo, Qty);
+        LibraryPurchase.GetDropShipment(PurchaseHeader);
     end;
-
 }
 

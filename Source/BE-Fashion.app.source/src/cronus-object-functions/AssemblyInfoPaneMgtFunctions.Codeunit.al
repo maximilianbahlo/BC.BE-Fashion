@@ -1,5 +1,6 @@
 /// <summary>
 /// [cronus-object-functions]
+/// Codeunit contains functions that are related to table 901 "Assembly Line".
 /// Modules: 
 /// </summary>
 codeunit 5079455 "AssemblyInfoPaneMgt. Functions"
@@ -12,13 +13,16 @@ codeunit 5079455 "AssemblyInfoPaneMgt. Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Analog COD915.
+    /// </summary>
+    /// <param name="AsmLine_PT"></param>
+    /// <param name="IsHandled_P"></param>
     procedure LookupItem_FN(AsmLine_PT: Record "Assembly Line"; var IsHandled_P: Boolean)
     var
         Item_LT: Record Item;
         ItemFunctions_LC: Codeunit "Item Functions";
     begin
-        // beterna CLI 17.05.19 analog COD915
         AsmLine_PT.TestField(Type, AsmLine_PT.Type::Item);
         AsmLine_PT.TestField("No.");
         GetItem_FN(AsmLine_PT, Item_LT);
@@ -26,9 +30,14 @@ codeunit 5079455 "AssemblyInfoPaneMgt. Functions"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// Analog COD915.
+    /// </summary>
+    /// <param name="AsmLine_PT"></param>
+    /// <param name="Item_PT"></param>
+    /// <returns></returns>
     local procedure GetItem_FN(AsmLine_PT: Record "Assembly Line"; var Item_PT: Record Item): Boolean
     begin
-        // beterna CLI 17.05.19 analog COD915
         if (AsmLine_PT.Type <> AsmLine_PT.Type::Item) or (AsmLine_PT."No." = '') then
             exit(false);
 

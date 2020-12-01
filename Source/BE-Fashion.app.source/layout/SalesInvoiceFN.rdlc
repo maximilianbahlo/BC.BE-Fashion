@@ -19807,14 +19807,14 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                       <TablixCell />
                                       <TablixCell>
                                         <CellContents>
-                                          <Textbox Name="SalesInvoiceLineMatrixEntry_CrossReferenceNo">
+                                          <Textbox Name="SalesInvoiceLineMatrixEntry_ItemReferenceNo">
                                             <CanGrow>true</CanGrow>
                                             <KeepTogether>true</KeepTogether>
                                             <Paragraphs>
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value EvaluationMode="Auto">=first(Fields!SalesInvoiceLineMatrixEntry_ItemReferenceNo_Caption.Value, "list1_Details_Group") &amp; " " &amp; Fields!SalesInvoiceLineMatrixEntry_CrossReferenceNo.Value</Value>
+                                                    <Value EvaluationMode="Auto">=first(Fields!SalesInvoiceLineMatrixEntry_ItemReferenceNo_Caption.Value, "list1_Details_Group") &amp; " " &amp; Fields!SalesInvoiceLineMatrixEntry_ItemReferenceNo.Value</Value>
                                                     <Style>
                                                       <FontFamily>Segoe UI</FontFamily>
                                                       <FontSize>8pt</FontSize>
@@ -19824,7 +19824,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                                 <Style />
                                               </Paragraph>
                                             </Paragraphs>
-                                            <rd:DefaultName>SalesInvoiceLineMatrixEntry_CrossReferenceNo</rd:DefaultName>
+                                            <rd:DefaultName>SalesInvoiceLineMatrixEntry_ItemReferenceNo</rd:DefaultName>
                                             <Style>
                                               <Border>
                                                 <Style>None</Style>
@@ -28090,10 +28090,10 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                           <TablixMember>
-                                            <Group Name="CrossReferenceLines">
+                                            <Group Name="ItemReferenceLines">
                                               <Filters>
                                                 <Filter>
-                                                  <FilterExpression>=Fields!SalesInvoiceLineMatrixEntry_CrossReferenceNo.Value</FilterExpression>
+                                                  <FilterExpression>=Fields!SalesInvoiceLineMatrixEntry_ItemReferenceNo.Value</FilterExpression>
                                                   <Operator>GreaterThan</Operator>
                                                   <FilterValues>
                                                     <FilterValue>""</FilterValue>
@@ -28102,7 +28102,7 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                                               </Filters>
                                             </Group>
                                             <Visibility>
-                                              <Hidden>=isnothing(Fields!SalesInvoiceLineMatrixEntry_CrossReferenceNo.Value)</Hidden>
+                                              <Hidden>=isnothing(Fields!SalesInvoiceLineMatrixEntry_ItemReferenceNo.Value)</Hidden>
                                             </Visibility>
                                           </TablixMember>
                                           <TablixMember>
@@ -35551,8 +35551,8 @@ End Function</Code>
         <Field Name="SalesInvoiceLineMatrixEntry_Size">
           <DataField>SalesInvoiceLineMatrixEntry_Size</DataField>
         </Field>
-        <Field Name="SalesInvoiceLineMatrixEntry_CrossReferenceNo">
-          <DataField>SalesInvoiceLineMatrixEntry_CrossReferenceNo</DataField>
+        <Field Name="SalesInvoiceLineMatrixEntry_ItemReferenceNo">
+          <DataField>SalesInvoiceLineMatrixEntry_ItemReferenceNo</DataField>
         </Field>
         <Field Name="VATAmountLineVATBase">
           <DataField>VATAmountLineVATBase</DataField>

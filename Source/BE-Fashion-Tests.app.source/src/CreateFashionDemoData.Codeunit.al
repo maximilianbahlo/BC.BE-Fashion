@@ -1,5 +1,9 @@
 codeunit 92019 "Create Fashion Demo Data"
 {
+    var
+        LibraryInventoryFN: Codeunit "Library - Inventory FN";
+        LibraryERM: Codeunit "Library - ERM";
+
     trigger OnRun()
     var
     begin
@@ -47,6 +51,8 @@ codeunit 92019 "Create Fashion Demo Data"
         // Advice
         SetupAdviceProcess();
 
+        // Setup reports
+        SetupReports()
     end;
 
     local procedure InsertSetupTables()
@@ -104,7 +110,6 @@ codeunit 92019 "Create Fashion Demo Data"
     local procedure CreateUnitOfMeasureCodes()
     var
         UnitOfMeasure: Record "Unit of Measure";
-        LibraryInventoryFN: Codeunit "Library - Inventory FN";
     begin
         // beterna SKe 18.12.2019
         // Creates FN Unit of Measure codes
@@ -153,8 +158,6 @@ codeunit 92019 "Create Fashion Demo Data"
         VATPostingSetup: Record "VAT Posting Setup";
         VATProdPostingGroup: Record "VAT Product Posting Group";
         VATProductPostingGroup: Record "VAT Product Posting Group";
-        LibraryERM: Codeunit "Library - ERM";
-        LibraryInventoryFN: Codeunit "Library - Inventory FN";
     begin
         // beterna SKe 18.12.2019
         // Creates FN Posting Group Setup
@@ -1150,27 +1153,26 @@ codeunit 92019 "Create Fashion Demo Data"
 
     local procedure CreateCustomerPriceGroups()
     var
-        CustomerPriceGroup_LT: Record "Customer Price Group";
+        CustomerPriceGroup: Record "Customer Price Group";
         FashionSetup: Record "Fashion Setup";
-        LibraryInventoryFN: Codeunit "Library - Inventory FN";
     begin
         // beterna SKe 18.12.2019
         // Create FN Customer Price Groups
-        // Code_P: Description_P: CurrencyCode_P: VATProdPostGrPrice_P:  AllowInvoiceDisc_P:AllowLineDisc_P: PriceInclVAT_P:
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'OS_AT', 'Online Shop Österreich', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'OS_CH', 'Online Shop Schweiz', 'CHF', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'OS_DE', 'Online Shop Deutschland ', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'OUTLET_AT', 'Outlet AT', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'OUTLET_CH', 'Outlet CH', 'CHF', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'OUTLET_DE', ' Outlet DE', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'RETAIL', 'Einzelhandel Deutschland', '', 'NATIONAL', false, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'RETAIL_AT', 'Retail AT', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'RETAIL_CH', 'Retail CH', 'CHF', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'RETAIL_DE', 'Retail DE', '', '', true, true, true);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'WS', 'Großhandel Deutschland', '', '', true, true, false);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'WS-AT', 'Großhandel Österreich', '', '', true, true, false);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'WS-CH', 'Großhandel Schweiz', 'CHF', '', true, true, false);
-        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup_LT, 'WS-GB', 'Großhandel Großbritannien', '', '', true, true, false);
+        // Code: Description_P: CurrencyCode: VATProdPostGrPrice_P:  AllowInvoiceDisc_P:AllowLineDisc_P: PriceInclVAT_P:
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_AT', 'Online Shop Österreich', '', '', true, true, true);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_CH', 'Online Shop Schweiz', 'CHF', '', true, true, true);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_DE', 'Online Shop Deutschland ', '', '', true, true, true);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_AT', 'Outlet AT', '', '', true, true, true);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_CH', 'Outlet CH', 'CHF', '', true, true, true);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'OUTLET_DE', ' Outlet DE', '', '', true, true, true);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL', 'Einzelhandel Deutschland', '', 'NATIONAL', false, true, true);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_AT', 'Retail AT', '', '', true, true, true);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_CH', 'Retail CH', 'CHF', '', true, true, true);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'RETAIL_DE', 'Retail DE', '', '', true, true, true);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS', 'Großhandel Deutschland', '', '', true, true, false);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-AT', 'Großhandel Österreich', '', '', true, true, false);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-CH', 'Großhandel Schweiz', 'CHF', '', true, true, false);
+        LibraryInventoryFN.CreateCustomerPriceGroup(CustomerPriceGroup, 'WS-GB', 'Großhandel Großbritannien', '', '', true, true, false);
 
         FashionSetup.Get();
         FashionSetup."Retail Price Group" := 'RETAIL';
@@ -1181,7 +1183,6 @@ codeunit 92019 "Create Fashion Demo Data"
     local procedure CreateCurrencies()
     var
         Currency: Record Currency;
-        LibraryInventoryFN: Codeunit "Library - Inventory FN";
     begin
         // beterna SKe 18.12.2019
         // Create FN currencies
@@ -1199,7 +1200,6 @@ codeunit 92019 "Create Fashion Demo Data"
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         WarehouseSetup: Record "Warehouse Setup";
-        LibraryInventoryFN: Codeunit "Library - Inventory FN";
     begin
         // beterna SKe 18.12.2019
         // Create FN No. Series
@@ -1458,7 +1458,7 @@ codeunit 92019 "Create Fashion Demo Data"
         FashionSetup."Consignment Invoices" := NoSeries.Code;
 
         Clear(NoSeries);
-        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'ORD_PROP', 'Nummernserie ORD_PROP', true, false, 'OP00000', '');
+        LibraryInventoryFN.CreateNoSeriesCode(NoSeries, 'ORDOP', 'Nummernserie ORDOP', true, false, 'OP00000', '');
         FashionSetup.Replenishments := NoSeries.Code;
 
         Clear(NoSeries);
@@ -1592,7 +1592,6 @@ codeunit 92019 "Create Fashion Demo Data"
     var
         FashionSetup: Record "Fashion Setup";
         OrderType: Record "Order Type";
-        LibraryInventoryFN: Codeunit "Library - Inventory FN";
     begin
         // beterna SKe 20.12.2019
         // Create FN Order Types
@@ -1625,7 +1624,6 @@ codeunit 92019 "Create Fashion Demo Data"
     var
         FashionSetup: Record "Fashion Setup";
         Location: Record Location;
-        LibraryInventoryFN: Codeunit "Library - Inventory FN";
     begin
         // beterna SKe 20.12.2019
         // Create FN Locations
@@ -1736,6 +1734,50 @@ codeunit 92019 "Create Fashion Demo Data"
             "Tax Office Area" := "Tax Office Area"::Sachsen;
 
             Modify();
+        end;
+    end;
+
+    /// <summary>
+    /// Adds the FN reports as default in the report selection.
+    /// </summary>
+    procedure SetupReports()
+    var
+    begin
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Ret.Rcpt.", 5079231);
+        SetupSingleReport(Enum::"Report Selection Usage"::"P.Order", 5079320);
+        SetupSingleReport(Enum::"Report Selection Usage"::"P.Return", 5079321);
+        SetupSingleReport(Enum::"Report Selection Usage"::"Inv1", 5079397);
+        SetupSingleReport(Enum::"Report Selection Usage"::"Inv2", 5079398);
+        SetupSingleReport(Enum::"Report Selection Usage"::"Inv3", 5079399);
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Order", 5079400);
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Invoice", 5079401);
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Shipment", 5079402);
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Cr.Memo", 5079403);
+        SetupSingleReport(Enum::"Report Selection Usage"::"S.Return", 5079404);
+        SetupSingleReport(Enum::"Report Selection Usage"::"P.Invoice", 5079405);
+        SetupSingleReport(Enum::"Report Selection Usage"::"P.Cr.Memo", 5079406);
+        SetupSingleReport(Enum::"Report Selection Usage"::"P.Ret.Shpt.", 5079407);
+    end;
+
+    /// <summary>
+    /// Adds a specific report as default in the report selection.
+    /// </summary>
+    local procedure SetupSingleReport(Usage: Enum "Report Selection Usage"; ReportID: Integer)
+    var
+        ReportSelections: Record "Report Selections";
+    begin
+        ReportSelections.Reset();
+        ReportSelections.SetRange(Usage, Usage);
+        ReportSelections.SetRange(Sequence, '1');
+        ReportSelections.SetFilter("Report ID", '<>%1', ReportID);
+        if ReportSelections.FindFirst() then begin
+            ReportSelections.Delete(true);
+
+            ReportSelections.Init();
+            ReportSelections.Usage := Usage;
+            ReportSelections.Sequence := '1';
+            ReportSelections.Validate("Report ID", ReportID);
+            ReportSelections.Insert(true);
         end;
     end;
 

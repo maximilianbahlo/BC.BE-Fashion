@@ -1,10 +1,6 @@
 /// <summary>
 /// [pmde]
-/// Modules: 
-/// </summary>
-/// <summary>
-/// 
-/// Modules: [pmde]
+/// Modules:
 /// </summary>
 query 5407663 GetWhseActivitiesForStatistic
 {

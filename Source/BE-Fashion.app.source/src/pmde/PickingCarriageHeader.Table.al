@@ -1,10 +1,6 @@
 /// <summary>
 /// [pmde]
-/// Modules: 
-/// </summary>
-/// <summary>
-/// 
-/// Modules: [pmde]
+/// Modules:
 /// </summary>
 table 5407682 "Picking Carriage Header"
 {

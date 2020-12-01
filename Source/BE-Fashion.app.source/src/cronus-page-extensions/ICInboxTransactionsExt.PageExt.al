@@ -39,14 +39,6 @@ pageextension 5407705 "IC Inbox Transactions Ext" extends "IC Inbox Transactions
                 Tooltip = 'Specifies if the IC Inbox Transaction is suspended.';
             }
         }
-        addafter("Document Type")
-        {
-            field("Document Type FN"; "Document Type FN")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Be-Fashion Document Type.';
-            }
-        }
     }
 
     actions

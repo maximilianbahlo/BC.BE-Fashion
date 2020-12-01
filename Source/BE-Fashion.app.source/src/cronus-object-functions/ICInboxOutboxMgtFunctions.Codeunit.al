@@ -46,7 +46,7 @@ codeunit 5138673 "ICInboxOutboxMgt Functions"
         ICInboxTrans_PT."Undo Return Shipment No." := ICOutboxTrans_PT."Undo Return Shipment No.";
         ICInboxTrans_PT.Park := ICOutboxTrans_PT.Park;
         ICInboxTrans_PT."Delete Purch. Order No." := ICOutboxTrans_PT."Delete Purch. Order No.";
-        ICInboxTrans_PT."Document Type FN" := ICOutboxTrans_PT."Document Type FN";
+        ICInboxTrans_PT."Document Type" := ICOutboxTrans_PT."Document Type";
     end;
 
     [Scope('OnPrem')]

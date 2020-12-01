@@ -1,0 +1,17 @@
+.ms-nav-button {
+    height: 80px;
+    margin-top: 0;
+}
+
+.numpad-input {
+    height: 60px;
+    margin-bottom: 5px;
+    padding-right: 45px;
+    text-align: right;
+}
+
+.numpad-icon {
+    line-height: 60px;
+    position: relative;
+    right: 45px;
+}

@@ -185,20 +185,22 @@ codeunit 5407796 C_90_PurchPost_EH
         PurchPostFunctions_LC.DeleteDropShipmentLinksOnAssocSalesLine(PurchaseLine);
     end;
 
-    local procedure OnBeforeSalesShptHeaderInsert_FN(var SalesShptHeader_PT: Record "Sales Shipment Header"; SalesOrderHeader_PT: Record "Sales Header")
+    [EventSubscriber(ObjectType::Codeunit, 90, 'OnBeforeSalesShptHeaderInsert', '', false, false)]
+    local procedure OnBeforeSalesShptHeaderInsert_FN(var SalesShptHeader: Record "Sales Shipment Header"; SalesOrderHeader: Record "Sales Header"; CommitIsSupressed: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
         // [cronus-object-functions] FN Felder füllen in Sales Shipment Header InsertSalesShptHeader().
-        PurchPostFunctions_LC.FillFNFieldsInInsertSalesShptHeader(SalesShptHeader_PT, SalesOrderHeader_PT);
+        PurchPostFunctions_LC.FillFNFieldsInInsertSalesShptHeader(SalesShptHeader, SalesOrderHeader);
     end;
 
-    local procedure OnBeforeSalesShptLineInsert_FN(var SalesShptLine_PT: Record "Sales Shipment Line"; SalesShptHeader_PT: Record "Sales Shipment Header"; SalesLine_PT: Record "Sales Line")
+    [EventSubscriber(ObjectType::Codeunit, 90, 'OnBeforeSalesShptLineInsert', '', false, false)]
+    local procedure OnBeforeSalesShptLineInsert_FN(var SalesShptLine: Record "Sales Shipment Line"; SalesShptHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; CommitIsSupressed: Boolean; DropShptPostBuffer: Record "Drop Shpt. Post. Buffer")
     var
         PurchPostFunctions_LC: Codeunit "Purch-Post Functions";
     begin
         // [cronus-object-functions] FN Felder füllen in Sales Shipment Line InsertSalesShptLine().
-        PurchPostFunctions_LC.FillFNFieldsInsertSalesShptLine(SalesShptLine_PT, SalesShptHeader_PT, SalesLine_PT);
+        PurchPostFunctions_LC.FillFNFieldsInsertSalesShptLine(SalesShptLine, SalesShptHeader, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePostUpdateOrderLineModifyTempLine', '', false, false)]

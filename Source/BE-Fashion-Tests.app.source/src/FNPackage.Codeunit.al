@@ -1,3 +1,4 @@
+// [FEATURE] [Sales] [FN WHS] [Package]
 codeunit 92018 "FN Package"
 {
     Subtype = Test;
@@ -5,16 +6,16 @@ codeunit 92018 "FN Package"
 
     trigger OnRun()
     begin
-        // [FEATURE] [Sales] [FN WHS] [Package]
     end;
 
     [Test]
     procedure FillWhseShipmentWithManualPackageQty()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        EmptyLbl: Label '%1 empty', Comment = '%1';
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS] [Package]
@@ -23,33 +24,34 @@ codeunit 92018 "FN Package"
         Initialize();
 
         // [GIVEN] Create and release sales order, create warehouse shipment.        
-        LibrarySales_GC.SetStockoutWarning(FALSE);
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.SetStockoutWarning(FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Propose quantites for manual package
-        LibrarySalesFN_GC.GetFirstWhseShipmentForSalesOrder(SalesHeader_LT."No.", WarehouseShipmentHeader_LT);
-        LibraryPackageFN_GC.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader_LT);
+        LibrarySalesFN.GetFirstWhseShipmentForSalesOrder(SalesHeader."No.", WarehouseShipmentHeader);
+        LibraryPackageFN.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader);
 
         // [THEN] "Quantity for manual Package" must be filled
-        WarehouseShipmentLine_LT.Reset();
-        WarehouseShipmentLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
-        WarehouseShipmentLine_LT.FindSet();
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+        WarehouseShipmentLine.FindSet();
         repeat
-            Assert_GC.AreEqual(WarehouseShipmentLine_LT.Quantity, WarehouseShipmentLine_LT."Quantity for manual Package", StrSubstNo('%1 empty', WarehouseShipmentLine_LT.FieldCaption("Quantity for manual Package")));
-        until WarehouseShipmentLine_LT.Next() = 0;
+            Assert.AreEqual(WarehouseShipmentLine.Quantity, WarehouseShipmentLine."Quantity for manual Package", StrSubstNo(EmptyLbl, WarehouseShipmentLine.FieldCaption("Quantity for manual Package")));
+        until WarehouseShipmentLine.Next() = 0;
     end;
 
     [Test]
     [HandlerFunctions('MessageHandler')]
     procedure CreateWhseShipmentWithManualPackage()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        EmptyLbl: Label '%1 empty', Comment = '%1';
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS] [Package]
@@ -58,35 +60,35 @@ codeunit 92018 "FN Package"
         Initialize();
 
         // [GIVEN] Create and release sales order, create warehouse shipment.        
-        LibrarySales_GC.SetStockoutWarning(FALSE);
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.SetStockoutWarning(FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Create manual package
-        LibrarySalesFN_GC.GetFirstWhseShipmentForSalesOrder(SalesHeader_LT."No.", WarehouseShipmentHeader_LT);
-        LibraryPackageFN_GC.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader_LT);
-        LibraryPackageFN_GC.CreateManualPackageForWhseShipment(WarehouseShipmentHeader_LT);
+        LibrarySalesFN.GetFirstWhseShipmentForSalesOrder(SalesHeader."No.", WarehouseShipmentHeader);
+        LibraryPackageFN.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader);
+        LibraryPackageFN.CreateManualPackageForWhseShipment(WarehouseShipmentHeader);
 
         // [THEN] "Quantity for manual Package" must be filled
-        WarehouseShipmentLine_LT.Reset();
-        WarehouseShipmentLine_LT.SetRange("Source No.", SalesHeader_LT."No.");
-        WarehouseShipmentLine_LT.FindSet();
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+        WarehouseShipmentLine.FindSet();
         repeat
-            WarehouseShipmentLine_LT.CalcFields("Quantity in Package");
-            Assert_GC.AreEqual(WarehouseShipmentLine_LT.Quantity, WarehouseShipmentLine_LT."Quantity in Package", StrSubstNo('%1 empty', WarehouseShipmentLine_LT.FieldCaption("Quantity for manual Package")));
-        until WarehouseShipmentLine_LT.Next() = 0;
+            WarehouseShipmentLine.CalcFields("Quantity in Package");
+            Assert.AreEqual(WarehouseShipmentLine.Quantity, WarehouseShipmentLine."Quantity in Package", StrSubstNo(EmptyLbl, WarehouseShipmentLine.FieldCaption("Quantity for manual Package")));
+        until WarehouseShipmentLine.Next() = 0;
     end;
 
     [Test]
     [HandlerFunctions('MessageHandler')]
     procedure PostWhseShipmentWithManualPackage()
     var
-        Location_LT: Record Location;
-        SalesHeader_LT: Record "Sales Header";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        PackageHeaderArchive_LT: Record "Package Header Archive";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        PackageHeaderArchive: Record "Package Header Archive";
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS] [Package]
@@ -95,31 +97,42 @@ codeunit 92018 "FN Package"
         Initialize();
 
         // [GIVEN] Create and release sales order, create warehouse shipment.        
-        LibrarySales_GC.SetStockoutWarning(FALSE);
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
-        LibrarySalesFN_GC.CreateSalesOrder_FN(SalesHeader_LT, Location_LT.Code, FALSE, '');
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.SetStockoutWarning(FALSE);
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [GIVEN] Create manual package
-        LibrarySalesFN_GC.GetFirstWhseShipmentForSalesOrder(SalesHeader_LT."No.", WarehouseShipmentHeader_LT);
-        LibraryPackageFN_GC.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader_LT);
-        LibraryPackageFN_GC.CreateManualPackageForWhseShipment(WarehouseShipmentHeader_LT);
+        LibrarySalesFN.GetFirstWhseShipmentForSalesOrder(SalesHeader."No.", WarehouseShipmentHeader);
+        LibraryPackageFN.ProposeQuantitiesForManualPackage(WarehouseShipmentHeader);
+        LibraryPackageFN.CreateManualPackageForWhseShipment(WarehouseShipmentHeader);
 
         // [WHEN] Post warehouse shipment
-        LibrarySalesFN_GC.ShipWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Package archive must exist
-        PackageHeaderArchive_LT.Reset();
-        PackageHeaderArchive_LT.SetRange("Shipment No.", WarehouseShipmentHeader_LT."No.");
-        Assert_GC.RecordIsNotEmpty(PackageHeaderArchive_LT);
+        PackageHeaderArchive.Reset();
+        PackageHeaderArchive.SetRange("Shipment No.", WarehouseShipmentHeader."No.");
+        Assert.RecordIsNotEmpty(PackageHeaderArchive);
     end;
+
+    #region handler
+
+    [MessageHandler]
+    procedure MessageHandler(Message: Text[1024])
+    begin
+        // Handles Message
+        ;
+    end;
+
+    #endregion handler
 
     local procedure Initialize()
     var
         PurchaseHeader: Record "Purchase Header";
-        CreateFNTestData_LC: Codeunit "Create Fashion Demo Data";
-        InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
+        CreateFashionDemoData: Codeunit "Create Fashion Demo Data";
+        InitializeBeFashion: Codeunit "Initialize Be-Fashion";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
         LibraryVariableStorage.Clear();
@@ -132,16 +145,16 @@ codeunit 92018 "FN Package"
             EXIT;
 
         // Create FN Demo Data
-        CreateFNTestData_LC.Run();
+        CreateFashionDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion_LC.EnableDefaultFNChecks();
+        InitializeBeFashion.EnableDefaultFNChecks();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion_LC.EnableNonGrossSalesPricenecess();
+        InitializeBeFashion.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion_LC.DeleteItemJournalLines();
+        InitializeBeFashion.DeleteItemJournalLines();
 
         LibraryERMCountryData.CreateVATData();
         LibraryERMCountryData.UpdateGeneralLedgerSetup();
@@ -154,21 +167,14 @@ codeunit 92018 "FN Package"
         Commit();
     end;
 
-    [MessageHandler]
-    procedure MessageHandler(Message: Text[1024])
-    begin
-        // Handles Message
-        ;
-    end;
-
     var
-        Assert_GC: Codeunit Assert;
-        LibraryWarehouse_GC: Codeunit "Library - Warehouse";
+        Assert: Codeunit Assert;
+        LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
-        LibrarySales_GC: Codeunit "Library - Sales";
-        LibrarySalesFN_GC: Codeunit "Library - Sales FN";
-        LibraryPackageFN_GC: Codeunit "Library - Package FN";
+        LibrarySales: Codeunit "Library - Sales";
+        LibrarySalesFN: Codeunit "Library - Sales FN";
+        LibraryPackageFN: Codeunit "Library - Package FN";
         isInitialized: Boolean;
 
 }

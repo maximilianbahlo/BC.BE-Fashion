@@ -1,5 +1,6 @@
 /// <summary>
 /// [cronus-object-functions]
+/// Codeunit contains functions that are related to codeunit 915 "Assembly Info-Pane Management".
 /// Modules: 
 /// </summary>
 codeunit 5079418 "Assembly Line Functions"
@@ -19,7 +20,10 @@ codeunit 5079418 "Assembly Line Functions"
     begin
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Check the unit cost for an assembly header.
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
     procedure CheckUnitCost_FN(var AssemblyHeader_PT: Record "Assembly Header")
     begin
         // beterna CLI 26.02.19
@@ -31,7 +35,10 @@ codeunit 5079418 "Assembly Line Functions"
         CheckAssemblyLinesUnitCost_FN(AssemblyHeader_PT);
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Check the unit cost for assembly lines.
+    /// </summary>
+    /// <param name="AssemblyHeader"></param>
     procedure CheckAssemblyLinesUnitCost_FN(AssemblyHeader: Record "Assembly Header")
     var
         AssemblyLine_LT: Record "Assembly Line";
@@ -146,32 +153,40 @@ codeunit 5079418 "Assembly Line Functions"
 
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// FN-Felder füllen in PostItemConsumption().
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <param name="ItemJournalLine_PT"></param>
     procedure FillFNFieldsInPostItemConsumption(var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ItemJournalLine_PT: Record "Item Journal Line")
     begin
-        // beterna KWE 19.07.2019
-        // FN-Felder füllen in PostItemConsumption().
         ItemJournalLine_PT.Validate("Item No.", AssemblyLine_PT."No.");
         ItemJournalLine_PT.Validate("Variant Code", AssemblyLine_PT."Variant Code");
 
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// FN-Felder füllen in PostItemOutput().
+    /// </summary>
+    /// <param name="ItemJournalLine_PT"></param>
+    /// <param name="AssemblyHeader_PT"></param>
     procedure FillFNFieldsInPostItemOutput(var ItemJournalLine_PT: Record "Item Journal Line"; var AssemblyHeader_PT: Record "Assembly Header")
     begin
-        // beterna KWE 19.07.2019
-        // FN-Felder füllen in PostItemOutput().
         ItemJournalLine_PT.Validate("Item No.", AssemblyHeader_PT."Item No.");
         ItemJournalLine_PT.Validate("Variant Code", AssemblyHeader_PT."Variant Code");
 
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// beterna CLI 05.08.19 aus TAB901 Assembly Line
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <param name="CalledByFieldNo_P"></param>
     procedure VerifyFashionAttributes_FN(var AssemblyLine_PT: Record "Assembly Line"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 05.08.19 aus TAB901 Assembly Line
         case true of
             CalledByFieldNo_P in [AssemblyLine_PT.FieldNo("Variant Code")]:
                 if AssemblyLine_PT."Variant Code" <> '' then begin
@@ -206,13 +221,20 @@ codeunit 5079418 "Assembly Line Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="ItemVariant_PT"></param>
+    /// <param name="ItemNo_P"></param>
+    /// <param name="SizeRunCode_P"></param>
+    /// <param name="SizeCode_P"></param>
+    /// <param name="ColourCode_P"></param>
+    /// <param name="ThrowError_P"></param>
+    /// <returns></returns>
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
     begin
-        // beterna CLI 05.08.19 aus TAB901 Assembly Line
-        // BEDAV USC 15.10.15 ColourCode_P Code10 => Code35
         ItemVariant_PT.Reset();
         ItemVariant_PT.SetCurrentKey("Item No.", "Size Run", Size, Colour);
         ItemVariant_PT.SetRange("Item No.", ItemNo_P);
@@ -233,7 +255,11 @@ codeunit 5079418 "Assembly Line Functions"
                 exit(false);
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Aus TAB901 Assembly Line.
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <returns></returns>
     procedure GetUnitPrice_FN(AssemblyLine_PT: Record "Assembly Line"): Decimal
     var
         Item_LT: Record Item;
@@ -241,7 +267,6 @@ codeunit 5079418 "Assembly Line Functions"
         TempPurchaseLine_LTT: Record "Purchase Line" temporary;
         PurchPriceCalcFunctions_LC: Codeunit "Purch. Price Calc. Functions";
     begin
-        // beterna CLI 05.08.19 aus TAB901 Assembly Line
         Clear(PurchPriceCalcFunctions_LC);
         Item_LT.Get(AssemblyLine_PT."No.");
         ItemVariant_LT.Get(AssemblyLine_PT."No.", AssemblyLine_PT."Variant Code");
@@ -257,12 +282,14 @@ codeunit 5079418 "Assembly Line Functions"
         exit(TempPurchaseLine_LTT."Direct Unit Cost");
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Aus TAB901 Assembly Line.
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
     procedure GetEAN(var AssemblyLine_PT: Record "Assembly Line")
     var
         EAN_LT: Record EAN;
     begin
-        // beterna CLI 05.08.19 aus TAB901 Assembly Line
         if (AssemblyLine_PT."Variant Code" = '') or (AssemblyLine_PT.Type <> AssemblyLine_PT.Type::Item) then
             exit;
 
@@ -274,37 +301,45 @@ codeunit 5079418 "Assembly Line Functions"
             AssemblyLine_PT."EAN-Code" := EAN_LT.Code
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <param name="Item_PT"></param>
+    /// <param name="AssemblyHeader_PT"></param>
     procedure OnAfterCopyFromItem_FN(var AssemblyLine_PT: Record "Assembly Line"; Item_PT: Record Item; AssemblyHeader_PT: Record "Assembly Header")
     var
         AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";
     begin
-        // beterna KWE 22.08.2019
-        // Übernommen aus TAB901 "Assembly Line" CopyFromItem().
         AssemblyLine_PT."Item No. 2" := Item_PT."No. 2";
         AssemblyLineFunctions_LC.GetEAN(AssemblyLine_PT);
 
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Übernommen aus TAB901 "Assembly Line" Location Code - OnValidate().
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <param name="xAssemblyLine_PT"></param>
+    /// <param name="CurrFieldNo_P"></param>
     procedure OnAfterValidateLocationCode_FN(var AssemblyLine_PT: Record "Assembly Line"; var xAssemblyLine_PT: Record "Assembly Line"; CurrFieldNo_P: Integer)
     var
         AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";
     begin
-        // beterna KWE 22.08.2019
-        // Übernommen aus TAB901 "Assembly Line" Location Code - OnValidate().
-
         if AssemblyLine_PT."Unit Cost" = 0 then
             AssemblyLine_PT."Unit Cost" := AssemblyLineFunctions_LC.GetUnitPrice_FN(AssemblyLine_PT);
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Übernommen aus TAB901 "Assembly Line" Variant Code - OnValidate().
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <param name="xAssemblyLine_PT"></param>
+    /// <param name="CurrFieldNo_P"></param>
     procedure OnAfterValidateVariantCode_FN(var AssemblyLine_PT: Record "Assembly Line"; var xAssemblyLine_PT: Record "Assembly Line"; CurrFieldNo_P: Integer)
     var
         AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";
     begin
-        // beterna KWE 22.08.2019
-        // Übernommen aus TAB901 "Assembly Line" Variant Code - OnValidate().
         case AssemblyLine_PT.Type of
             AssemblyLine_PT.Type::Item:
                 begin
@@ -315,7 +350,6 @@ codeunit 5079418 "Assembly Line Functions"
 
         if AssemblyLine_PT."Unit Cost" = 0 then
             AssemblyLine_PT."Unit Cost" := AssemblyLineFunctions_LC.GetUnitPrice_FN(AssemblyLine_PT);
-
     end;
 }
 

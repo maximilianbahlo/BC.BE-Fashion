@@ -1,11 +1,11 @@
 controladdin "BET FN ToggleSwitch"
 {
-    RequestedHeight = 35;
-    MinimumHeight = 35;
-    MaximumHeight = 35;
-    RequestedWidth = 50;
-    MinimumWidth = 50;
-    MaximumWidth = 50;
+    RequestedHeight = 30;
+    MinimumHeight = 30;
+    MaximumHeight = 30;
+    RequestedWidth = 200;
+    MinimumWidth = 200;
+    MaximumWidth = 1400;
     VerticalStretch = true;
     VerticalShrink = true;
     HorizontalStretch = true;
@@ -19,10 +19,32 @@ controladdin "BET FN ToggleSwitch"
 
     event OnReady()
 
-    event OnClick(Value: Text)
+    event OnValidate(Value: Boolean)
 
     /// <summary>
     /// Creates the ToggleSwitch.
     /// </summary>
     procedure Create()
+
+    /// <summary>
+    /// Disables the ToggleSwitch.
+    /// </summary>
+    procedure Disable()
+
+    /// <summary>
+    /// Enables the ToggleSwitch.
+    /// </summary>
+    procedure Enable()
+
+    /// <summary>
+    /// Sets the state of the ToggleSwitch.
+    /// </summary>
+    /// <param name="State">The state of the ToggleSwitch.</param>
+    procedure State(State: Boolean)
+
+    /// <summary>
+    /// Sets the text of the ToggleSwitch.
+    /// </summary>
+    /// <param name="Text">The text of the ToggleSwitch.</param>
+    procedure Text(Text: Text)
 }

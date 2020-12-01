@@ -1,6 +1,6 @@
 /// <summary>
-/// 
-/// Modules: [pmde]
+/// [pmde]
+/// Modules:
 /// </summary>
 page 5407675 "MDE Numpad"
 {
@@ -13,17 +13,17 @@ page 5407675 "MDE Numpad"
     {
         area(content)
         {
-            usercontrol(Numpad; "MDE Numpad")
+            usercontrol(Numpad; "BET FN Numpad")
             {
 
                 trigger OnReady()
                 begin
-                    InitXpansionMDENumpad();
+                    InitializeNumpad();
                 end;
 
-                trigger OnChange(Value: Decimal)
+                trigger OnValidate(Value: Decimal)
                 begin
-                    HandleXpansionMDENumpad(Value);
+                    ValidateNumpad(Value);
                 end;
             }
         }
@@ -38,12 +38,14 @@ page 5407675 "MDE Numpad"
         Value_G: Text;
         RecordQtyLbl: Label 'Input quantity';
 
-    local procedure InitXpansionMDENumpad()
+    local procedure InitializeNumpad()
     begin
+        CurrPage.Numpad.Create();
+        CurrPage.Numpad.Value(0);
         // CurrPage.Numpad.Initialize('value:' + InitValue_G + ',' + 'keypress:true');
     end;
 
-    local procedure HandleXpansionMDENumpad(Value_P: Decimal)
+    local procedure ValidateNumpad(Value: Decimal)
     begin
         // if (Value_P <> '') then begin
         //     Value_G := Value_P;

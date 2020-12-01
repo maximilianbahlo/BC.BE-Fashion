@@ -19,14 +19,10 @@ controladdin "BET FN SoundHandler"
             'src/controladdin/soundhandler/script/audioTypes.js',
             'src/controladdin/soundhandler/script/soundlibrary.js',
             'src/controladdin/soundhandler/script/interface.js';
-    // StyleSheets = 'style.css';
-    // StartupScript = 'startupScript.js';
-    // RecreateScript = 'recreateScript.js';
-    // RefreshScript = 'refreshScript.js';
 
     /// <summary>
     /// Plays a sound.
     /// </summary>
-    /// <param name="AudioType"></param>
+    /// <param name="AudioType">The AudioType to play.</param>
     procedure Play(AudioType: Enum "BET FN AudioType")
 }

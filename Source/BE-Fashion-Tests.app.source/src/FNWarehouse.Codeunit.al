@@ -1,30 +1,30 @@
+// [FEATURE] [Inventory] [WHS]
 codeunit 92017 "FN Warehouse"
 {
     Subtype = Test;
     TestPermissions = NonRestrictive;
 
-    trigger OnRun()
-    begin
-        // [FEATURE] [Inventory] [WHS]
-    end;
-
     var
-        LibraryInventoryFN_GC: Codeunit "Library - Inventory FN";
-        LibraryInventory_GC: Codeunit "Library - Inventory";
+        LibraryInventoryFN: Codeunit "Library - Inventory FN";
+        LibraryInventory: Codeunit "Library - Inventory";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
-        LibraryWarehouse_GC: Codeunit "Library - Warehouse";
-        LibraryUtility_GC: Codeunit "Library - Utility";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibraryUtility: Codeunit "Library - Utility";
         isInitialized: Boolean;
+
+    trigger OnRun()
+    begin
+    end;
 
     [Test]
     procedure CheckFNBinIsEmptyUpdate()
     var
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        Location_LT: Record Location;
-        Bin_LT: Record Bin;
-        WarehouseEntry_LT: Record "Warehouse Entry";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        Bin: Record Bin;
+        WarehouseEntry: Record "Warehouse Entry";
     begin
         // beterna SKe 30.07.2019
         // [FEATURE] [Inventory] [WHS]
@@ -34,49 +34,49 @@ codeunit 92017 "FN Warehouse"
         Initialize();
 
         // [GIVEN] Lagerort mit Lagerplatz anlegen
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
-        LibraryWarehouse_GC.CreateBin(Bin_LT, Location_LT.Code, LibraryUtility_GC.GenerateGUID(), '', '');
+        LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
+        LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
 
         // [GIVEN] Zugangsbuchung für einen Artikel
-        LibraryInventoryFN_GC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
-        CreateAndPostItemJournalLine(2, Item_LT."No.", ItemVariant_LT.Code, Location_LT.Code, Bin_LT.Code, 1);
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
-        Bin_LT.Get(Location_LT.Code, Bin_LT.Code);
-        Bin_LT.TESTFIELD(Empty, FALSE);
+        Bin.Get(Location.Code, Bin.Code);
+        Bin.TESTFIELD(Empty, FALSE);
 
-        WarehouseEntry_LT.Reset();
-        WarehouseEntry_LT.SetRange("Location Code", Location_LT.Code);
-        WarehouseEntry_LT.SetRange("Bin Code", Bin_LT.Code);
-        WarehouseEntry_LT.SetRange("Item No.", Item_LT."No.");
-        WarehouseEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
-        WarehouseEntry_LT.FindLast();
-        WarehouseEntry_LT.TESTFIELD(Open, TRUE);
+        WarehouseEntry.Reset();
+        WarehouseEntry.SetRange("Location Code", Location.Code);
+        WarehouseEntry.SetRange("Bin Code", Bin.Code);
+        WarehouseEntry.SetRange("Item No.", Item."No.");
+        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
+        WarehouseEntry.FindLast();
+        WarehouseEntry.TESTFIELD(Open, TRUE);
 
         // [WHEN] Abgangsbuchung für einen Artikel
-        CreateAndPostItemJournalLine(3, Item_LT."No.", ItemVariant_LT.Code, Location_LT.Code, Bin_LT.Code, 1);
+        CreateAndPostItemJournalLine(3, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         // [THEN] Der Lagerplatz muss als "leer" gekennzeichnet sein
-        Bin_LT.Get(Location_LT.Code, Bin_LT.Code);
-        Bin_LT.TESTFIELD(Empty, TRUE);
+        Bin.Get(Location.Code, Bin.Code);
+        Bin.TESTFIELD(Empty, TRUE);
 
         // [THEN] Der Lagerplatzposten muss geschlossen sein
-        WarehouseEntry_LT.Reset();
-        WarehouseEntry_LT.SetRange("Location Code", Location_LT.Code);
-        WarehouseEntry_LT.SetRange("Bin Code", Bin_LT.Code);
-        WarehouseEntry_LT.SetRange("Item No.", Item_LT."No.");
-        WarehouseEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
-        WarehouseEntry_LT.FindLast();
-        WarehouseEntry_LT.TESTFIELD(Open, FALSE);
+        WarehouseEntry.Reset();
+        WarehouseEntry.SetRange("Location Code", Location.Code);
+        WarehouseEntry.SetRange("Bin Code", Bin.Code);
+        WarehouseEntry.SetRange("Item No.", Item."No.");
+        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
+        WarehouseEntry.FindLast();
+        WarehouseEntry.TESTFIELD(Open, FALSE);
     end;
 
     [Test]
     procedure CheckFashionAttributesOnWarehouseEntries()
     var
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        Location_LT: Record Location;
-        Bin_LT: Record Bin;
-        WarehouseEntry_LT: Record "Warehouse Entry";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        Bin: Record Bin;
+        WarehouseEntry: Record "Warehouse Entry";
     begin
         // beterna SKe 21.03.2020
         // [FEATURE] [Inventory] [WHS]
@@ -85,34 +85,34 @@ codeunit 92017 "FN Warehouse"
         Initialize();
 
         // [GIVEN] Create location with bin
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
-        LibraryWarehouse_GC.CreateBin(Bin_LT, Location_LT.Code, LibraryUtility_GC.GenerateGUID(), '', '');
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
+        LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
 
         // [WHEN] Post pos. adjustment
-        LibraryInventoryFN_GC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
-        CreateAndPostItemJournalLine(2, Item_LT."No.", ItemVariant_LT.Code, Location_LT.Code, Bin_LT.Code, 1);
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         // [THEN] Fashion attributes must be filled on warehouse entry
-        WarehouseEntry_LT.Reset();
-        WarehouseEntry_LT.SetRange("Location Code", Location_LT.Code);
-        WarehouseEntry_LT.SetRange("Bin Code", Bin_LT.Code);
-        WarehouseEntry_LT.SetRange("Item No.", Item_LT."No.");
-        WarehouseEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
-        WarehouseEntry_LT.FindLast();
-        WarehouseEntry_LT.TestField("Size Run", ItemVariant_LT."Size Run");
-        WarehouseEntry_LT.TestField(Size, ItemVariant_LT.Size);
-        WarehouseEntry_LT.TestField(Colour, ItemVariant_LT.Colour);
+        WarehouseEntry.Reset();
+        WarehouseEntry.SetRange("Location Code", Location.Code);
+        WarehouseEntry.SetRange("Bin Code", Bin.Code);
+        WarehouseEntry.SetRange("Item No.", Item."No.");
+        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
+        WarehouseEntry.FindLast();
+        WarehouseEntry.TestField("Size Run", ItemVariant."Size Run");
+        WarehouseEntry.TestField(Size, ItemVariant.Size);
+        WarehouseEntry.TestField(Colour, ItemVariant.Colour);
     end;
 
     [Test]
     procedure CheckIfEntryIsClosed()
     var
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        Location_LT: Record Location;
-        Bin_LT: Record Bin;
-        WarehouseEntry_LT: Record "Warehouse Entry";
-        WarehouseEntry2_LT: Record "Warehouse Entry";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        Bin: Record Bin;
+        WarehouseEntry: Record "Warehouse Entry";
+        WarehouseEntry2: Record "Warehouse Entry";
     begin
         // beterna SKe 12.08.2020
         // [FEATURE] [Inventory] [WHS]
@@ -120,57 +120,57 @@ codeunit 92017 "FN Warehouse"
 
         // [GIVEN] Create location with bin and post positive adjustment 
         Initialize();
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
-        LibraryWarehouse_GC.CreateBin(Bin_LT, Location_LT.Code, LibraryUtility_GC.GenerateGUID(), '', '');
-        LibraryInventoryFN_GC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
-        CreateAndPostItemJournalLine(2, Item_LT."No.", ItemVariant_LT.Code, Location_LT.Code, Bin_LT.Code, 1);
+        LibraryWarehouse.CreateLocationWMS(Location, TRUE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive; Bin Mandatory
+        LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
-        Bin_LT.Get(Location_LT.Code, Bin_LT.Code);
-        Bin_LT.TESTFIELD(Empty, FALSE);
+        Bin.Get(Location.Code, Bin.Code);
+        Bin.TESTFIELD(Empty, FALSE);
 
-        WarehouseEntry_LT.Reset();
-        WarehouseEntry_LT.SetRange("Entry Type", WarehouseEntry_LT."Entry Type"::"Positive Adjmt.");
-        WarehouseEntry_LT.SetRange("Location Code", Location_LT.Code);
-        WarehouseEntry_LT.SetRange("Bin Code", Bin_LT.Code);
-        WarehouseEntry_LT.SetRange("Item No.", Item_LT."No.");
-        WarehouseEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
-        WarehouseEntry_LT.FindLast();
-        WarehouseEntry_LT.TESTFIELD(Open, TRUE);
+        WarehouseEntry.Reset();
+        WarehouseEntry.SetRange("Entry Type", WarehouseEntry."Entry Type"::"Positive Adjmt.");
+        WarehouseEntry.SetRange("Location Code", Location.Code);
+        WarehouseEntry.SetRange("Bin Code", Bin.Code);
+        WarehouseEntry.SetRange("Item No.", Item."No.");
+        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
+        WarehouseEntry.FindLast();
+        WarehouseEntry.TESTFIELD(Open, TRUE);
 
         // [WHEN] Post negative adjustment 
-        CreateAndPostItemJournalLine(3, Item_LT."No.", ItemVariant_LT.Code, Location_LT.Code, Bin_LT.Code, 1);
+        CreateAndPostItemJournalLine(3, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         // [THEN] The entry must be closed
-        WarehouseEntry_LT.Reset();
-        WarehouseEntry_LT.SetRange("Entry Type", WarehouseEntry_LT."Entry Type"::"Positive Adjmt.");
-        WarehouseEntry_LT.SetRange("Location Code", Location_LT.Code);
-        WarehouseEntry_LT.SetRange("Bin Code", Bin_LT.Code);
-        WarehouseEntry_LT.SetRange("Item No.", Item_LT."No.");
-        WarehouseEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
-        WarehouseEntry_LT.FindLast();
-        WarehouseEntry_LT.TESTFIELD(Open, false);
+        WarehouseEntry.Reset();
+        WarehouseEntry.SetRange("Entry Type", WarehouseEntry."Entry Type"::"Positive Adjmt.");
+        WarehouseEntry.SetRange("Location Code", Location.Code);
+        WarehouseEntry.SetRange("Bin Code", Bin.Code);
+        WarehouseEntry.SetRange("Item No.", Item."No.");
+        WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
+        WarehouseEntry.FindLast();
+        WarehouseEntry.TESTFIELD(Open, false);
 
         // Find negative entry
-        WarehouseEntry2_LT.Reset();
-        WarehouseEntry2_LT.SetRange("Entry Type", WarehouseEntry_LT."Entry Type"::"Negative Adjmt.");
-        WarehouseEntry2_LT.SetRange("Location Code", Location_LT.Code);
-        WarehouseEntry2_LT.SetRange("Bin Code", Bin_LT.Code);
-        WarehouseEntry2_LT.SetRange("Item No.", Item_LT."No.");
-        WarehouseEntry2_LT.SetRange("Variant Code", ItemVariant_LT.Code);
-        WarehouseEntry2_LT.FindLast();
+        WarehouseEntry2.Reset();
+        WarehouseEntry2.SetRange("Entry Type", WarehouseEntry."Entry Type"::"Negative Adjmt.");
+        WarehouseEntry2.SetRange("Location Code", Location.Code);
+        WarehouseEntry2.SetRange("Bin Code", Bin.Code);
+        WarehouseEntry2.SetRange("Item No.", Item."No.");
+        WarehouseEntry2.SetRange("Variant Code", ItemVariant.Code);
+        WarehouseEntry2.FindLast();
 
-        WarehouseEntry_LT.testfield("Closed by Entry No.", WarehouseEntry2_LT."Entry No.");
+        WarehouseEntry.testfield("Closed by Entry No.", WarehouseEntry2."Entry No.");
 
     end;
 
     [Test]
     procedure CheckFashionAttributesOnBinContent()
     var
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        Location_LT: Record Location;
-        Bin_LT: Record Bin;
-        BinContent_LT: Record "Bin Content";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        Bin: Record Bin;
+        BinContent: Record "Bin Content";
     begin
         // beterna SKe 30.10.2020
         // [FEATURE] [Inventory] [WHS]
@@ -179,29 +179,30 @@ codeunit 92017 "FN Warehouse"
         Initialize();
 
         // [GIVEN] Create location with bin
-        LibraryWarehouse_GC.CreateLocationWMS(Location_LT, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
-        LibraryWarehouse_GC.CreateBin(Bin_LT, Location_LT.Code, LibraryUtility_GC.GenerateGUID(), '', '');
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, false); // Simple Location w/o Shipment/Receive; Bin Mandatory
+        LibraryWarehouse.CreateBin(Bin, Location.Code, LibraryUtility.GenerateGUID(), '', '');
 
         // [WHEN] Post pos. adjustment
-        LibraryInventoryFN_GC.CreateItemWithVariant(Item_LT, ItemVariant_LT);
-        CreateAndPostItemJournalLine(2, Item_LT."No.", ItemVariant_LT.Code, Location_LT.Code, Bin_LT.Code, 1);
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        CreateAndPostItemJournalLine(2, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
 
         // [THEN] Fashion attributes must be filled on warehouse entry
-        BinContent_LT.Get(Location_LT.Code, Bin_LT.Code, Item_LT."No.", ItemVariant_LT.Code, Item_LT."Base Unit of Measure");
-        BinContent_LT.TestField("Size Run", ItemVariant_LT."Size Run");
-        BinContent_LT.TestField(Size, ItemVariant_LT.Size);
-        BinContent_LT.TestField(Colour, ItemVariant_LT.Colour);
-        BinContent_LT.TestField("Item Category Code", Item_LT."Item Category Code");
-        BinContent_LT.TestField("Item Description", Item_LT.Description);
-        BinContent_LT.TestField("Item No. 2", Item_LT."No. 2");
+        BinContent.Get(Location.Code, Bin.Code, Item."No.", ItemVariant.Code, Item."Base Unit of Measure");
+        BinContent.TestField("Size Run", ItemVariant."Size Run");
+        BinContent.TestField(Size, ItemVariant.Size);
+        BinContent.TestField(Colour, ItemVariant.Colour);
+        BinContent.TestField("Item Category Code", Item."Item Category Code");
+        BinContent.TestField("Item Description", Item.Description);
+        BinContent.TestField("Item No. 2", Item."No. 2");
     end;
+
+    #region helpers
 
     local procedure CreateAndPostItemJournalLine(EntryType: Option; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Bin: Code[20]; Quantity: Decimal)
     var
         ItemJournalLine: Record "Item Journal Line";
     begin
-        // beterna SKe 30.07.2019
-        LibraryInventory_GC.CreateItemJournalLineInItemTemplate(ItemJournalLine, ItemNo, LocationCode, Bin, Quantity);
+        LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, ItemNo, LocationCode, Bin, Quantity);
         ItemJournalLine.Validate("Entry Type", EntryType);
         ItemJournalLine.Validate("Variant Code", VariantCode);
         ItemJournalLine.Validate("Bin Code", Bin);
@@ -209,12 +210,14 @@ codeunit 92017 "FN Warehouse"
         CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
     end;
 
+    #endregion helpers
+
     local procedure Initialize()
     var
-        CreateFNTestData_LC: Codeunit "Create Fashion Demo Data";
+        CreateFashionDemoData: Codeunit "Create Fashion Demo Data";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         LibraryApplicationArea: Codeunit "Library - Application Area";
-        InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
+        InitializeBeFashion: Codeunit "Initialize Be-Fashion";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -223,16 +226,16 @@ codeunit 92017 "FN Warehouse"
             EXIT;
 
         // Create FN Demo Data
-        CreateFNTestData_LC.Run();
+        CreateFashionDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion_LC.EnableDefaultFNChecks();
+        InitializeBeFashion.EnableDefaultFNChecks();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion_LC.EnableNonGrossSalesPricenecess();
+        InitializeBeFashion.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion_LC.DeleteItemJournalLines();
+        InitializeBeFashion.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

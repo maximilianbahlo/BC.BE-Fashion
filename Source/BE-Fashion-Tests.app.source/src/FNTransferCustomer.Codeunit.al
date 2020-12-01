@@ -1,30 +1,30 @@
+// [FEATURE] [Sales] [Invoice] [Return] [Credit Memo] [Transfer Customer]
 codeunit 92020 "FN Transfer Customer"
 {
     Subtype = Test;
     TestPermissions = NonRestrictive;
 
-    trigger OnRun()
-    begin
-        // [FEATURE] [Sales] [Invoice] [Return] [Credit Memo] [Transfer Customer]
-    end;
-
     var
-        Assert_GC: Codeunit Assert;
-        LibrarySales_GC: Codeunit "Library - Sales";
-        LibrarySalesFN_GC: Codeunit "Library - Sales FN";
-        LibraryInventory_GC: Codeunit "Library - Inventory";
+        Assert: Codeunit Assert;
+        LibrarySales: Codeunit "Library - Sales";
+        LibrarySalesFN: Codeunit "Library - Sales FN";
+        LibraryInventory: Codeunit "Library - Inventory";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
-        LibraryWarehouse_GC: Codeunit "Library - Warehouse";
-        LibraryPurchase_GC: Codeunit "Library - Purchase";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibraryPurchase: Codeunit "Library - Purchase";
         isInitialized: Boolean;
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
+
+    trigger OnRun()
+    begin
+    end;
 
     [Test]
     procedure SalesOrderCreation()
     var
-        SalesHeader_LT: Record "Sales Header";
-        Customer_LT: Record Customer;
+        SalesHeader: Record "Sales Header";
+        Customer: Record Customer;
     begin
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -32,23 +32,23 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [WHEN] Create sales order.
-        LibrarySalesFN_GC.CreateSalesOrderTransferCustomer_FN(SalesHeader_LT, false, false);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, false);
 
         // [THEN] Sales order and customer must have transfer customer setup & data.
-        Customer_LT.Get(SalesHeader_LT."Sell-to Customer No.");
-        Customer_LT.TestField("Transfer Customer");
-        Customer_LT.TestField("Transfer Cust. Location Code");
-        SalesHeader_LT.TestField("Location Code");
-        SalesHeader_LT.TestField("Transfer Customer");
-        SalesHeader_LT.TestField("Transfer Cust. Location Code", Customer_LT."Transfer Cust. Location Code");
+        Customer.Get(SalesHeader."Sell-to Customer No.");
+        Customer.TestField("Transfer Customer");
+        Customer.TestField("Transfer Cust. Location Code");
+        SalesHeader.TestField("Location Code");
+        SalesHeader.TestField("Transfer Customer");
+        SalesHeader.TestField("Transfer Cust. Location Code", Customer."Transfer Cust. Location Code");
     end;
 
     [Test]
     procedure SalesOrderAsShip()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
     begin
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -56,33 +56,33 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN_GC.CreateSalesOrderTransferCustomer_FN(SalesHeader_LT, false, false);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, false);
 
         // [WHEN] Post sales order.
-        PostSalesOrder(SalesHeader_LT);
+        PostSalesOrder(SalesHeader);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
             // [THEN] Sales shipment has been posted.
-            CheckSalesShipmentLine(SalesLine_LT, SalesShipmentLine_LT);
+            CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
 
             // [THEN] Transfer item ledgers entries have been posted.
-            CheckILEForSalesShipmentLine(SalesHeader_LT, SalesShipmentLine_LT);
-        until SalesLine_LT.Next() = 0;
+            CheckILEForSalesShipmentLine(SalesHeader, SalesShipmentLine);
+        until SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure SalesOrderAsTransfWithInvoiceCrMemo()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        Location_LT: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        Location: Record Location;
     begin
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -90,32 +90,32 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN_GC.CreateSalesOrderTransferCustomer_FN(SalesHeader_LT, true, false);
-        Location_LT.Get(SalesHeader_LT."Transfer Cust. Location Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location_LT, SalesHeader_LT."Sell-to Customer No.", LibraryPurchase_GC.CreateVendorNo());
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, false);
+        Location.Get(SalesHeader."Transfer Cust. Location Code");
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
 
         // [WHEN] Post sales order for transfer customer.
-        PostSalesOrder(SalesHeader_LT);
+        PostSalesOrder(SalesHeader);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
             // [THEN] Sales shipment line must be posted.
-            CheckSalesShipmentLine(SalesLine_LT, SalesShipmentLine_LT);
+            CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
 
             // [THEN] Sales invoice must be posted.
-            CheckSalesInvoiceLine(SalesLine_LT);
+            CheckSalesInvoiceLine(SalesLine);
 
             // [THEN] Purchase invoice must be posted.
-            CheckPurchInvoiceLine(SalesLine_LT);
-        until SalesLine_LT.Next() = 0;
+            CheckPurchInvoiceLine(SalesLine);
+        until SalesLine.Next() = 0;
 
-        CheckSalesInvoiceHeader(SalesHeader_LT, Location_LT);
-        CheckPurchInvHeader(SalesHeader_LT, Location_LT);
+        CheckSalesInvoiceHeader(SalesHeader, Location);
+        CheckPurchInvHeader(SalesHeader, Location);
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
@@ -124,10 +124,10 @@ codeunit 92020 "FN Transfer Customer"
     [Test]
     procedure SalesOrderAsTransfWithInvoiceCrMemo2()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        Location_LT: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        Location: Record Location;
     begin
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -136,33 +136,33 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN_GC.CreateSalesOrderTransferCustomer_FN(SalesHeader_LT, true, false);
-        Location_LT.Get(SalesHeader_LT."Transfer Cust. Location Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location_LT, SalesHeader_LT."Sell-to Customer No.", LibraryPurchase_GC.CreateVendorNo());
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, false);
+        Location.Get(SalesHeader."Transfer Cust. Location Code");
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
 
         // [WHEN] Post sales order with qty. to ship = 1
-        LibrarySalesFN_GC.SetQtyToShip(SalesHeader_LT, 1);
-        LibrarySales_GC.PostSalesDocument(SalesHeader_LT, true, false);
+        LibrarySalesFN.SetQtyToShip(SalesHeader, 1);
+        LibrarySales.PostSalesDocument(SalesHeader, true, false);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, 1);
+            CheckPostedSalesLine(SalesLine, 1);
 
             // [THEN] Sales shipment line must be posted.
-            CheckSalesShipmentLine(SalesLine_LT, SalesShipmentLine_LT);
+            CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
 
             // [THEN] Sales invoice must be posted.
-            CheckSalesInvoiceLine(SalesLine_LT);
+            CheckSalesInvoiceLine(SalesLine);
 
             // [THEN] Purchase invoice must be posted.
-            CheckPurchInvoiceLine(SalesLine_LT);
-        until SalesLine_LT.Next() = 0;
+            CheckPurchInvoiceLine(SalesLine);
+        until SalesLine.Next() = 0;
 
-        CheckSalesInvoiceHeader(SalesHeader_LT, Location_LT);
-        CheckPurchInvHeader(SalesHeader_LT, Location_LT);
+        CheckSalesInvoiceHeader(SalesHeader, Location);
+        CheckPurchInvHeader(SalesHeader, Location);
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
@@ -171,9 +171,9 @@ codeunit 92020 "FN Transfer Customer"
     [Test]
     procedure SalesOrderWithWhseShipment()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
     begin
         // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -181,33 +181,33 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN_GC.CreateSalesOrderTransferCustomer_FN(SalesHeader_LT, false, false);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, false);
 
         // [GIVEN] Create warehouse shipment
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Post warehouse shipment
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        ShipWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
             // [THEN] Sales shipment has been posted.
-            CheckSalesShipmentLine(SalesLine_LT, SalesShipmentLine_LT);
+            CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
 
             // [THEN] Transfer item ledgers entries have been posted.
-            CheckILEForSalesShipmentLine(SalesHeader_LT, SalesShipmentLine_LT);
+            CheckILEForSalesShipmentLine(SalesHeader, SalesShipmentLine);
 
-        until SalesLine_LT.Next() = 0;
+        until SalesLine.Next() = 0;
 
         // [THEN] Warehouse Shipment has been posted.
-        CheckWhseShipmentHasBeenPosted(SalesHeader_LT);
+        CheckWhseShipmentHasBeenPosted(SalesHeader);
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
@@ -216,10 +216,10 @@ codeunit 92020 "FN Transfer Customer"
     [Test]
     procedure SalesOrderWithWhseShipmentAndWithInvoiceCrMemo()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        Location_LT: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        Location: Record Location;
     begin
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -228,40 +228,40 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order.
-        LibrarySalesFN_GC.CreateSalesOrderTransferCustomer_FN(SalesHeader_LT, true, false);
-        Location_LT.Get(SalesHeader_LT."Transfer Cust. Location Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location_LT, SalesHeader_LT."Sell-to Customer No.", LibraryPurchase_GC.CreateVendorNo());
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, false);
+        Location.Get(SalesHeader."Transfer Cust. Location Code");
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
 
         // [GIVEN] Create warehouse shipment
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Post warehouse shipment
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        ShipWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
             // [THEN] Sales shipment line must be posted.
-            CheckSalesShipmentLine(SalesLine_LT, SalesShipmentLine_LT);
+            CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
 
             // [THEN] Sales invoice must be posted.
-            CheckSalesInvoiceLine(SalesLine_LT);
+            CheckSalesInvoiceLine(SalesLine);
 
             // [THEN] Purchase invoice must be posted.
-            CheckPurchInvoiceLine(SalesLine_LT);
-        until SalesLine_LT.Next() = 0;
+            CheckPurchInvoiceLine(SalesLine);
+        until SalesLine.Next() = 0;
 
-        CheckSalesInvoiceHeader(SalesHeader_LT, Location_LT);
-        CheckPurchInvHeader(SalesHeader_LT, Location_LT);
+        CheckSalesInvoiceHeader(SalesHeader, Location);
+        CheckPurchInvHeader(SalesHeader, Location);
 
         // [THEN] Warehouse Shipment has been posted.
-        CheckWhseShipmentHasBeenPosted(SalesHeader_LT);
+        CheckWhseShipmentHasBeenPosted(SalesHeader);
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
@@ -270,14 +270,14 @@ codeunit 92020 "FN Transfer Customer"
     [Test]
     procedure SalesOrderWithBins()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        WarehouseEntry_LT: Record "Warehouse Entry";
-        SalesLineCount_L: Integer;
-        ILECountBeforePosting_L: Integer;
-        WhseEntryCountBeforePosting_L: Integer;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        WarehouseEntry: Record "Warehouse Entry";
+        SalesLineCount: Integer;
+        ILECountBeforePosting: Integer;
+        WhseEntryCountBeforePosting: Integer;
     begin
         // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -285,59 +285,59 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN_GC.CreateSalesOrderTransferCustomer_FN(SalesHeader_LT, false, true);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, true);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        SalesLineCount_L := SalesLine_LT.Count;
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
+        SalesLine.SetRange(Type, SalesLine.Type::Item);
+        SalesLineCount := SalesLine.Count;
 
-        WhseEntryCountBeforePosting_L := WarehouseEntry_LT.Count;
-        ILECountBeforePosting_L := ItemLedgerEntry_LT.Count;
+        WhseEntryCountBeforePosting := WarehouseEntry.Count;
+        ILECountBeforePosting := ItemLedgerEntry.Count;
 
         // [GIVEN] Create warehouse shipment
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseShipmentFromSO(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Post warehouse shipment
-        FillQtyToShipInWarehouseDocument(SalesHeader_LT."No.", 0);
-        ShipWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
             // [THEN] Sales shipment has been posted.
-            CheckSalesShipmentLine(SalesLine_LT, SalesShipmentLine_LT);
+            CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
 
             // [THEN] Transfer item ledgers entries have been posted.
-            CheckILEForSalesShipmentLine(SalesHeader_LT, SalesShipmentLine_LT);
+            CheckILEForSalesShipmentLine(SalesHeader, SalesShipmentLine);
 
             // posted via cod5763
-            CheckWhseEntryForSalesShipmentLine(SalesShipmentLine_LT);
-        until SalesLine_LT.Next() = 0;
+            CheckWhseEntryForSalesShipmentLine(SalesShipmentLine);
+        until SalesLine.Next() = 0;
 
         // [THEN] Warehouse Shipment has been posted.
-        CheckWhseShipmentHasBeenPosted(SalesHeader_LT);
+        CheckWhseShipmentHasBeenPosted(SalesHeader);
 
         // 1 sales line posted as transfer = 2 ledger entries
-        ItemLedgerEntry_LT.Reset();
-        Assert_GC.AreEqual(ILECountBeforePosting_L + (SalesLineCount_L) * 2, ItemLedgerEntry_LT.Count, 'Abweichung in ILE');
+        ItemLedgerEntry.Reset();
+        Assert.AreEqual(ILECountBeforePosting + (SalesLineCount) * 2, ItemLedgerEntry.Count, 'Abweichung in ILE');
 
-        WarehouseEntry_LT.Reset();
-        Assert_GC.AreEqual(WhseEntryCountBeforePosting_L + SalesLineCount_L, WarehouseEntry_LT.Count, 'Abweichung in WE');
+        WarehouseEntry.Reset();
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.Count, 'Abweichung in WE');
     end;
 
     [Test]
     procedure SalesOrderAsShipPartDeliverySkipEmptyLines()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
     begin
         // beterna SKe 23.06.2020
         // [FEATURE] [Sales] [Transfer Customer]
@@ -347,41 +347,41 @@ codeunit 92020 "FN Transfer Customer"
         SetFilterEmptyLines(true);
 
         // [GIVEN] Create sales order
-        LibrarySalesFN_GC.CreateSalesOrderTransferCustomer_FN(SalesHeader_LT, false, false);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, false);
 
         // [GIVEN] Set qty. to ship = 0 in all sales lines except the first one.
-        LibrarySalesFN_GC.SetPartDeliveryOnSalesOrderLines(SalesHeader_LT);
+        LibrarySalesFN.SetPartDeliveryOnSalesOrderLines(SalesHeader);
 
         // [WHEN] Post sales order.
-        Clear(LibrarySales_GC);
-        LibrarySales_GC.PostSalesDocument(SalesHeader_LT, true, false);
+        Clear(LibrarySales);
+        LibrarySales.PostSalesDocument(SalesHeader, true, false);
 
         // [THEN] Sales shipment has been posted.
-        LibrarySales_GC.FindFirstSalesLine(SalesLine_LT, SalesHeader_LT);
-        CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+        LibrarySales.FindFirstSalesLine(SalesLine, SalesHeader);
+        CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
-        CheckSalesShipmentLine(SalesLine_LT, SalesShipmentLine_LT);
+        CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
 
         // [THEN] Transfer item ledgers entries have been posted.
-        CheckILEForSalesShipmentLine(SalesHeader_LT, SalesShipmentLine_LT);
+        CheckILEForSalesShipmentLine(SalesHeader, SalesShipmentLine);
 
         // [THEN] Sales shipment lines for sales lines with qty. to ship = 0 do not exist
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetFilter("Line No.", '>%1', 10000);
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetFilter("Line No.", '>%1', 10000);
+        SalesLine.FindSet();
         repeat
-            CheckIfSalesShipmentLineDoesNotExist(SalesLine_LT);
-        until SalesLine_LT.Next() = 0;
+            CheckIfSalesShipmentLineDoesNotExist(SalesLine);
+        until SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure SalesOrderAsShipPartDelivery()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
     begin
         // beterna SKe 23.06.2020
         // [FEATURE] [Sales] [Transfer Customer]
@@ -391,40 +391,40 @@ codeunit 92020 "FN Transfer Customer"
         SetFilterEmptyLines(false);
 
         // [GIVEN] Create sales order
-        LibrarySalesFN_GC.CreateSalesOrderTransferCustomer_FN(SalesHeader_LT, false, false);
+        LibrarySalesFN.CreateSalesOrderTransferCustomer_FN(SalesHeader, false, false);
 
         // [GIVEN] Set qty. to ship = 0 in all sales lines except the first one.
-        LibrarySalesFN_GC.SetPartDeliveryOnSalesOrderLines(SalesHeader_LT);
+        LibrarySalesFN.SetPartDeliveryOnSalesOrderLines(SalesHeader);
 
         // [WHEN] Post sales order.
-        Clear(LibrarySales_GC);
-        LibrarySales_GC.PostSalesDocument(SalesHeader_LT, true, false);
+        Clear(LibrarySales);
+        LibrarySales.PostSalesDocument(SalesHeader, true, false);
 
         // [THEN] Sales shipment has been posted.
-        LibrarySales_GC.FindFirstSalesLine(SalesLine_LT, SalesHeader_LT);
-        CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+        LibrarySales.FindFirstSalesLine(SalesLine, SalesHeader);
+        CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
-        CheckSalesShipmentLine(SalesLine_LT, SalesShipmentLine_LT);
+        CheckSalesShipmentLine(SalesLine, SalesShipmentLine);
 
         // [THEN] Transfer item ledgers entries have been posted.
-        CheckILEForSalesShipmentLine(SalesHeader_LT, SalesShipmentLine_LT);
+        CheckILEForSalesShipmentLine(SalesHeader, SalesShipmentLine);
 
         // [THEN] Sales shipment lines for sales lines with qty. to ship = 0 do exist
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.SetFilter("Line No.", '>%1', 10000);
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetFilter("Line No.", '>%1', 10000);
+        SalesLine.FindSet();
         repeat
-            CheckIfSalesShipmentLineExists(SalesLine_LT);
-        until SalesLine_LT.Next() = 0;
+            CheckIfSalesShipmentLineExists(SalesLine);
+        until SalesLine.Next() = 0;
     end;
 
     [Test]
     procedure SalesReturnOrderCreation()
     var
-        SalesHeader_LT: Record "Sales Header";
-        Customer_LT: Record Customer;
+        SalesHeader: Record "Sales Header";
+        Customer: Record Customer;
     begin
         // beterna SKe 10.06.2020
         // [FEATURE] [Sales] [Transfer Customer]
@@ -432,24 +432,24 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [WHEN] Create sales order.
-        LibrarySalesFN_GC.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader_LT, false, false);
+        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
 
         // [THEN] Sales Order and Customer must have Transfer Customer setup & data.
-        Customer_LT.Get(SalesHeader_LT."Sell-to Customer No.");
-        Customer_LT.TestField("Transfer Customer");
-        Customer_LT.TestField("Transfer Cust. Location Code");
-        SalesHeader_LT.TestField("Location Code");
-        SalesHeader_LT.TestField("Transfer Customer");
-        SalesHeader_LT.TestField("Transfer Cust. Location Code", Customer_LT."Transfer Cust. Location Code");
+        Customer.Get(SalesHeader."Sell-to Customer No.");
+        Customer.TestField("Transfer Customer");
+        Customer.TestField("Transfer Cust. Location Code");
+        SalesHeader.TestField("Location Code");
+        SalesHeader.TestField("Transfer Customer");
+        SalesHeader.TestField("Transfer Cust. Location Code", Customer."Transfer Cust. Location Code");
     end;
 
     [Test]
     procedure SalesRetOrderAsTransfWithInvoiceCrMemo()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -457,32 +457,32 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales return order.
-        LibrarySalesFN_GC.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader_LT, true, false);
-        Location_LT.Get(SalesHeader_LT."Transfer Cust. Location Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location_LT, SalesHeader_LT."Sell-to Customer No.", LibraryPurchase_GC.CreateVendorNo());
+        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
+        Location.Get(SalesHeader."Transfer Cust. Location Code");
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
 
         // [WHEN] Post sales return order for transfer customer.
-        PostSalesReturnOrder(SalesHeader_LT);
+        PostSalesReturnOrder(SalesHeader);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
             // [THEN] Return receipt line must be posted.
-            CheckReturnReceiptLine(SalesLine_LT, ReturnReceiptLine_LT);
+            CheckReturnReceiptLine(SalesLine, ReturnReceiptLine);
 
             // [THEN] Sales credit memo must be posted.
-            CheckSalesCrMemoLine(SalesLine_LT);
+            CheckSalesCrMemoLine(SalesLine);
 
             // [THEN] Purchase credit memo must be posted.
-            CheckPurchCrMemoLine(SalesLine_LT);
-        until SalesLine_LT.Next() = 0;
+            CheckPurchCrMemoLine(SalesLine);
+        until SalesLine.Next() = 0;
 
-        CheckSalesCrMemoHeader(SalesHeader_LT, Location_LT);
-        CheckPurchCrMemoHeader(SalesHeader_LT, Location_LT);
+        CheckSalesCrMemoHeader(SalesHeader, Location);
+        CheckPurchCrMemoHeader(SalesHeader, Location);
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
@@ -491,10 +491,10 @@ codeunit 92020 "FN Transfer Customer"
     [Test]
     procedure SalesRetOrderAsTransfWithInvoiceCrMemo2()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 18.06.2020
         // [FEATURE] [Sales] [Transfer Customer]
@@ -503,33 +503,33 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales return order.
-        LibrarySalesFN_GC.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader_LT, true, false);
-        Location_LT.Get(SalesHeader_LT."Transfer Cust. Location Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location_LT, SalesHeader_LT."Sell-to Customer No.", LibraryPurchase_GC.CreateVendorNo());
+        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
+        Location.Get(SalesHeader."Transfer Cust. Location Code");
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
 
         // [WHEN] Post sales return order for transfer customer.
-        LibrarySalesFN_GC.SetReturnQtyToReceive(SalesHeader_LT, 1);
-        LibrarySales_GC.PostSalesDocument(SalesHeader_LT, true, false);
+        LibrarySalesFN.SetReturnQtyToReceive(SalesHeader, 1);
+        LibrarySales.PostSalesDocument(SalesHeader, true, false);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, 1);
+            CheckPostedSalesLine(SalesLine, 1);
 
             // [THEN] Return receipt line must be posted.
-            CheckReturnReceiptLine(SalesLine_LT, ReturnReceiptLine_LT);
+            CheckReturnReceiptLine(SalesLine, ReturnReceiptLine);
 
             // [THEN] Sales credit memo must be posted.
-            CheckSalesCrMemoLine(SalesLine_LT);
+            CheckSalesCrMemoLine(SalesLine);
 
             // [THEN] Purchase credit memo must be posted.
-            CheckPurchCrMemoLine(SalesLine_LT);
-        until SalesLine_LT.Next() = 0;
+            CheckPurchCrMemoLine(SalesLine);
+        until SalesLine.Next() = 0;
 
-        CheckSalesCrMemoHeader(SalesHeader_LT, Location_LT);
-        CheckPurchCrMemoHeader(SalesHeader_LT, Location_LT);
+        CheckSalesCrMemoHeader(SalesHeader, Location);
+        CheckPurchCrMemoHeader(SalesHeader, Location);
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
@@ -538,9 +538,9 @@ codeunit 92020 "FN Transfer Customer"
     [Test]
     procedure SalesRetOrderWithWhseReceive()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -548,31 +548,31 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN_GC.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader_LT, false, false);
+        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
 
         // [GIVEN] Create warehouse receive
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromSalesReturnOrder(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseReceiptFromSalesReturnOrder(SalesHeader);
 
         // [WHEN] Post warehouse receive
-        ReceiveWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        ReceiveWarehouseDocument(SalesHeader."No.", 0, false);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
             // [THEN] Return Receipt has been posted.
-            CheckReturnReceiptLine(SalesLine_LT, ReturnReceiptLine_LT);
+            CheckReturnReceiptLine(SalesLine, ReturnReceiptLine);
 
             // [THEN] Transfer item ledgers entries have been posted.
-            CheckILEForReturnReceiptLine(SalesHeader_LT, ReturnReceiptLine_LT, ReturnReceiptLine_LT.Quantity);
-        until SalesLine_LT.Next() = 0;
+            CheckILEForReturnReceiptLine(SalesHeader, ReturnReceiptLine, ReturnReceiptLine.Quantity);
+        until SalesLine.Next() = 0;
 
         // [THEN] Warehouse Receipt has been posted.
-        CheckWhseReceiptHasBeenPosted(SalesHeader_LT);
+        CheckWhseReceiptHasBeenPosted(SalesHeader);
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
@@ -581,10 +581,10 @@ codeunit 92020 "FN Transfer Customer"
     [Test]
     procedure SalesRetOrderWithWhseReceiveAndWithInvoiceCrMemo()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        Location_LT: Record Location;
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 03.06.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -593,32 +593,32 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales return order.
-        LibrarySalesFN_GC.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader_LT, true, false);
-        Location_LT.Get(SalesHeader_LT."Transfer Cust. Location Code");
-        SetupLocationForTransferwithInvoiceCrMemo(Location_LT, SalesHeader_LT."Sell-to Customer No.", LibraryPurchase_GC.CreateVendorNo());
+        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
+        Location.Get(SalesHeader."Transfer Cust. Location Code");
+        SetupLocationForTransferwithInvoiceCrMemo(Location, SalesHeader."Sell-to Customer No.", LibraryPurchase.CreateVendorNo());
 
         // [WHEN] Post sales return order for transfer customer.
-        PostSalesReturnOrder(SalesHeader_LT);
+        PostSalesReturnOrder(SalesHeader);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
             // [THEN] Return receipt line must be posted.
-            CheckReturnReceiptLine(SalesLine_LT, ReturnReceiptLine_LT);
+            CheckReturnReceiptLine(SalesLine, ReturnReceiptLine);
 
             // [THEN] Sales credit memo must be posted.
-            CheckSalesCrMemoLine(SalesLine_LT);
+            CheckSalesCrMemoLine(SalesLine);
 
             // [THEN] Purchase credit memo must be posted.
-            CheckPurchCrMemoLine(SalesLine_LT);
-        until SalesLine_LT.Next() = 0;
+            CheckPurchCrMemoLine(SalesLine);
+        until SalesLine.Next() = 0;
 
-        CheckSalesCrMemoHeader(SalesHeader_LT, Location_LT);
-        CheckPurchCrMemoHeader(SalesHeader_LT, Location_LT);
+        CheckSalesCrMemoHeader(SalesHeader, Location);
+        CheckPurchCrMemoHeader(SalesHeader, Location);
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
@@ -627,9 +627,9 @@ codeunit 92020 "FN Transfer Customer"
     [Test]
     procedure SalesRetOrderWithBins()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -637,35 +637,35 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN_GC.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader_LT, false, true);
+        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, true);
 
         // [GIVEN] Create warehouse receive
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromSalesReturnOrder(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseReceiptFromSalesReturnOrder(SalesHeader);
 
         // [WHEN] Post warehouse receive
-        ReceiveWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        ReceiveWarehouseDocument(SalesHeader."No.", 0, false);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
             // [THEN] Return Receipt has been posted.
-            CheckReturnReceiptLine(SalesLine_LT, ReturnReceiptLine_LT);
+            CheckReturnReceiptLine(SalesLine, ReturnReceiptLine);
 
             // [THEN] Transfer item ledgers entries have been posted.
-            CheckILEForReturnReceiptLine(SalesHeader_LT, ReturnReceiptLine_LT, ReturnReceiptLine_LT.Quantity);
+            CheckILEForReturnReceiptLine(SalesHeader, ReturnReceiptLine, ReturnReceiptLine.Quantity);
 
             // posted via cod5760
-            CheckWhseEntryForReturnReceiptLine(ReturnReceiptLine_LT);
+            CheckWhseEntryForReturnReceiptLine(ReturnReceiptLine);
 
-        until SalesLine_LT.Next() = 0;
+        until SalesLine.Next() = 0;
 
         // [THEN] Warehouse Receipt has been posted.
-        CheckWhseReceiptHasBeenPosted(SalesHeader_LT);
+        CheckWhseReceiptHasBeenPosted(SalesHeader);
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
@@ -674,10 +674,10 @@ codeunit 92020 "FN Transfer Customer"
     [Test]
     procedure SalesRetOrderWithoutInventory()
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        ReturnReceiptLine: Record "Return Receipt Line";
     begin
         // beterna SKe 03.09.2019
         // [FEATURE] [Sales] [Transfer Customer]
@@ -686,692 +686,631 @@ codeunit 92020 "FN Transfer Customer"
         Initialize();
 
         // [GIVEN] Create sales order
-        LibrarySalesFN_GC.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader_LT, false, false);
+        LibrarySalesFN.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
 
         // [GIVEN] Double the quantity so there is a higher quantity defined as there is inventory
-        MultiplyQtyInSalesDocument(SalesHeader_LT, 2);
+        MultiplyQtyInSalesDocument(SalesHeader, 2);
 
         // [GIVEN] Create warehouse receive
-        LibrarySales_GC.ReleaseSalesDocument(SalesHeader_LT);
-        LibraryWarehouse_GC.CreateWhseReceiptFromSalesReturnOrder(SalesHeader_LT);
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseReceiptFromSalesReturnOrder(SalesHeader);
 
         // [WHEN] Post warehouse receive
-        ReceiveWarehouseDocument(SalesHeader_LT."No.", 0, false);
+        ReceiveWarehouseDocument(SalesHeader."No.", 0, false);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            CheckPostedSalesLine(SalesLine_LT, SalesLine_LT.Quantity);
+            CheckPostedSalesLine(SalesLine, SalesLine.Quantity);
 
             // [THEN] Return Receipt has been posted.
-            CheckReturnReceiptLine(SalesLine_LT, ReturnReceiptLine_LT);
+            CheckReturnReceiptLine(SalesLine, ReturnReceiptLine);
 
             // [THEN] Transfer item ledgers entries have been posted for half the quantity.
-            CheckILEForReturnReceiptLine(SalesHeader_LT, ReturnReceiptLine_LT, ReturnReceiptLine_LT.Quantity / 2);
+            CheckILEForReturnReceiptLine(SalesHeader, ReturnReceiptLine, ReturnReceiptLine.Quantity / 2);
 
             // [THEN] Positive and negative adjustments  have been posted for second half of the quantity.
             // transfer-from - negative adjustment
-            ItemLedgerEntry_LT.Reset();
-            ItemLedgerEntry_LT.SetRange("Document No.", ReturnReceiptLine_LT."Document No.");
-            ItemLedgerEntry_LT.SetRange("Item No.", ReturnReceiptLine_LT."No.");
-            ItemLedgerEntry_LT.SetRange("Variant Code", ReturnReceiptLine_LT."Variant Code");
-            ItemLedgerEntry_LT.SetRange("Location Code", SalesHeader_LT."Transfer Cust. Location Code");
-            ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::"Negative Adjmt.");
-            ItemLedgerEntry_LT.SetRange("Order No.", SalesHeader_LT."No.");
-            ItemLedgerEntry_LT.SetRange("Order Line No.", SalesLine_LT."Line No.");
-            ItemLedgerEntry_LT.CalcSums(Quantity);
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Document No.", ReturnReceiptLine."Document No.");
+            ItemLedgerEntry.SetRange("Item No.", ReturnReceiptLine."No.");
+            ItemLedgerEntry.SetRange("Variant Code", ReturnReceiptLine."Variant Code");
+            ItemLedgerEntry.SetRange("Location Code", SalesHeader."Transfer Cust. Location Code");
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::"Negative Adjmt.");
+            ItemLedgerEntry.SetRange("Order No.", SalesHeader."No.");
+            ItemLedgerEntry.SetRange("Order Line No.", SalesLine."Line No.");
+            ItemLedgerEntry.CalcSums(Quantity);
 
-            Assert_GC.AreEqual((ReturnReceiptLine_LT.Quantity / 2) * (-1), ItemLedgerEntry_LT.Quantity, StrSubstNo(FieldErr, ReturnReceiptLine_LT.TableCaption,
-                ItemLedgerEntry_LT.TableCaption));
+            Assert.AreEqual((ReturnReceiptLine.Quantity / 2) * (-1), ItemLedgerEntry.Quantity, StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption,
+                ItemLedgerEntry.TableCaption));
 
             // transfer-to (receipt) - positive adjustment
-            ItemLedgerEntry_LT.Reset();
-            ItemLedgerEntry_LT.SetRange("Document No.", ReturnReceiptLine_LT."Document No.");
-            ItemLedgerEntry_LT.SetRange("Item No.", ReturnReceiptLine_LT."No.");
-            ItemLedgerEntry_LT.SetRange("Variant Code", ReturnReceiptLine_LT."Variant Code");
-            ItemLedgerEntry_LT.SetRange("Location Code", SalesHeader_LT."Location Code");
-            ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::"Positive Adjmt.");
-            ItemLedgerEntry_LT.SetRange("Order No.", SalesHeader_LT."No.");
-            ItemLedgerEntry_LT.SetRange("Order Line No.", SalesLine_LT."Line No.");
-            ItemLedgerEntry_LT.CalcSums(Quantity);
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Document No.", ReturnReceiptLine."Document No.");
+            ItemLedgerEntry.SetRange("Item No.", ReturnReceiptLine."No.");
+            ItemLedgerEntry.SetRange("Variant Code", ReturnReceiptLine."Variant Code");
+            ItemLedgerEntry.SetRange("Location Code", SalesHeader."Location Code");
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::"Positive Adjmt.");
+            ItemLedgerEntry.SetRange("Order No.", SalesHeader."No.");
+            ItemLedgerEntry.SetRange("Order Line No.", SalesLine."Line No.");
+            ItemLedgerEntry.CalcSums(Quantity);
 
-            Assert_GC.AreEqual((ReturnReceiptLine_LT.Quantity / 2), ItemLedgerEntry_LT.Quantity, StrSubstNo(FieldErr, ReturnReceiptLine_LT.TableCaption,
-                ItemLedgerEntry_LT.TableCaption));
-        until SalesLine_LT.Next() = 0;
+            Assert.AreEqual((ReturnReceiptLine.Quantity / 2), ItemLedgerEntry.Quantity, StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption,
+                ItemLedgerEntry.TableCaption));
+        until SalesLine.Next() = 0;
 
         // [THEN] Warehouse Receipt has been posted.
-        CheckWhseReceiptHasBeenPosted(SalesHeader_LT);
+        CheckWhseReceiptHasBeenPosted(SalesHeader);
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
     end;
 
-    local procedure CreateAndPostItemJrnlWithLocationAndCost(EntryType: Option; ItemNo: Code[20]; ItemVariantCode_P: Code[10]; Qty: Decimal; Cost: Decimal; LocationCode: Code[10])
-    var
-        ItemJournalLine: Record "Item Journal Line";
-    begin
-        CreateItemJrnl(ItemJournalLine, EntryType, ItemNo, Qty);
-        with ItemJournalLine do begin
-            Validate("Variant Code", ItemVariantCode_P);
-            Validate("Location Code", LocationCode);
-            Validate("Unit Cost", Cost);
-            Modify(true);
-        end;
-        LibraryInventory_GC.PostItemJournalLine(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name");
-    end;
+    #region helpers
 
-    local procedure CreateItemJrnl(var ItemJournalLine: Record "Item Journal Line"; EntryType: Option; ItemNo: Code[20]; Qty: Decimal)
+    local procedure FillQtyToShipInWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer)
     var
-        ItemJournalTemplate: Record "Item Journal Template";
-        ItemJournalBatch: Record "Item Journal Batch";
-    begin
-        LibraryInventory_GC.SelectItemJournalTemplateName(ItemJournalTemplate, ItemJournalTemplate.Type::Item);
-        LibraryInventory_GC.SelectItemJournalBatchName(ItemJournalBatch, ItemJournalTemplate.Type::Item, ItemJournalTemplate.Name);
-        LibraryInventory_GC.CreateItemJournalLine(
-          ItemJournalLine, ItemJournalBatch."Journal Template Name", ItemJournalBatch.Name, EntryType, ItemNo, Qty);
-    end;
-
-    local procedure FillQtyToShipInWarehouseDocument(DocumentNo_P: Code[20]; LineNo_P: Integer)
-    var
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
     begin
         // beterna SKe 07.06.2019
         // Menge zu liefern füllen - FN initialisiert diese im Gegensatz zu CRONUS mit 0
-        WarehouseShipmentLine_LT.Reset();
-        WarehouseShipmentLine_LT.SetRange("Source No.", DocumentNo_P);
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
         if LineNo_P > 0 then
-            WarehouseShipmentLine_LT.SetRange("Source Line No.", LineNo_P);
-        WarehouseShipmentLine_LT.FindSet();
+            WarehouseShipmentLine.SetRange("Source Line No.", LineNo_P);
+        WarehouseShipmentLine.FindSet();
         repeat
-            WarehouseShipmentLine_LT.Validate("Qty. to Ship", WarehouseShipmentLine_LT.Quantity);
-            WarehouseShipmentLine_LT.Modify();
-        until WarehouseShipmentLine_LT.Next() = 0;
+            WarehouseShipmentLine.Validate("Qty. to Ship", WarehouseShipmentLine.Quantity);
+            WarehouseShipmentLine.Modify();
+        until WarehouseShipmentLine.Next() = 0;
     end;
 
-    local procedure ReleaseWarehouseDocument(DocumentNo_P: Code[20]): Code[20]
+    /// <summary>
+    /// WA buchen
+    /// </summary>
+    /// <param name="DocumentNo"></param>
+    /// <param name="LineNo_P"></param>
+    /// <param name="CreateInvoice_P"></param>
+    local procedure ShipWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        ShippingAgent_LT: Record "Shipping Agent";
+        ShippingAgent: Record "Shipping Agent";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WhsePostShipmentFN: Codeunit "Whse.-Post Shipment FN";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
-        // beterna SKe 20.06.2019
-        // WA freigeben
-        WarehouseShipmentLine_LT.SetRange("Source No.", DocumentNo_P);
-        WarehouseShipmentLine_LT.FindFirst();
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
+        if LineNo_P > 0 then
+            WarehouseShipmentLine.SetRange("Source Line No.", LineNo_P);
+        WarehouseShipmentLine.FindFirst();
 
         // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung
-        LibraryInventory_GC.CreateShippingAgent(ShippingAgent_LT);
-        WarehouseShipmentHeader_LT.Get(WarehouseShipmentLine_LT."No.");
-        WarehouseShipmentHeader_LT.Validate("Shipping Agent Code", ShippingAgent_LT.Code);
-        WarehouseShipmentHeader_LT.Modify();
+        LibraryInventory.CreateShippingAgent(ShippingAgent);
+        WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
+        WarehouseShipmentHeader.Validate("Shipping Agent Code", ShippingAgent.Code);
+        WarehouseShipmentHeader.Modify();
 
-        WhseShipmentRelease.Release(WarehouseShipmentHeader_LT);
+        WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        exit(WarehouseShipmentHeader_LT."No.");
+        WhsePostShipmentFN.SetCreateInvoice_FN(CreateInvoice_P);
+        WhsePostShipmentFN.Run(WarehouseShipmentLine);
     end;
 
-    local procedure ShipWarehouseDocument(DocumentNo_P: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
+    /// <summary>
+    /// WE buchen
+    /// </summary>
+    /// <param name="DocumentNo"></param>
+    /// <param name="LineNo_P"></param>
+    /// <param name="CreateInvoice_P"></param>
+    local procedure ReceiveWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
     var
-        ShippingAgent_LT: Record "Shipping Agent";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN_LC: Codeunit "Whse.-Post Shipment FN";
-        WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        WhsePostReceiptFN: Codeunit "Whse.-Post Receipt FN";
     begin
-        // beterna SKe 20.06.2019
-        // WA buchen
-        WarehouseShipmentLine_LT.SetRange("Source No.", DocumentNo_P);
+        WarehouseReceiptLine.SetRange("Source No.", DocumentNo);
         if LineNo_P > 0 then
-            WarehouseShipmentLine_LT.SetRange("Source Line No.", LineNo_P);
-        WarehouseShipmentLine_LT.FindFirst();
+            WarehouseReceiptLine.SetRange("Source Line No.", LineNo_P);
+        WarehouseReceiptLine.FindFirst();
 
-        // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung
-        LibraryInventory_GC.CreateShippingAgent(ShippingAgent_LT);
-        WarehouseShipmentHeader_LT.Get(WarehouseShipmentLine_LT."No.");
-        WarehouseShipmentHeader_LT.Validate("Shipping Agent Code", ShippingAgent_LT.Code);
-        WarehouseShipmentHeader_LT.Modify();
-
-        WhseShipmentRelease.Release(WarehouseShipmentHeader_LT);
-
-        WhsePostShipmentFN_LC.SetCreateInvoice_FN(CreateInvoice_P);
-        WhsePostShipmentFN_LC.Run(WarehouseShipmentLine_LT);
+        WhsePostReceiptFN.SetCreateInvoice_FN(CreateInvoice_P);
+        WhsePostReceiptFN.Run(WarehouseReceiptLine);
     end;
 
-    local procedure ReceiveWarehouseDocument(DocumentNo_P: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
-    var
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        WhsePostReceiptFN_LC: Codeunit "Whse.-Post Receipt FN";
-    begin
-        // beterna SKe 20.06.2019
-        // WE buchen
-        WarehouseReceiptLine_LT.SetRange("Source No.", DocumentNo_P);
-        if LineNo_P > 0 then
-            WarehouseReceiptLine_LT.SetRange("Source Line No.", LineNo_P);
-        WarehouseReceiptLine_LT.FindFirst();
-
-        WhsePostReceiptFN_LC.SetCreateInvoice_FN(CreateInvoice_P);
-        WhsePostReceiptFN_LC.Run(WarehouseReceiptLine_LT);
-    end;
-
-    [Normal]
     local procedure TestIfBufferIsEmpty()
     var
-        PostAsInvoicePurchHeader_LT: Record "Purchase Header";
-        PostAsInvoiceSalesHeader_LT: Record "Sales Header";
-        TransferCustomerBuffer_LC: Codeunit "Transfer Customer Buffer";
-        HeaderCreated_L: Boolean;
-        InvoiceLineNo_L: Integer;
+        PostAsInvoicePurchHeader: Record "Purchase Header";
+        PostAsInvoiceSalesHeader: Record "Sales Header";
+        TransferCustomerBuffer: Codeunit "Transfer Customer Buffer";
+        HeaderCreated: Boolean;
+        InvoiceLineNo: Integer;
         BufferNotEmptyErr: Label 'Posting Buffer not empty';
     begin
-        HeaderCreated_L := false;
-        InvoiceLineNo_L := 0;
-        TransferCustomerBuffer_LC.GetHeaderCreated(HeaderCreated_L);
-        TransferCustomerBuffer_LC.GetPostAsInvoiceSalesHeader(PostAsInvoiceSalesHeader_LT);
-        TransferCustomerBuffer_LC.GetPostAsInvoicePurchHeader(PostAsInvoicePurchHeader_LT);
-        TransferCustomerBuffer_LC.GetInvoiceLineNo(InvoiceLineNo_L);
-        if not HeaderCreated_L = false then
+        HeaderCreated := false;
+        InvoiceLineNo := 0;
+        TransferCustomerBuffer.GetHeaderCreated(HeaderCreated);
+        TransferCustomerBuffer.GetPostAsInvoiceSalesHeader(PostAsInvoiceSalesHeader);
+        TransferCustomerBuffer.GetPostAsInvoicePurchHeader(PostAsInvoicePurchHeader);
+        TransferCustomerBuffer.GetInvoiceLineNo(InvoiceLineNo);
+        if not HeaderCreated = false then
             Error(BufferNotEmptyErr);
-        if PostAsInvoiceSalesHeader_LT."No." <> '' then
+        if PostAsInvoiceSalesHeader."No." <> '' then
             Error(BufferNotEmptyErr);
-        if PostAsInvoicePurchHeader_LT."No." <> '' then
+        if PostAsInvoicePurchHeader."No." <> '' then
             Error(BufferNotEmptyErr);
-        if InvoiceLineNo_L <> 0 then
+        if InvoiceLineNo <> 0 then
             Error(BufferNotEmptyErr);
     end;
 
-    [Normal]
-    local procedure CheckSalesInvoiceHeader(SalesHeader_PT: Record "Sales Header"; Location_PT: Record Location)
+    local procedure CheckSalesInvoiceHeader(SalesHeader: Record "Sales Header"; Location: Record Location)
     var
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
     begin
-        SalesInvoiceHeader_LT.Reset();
-        SalesInvoiceHeader_LT.SetRange("Source Type", DATABASE::"Sales Header");
-        SalesInvoiceHeader_LT.SetRange("Source Subtype", SalesHeader_PT."Document Type");
-        SalesInvoiceHeader_LT.SetRange("Source No.", SalesHeader_PT."No.");
-        SalesInvoiceHeader_LT.FindFirst();
-        SalesInvoiceHeader_LT.TestField("Location Code", SalesHeader_PT."Location Code"); // Sales: location of sales order
-        SalesInvoiceHeader_LT.TestField("Sell-to Customer No.", Location_PT."Sell-to Customer No.");
-        SalesInvoiceHeader_LT.TestField("Sell-to Customer No.", Location_PT."Sell-to Customer No.");
-        SalesInvoiceHeader_LT.TestField("Your Reference", SalesHeader_PT."No.");
-        SalesInvoiceHeader_LT.TestField("Order Date", SalesHeader_PT."Posting Date");
-        SalesInvoiceHeader_LT.TestField("Posting Date", SalesHeader_PT."Posting Date");
-        SalesInvoiceHeader_LT.TestField("Shipment Date", SalesHeader_PT."Shipment Date");
-        SalesInvoiceHeader_LT.TestField("Currency Code", SalesHeader_PT."Currency Code");
-        SalesInvoiceHeader_LT.TestField("Location Code", SalesHeader_PT."Location Code");
-        SalesInvoiceHeader_LT.TestField("Ship-to Code", '');
-        SalesInvoiceHeader_LT.TestField("Ship-to Name", SalesHeader_PT."Ship-to Name");
-        SalesInvoiceHeader_LT.TestField("Ship-to Name 2", SalesHeader_PT."Ship-to Name 2");
-        SalesInvoiceHeader_LT.TestField("Ship-to Address", SalesHeader_PT."Ship-to Address");
-        SalesInvoiceHeader_LT.TestField("Ship-to Address 2", SalesHeader_PT."Ship-to Address 2");
-        SalesInvoiceHeader_LT.TestField("Ship-to City", SalesHeader_PT."Ship-to City");
-        SalesInvoiceHeader_LT.TestField("Ship-to Contact", SalesHeader_PT."Ship-to Contact");
-        SalesInvoiceHeader_LT.TestField("Ship-to Post Code", SalesHeader_PT."Ship-to Post Code");
-        SalesInvoiceHeader_LT.TestField("Ship-to County", SalesHeader_PT."Ship-to County");
-        SalesInvoiceHeader_LT.TestField("Ship-to Country/Region Code", SalesHeader_PT."Ship-to Country/Region Code");
-        SalesInvoiceHeader_LT.TestField("Source Type", DATABASE::"Sales Header");
-        SalesInvoiceHeader_LT.TestField("Source Subtype", SalesHeader_PT."Document Type");
-        SalesInvoiceHeader_LT.TestField("Source No.", SalesHeader_PT."No.");
+        SalesInvoiceHeader.Reset();
+        SalesInvoiceHeader.SetRange("Source Type", DATABASE::"Sales Header");
+        SalesInvoiceHeader.SetRange("Source Subtype", SalesHeader."Document Type");
+        SalesInvoiceHeader.SetRange("Source No.", SalesHeader."No.");
+        SalesInvoiceHeader.FindFirst();
+        SalesInvoiceHeader.TestField("Location Code", SalesHeader."Location Code"); // Sales: location of sales order
+        SalesInvoiceHeader.TestField("Sell-to Customer No.", Location."Sell-to Customer No.");
+        SalesInvoiceHeader.TestField("Sell-to Customer No.", Location."Sell-to Customer No.");
+        SalesInvoiceHeader.TestField("Your Reference", SalesHeader."No.");
+        SalesInvoiceHeader.TestField("Order Date", SalesHeader."Posting Date");
+        SalesInvoiceHeader.TestField("Posting Date", SalesHeader."Posting Date");
+        SalesInvoiceHeader.TestField("Shipment Date", SalesHeader."Shipment Date");
+        SalesInvoiceHeader.TestField("Currency Code", SalesHeader."Currency Code");
+        SalesInvoiceHeader.TestField("Location Code", SalesHeader."Location Code");
+        SalesInvoiceHeader.TestField("Ship-to Code", '');
+        SalesInvoiceHeader.TestField("Ship-to Name", SalesHeader."Ship-to Name");
+        SalesInvoiceHeader.TestField("Ship-to Name 2", SalesHeader."Ship-to Name 2");
+        SalesInvoiceHeader.TestField("Ship-to Address", SalesHeader."Ship-to Address");
+        SalesInvoiceHeader.TestField("Ship-to Address 2", SalesHeader."Ship-to Address 2");
+        SalesInvoiceHeader.TestField("Ship-to City", SalesHeader."Ship-to City");
+        SalesInvoiceHeader.TestField("Ship-to Contact", SalesHeader."Ship-to Contact");
+        SalesInvoiceHeader.TestField("Ship-to Post Code", SalesHeader."Ship-to Post Code");
+        SalesInvoiceHeader.TestField("Ship-to County", SalesHeader."Ship-to County");
+        SalesInvoiceHeader.TestField("Ship-to Country/Region Code", SalesHeader."Ship-to Country/Region Code");
+        SalesInvoiceHeader.TestField("Source Type", DATABASE::"Sales Header");
+        SalesInvoiceHeader.TestField("Source Subtype", SalesHeader."Document Type");
+        SalesInvoiceHeader.TestField("Source No.", SalesHeader."No.");
     end;
 
-    [Normal]
-    local procedure CheckPurchInvHeader(SalesHeader_PT: Record "Sales Header"; Location_PT: Record Location)
+    local procedure CheckPurchInvHeader(SalesHeader: Record "Sales Header"; Location: Record Location)
     var
-        PurchInvHeader_LT: Record "Purch. Inv. Header";
+        PurchInvHeader: Record "Purch. Inv. Header";
     begin
-        PurchInvHeader_LT.Reset();
-        PurchInvHeader_LT.SetRange("Source Type", DATABASE::"Sales Header");
-        PurchInvHeader_LT.SetRange("Source Subtype", SalesHeader_PT."Document Type");
-        PurchInvHeader_LT.SetRange("Source No.", SalesHeader_PT."No.");
-        PurchInvHeader_LT.FindFirst();
-        PurchInvHeader_LT.TestField("Location Code", Location_PT.Code); // Purchase: transfer location
-        PurchInvHeader_LT.TestField("Buy-from Vendor No.", Location_PT."Buy-from Vendor No.");
-        PurchInvHeader_LT.TestField("Buy-from Vendor No.", Location_PT."Buy-from Vendor No.");
-        PurchInvHeader_LT.TestField("Your Reference", SalesHeader_PT."No.");
-        PurchInvHeader_LT.TestField("Order Date", SalesHeader_PT."Posting Date");
-        PurchInvHeader_LT.TestField("Posting Date", SalesHeader_PT."Posting Date");
-        PurchInvHeader_LT.TestField("Document Date", SalesHeader_PT."Posting Date");
-        PurchInvHeader_LT.TestField("Expected Receipt Date", SalesHeader_PT."Shipment Date");
-        PurchInvHeader_LT.TestField("Currency Code", SalesHeader_PT."Currency Code");
-        PurchInvHeader_LT.TestField("Location Code", SalesHeader_PT."Transfer Cust. Location Code");
-        PurchInvHeader_LT.TestField("Source Type", DATABASE::"Sales Header");
-        PurchInvHeader_LT.TestField("Source Subtype", SalesHeader_PT."Document Type");
-        PurchInvHeader_LT.TestField("Source No.", SalesHeader_PT."No.");
+        PurchInvHeader.Reset();
+        PurchInvHeader.SetRange("Source Type", DATABASE::"Sales Header");
+        PurchInvHeader.SetRange("Source Subtype", SalesHeader."Document Type");
+        PurchInvHeader.SetRange("Source No.", SalesHeader."No.");
+        PurchInvHeader.FindFirst();
+        PurchInvHeader.TestField("Location Code", Location.Code); // Purchase: transfer location
+        PurchInvHeader.TestField("Buy-from Vendor No.", Location."Buy-from Vendor No.");
+        PurchInvHeader.TestField("Buy-from Vendor No.", Location."Buy-from Vendor No.");
+        PurchInvHeader.TestField("Your Reference", SalesHeader."No.");
+        PurchInvHeader.TestField("Order Date", SalesHeader."Posting Date");
+        PurchInvHeader.TestField("Posting Date", SalesHeader."Posting Date");
+        PurchInvHeader.TestField("Document Date", SalesHeader."Posting Date");
+        PurchInvHeader.TestField("Expected Receipt Date", SalesHeader."Shipment Date");
+        PurchInvHeader.TestField("Currency Code", SalesHeader."Currency Code");
+        PurchInvHeader.TestField("Location Code", SalesHeader."Transfer Cust. Location Code");
+        PurchInvHeader.TestField("Source Type", DATABASE::"Sales Header");
+        PurchInvHeader.TestField("Source Subtype", SalesHeader."Document Type");
+        PurchInvHeader.TestField("Source No.", SalesHeader."No.");
     end;
 
-    [Normal]
-    local procedure CheckSalesShipmentLine(SalesLine_PT: Record "Sales Line"; var SalesShipmentLine_PT: Record "Sales Shipment Line")
+    local procedure CheckSalesShipmentLine(SalesLine: Record "Sales Line"; var SalesShipmentLine: Record "Sales Shipment Line")
     begin
-        SalesShipmentLine_PT.Reset();
-        SalesShipmentLine_PT.SetRange("Order No.", SalesLine_PT."Document No.");
-        SalesShipmentLine_PT.SetRange("Order Line No.", SalesLine_PT."Line No.");
-        SalesShipmentLine_PT.FindLast();
-        SalesShipmentLine_PT.TestField(Quantity, SalesLine_PT."Quantity Shipped");
-        SalesShipmentLine_PT.TestField("Quantity Invoiced", SalesLine_PT."Quantity Invoiced");
-        SalesShipmentLine_PT.TestField("No.", SalesLine_PT."No.");
-        SalesShipmentLine_PT.TestField("Variant Code", SalesLine_PT."Variant Code");
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Order No.", SalesLine."Document No.");
+        SalesShipmentLine.SetRange("Order Line No.", SalesLine."Line No.");
+        SalesShipmentLine.FindLast();
+        SalesShipmentLine.TestField(Quantity, SalesLine."Quantity Shipped");
+        SalesShipmentLine.TestField("Quantity Invoiced", SalesLine."Quantity Invoiced");
+        SalesShipmentLine.TestField("No.", SalesLine."No.");
+        SalesShipmentLine.TestField("Variant Code", SalesLine."Variant Code");
     end;
 
-    [Normal]
-    local procedure CheckILEForSalesShipmentLine(SalesHeader_PT: Record "Sales Header"; var SalesShipmentLine_PT: Record "Sales Shipment Line")
+    local procedure CheckILEForSalesShipmentLine(SalesHeader: Record "Sales Header"; var SalesShipmentLine: Record "Sales Shipment Line")
     var
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        ItemLedgerEntry: Record "Item Ledger Entry";
     begin
         // transfer-from
-        ItemLedgerEntry_LT.Reset();
-        ItemLedgerEntry_LT.SetRange("Document No.", SalesShipmentLine_PT."Document No.");
-        ItemLedgerEntry_LT.SetRange("Item No.", SalesShipmentLine_PT."No.");
-        ItemLedgerEntry_LT.SetRange("Variant Code", SalesShipmentLine_PT."Variant Code");
-        ItemLedgerEntry_LT.SetRange("Location Code", SalesHeader_PT."Location Code");
-        ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Transfer);
-        ItemLedgerEntry_LT.SetRange("Order No.", SalesHeader_PT."No.");
-        ItemLedgerEntry_LT.CalcSums(Quantity);
+        ItemLedgerEntry.Reset();
+        ItemLedgerEntry.SetRange("Document No.", SalesShipmentLine."Document No.");
+        ItemLedgerEntry.SetRange("Item No.", SalesShipmentLine."No.");
+        ItemLedgerEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+        ItemLedgerEntry.SetRange("Location Code", SalesHeader."Location Code");
+        ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Transfer);
+        ItemLedgerEntry.SetRange("Order No.", SalesHeader."No.");
+        ItemLedgerEntry.CalcSums(Quantity);
 
-        Assert_GC.AreEqual(SalesShipmentLine_PT.Quantity, Abs(ItemLedgerEntry_LT.Quantity), StrSubstNo(FieldErr, SalesShipmentLine_PT.TableCaption,
-            ItemLedgerEntry_LT.TableCaption));
+        Assert.AreEqual(SalesShipmentLine.Quantity, Abs(ItemLedgerEntry.Quantity), StrSubstNo(FieldErr, SalesShipmentLine.TableCaption,
+            ItemLedgerEntry.TableCaption));
 
         // transfer-to
-        ItemLedgerEntry_LT.Reset();
-        ItemLedgerEntry_LT.SetRange("Document No.", SalesShipmentLine_PT."Document No.");
-        ItemLedgerEntry_LT.SetRange("Item No.", SalesShipmentLine_PT."No.");
-        ItemLedgerEntry_LT.SetRange("Variant Code", SalesShipmentLine_PT."Variant Code");
-        ItemLedgerEntry_LT.SetRange("Location Code", SalesHeader_PT."Transfer Cust. Location Code");
-        ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Transfer);
-        ItemLedgerEntry_LT.SetRange("Order No.", SalesHeader_PT."No.");
-        ItemLedgerEntry_LT.CalcSums(Quantity);
+        ItemLedgerEntry.Reset();
+        ItemLedgerEntry.SetRange("Document No.", SalesShipmentLine."Document No.");
+        ItemLedgerEntry.SetRange("Item No.", SalesShipmentLine."No.");
+        ItemLedgerEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+        ItemLedgerEntry.SetRange("Location Code", SalesHeader."Transfer Cust. Location Code");
+        ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Transfer);
+        ItemLedgerEntry.SetRange("Order No.", SalesHeader."No.");
+        ItemLedgerEntry.CalcSums(Quantity);
 
-        Assert_GC.AreEqual(SalesShipmentLine_PT.Quantity, ItemLedgerEntry_LT.Quantity, StrSubstNo(FieldErr, SalesShipmentLine_PT.TableCaption,
-            ItemLedgerEntry_LT.TableCaption));
+        Assert.AreEqual(SalesShipmentLine.Quantity, ItemLedgerEntry.Quantity, StrSubstNo(FieldErr, SalesShipmentLine.TableCaption,
+            ItemLedgerEntry.TableCaption));
     end;
 
-    [Normal]
-    local procedure CheckPostedSalesLine(SalesLine_PT: Record "Sales Line"; QtyToCheck_P: Decimal)
+    local procedure CheckPostedSalesLine(SalesLine: Record "Sales Line"; QtyToCheck: Decimal)
     begin
-        SalesLine_PT.TestField("Quantity Invoiced", QtyToCheck_P);
-        if SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Order then
-            SalesLine_PT.TestField("Quantity Shipped", QtyToCheck_P);
-        if SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Return Order" then
-            SalesLine_PT.TestField("Return Qty. Received", QtyToCheck_P);
+        SalesLine.TestField("Quantity Invoiced", QtyToCheck);
+        if SalesLine."Document Type" = SalesLine."Document Type"::Order then
+            SalesLine.TestField("Quantity Shipped", QtyToCheck);
+        if SalesLine."Document Type" = SalesLine."Document Type"::"Return Order" then
+            SalesLine.TestField("Return Qty. Received", QtyToCheck);
     end;
 
-    [Normal]
-    local procedure PostSalesOrder(var SalesHeader_PT: Record "Sales Header")
+    local procedure PostSalesOrder(var SalesHeader: Record "Sales Header")
     begin
-        LibrarySalesFN_GC.InitQtyToShipInSalesOrder(SalesHeader_PT);
-        Clear(LibrarySales_GC);
-        LibrarySales_GC.PostSalesDocument(SalesHeader_PT, true, false);
+        LibrarySalesFN.InitQtyToShipInSalesOrder(SalesHeader);
+        Clear(LibrarySales);
+        LibrarySales.PostSalesDocument(SalesHeader, true, false);
     end;
 
-    [Normal]
-    local procedure PostSalesReturnOrder(var SalesHeader_PT: Record "Sales Header")
+    local procedure PostSalesReturnOrder(var SalesHeader: Record "Sales Header")
     begin
-        LibrarySalesFN_GC.InitReturnQtyToReceiveInSalesReturnOrder(SalesHeader_PT);
-        Clear(LibrarySales_GC);
-        LibrarySales_GC.PostSalesDocument(SalesHeader_PT, true, false);
+        LibrarySalesFN.InitReturnQtyToReceiveInSalesReturnOrder(SalesHeader);
+        Clear(LibrarySales);
+        LibrarySales.PostSalesDocument(SalesHeader, true, false);
     end;
 
-    [Normal]
-    local procedure CheckWhseShipmentHasBeenPosted(var SalesHeader_PT: Record "Sales Header")
+    local procedure CheckWhseShipmentHasBeenPosted(var SalesHeader: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        SalesLine: Record "Sales Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
     begin
-        WarehouseShipmentHeader_LT.Reset();
-        WarehouseShipmentHeader_LT.SetRange("Source Document", WarehouseShipmentLine_LT."Source Document"::"Sales Order");
-        WarehouseShipmentHeader_LT.SetRange("Source No.", SalesHeader_PT."No.");
-        Assert_GC.RecordIsEmpty(WarehouseShipmentHeader_LT);
+        WarehouseShipmentHeader.Reset();
+        WarehouseShipmentHeader.SetRange("Source Document", WarehouseShipmentLine."Source Document"::"Sales Order");
+        WarehouseShipmentHeader.SetRange("Source No.", SalesHeader."No.");
+        Assert.RecordIsEmpty(WarehouseShipmentHeader);
 
-        PostedWhseShipmentHeader_LT.Reset();
-        PostedWhseShipmentHeader_LT.SetRange("Source Document", WarehouseShipmentLine_LT."Source Document"::"Sales Order");
-        PostedWhseShipmentHeader_LT.SetRange("Source No.", SalesHeader_PT."No.");
-        Assert_GC.RecordIsNotEmpty(PostedWhseShipmentHeader_LT);
+        PostedWhseShipmentHeader.Reset();
+        PostedWhseShipmentHeader.SetRange("Source Document", WarehouseShipmentLine."Source Document"::"Sales Order");
+        PostedWhseShipmentHeader.SetRange("Source No.", SalesHeader."No.");
+        Assert.RecordIsNotEmpty(PostedWhseShipmentHeader);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            WarehouseShipmentLine_LT.Reset();
-            WarehouseShipmentLine_LT.SetRange("Source Document", WarehouseShipmentLine_LT."Source Document"::"Sales Order");
-            WarehouseShipmentLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
-            WarehouseShipmentLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            Assert_GC.RecordIsEmpty(WarehouseShipmentLine_LT);
+            WarehouseShipmentLine.Reset();
+            WarehouseShipmentLine.SetRange("Source Document", WarehouseShipmentLine."Source Document"::"Sales Order");
+            WarehouseShipmentLine.SetRange("Source No.", SalesLine."Document No.");
+            WarehouseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+            Assert.RecordIsEmpty(WarehouseShipmentLine);
 
-            PostedWhseShipmentLine_LT.Reset();
-            PostedWhseShipmentLine_LT.SetRange("Source Document", PostedWhseShipmentLine_LT."Source Document"::"Sales Order");
-            PostedWhseShipmentLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
-            PostedWhseShipmentLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            Assert_GC.RecordIsNotEmpty(PostedWhseShipmentLine_LT);
-        until SalesLine_LT.Next() = 0;
+            PostedWhseShipmentLine.Reset();
+            PostedWhseShipmentLine.SetRange("Source Document", PostedWhseShipmentLine."Source Document"::"Sales Order");
+            PostedWhseShipmentLine.SetRange("Source No.", SalesLine."Document No.");
+            PostedWhseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+            Assert.RecordIsNotEmpty(PostedWhseShipmentLine);
+        until SalesLine.Next() = 0;
     end;
 
-    [Normal]
-    local procedure CheckSalesInvoiceLine(SalesLine_PT: Record "Sales Line")
+    local procedure CheckSalesInvoiceLine(SalesLine: Record "Sales Line")
     var
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
     begin
-        SalesInvoiceLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-        SalesInvoiceLine_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
-        SalesInvoiceLine_LT.SetRange("Source No.", SalesLine_PT."Document No.");
-        SalesInvoiceLine_LT.SetRange("Source Line No.", SalesLine_PT."Line No.");
-        SalesInvoiceLine_LT.FindFirst();
-        SalesInvoiceLine_LT.TestField("No.", SalesLine_PT."No.");
-        SalesInvoiceLine_LT.TestField("Variant Code", SalesLine_PT."Variant Code");
-        SalesInvoiceLine_LT.TestField(Quantity, SalesLine_PT."Quantity Shipped");
-        SalesInvoiceLine_LT.TestField(Quantity, SalesLine_PT."Quantity Invoiced");
+        SalesInvoiceLine.SetRange("Source Type", DATABASE::"Sales Line");
+        SalesInvoiceLine.SetRange("Source Subtype", SalesLine."Document Type");
+        SalesInvoiceLine.SetRange("Source No.", SalesLine."Document No.");
+        SalesInvoiceLine.SetRange("Source Line No.", SalesLine."Line No.");
+        SalesInvoiceLine.FindFirst();
+        SalesInvoiceLine.TestField("No.", SalesLine."No.");
+        SalesInvoiceLine.TestField("Variant Code", SalesLine."Variant Code");
+        SalesInvoiceLine.TestField(Quantity, SalesLine."Quantity Shipped");
+        SalesInvoiceLine.TestField(Quantity, SalesLine."Quantity Invoiced");
 
         // Sales shipment line from posted invoice must exist
-        SalesShipmentLine_LT.Reset();
-        SalesShipmentLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-        SalesShipmentLine_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
-        SalesShipmentLine_LT.SetRange("Source No.", SalesLine_PT."Document No.");
-        SalesShipmentLine_LT.SetRange("Source Line No.", SalesLine_PT."Line No.");
-        SalesShipmentLine_LT.FindLast();
-        SalesShipmentLine_LT.TestField(Quantity, SalesLine_PT."Quantity Shipped");
-        SalesShipmentLine_LT.TestField("Quantity Invoiced", SalesLine_PT."Quantity Invoiced");
-        SalesShipmentLine_LT.TestField("No.", SalesLine_PT."No.");
-        SalesShipmentLine_LT.TestField("Variant Code", SalesLine_PT."Variant Code");
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Source Type", DATABASE::"Sales Line");
+        SalesShipmentLine.SetRange("Source Subtype", SalesLine."Document Type");
+        SalesShipmentLine.SetRange("Source No.", SalesLine."Document No.");
+        SalesShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
+        SalesShipmentLine.FindLast();
+        SalesShipmentLine.TestField(Quantity, SalesLine."Quantity Shipped");
+        SalesShipmentLine.TestField("Quantity Invoiced", SalesLine."Quantity Invoiced");
+        SalesShipmentLine.TestField("No.", SalesLine."No.");
+        SalesShipmentLine.TestField("Variant Code", SalesLine."Variant Code");
     end;
 
-    [Normal]
-    local procedure CheckPurchInvoiceLine(SalesLine_PT: Record "Sales Line")
+    local procedure CheckPurchInvoiceLine(SalesLine: Record "Sales Line")
     var
-        PurchInvLine_LT: Record "Purch. Inv. Line";
+        PurchInvLine: Record "Purch. Inv. Line";
     begin
-        PurchInvLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-        PurchInvLine_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
-        PurchInvLine_LT.SetRange("Source No.", SalesLine_PT."Document No.");
-        PurchInvLine_LT.SetRange("Source Line No.", SalesLine_PT."Line No.");
-        PurchInvLine_LT.FindFirst();
-        PurchInvLine_LT.TestField("No.", SalesLine_PT."No.");
-        PurchInvLine_LT.TestField("Variant Code", SalesLine_PT."Variant Code");
-        PurchInvLine_LT.TestField(Quantity, SalesLine_PT."Quantity Shipped");
-        PurchInvLine_LT.TestField(Quantity, SalesLine_PT."Quantity Invoiced");
-        PurchInvLine_LT.TestField("Source Type", DATABASE::"Sales Line");
-        PurchInvLine_LT.TestField("Source Subtype", SalesLine_PT."Document Type");
-        PurchInvLine_LT.TestField("Source No.", SalesLine_PT."Document No.");
-        PurchInvLine_LT.TestField("Source Line No.", SalesLine_PT."Line No.");
+        PurchInvLine.SetRange("Source Type", DATABASE::"Sales Line");
+        PurchInvLine.SetRange("Source Subtype", SalesLine."Document Type");
+        PurchInvLine.SetRange("Source No.", SalesLine."Document No.");
+        PurchInvLine.SetRange("Source Line No.", SalesLine."Line No.");
+        PurchInvLine.FindFirst();
+        PurchInvLine.TestField("No.", SalesLine."No.");
+        PurchInvLine.TestField("Variant Code", SalesLine."Variant Code");
+        PurchInvLine.TestField(Quantity, SalesLine."Quantity Shipped");
+        PurchInvLine.TestField(Quantity, SalesLine."Quantity Invoiced");
+        PurchInvLine.TestField("Source Type", DATABASE::"Sales Line");
+        PurchInvLine.TestField("Source Subtype", SalesLine."Document Type");
+        PurchInvLine.TestField("Source No.", SalesLine."Document No.");
+        PurchInvLine.TestField("Source Line No.", SalesLine."Line No.");
     end;
 
-    [Normal]
-    local procedure SetupLocationForTransferwithInvoiceCrMemo(var Location_PT: Record Location; CustomerNo_P: Code[20]; VendorNo_P: Code[20])
+    local procedure SetupLocationForTransferwithInvoiceCrMemo(var Location: Record Location; CustomerNo: Code[20]; VendorNo_P: Code[20])
     begin
-        Location_PT.Validate("Buy-from Vendor No.", VendorNo_P);
-        Location_PT.Validate("Sell-to Customer No.", CustomerNo_P);
-        Location_PT."Transfer with Invoice/Cr. Memo" := true;
-        Location_PT.Modify();
+        Location.Validate("Buy-from Vendor No.", VendorNo_P);
+        Location.Validate("Sell-to Customer No.", CustomerNo);
+        Location."Transfer with Invoice/Cr. Memo" := true;
+        Location.Modify();
     end;
 
-    [Normal]
-    local procedure CheckWhseEntryForSalesShipmentLine(SalesShipmentLine_PT: Record "Sales Shipment Line")
+    local procedure CheckWhseEntryForSalesShipmentLine(SalesShipmentLine: Record "Sales Shipment Line")
     var
-        WarehouseEntry_LT: Record "Warehouse Entry";
+        WarehouseEntry: Record "Warehouse Entry";
     begin
-        WarehouseEntry_LT.Reset();
-        WarehouseEntry_LT.SetRange("Reference No.", SalesShipmentLine_PT."Document No.");
-        WarehouseEntry_LT.SetRange("Source Document", WarehouseEntry_LT."Source Document"::"S. Order");
-        WarehouseEntry_LT.SetRange("Source No.", SalesShipmentLine_PT."Order No.");
-        WarehouseEntry_LT.SetRange("Source Line No.", SalesShipmentLine_PT."Order Line No.");
-        WarehouseEntry_LT.SetRange("Bin Code", SalesShipmentLine_PT."Bin Code");
-        WarehouseEntry_LT.SetRange("Item No.", SalesShipmentLine_PT."No.");
-        WarehouseEntry_LT.SetRange("Variant Code", SalesShipmentLine_PT."Variant Code");
-        WarehouseEntry_LT.SetRange(Quantity, SalesShipmentLine_PT.Quantity * (-1)); // Sale is negative
-        Assert_GC.RecordIsNotEmpty(WarehouseEntry_LT);
+        WarehouseEntry.Reset();
+        WarehouseEntry.SetRange("Reference No.", SalesShipmentLine."Document No.");
+        WarehouseEntry.SetRange("Source Document", WarehouseEntry."Source Document"::"S. Order");
+        WarehouseEntry.SetRange("Source No.", SalesShipmentLine."Order No.");
+        WarehouseEntry.SetRange("Source Line No.", SalesShipmentLine."Order Line No.");
+        WarehouseEntry.SetRange("Bin Code", SalesShipmentLine."Bin Code");
+        WarehouseEntry.SetRange("Item No.", SalesShipmentLine."No.");
+        WarehouseEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+        WarehouseEntry.SetRange(Quantity, SalesShipmentLine.Quantity * (-1)); // Sale is negative
+        Assert.RecordIsNotEmpty(WarehouseEntry);
     end;
 
-    [Normal]
-    local procedure CheckReturnReceiptLine(SalesLine_PT: Record "Sales Line"; var ReturnReceiptLine_PT: Record "Return Receipt Line")
+    local procedure CheckReturnReceiptLine(SalesLine: Record "Sales Line"; var ReturnReceiptLine: Record "Return Receipt Line")
     begin
-        ReturnReceiptLine_PT.Reset();
-        ReturnReceiptLine_PT.SetRange("Return Order No.", SalesLine_PT."Document No.");
-        ReturnReceiptLine_PT.SetRange("Return Order Line No.", SalesLine_PT."Line No.");
-        ReturnReceiptLine_PT.FindLast();
-        ReturnReceiptLine_PT.TestField("No.", SalesLine_PT."No.");
-        ReturnReceiptLine_PT.TestField("Variant Code", SalesLine_PT."Variant Code");
-        ReturnReceiptLine_PT.TestField(Quantity, SalesLine_PT."Return Qty. Received");
-        ReturnReceiptLine_PT.TestField("Quantity Invoiced", SalesLine_PT."Quantity Invoiced");
+        ReturnReceiptLine.Reset();
+        ReturnReceiptLine.SetRange("Return Order No.", SalesLine."Document No.");
+        ReturnReceiptLine.SetRange("Return Order Line No.", SalesLine."Line No.");
+        ReturnReceiptLine.FindLast();
+        ReturnReceiptLine.TestField("No.", SalesLine."No.");
+        ReturnReceiptLine.TestField("Variant Code", SalesLine."Variant Code");
+        ReturnReceiptLine.TestField(Quantity, SalesLine."Return Qty. Received");
+        ReturnReceiptLine.TestField("Quantity Invoiced", SalesLine."Quantity Invoiced");
     end;
 
-    [Normal]
-    local procedure CheckSalesCrMemoHeader(SalesHeader_PT: Record "Sales Header"; Location_PT: Record Location)
+    local procedure CheckSalesCrMemoHeader(SalesHeader: Record "Sales Header"; Location: Record Location)
     var
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
     begin
-        SalesCrMemoHeader_LT.Reset();
-        SalesCrMemoHeader_LT.SetRange("Source Type", DATABASE::"Sales Header");
-        SalesCrMemoHeader_LT.SetRange("Source Subtype", SalesHeader_PT."Document Type");
-        SalesCrMemoHeader_LT.SetRange("Source No.", SalesHeader_PT."No.");
-        SalesCrMemoHeader_LT.FindFirst();
-        SalesCrMemoHeader_LT.TestField("Location Code", SalesHeader_PT."Location Code"); // Sales: location of sales order
-        SalesCrMemoHeader_LT.TestField("Sell-to Customer No.", Location_PT."Sell-to Customer No.");
-        SalesCrMemoHeader_LT.TestField("Sell-to Customer No.", Location_PT."Sell-to Customer No.");
-        //SalesCrMemoHeader_LT.TESTFIELD("Your Reference", SalesHeader_LT."No.");
-        SalesCrMemoHeader_LT.TestField("Posting Date", SalesHeader_PT."Posting Date");
-        SalesCrMemoHeader_LT.TestField("Shipment Date", SalesHeader_PT."Shipment Date");
-        SalesCrMemoHeader_LT.TestField("Currency Code", SalesHeader_PT."Currency Code");
-        SalesCrMemoHeader_LT.TestField("Location Code", SalesHeader_PT."Location Code");
-        SalesCrMemoHeader_LT.TestField("Ship-to Code", '');
-        SalesCrMemoHeader_LT.TestField("Ship-to Name", SalesHeader_PT."Ship-to Name");
-        SalesCrMemoHeader_LT.TestField("Ship-to Name 2", SalesHeader_PT."Ship-to Name 2");
-        SalesCrMemoHeader_LT.TestField("Ship-to Address", SalesHeader_PT."Ship-to Address");
-        SalesCrMemoHeader_LT.TestField("Ship-to Address 2", SalesHeader_PT."Ship-to Address 2");
-        SalesCrMemoHeader_LT.TestField("Ship-to City", SalesHeader_PT."Ship-to City");
-        SalesCrMemoHeader_LT.TestField("Ship-to Contact", SalesHeader_PT."Ship-to Contact");
-        SalesCrMemoHeader_LT.TestField("Ship-to Post Code", SalesHeader_PT."Ship-to Post Code");
-        SalesCrMemoHeader_LT.TestField("Ship-to County", SalesHeader_PT."Ship-to County");
-        SalesCrMemoHeader_LT.TestField("Ship-to Country/Region Code", SalesHeader_PT."Ship-to Country/Region Code");
+        SalesCrMemoHeader.Reset();
+        SalesCrMemoHeader.SetRange("Source Type", DATABASE::"Sales Header");
+        SalesCrMemoHeader.SetRange("Source Subtype", SalesHeader."Document Type");
+        SalesCrMemoHeader.SetRange("Source No.", SalesHeader."No.");
+        SalesCrMemoHeader.FindFirst();
+        SalesCrMemoHeader.TestField("Location Code", SalesHeader."Location Code"); // Sales: location of sales order
+        SalesCrMemoHeader.TestField("Sell-to Customer No.", Location."Sell-to Customer No.");
+        SalesCrMemoHeader.TestField("Sell-to Customer No.", Location."Sell-to Customer No.");
+        //SalesCrMemoHeader.TESTFIELD("Your Reference", SalesHeader."No.");
+        SalesCrMemoHeader.TestField("Posting Date", SalesHeader."Posting Date");
+        SalesCrMemoHeader.TestField("Shipment Date", SalesHeader."Shipment Date");
+        SalesCrMemoHeader.TestField("Currency Code", SalesHeader."Currency Code");
+        SalesCrMemoHeader.TestField("Location Code", SalesHeader."Location Code");
+        SalesCrMemoHeader.TestField("Ship-to Code", '');
+        SalesCrMemoHeader.TestField("Ship-to Name", SalesHeader."Ship-to Name");
+        SalesCrMemoHeader.TestField("Ship-to Name 2", SalesHeader."Ship-to Name 2");
+        SalesCrMemoHeader.TestField("Ship-to Address", SalesHeader."Ship-to Address");
+        SalesCrMemoHeader.TestField("Ship-to Address 2", SalesHeader."Ship-to Address 2");
+        SalesCrMemoHeader.TestField("Ship-to City", SalesHeader."Ship-to City");
+        SalesCrMemoHeader.TestField("Ship-to Contact", SalesHeader."Ship-to Contact");
+        SalesCrMemoHeader.TestField("Ship-to Post Code", SalesHeader."Ship-to Post Code");
+        SalesCrMemoHeader.TestField("Ship-to County", SalesHeader."Ship-to County");
+        SalesCrMemoHeader.TestField("Ship-to Country/Region Code", SalesHeader."Ship-to Country/Region Code");
     end;
 
-    [Normal]
-    local procedure CheckPurchCrMemoHeader(SalesHeader_PT: Record "Sales Header"; Location_PT: Record Location)
+    local procedure CheckPurchCrMemoHeader(SalesHeader: Record "Sales Header"; Location: Record Location)
     var
-        PurchCrMemoHdr_LT: Record "Purch. Cr. Memo Hdr.";
+        PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr.";
     begin
-        PurchCrMemoHdr_LT.Reset();
-        PurchCrMemoHdr_LT.SetRange("Source Type", DATABASE::"Sales Header");
-        PurchCrMemoHdr_LT.SetRange("Source Subtype", SalesHeader_PT."Document Type");
-        PurchCrMemoHdr_LT.SetRange("Source No.", SalesHeader_PT."No.");
-        PurchCrMemoHdr_LT.FindFirst();
-        PurchCrMemoHdr_LT.TestField("Location Code", Location_PT.Code); // Purchase: transfer location
-        PurchCrMemoHdr_LT.TestField("Buy-from Vendor No.", Location_PT."Buy-from Vendor No.");
-        PurchCrMemoHdr_LT.TestField("Buy-from Vendor No.", Location_PT."Buy-from Vendor No.");
-        //PurchCrMemoHdr_LT.TESTFIELD("Your Reference", SalesHeader_LT."No.");
-        PurchCrMemoHdr_LT.TestField("Posting Date", SalesHeader_PT."Posting Date");
-        PurchCrMemoHdr_LT.TestField("Document Date", PurchCrMemoHdr_LT."Posting Date");
-        PurchCrMemoHdr_LT.TestField("Expected Receipt Date", SalesHeader_PT."Shipment Date");
-        PurchCrMemoHdr_LT.TestField("Currency Code", SalesHeader_PT."Currency Code");
-        PurchCrMemoHdr_LT.TestField("Location Code", SalesHeader_PT."Transfer Cust. Location Code");
+        PurchCrMemoHdr.Reset();
+        PurchCrMemoHdr.SetRange("Source Type", DATABASE::"Sales Header");
+        PurchCrMemoHdr.SetRange("Source Subtype", SalesHeader."Document Type");
+        PurchCrMemoHdr.SetRange("Source No.", SalesHeader."No.");
+        PurchCrMemoHdr.FindFirst();
+        PurchCrMemoHdr.TestField("Location Code", Location.Code); // Purchase: transfer location
+        PurchCrMemoHdr.TestField("Buy-from Vendor No.", Location."Buy-from Vendor No.");
+        PurchCrMemoHdr.TestField("Buy-from Vendor No.", Location."Buy-from Vendor No.");
+        //PurchCrMemoHdr.TESTFIELD("Your Reference", SalesHeader."No.");
+        PurchCrMemoHdr.TestField("Posting Date", SalesHeader."Posting Date");
+        PurchCrMemoHdr.TestField("Document Date", PurchCrMemoHdr."Posting Date");
+        PurchCrMemoHdr.TestField("Expected Receipt Date", SalesHeader."Shipment Date");
+        PurchCrMemoHdr.TestField("Currency Code", SalesHeader."Currency Code");
+        PurchCrMemoHdr.TestField("Location Code", SalesHeader."Transfer Cust. Location Code");
     end;
 
-    [Normal]
-    local procedure CheckSalesCrMemoLine(SalesLine_PT: Record "Sales Line")
+    local procedure CheckSalesCrMemoLine(SalesLine: Record "Sales Line")
     var
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
+        ReturnReceiptLine: Record "Return Receipt Line";
+        SalesCrMemoLine: Record "Sales Cr.Memo Line";
     begin
-        SalesCrMemoLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-        SalesCrMemoLine_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
-        SalesCrMemoLine_LT.SetRange("Source No.", SalesLine_PT."Document No.");
-        SalesCrMemoLine_LT.SetRange("Source Line No.", SalesLine_PT."Line No.");
-        SalesCrMemoLine_LT.FindFirst();
-        SalesCrMemoLine_LT.TestField("No.", SalesLine_PT."No.");
-        SalesCrMemoLine_LT.TestField("Variant Code", SalesLine_PT."Variant Code");
-        SalesCrMemoLine_LT.TestField(Quantity, SalesLine_PT."Return Qty. Received");
-        SalesCrMemoLine_LT.TestField(Quantity, SalesLine_PT."Quantity Invoiced");
+        SalesCrMemoLine.SetRange("Source Type", DATABASE::"Sales Line");
+        SalesCrMemoLine.SetRange("Source Subtype", SalesLine."Document Type");
+        SalesCrMemoLine.SetRange("Source No.", SalesLine."Document No.");
+        SalesCrMemoLine.SetRange("Source Line No.", SalesLine."Line No.");
+        SalesCrMemoLine.FindFirst();
+        SalesCrMemoLine.TestField("No.", SalesLine."No.");
+        SalesCrMemoLine.TestField("Variant Code", SalesLine."Variant Code");
+        SalesCrMemoLine.TestField(Quantity, SalesLine."Return Qty. Received");
+        SalesCrMemoLine.TestField(Quantity, SalesLine."Quantity Invoiced");
 
         // Return receipt line from sales credit memo.
-        ReturnReceiptLine_LT.Reset();
-        ReturnReceiptLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-        ReturnReceiptLine_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
-        ReturnReceiptLine_LT.SetRange("Source No.", SalesLine_PT."Document No.");
-        ReturnReceiptLine_LT.SetRange("Source Line No.", SalesLine_PT."Line No.");
-        ReturnReceiptLine_LT.FindFirst();
-        ReturnReceiptLine_LT.TestField("No.", SalesLine_PT."No.");
-        ReturnReceiptLine_LT.TestField("Variant Code", SalesLine_PT."Variant Code");
-        ReturnReceiptLine_LT.TestField(Quantity, SalesLine_PT."Return Qty. Received");
-        ReturnReceiptLine_LT.TestField(Quantity, SalesLine_PT."Quantity Invoiced");
+        ReturnReceiptLine.Reset();
+        ReturnReceiptLine.SetRange("Source Type", DATABASE::"Sales Line");
+        ReturnReceiptLine.SetRange("Source Subtype", SalesLine."Document Type");
+        ReturnReceiptLine.SetRange("Source No.", SalesLine."Document No.");
+        ReturnReceiptLine.SetRange("Source Line No.", SalesLine."Line No.");
+        ReturnReceiptLine.FindFirst();
+        ReturnReceiptLine.TestField("No.", SalesLine."No.");
+        ReturnReceiptLine.TestField("Variant Code", SalesLine."Variant Code");
+        ReturnReceiptLine.TestField(Quantity, SalesLine."Return Qty. Received");
+        ReturnReceiptLine.TestField(Quantity, SalesLine."Quantity Invoiced");
     end;
 
-    [Normal]
-    local procedure CheckPurchCrMemoLine(SalesLine_PT: Record "Sales Line")
+    local procedure CheckPurchCrMemoLine(SalesLine: Record "Sales Line")
     var
-        PurchCrMemoLine_LT: Record "Purch. Cr. Memo Line";
+        PurchCrMemoLine: Record "Purch. Cr. Memo Line";
     begin
-        PurchCrMemoLine_LT.Reset();
-        PurchCrMemoLine_LT.SetRange("Source Type", DATABASE::"Sales Line");
-        PurchCrMemoLine_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
-        PurchCrMemoLine_LT.SetRange("Source No.", SalesLine_PT."Document No.");
-        PurchCrMemoLine_LT.SetRange("Source Line No.", SalesLine_PT."Line No.");
-        PurchCrMemoLine_LT.FindFirst();
-        PurchCrMemoLine_LT.TestField("No.", SalesLine_PT."No.");
-        PurchCrMemoLine_LT.TestField("Variant Code", SalesLine_PT."Variant Code");
-        PurchCrMemoLine_LT.TestField(Quantity, SalesLine_PT."Return Qty. Received");
-        PurchCrMemoLine_LT.TestField(Quantity, SalesLine_PT."Quantity Invoiced");
+        PurchCrMemoLine.Reset();
+        PurchCrMemoLine.SetRange("Source Type", DATABASE::"Sales Line");
+        PurchCrMemoLine.SetRange("Source Subtype", SalesLine."Document Type");
+        PurchCrMemoLine.SetRange("Source No.", SalesLine."Document No.");
+        PurchCrMemoLine.SetRange("Source Line No.", SalesLine."Line No.");
+        PurchCrMemoLine.FindFirst();
+        PurchCrMemoLine.TestField("No.", SalesLine."No.");
+        PurchCrMemoLine.TestField("Variant Code", SalesLine."Variant Code");
+        PurchCrMemoLine.TestField(Quantity, SalesLine."Return Qty. Received");
+        PurchCrMemoLine.TestField(Quantity, SalesLine."Quantity Invoiced");
     end;
 
-    [Normal]
-    local procedure CheckILEForReturnReceiptLine(SalesHeader_PT: Record "Sales Header"; ReturnReceiptLine_PT: Record "Return Receipt Line"; QtyToCheck_P: Decimal)
+    local procedure CheckILEForReturnReceiptLine(SalesHeader: Record "Sales Header"; ReturnReceiptLine: Record "Return Receipt Line"; QtyToCheck: Decimal)
     var
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        ItemLedgerEntry: Record "Item Ledger Entry";
     begin
         // transfer-from
-        ItemLedgerEntry_LT.Reset();
-        ItemLedgerEntry_LT.SetRange("Document No.", ReturnReceiptLine_PT."Document No.");
-        ItemLedgerEntry_LT.SetRange("Item No.", ReturnReceiptLine_PT."No.");
-        ItemLedgerEntry_LT.SetRange("Variant Code", ReturnReceiptLine_PT."Variant Code");
-        ItemLedgerEntry_LT.SetRange("Location Code", SalesHeader_PT."Location Code");
-        ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Transfer);
-        ItemLedgerEntry_LT.SetRange("Order No.", SalesHeader_PT."No.");
-        ItemLedgerEntry_LT.CalcSums(Quantity);
+        ItemLedgerEntry.Reset();
+        ItemLedgerEntry.SetRange("Document No.", ReturnReceiptLine."Document No.");
+        ItemLedgerEntry.SetRange("Item No.", ReturnReceiptLine."No.");
+        ItemLedgerEntry.SetRange("Variant Code", ReturnReceiptLine."Variant Code");
+        ItemLedgerEntry.SetRange("Location Code", SalesHeader."Location Code");
+        ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Transfer);
+        ItemLedgerEntry.SetRange("Order No.", SalesHeader."No.");
+        ItemLedgerEntry.CalcSums(Quantity);
 
-        Assert_GC.AreEqual(QtyToCheck_P, Abs(ItemLedgerEntry_LT.Quantity), StrSubstNo(FieldErr, ReturnReceiptLine_PT.TableCaption,
-            ItemLedgerEntry_LT.TableCaption));
+        Assert.AreEqual(QtyToCheck, Abs(ItemLedgerEntry.Quantity), StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption,
+            ItemLedgerEntry.TableCaption));
 
         // transfer-to (receipt)
-        ItemLedgerEntry_LT.Reset();
-        ItemLedgerEntry_LT.SetRange("Document No.", ReturnReceiptLine_PT."Document No.");
-        ItemLedgerEntry_LT.SetRange("Item No.", ReturnReceiptLine_PT."No.");
-        ItemLedgerEntry_LT.SetRange("Variant Code", ReturnReceiptLine_PT."Variant Code");
-        ItemLedgerEntry_LT.SetRange("Location Code", SalesHeader_PT."Transfer Cust. Location Code");
-        ItemLedgerEntry_LT.SetRange("Entry Type", ItemLedgerEntry_LT."Entry Type"::Transfer);
-        ItemLedgerEntry_LT.SetRange("Order No.", SalesHeader_PT."No.");
-        ItemLedgerEntry_LT.CalcSums(Quantity);
+        ItemLedgerEntry.Reset();
+        ItemLedgerEntry.SetRange("Document No.", ReturnReceiptLine."Document No.");
+        ItemLedgerEntry.SetRange("Item No.", ReturnReceiptLine."No.");
+        ItemLedgerEntry.SetRange("Variant Code", ReturnReceiptLine."Variant Code");
+        ItemLedgerEntry.SetRange("Location Code", SalesHeader."Transfer Cust. Location Code");
+        ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Transfer);
+        ItemLedgerEntry.SetRange("Order No.", SalesHeader."No.");
+        ItemLedgerEntry.CalcSums(Quantity);
 
-        Assert_GC.AreEqual(QtyToCheck_P, ItemLedgerEntry_LT.Quantity * (-1), StrSubstNo(FieldErr, ReturnReceiptLine_PT.TableCaption,
-            ItemLedgerEntry_LT.TableCaption));
+        Assert.AreEqual(QtyToCheck, ItemLedgerEntry.Quantity * (-1), StrSubstNo(FieldErr, ReturnReceiptLine.TableCaption,
+            ItemLedgerEntry.TableCaption));
     end;
 
-    [Normal]
-    local procedure CheckWhseEntryForReturnReceiptLine(ReturnReceiptLine_PT: Record "Return Receipt Line")
+    local procedure CheckWhseEntryForReturnReceiptLine(ReturnReceiptLine: Record "Return Receipt Line")
     var
-        WarehouseEntry_LT: Record "Warehouse Entry";
+        WarehouseEntry: Record "Warehouse Entry";
     begin
-        WarehouseEntry_LT.Reset();
-        WarehouseEntry_LT.SetRange("Reference No.", ReturnReceiptLine_PT."Document No.");
-        WarehouseEntry_LT.SetRange("Source Document", WarehouseEntry_LT."Source Document"::"S. Return Order");
-        WarehouseEntry_LT.SetRange("Source No.", ReturnReceiptLine_PT."Return Order No.");
-        WarehouseEntry_LT.SetRange("Source Line No.", ReturnReceiptLine_PT."Return Order Line No.");
-        WarehouseEntry_LT.SetRange("Bin Code", ReturnReceiptLine_PT."Bin Code");
-        WarehouseEntry_LT.SetRange("Item No.", ReturnReceiptLine_PT."No.");
-        WarehouseEntry_LT.SetRange("Variant Code", ReturnReceiptLine_PT."Variant Code");
-        // WarehouseEntry_LT.SETRANGE(Quantity, ReceiptLine_PT.Quantity); #todo
-        Assert_GC.RecordIsNotEmpty(WarehouseEntry_LT);
+        WarehouseEntry.Reset();
+        WarehouseEntry.SetRange("Reference No.", ReturnReceiptLine."Document No.");
+        WarehouseEntry.SetRange("Source Document", WarehouseEntry."Source Document"::"S. Return Order");
+        WarehouseEntry.SetRange("Source No.", ReturnReceiptLine."Return Order No.");
+        WarehouseEntry.SetRange("Source Line No.", ReturnReceiptLine."Return Order Line No.");
+        WarehouseEntry.SetRange("Bin Code", ReturnReceiptLine."Bin Code");
+        WarehouseEntry.SetRange("Item No.", ReturnReceiptLine."No.");
+        WarehouseEntry.SetRange("Variant Code", ReturnReceiptLine."Variant Code");
+        // WarehouseEntry.SETRANGE(Quantity, ReceiptLine_PT.Quantity); #todo
+        Assert.RecordIsNotEmpty(WarehouseEntry);
     end;
 
-    [Normal]
-    local procedure CheckWhseReceiptHasBeenPosted(var SalesHeader_PT: Record "Sales Header")
+    local procedure CheckWhseReceiptHasBeenPosted(var SalesHeader: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
+        SalesLine: Record "Sales Line";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
     begin
-        // WarehouseReceiptHeader_LT.Reset();
-        // WarehouseReceiptHeader_LT.SETRANGE("Source Document", WarehouseShipmentLine_LT."Source Document"::"Sales Return Order");
-        // WarehouseReceiptHeader_LT.SETRANGE("Source No.", SalesHeader_PT."No.");
-        // Assert_GC.RecordIsEmpty(WarehouseReceiptHeader_LT);
+        // WarehouseReceiptHeader.Reset();
+        // WarehouseReceiptHeader.SETRANGE("Source Document", WarehouseShipmentLine."Source Document"::"Sales Return Order");
+        // WarehouseReceiptHeader.SETRANGE("Source No.", SalesHeader."No.");
+        // Assert.RecordIsEmpty(WarehouseReceiptHeader);
         //
-        // PostedWhseReceiptHeader_LT.Reset();
-        // PostedWhseReceiptHeader_LT.SETRANGE("Source Document", WarehouseShipmentLine_LT."Source Document"::"Sales Return Order");
-        // PostedWhseReceiptHeader_LT.SETRANGE("Source No.", SalesHeader_PT."No.");
-        // Assert_GC.RecordIsNotEmpty(PostedWhseReceiptHeader_LT);
+        // PostedWhseReceiptHeader.Reset();
+        // PostedWhseReceiptHeader.SETRANGE("Source Document", WarehouseShipmentLine."Source Document"::"Sales Return Order");
+        // PostedWhseReceiptHeader.SETRANGE("Source No.", SalesHeader."No.");
+        // Assert.RecordIsNotEmpty(PostedWhseReceiptHeader);
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            WarehouseReceiptLine_LT.Reset();
-            WarehouseReceiptLine_LT.SetRange("Source Document", WarehouseReceiptLine_LT."Source Document"::"Sales Return Order");
-            WarehouseReceiptLine_LT.SetRange("Source No.", SalesHeader_PT."No.");
-            WarehouseReceiptLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            Assert_GC.RecordIsEmpty(WarehouseReceiptLine_LT);
+            WarehouseReceiptLine.Reset();
+            WarehouseReceiptLine.SetRange("Source Document", WarehouseReceiptLine."Source Document"::"Sales Return Order");
+            WarehouseReceiptLine.SetRange("Source No.", SalesHeader."No.");
+            WarehouseReceiptLine.SetRange("Source Line No.", SalesLine."Line No.");
+            Assert.RecordIsEmpty(WarehouseReceiptLine);
 
-            PostedWhseReceiptLine_LT.Reset();
-            PostedWhseReceiptLine_LT.SetRange("Source Document", WarehouseReceiptLine_LT."Source Document"::"Sales Return Order");
-            PostedWhseReceiptLine_LT.SetRange("Source No.", SalesHeader_PT."No.");
-            PostedWhseReceiptLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
-            Assert_GC.RecordIsNotEmpty(PostedWhseReceiptLine_LT);
-        until SalesLine_LT.Next() = 0;
+            PostedWhseReceiptLine.Reset();
+            PostedWhseReceiptLine.SetRange("Source Document", WarehouseReceiptLine."Source Document"::"Sales Return Order");
+            PostedWhseReceiptLine.SetRange("Source No.", SalesHeader."No.");
+            PostedWhseReceiptLine.SetRange("Source Line No.", SalesLine."Line No.");
+            Assert.RecordIsNotEmpty(PostedWhseReceiptLine);
+        until SalesLine.Next() = 0;
     end;
 
-    [Normal]
-    procedure SetFilterEmptyLines(FilterEmptyLines_P: Boolean)
+    local procedure SetFilterEmptyLines(FilterEmptyLines: Boolean)
     var
-        FashionSetup_LT: Record "Fashion Setup";
+        FashionSetup: Record "Fashion Setup";
     begin
-        FashionSetup_LT.Get();
-        FashionSetup_LT."Filter empty lines (Sales)" := FilterEmptyLines_P;
-        FashionSetup_LT.Modify();
+        FashionSetup.Get();
+        FashionSetup."Filter empty lines (Sales)" := FilterEmptyLines;
+        FashionSetup.Modify();
     end;
 
-    [Normal]
-    procedure MultiplyQtyInSalesDocument(var SalesHeader_PT: Record "Sales Header"; Factor_P: Integer)
+    local procedure MultiplyQtyInSalesDocument(var SalesHeader: Record "Sales Header"; Factor: Integer)
     var
-        SalesLine_LT: Record "Sales Line";
+        SalesLine: Record "Sales Line";
     begin
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.FindSet();
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
         repeat
-            SalesLine_LT.Validate(Quantity, SalesLine_LT.Quantity * Factor_P);
-            SalesLine_LT.Modify();
-        until SalesLine_LT.Next() = 0;
+            SalesLine.Validate(Quantity, SalesLine.Quantity * Factor);
+            SalesLine.Modify();
+        until SalesLine.Next() = 0;
     end;
 
-    [Normal]
-    procedure CheckIfSalesShipmentLineExists(SalesLine_PT: Record "Sales Line")
+    local procedure CheckIfSalesShipmentLineExists(SalesLine: Record "Sales Line")
     var
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
     begin
-        SalesShipmentLine_LT.Reset();
-        SalesShipmentLine_LT.SetRange("Order No.", SalesLine_PT."Document No.");
-        SalesShipmentLine_LT.SetRange("Order Line No.", SalesLine_PT."Line No.");
-        Assert_GC.RecordIsNotEmpty(SalesShipmentLine_LT);
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Order No.", SalesLine."Document No.");
+        SalesShipmentLine.SetRange("Order Line No.", SalesLine."Line No.");
+        Assert.RecordIsNotEmpty(SalesShipmentLine);
     end;
 
-    [Normal]
-    procedure CheckIfSalesShipmentLineDoesNotExist(SalesLine_PT: Record "Sales Line")
+    local procedure CheckIfSalesShipmentLineDoesNotExist(SalesLine: Record "Sales Line")
     var
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
     begin
-        SalesShipmentLine_LT.Reset();
-        SalesShipmentLine_LT.SetRange("Order No.", SalesLine_PT."Document No.");
-        SalesShipmentLine_LT.SetRange("Order Line No.", SalesLine_PT."Line No.");
-        Assert_GC.RecordIsEmpty(SalesShipmentLine_LT);
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Order No.", SalesLine."Document No.");
+        SalesShipmentLine.SetRange("Order Line No.", SalesLine."Line No.");
+        Assert.RecordIsEmpty(SalesShipmentLine);
     end;
+
+    #endregion helpers
 
     local procedure Initialize()
     var
-        FashionSetup_LT: Record "Fashion Setup";
+        FashionSetup: Record "Fashion Setup";
         SalesHeader: Record "Sales Header";
-        InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
+        InitializeBeFashion: Codeunit "Initialize Be-Fashion";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
@@ -1384,19 +1323,20 @@ codeunit 92020 "FN Transfer Customer"
             exit;
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion_LC.EnableDefaultFNChecks();
+        InitializeBeFashion.EnableDefaultFNChecks();
 
-        FashionSetup_LT.Get();
-        FashionSetup_LT."Complete Whse. Shipment" := false;
-        FashionSetup_LT."Init. Whse. Qty. to Ship" := false;
-        FashionSetup_LT."Filter empty lines (Sales)" := false;
-        FashionSetup_LT.Modify();
+        FashionSetup.Get();
+        FashionSetup."Filter empty lines (Sales)" := false;
+        FashionSetup.Modify();
+
+        InitializeBeFashion.DisableCompleteWhseShipment();
+        InitializeBeFashion.DisableInitQtyToShipInWhseShipment();
 
         // Keine VK-Preis-Prüfung für Zugänge
-        InitializeBeFashion_LC.EnableNonGrossSalesPricenecess();
+        InitializeBeFashion.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
-        InitializeBeFashion_LC.DeleteItemJournalLines();
+        InitializeBeFashion.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();

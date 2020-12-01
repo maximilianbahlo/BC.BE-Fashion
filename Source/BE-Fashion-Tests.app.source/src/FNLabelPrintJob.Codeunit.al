@@ -1,3 +1,4 @@
+// [FEATURE] [LPJ]
 codeunit 92023 "FN Label Print Job"
 {
     Subtype = Test;
@@ -8,14 +9,14 @@ codeunit 92023 "FN Label Print Job"
     end;
 
     var
-        LibraryLabelPrintJob_GC: Codeunit "Library - Label Print Job";
+        LibraryLabelPrintJob: Codeunit "Library - Label Print Job";
         IsInitialized_G: Boolean;
 
     [Test]
     procedure CreateLabelPrintJob()
     var
-        LabelPrintJobHeader_LT: Record "Label Print Job Header";
-        LabelPrintJobLine_LT: Record "Label Print Job Line";
+        LabelPrintJobHeader: Record "Label Print Job Header";
+        LabelPrintJobLine: Record "Label Print Job Line";
     begin
         // beterna THK 23.04.2020
         // [FEATURE] [LPJ]
@@ -25,33 +26,33 @@ codeunit 92023 "FN Label Print Job"
         Initialize();
 
         // [WHEN] Create Label Print Job
-        LibraryLabelPrintJob_GC.CreateLabelPrintJob(LabelPrintJobHeader_LT);
+        LibraryLabelPrintJob.CreateLabelPrintJob(LabelPrintJobHeader);
 
         // [THEN] Verify Label Print Job
-        LabelPrintJobHeader_LT.TestField("Label Type");
-        // LabelPrintJobHeader_LT.TestField("Printer Name");
+        LabelPrintJobHeader.TestField("Label Type");
+        // LabelPrintJobHeader.TestField("Printer Name");
 
-        LabelPrintJobLine_LT.Reset();
-        LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_LT."No.");
-        LabelPrintJobLine_LT.FindSet(true, false);
+        LabelPrintJobLine.Reset();
+        LabelPrintJobLine.SetRange("Document No.", LabelPrintJobHeader."No.");
+        LabelPrintJobLine.FindSet(true, false);
         repeat
-            LabelPrintJobLine_LT.TestField("Item No.");
-            LabelPrintJobLine_LT.TestField("Variant Code");
-            LabelPrintJobLine_LT.TestField(Colour);
-            LabelPrintJobLine_LT.TestField("Size Run");
-            LabelPrintJobLine_LT.TestField(Size);
-            LabelPrintJobLine_LT.TestField("Print Size");
-            LabelPrintJobLine_LT.TestField(Quantity);
-        until LabelPrintJobLine_LT.Next() = 0;
+            LabelPrintJobLine.TestField("Item No.");
+            LabelPrintJobLine.TestField("Variant Code");
+            LabelPrintJobLine.TestField(Colour);
+            LabelPrintJobLine.TestField("Size Run");
+            LabelPrintJobLine.TestField(Size);
+            LabelPrintJobLine.TestField("Print Size");
+            LabelPrintJobLine.TestField(Quantity);
+        until LabelPrintJobLine.Next() = 0;
     end;
 
     [Test]
     procedure LabelPrintJobDeletion()
     var
-        LabelPrintJobHeader_LT: Record "Label Print Job Header";
-        LabelPrintJobHeader2_LT: Record "Label Print Job Header";
-        LabelPrintJobLine_LT: Record "Label Print Job Line";
-        LabelPrintJobTrackingLine_LT: Record "Label Print Job Tracking Line";
+        LabelPrintJobHeader: Record "Label Print Job Header";
+        LabelPrintJobHeader2: Record "Label Print Job Header";
+        LabelPrintJobLine: Record "Label Print Job Line";
+        LabelPrintJobTrackingLine: Record "Label Print Job Tracking Line";
         DelIncompleteErr: Label 'Deletion incomplete';
     begin
         // beterna THK 23.04.2020
@@ -62,32 +63,32 @@ codeunit 92023 "FN Label Print Job"
         Initialize();
 
         // [GIVEN] Create Label Print Job
-        LibraryLabelPrintJob_GC.CreateLabelPrintJob(LabelPrintJobHeader_LT);
+        LibraryLabelPrintJob.CreateLabelPrintJob(LabelPrintJobHeader);
 
         // [WHEN] Delete Label Print Job
-        LabelPrintJobHeader2_LT := LabelPrintJobHeader_LT;
-        LabelPrintJobHeader_LT.Delete(true);
+        LabelPrintJobHeader2 := LabelPrintJobHeader;
+        LabelPrintJobHeader.Delete(true);
 
         // [THEN] Check that Label Print Job is deleted
-        if LabelPrintJobHeader_LT.Get(LabelPrintJobHeader_LT."No.") then
+        if LabelPrintJobHeader.Get(LabelPrintJobHeader."No.") then
             Error(DelIncompleteErr);
 
-        LabelPrintJobLine_LT.Reset();
-        LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader2_LT."No.");
-        if not LabelPrintJobLine_LT.IsEmpty then
+        LabelPrintJobLine.Reset();
+        LabelPrintJobLine.SetRange("Document No.", LabelPrintJobHeader2."No.");
+        if not LabelPrintJobLine.IsEmpty then
             Error(DelIncompleteErr);
 
-        LabelPrintJobTrackingLine_LT.Reset();
-        LabelPrintJobTrackingLine_LT.SetRange("Document No.", LabelPrintJobHeader2_LT."No.");
-        if not LabelPrintJobTrackingLine_LT.IsEmpty then
+        LabelPrintJobTrackingLine.Reset();
+        LabelPrintJobTrackingLine.SetRange("Document No.", LabelPrintJobHeader2."No.");
+        if not LabelPrintJobTrackingLine.IsEmpty then
             Error(DelIncompleteErr);
     end;
 
     [Test]
     procedure CreateAndReleaseLabelPrintJob()
     var
-        LabelPrintJobHeader_LT: Record "Label Print Job Header";
-        LabelPrintJobLine_LT: Record "Label Print Job Line";
+        LabelPrintJobHeader: Record "Label Print Job Header";
+        LabelPrintJobLine: Record "Label Print Job Line";
     begin
         // beterna THK 24.04.2020
         // [FEATURE] [LPJ]
@@ -97,26 +98,26 @@ codeunit 92023 "FN Label Print Job"
         Initialize();
 
         // [GIVEN] Create Label Print Job
-        LibraryLabelPrintJob_GC.CreateLabelPrintJob(LabelPrintJobHeader_LT);
+        LibraryLabelPrintJob.CreateLabelPrintJob(LabelPrintJobHeader);
 
         // [WHEN] Release Label Print Job
-        LibraryLabelPrintJob_GC.ReleaseLabelPrintJob(LabelPrintJobHeader_LT);
+        LibraryLabelPrintJob.ReleaseLabelPrintJob(LabelPrintJobHeader);
 
         // [THEN] Check that Label Print Job is released
-        LabelPrintJobHeader_LT.TestField(Status, LabelPrintJobHeader_LT.Status::Released);
+        LabelPrintJobHeader.TestField(Status, LabelPrintJobHeader.Status::Released);
 
-        LabelPrintJobLine_LT.Reset();
-        LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_LT."No.");
-        LabelPrintJobLine_LT.SetFilter(Status, '<>%1', LabelPrintJobLine_LT.Status::Released);
-        if LabelPrintJobLine_LT.FindFirst() then
-            LabelPrintJobLine_LT.TestField(Status, LabelPrintJobLine_LT.Status::Released);
+        LabelPrintJobLine.Reset();
+        LabelPrintJobLine.SetRange("Document No.", LabelPrintJobHeader."No.");
+        LabelPrintJobLine.SetFilter(Status, '<>%1', LabelPrintJobLine.Status::Released);
+        if LabelPrintJobLine.FindFirst() then
+            LabelPrintJobLine.TestField(Status, LabelPrintJobLine.Status::Released);
     end;
 
     [Test]
     procedure ReOpenLabelPrintJob()
     var
-        LabelPrintJobHeader_LT: Record "Label Print Job Header";
-        LabelPrintJobLine_LT: Record "Label Print Job Line";
+        LabelPrintJobHeader: Record "Label Print Job Header";
+        LabelPrintJobLine: Record "Label Print Job Line";
     begin
         // beterna THK 24.04.2020
         // [FEATURE] [LPJ]
@@ -126,30 +127,30 @@ codeunit 92023 "FN Label Print Job"
         Initialize();
 
         // [GIVEN] Create Label Print Job
-        LibraryLabelPrintJob_GC.CreateLabelPrintJob(LabelPrintJobHeader_LT);
+        LibraryLabelPrintJob.CreateLabelPrintJob(LabelPrintJobHeader);
 
         // [GIVEN] Release Label Print Job
-        LibraryLabelPrintJob_GC.ReleaseLabelPrintJob(LabelPrintJobHeader_LT);
+        LibraryLabelPrintJob.ReleaseLabelPrintJob(LabelPrintJobHeader);
 
         // [WHEN] ReOpen Label Print Job
-        LibraryLabelPrintJob_GC.ReOpenLabelPrintJob(LabelPrintJobHeader_LT);
+        LibraryLabelPrintJob.ReOpenLabelPrintJob(LabelPrintJobHeader);
 
         // [THEN] Check that Label Print Job is reopened
-        LabelPrintJobHeader_LT.TestField(Status, LabelPrintJobHeader_LT.Status::Open);
+        LabelPrintJobHeader.TestField(Status, LabelPrintJobHeader.Status::Open);
 
-        LabelPrintJobLine_LT.Reset();
-        LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_LT."No.");
-        LabelPrintJobLine_LT.SetFilter(Status, '<>%1', LabelPrintJobLine_LT.Status::Open);
-        if LabelPrintJobLine_LT.FindFirst() then
-            LabelPrintJobLine_LT.TestField(Status, LabelPrintJobLine_LT.Status::Open);
+        LabelPrintJobLine.Reset();
+        LabelPrintJobLine.SetRange("Document No.", LabelPrintJobHeader."No.");
+        LabelPrintJobLine.SetFilter(Status, '<>%1', LabelPrintJobLine.Status::Open);
+        if LabelPrintJobLine.FindFirst() then
+            LabelPrintJobLine.TestField(Status, LabelPrintJobLine.Status::Open);
     end;
 
-    [HandlerFunctions('ItemLabelReportHandler,ItemLabelRequestPageHandler')]
+    [HandlerFunctions('ItemLabelReportHandler')] // ItemLabelRequestPageHandler
     [Test]
     procedure PrintLabelPrintJob()
     var
-        LabelPrintJobHeader_LT: Record "Label Print Job Header";
-        LabelPrintJobLine_LT: Record "Label Print Job Line";
+        LabelPrintJobHeader: Record "Label Print Job Header";
+        LabelPrintJobLine: Record "Label Print Job Line";
     begin
         // beterna THK 24.04.2020
         // [FEATURE] [LPJ]
@@ -159,24 +160,27 @@ codeunit 92023 "FN Label Print Job"
         Initialize();
 
         // [GIVEN] Create Label Print Job
-        LibraryLabelPrintJob_GC.CreateLabelPrintJob(LabelPrintJobHeader_LT);
+        LibraryLabelPrintJob.CreateLabelPrintJob(LabelPrintJobHeader);
 
         // [GIVEN] Release Label Print Job
-        LibraryLabelPrintJob_GC.ReleaseLabelPrintJob(LabelPrintJobHeader_LT);
+        LibraryLabelPrintJob.ReleaseLabelPrintJob(LabelPrintJobHeader);
 
         // [WHEN] Print Label Print Job
         Commit();
-        LibraryLabelPrintJob_GC.PrintLabelPrintJob(LabelPrintJobHeader_LT);
+        LibraryLabelPrintJob.PrintLabelPrintJob(LabelPrintJobHeader);
+        LabelPrintJobHeader.get(LabelPrintJobHeader."No.");
 
         // [THEN] Check that Label Print Job is printed
-        LabelPrintJobHeader_LT.TestField(Status, LabelPrintJobHeader_LT.Status::Printed);
+        LabelPrintJobHeader.TestField(Status, LabelPrintJobHeader.Status::Printed);
 
-        LabelPrintJobLine_LT.Reset();
-        LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_LT."No.");
-        LabelPrintJobLine_LT.SetFilter(Status, '<>%1', LabelPrintJobLine_LT.Status::Printed);
-        if LabelPrintJobLine_LT.FindFirst() then
-            LabelPrintJobLine_LT.TestField(Status, LabelPrintJobLine_LT.Status::Printed);
+        LabelPrintJobLine.Reset();
+        LabelPrintJobLine.SetRange("Document No.", LabelPrintJobHeader."No.");
+        LabelPrintJobLine.SetFilter(Status, '<>%1', LabelPrintJobLine.Status::Printed);
+        if LabelPrintJobLine.FindFirst() then
+            LabelPrintJobLine.TestField(Status, LabelPrintJobLine.Status::Printed);
     end;
+
+    #region handler
 
     [ReportHandler]
     procedure ItemLabelReportHandler(var ItemLabel: Report "Item Label")
@@ -191,19 +195,21 @@ codeunit 92023 "FN Label Print Job"
         ;
     end;
 
+    #endregion handler
+
     procedure Initialize()
     var
-        InitializeBeFashion_LC: Codeunit "Initialize Be-Fashion";
-        CreateFNTestData_LC: Codeunit "Create Fashion Demo Data";
+        InitializeBeFashion: Codeunit "Initialize Be-Fashion";
+        CreateFashionDemoData: Codeunit "Create Fashion Demo Data";
     begin
         if IsInitialized_G then
             exit;
 
         // Create FN Demo Data
-        CreateFNTestData_LC.Run();
+        CreateFashionDemoData.Run();
 
         // FN Standardeinrichtung aktivieren
-        InitializeBeFashion_LC.EnableDefaultFNChecks();
+        InitializeBeFashion.EnableDefaultFNChecks();
 
         IsInitialized_G := true;
     end;

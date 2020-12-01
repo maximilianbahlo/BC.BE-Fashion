@@ -38,7 +38,7 @@ pageextension 92000 "Fashion Setup Ext." extends "Fashion Setup"
     begin
         // beterna SKe 29.05.2019
         // Grundlegende Fashion Einrichtung aktivieren
-        // FashionSetupMgt_LC.EnableFNChecksForTestingWithConfirm;
+        // FashionSetupMgt.EnableFNChecksForTestingWithConfirm;
         //
     end;
 
@@ -46,7 +46,7 @@ pageextension 92000 "Fashion Setup Ext." extends "Fashion Setup"
     begin
         // beterna SKe 29.05.2019
         // Grundlegende Fashion Einrichtung deaktivieren
-        // FashionSetupMgt_LC.DisableFNChecksForTestingWithConfirm;
+        // FashionSetupMgt.DisableFNChecksForTestingWithConfirm;
     end;
 
 }

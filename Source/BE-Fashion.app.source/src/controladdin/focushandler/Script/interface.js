@@ -1,3 +1,7 @@
+/**
+ * Sets the focus on a specific element.
+ * @param {string} ElementId The id or the caption of the element to focus on.
+ */
 function Focus(ElementId) {
     var focusElement = null;
     focusElement = document.querySelector('#' + ElementId);

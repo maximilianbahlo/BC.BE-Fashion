@@ -1,10 +1,17 @@
-/// <summary>
-/// Creates the ToggleSwitch.
-/// </summary>
+/**
+ * Creates the ToggleSwitch.
+ */
 function Create() {
     var controlAddIn = document.getElementById("controlAddIn");
+    controlAddIn.classList.add("fontstack-normal");
+    controlAddIn.innerHTML = "";
+
+    var toggleText = document.createElement("div");
+    var toggleTextSpan = document.createElement("span");
+    toggleTextSpan.className = "toggleswitch-text small-font-size";
+    toggleText.appendChild(toggleTextSpan);
     var div = document.createElement("div");
-    div.className = "input-wrapper";
+    div.className = "input-wrapper bgcolor-white outlinecolor-transparent";
     div.role = "checkbox";
     div.style.ariaHidden = "false";
     div.style.ariaChecked = "false";
@@ -14,62 +21,62 @@ function Create() {
 
     var input = document.createElement("input");
     input.type = "checkbox";
-    // input.className = "cursorinherit booleancontrol-edit thm-cont-g0-bgcolor"; // edit
-    input.className = "booleancontrol-read thm-cont-g0-bgcolor"; // readonly
-    input.disabled = "disabled"; // disabled
+    input.id = "checkbox_" + Date.now();
+    input.className = "cursorinherit bgcolor-white bdrcolor-primary"; // edit
+    // input.disabled = "disabled"; // disabled
     input.tabIndex = -1;
-    // input.style.ariaHidden = "false"; // edit
-    input.style.ariaHidden = "true"; // disabled
+    input.style.ariaHidden = "false";
 
     var label = document.createElement("label");
-    label.classList.add("booleancontrol-toggle-switch",
-        "thm-cont-g4-bgcolor-1--pseudo_before",
-        "thm-cont-g4-bgcolor-2--hover--states_disabled--pseudo_before",
-        "thm-cont-g4-bgcolor-2--hover--states_disabled__toggle-off--pseudo_after",
-        "thm-cont-g4-bgcolor-2--states_disabled--pseudo_before",
-        "thm-cont-g4-bgcolor-2--states_disabled__toggle-off--pseudo_after",
-        "thm-cont-g4-bgcolor-3",
-        "thm-cont-g4-bgcolor-3--hover--states_disabled",
-        "thm-cont-g4-bgcolor-3--hover--states_disabled--pseudo_after",
-        "thm-cont-g4-bgcolor-3--hover--states_disabled__toggle-off",
-        "thm-cont-g4-bgcolor-3--hover--states_disabled__toggle-off--pseudo_before",
-        "thm-cont-g4-bgcolor-3--pseudo_after",
-        "thm-cont-g4-bgcolor-3--states_disabled",
-        "thm-cont-g4-bgcolor-3--states_disabled__toggle-off",
-        "thm-cont-g4-bgcolor-3--states_toggle-off",
-        "thm-cont-g4-bgcolor-3--states_toggle-off--pseudo_before",
-        "thm-cont-g4-bgcolor-3--states_disabled__toggle-off--pseudo_before",
-        "thm-cont-g4-bgcolor-3--states_disabled--pseudo_before",
-        "thm-cont-g4-bgcolor-3--states_disabled--pseudo_after",
-        "thm-cont-g4-bgcolor-4--states_toggle-off--pseudo_after",
-        "thm-cont-g4-bgcolor-5--hover--states_toggle-off--pseudo_after",
-        "thm-cont-g4-bdrcolor-2--hover--states_disabled__toggle-off--pseudo_before",
-        "thm-cont-g4-bdrcolor-2--states_disabled__toggle-off--pseudo_before",
-        "thm-cont-g4-bdrcolor-3--hover--states_disabled--pseudo_before",
-        "thm-cont-g4-bdrcolor-3--pseudo_before",
-        "thm-cont-g4-bdrcolor-3--states_disabled--pseudo_before",
-        "thm-cont-g4-bdrcolor-4--states_toggle-off--pseudo_before",
-        "thm-cont-g4-bdrcolor-5--hover--states_toggle-off--pseudo_before",
-        "thm-cont-g4-outlinecolor-2--focus",
-        "toggle-off"
-    );
-
-    input.appendChild(label);
+    label.className = "toggleswitch toggle-off";
+    label.setAttribute("for", input.id);
+    label.addEventListener("click", function() {
+        if (label.classList.contains("toggle-off")) {
+            label.classList.remove("toggle-off");
+        } else {
+            label.classList.add("toggle-off");
+        }
+        Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnValidate", [!input.checked]);
+    });
+    div.appendChild(toggleText);
     div.appendChild(input);
+    div.appendChild(label);
     controlAddIn.appendChild(div);
-    // <
-    // div class = "input-wrapper"
-    // id = "b2feee"
-    // role = "checkbox"
-    // aria - hidden = "false"
-    // aria - label = "Stammhaus, "
-    // aria - checked = "false"
-    // aria - disabled = "false"
-    // tabindex = "0"
-    // title = "" > < input type = "checkbox"
-    // class = "cursorinherit booleancontrol-edit thm-cont-g0-bgcolor"
-    // tabindex = "-1"
-    // aria - hidden = "true"
-    // id = "checkbox_b2feee" > < label class = "booleancontrol-toggle-switch thm-cont-g4-bgcolor-3 thm-cont-g4-bgcolor-1--pseudo_before thm-cont-g4-bgcolor-3--states_toggle-off thm-cont-g4-bgcolor-3--states_toggle-off--pseudo_before thm-cont-g4-bgcolor-3--states_disabled thm-cont-g4-bgcolor-3--hover--states_disabled thm-cont-g4-bgcolor-2--hover--states_disabled--pseudo_before thm-cont-g4-bgcolor-2--states_disabled--pseudo_before thm-cont-g4-bgcolor-3--states_disabled__toggle-off thm-cont-g4-bgcolor-3--states_disabled__toggle-off--pseudo_before thm-cont-g4-bgcolor-3--hover--states_disabled__toggle-off thm-cont-g4-bgcolor-3--hover--states_disabled__toggle-off--pseudo_before thm-cont-g4-bgcolor-3--states_disabled--pseudo_before thm-cont-g4-bdrcolor-3--pseudo_before thm-cont-g4-bdrcolor-4--states_toggle-off--pseudo_before thm-cont-g4-bdrcolor-3--states_disabled--pseudo_before thm-cont-g4-bdrcolor-3--hover--states_disabled--pseudo_before thm-cont-g4-bdrcolor-2--states_disabled__toggle-off--pseudo_before thm-cont-g4-bdrcolor-2--hover--states_disabled__toggle-off--pseudo_before thm-cont-g4-bdrcolor-5--hover--states_toggle-off--pseudo_before thm-cont-g4-outlinecolor-2--focus thm-cont-g4-bgcolor-3--pseudo_after thm-cont-g4-bgcolor-4--states_toggle-off--pseudo_after thm-cont-g4-bgcolor-3--states_disabled--pseudo_after thm-cont-g4-bgcolor-3--hover--states_disabled--pseudo_after thm-cont-g4-bgcolor-2--states_disabled__toggle-off--pseudo_after thm-cont-g4-bgcolor-2--hover--states_disabled__toggle-off--pseudo_after thm-cont-g4-bgcolor-5--hover--states_toggle-off--pseudo_after toggle-off"
-    // for = "checkbox_b2feee" > < /label></div >
+}
+
+/**
+ * Disables the ToggleSwitch.
+ */
+function Disable() {
+
+}
+
+/**
+ * Enables the ToggleSwitch.
+ */
+function Enable() {
+
+}
+
+/**
+ * Sets the state of the ToggleSwitch.
+ * @param {boolean} state The state of the ToggleSwitch.
+ */
+function State(state) {
+    if (state) {
+        document.querySelector("label").classList.remove("toggle-off");
+        document.querySelector("input").checked = "checked";
+    } else {
+        document.querySelector("label").classList.add("toggle-off");
+        document.querySelector("input").removeAttribute("checked");
+    }
+}
+
+/**
+ * Sets the text of the ToggleSwitch.
+ * @param {string} text The text of the ToggleSwitch.
+ */
+function Text(text) {
+    var span = document.querySelector(".toggleswitch-text");
+    span.innerText = text;
 }

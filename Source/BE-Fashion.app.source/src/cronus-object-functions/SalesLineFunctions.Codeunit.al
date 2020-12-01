@@ -680,7 +680,7 @@ codeunit 5079401 "Sales Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure CalcShipmentDate(SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line"; var IsHandled_P: Boolean)
+    procedure CalcShipmentDate(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "Fashion Setup";
     begin
@@ -688,7 +688,7 @@ codeunit 5079401 "Sales Line Functions"
         // Skip shipment date calculation using calendar
         FashionSetup_LT.Get();
         if not FashionSetup_LT."Use Calendar for Sale" then begin
-            SalesHeader_PT."Shipment Date" := SalesHeader_PT."Shipment Date";
+            SalesLine_PT."Shipment Date" := SalesHeader_PT."Shipment Date";
             IsHandled_P := true;
         end;
 

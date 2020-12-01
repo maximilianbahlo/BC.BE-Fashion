@@ -1,21 +1,21 @@
 /// <summary>
 /// [cronus-object-functions]
+/// Codeunit contains functions that are related to codeunit "ArchiveManagement".
 /// Modules: 
 /// </summary>
 codeunit 5138683 "ArchiveManagement Functions"
 {
-    // beterna SKe 16.07.2019 - erstellt.
-
-
     trigger OnRun()
     begin
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Korrektur der Mengen auf Sales Line bei direkter Buchung eines VK-Auftrages (lief. & fakt.).
+    /// </summary>
+    /// <param name="SalesLineArchive_PT"></param>
+    /// <param name="SalesLine_PT"></param>
     procedure UpdateSalesLineQuantities(var SalesLineArchive_PT: Record "Sales Line Archive"; SalesLine_PT: Record "Sales Line")
     begin
-        // beterna SKe 16.07.2019
-        // Korrektur der Mengen auf Sales Line bei direkter Buchung eines VK-Auftrages (lief. & fakt.)
         if (SalesLine_PT.Quantity <> 0) and (SalesLine_PT."Qty. to Ship" <> 0) then begin
             SalesLineArchive_PT."Quantity Shipped" := SalesLine_PT."Quantity Shipped" + SalesLine_PT."Qty. to Ship";
             SalesLineArchive_PT."Qty. Shipped (Base)" := SalesLine_PT."Qty. Shipped (Base)" + SalesLine_PT."Qty. to Ship (Base)";
@@ -38,11 +38,13 @@ codeunit 5138683 "ArchiveManagement Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// Korrektur der Mengen auf Purchase Line bei direkter Buchung einer EK-Bestellung (lief. & fakt.).
+    /// </summary>
+    /// <param name="PurchaseLineArchive_PT"></param>
+    /// <param name="PurchaseLine_PT"></param>
     procedure UpdatePurchaseLineQuantities(var PurchaseLineArchive_PT: Record "Purchase Line Archive"; PurchaseLine_PT: Record "Purchase Line")
     begin
-        // beterna SKe 17.07.2019
-        // Korrektur der Mengen auf Purchase Line bei direkter Buchung einer EK-Bestellung (lief. & fakt.)
         if (PurchaseLine_PT.Quantity <> 0) and (PurchaseLine_PT."Qty. to Receive" <> 0) then begin
             PurchaseLineArchive_PT."Quantity Received" := PurchaseLine_PT."Quantity Received" + PurchaseLine_PT."Qty. to Receive";
             PurchaseLineArchive_PT."Qty. Received (Base)" := PurchaseLine_PT."Qty. Received (Base)" + PurchaseLine_PT."Qty. to Receive (Base)";
@@ -65,14 +67,15 @@ codeunit 5138683 "ArchiveManagement Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// "Letzte archivierte Version" setzen.
+    /// </summary>
+    /// <param name="PurchHeaderArchive_PT"></param>
     procedure ResetLastPurchArchiv_FN(var PurchHeaderArchive_PT: Record "Purchase Header Archive")
     var
         PurchHeaderArchive_LT: Record "Purchase Header Archive";
         PurchLineArchive_LT: Record "Purchase Line Archive";
     begin
-        // beterna SKe 17.07.2019
-        // "Letzte archivierte Version" setzen
         PurchHeaderArchive_LT.LockTable();
         if PurchHeaderArchive_LT.Get(PurchHeaderArchive_PT."Document Type",
           PurchHeaderArchive_PT."No.",
@@ -90,14 +93,15 @@ codeunit 5138683 "ArchiveManagement Functions"
         end;
     end;
 
-    [Scope('OnPrem')]
+    /// <summary>
+    /// "Letzte archivierte Version" setzen.
+    /// </summary>
+    /// <param name="SalesHeaderArchive_PT"></param>
     procedure ResetLastSalesArchiv_FN(var SalesHeaderArchive_PT: Record "Sales Header Archive")
     var
         SalesLineArchive_LT: Record "Sales Line Archive";
         SalesHeaderArchive_LT: Record "Sales Header Archive";
     begin
-        // beterna SKe 17.07.2019
-        // "Letzte archivierte Version" setzen
         SalesHeaderArchive_LT.LockTable();
         if SalesHeaderArchive_LT.Get(SalesHeaderArchive_PT."Document Type",
           SalesHeaderArchive_PT."No.",

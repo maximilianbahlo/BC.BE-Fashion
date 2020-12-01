@@ -1,5 +1,5 @@
 /// <summary>
-/// [cronus-object-functions]
+/// [be-commerce]
 /// Modules: 
 /// </summary>
 page 5407578 "Assigned Colours Webshop"

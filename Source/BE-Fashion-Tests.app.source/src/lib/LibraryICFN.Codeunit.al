@@ -1,41 +1,36 @@
 codeunit 92008 "Library - IC FN"
 {
-    // beterna SKe 17.06.2019 - erstellt.
 
+    var
+        LibrarySales: Codeunit "Library - Sales";
+        LibraryPurchase: Codeunit "Library - Purchase";
+        LibraryERM: Codeunit "Library - ERM";
 
     trigger OnRun()
     begin
     end;
 
-    var
-        LibrarySales_GC: Codeunit "Library - Sales";
-        LibraryPurchase_GC: Codeunit "Library - Purchase";
-        LibraryERM_GC: Codeunit "Library - ERM";
-
-
-    procedure CreateCustomer(Blocked: Option; ICPartnerCode: Code[20]; LocationCode_P: Code[20]): Code[20]
+    procedure CreateCustomer(Blocked: Option; ICPartnerCode: Code[20]; LocationCode: Code[20]): Code[20]
     var
         Customer: Record Customer;
     begin
-        // beterna SKe 17.06.2019
-        LibrarySales_GC.CreateCustomer(Customer);
+        LibrarySales.CreateCustomer(Customer);
         Customer.Validate("IC Partner Code", ICPartnerCode);
         Customer.Validate(Blocked, Blocked);
-        Customer.Validate("Location Code", LocationCode_P);
+        Customer.Validate("Location Code", LocationCode);
         Customer.MODIFY(TRUE);
         EXIT(Customer."No.");
     end;
 
 
-    procedure CreateVendor(Blocked: Option; ICPartnerCode: Code[20]; LocationCode_P: Code[20]): Code[20]
+    procedure CreateVendor(Blocked: Option; ICPartnerCode: Code[20]; LocationCode: Code[20]): Code[20]
     var
         Vendor: Record Vendor;
     begin
-        // beterna SKe 17.06.2019
-        LibraryPurchase_GC.CreateVendor(Vendor);
+        LibraryPurchase.CreateVendor(Vendor);
         Vendor.Validate(Blocked, Blocked);
         Vendor.Validate("IC Partner Code", ICPartnerCode);
-        Vendor.Validate("Location Code", LocationCode_P);
+        Vendor.Validate("Location Code", LocationCode);
         Vendor.MODIFY(TRUE);
         EXIT(Vendor."No.");
     end;
@@ -45,7 +40,6 @@ codeunit 92008 "Library - IC FN"
     var
         CompanyInformation: Record "Company Information";
     begin
-        // beterna SKe 17.06.2019
         CompanyInformation.Get();
         OldICPartnerCode := CompanyInformation."IC Partner Code";
         CompanyInformation.Validate("IC Partner Code", ICPartnerCode);
@@ -58,11 +52,10 @@ codeunit 92008 "Library - IC FN"
         GLAccount: Record "G/L Account";
         ICPartner: Record "IC Partner";
     begin
-        // beterna SKe 17.06.2019
-        LibraryERM_GC.CreateGLAccount(GLAccount);
-        LibraryERM_GC.CreateICPartner(ICPartner);
+        LibraryERM.CreateGLAccount(GLAccount);
+        LibraryERM.CreateICPartner(ICPartner);
         ICPartner.Validate("Receivables Account", GLAccount."No.");
-        LibraryERM_GC.CreateGLAccount(GLAccount);
+        LibraryERM.CreateGLAccount(GLAccount);
         ICPartner.Validate("Payables Account", GLAccount."No.");
         ICPartner.MODIFY(TRUE);
         EXIT(ICPartner.Code);

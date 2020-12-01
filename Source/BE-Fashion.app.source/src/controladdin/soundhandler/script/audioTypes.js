@@ -1,3 +1,6 @@
+/**
+ * Defines available audio types.
+ */
 const AudioType = {
     Success: 0,
     Error: 1,
