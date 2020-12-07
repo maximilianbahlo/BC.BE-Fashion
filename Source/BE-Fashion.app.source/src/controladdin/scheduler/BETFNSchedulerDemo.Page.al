@@ -24,8 +24,8 @@ page 5079401 "BET FN Scheduler Demo"
                 begin
                     Value.WriteTo(Text);
                     Message(Text);
-                    Header.Add('start', 'title');
-                    CurrPage.Scheduler.HeaderToolbar(Header);
+                    // Header.Add('start', 'title');
+                    // CurrPage.Scheduler.HeaderToolbar(Header);
                 end;
             }
         }
