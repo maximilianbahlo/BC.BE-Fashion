@@ -1,0 +1,238 @@
+/// <summary>
+/// [advice]
+/// Modules: 
+/// </summary>
+report 5079201 "BET FN Get Source Advices"
+{
+
+    // beterna SKe 07.02.2020 Created. 
+
+    // Report ist used as replacement for Cronus-report "Get Source Documents" when the source document for a warehouse receipt is an advice.
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Get Source Advices';
+    ProcessingOnly = true;
+
+    dataset
+    {
+        dataitem("Warehouse Request"; "Warehouse Request")
+        {
+            DataItemTableView = WHERE("Document Status" = CONST(Released), "Completely Handled" = FILTER(false));
+            RequestFilterFields = "Source Document", "Source No.";
+            dataitem("Advice Header"; "BET FN Advice Header")
+            {
+                DataItemLink = "No." = FIELD("Source No.");
+                dataitem("Advice Line"; "BET FN Advice Line")
+                {
+                    DataItemLink = "Document No." = FIELD("No.");
+
+                    trigger OnAfterGetRecord()
+                    var
+                        GetSourceDocuments_LR: Report "Get Source Documents";
+                        WhseCreateSourceDocAdvice_LC: Codeunit "BET FN Whse Crt Src Doc Advc";
+                        GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
+                    begin
+                        if WhseCreateSourceDocAdvice_LC.CheckIfAdviceLine2RecptLine_FN("Advice Line") then begin
+                            if not OneHeaderCreated and not WhseHeaderCreated then begin
+                                // use cronus function to create warehouse receipt header
+                                GetSourceDocuments_LR.SetSuppressCommit(true);
+                                GetSourceDocuments_LR.CreateReceiptHeader();
+                                GetSourceDocuments_LR.GetLastReceiptHeader(WhseReceiptHeader);
+                                ActivitiesCreated := ActivitiesCreated + 1;
+                                WhseHeaderCreated := true;
+                            end;
+
+                            if WhseCreateSourceDocAdvice_LC.CheckIfWhseRcptLinesExist(WhseReceiptHeader) then
+                                WhseReceiptHeader.TestField("BET FN Source Type", Database::"BET FN Advice Line")
+                            else begin
+                                WhseReceiptHeader."BET FN Source Type" := Database::"BET FN Advice Line";
+                                GetSourceDocumentsMgt_LC.AddWhsReceiptHeaderFieldsFromAdviceHeader_FN("Warehouse Request", WhseReceiptHeader);  // BEDAV LT 16.03.16
+                                WhseReceiptHeader.Modify();
+                            end;
+
+                            WhseCreateSourceDocAdvice_LC.AdviceLine2ReceiptLine_FN(WhseReceiptHeader, "Advice Line");
+                            LineCreated := true;
+                        end;
+                    end;
+
+                    trigger OnPreDataItem()
+                    begin
+                        SetFilter("Outstanding Quantity", '>0')
+                    end;
+                }
+
+                trigger OnPreDataItem()
+                begin
+                    if "Warehouse Request"."Source Type" <> Database::"BET FN Advice Line" then
+                        CurrReport.Break();
+                end;
+            }
+
+            trigger OnAfterGetRecord()
+            var
+                WhseSetup: Record "Warehouse Setup";
+                SkipRecord: Boolean;
+                BreakReport: Boolean;
+            begin
+                WhseHeaderCreated := false;
+                if BreakReport then
+                    CurrReport.Break();
+                if SkipRecord then
+                    CurrReport.Skip();
+
+                case Type of
+                    Type::Inbound:
+                        begin
+                            if not Location.RequireReceive("Location Code") then begin
+                                if "Location Code" = '' then
+                                    WhseSetup.TestField("Require Receive");
+                                Location.Get("Location Code");
+                                Location.TestField("Require Receive");
+                            end;
+                            if not OneHeaderCreated then
+                                RequestType := RequestType::Receive;
+                        end;
+                end;
+            end;
+
+            trigger OnPostDataItem()
+            begin
+                WhseReceiptHeader.SortWhseDoc();
+            end;
+
+            trigger OnPreDataItem()
+            begin
+                if OneHeaderCreated then begin
+                    case RequestType of
+                        RequestType::Receive:
+                            Type := Type::Inbound;
+                    end;
+                    SetRange(Type, Type);
+                end;
+            end;
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+            area(content)
+            {
+                group(Options)
+                {
+                    Caption = 'Options';
+                    field("Do Not Fill Qty. to Handle"; DoNotFillQtytoHandle)
+                    {
+                        ApplicationArea = Warehouse;
+                        Caption = 'Do Not Fill Qty. to Handle';
+                        ToolTip = 'Specifies if the Quantity to Handle field in the warehouse document is prefilled according to the source document quantities.';
+                    }
+                }
+            }
+        }
+
+        actions
+        {
+        }
+    }
+
+    labels
+    {
+    }
+
+    trigger OnPostReport()
+    begin
+        if not HideDialog then
+            case RequestType of
+                RequestType::Receive:
+                    ShowReceiptDialog();
+            end;
+        Completed := true;
+    end;
+
+    trigger OnPreReport()
+    begin
+        ActivitiesCreated := 0;
+        LineCreated := false;
+    end;
+
+    var
+        WhseReceiptHeader: Record "Warehouse Receipt Header";
+        WhseReceiptLine: Record "Warehouse Receipt Line";
+        Location: Record Location;
+        RequestType: Option Receive,Ship;
+        ActivitiesCreated: Integer;
+        OneHeaderCreated: Boolean;
+        Completed: Boolean;
+        LineCreated: Boolean;
+        WhseHeaderCreated: Boolean;
+        DoNotFillQtytoHandle: Boolean;
+        HideDialog: Boolean;
+        ErrorOccured: Boolean;
+        SuppressCommit: Boolean;
+
+    procedure SetHideDialog(NewHideDialog: Boolean)
+    begin
+        HideDialog := NewHideDialog;
+    end;
+
+    procedure SetOneCreatedReceiptHeader(WhseReceiptHeader2: Record "Warehouse Receipt Header")
+    begin
+        RequestType := RequestType::Receive;
+        WhseReceiptHeader := WhseReceiptHeader2;
+        if WhseReceiptHeader.Find() then
+            OneHeaderCreated := true;
+    end;
+
+    procedure SetDoNotFillQtytoHandle(DoNotFillQtytoHandle2: Boolean)
+    begin
+        DoNotFillQtytoHandle := DoNotFillQtytoHandle2;
+    end;
+
+    procedure GetLastReceiptHeader(var WhseReceiptHeader2: Record "Warehouse Receipt Header")
+    begin
+        RequestType := RequestType::Receive;
+        WhseReceiptHeader2 := WhseReceiptHeader;
+    end;
+
+    procedure ShowReceiptDialog()
+    var
+        SpecialHandlingMessage: Text[1024];
+        WhseRecCreatedMsg: Label '%1 Warehouse Receipts have been created.', Comment = '%1';
+        SpecialWhseHandlingRequiredMsg: Label 'One or more of the lines on this %1 require special warehouse handling. The %2 for such lines has been set to blank.', Comment = '%1 %2';
+        NoLineCreatedErr: Label 'There are no Warehouse Receipt Lines created.';
+        ActivitiesCreatedMsg: Label '%1 %2 has been created.', Comment = '%1 %2';
+    begin
+        if not LineCreated then
+            Error(NoLineCreatedErr);
+
+        if ErrorOccured then
+            SpecialHandlingMessage :=
+              ' ' + StrSubstNo(SpecialWhseHandlingRequiredMsg, WhseReceiptHeader.TableCaption(), WhseReceiptLine.FieldCaption("Bin Code"));
+        if (ActivitiesCreated = 0) and LineCreated and ErrorOccured then
+            Message(SpecialHandlingMessage);
+        if ActivitiesCreated = 1 then
+            Message(StrSubstNo(ActivitiesCreatedMsg, ActivitiesCreated, WhseReceiptHeader.TableCaption()) + SpecialHandlingMessage);
+        if ActivitiesCreated > 1 then
+            Message(StrSubstNo(WhseRecCreatedMsg, ActivitiesCreated) + SpecialHandlingMessage);
+    end;
+
+    local procedure CheckFillQtyToHandle()
+    begin
+        if DoNotFillQtytoHandle and (RequestType = RequestType::Receive) then begin
+            WhseReceiptLine.Reset();
+            WhseReceiptLine.SetRange("No.", WhseReceiptHeader."No.");
+            WhseReceiptLine.DeleteQtyToReceive(WhseReceiptLine);
+        end;
+    end;
+
+    procedure SetSuppressCommit(NewSuppressCommit: Boolean)
+    begin
+        SuppressCommit := NewSuppressCommit;
+    end;
+
+}
+

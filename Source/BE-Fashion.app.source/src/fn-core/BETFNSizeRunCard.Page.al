@@ -1,0 +1,95 @@
+/// <summary>
+/// [fn-core]
+/// Modules: 
+/// </summary>
+page 5079207 "BET FN Size Run Card"
+{
+    // FN ROP 25.06.18 #1139, Action Ländergrößen
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Size Run Card';
+    PageType = ListPlus;
+    SourceTable = "BET FN Size Runs Total";
+
+    layout
+    {
+        area(content)
+        {
+            group(Options)
+            {
+                Caption = 'Options';
+                field("Code"; Code)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
+                }
+                field(Description; Description)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
+                }
+                field("Short Description"; "Short Description")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Short Description.';
+                }
+                field("Size Run Group"; "Size Run Group")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run Group.';
+                }
+                field("Size Run Group Sequence"; "Size Run Group Sequence")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Size Run Group Sequence.';
+                }
+                field("No. of Sizes"; "No. of Sizes")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of Sizes.';
+                }
+            }
+            part(Control11; "BET FN Sizes Assigned Subpage")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Size Run" = FIELD(Code);
+                SubPageView = SORTING("Size Run", Sequence, Size);
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            action("Country Size Translation")
+            {
+                ApplicationArea = All;
+                Caption = 'Country Size Translation';
+                Tooltip = 'Country Size Translation';
+                Image = CountryRegion;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                PromotedOnly = true;
+                RunObject = Page "BET FN Country Size Tranln";
+                RunPageLink = "Size Run" = FIELD(Code);
+            }
+        }
+    }
+}
+

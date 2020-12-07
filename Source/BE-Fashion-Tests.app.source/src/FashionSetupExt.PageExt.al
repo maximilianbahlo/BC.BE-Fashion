@@ -1,4 +1,4 @@
-pageextension 92000 "Fashion Setup Ext." extends "Fashion Setup"
+pageextension 92000 "Fashion Setup Ext." extends "BET FN Fashion Setup"
 {
 
     actions

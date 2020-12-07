@@ -18,7 +18,7 @@ codeunit 92006 "Library - Purchase FN"
     var
         Item: Record Item;
         ItemVariant: Record "Item Variant";
-        OrderType: Record "Order Type";
+        OrderType: Record "BET FN Order Type";
         PurchaseLine: Record "Purchase Line";
         Counter: Integer;
     begin
@@ -31,7 +31,7 @@ codeunit 92006 "Library - Purchase FN"
         OrderType.SetRange("Check Availability", FALSE);
         IF NOT OrderType.FindFirst() THEN
             CreateOrderType_FN(OrderType, TRUE);
-        PurchaseHeader."Order Type (variable)" := OrderType.Code;
+        PurchaseHeader."BET FN Order Type Variable" := OrderType.Code;
         PurchaseHeader.Validate("Location Code", LocationCode);
         PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
         PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Shipment No."), DATABASE::"Purchase Header"));
@@ -90,12 +90,12 @@ codeunit 92006 "Library - Purchase FN"
     /// <summary>
     /// Auftragsart erstellen
     /// </summary>
-    procedure CreateOrderType_FN(var OrderType: Record "Order Type"; UpdateFashionSetup: Boolean)
+    procedure CreateOrderType_FN(var OrderType: Record "BET FN Order Type"; UpdateFashionSetup: Boolean)
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         OrderType.Init();
-        OrderType.Code := LibraryUtility.GenerateRandomCode(OrderType.FIELDNO(Code), DATABASE::"Order Type");
+        OrderType.Code := LibraryUtility.GenerateRandomCode(OrderType.FIELDNO(Code), DATABASE::"BET FN Order Type");
         OrderType.Type := OrderType.Type::Purchase;
         OrderType.Insert();
 
@@ -113,8 +113,8 @@ codeunit 92006 "Library - Purchase FN"
     /// </summary>
     procedure CreatePurchaseOrderWithAdvTextItemLine_FN(var PurchaseHeader: Record "Purchase Header"; LocationCode: Code[10]; VendorNo_P: Code[20])
     var
-        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
-        AdvancedTextMgtLine: Record "Advanced Text Mgt. Line";
+        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
+        AdvancedTextMgtLine: Record "BET FN Advanced Text Mgt Ln";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         PurchaseLine: Record "Purchase Line";
@@ -194,7 +194,7 @@ codeunit 92006 "Library - Purchase FN"
     procedure ReceiveWarehouseDocument_FN(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
     var
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        WhsePostReceiptFN: Codeunit "Whse.-Post Receipt FN";
+        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt FN";
     begin
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("Source No.", DocumentNo);

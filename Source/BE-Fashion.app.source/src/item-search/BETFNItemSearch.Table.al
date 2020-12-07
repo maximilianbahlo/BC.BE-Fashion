@@ -1,0 +1,227 @@
+/// <summary>
+/// [item-search]
+/// Modules: 
+/// </summary>
+table 5407520 "BET FN Item Search"
+{
+    // BEDAV USC 17.07.14
+    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+
+    Caption = 'Item Search';
+
+    fields
+    {
+        field(1; "Item No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Item No.';
+            TableRelation = Item;
+        }
+        field(2; "No. 2"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Item No. 2';
+        }
+        field(4; "Vendor Item No."; Text[35])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor Item No.';
+        }
+        field(5; Brand; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Brand';
+            TableRelation = "BET FN Brand";
+        }
+        field(6; "Item Category Code"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Item Category Code';
+            Description = 'beterna USC 01.03.18 Code10 => Code20';
+            TableRelation = "Item Category";
+        }
+        field(7; "Vendor No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor No.';
+            TableRelation = Vendor;
+        }
+        field(9; "Main Waregroup Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Main Waregroup Code';
+            TableRelation = "BET FN Main Waregroup";
+        }
+        field(10; "Division Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Division Code';
+            TableRelation = "BET FN Division";
+        }
+        field(100; "Item Description"; Text[100])
+        {
+
+            CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
+            Caption = 'Item Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(101; "Vendor Name"; Text[100])
+        {
+
+            CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
+            Caption = 'Vendor Name';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(102; "Item Category Description"; Text[100])
+        {
+
+            CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            Caption = 'Item Category Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(1001; "Item No. Filter"; Code[50])
+        {
+
+            Caption = 'Item No. Filter';
+            FieldClass = FlowFilter;
+            TableRelation = Item;
+        }
+        field(1002; "Item No. 2 Filter"; Code[50])
+        {
+
+            Caption = 'Item No. 2 Filter';
+            FieldClass = FlowFilter;
+        }
+        field(1004; "Vendor Item No. Filter"; Code[50])
+        {
+
+            Caption = 'Vendor Item No. Filter';
+            FieldClass = FlowFilter;
+        }
+        field(1005; "Brand Filter"; Code[50])
+        {
+
+            Caption = 'Brand Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Brand";
+        }
+        field(1006; "Item Category Filter"; Code[50])
+        {
+
+            Caption = 'Item Category Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "Item Category";
+        }
+        field(1007; "Vendor No. Filter"; Code[50])
+        {
+
+            Caption = 'Vendor No. Filter';
+            FieldClass = FlowFilter;
+            TableRelation = Vendor;
+        }
+        field(1008; "Item Description Filter"; Text[100])
+        {
+
+            Caption = 'Item Description Filter';
+            FieldClass = FlowFilter;
+        }
+        field(1009; "Location Filter"; Code[50])
+        {
+
+            Caption = 'Location Filter';
+            FieldClass = FlowFilter;
+            TableRelation = Location;
+        }
+        field(1010; "Sales Price Filter"; Decimal)
+        {
+
+            Caption = 'Sales Price Filter';
+            FieldClass = FlowFilter;
+        }
+        field(1011; "Colour Filter"; Code[50])
+        {
+
+            Caption = 'Colour Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Colour";
+        }
+        field(1012; "Size Run Filter"; Code[50])
+        {
+
+            Caption = 'Size Run Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Size Runs Total";
+        }
+        field(1013; "Size Filter"; Code[50])
+        {
+
+            Caption = 'Size Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Sizes Total";
+        }
+        field(1014; "Customer No. Filter"; Code[50])
+        {
+
+            Caption = 'Customer No. Filter';
+            FieldClass = FlowFilter;
+            TableRelation = Customer;
+        }
+        field(1015; "Colour Season Filter"; Code[50])
+        {
+
+            Caption = 'Colour Season Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Season";
+        }
+        field(1016; "Main Collection Filter"; Code[50])
+        {
+
+            Caption = 'Main Collection Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Collection Themes";
+        }
+        field(1017; "Main Waregroup Filter"; Code[50])
+        {
+
+            Caption = 'Main Waregroup Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Main Waregroup";
+        }
+        field(1018; "Division Filter"; Code[50])
+        {
+
+            Caption = 'Division Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "BET FN Division";
+        }
+        field(1020; "Purchase Order No. Filter"; Code[50])
+        {
+
+            Caption = 'Purchase Order No. Filter';
+            FieldClass = FlowFilter;
+            TableRelation = "Purchase Header"."No." WHERE("Document Type" = CONST(Order));
+        }
+        field(1021; "Sales Order No. Filter"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Sales Order No. Filter';
+            TableRelation = "Sales Header"."No." WHERE("Document Type" = CONST(Order));
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Item No.")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}
+

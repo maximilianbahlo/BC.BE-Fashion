@@ -1,0 +1,141 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Subform"
+{
+    layout
+    {
+        addafter("No.")
+        {
+            field("No. 2"; "BET FN No 2")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the No. 2.';
+            }
+        }
+
+        addafter("Variant Code")
+        {
+            field(Colour; "BET FN Colour")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour.';
+            }
+            field("Colour Description"; "BET FN Colour Description")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour Description.';
+            }
+            field("Statistic Colour Code"; "BET FN Statistic Colour Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Statistic Colour Code.';
+            }
+            field("Size Run"; "BET FN Size Run")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size Run.';
+            }
+            field(Size; "BET FN Size")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size.';
+            }
+            field("EAN-Code"; "BET FN EAN Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the EAN-Code.';
+            }
+        }
+
+        addafter("Unit Cost (LCY)")
+        {
+            field("Component Price (LCY)"; "BET FN Component Price LCY")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Component Price (LCY).';
+            }
+            field("Overhead Rate"; "Overhead Rate")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Overhead Rate.';
+            }
+        }
+
+        modify("Qty. to Assign")
+        {
+            BlankZero = true;
+        }
+    }
+
+    actions
+    {
+        addfirst("F&unctions")
+        {
+            action("BET FN Calculate &Invoice Discount")
+            {
+                ApplicationArea = All;
+                Caption = 'Calculate &Invoice Discount';
+                Tooltip = 'Calculate &Invoice Discount';
+                Image = CalculateInvoiceDiscount;
+
+                trigger OnAction()
+                begin
+                    ApproveCalcInvDisc();
+                end;
+            }
+        }
+
+        addlast("Related Information")
+        {
+            action("BET FN Identification Reservation Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Ident Reservation Entries';
+                Tooltip = 'Ident Reservation Entries';
+                Image = ReservationLedger;
+
+                trigger OnAction()
+                begin
+                    ShowIDNREntries();
+                end;
+            }
+            action("BET FN DocCommissionLines")
+            {
+                ApplicationArea = All;
+                Caption = 'Commission Lines';
+                Tooltip = 'Commission Lines';
+                Image = WageLines;
+                RunObject = Page "BET FN Document Commission Lns";
+                RunPageLink = Type = CONST(Purchase),
+                                    "Document Type" = FIELD("Document Type"),
+                                    "Document No." = FIELD("Document No."),
+                                    "Document Line No." = FIELD("Line No.");
+                RunPageMode = View;
+            }
+        }
+    }
+
+    procedure ShowIDNREntries()
+    var
+        RE_LT: Record "Reservation Entry";
+    begin
+        RE_LT.SetFilter("Source Type", '= %1', Database::"Purchase Line");
+        RE_LT.SetFilter("Source ID", "Document No.");
+        RE_LT.SetRange("Source Ref. No.", "Line No.");
+        case "Document Type" of
+            "Document Type"::Quote:
+                RE_LT.SetRange("Reservation Status", RE_LT."Reservation Status"::Prospect);
+            "Document Type"::Order:
+                RE_LT.SetFilter("Reservation Status", '%1|%2', RE_LT."Reservation Status"::Surplus, RE_LT."Reservation Status"::Reservation);
+            "Document Type"::Invoice:
+                RE_LT.SetRange("Reservation Status", RE_LT."Reservation Status"::Prospect);
+            "Document Type"::"Return Order":
+                RE_LT.SetRange("Reservation Status", RE_LT."Reservation Status"::Surplus);
+            "Document Type"::"Credit Memo":
+                RE_LT.SetRange("Reservation Status", RE_LT."Reservation Status"::Prospect);
+        end;
+        Page.RunModal(Page::"BET FN ID No Reserv Entrs", RE_LT);
+    end;
+}

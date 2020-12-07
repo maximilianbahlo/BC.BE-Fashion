@@ -27,7 +27,7 @@ codeunit 92011 "FN Transfer Documents"
         InTransitLocation: Record Location;
         FromLocation: Record Location;
         ToLocation: Record Location;
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna CLI 04.07.19
         // [FEATURE] [Transfer]
@@ -42,12 +42,12 @@ codeunit 92011 "FN Transfer Documents"
 
         // [THEN] Transfer Order created with FN Fields
         TransferHeader.Get(TransferHeader."No.");
-        TransferHeader.TESTFIELD("Creation From User");
-        TransferHeader.TESTFIELD("Creation Date");
-        TransferHeader.TESTFIELD("Creation Time");
+        TransferHeader.TESTFIELD("BET FN Creation From User");
+        TransferHeader.TESTFIELD("BET FN Creation Date");
+        TransferHeader.TESTFIELD("BET FN Creation Time");
         FashionSetup.Get();
         IF FashionSetup."Gen. Bus. Posting Group Tr." <> '' THEN
-            TransferHeader.TESTFIELD("Gen. Bus. Posting Group");
+            TransferHeader.TESTFIELD("BET FN General Bus Post Gr");
 
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
@@ -117,10 +117,10 @@ codeunit 92011 "FN Transfer Documents"
         TransferShipmentHeader.SetRange("Transfer Order No.", TransferHeader."No.");
         TransferShipmentHeader.FindFirst();
 
-        TransferShipmentHeader.TESTFIELD("Gen. Bus. Posting Group", TransferHeader."Gen. Bus. Posting Group");
-        TransferShipmentHeader.TESTFIELD("Source Type", TransferHeader."Source Type");
-        TransferShipmentHeader.TESTFIELD("Source Subtype", TransferHeader."Source Subtype");
-        TransferShipmentHeader.TESTFIELD("Source No.", TransferHeader."Source No.");
+        TransferShipmentHeader.TESTFIELD("BET FN General Bus Post Gr", TransferHeader."BET FN General Bus Post Gr");
+        TransferShipmentHeader.TESTFIELD("BET FN Source Type", TransferHeader."BET FN Source Type");
+        TransferShipmentHeader.TESTFIELD("BET FN Source Subtype", TransferHeader."BET FN Source Subtype");
+        TransferShipmentHeader.TESTFIELD("BET FN Source No", TransferHeader."BET FN Source No");
 
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
@@ -135,26 +135,26 @@ codeunit 92011 "FN Transfer Documents"
             TransferShipmentLine.TESTFIELD(Quantity, TransferLine.Quantity);
             TransferShipmentLine.TESTFIELD("Variant Code", TransferLine."Variant Code");
             // COD "Transfer Line Functions" CopyFromTransLineToTransShipLine()
-            TransferShipmentLine.TESTFIELD("New Shortcut Dimension 1 Code", TransferLine."New Shortcut Dimension 1 Code");
-            TransferShipmentLine.TESTFIELD("New Shortcut Dimension 2 Code", TransferLine."New Shortcut Dimension 2 Code");
-            TransferShipmentLine.TESTFIELD("Transit Shortcut Dim. 1 Code", TransferLine."Transit Shortcut Dim. 1 Code");
-            TransferShipmentLine.TESTFIELD("Transit Shortcut Dim. 2 Code", TransferLine."Transit Shortcut Dim. 2 Code");
-            TransferShipmentLine.TESTFIELD("New Dimension Set ID", TransferLine."New Dimension Set ID");
-            TransferShipmentLine.TESTFIELD("Transit Dimension Set ID", TransferLine."Transit Dimension Set ID");
-            TransferShipmentLine.TESTFIELD("Ident Numbers Type", TransferLine."Ident Numbers Type");
-            TransferShipmentLine.TESTFIELD("Size Run", TransferLine."Size Run");
-            TransferShipmentLine.TESTFIELD(Size, TransferLine.Size);
-            TransferShipmentLine.TESTFIELD(Colour, TransferLine.Colour);
-            TransferShipmentLine.TESTFIELD("EAN-Code", TransferLine."EAN-Code");
-            TransferShipmentLine.TESTFIELD("VAT Bus. Posting Gr. (Price)", TransferLine."VAT Bus. Posting Gr. (Price)");
-            TransferShipmentLine.TESTFIELD("VAT Prod. Posting Group", TransferLine."VAT Prod. Posting Group");
-            TransferShipmentLine.TESTFIELD("Gen. Bus. Posting Group", TransferLine."Gen. Bus. Posting Group");
-            TransferShipmentLine.TESTFIELD("Source Type", TransferLine."Source Type");
-            TransferShipmentLine.TESTFIELD("Source Subtype", TransferLine."Source Subtype");
-            TransferShipmentLine.TESTFIELD("Source No.", TransferLine."Source No.");
-            TransferShipmentLine.TESTFIELD("Source Line No.", TransferLine."Source Line No.");
-            TransferShipmentLine.TESTFIELD("Source Subline No.", TransferLine."Source Subline No.");
-            TransferShipmentLine.TESTFIELD("Retail Consigment Type", TransferLine."Retail Consigment Type");
+            TransferShipmentLine.TESTFIELD("BET FN New Shortcut Dim 1 Code", TransferLine."BET FN New Shortcut Dim 1 Code");
+            TransferShipmentLine.TESTFIELD("BET FN New Shortcut Dim 2 Code", TransferLine."BET FN New Shortcut Dim 2 Code");
+            TransferShipmentLine.TESTFIELD("BET FN Transit Shc Dim 1 Code", TransferLine."BET FN Transit Shc Dim 1 Code");
+            TransferShipmentLine.TESTFIELD("BET FN Transit Shc Dim 2 Code", TransferLine."BET FN Transit Shc Dim 2 Code");
+            TransferShipmentLine.TESTFIELD("BET FN New Dim Set ID", TransferLine."BET FN New Dim Set ID");
+            TransferShipmentLine.TESTFIELD("BET FN Transit Dim Set ID", TransferLine."BET FN Transit Dim Set ID");
+            TransferShipmentLine.TESTFIELD("BET FN Identification Nos Type", TransferLine."BET FN Identification Nos Type");
+            TransferShipmentLine.TESTFIELD("BET FN Size Run", TransferLine."BET FN Size Run");
+            TransferShipmentLine.TESTFIELD("BET FN Size", TransferLine."BET FN Size");
+            TransferShipmentLine.TESTFIELD("BET FN Colour", TransferLine."BET FN Colour");
+            TransferShipmentLine.TESTFIELD("BET FN EAN Code", TransferLine."BET FN EAN Code");
+            TransferShipmentLine.TESTFIELD("BET FN VAT Bus Posting Gr Pr", TransferLine."BET FN VAT Bus Posting Gr Pr");
+            TransferShipmentLine.TESTFIELD("BET FN VAT Prod Posting Group", TransferLine."BET FN VAT Prod Posting Group");
+            TransferShipmentLine.TESTFIELD("BET FN General Bus Post Gr", TransferLine."BET FN General Bus Post Gr");
+            TransferShipmentLine.TESTFIELD("BET FN Source Type", TransferLine."BET FN Source Type");
+            TransferShipmentLine.TESTFIELD("BET FN Source Subtype", TransferLine."BET FN Source Subtype");
+            TransferShipmentLine.TESTFIELD("BET FN Source No", TransferLine."BET FN Source No");
+            TransferShipmentLine.TESTFIELD("BET FN Source Line No", TransferLine."BET FN Source Line No");
+            TransferShipmentLine.TESTFIELD("BET FN Source Subline No", TransferLine."BET FN Source Subline No");
+            TransferShipmentLine.TESTFIELD("BET FN Retail Consignment Type", TransferLine."BET FN Retail Consignment Type");
 
         // [THEN] Prüfung der Artikelposten ToDo
         UNTIL TransferLine.Next() = 0;
@@ -194,10 +194,10 @@ codeunit 92011 "FN Transfer Documents"
         TransferReceiptHeader.SetRange("Transfer Order No.", TransferHeader."No.");
         TransferReceiptHeader.FindFirst();
 
-        TransferReceiptHeader.TESTFIELD("Gen. Bus. Posting Group", TransferHeader."Gen. Bus. Posting Group");
-        TransferReceiptHeader.TESTFIELD("Source Type", TransferHeader."Source Type");
-        TransferReceiptHeader.TESTFIELD("Source Subtype", TransferHeader."Source Subtype");
-        TransferReceiptHeader.TESTFIELD("Source No.", TransferHeader."Source No.");
+        TransferReceiptHeader.TESTFIELD("BET FN General Bus Post Gr", TransferHeader."BET FN General Bus Post Gr");
+        TransferReceiptHeader.TESTFIELD("BET FN Source Type", TransferHeader."BET FN Source Type");
+        TransferReceiptHeader.TESTFIELD("BET FN Source Subtype", TransferHeader."BET FN Source Subtype");
+        TransferReceiptHeader.TESTFIELD("BET FN Source No", TransferHeader."BET FN Source No");
 
         TransferShipmentLine.Reset();
         TransferShipmentLine.SetRange("Transfer Order No.", TransferHeader."No.");
@@ -224,7 +224,7 @@ codeunit 92011 "FN Transfer Documents"
         ReturnReason: Record "Return Reason";
         SalesInvoiceHeader: Record "Sales Invoice Header";
         TransferHeader: Record "Transfer Header";
-        TransferOrderWithoutTransfer: Codeunit "TransferOrder-Without Transfer";
+        TransferOrderWithoutTransfer: Codeunit "BET FN TransfOrd Without Trans";
     begin
         // beterna SKe 30.07.2019
         // [FEATURE] [Transfer] [Innercompany]
@@ -243,15 +243,15 @@ codeunit 92011 "FN Transfer Documents"
         CLEAR(CountryRegion);
         LibraryERM.CreateCountryRegion(CountryRegion);
         ToLocation."Country/Region Code" := CountryRegion.Code;
-        ToLocation."Transfer with Invoice/Cr. Memo" := TRUE;
-        ToLocation.Validate("Sell-to Customer No.", LibrarySales.CreateCustomerNo());
-        ToLocation.Validate("Buy-from Vendor No.", LibraryPurchase.CreateVendorNo());
+        ToLocation."BET FN Trans With Inv Cr Memo" := TRUE;
+        ToLocation.Validate("BET FN Sell To Customer No", LibrarySales.CreateCustomerNo());
+        ToLocation.Validate("BET FN Buying From Vendor No", LibraryPurchase.CreateVendorNo());
         ToLocation.Modify();
 
         // [GIVEN] UA mit Reklamationsgrund erstellen
         LibraryTransferFN.CreateTransferOrder_FN(TransferHeader, FromLocation.Code, ToLocation.Code, '', FALSE);
         LibraryERM.CreateReturnReasonCode(ReturnReason);
-        TransferHeader.Validate("Return Reason Code", ReturnReason.Code);
+        TransferHeader.Validate("BET FN Return Reason Code", ReturnReason.Code);
         TransferHeader.Modify();
 
         // [WHEN] UA buchen (ohne Transit)
@@ -260,14 +260,14 @@ codeunit 92011 "FN Transfer Documents"
 
         // [THEN] Geb. Verkaufsrechnung prüfen
         SalesInvoiceHeader.Reset();
-        SalesInvoiceHeader.SetRange("Source Type", DATABASE::"Transfer Header");
-        SalesInvoiceHeader.SetRange("Source No.", TransferHeader."No.");
+        SalesInvoiceHeader.SetRange("BET FN Source Type", DATABASE::"Transfer Header");
+        SalesInvoiceHeader.SetRange("BET FN Source No", TransferHeader."No.");
         Assert.RecordIsNotEmpty(SalesInvoiceHeader);
 
         // [THEN] Geb. Einkaufsrechnung prüfen
         PurchInvHeader.Reset();
-        PurchInvHeader.SetRange("Source Type", DATABASE::"Transfer Header");
-        PurchInvHeader.SetRange("Source No.", TransferHeader."No.");
+        PurchInvHeader.SetRange("BET FN Source Type", DATABASE::"Transfer Header");
+        PurchInvHeader.SetRange("BET FN Source No", TransferHeader."No.");
         Assert.RecordIsNotEmpty(PurchInvHeader);
 
         // Tear Down: Cleanup of Setup Done
@@ -296,14 +296,14 @@ codeunit 92011 "FN Transfer Documents"
 
         // [WHEN] Geschäftsbuchungsgruppe auf Transfer Header aktualisieren
         LibraryERM.CreateGenBusPostingGroup(GenBusinessPostingGroup);
-        TransferHeader.Validate("Gen. Bus. Posting Group", GenBusinessPostingGroup.Code);
+        TransferHeader.Validate("BET FN General Bus Post Gr", GenBusinessPostingGroup.Code);
 
         // [THEN] Aktualisierte Geschäftsbuchungsgruppe auf Zeilen prüfen
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
         TransferLine.FindSet();
         REPEAT
-            TransferLine.TESTFIELD("Gen. Bus. Posting Group", GenBusinessPostingGroup.Code);
+            TransferLine.TESTFIELD("BET FN General Bus Post Gr", GenBusinessPostingGroup.Code);
         UNTIL TransferLine.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done
@@ -675,7 +675,7 @@ codeunit 92011 "FN Transfer Documents"
 
     procedure PostTransferOrderWithoutTransfer(var TransferHeader: Record "Transfer Header")
     var
-        TransferOrderWithoutTransfer: Codeunit "TransferOrder-Without Transfer";
+        TransferOrderWithoutTransfer: Codeunit "BET FN TransfOrd Without Trans";
     begin
         TransferOrderWithoutTransfer.Run(TransferHeader);
     end;

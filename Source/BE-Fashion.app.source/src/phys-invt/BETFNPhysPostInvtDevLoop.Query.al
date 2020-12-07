@@ -1,0 +1,107 @@
+/// <summary>
+/// [phys-invt]
+/// Modules: 
+/// </summary>
+query 5407544 "BET FN Phys Post Invt Dev Loop"
+{
+    OrderBy = Ascending(ItemCategoryCode), Ascending(ItemNo), Ascending(Colour);
+
+    elements
+    {
+        dataitem(Phys_Inventory_Order_Line; "Phys. Inventory Ledger Entry")
+        {
+            filter(DocumentNo_Filter; "Document No.")
+            {
+            }
+            filter(ItemCategoryCode_Filter; "BET FN Item Category Code")
+            {
+            }
+            filter(ItemNo_Filter; "Item No.")
+            {
+            }
+            column(DocumentNo; "Document No.")
+            {
+            }
+            column(ItemCategoryCode; "BET FN Item Category Code")
+            {
+            }
+            column(ItemNo; "Item No.")
+            {
+            }
+            column(Colour; "BET FN Colour")
+            {
+            }
+            column(LocationCode; "Location Code")
+            {
+            }
+            column(VariantCode; "Variant Code")
+            {
+            }
+            column(SizeRun; "BET FN Size Run")
+            {
+            }
+            column(Size; "BET FN Size")
+            {
+            }
+            column(DivisionCode; "BET FN Division")
+            {
+            }
+            column(MainWaregroupCode; "BET FN Main Waregroup")
+            {
+            }
+            column(Description; Description)
+            {
+            }
+            column(UnitCost; "Unit Cost")
+            {
+            }
+            column(GrossSalesPriceLCY; "BET FN Gross Sales Price LCY")
+            {
+            }
+            column(QtyExpectedBase_Sum; "Qty. (Calculated)")
+            {
+                Method = Sum;
+            }
+            column(QtyRecordedBase_Sum; "Qty. (Phys. Inventory)")
+            {
+                Method = Sum;
+            }
+            dataitem(Location; Location)
+            {
+                DataItemLink = Code = Phys_Inventory_Order_Line."Location Code";
+                column(LocationName; Name)
+                {
+                }
+                dataitem(Division; "BET FN Division")
+                {
+                    DataItemLink = Code = Phys_Inventory_Order_Line."BET FN Division";
+                    column(DivisionDescription; Description)
+                    {
+                    }
+                    dataitem(Main_Waregroup; "BET FN Main Waregroup")
+                    {
+                        DataItemLink = Code = Phys_Inventory_Order_Line."BET FN Main Waregroup";
+                        column(MainWGDescription; Description)
+                        {
+                        }
+                        dataitem(Item_Category; "Item Category")
+                        {
+                            DataItemLink = Code = Phys_Inventory_Order_Line."BET FN Item Category Code";
+                            column(ItemCatDescription; Description)
+                            {
+                            }
+                            dataitem(Colours_Assigned; "BET FN Colours Assigned")
+                            {
+                                DataItemLink = "Item No." = Phys_Inventory_Order_Line."Item No.", "Colour Code" = Phys_Inventory_Order_Line."BET FN Colour";
+                                column(ColourDescription; "Colour Description")
+                                {
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,81 @@
+/// <summary>
+/// [location-group]
+/// Modules: 
+/// </summary>
+page 5232546 "BET FN Location Group"
+{
+    ApplicationArea = All;
+    Caption = 'Location Group';
+    PageType = List;
+    SourceTable = "BET FN Location Group";
+    UsageCategory = Lists;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control5079206)
+            {
+                ShowCaption = false;
+                field("Code"; Code)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the location group code.';
+                }
+                field(Description; Description)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the description of the location group.';
+                }
+                field("No. of Locations assigned"; "No. of Locations assigned")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the number of assigned locations.';
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control5079201; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control5079200; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("&Locationgroup")
+            {
+                Caption = '&Locationgroup';
+                action(Locations)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Locations';
+                    Caption = 'Locations';
+                    Image = View;
+                    Promoted = true;
+                    PromotedOnly = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    RunObject = Page "BET FN Location Assigned";
+                    RunPageLink = "Location Group Code" = FIELD(Code);
+                }
+            }
+        }
+    }
+
+    trigger OnOpenPage()
+    begin
+        CurrPage.Editable(not CurrPage.LookupMode());
+    end;
+}
+

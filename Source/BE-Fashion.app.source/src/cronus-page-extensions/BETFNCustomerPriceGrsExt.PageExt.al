@@ -1,0 +1,18 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407700 "BET FN Customer Price Grs Ext" extends "Customer Price Groups"
+{
+    layout
+    {
+        addafter(Description)
+        {
+            field("Currency Code"; "BET FN Currency Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Currency Code.';
+            }
+        }
+    }
+}

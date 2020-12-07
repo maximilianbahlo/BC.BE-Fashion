@@ -51,11 +51,11 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindFirst();
-        SalesLine.TESTFIELD("Size Run");
-        SalesLine.TESTFIELD(Size);
-        SalesLine.TESTFIELD(Colour);
-        SalesLine.TESTFIELD(Division);
-        SalesLine.TESTFIELD("Main Waregroup");
+        SalesLine.TESTFIELD("BET FN Size Run");
+        SalesLine.TESTFIELD("BET FN Size");
+        SalesLine.TESTFIELD("BET FN Colour");
+        SalesLine.TESTFIELD("BET FN Division");
+        SalesLine.TESTFIELD("BET FN Main Waregroup");
         SalesLine.TESTFIELD("Item Category Code");
     end;
 
@@ -95,7 +95,7 @@ codeunit 92003 "FN Sales Documents"
         SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
         SalesHeaderArchive.SetRange("Version No.", 1);
         SalesHeaderArchive.FindFirst();
-        SalesHeaderArchive.TESTFIELD("Deleted manually", TRUE);
+        SalesHeaderArchive.TESTFIELD("BET FN Deleted manually", TRUE);
     end;
 
     [Test]
@@ -301,8 +301,8 @@ codeunit 92003 "FN Sales Documents"
                 SalesShipmentLine.TABLECAPTION));
             // [THEN] Check sales invoice line exists.
             SalesLine2.Reset();
-            SalesLine2.SetRange("Posted Whs. Shipm. No.", PostedWhseShipmentLine."No."); // ToDo wird nicht gefŽ‰llt in FN
-            SalesLine2.SetRange("Posted Whs. Shipm. Line No.", PostedWhseShipmentLine."Line No.");
+            SalesLine2.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentLine."No."); // ToDo wird nicht gefŽ‰llt in FN
+            SalesLine2.SetRange("BET FN Posted Whse Shpt Ln No", PostedWhseShipmentLine."Line No.");
             SalesLine2.FindFirst();
             // [THEN] Compare "qty. in invoice" and shipped qty.
             Assert.AreEqual(SalesLine2.Quantity, PostedWhseShipmentLine.Quantity, STRSUBSTNO(FieldErr, SalesLine2.TABLECAPTION,
@@ -592,7 +592,7 @@ codeunit 92003 "FN Sales Documents"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         WarehouseSourceFilter: Record "Warehouse Source Filter";
-        WarehouseJournalLineBuffer: Codeunit "Warehouse Journal Line Buffer";
+        WarehouseJournalLineBuffer: Codeunit "BET FN Warehouse Jnl Ln Buf";
         ILECountBeforePosting: Integer;
         SalesLineCount: Integer;
         SalesLineCount2: Integer;
@@ -749,7 +749,7 @@ codeunit 92003 "FN Sales Documents"
         WarehouseShipmentLine.FindSet();
         REPEAT
             // [THEN] warehouse shipment lines are released
-            WarehouseShipmentLine.TESTFIELD("Header Status", WarehouseShipmentHeader.Status);
+            WarehouseShipmentLine.TESTFIELD("BET FN Header Status", WarehouseShipmentHeader.Status);
         UNTIL WarehouseShipmentHeader.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done.
@@ -761,7 +761,7 @@ codeunit 92003 "FN Sales Documents"
     procedure SalesOrderWhseShipmentForBlockedCustomer()
     var
         Customer: Record Customer;
-        CustomerBlockReason: Record "Customer Block Reason";
+        CustomerBlockReason: Record "BET FN Customer Block Reason";
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         NoSeriesManagement: Codeunit NoSeriesManagement;
@@ -780,7 +780,7 @@ codeunit 92003 "FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
         Customer.Get(LibrarySales.CreateCustomerNo());
         LibrarySalesFN.CreateCustomerBlockReason(CustomerBlockReason, FALSE, FALSE, TRUE, 0);
-        Customer."Customer Block Reason Code" := CustomerBlockReason.Code;
+        Customer."BET FN Customer Block Rsn Code" := CustomerBlockReason.Code;
         Customer.Modify();
 
         LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, Customer."No.");
@@ -809,8 +809,8 @@ codeunit 92003 "FN Sales Documents"
     procedure CreateOUTORDRSPOnWarehouseRelease()
     var
         Customer: Record Customer;
-        EDIExportHandler: Record "EDI Export Handler";
-        EDIPartner: Record "EDI Partner";
+        EDIExportHandler: Record "BET FN EDI Export Handler";
+        EDIPartner: Record "BET FN EDI Partner";
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         NoSeriesManagement: Codeunit NoSeriesManagement;
@@ -827,7 +827,7 @@ codeunit 92003 "FN Sales Documents"
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, TRUE); // Location with Shipment
         Customer.Get(LibrarySales.CreateCustomerNo());
         LibraryEDIFN.CreateEDIPartner(EDIPartner);
-        Customer."EDI Partner Code" := EDIPartner.Code;
+        Customer."BET FN EDI Partner Code" := EDIPartner.Code;
         Customer.Modify();
         EDIPartner."Create OUT ORDRSP" := TRUE;
         EDIPartner.Modify();
@@ -895,7 +895,7 @@ codeunit 92003 "FN Sales Documents"
 
         // [THEN] Verify Suggested Retail Price. on Sales Line.
         SalesLine.TESTFIELD("Unit Price");
-        SalesLine.TESTFIELD("Suggested Retail Price");
+        SalesLine.TESTFIELD("BET FN Suggested Retail Price");
 
         // Tear Down: Cleanup of Setup Done.
         LibrarySales.SetStockoutWarning(TRUE);
@@ -982,8 +982,8 @@ codeunit 92003 "FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        Agent: Record Agent;
-        DocumentCommissionLine: Record "Document Commission Line";
+        Agent: Record "BET FN Agent";
+        DocumentCommissionLine: Record "BET FN Document Commission Ln";
         NoOfDocComLines: Decimal;
         NoOfSalesLines: Decimal;
     begin
@@ -1000,7 +1000,7 @@ codeunit 92003 "FN Sales Documents"
         // Create agent
         LibrarySalesFN.CreateAgent(Agent);
         LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        SalesHeader.Validate("Agent No.", Agent.Code);
+        SalesHeader.Validate("BET FN Agent No", Agent.Code);
         SalesHeader.Modify();
 
         // [WHEN] Release sales order
@@ -1012,7 +1012,7 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.FindSet();
         REPEAT
-            SalesLine.TESTFIELD("Agent No.", SalesHeader."Agent No.");
+            SalesLine.TESTFIELD("BET FN Agent No", SalesHeader."BET FN Agent No");
 
             // check existance (on sales line insert)
             DocumentCommissionLine.Reset();
@@ -1020,7 +1020,7 @@ codeunit 92003 "FN Sales Documents"
             DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
             DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
             DocumentCommissionLine.FindFirst();
-            DocumentCommissionLine.TESTFIELD("Agent No.", SalesLine."Agent No.");
+            DocumentCommissionLine.TESTFIELD("Agent No.", SalesLine."BET FN Agent No");
 
             // check calculation (on release)
             DocumentCommissionLine.TESTFIELD(Amount, SalesLine.Amount);
@@ -1046,8 +1046,8 @@ codeunit 92003 "FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        Agent: Record Agent;
-        DocumentCommissionLine: Record "Document Commission Line";
+        Agent: Record "BET FN Agent";
+        DocumentCommissionLine: Record "BET FN Document Commission Ln";
     begin
         // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [Commission]
@@ -1062,7 +1062,7 @@ codeunit 92003 "FN Sales Documents"
         // Create agent
         LibrarySalesFN.CreateAgent(Agent);
         LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        SalesHeader.Validate("Agent No.", Agent.Code);
+        SalesHeader.Validate("BET FN Agent No", Agent.Code);
         SalesHeader.Modify();
 
         // [GIVEN] Release sales order
@@ -1107,8 +1107,8 @@ codeunit 92003 "FN Sales Documents"
         SalesLine: Record "Sales Line";
         SalesLine2: Record "Sales Line";
         Location: Record Location;
-        Agent: Record Agent;
-        DocumentCommissionLine: Record "Document Commission Line";
+        Agent: Record "BET FN Agent";
+        DocumentCommissionLine: Record "BET FN Document Commission Ln";
         NoOfSalesLines: Decimal;
         NoOfDocComLines: Decimal;
     begin
@@ -1141,13 +1141,13 @@ codeunit 92003 "FN Sales Documents"
         NoOfSalesLines := SalesLine.Count;
 
         // validate agent no. to trigger commission line creation
-        SalesHeader.Validate("Agent No.", Agent.Code);
+        SalesHeader.Validate("BET FN Agent No", Agent.Code);
         SalesHeader.Modify();
 
         // [WHEN] Trigger RecreateSalesLines() by validating new customer no.
         SalesHeader.SetHideValidationDialog(true);
         Customer.Get(LibrarySales.CreateCustomerNo());
-        Customer.Validate("Agent No.", Agent.Code);
+        Customer.Validate("BET FN Agent No", Agent.Code);
         Customer.Modify();
         SalesHeader.Validate("Sell-to Customer No.", Customer."No.");
         SalesHeader.Modify();
@@ -1181,8 +1181,8 @@ codeunit 92003 "FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        Agent: Record Agent;
-        DocumentCommissionLine: Record "Document Commission Line";
+        Agent: Record "BET FN Agent";
+        DocumentCommissionLine: Record "BET FN Document Commission Ln";
     begin
         // beterna SKe 05.09.2019
         // [FEATURE] [Sales] [Commission]
@@ -1197,7 +1197,7 @@ codeunit 92003 "FN Sales Documents"
         // Create agent
         LibrarySalesFN.CreateAgent(Agent);
         LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        SalesHeader.Validate("Agent No.", Agent.Code);
+        SalesHeader.Validate("BET FN Agent No", Agent.Code);
         SalesHeader.Modify();
 
         // [WHEN] Change agent on first sales line.
@@ -1208,7 +1208,7 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.FindFirst();
         CLEAR(Agent);
         LibrarySalesFN.CreateAgent(Agent);
-        SalesLine.Validate("Agent No.", Agent.Code);
+        SalesLine.Validate("BET FN Agent No", Agent.Code);
         SalesLine.Modify();
 
         // [THEN] commission line must be updated with new agent.
@@ -1218,7 +1218,7 @@ codeunit 92003 "FN Sales Documents"
         DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
         DocumentCommissionLine.FindFirst();
         Assert.AreEqual(Agent."Commission %", DocumentCommissionLine."Commission %", 'Commission % not identical');
-        Assert.AreEqual(SalesLine."Agent No.", DocumentCommissionLine."Agent No.", 'Agent No.not identical');
+        Assert.AreEqual(SalesLine."BET FN Agent No", DocumentCommissionLine."Agent No.", 'Agent No. not identical');
     end;
 
     [Test]
@@ -1229,7 +1229,7 @@ codeunit 92003 "FN Sales Documents"
         SalesHeader2: Record "Sales Header";
         SalesLine: Record "Sales Line";
         SalesLine2: Record "Sales Line";
-        SubstituteOrderMgt: Codeunit "Substitute Order Mgt.";
+        SubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
@@ -1250,8 +1250,8 @@ codeunit 92003 "FN Sales Documents"
 
         // [THEN] Verify substitute order created.
         SalesHeader2.Reset();
-        SalesHeader2.SetRange("Substitute Order", TRUE);
-        SalesHeader2.SetRange("From Return Order No.", SalesHeader."No.");
+        SalesHeader2.SetRange("BET FN Substitute Order", TRUE);
+        SalesHeader2.SetRange("BET FN From Return Order No", SalesHeader."No.");
         SalesHeader2.FindFirst();
 
         SalesLine.Reset();
@@ -1262,15 +1262,15 @@ codeunit 92003 "FN Sales Documents"
             // find substitute order line.
             SalesLine2.Reset();
             SalesLine2.SetRange("Document Type", SalesHeader2."Document Type");
-            SalesLine2.SetRange("From Return Order No.", SalesLine."Document No.");
-            SalesLine2.SetRange("From Return Order Line No.", SalesLine."Line No.");
+            SalesLine2.SetRange("BET FN From Return Order No", SalesLine."Document No.");
+            SalesLine2.SetRange("BET FN From Return Order Ln No", SalesLine."Line No.");
             SalesLine2.FindFirst();
             SalesLine2.TESTFIELD(Type, SalesLine.Type);
             SalesLine2.TESTFIELD("No.", SalesLine."No.");
             SalesLine2.TESTFIELD("Variant Code", SalesLine."Variant Code");
 
-            SalesLine.TESTFIELD("Substitute Order No.", SalesLine2."Document No.");
-            SalesLine.TESTFIELD("Substitute Order Line No.", SalesLine2."Line No.");
+            SalesLine.TESTFIELD("BET FN Substitute Order No", SalesLine2."Document No.");
+            SalesLine.TESTFIELD("BET FN Substitute Order Ln No", SalesLine2."Line No.");
         UNTIL SalesLine.Next() = 0;
     end;
 
@@ -1281,7 +1281,7 @@ codeunit 92003 "FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesHeader2: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        SubstituteOrderMgt: Codeunit "Substitute Order Mgt.";
+        SubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
@@ -1302,8 +1302,8 @@ codeunit 92003 "FN Sales Documents"
 
         // [WHEN] Delete substitute order.
         SalesHeader2.Reset();
-        SalesHeader2.SetRange("Substitute Order", TRUE);
-        SalesHeader2.SetRange("From Return Order No.", SalesHeader."No.");
+        SalesHeader2.SetRange("BET FN Substitute Order", TRUE);
+        SalesHeader2.SetRange("BET FN From Return Order No", SalesHeader."No.");
         SalesHeader2.FindFirst();
         SalesHeader2.DELETE(TRUE);
 
@@ -1313,8 +1313,8 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.FindSet();
         REPEAT
-            SalesLine.TESTFIELD("Substitute Order No.", '');
-            SalesLine.TESTFIELD("Substitute Order Line No.", 0);
+            SalesLine.TESTFIELD("BET FN Substitute Order No", '');
+            SalesLine.TESTFIELD("BET FN Substitute Order Ln No", 0);
         UNTIL SalesLine.Next() = 0;
     end;
 
@@ -1325,7 +1325,7 @@ codeunit 92003 "FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesHeader2: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        SubstituteOrderMgt: Codeunit "Substitute Order Mgt.";
+        SubstituteOrderMgt: Codeunit "BET FN Substitute Order Mgt";
     begin
         // beterna SKe 23.05.2019
         // [FEATURE] [Substitute]
@@ -1349,8 +1349,8 @@ codeunit 92003 "FN Sales Documents"
 
         // [THEN] Linked fields on substitute order sales line must be cleared.
         SalesHeader2.Reset();
-        SalesHeader2.SetRange("Substitute Order", TRUE);
-        SalesHeader2.SetRange("From Return Order No.", SalesHeader."No.");
+        SalesHeader2.SetRange("BET FN Substitute Order", TRUE);
+        SalesHeader2.SetRange("BET FN From Return Order No", SalesHeader."No.");
         SalesHeader2.FindFirst();
 
         SalesLine.Reset();
@@ -1358,8 +1358,8 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
         SalesLine.FindSet();
         REPEAT
-            SalesLine.TESTFIELD("From Return Order No.", '');
-            SalesLine.TESTFIELD("From Return Order Line No.", 0);
+            SalesLine.TESTFIELD("BET FN From Return Order No", '');
+            SalesLine.TESTFIELD("BET FN From Return Order Ln No", 0);
         UNTIL SalesLine.Next() = 0;
     end;
 
@@ -1376,7 +1376,7 @@ codeunit 92003 "FN Sales Documents"
     begin
         // beterna SKe 09.09.2019
         // [FEATURE] [Sales] [Invoice]
-        // [SCENARIO] Create sales invoice for sales shipment and check "Quantity in Invoice".
+        // [SCENARIO] Create sales invoice for sales shipment and check "BET FN Quantity In Invoice".
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
@@ -1405,8 +1405,8 @@ codeunit 92003 "FN Sales Documents"
             SalesShpmtLine.SetRange("Order No.", SalesLine."Document No.");
             SalesShpmtLine.SetRange("Order Line No.", SalesLine."Line No.");
             SalesShpmtLine.FindFirst();
-            SalesShpmtLine.TESTFIELD("Complete in Invoice", TRUE);
-            SalesShpmtLine.TESTFIELD("Quantity in Invoice", SalesLine.Quantity);
+            SalesShpmtLine.TESTFIELD("BET FN Complete In Invoice", TRUE);
+            SalesShpmtLine.TESTFIELD("BET FN Quantity In Invoice", SalesLine.Quantity);
         UNTIL SalesLine.Next() = 0;
     end;
 
@@ -1423,7 +1423,7 @@ codeunit 92003 "FN Sales Documents"
     begin
         // beterna SKe 09.09.2019
         // [FEATURE] [Sales] [Invoice]
-        // [SCENARIO] Create sales invoice for sales shipment. Delete sales line and check "Quantity in Invoice" on sales shipment line.
+        // [SCENARIO] Create sales invoice for sales shipment. Delete sales line and check "BET FN Quantity In Invoice" on sales shipment line.
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
@@ -1460,8 +1460,8 @@ codeunit 92003 "FN Sales Documents"
         SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
         SalesShpmtLine.SetRange("Order Line No.", 10000);
         SalesShpmtLine.FindFirst();
-        SalesShpmtLine.TESTFIELD("Complete in Invoice", FALSE);
-        SalesShpmtLine.TESTFIELD("Quantity in Invoice", 0);
+        SalesShpmtLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
+        SalesShpmtLine.TESTFIELD("BET FN Quantity In Invoice", 0);
     end;
 
     [Test]
@@ -1477,7 +1477,7 @@ codeunit 92003 "FN Sales Documents"
     begin
         // beterna SKe 11.09.2019
         // [FEATURE] [Sales] [Invoice]
-        // [SCENARIO] Create sales invoice for sales shipment. Update qty in sales line and check "Quantity in Invoice" on sales shipment line.
+        // [SCENARIO] Create sales invoice for sales shipment. Update qty in sales line and check "BET FN Quantity In Invoice" on sales shipment line.
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
@@ -1515,8 +1515,8 @@ codeunit 92003 "FN Sales Documents"
         SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
         SalesShpmtLine.SetRange("Order Line No.", 10000);
         SalesShpmtLine.FindFirst();
-        SalesShpmtLine.TESTFIELD("Complete in Invoice", FALSE);
-        SalesShpmtLine.TESTFIELD("Quantity in Invoice", SalesLine.Quantity);
+        SalesShpmtLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
+        SalesShpmtLine.TESTFIELD("BET FN Quantity In Invoice", SalesLine.Quantity);
     end;
 
     [Test]
@@ -1529,7 +1529,7 @@ codeunit 92003 "FN Sales Documents"
     begin
         // beterna SKe 09.09.2019
         // [FEATURE] [Return] [Credit Memo]
-        // [SCENARIO] Create sales credit memo for return receipt and check "Quantity in Cr. Memo".
+        // [SCENARIO] Create sales credit memo for return receipt and check "BET FN Quantity In Cr Memo".
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
@@ -1558,8 +1558,8 @@ codeunit 92003 "FN Sales Documents"
             ReturnReceiptLine.SetRange("Return Order No.", SalesLine."Document No.");
             ReturnReceiptLine.SetRange("Return Order Line No.", SalesLine."Line No.");
             ReturnReceiptLine.FindFirst();
-            ReturnReceiptLine.TESTFIELD("Complete in Cr. Memo", TRUE);
-            ReturnReceiptLine.TESTFIELD("Quantity in Cr. Memo", SalesLine.Quantity);
+            ReturnReceiptLine.TESTFIELD("BET FN Complete In Cr Memo", TRUE);
+            ReturnReceiptLine.TESTFIELD("BET FN Quantity In Cr Memo", SalesLine.Quantity);
         UNTIL SalesLine.Next() = 0;
     end;
 
@@ -1573,7 +1573,7 @@ codeunit 92003 "FN Sales Documents"
     begin
         // beterna SKe 10.09.2019
         // [FEATURE] [Return] [Credit Memo]
-        // [SCENARIO] Create sales credit memo for return receipt. Delete sales line and check "Quantity in Cr. Memo" on return receipt line.
+        // [SCENARIO] Create sales credit memo for return receipt. Delete sales line and check "BET FN Quantity In Cr Memo" on return receipt line.
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
@@ -1609,8 +1609,8 @@ codeunit 92003 "FN Sales Documents"
         ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
         ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
         ReturnReceiptLine.FindFirst();
-        ReturnReceiptLine.TESTFIELD("Complete in Cr. Memo", FALSE);
-        ReturnReceiptLine.TESTFIELD("Quantity in Cr. Memo", 0);
+        ReturnReceiptLine.TESTFIELD("BET FN Complete In Cr Memo", FALSE);
+        ReturnReceiptLine.TESTFIELD("BET FN Quantity In Cr Memo", 0);
     end;
 
     [Test]
@@ -1623,7 +1623,7 @@ codeunit 92003 "FN Sales Documents"
     begin
         // beterna SKe 10.09.2019
         // [FEATURE] [Return] [Credit Memo]
-        // [SCENARIO] Create sales credit memo for return receipt. Delete sales line and check "Quantity in Cr. Memo" on return receipt line.
+        // [SCENARIO] Create sales credit memo for return receipt. Delete sales line and check "BET FN Quantity In Cr Memo" on return receipt line.
 
         // [GIVEN] Setup FN demonstration data.
         Initialize();
@@ -1660,8 +1660,8 @@ codeunit 92003 "FN Sales Documents"
         ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
         ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
         ReturnReceiptLine.FindFirst();
-        ReturnReceiptLine.TESTFIELD("Complete in Cr. Memo", FALSE);
-        ReturnReceiptLine.TESTFIELD("Quantity in Cr. Memo", SalesLine.Quantity);
+        ReturnReceiptLine.TESTFIELD("BET FN Complete In Cr Memo", FALSE);
+        ReturnReceiptLine.TESTFIELD("BET FN Quantity In Cr Memo", SalesLine.Quantity);
     end;
 
     [Test]
@@ -1679,7 +1679,7 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Create location with customer price group 'RETAIL'.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        Location.Validate("Location Price Group", 'RETAIL');
+        Location.Validate("BET FN Location Price Group", 'RETAIL');
         Location.Modify();
 
         // [GIVEN] Create Sales Order.
@@ -1692,8 +1692,8 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange(Type, SalesLine.Type::Item);
         SalesLine.FindFirst();
 
-        // [THEN] "Gross Sales Price (LCY)" must be calculated.
-        SalesLine.TESTFIELD("Gross Sales Price (LCY)");
+        // [THEN] "BET FN Gross Sales Price LCY" must be calculated.
+        SalesLine.TESTFIELD("BET FN Gross Sales Price LCY");
     end;
 
     [Test]
@@ -1728,8 +1728,8 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindFirst();
 
-        SalesLine.TESTFIELD("Amount (LCY)", SalesLine.Amount);
-        SalesLine.TESTFIELD("Inv. Discount Amount (LCY)", SalesLine."Inv. Discount Amount");
+        SalesLine.TESTFIELD("BET FN Amount LCY", SalesLine.Amount);
+        SalesLine.TESTFIELD("BET FN Invoice Disc Amt LCY", SalesLine."Inv. Discount Amount");
     end;
 
     [Test]
@@ -1766,8 +1766,8 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.Validate(Quantity, 0);
         SalesLine.MODIFY(TRUE);
 
-        SalesLine.TESTFIELD("Amount (LCY)", 0);
-        SalesLine.TESTFIELD("Inv. Discount Amount (LCY)", 0);
+        SalesLine.TESTFIELD("BET FN Amount LCY", 0);
+        SalesLine.TESTFIELD("BET FN Invoice Disc Amt LCY", 0);
     end;
 
     [Test]
@@ -1794,10 +1794,10 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindSet();
         REPEAT
-            AmountLCYBuffer := SalesLine."Amount (LCY)";
-            SalesLine.Validate(Canceled, TRUE);
+            AmountLCYBuffer := SalesLine."BET FN Amount LCY";
+            SalesLine.Validate("BET FN Canceled", TRUE);
             // [THEN] canceled amount equals former line amount.
-            SalesLine.TESTFIELD("Canceled Amount (LCY)", AmountLCYBuffer);
+            SalesLine.TESTFIELD("BET FN Canceled Amount LCY", AmountLCYBuffer);
             SalesLine.Modify();
         UNTIL SalesLine.Next() = 0;
     end;
@@ -1834,7 +1834,7 @@ codeunit 92003 "FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
+        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
     begin
         // beterna SKe 12.09.2019
         // [FEATURE] [Sales] [AdvText]
@@ -1867,7 +1867,7 @@ codeunit 92003 "FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         Location: Record Location;
-        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
+        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
     begin
         // beterna SKe 12.09.2019
         // [FEATURE] [Sales] [AdvText]
@@ -1912,7 +1912,7 @@ codeunit 92003 "FN Sales Documents"
         SalesLine: Record "Sales Line";
         Location: Record Location;
         Item: Record Item;
-        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
+        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
         ItemVariant: Record "Item Variant";
     begin
         // beterna SKe 12.09.2019
@@ -1965,9 +1965,9 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindLast();
         ItemVariant.Get(SalesLine."No.", SalesLine."Variant Code");
-        ItemVariant."Net Weight" := 1;
-        ItemVariant."Tara Weight" := 1;
-        ItemVariant."Gross Weight" := 1;
+        ItemVariant."BET FN Net Weight" := 1;
+        ItemVariant."BET FN Tara Weight" := 1;
+        ItemVariant."BET FN Gross Weight" := 1;
         ItemVariant.Modify();
 
         // [WHEN] Validate variant code.
@@ -1976,8 +1976,8 @@ codeunit 92003 "FN Sales Documents"
 
         // [THEN] Weights mus be calculated on sales line.
         WITH SalesLine DO BEGIN
-            TESTFIELD("Gross Weight", ItemVariant."Gross Weight" * "Qty. per Unit of Measure");
-            TESTFIELD("Net Weight", ItemVariant."Net Weight" * "Qty. per Unit of Measure");
+            TESTFIELD("Gross Weight", ItemVariant."BET FN Gross Weight" * "Qty. per Unit of Measure");
+            TESTFIELD("Net Weight", ItemVariant."BET FN Net Weight" * "Qty. per Unit of Measure");
         END;
     end;
 
@@ -2003,11 +2003,11 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindSet();
         REPEAT
-            Assert.AreNearlyEqual(SalesLine."Net Outstanding Amount",
-              (SalesLine.Amount * SalesLine."Outstanding Quantity" / SalesLine.Quantity), 0.1, SalesLine.FIELDCAPTION("Net Outstanding Amount"));
+            Assert.AreNearlyEqual(SalesLine."BET FN Net Outstanding Amount",
+              (SalesLine.Amount * SalesLine."Outstanding Quantity" / SalesLine.Quantity), 0.1, SalesLine.FIELDCAPTION("BET FN Net Outstanding Amount"));
 
-            Assert.AreNearlyEqual(SalesLine."Net Outstanding Amount (LCY)",
-              (SalesLine.Amount * SalesLine."Outstanding Quantity" / SalesLine.Quantity), 0.1, SalesLine.FIELDCAPTION("Net Outstanding Amount (LCY)"));
+            Assert.AreNearlyEqual(SalesLine."BET FN Net Outstanding Amt LCY",
+              (SalesLine.Amount * SalesLine."Outstanding Quantity" / SalesLine.Quantity), 0.1, SalesLine.FIELDCAPTION("BET FN Net Outstanding Amt LCY"));
         UNTIL SalesLine.Next() = 0;
 
         // [WHEN] Set quantity to zero.
@@ -2026,8 +2026,8 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         SalesLine.FindSet();
         REPEAT
-            SalesLine.TESTFIELD("Net Outstanding Amount", 0);
-            SalesLine.TESTFIELD("Net Outstanding Amount (LCY)", 0);
+            SalesLine.TESTFIELD("BET FN Net Outstanding Amount", 0);
+            SalesLine.TESTFIELD("BET FN Net Outstanding Amt LCY", 0);
         UNTIL SalesLine.Next() = 0;
     end;
 
@@ -2086,11 +2086,11 @@ codeunit 92003 "FN Sales Documents"
         SalesLine.SetRange("Document No.", SalesRetOrdHeader."No.");
         SalesLine.FindSet();
         REPEAT
-            SalesLine.TESTFIELD("Price from Sls. Inv. No.");
-            SalesLine.TESTFIELD("Price from Sls. Inv. Line No.");
+            SalesLine.TESTFIELD("BET FN Price From Sales Inv No");
+            SalesLine.TESTFIELD("BET FN Pr Frm Sales Inv Ln No");
             SalesInvoiceLine.Reset();
-            SalesInvoiceLine.SetRange("Document No.", SalesLine."Price from Sls. Inv. No.");
-            SalesInvoiceLine.SetRange("Line No.", SalesLine."Price from Sls. Inv. Line No.");
+            SalesInvoiceLine.SetRange("Document No.", SalesLine."BET FN Price From Sales Inv No");
+            SalesInvoiceLine.SetRange("Line No.", SalesLine."BET FN Pr Frm Sales Inv Ln No");
             SalesInvoiceLine.FindFirst();
             SalesLine.TESTFIELD("Unit Price", SalesInvoiceLine."Unit Price"); // should be regular price + 10.00
         UNTIL SalesLine.Next() = 0;
@@ -2115,7 +2115,7 @@ codeunit 92003 "FN Sales Documents"
 
         // [GIVEN] Add 10% whole discount.
         Discount := 10.0;
-        SalesHeader.Validate("Whole Discount %", Discount);
+        SalesHeader.Validate("BET FN Whole Discount Pctg", Discount);
         SalesHeader.MODIFY(TRUE);
 
         // [GIVEN] Sales lines have 10% line discount.
@@ -2306,10 +2306,10 @@ codeunit 92003 "FN Sales Documents"
             PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
             PostedWhseShipmentLine.SetRange("Source Line No.", SalesLine."Line No.");
             PostedWhseShipmentLine.FindFirst();
-            PostedWhseShipmentLine.TestField("Unit Price");
-            PostedWhseShipmentLine.TestField("Line Discount %");
-            PostedWhseShipmentLine.TestField(Amount);
-            PostedWhseShipmentLine.TestField("Amount (LCY)");
+            PostedWhseShipmentLine.TestField("BET FN Unit Price");
+            PostedWhseShipmentLine.TestField("BET FN Line Discount Pctg");
+            PostedWhseShipmentLine.TestField("BET FN Amount");
+            PostedWhseShipmentLine.TestField("BET FN Amount LCY");
         until SalesLine.Next() = 0;
     end;
 
@@ -2338,8 +2338,8 @@ codeunit 92003 "FN Sales Documents"
         // [WHEN] Post warehouse shipment
         // save warehouse shipment header before posting to compare values
         WarehouseShipmentHeader.Reset();
-        WarehouseShipmentHeader.SetRange("Source Document", WarehouseShipmentHeader."Source Document"::"Sales Order");
-        WarehouseShipmentHeader.SetRange("Source No.", SalesHeader."No.");
+        WarehouseShipmentHeader.SetRange("BET FN Source Document", WarehouseShipmentHeader."BET FN Source Document"::"Sales Order");
+        WarehouseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
         WarehouseShipmentHeader.FindLast();
 
         FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
@@ -2347,43 +2347,43 @@ codeunit 92003 "FN Sales Documents"
 
         // [THEN] FN fields on posted warehouse shipment header must be filled
         PostedWhseShipmentHeader.Reset();
-        PostedWhseShipmentHeader.SetRange("Source Document", PostedWhseShipmentHeader."Source Document"::"Sales Order");
-        PostedWhseShipmentHeader.SetRange("Source No.", SalesHeader."No.");
+        PostedWhseShipmentHeader.SetRange("BET FN Source Document", PostedWhseShipmentHeader."BET FN Source Document"::"Sales Order");
+        PostedWhseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
         PostedWhseShipmentHeader.FindLast();
 
-        PostedWhseShipmentHeader.TestField("Allocation Document No.", WarehouseShipmentHeader."Allocation Document No.");
-        PostedWhseShipmentHeader.TestField("Source Type", WarehouseShipmentHeader."Source Type");
-        PostedWhseShipmentHeader.TestField("Source Subtype", WarehouseShipmentHeader."Source Subtype");
-        PostedWhseShipmentHeader.TestField("Source No.", WarehouseShipmentHeader."Source No.");
-        PostedWhseShipmentHeader.TestField("Source Document", WarehouseShipmentHeader."Source Document");
-        PostedWhseShipmentHeader.TestField("Destination Type", WarehouseShipmentHeader."Destination Type");
-        PostedWhseShipmentHeader.TestField("Destination No.", WarehouseShipmentHeader."Destination No.");
-        PostedWhseShipmentHeader.TestField("Payment Terms Code", WarehouseShipmentHeader."Payment Terms Code");
-        PostedWhseShipmentHeader.TestField("Payment Method Code", WarehouseShipmentHeader."Payment Method Code");
-        PostedWhseShipmentHeader.TestField("Currency Code", WarehouseShipmentHeader."Currency Code");
-        PostedWhseShipmentHeader.TestField("Pickinglist Printed", WarehouseShipmentHeader."Pickinglist Printed");
-        PostedWhseShipmentHeader.TestField("First Printdate Pickinglist", WarehouseShipmentHeader."First Printdate Pickinglist");
-        PostedWhseShipmentHeader.TestField("No. Printed", WarehouseShipmentHeader."No. Printed");
-        PostedWhseShipmentHeader.TestField("Ship-to Code", WarehouseShipmentHeader."Ship-to Code");
+        PostedWhseShipmentHeader.TestField("BET FN Allocation Document No", WarehouseShipmentHeader."BET FN Allocation Document No");
+        PostedWhseShipmentHeader.TestField("BET FN Source Type", WarehouseShipmentHeader."BET FN Source Type");
+        PostedWhseShipmentHeader.TestField("BET FN Source Subtype", WarehouseShipmentHeader."BET FN Source Subtype");
+        PostedWhseShipmentHeader.TestField("BET FN Source No", WarehouseShipmentHeader."BET FN Source No");
+        PostedWhseShipmentHeader.TestField("BET FN Source Document", WarehouseShipmentHeader."BET FN Source Document");
+        PostedWhseShipmentHeader.TestField("BET FN Destination Type", WarehouseShipmentHeader."BET FN Destination Type");
+        PostedWhseShipmentHeader.TestField("BET FN Destination No", WarehouseShipmentHeader."BET FN Destination No");
+        PostedWhseShipmentHeader.TestField("BET FN Payment Terms Code", WarehouseShipmentHeader."BET FN Payment Terms Code");
+        PostedWhseShipmentHeader.TestField("BET FN Payment Method Code", WarehouseShipmentHeader."BET FN Payment Method Code");
+        PostedWhseShipmentHeader.TestField("BET FN Currency Code", WarehouseShipmentHeader."BET FN Currency Code");
+        PostedWhseShipmentHeader.TestField("BET FN Picking List Printed", WarehouseShipmentHeader."BET FN Picking List Printed");
+        PostedWhseShipmentHeader.TestField("BET FN First Print D Pickg Lt", WarehouseShipmentHeader."BET FN First Print D Pickg Lt");
+        PostedWhseShipmentHeader.TestField("BET FN No Printed", WarehouseShipmentHeader."BET FN No Printed");
+        PostedWhseShipmentHeader.TestField("BET FN Ship To Code", WarehouseShipmentHeader."BET FN Ship To Code");
 
-        PostedWhseShipmentHeader.TestField("Ship-to Name", WarehouseShipmentHeader."Ship-to Name");
-        PostedWhseShipmentHeader.TestField("Ship-to Name 2", WarehouseShipmentHeader."Ship-to Name 2");
-        PostedWhseShipmentHeader.TestField("Ship-to Address", WarehouseShipmentHeader."Ship-to Address");
-        PostedWhseShipmentHeader.TestField("Ship-to Address 2", WarehouseShipmentHeader."Ship-to Address 2");
-        PostedWhseShipmentHeader.TestField("Ship-to City", WarehouseShipmentHeader."Ship-to City");
-        PostedWhseShipmentHeader.TestField("Ship-to Contact", WarehouseShipmentHeader."Ship-to Contact");
-        PostedWhseShipmentHeader.TestField("Ship-to Post Code", WarehouseShipmentHeader."Ship-to Post Code");
-        PostedWhseShipmentHeader.TestField("Ship-to County", WarehouseShipmentHeader."Ship-to County");
-        PostedWhseShipmentHeader.TestField("Ship-to Country/Region Code", WarehouseShipmentHeader."Ship-to Country/Region Code");
+        PostedWhseShipmentHeader.TestField("BET FN Ship To Name", WarehouseShipmentHeader."BET FN Ship To Name");
+        PostedWhseShipmentHeader.TestField("BET FN Ship To Name 2", WarehouseShipmentHeader."BET FN Ship To Name 2");
+        PostedWhseShipmentHeader.TestField("BET FN Ship To Address", WarehouseShipmentHeader."BET FN Ship To Address");
+        PostedWhseShipmentHeader.TestField("BET FN Ship To Address 2", WarehouseShipmentHeader."BET FN Ship To Address 2");
+        PostedWhseShipmentHeader.TestField("BET FN Ship To City", WarehouseShipmentHeader."BET FN Ship To City");
+        PostedWhseShipmentHeader.TestField("BET FN Ship To Contact", WarehouseShipmentHeader."BET FN Ship To Contact");
+        PostedWhseShipmentHeader.TestField("BET FN Ship To Posting Code", WarehouseShipmentHeader."BET FN Ship To Posting Code");
+        PostedWhseShipmentHeader.TestField("BET FN Ship To County", WarehouseShipmentHeader."BET FN Ship To County");
+        PostedWhseShipmentHeader.TestField("BET FN Ship To Cntry Rgn Code", WarehouseShipmentHeader."BET FN Ship To Cntry Rgn Code");
 
-        PostedWhseShipmentHeader.TestField("Prepayment Necessary", WarehouseShipmentHeader."Prepayment Necessary");
-        PostedWhseShipmentHeader.TestField("Prepayment Invoice Posted", WarehouseShipmentHeader."Prepayment Invoice Posted");
-        PostedWhseShipmentHeader.TestField("Prepayment Cr. Memo Posted", WarehouseShipmentHeader."Prepayment Cr. Memo Posted");
-        PostedWhseShipmentHeader.TestField("Advance Prepayments", WarehouseShipmentHeader."Advance Prepayments");
-        PostedWhseShipmentHeader.TestField("Advance Prepayments from", WarehouseShipmentHeader."Advance Prepayments from");
-        PostedWhseShipmentHeader.TestField("Advance Prepayments at", WarehouseShipmentHeader."Advance Prepayments at");
+        PostedWhseShipmentHeader.TestField("BET FN Prepayment Necessary", WarehouseShipmentHeader."BET FN Prepayment Necessary");
+        PostedWhseShipmentHeader.TestField("BET FN Prepayment Invoice Pstd", WarehouseShipmentHeader."BET FN Prepayment Invoice Pstd");
+        PostedWhseShipmentHeader.TestField("BET FN Prepayment Cr Memo Pstd", WarehouseShipmentHeader."BET FN Prepayment Cr Memo Pstd");
+        PostedWhseShipmentHeader.TestField("BET FN Advance Prepayments", WarehouseShipmentHeader."BET FN Advance Prepayments");
+        PostedWhseShipmentHeader.TestField("BET FN Advance Prepayments Frm", WarehouseShipmentHeader."BET FN Advance Prepayments Frm");
+        PostedWhseShipmentHeader.TestField("BET FN Advance Prepayments At", WarehouseShipmentHeader."BET FN Advance Prepayments At");
 
-        PostedWhseShipmentHeader.TestField("Last Tracking ID", WarehouseShipmentHeader."Last Tracking ID");
+        PostedWhseShipmentHeader.TestField("BET FN Last Tracking ID", WarehouseShipmentHeader."BET FN Last Tracking ID");
 
         // PostedWhseShipmentHeader.TestField("Picking Type", WarehouseShipmentHeader."Picking Type");
     end;
@@ -2431,13 +2431,13 @@ codeunit 92003 "FN Sales Documents"
             WarehouseEntry.SetRange("Whse. Document No.", PostedWhseShipmentLine."No.");
             WarehouseEntry.SetRange("Whse. Document Line No.", PostedWhseShipmentLine."Line No.");
             WarehouseEntry.FindFirst();
-            WarehouseEntry.TestField("Size Run", PostedWhseShipmentLine."Size Run");
-            WarehouseEntry.TestField(Size, PostedWhseShipmentLine.Size);
-            WarehouseEntry.TestField(Colour, PostedWhseShipmentLine.Colour);
-            WarehouseEntry.TestField("Item Category Code", PostedWhseShipmentLine."Item Category Code");
+            WarehouseEntry.TestField("BET FN Size Run", PostedWhseShipmentLine."BET FN Size Run");
+            WarehouseEntry.TestField("BET FN Size", PostedWhseShipmentLine."BET FN Size");
+            WarehouseEntry.TestField("BET FN Colour", PostedWhseShipmentLine."BET FN Colour");
+            WarehouseEntry.TestField("BET FN Item Category Code", PostedWhseShipmentLine."BET FN Item Category Code");
             Item.Get(PostedWhseShipmentLine."Item No.");
-            WarehouseEntry.TestField("Vendor Item No.", Item."Vendor Item No.");
-            WarehouseEntry.TestField("Item No. 2", Item."No. 2");
+            WarehouseEntry.TestField("BET FN Vendor Item No", Item."Vendor Item No.");
+            WarehouseEntry.TestField("BET FN Item No 2", Item."No. 2");
         until SalesLine.Next() = 0;
     end;
 
@@ -2484,13 +2484,13 @@ codeunit 92003 "FN Sales Documents"
             WarehouseEntry.SetRange("Whse. Document No.", PostedWhseShipmentLine."No.");
             WarehouseEntry.SetRange("Whse. Document Line No.", PostedWhseShipmentLine."Line No.");
             WarehouseEntry.FindFirst();
-            WarehouseEntry.TestField("Size Run", PostedWhseShipmentLine."Size Run");
-            WarehouseEntry.TestField(Size, PostedWhseShipmentLine.Size);
-            WarehouseEntry.TestField(Colour, PostedWhseShipmentLine.Colour);
-            WarehouseEntry.TestField("Item Category Code", PostedWhseShipmentLine."Item Category Code");
+            WarehouseEntry.TestField("BET FN Size Run", PostedWhseShipmentLine."BET FN Size Run");
+            WarehouseEntry.TestField("BET FN Size", PostedWhseShipmentLine."BET FN Size");
+            WarehouseEntry.TestField("BET FN Colour", PostedWhseShipmentLine."BET FN Colour");
+            WarehouseEntry.TestField("BET FN Item Category Code", PostedWhseShipmentLine."BET FN Item Category Code");
             Item.Get(PostedWhseShipmentLine."Item No.");
-            WarehouseEntry.TestField("Vendor Item No.", Item."Vendor Item No.");
-            WarehouseEntry.TestField("Item No. 2", Item."No. 2");
+            WarehouseEntry.TestField("BET FN Vendor Item No", Item."Vendor Item No.");
+            WarehouseEntry.TestField("BET FN Item No 2", Item."No. 2");
         until SalesLine.Next() = 0;
 
     end;
@@ -2533,17 +2533,17 @@ codeunit 92003 "FN Sales Documents"
         SalesShipmentHeader.SetRange("Order No.", SalesHeader."No.");
         SalesShipmentHeader.FindLast();
 
-        SalesShipmentHeader.TestField("Invoice Discount Calculation", SalesHeader."Invoice Discount Calculation");
-        SalesShipmentHeader.TestField("Invoice Discount Value", SalesHeader."Invoice Discount Value");
-        SalesShipmentHeader.TestField("Shipped Not Invoiced", true);
+        SalesShipmentHeader.TestField("BET FN Invoice Discount Calcu", SalesHeader."Invoice Discount Calculation");
+        SalesShipmentHeader.TestField("BET FN Invoice Discount Value", SalesHeader."Invoice Discount Value");
+        SalesShipmentHeader.TestField("BET FN Shipped Not Invoiced", true);
 
         SalesShipmentLine.Reset();
         SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
         SalesShipmentLine.FindSet();
         repeat
             SalesShipmentLine.TestField("Item Charge Base Amount");
-            SalesShipmentLine.TestField("Currency Code Normal");
-            SalesShipmentLine.TestField("Amount (LCY)");
+            SalesShipmentLine.TestField("BET FN Currency Code Normal");
+            SalesShipmentLine.TestField("BET FN Amount LCY");
         until SalesShipmentLine.Next() = 0;
     end;
 
@@ -2633,7 +2633,7 @@ codeunit 92003 "FN Sales Documents"
         ShippingAgent: Record "Shipping Agent";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "Whse.-Post Shipment FN";
+        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt FN";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         // FN Pflichtfelder (Shipping Agent) füllen und Freigeben vor Buchung
@@ -2660,7 +2660,7 @@ codeunit 92003 "FN Sales Documents"
     /// </summary>
     procedure EnableFNWhseEntryPosting()
     var
-        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
         BEWarehouseSetup.Get();
         BEWarehouseSetup."Fashion Whse. Entry Posting" := true;
@@ -2672,7 +2672,7 @@ codeunit 92003 "FN Sales Documents"
     /// </summary>
     procedure DisableFNWhseEntryPosting()
     var
-        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
         BEWarehouseSetup.Get();
         BEWarehouseSetup."Fashion Whse. Entry Posting" := false;

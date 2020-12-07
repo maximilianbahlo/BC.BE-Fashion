@@ -1,0 +1,57 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407865 "BET FN Pstd Whse Shpt Subp Ext" extends "Posted Whse. Shipment Subform"
+{
+    layout
+    {
+        addafter("Shelf No.")
+        {
+            field(Colour; "BET FN Colour")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour.';
+            }
+            field("Colour Description"; "BET FN Colour Description")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour Description.';
+            }
+            field("Size Run"; "BET FN Size Run")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size Run.';
+            }
+            field(Size; "BET FN Size")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size.';
+            }
+        }
+
+        addafter("Unit of Measure Code")
+        {
+            field("Unit Price"; "BET FN Unit Price")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Unit Price.';
+            }
+            field("Line Discount %"; "BET FN Line Discount Pctg")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Line Discount %.';
+            }
+            field(Amount; "BET FN Amount")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Amount.';
+            }
+            field("Amount (LCY)"; "BET FN Amount LCY")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Amount (LCY).';
+            }
+        }
+    }
+}

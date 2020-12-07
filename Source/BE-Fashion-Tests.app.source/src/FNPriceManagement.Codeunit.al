@@ -20,8 +20,8 @@ codeunit 92022 "FN Price Management"
     [Test]
     procedure CreatePriceManagementForOneItem()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         SalesPrice: Record "Sales Price";
@@ -54,8 +54,8 @@ codeunit 92022 "FN Price Management"
     [Test]
     procedure CreatePriceManagementForOneItemWithVariants()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         ItemVariant2: Record "Item Variant";
@@ -90,9 +90,9 @@ codeunit 92022 "FN Price Management"
     [Test]
     procedure CreatePriceManagementAndCheckDetailLines()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
-        PriceManagementDetailLine: Record "Price Management Detail Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
+        PriceManagementDetailLine: Record "BET FN Price Mgt Detail Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         ItemVariant2: Record "Item Variant";
@@ -126,14 +126,14 @@ codeunit 92022 "FN Price Management"
             PriceManagementDetailLine.SetRange("Variant Code", ItemVariant.Code);
             PriceManagementDetailLine.FindFirst();
             PriceManagementDetailLine.TestField("Curr. Gross Sales Price (LCY)", SalesPrice."Unit Price");
-            PriceManagementDetailLine.TestField("Colour Code", ItemVariant.Colour);
+            PriceManagementDetailLine.TestField("Colour Code", ItemVariant."BET FN Colour");
             PriceManagementDetailLine.TestField("Customer Price Group", PriceManagement."Customer Price Group");
             // PriceManagementDetailLine.TestField("EAN-Code"); Feld ist nie gefüllt
             PriceManagementDetailLine.TestField("Item Category Code", Item."Item Category Code");
             PriceManagementDetailLine.TestField("Item No.", Item."No.");
-            PriceManagementDetailLine.TestField(Season, Item.Season);
-            PriceManagementDetailLine.TestField("Size Code", ItemVariant.Size);
-            PriceManagementDetailLine.TestField("Size Run", ItemVariant."Size Run");
+            PriceManagementDetailLine.TestField(Season, Item."BET FN Season");
+            PriceManagementDetailLine.TestField("Size Code", ItemVariant."BET FN Size");
+            PriceManagementDetailLine.TestField("Size Run", ItemVariant."BET FN Size Run");
             PriceManagementDetailLine.TestField("Vendor Item No.", Item."Vendor Item No.");
             PriceManagementDetailLine.TestField("Vendor No.", Item."Vendor No.");
         until ItemVariant.Next() = 0;
@@ -142,12 +142,12 @@ codeunit 92022 "FN Price Management"
     [Test]
     procedure CreatePriceManagementWithVariantPrices()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         SalesPrice: Record "Sales Price";
-        PriceManagementDetailLine: Record "Price Management Detail Line";
+        PriceManagementDetailLine: Record "BET FN Price Mgt Detail Line";
     begin
         // beterna SKe 13.03.2020
         // [FEATURE] [Inventory] [WHS]
@@ -194,12 +194,12 @@ codeunit 92022 "FN Price Management"
     [Test]
     procedure ReduceByPercentageWithoutRoundedPricesTable()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         SalesPrice: Record "Sales Price";
-        PriceManagementDetailLine: Record "Price Management Detail Line";
+        PriceManagementDetailLine: Record "BET FN Price Mgt Detail Line";
     begin
         // beterna SKe 13.03.2020
         // [FEATURE] [Inventory] [WHS]
@@ -238,12 +238,12 @@ codeunit 92022 "FN Price Management"
     [Test]
     procedure ReduceByPercentageWithRoundedPricesTable()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         SalesPrice: Record "Sales Price";
-        PriceManagementDetailLine: Record "Price Management Detail Line";
+        PriceManagementDetailLine: Record "BET FN Price Mgt Detail Line";
         ReducedSalesPrice: Decimal;
     begin
         // beterna SKe 13.03.2020
@@ -285,12 +285,12 @@ codeunit 92022 "FN Price Management"
     [HandlerFunctions('ConfirmHandlerFinish')]
     procedure CreatePriceManagementForOneItemAndRelease()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         SalesPrice: Record "Sales Price";
-        PriceManagementDetailLine: Record "Price Management Detail Line";
+        PriceManagementDetailLine: Record "BET FN Price Mgt Detail Line";
     begin
         // beterna SKe 13.03.2020
         // [FEATURE] [Inventory] [WHS]
@@ -346,11 +346,11 @@ codeunit 92022 "FN Price Management"
     [HandlerFunctions('ConfirmHandlerFinish,MsgHandler')]
     procedure CheckPostedPriceManagement()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
-        PostedPriceManagement: Record "Posted Price Management";
-        PostedPriceManagementLine: Record "Posted Price Management Line";
-        PstdPriceMgtDetailLine: Record "Pstd. Price Mgt. Detail Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
+        PostedPriceManagement: Record "BET FN Posted Price Mgt";
+        PostedPriceManagementLine: Record "BET FN Posted Price Mgt Ln";
+        PstdPriceMgtDetailLine: Record "BET FN Posted Price Mgt Dtl Ln";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
     begin
@@ -403,9 +403,9 @@ codeunit 92022 "FN Price Management"
     [Test]
     procedure UpdateReductionDate()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
-        PriceManagementDetailLine: Record "Price Management Detail Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
+        PriceManagementDetailLine: Record "BET FN Price Mgt Detail Line";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
     begin
@@ -462,13 +462,13 @@ codeunit 92022 "FN Price Management"
     [HandlerFunctions('ConfirmHandlerFinish,MsgHandler')]
     procedure PostPriceManagementAndCheckPriceMgtEntries()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
-        PostedPriceManagement: Record "Posted Price Management";
-        PstdPriceMgtDetailLine: Record "Pstd. Price Mgt. Detail Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
+        PostedPriceManagement: Record "BET FN Posted Price Mgt";
+        PstdPriceMgtDetailLine: Record "BET FN Posted Price Mgt Dtl Ln";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
-        PriceManagementEntry: Record "Price Management Entry";
+        PriceManagementEntry: Record "BET FN Price Mgt Entry";
         ItemLedgerEntry: Record "Item Ledger Entry";
     begin
         // beterna SKe 17.03.2020
@@ -524,7 +524,7 @@ codeunit 92022 "FN Price Management"
                 PriceManagementEntry.TestField("Reduction Amount", (PstdPriceMgtDetailLine."New Gross Sales Price (LCY)" - PstdPriceMgtDetailLine."Curr. Gross Sales Price (LCY)")
                                        * ItemLedgerEntry."Remaining Quantity");
                 PriceManagementEntry.TestField("Location Code", ItemLedgerEntry."Location Code");
-                PriceManagementEntry.TestField("Equation Location Code", ItemLedgerEntry."Equation Location Code");
+                PriceManagementEntry.TestField("Equation Location Code", ItemLedgerEntry."BET FN Equation Location Code");
             until ItemLedgerEntry.Next() = 0;
         until PstdPriceMgtDetailLine.Next() = 0;
     end;
@@ -533,14 +533,14 @@ codeunit 92022 "FN Price Management"
     [HandlerFunctions('ConfirmHandlerFinish,MsgHandler')]
     procedure PostPriceManagementAndCheckStockValueEntries()
     var
-        PriceManagement: Record "Price Management";
-        PriceManagementLine: Record "Price Management Line";
-        PostedPriceManagement: Record "Posted Price Management";
-        PstdPriceMgtDetailLine: Record "Pstd. Price Mgt. Detail Line";
+        PriceManagement: Record "BET FN Price Mgt";
+        PriceManagementLine: Record "BET FN Price Mgt Line";
+        PostedPriceManagement: Record "BET FN Posted Price Mgt";
+        PstdPriceMgtDetailLine: Record "BET FN Posted Price Mgt Dtl Ln";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         ItemLedgerEntry: Record "Item Ledger Entry";
-        StockValueEntry: Record "Stock Value Entry";
+        StockValueEntry: Record "BET FN Stock Value Entry";
         SalesPrice: Record "Sales Price";
         OldValuationPrice: Decimal;
         NewValuationPrice: Decimal;
@@ -620,12 +620,12 @@ codeunit 92022 "FN Price Management"
                 StockValueEntry.TestField("Reduction (Actual)", 0);
                 StockValueEntry.TestField("Reduction Quantity", ItemLedgerEntry."Remaining Quantity");
                 StockValueEntry.TestField(Expected, true);
-                StockValueEntry.TestField("Equation Location Code", ItemLedgerEntry."Equation Location Code");
-                StockValueEntry.TestField("Size Run", ItemLedgerEntry."Size Run");
-                StockValueEntry.TestField(Size, ItemLedgerEntry.Size);
-                StockValueEntry.TestField(Colour, ItemLedgerEntry.Colour);
-                StockValueEntry.TestField("EAN-Code", ItemLedgerEntry."EAN-Code");
-                StockValueEntry.TestField("Ident Numbers Type", ItemLedgerEntry."Ident Numbers Type");
+                StockValueEntry.TestField("Equation Location Code", ItemLedgerEntry."BET FN Equation Location Code");
+                StockValueEntry.TestField("Size Run", ItemLedgerEntry."BET FN Size Run");
+                StockValueEntry.TestField(Size, ItemLedgerEntry."BET FN Size");
+                StockValueEntry.TestField(Colour, ItemLedgerEntry."BET FN Colour");
+                StockValueEntry.TestField("EAN-Code", ItemLedgerEntry."BET FN EAN Code");
+                StockValueEntry.TestField("Ident Numbers Type", ItemLedgerEntry."BET FN Identification Nos Type");
                 StockValueEntry.TestField("Serial No.", ItemLedgerEntry."Serial No.");
                 StockValueEntry.TestField("Lot No.", ItemLedgerEntry."Lot No.");
             until ItemLedgerEntry.Next() = 0;
@@ -657,7 +657,7 @@ codeunit 92022 "FN Price Management"
     begin
         // Add stock for item
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        Location."Location Price Group" := CustPriceGr;
+        Location."BET FN Location Price Group" := CustPriceGr;
         Location.Modify();
 
         ItemVariant.Reset();
@@ -681,26 +681,26 @@ codeunit 92022 "FN Price Management"
         CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
     end;
 
-    local procedure FinishAndReleasePriceMgt(var PriceManagement: Record "Price Management")
+    local procedure FinishAndReleasePriceMgt(var PriceManagement: Record "BET FN Price Mgt")
     var
-        PriceManagementMgt: Codeunit "Price Management Mgt.";
+        PriceManagementMgt: Codeunit "BET FN Price Mgt";
     begin
         // Release
         PriceManagementMgt.FinishProcessing(PriceManagement);
         PriceManagementMgt.ReleasePriceManagement(PriceManagement);
     end;
 
-    local procedure PostPriceMgt(var PriceManagement: Record "Price Management")
+    local procedure PostPriceMgt(var PriceManagement: Record "BET FN Price Mgt")
     var
-        PostPriceManagement: Codeunit "Post Price Management";
+        PostPriceManagement: Codeunit "BET FN Posting Price Mgt";
     begin
         // Post
         PostPriceManagement.Run(PriceManagement);
     end;
 
-    local procedure GetRoundedPrice(Price: Decimal; PriceMgtDetailLine: Record "Price Management Detail Line"): Decimal
+    local procedure GetRoundedPrice(Price: Decimal; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"): Decimal
     var
-        RoundedPricesLine: Record "Rounded Prices Line";
+        RoundedPricesLine: Record "BET FN Rounded Prices Line";
         Item: Record Item;
     begin
         // Get rounded price
@@ -757,7 +757,7 @@ codeunit 92022 "FN Price Management"
     /// <param name="Item"></param>
     /// <param name="PriceManagement"></param>
     /// <param name="BaseUnitPrice"></param>
-    local procedure AddItemVariantSalesPrices(Item: Record Item; PriceManagement: Record "Price Management"; BaseUnitPrice: Decimal)
+    local procedure AddItemVariantSalesPrices(Item: Record Item; PriceManagement: Record "BET FN Price Mgt"; BaseUnitPrice: Decimal)
     var
         SalesPrice: Record "Sales Price";
         ItemVariant: Record "Item Variant";
@@ -778,7 +778,7 @@ codeunit 92022 "FN Price Management"
 
     local procedure SetFNSetupReductionLevel(Level: Option)
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         FashionSetup.Get();
         FashionSetup."Default Reduction Level" := Level;
@@ -791,9 +791,9 @@ codeunit 92022 "FN Price Management"
     /// <param name="PriceManagement"></param>
     /// <param name="RedDate"></param>
     /// <param name="CustPriceGroup_P"></param>
-    local procedure CreatePriceManagementHeader(var PriceManagement: Record "Price Management"; RedDate: Date; CustPriceGroup_P: Code[10])
+    local procedure CreatePriceManagementHeader(var PriceManagement: Record "BET FN Price Mgt"; RedDate: Date; CustPriceGroup_P: Code[10])
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         PriceManagement.Init();
         PriceManagement."No." := '';
@@ -817,9 +817,9 @@ codeunit 92022 "FN Price Management"
     /// <param name="PriceManagement"></param>
     /// <param name="PriceManagementLine"></param>
     /// <param name="ItemNo"></param>
-    procedure CreatePriceManagementLine(PriceManagement: Record "Price Management"; var PriceManagementLine: Record "Price Management Line"; ItemNo: Code[20])
+    procedure CreatePriceManagementLine(PriceManagement: Record "BET FN Price Mgt"; var PriceManagementLine: Record "BET FN Price Mgt Line"; ItemNo: Code[20])
     var
-        ExistPriceManagementLine: Record "Price Management Line";
+        ExistPriceManagementLine: Record "BET FN Price Mgt Line";
         NextLineNo: Integer;
     begin
         ExistPriceManagementLine.Reset();

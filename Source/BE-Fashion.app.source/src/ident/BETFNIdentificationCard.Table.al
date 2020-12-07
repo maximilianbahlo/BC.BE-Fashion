@@ -1,0 +1,729 @@
+/// <summary>
+/// [ident]
+/// Modules: 
+/// </summary>
+table 5079201 "BET FN Identification Card"
+{
+    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    // beterna DAN 28.09.17 #1011 Neu wiederhergestellt
+    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
+    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
+    // beterna CLI 09.12.2018 - Feld 53Product Group Code im zuge Upgrade auf BC130 gelöscht
+    //                        - Key "Product Group Code,Item Category Code,Vendor Item No.,Vendor No.,Posting Date" gelöscht
+
+    Caption = 'Ident Card';
+    DataCaptionFields = "No.";
+    DrillDownPageID = "BET FN Identification Nos Lt";
+    LookupPageID = "BET FN Identification Nos Lt";
+
+    fields
+    {
+        field(1; "No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'No.';
+            NotBlank = true;
+        }
+        field(2; "Document No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Document No.';
+        }
+        field(3; "Posting Date"; Date)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Posting Date';
+            Editable = false;
+        }
+        field(4; "Vendor No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor No.';
+            TableRelation = Vendor;
+        }
+        field(5; "Item No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Item No.';
+            TableRelation = Item;
+        }
+        field(6; Description; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Description';
+        }
+        field(7; "Size Run"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size Run Code';
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(8; Size; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Size';
+            TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("Size Run"));
+        }
+        field(9; Colour; Code[35])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Colour Code';
+            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
+            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+        }
+        field(10; "Date Filter"; Date)
+        {
+
+            Caption = 'Date Filter';
+            FieldClass = FlowFilter;
+        }
+        field(11; "Location Filter"; Code[10])
+        {
+
+            Caption = 'Location Filter';
+            FieldClass = FlowFilter;
+            TableRelation = Location;
+        }
+        field(12; "Sum Inventory"; Decimal)
+        {
+
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
+                                                                                "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Sum Inventory';
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(13; "Sum Purchases (Qty.)"; Decimal)
+        {
+
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
+                                                                                "Posting Date" = FIELD("Date Filter"),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Item Ledger Entry Type" = CONST(Purchase),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Sum Purchases (Qty.)';
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(14; "Sum Sales (Qty.)"; Decimal)
+        {
+
+            CalcFormula = - Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
+                                                                                 "Posting Date" = FIELD("Date Filter"),
+                                                                                 "Location Code" = FIELD("Location Filter"),
+                                                                                 "Item Ledger Entry Type" = CONST(Sale),
+                                                                                 "Item No." = FIELD("Item No."),
+                                                                                 "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Sum Sales (Qty.)';
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(18; "Vendor Item No."; Code[35])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor Item No.';
+            Description = 'Fashion Code20 -> Code35';
+        }
+        field(20; "Main Ident No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Main Ident No.';
+        }
+        field(21; "Variant Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant Code';
+            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+        }
+        field(22; "Serial No. Inventory"; Decimal)
+        {
+
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
+                                                                                "Posting Date" = FIELD(UPPERLIMIT("Date Filter")),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Serial No. Inventory';
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(23; "Serial No. Purchases (Qty.)"; Decimal)
+        {
+
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
+                                                                                "Posting Date" = FIELD("Date Filter"),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Item Ledger Entry Type" = CONST(Purchase),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Sum Purchases (Qty.)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(24; "Serial No. Sales (Qty.)"; Decimal)
+        {
+
+            CalcFormula = - Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
+                                                                                 "Posting Date" = FIELD("Date Filter"),
+                                                                                 "Location Code" = FIELD("Location Filter"),
+                                                                                 "Item Ledger Entry Type" = CONST(Sale),
+                                                                                 "Item No." = FIELD("Item No."),
+                                                                                 "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Serial No. Sales (Qty.)';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(26; "Sum Pos Adjmt. (Qty.)"; Decimal)
+        {
+
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
+                                                                                "Posting Date" = FIELD("Date Filter"),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Item Ledger Entry Type" = CONST("Positive Adjmt."),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Sum Pos Adjmt. (Qty.)';
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(27; "Sum Neg Adjmt. (Qty.)"; Decimal)
+        {
+
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
+                                                                                "Posting Date" = FIELD("Date Filter"),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Item Ledger Entry Type" = CONST("Negative Adjmt."),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Sum Neg Adjmt. (Qty.)';
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(28; "Serial No. Pos Adjmt. (Qty)"; Decimal)
+        {
+
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
+                                                                                "Posting Date" = FIELD("Date Filter"),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Item Ledger Entry Type" = CONST("Positive Adjmt."),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Serial No. Pos Adjmt. (Qty)';
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(29; "Serial No. Neg Adjmt. (Qty)"; Decimal)
+        {
+
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
+                                                                                "Posting Date" = FIELD("Date Filter"),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Item Ledger Entry Type" = CONST("Negative Adjmt."),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Serial No. Neg Adjmt. (Qty)';
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(30; "Sum Transfer (Qty.)"; Decimal)
+        {
+
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Lot No" = FIELD("Main Ident No."),
+                                                                                "Posting Date" = FIELD("Date Filter"),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Item Ledger Entry Type" = CONST(Transfer),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Sum Transfer (Qty.)';
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(31; "Serial No. Transfer (Qty.)"; Decimal)
+        {
+
+            CalcFormula = Sum("Value Entry"."Item Ledger Entry Quantity" WHERE("BET FN Serial No" = FIELD("No."),
+                                                                                "Posting Date" = FIELD("Date Filter"),
+                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Item Ledger Entry Type" = CONST(Transfer),
+                                                                                "Item No." = FIELD("Item No."),
+                                                                                "Variant Code" = FIELD("Variant Code")));
+            Caption = 'Serial No. Transfer (Qty.)';
+            DecimalPlaces = 0 : 3;
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(50; "Unit Cost (LCY)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Unit Cost (LCY)';
+        }
+        field(51; "Gross Sales Price (LCY)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Gross Sales Amount (LCY)';
+        }
+        field(52; "Label Price (LCY)"; Decimal)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Label Price (LCY)';
+        }
+        field(54; "Item Category Code"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Item Category Code';
+            Description = 'beterna USC 01.03.18 Code10 => Code20';
+            Editable = false;
+            TableRelation = "Item Category";
+        }
+        field(55; "Inventory Posting Group"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Inventory Posting Group';
+            Description = 'beterna USC 13.03.2018 Code10 => Code20';
+            TableRelation = "Inventory Posting Group";
+        }
+        field(56; "Label Type"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Label Type';
+            TableRelation = "BET FN Label Type";
+        }
+        field(57; "Ident Numbers Type"; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            Editable = false;
+            OptionCaption = 'Default,Single Ident,Group Ident,EAN';
+            OptionMembers = Default,"Single Ident","Group Ident",EAN;
+        }
+        field(58; Season; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Season Code';
+            Editable = false;
+            TableRelation = "BET FN Season";
+        }
+        field(59; "Campaign No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Campaign No.';
+            Editable = false;
+            TableRelation = Campaign;
+        }
+        field(60; Brand; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Brand';
+            Description = 'USC 30.11.11 Text => Code';
+            Editable = false;
+            TableRelation = "BET FN Brand";
+        }
+        field(61; FDim1; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fashion Dimension 1 Code';
+            TableRelation = "BET FN Fashion Dimension 1";
+        }
+        field(62; FDim2; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fashion Dimension 2 Code';
+            TableRelation = "BET FN Fashion Dimension 2";
+        }
+        field(63; FDim3; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fashion Dimension 3 Code';
+            TableRelation = "BET FN Fashion Dimension 3";
+        }
+        field(64; FDim4; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fashion Dimension 4 Code';
+            TableRelation = "BET FN Fashion Dimension 4";
+        }
+        field(65; FDim5; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fashion Dimension 5 Code';
+            TableRelation = "BET FN Fashion Dimension 5";
+        }
+        field(66; FDim6; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fashion Dimension 6 Code';
+            TableRelation = "BET FN Fashion Dimension 6";
+        }
+        field(67; FDim7; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fashion Dimension 7 Code';
+            TableRelation = "BET FN Fashion Dimension 7";
+        }
+        field(68; FDim8; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fashion Dimension 8 Code';
+            TableRelation = "BET FN Fashion Dimension 8";
+        }
+        field(69; FDim9; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fashion Dimension 9 Code';
+            TableRelation = "BET FN Fashion Dimension 9";
+        }
+        field(70; FDim10; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Fashion Dimension 10 Code';
+            TableRelation = "BET FN Fashion Dimension 10";
+        }
+        field(80; Division; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Divison Code';
+            Editable = false;
+            TableRelation = "BET FN Division";
+        }
+        field(81; "Main Waregroup"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Main Waregroup Code';
+            Editable = false;
+            TableRelation = "BET FN Main Waregroup";
+        }
+        field(99; "Transfer To Cash Reg."; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Transfer To Cash Reg.';
+        }
+        field(102; Canceled; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Canceled';
+        }
+    }
+
+    keys
+    {
+        key(Key1; "No.")
+        {
+            Clustered = true;
+        }
+        key(Key2; "Item No.")
+        {
+        }
+        key(Key3; "Transfer To Cash Reg.")
+        {
+        }
+        key(Key4; "Vendor No.")
+        {
+        }
+        key(Key5; "Item No.", Colour, "Size Run", Size)
+        {
+        }
+        key(Key6; "Document No.")
+        {
+        }
+        key(Key7; "Ident Numbers Type", "Item Category Code", "Item No.")
+        {
+        }
+        key(Key8; "Ident Numbers Type")
+        {
+        }
+        key(Key9; Season, "Item Category Code")
+        {
+        }
+    }
+
+    fieldgroups
+    {
+    }
+
+    trigger OnDelete()
+    begin
+        RecRefToCheck_GTR.GetTable(Rec);
+        FashCheckMgt_GC.CheckDelete(RecRefToCheck_GTR);
+
+        GrossSalesPriceRedEntry_GT.Reset();
+        GrossSalesPriceRedEntry_GT.SetCurrentKey("Item No.");
+        GrossSalesPriceRedEntry_GT.SetRange("Item No.", "No.");
+        case GrossSalesPriceRedEntry_GT."Ident Numbers Type" of
+            GrossSalesPriceRedEntry_GT."Ident Numbers Type"::"Single Ident":
+                GrossSalesPriceRedEntry_GT.SetRange("Serial No.", "No.");
+            GrossSalesPriceRedEntry_GT."Ident Numbers Type"::"Group Ident":
+                GrossSalesPriceRedEntry_GT.SetRange("Lot No.", "No.");
+        end;
+        GrossSalesPriceRedEntry_GT.DeleteAll();
+    end;
+
+    trigger OnModify()
+    begin
+        if not SetChangeCheckOff_G then begin
+            RecRefToCheck_GTR.GetTable(Rec);
+            FashCheckMgt_GC.CheckModify(RecRefToCheck_GTR);
+        end;
+
+        "Transfer To Cash Reg." := false;
+    end;
+
+    trigger OnRename()
+    var
+        RenameNotAllowedErr: Label 'Rename does not allowed.';
+    begin
+        Error(RenameNotAllowedErr);
+    end;
+
+    var
+        GrossSalesPriceRedEntry_GT: Record "BET FN Price Mgt Detail Line";
+        FashCheckMgt_GC: Codeunit "BET FN Fashion Check Mgt";
+        RecRefToCheck_GTR: RecordRef;
+        SetChangeCheckOff_G: Boolean;
+
+    [Scope('OnPrem')]
+    procedure FashionIdNoHasEntries() Empty: Boolean
+    var
+        ItemEntry_LT: Record "Item Ledger Entry";
+        ItemJourn_LT: Record "Item Journal Line";
+        // SalesLine_LT: Record "Sales Line";
+        ReservEntry_LT: Record "Reservation Entry";
+        TrackingSpecification_LT: Record "Tracking Specification";
+    begin
+        Empty := true;
+        ItemEntry_LT.Reset();
+        ItemEntry_LT.SetCurrentKey("Lot No.", "Serial No.");
+        if "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" then begin
+            ItemEntry_LT.SetRange(ItemEntry_LT."Serial No.", "No.");
+            ItemEntry_LT.SetRange(ItemEntry_LT."Lot No.", "Main Ident No.");
+        end else
+            ItemEntry_LT.SetRange(ItemEntry_LT."Lot No.", "No.");
+        if not ItemEntry_LT.IsEmpty() then
+            Empty := false;
+        if Empty then begin
+            ItemJourn_LT.Reset();
+            ItemJourn_LT.SetCurrentKey("Lot No.", "Serial No.");
+            if "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" then begin
+                ItemJourn_LT.SetRange("Serial No.", "No.");
+                ItemJourn_LT.SetRange("Lot No.", "Main Ident No.");
+            end else
+                ItemJourn_LT.SetRange("Lot No.", "No.");
+            if not ItemJourn_LT.IsEmpty() then
+                Empty := false;
+        end;
+        //beterna DAN 26.09.17
+        /*
+        IF Empty then begin
+          SalesLine_LT.Reset();
+          SalesLine_LT.SetCurrentKey(LotsDistribution_FN,ExplodeLot_FN);
+          IF "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" then begin
+            SalesLine_LT.SetRange(ExplodeLot_FN,"No.");
+            SalesLine_LT.SetRange(LotsDistribution_FN,"Main Ident No.");
+          END ELSE
+            SalesLine_LT.SetRange(LotsDistribution_FN,"No.");
+          IF SalesLine_LT.FindFirst() THEN
+            Empty := FALSE;
+        end;
+        */
+        if Empty then begin
+            TrackingSpecification_LT.Reset();
+            TrackingSpecification_LT.SetCurrentKey("Lot No.", "Serial No.");
+            if "Ident Numbers Type" = "Ident Numbers Type"::"Group Ident" then
+                TrackingSpecification_LT.SetRange("Lot No.", "No.")
+            else
+                TrackingSpecification_LT.SetRange("Serial No.", "No.");
+            if not TrackingSpecification_LT.IsEmpty() then
+                Empty := false;
+        end;
+        if Empty then begin
+            ReservEntry_LT.Reset();
+            ReservEntry_LT.SetCurrentKey("Lot No.", "Serial No.");
+            if "Ident Numbers Type" = "Ident Numbers Type"::"Single Ident" then begin
+                ReservEntry_LT.SetRange("Serial No.", "No.");
+                ReservEntry_LT.SetRange("Lot No.", "Main Ident No.");
+            end else
+                ReservEntry_LT.SetRange("Lot No.", "No.");
+            if not ReservEntry_LT.IsEmpty() then
+                Empty := false;
+        end;
+        exit(Empty);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateIdentCardPrices(PurchaseReceiptLine_PT: Record "Purch. Rcpt. Line"; PurchaseLine_PT: Record "Purchase Line")
+    var
+        ItemEntryRelation_LT: Record "Item Entry Relation";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        Item_LT: Record Item;
+        IdentCard_LT: Record "BET FN Identification Card";
+    begin
+        ItemEntryRelation_LT.Reset();
+        ItemEntryRelation_LT.SetCurrentKey("Source ID", "Source Type");
+        ItemEntryRelation_LT.SetRange("Source Type", Database::"Purch. Rcpt. Line");
+        ItemEntryRelation_LT.SetRange("Source Subtype", 0);
+        ItemEntryRelation_LT.SetRange("Source ID", PurchaseReceiptLine_PT."Document No.");
+        ItemEntryRelation_LT.SetRange("Source Batch Name", '');
+        ItemEntryRelation_LT.SetRange("Source Prod. Order Line", 0);
+        ItemEntryRelation_LT.SetRange("Source Ref. No.", PurchaseReceiptLine_PT."Line No.");
+        if ItemEntryRelation_LT.FindSet() then
+            repeat
+                ItemLedgerEntry_LT.Get(ItemEntryRelation_LT."Item Entry No.");
+                Item_LT.Get(ItemLedgerEntry_LT."Item No.");
+                case Item_LT."BET FN Identification Nos Type" of
+                    Item_LT."BET FN Identification Nos Type"::"Single Ident":
+                        begin
+                            IdentCard_LT.Get(ItemLedgerEntry_LT."Serial No.");
+
+                            if IdentCard_LT."Unit Cost (LCY)" <> PurchaseLine_PT."Unit Cost (LCY)" then begin
+                                IdentCard_LT."Unit Cost (LCY)" := PurchaseLine_PT."Unit Cost (LCY)";
+                                IdentCard_LT.Modify(true);
+                            end;
+                        end;
+
+                    Item_LT."BET FN Identification Nos Type"::"Group Ident":
+                        begin
+                            IdentCard_LT.Get(ItemLedgerEntry_LT."Lot No.");
+
+                            if IdentCard_LT."Unit Cost (LCY)" <> PurchaseLine_PT."Unit Cost (LCY)" then begin
+                                IdentCard_LT."Unit Cost (LCY)" := PurchaseLine_PT."Unit Cost (LCY)";
+                                IdentCard_LT.Modify(true);
+                            end;
+                        end;
+                end;
+            until ItemEntryRelation_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CalcInventoryPerLocation(IdentNo_P: Code[20]; Datefilter_P: Text[30]; var Location_P: array[20] of Code[10]; var InvQty_P: array[20] of Decimal)
+    var
+        IdentCard_LT: Record "BET FN Identification Card";
+        Location_LT: Record Location;
+        i_L: Integer;
+    begin
+        IdentCard_LT.Get(IdentNo_P);
+        Clear(Location_P);
+        Clear(InvQty_P);
+        if Datefilter_P <> '' then
+            IdentCard_LT.SetFilter("Date Filter", Datefilter_P);
+
+        Location_LT.Reset();
+        Location_LT.SetRange("Use As In-Transit", false);
+        Location_LT.SetRange("BET FN Active", true);
+        if Location_LT.FindSet() then
+            repeat
+                i_L := i_L + 1;
+                Location_P[i_L] := Location_LT.Code;
+                IdentCard_LT.SetFilter("Location Filter", Location_LT.Code);
+                case IdentCard_LT."Ident Numbers Type" of
+                    IdentCard_LT."Ident Numbers Type"::"Single Ident":
+                        begin
+                            IdentCard_LT.CalcFields("Serial No. Inventory");
+                            InvQty_P[i_L] := IdentCard_LT."Serial No. Inventory";
+                        end;
+
+                    IdentCard_LT."Ident Numbers Type"::"Group Ident":
+                        begin
+                            IdentCard_LT.CalcFields("Sum Inventory");
+                            InvQty_P[i_L] := IdentCard_LT."Sum Inventory";
+                        end;
+                end;
+            until (Location_LT.Next() = 0) or (i_L = 20);
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetInvoiceNo(IdentNo_P: Code[20]; var VendorInvoiceNo_P: Code[35]; var InvoiceDate_P: Date)
+    var
+        Identcard_LT: Record "BET FN Identification Card";
+        ValueEntry_LT: Record "Value Entry";
+        ValueEntryInv_LT: Record "Value Entry";
+        PurchInvHeader_LT: Record "Purch. Inv. Header";
+        InvoiceNo_L: Code[20];
+    begin
+        Identcard_LT.Reset();
+        Identcard_LT.Get(IdentNo_P);
+        case Identcard_LT."Ident Numbers Type" of
+            Identcard_LT."Ident Numbers Type"::"Single Ident":
+                begin
+                    ValueEntry_LT.SetCurrentKey("BET FN Serial No", "BET FN Lot No", "Entry Type", "Posting Date", "Document No.", "Location Code");
+                    ValueEntry_LT.SetRange("BET FN Serial No", Identcard_LT."No.");
+                end;
+            Identcard_LT."Ident Numbers Type"::"Group Ident":
+                begin
+                    ValueEntry_LT.SetCurrentKey("BET FN Lot No", "BET FN Serial No", "Entry Type", "Posting Date", "Document No.", "Location Code");
+                    ValueEntry_LT.SetRange("BET FN Lot No", Identcard_LT."No.");
+                end;
+        end;
+        ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Purchase);
+        ValueEntry_LT.SetRange("BET FN Shipment Posted", true);
+
+        if ValueEntry_LT.FindFirst() then
+            if ValueEntry_LT."Invoiced Quantity" = 0 then begin
+                // Lieferung u. Rechnung getrennt gebucht
+                ValueEntryInv_LT.Reset();
+                case Identcard_LT."Ident Numbers Type" of
+                    Identcard_LT."Ident Numbers Type"::"Single Ident":
+                        ValueEntryInv_LT.SetCurrentKey("BET FN Serial No", "BET FN Lot No", "Entry Type", "Posting Date", "Document No.", "Location Code");
+                    Identcard_LT."Ident Numbers Type"::"Group Ident":
+                        ValueEntryInv_LT.SetCurrentKey("BET FN Lot No", "BET FN Serial No", "Entry Type", "Posting Date", "Document No.", "Location Code");
+                end;
+                ValueEntryInv_LT.CopyFilters(ValueEntry_LT);
+                ValueEntryInv_LT.SetRange("BET FN Shipment Posted", false);
+                ValueEntryInv_LT.SetRange("Item Ledger Entry No.", ValueEntry_LT."Item Ledger Entry No.");
+                ValueEntryInv_LT.SetFilter("Invoiced Quantity", '<>%1', 0);
+                if ValueEntryInv_LT.FindFirst() then
+                    InvoiceNo_L := ValueEntryInv_LT."Document No.";
+            end;
+
+        PurchInvHeader_LT.Reset();
+        PurchInvHeader_LT.SetRange("No.", InvoiceNo_L);
+        if PurchInvHeader_LT.FindFirst() then begin
+            VendorInvoiceNo_P := PurchInvHeader_LT."Vendor Invoice No.";
+            InvoiceDate_P := PurchInvHeader_LT."Document Date";
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetChangeCheckOff(SetChangeCheckOff_P: Boolean)
+    begin
+        SetChangeCheckOff_G := SetChangeCheckOff_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ShowEntries(OnlyOpenEntries_P: Boolean)
+    var
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+    begin
+        ItemLedgerEntry_LT.Reset();
+        ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Lot No.", "Serial No.");
+        ItemLedgerEntry_LT.SetRange("Item No.", "Item No.");
+        ItemLedgerEntry_LT.SetRange("Variant Code", "Variant Code");
+        case "Ident Numbers Type" of
+            "Ident Numbers Type"::"Group Ident":
+                ItemLedgerEntry_LT.SetRange("Lot No.", "No.");
+            "Ident Numbers Type"::"Single Ident":
+                begin
+                    ItemLedgerEntry_LT.SetRange("Lot No.", "Main Ident No.");
+                    ItemLedgerEntry_LT.SetRange("Serial No.", "No.");
+                end;
+        end;
+        if OnlyOpenEntries_P then begin
+            ItemLedgerEntry_LT.SetRange(Open, true);
+            Page.Run(Page::"BET FN ID No Rem Qty", ItemLedgerEntry_LT);
+        end else
+            Page.Run(0, ItemLedgerEntry_LT);
+    end;
+}
+

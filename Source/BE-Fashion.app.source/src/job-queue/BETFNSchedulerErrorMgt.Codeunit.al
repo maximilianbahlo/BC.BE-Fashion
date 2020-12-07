@@ -1,0 +1,47 @@
+/// <summary>
+/// [job-queue]
+/// Modules: 
+/// </summary>
+codeunit 5232538 "BET FN Scheduler Error Mgt"
+{
+
+    trigger OnRun()
+    var
+        NotificationTemplateHeader_LT: Record "BET FN Notification Tmplt Hdr";
+        JobQueueLogEntry_LT: Record "Job Queue Log Entry";
+        JobQueueLogEntryMod_LT: Record "Job Queue Log Entry";
+        TempCommentLine_LTT: Record "Comment Line" temporary;
+        RecRef_L: RecordRef;
+    begin
+        // Nicht gesendete Fehler versenden........................................................................
+        JobQueueLogEntry_LT.SetCurrentKey(Status, "Error Notification", "Error Notification sent");
+        JobQueueLogEntry_LT.SetRange(Status, JobQueueLogEntry_LT.Status::Error);
+        JobQueueLogEntry_LT.SetFilter("Error Notification", '<>%1', '');
+        JobQueueLogEntry_LT.SetRange("Error Notification sent", false);
+        if JobQueueLogEntry_LT.FindSet(true, true) then
+            repeat
+                Clear(RecRef_L);
+                RecRef_L.GetTable(JobQueueLogEntry_LT);
+                NotificationTemplateHeader_LT.SendNOT(JobQueueLogEntry_LT."Error Notification", RecRef_L, TempCommentLine_LTT);
+                JobQueueLogEntryMod_LT := JobQueueLogEntry_LT;
+                JobQueueLogEntryMod_LT."Error Notification sent" := true;
+                JobQueueLogEntryMod_LT.Modify();
+            until JobQueueLogEntry_LT.Next() = 0;
+
+        // Nicht gesendete Erfolge versenden........................................................................
+        JobQueueLogEntry_LT.SetCurrentKey(Status, "Success Notification", "Success Notification sent");
+        JobQueueLogEntry_LT.SetRange(Status, JobQueueLogEntry_LT.Status::Success);
+        JobQueueLogEntry_LT.SetFilter("Success Notification", '<>%1', '');
+        JobQueueLogEntry_LT.SetRange("Success Notification sent", false);
+        if JobQueueLogEntry_LT.FindSet(true, true) then
+            repeat
+                Clear(RecRef_L);
+                RecRef_L.GetTable(JobQueueLogEntry_LT);
+                NotificationTemplateHeader_LT.SendNOT(JobQueueLogEntry_LT."Success Notification", RecRef_L, TempCommentLine_LTT);
+                JobQueueLogEntryMod_LT := JobQueueLogEntry_LT;
+                JobQueueLogEntryMod_LT."Success Notification sent" := true;
+                JobQueueLogEntryMod_LT.Modify();
+            until JobQueueLogEntry_LT.Next() = 0;
+    end;
+}
+

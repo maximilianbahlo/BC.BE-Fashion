@@ -1,0 +1,93 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407899 "BET FN Sales Invoice Subp Ext" extends "Sales Invoice Subform"
+{
+    layout
+    {
+        addafter("No.")
+        {
+            field("No. 2"; "BET FN No 2")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the No. 2.';
+            }
+        }
+
+        addafter("Return Reason Code")
+        {
+            field("EAN-Code"; "BET FN EAN Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the EAN-Code.';
+            }
+            field(Colour; "BET FN Colour")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour.';
+            }
+            field("Colour Description"; "BET FN Colour Description")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour Description.';
+            }
+            field("Size Run"; "BET FN Size Run")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size Run.';
+            }
+            field(Size; "BET FN Size")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size.';
+            }
+        }
+    }
+
+    actions
+    {
+        addafter("Item &Tracking Lines")
+        {
+            action("BET FN DocCommissionLines")
+            {
+                ApplicationArea = All;
+                Caption = 'Commission Lines';
+                Tooltip = 'Commission Lines';
+                Image = LineDiscount;
+                RunObject = Page "BET FN Document Commission Lns";
+                RunPageLink = Type = CONST(Sale),
+                                      "Document Type" = FIELD("Document Type"),
+                                      "Document No." = FIELD("Document No."),
+                                      "Document Line No." = FIELD("Line No.");
+                RunPageMode = View;
+            }
+        }
+    }
+
+    // procedure NoOnAfterValidate()
+    // var
+    //     CommissionMgt_LC: Codeunit "Commission Mgt.";
+    // begin
+    //     InsertExtendedText(false);
+
+    //     // Fashion PROV ...
+    //     if "Agent No." <> '' then begin
+    //         CurrPage.SaveRecord();
+    //         Clear(CommissionMgt_LC);
+    //         CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+    //     end;
+    //     // ... Fashion PROV
+
+    //     if (Type = Type::"Charge (Item)") and ("No." <> xRec."No.") and (xRec."No." <> '') then
+    //         CurrPage.SaveRecord();
+    // end;
+
+    [Scope('OnPrem')]
+    procedure FindLastRecord_FN()
+    begin
+        CurrPage.SaveRecord();
+        if FindLast() then;
+        CurrPage.Update(false);
+    end;
+}

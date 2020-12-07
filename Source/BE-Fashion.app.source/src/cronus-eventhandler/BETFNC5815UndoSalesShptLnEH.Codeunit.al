@@ -1,0 +1,43 @@
+/// <summary>
+/// Codeunit contains event subscribers for codeunit 5815 "Undo Sales Shipment Line".
+/// Modules: [cronus-object-functions]
+/// </summary>
+codeunit 5407739 "BET FN C5815UndoSalesShptLnEH"
+{
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", 'OnAfterCode', '', false, false)]
+    local procedure OnAfterCode_FN(var SalesShipmentLine: Record "Sales Shipment Line")
+    var
+        UndoSalesShipLineFunction_LC: Codeunit "BET FN Undo Sales Shpt Ln Func";
+    begin
+        // [cronus-object-functions] "Shipped Not Invoiced" bei Storno der Verkaufslieferzeile setzen.
+        UndoSalesShipLineFunction_LC.UpdateShippedNotInvoicedOnSalesShptHeader(SalesShipmentLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", 'OnBeforeCheckSalesShptLine', '', false, false)]
+    local procedure OnBeforeCheckSalesShptLine_FN(var SalesShipmentLine: Record "Sales Shipment Line")
+    var
+        UndoSalesShipLineFunction_LC: Codeunit "BET FN Undo Sales Shpt Ln Func";
+    begin
+        // [cronus-object-functions] Fashion Checks.
+        UndoSalesShipLineFunction_LC.CheckSalesShptLine_FN(SalesShipmentLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", 'OnAfterCopyItemJnlLineFromSalesShpt', '', false, false)]
+    local procedure OnAfterCopyItemJnlLineFromSalesShpt_FN(var ItemJournalLine: Record "Item Journal Line"; SalesShipmentHeader: Record "Sales Shipment Header"; SalesShipmentLine: Record "Sales Shipment Line")
+    var
+        UndoSalesShipLineFunction_LC: Codeunit "BET FN Undo Sales Shpt Ln Func";
+    begin
+        // [cronus-object-functions] Fashion Felder auf Item Journal Line füllen.
+        UndoSalesShipLineFunction_LC.FillFashionFieldsOnItemJnlLine(ItemJournalLine, SalesShipmentHeader, SalesShipmentLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Sales Shipment Line", 'OnBeforeNewSalesShptLineInsert', '', false, false)]
+    local procedure OnBeforeNewSalesShptLineInsert_FN(var NewSalesShipmentLine: Record "Sales Shipment Line"; OldSalesShipmentLine: Record "Sales Shipment Line")
+    var
+        UndoSalesShipLineFunction_LC: Codeunit "BET FN Undo Sales Shpt Ln Func";
+    begin
+        // [cronus-object-functions] Fashion Felder auf neuer (Storno-) Verkaufslieferzeile füllen.
+        UndoSalesShipLineFunction_LC.FillFashionFieldsOnNewSalesShptLine(NewSalesShipmentLine, OldSalesShipmentLine);
+    end;
+}
+

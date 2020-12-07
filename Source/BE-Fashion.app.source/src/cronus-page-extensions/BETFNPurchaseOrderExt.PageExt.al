@@ -1,0 +1,823 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
+{
+    // beterna SKe 27.02.2020 AttachmentPreviewPart mit ItemPicturePart ersetzt. Client crashed sonst in BC15.
+
+    layout
+    {
+
+        modify(Status)
+        {
+            Importance = Standard;
+        }
+
+        modify("Vendor Invoice No.")
+        {
+            Visible = false;
+        }
+
+        addafter("Buy-from")
+        {
+            field("Order Season"; "BET FN Order Season")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Order Season.';
+            }
+            field("Order Type (variable)"; "BET FN Order Type Variable")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Order Type (variable).';
+            }
+        }
+
+        addafter("Payment Terms Code")
+        {
+            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Payment Terms Description.';
+            }
+        }
+
+        addlast(General)
+        {
+            group(Control5079303)
+            {
+                ShowCaption = false;
+                field("Shipment Date Ex Work"; "BET FN Shipment Date Ex Work")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the "Shipment Date Ex Work".';
+                }
+                field("Component Providing Date"; "BET FN Component Providing D")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Component Providing Date.';
+                }
+            }
+        }
+
+        addafter(PurchLines)
+        {
+            part(Control5079353; "BET FN Purchase Component Subp")
+            {
+                ApplicationArea = All;
+                Provider = PurchLines;
+                SubPageLink = "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("Document No."),
+                              "Document Line No." = FIELD("Line No.");
+                SubPageView = SORTING("Document Type", "Document No.", "Document Line No.", "Line No.");
+                Visible = ProductionSubVisibile_G;
+            }
+        }
+
+        addafter("Payment Method Code")
+        {
+            field("Payment Method Description"; "BET FN Payment Method Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Payment Method Description.';
+            }
+        }
+
+        addafter("Shipment Method Code")
+        {
+            field("Shipment Method Description"; "BET FN Shipment Method Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Shipment Method Description.';
+            }
+        }
+
+        addfirst(Control95)
+        {
+            field("Pay-to Vendor No."; "Pay-to Vendor No.")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Pay-to Vendor No.';
+                Importance = Promoted;
+            }
+        }
+
+        addafter("Shipping and Payment")
+        {
+            group(EDI)
+            {
+                Caption = 'EDI';
+                field("EDI Number Order Verification"; "BET FN EDI Number Order Vfyn")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the "EDI Number Order Verification".';
+                    Editable = false;
+                }
+                field("EDI Order No. Vendor"; "BET FN EDI Order No Vendor")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the "EDI Order No. Vendor".';
+                    Editable = false;
+                }
+                field("Send as EDI"; "BET FN Send As EDI")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document is exported as an EDI-document.';
+                    Importance = Additional;
+                    Visible = false;
+                }
+            }
+            group(Assignment)
+            {
+                Caption = 'Assignment';
+                group(Agency)
+                {
+                    Caption = 'Agency';
+                    field("Agency No."; "BET FN Agency No")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Agency No.';
+                        Importance = Promoted;
+                    }
+                    field("Agency Name"; "BET FN Agency Name")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Agency Name.';
+                        Importance = Promoted;
+                    }
+                    field("Agency Name 2"; "BET FN Agency Name 2")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Agency Name 2.';
+                    }
+                    field("Agency Address"; "BET FN Agency Address")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Agency Address.';
+                    }
+                    field("Agency Address 2"; "BET FN Agency Address 2")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Agency Address 2.';
+                    }
+                    field("Agency City"; "BET FN Agency City")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Agency City.';
+                    }
+                    field("Agency Post Code"; "BET FN Agency Posting Code")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Agency Post Code.';
+                    }
+                    field("Agency County"; "BET FN Agency County")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Agency County.';
+                    }
+                    field("Agency Country/Region Code"; "BET FN Agency Country Rgn Code")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Agency Country/Region Code.';
+                        Importance = Promoted;
+                    }
+                }
+                group(Factory)
+                {
+                    Caption = 'Factory';
+                    field("Factory No."; "BET FN Factory No")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Factory No.';
+                        Importance = Promoted;
+                    }
+                    field("Factory Name"; "BET FN Factory Name")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Factory Name.';
+                        Importance = Promoted;
+                    }
+                }
+            }
+            group("Misc.")
+            {
+                Caption = 'Misc.';
+                field("Purchase Type"; "BET FN Purchase Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Purchase Type.';
+                    Importance = Promoted;
+                }
+                field("Order Type (fix)"; "BET FN Order Type Fix")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type (fix).';
+                }
+                field(OrderSeason; "BET FN Order Season")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Season.';
+                }
+                field("Supplier Condition"; "BET FN Supplier Condition")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Supplier Condition.';
+                }
+                field("Valuta Days"; "BET FN Value Date Days")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Valuta Days.';
+                }
+                field("Valuta Date"; "BET FN Value Date Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Valuta Date.';
+                }
+                field(IsCompleteDocument_G; IsCompleteDocument_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the document is complete.';
+                    Caption = 'Complete document';
+                }
+                field(ShowAllColours_G; ShowAllColours_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the document contains all colours.';
+                    Caption = 'All Colours';
+                }
+                field(ShippingagentCode; "BET FN Shipping Agent Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Agent Code.';
+                }
+                field("Shipping Agent Service Code"; "BET FN Shipping Agt Serv Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shipping Agent Service Code.';
+                }
+                field("Discount Type"; "BET FN Discount Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Discount Type.';
+                }
+                field("1. Discount %"; "BET FN Discount 1 Pctg")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 1. Discount %.';
+                }
+                field("2. Discount %"; "BET FN Discount 2 Pctg")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 2. Discount %.';
+                }
+                field("3. Discount %"; "BET FN Discount 3 Pctg")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 3. Discount %.';
+                }
+                field("4. Discount %"; "BET FN Discount 4 Pctg")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 4. Discount %.';
+                }
+                field("5. Discount %"; "BET FN Discount 5 Pctg")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the 5. Discount %.';
+                }
+                field("Total Discount %"; "BET FN Total Discount Pctg")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Discount %.';
+                }
+                field(OrderTypeVariable; "BET FN Order Type Variable")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Order Type (variable).';
+                    Importance = Promoted;
+                }
+                field("Replenishment No."; "BET FN Replenishment No")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Replenishment No.';
+                }
+                field("NOS Order"; "BET FN NOS Order")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the order is a NOS-Order.';
+                }
+                field("Agent No."; "BET FN Agent No")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Agent No.';
+                }
+            }
+        }
+
+        addlast("Foreign Trade")
+        {
+            field("Language Code"; "Language Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Language Code.';
+                Importance = Promoted;
+            }
+        }
+
+        addfirst(factboxes)
+        {
+            // part(AttachmentPreviewPart; "Attachment Preview Part")
+            // {
+            //    ApplicationArea = All;
+            //     Provider = PurchLines;
+            //     SubPageLink = "Item Filter" = FIELD("No."),
+            //                   "Colour Filter" = FIELD(Colour);
+            // }
+            part(ItemPicturePart; "BET FN Item Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = PurchLines;
+                SubPageLink = "No." = FIELD("No.");
+                SubPageView = SORTING("No.");
+            }
+        }
+    }
+
+    actions
+    {
+        addafter(Statistics)
+        {
+            action("BET FN Statistic")
+            {
+                ApplicationArea = All;
+                Caption = 'OTB Statistic';
+                Tooltip = 'OTB Statistic';
+                Image = CalculatePlan;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    PurchHead_LT: Record "Purchase Header";
+                begin
+                    PurchHead_LT.Reset();
+                    PurchHead_LT.SetRange("Document Type", "Document Type");
+                    PurchHead_LT.SetRange("No.", "No.");
+                    if PurchHead_LT.FindFirst() then
+                        Page.Run(Page::"BET FN OTB Statistic", PurchHead_LT);
+                end;
+            }
+        }
+
+        addlast("O&rder")
+        {
+            // action("Single Pmt. Bank Account")
+            // {
+            //    ApplicationArea = All;
+            //     Caption = 'Single Pmt. Bank Account';
+            // Tooltip = 'Single Pmt. Bank Account';
+            //     Image = BankAccount;
+            // }
+            action("BET FN &External Procedures")
+            {
+                ApplicationArea = All;
+                Caption = '&External Procedures';
+                Tooltip = '&External Procedures';
+                Image = ExternalDocument;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef_LRR: RecordRef;
+                begin
+                    RecordRef_LRR.GetTable(Rec);
+                    FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                end;
+            }
+        }
+
+        addafter(Receipts)
+        {
+            action("BET FN Receipt Lines")
+            {
+                ApplicationArea = All;
+                Caption = 'Receipt Lines';
+                Tooltip = 'Receipt Lines';
+                Image = ReceiptLines;
+                RunObject = Page "Whse. Receipt Lines";
+                RunPageLink = "Source Type" = CONST(39),
+                                  "Source Subtype" = FIELD("Document Type"),
+                                  "Source No." = FIELD("No.");
+                RunPageView = SORTING("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+            }
+        }
+
+        modify(Invoices)
+        {
+            trigger OnBeforeAction()
+            var
+                AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+            begin
+                AvailabilityCalcMgt_LC.ShowPurchInvoicesFromOrder("No.");
+            end;
+        }
+
+        addlast(Documents)
+        {
+            action("BET FN Approvals")
+            {
+                ApplicationArea = All;
+                Caption = 'Approvals';
+                Tooltip = 'Approvals';
+                Image = Approvals;
+
+                trigger OnAction()
+                var
+                    ApprovalEntries: Page "Approval Entries";
+                begin
+                    ApprovalEntries.Setfilters(Database::"Purchase Header", "Document Type", "No.");
+                    ApprovalEntries.Run();
+                end;
+            }
+            // action(Action5157804)
+            // {
+            //    ApplicationArea = All;
+            //     Caption = 'Single Pmt. Bank Account';
+            // Tooltip = 'Single Pmt. Bank Account';
+            //     Image = BankAccount;
+            // }
+            action("BET FN Identification Nos")
+            {
+                ApplicationArea = All;
+                Caption = 'Ident Nos.';
+                Tooltip = 'Ident Nos.';
+                Image = NumberGroup;
+                RunObject = Page "BET FN Identification Nos Lt";
+                RunPageLink = "Document No." = FIELD("No.");
+                RunPageView = SORTING("Document No.");
+                Visible = false;
+            }
+            action("BET FN Label Print Jobs")
+            {
+                ApplicationArea = All;
+                Caption = 'Label Print Jobs';
+                Image = PrintChecklistReport;
+                RunObject = Page "BET FN Label Print Jobs";
+                RunPageLink = "Source Type" = CONST(38),
+                                  "Source Subtype" = CONST(1),
+                                  "Source No." = FIELD("No.");
+                ToolTip = 'Shows all label print jobs that were created from this purchase order.';
+            }
+            action("BET FN OUT ORDERS")
+            {
+                ApplicationArea = All;
+                Caption = 'OUT ORDERS';
+                Tooltip = 'OUT ORDERS';
+                Image = Document;
+                RunObject = Page "BET FN EDI Export Handler List";
+                RunPageLink = "Source Type" = CONST(38),
+                                  "Source Subtype" = FIELD("Document Type"),
+                                  "Source No." = FIELD("No.");
+                RunPageView = SORTING("Source No.", "Source Type", "Source Subtype");
+            }
+            action("BET FN Advices2")
+            {
+                ApplicationArea = All;
+                Caption = 'Advices';
+                Tooltip = 'Advices';
+                Image = ViewOrder;
+                RunObject = Page "BET FN Advice List";
+                RunPageLink = "First Order No." = FIELD("No.");
+                RunPageView = SORTING("No.");
+            }
+            action("BET FN Advices")
+            {
+                ApplicationArea = All;
+                Caption = 'Advices';
+                Tooltip = 'Advices';
+                Image = ViewPostedOrder;
+                RunObject = Page "BET FN Posted Advice List";
+                RunPageLink = "First Order No." = FIELD("No.");
+                RunPageView = SORTING("No.");
+            }
+            action("BET FN Quality Check Documents")
+            {
+                ApplicationArea = All;
+                Caption = 'Quality Check Documents';
+                Tooltip = 'Quality Check Documents';
+                Image = Documents;
+                RunObject = Page "BET FN Quality Checksum";
+                RunPageLink = "Order No." = FIELD("No.");
+            }
+            action("BET FN Component Providings")
+            {
+                ApplicationArea = All;
+                Caption = 'Component Providings';
+                Tooltip = 'Component Providings';
+                Image = ItemVariant;
+
+                trigger OnAction()
+                var
+                    PurchaseComponentMgt_LC: Codeunit "BET FN Purchase Component Mgt";
+                begin
+                    // beterna MTH 16.08.18...
+                    Clear(PurchaseComponentMgt_LC);
+                    PurchaseComponentMgt_LC.GetComponentProvidings(Rec);
+                    // ...beterna MTH 16.08.18
+                end;
+            }
+        }
+
+        addlast(navigation)
+        {
+            group("&Distribute")
+            {
+                Caption = '&Distribute';
+                action("BET FN &Distribute By Branch")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Distribute by Branches';
+                    Tooltip = '&Distribute by Branches';
+                    Image = OrderTracking;
+                    Promoted = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    var
+                        DistributionHeader_LT: Record "BET FN Distribution Hdr Purch";
+                        ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
+                        DirectOrderCannotDistributeErr: Label 'Direct order can not distribute %1once more.', Comment = '%1';
+                    begin
+                        if "BET FN Direct Order" then
+                            Error(DirectOrderCannotDistributeErr, "No.");
+
+                        // CurrPage.PurchLines.Page.CreateItem();   // BEDAV MTH 29.06.15 ausk.
+                        Clear(ItemDistributionMgt_LC);
+                        ItemDistributionMgt_LC.CreateDistribHeaderFromPurchOrder(Rec);
+                        Commit();
+
+                        DistributionHeader_LT.Reset();
+                        DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Purchase);
+                        DistributionHeader_LT.SetRange("Source Document No.", "No.");
+                        Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeader_LT)
+                    end;
+                }
+                action("BET FN Verteilerposten")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Verteilerposten';
+                    Tooltip = 'Verteilerposten';
+                    Image = Entries;
+                    RunObject = Page "BET FN Distribution Entry List";
+                    RunPageLink = "Source Type" = CONST(39),
+                                "Source Subtype" = FIELD("Document Type"),
+                                "Source No." = FIELD("No.");
+                    RunPageView = SORTING("Source No.", "Source Type", "Distribution No.");
+                }
+                action("BET FN Order Split Single Sizes")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Order Split Single Sizes';
+                    Tooltip = 'Order Split Single Sizes';
+                    Image = NewTimesheet;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        OrderSplitMgt_LC: Codeunit "BET FN Purchase Order Spt Mgt";
+                    begin
+                        Clear(OrderSplitMgt_LC);
+                        OrderSplitMgt_LC.CallOrderSplit(Rec);
+                    end;
+                }
+                action("BET FN Order Split List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Order Split List';
+                    Tooltip = 'Order Split List';
+                    Image = Timesheet;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedIsBig = true;
+                    RunObject = Page "BET FN Purchase Order Split Lt";
+                    RunPageLink = "Source Document No." = FIELD("No.");
+                }
+                action("BET FN Splited Purchase Orders")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Splited Purchase Orders';
+                    Tooltip = 'Splited Purchase Orders';
+                    Image = CreateLinesFromTimesheet;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedIsBig = true;
+                    RunObject = Page "Purchase Order List";
+                    RunPageLink = "BET FN Attached To Order" = FIELD("No.");
+                }
+            }
+        }
+
+        addafter(MoveNegativeLines)
+        {
+            action("BET FN Get Items From Quote")
+            {
+                ApplicationArea = All;
+                Caption = 'Get items from quote';
+                Tooltip = 'Get items from quote';
+                Image = GetLines;
+                ShortCutKey = 'Shift+F11';
+
+                trigger OnAction()
+                begin
+                    GetQuoteLines_FN(Rec);
+                end;
+            }
+        }
+
+        addafter("F&unctions")
+        {
+            action("BET FN Create Label Print Job")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Label Print Job';
+                Description = 'FN,LPJ';
+                Image = PrintForm;
+                ToolTip = 'One label print job per label type of the used items in the purchase order will be created.';
+
+                trigger OnAction()
+                var
+                    LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
+                begin
+                    // beterna THK 17.04.20
+                    LabelPrintJobMgt_LC.CreateLabelPrintJobFromPurchaseOrder(Rec, false, false, false, true);
+                end;
+            }
+            action("BET FN Create OUT ORDERS Manual")
+            {
+                ApplicationArea = All;
+                Caption = 'Create OUT ORDERS (Manual)';
+                Tooltip = 'Create OUT ORDERS (Manual)';
+                Image = NewDocument;
+
+                trigger OnAction()
+                var
+                    EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+                    EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+                begin
+                    // BEDAV CZ 10.03.16
+                    EDIExportMgt_LC.CreateEdiExportHandlerEntry(Database::"Purchase Header", "Document Type".AsInteger(), "No.", EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS", EDIExportHandler_LT, EDIExportHandler_LT.Status::Create, true, 0);
+                end;
+            }
+
+            action("BET FN Process Chain")
+            {
+                ApplicationArea = All;
+                Caption = 'Process chain';
+                Tooltip = 'Process chain';
+                Image = Shipment;
+
+                trigger OnAction()
+                var
+                    ProcessChainHeader_LT: Record "BET FN Process Chain Header";
+                begin
+                    ProcessChainHeader_LT.Reset();
+                    ProcessChainHeader_LT.SetCurrentKey("Assigned Order No.");
+                    ProcessChainHeader_LT.SetRange("Assigned Order No.", "No.");
+                    if not ProcessChainHeader_LT.FindFirst() then begin
+                        ProcessChainHeader_LT.Init();
+                        ProcessChainHeader_LT."No." := '';
+                        ProcessChainHeader_LT."Assigned Order No." := "No.";
+                        ProcessChainHeader_LT.Insert(true);
+                    end;
+                    Commit();
+                    Page.RunModal(Page::"BET FN Process Chain List", ProcessChainHeader_LT);
+                end;
+            }
+            group(Cancel)
+            {
+                Caption = 'Cancel';
+                Image = CancelAllLines;
+                action("BET FN Activate Cancel")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Activate cancel';
+                    Tooltip = 'Activate cancel';
+                    Image = Start;
+
+                    trigger OnAction()
+                    begin
+                        CurrPage.PurchLines.Page.CancelSelectedLines(true);
+                        CurrPage.Update(false);
+                    end;
+                }
+                action("BET FN Deactivate Cancel")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Deactivate cancel';
+                    Tooltip = 'Deactivate cancel';
+                    Image = Stop;
+
+                    trigger OnAction()
+                    begin
+                        CurrPage.PurchLines.Page.CancelSelectedLines(false);
+                        CurrPage.Update(false);
+                    end;
+                }
+            }
+            action("BET FN Create &Keep In Stock Qties.")
+            {
+                ApplicationArea = All;
+                Caption = 'Create &Keep in Stock Qties.';
+                Tooltip = 'Create &Keep in Stock Qties.';
+                Image = CreateForm;
+
+                trigger OnAction()
+                var
+                    KeepInStockMgt_LC: Codeunit "BET FN Keep In Stock Mgt";
+                    CreateKeepInStockQtyQst: Label 'Would you like to create the keep in stock quantities?';
+                begin
+                    // Fashion BEDAV YB 29.11.16 ...
+                    if not Confirm(CreateKeepInStockQtyQst) then
+                        exit;
+
+                    KeepInStockMgt_LC.CreateKeepInStockQtyFromPurchOrder(Rec, true);
+                    // ... Fashion BEDAV YB 29.11.16
+                end;
+            }
+            action("BET FN Create Identification Numbers")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Ident Numbers';
+                Tooltip = 'Create Ident Numbers';
+                Image = CreateSerialNo;
+
+                trigger OnAction()
+                var
+                    IdentNoMgt_LC: Codeunit "BET FN Identification No Mgt";
+                    IdentNumbersCreatedMsg: Label 'Ident Numbers created';
+                begin
+                    IdentNoMgt_LC.CreateIdentNoFromPurchOrder(Rec);
+                    Message(IdentNumbersCreatedMsg);
+                end;
+            }
+        }
+
+        addlast(Print)
+        {
+            action("BET FN E-Mail Confirmation")
+            {
+                ApplicationArea = All;
+                Caption = 'Email Confirmation';
+                Tooltip = 'Email Confirmation';
+                Ellipsis = true;
+                Image = Email;
+
+                trigger OnAction()
+                var
+                    DocumentPrintFunctions_LC: Codeunit "BET FN Document Print Funcs";
+                begin
+                    DocumentPrintFunctions_LC.EmailPurchOrder_FN(Rec);  // beterna CLI 10.05.19
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage.PurchLines.Page.SetVendorColourVisible("Buy-from Vendor No.");  // BEDAV USC 05.11.15
+    end;
+
+    trigger OnOpenPage()
+    var
+        ProvidingSetup_LT: Record "BET FN Providing Setup";
+    begin
+        ShowAllColours_G := true;
+
+        // beterna MTH 25.07.18...
+        if not ProvidingSetup_LT.Get() then
+            Clear(ProvidingSetup_LT);
+
+        ProductionSubVisibile_G := ProvidingSetup_LT."Component Providing active";
+        // ...beterna MTH 25.07.18
+    end;
+
+    var
+        IsCompleteDocument_G: Boolean;
+        ProductionSubVisibile_G: Boolean;
+        ShowAllColours_G: Boolean;
+
+    [Scope('OnPrem')]
+    procedure GetQuoteLines_FN(PurchaseHeader_PT: Record "Purchase Header")
+    var
+        PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
+    begin
+        Clear(PurchLinSel_LP);
+        PurchLinSel_LP.SetValuesFromPurchaseOrder(PurchaseHeader_PT);
+        PurchLinSel_LP.LookupMode(true);
+        PurchLinSel_LP.RunModal();
+    end;
+}

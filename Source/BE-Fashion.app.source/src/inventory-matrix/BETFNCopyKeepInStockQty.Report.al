@@ -1,0 +1,109 @@
+/// <summary>
+/// [inventory-matrix]
+/// Modules: 
+/// </summary>
+report 5079389 "BET FN Copy Keep In Stock Qty"
+{
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Copy Keep in Stock Quantity';
+    ProcessingOnly = true;
+
+    dataset
+    {
+        dataitem(Item; Item)
+        {
+            RequestFilterFields = "No.", "Item Category Code", "BET FN Brand";
+
+            trigger OnAfterGetRecord()
+            var
+                CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
+            begin
+                Clear(CreateInventoryMatrix_LC);
+                CreateInventoryMatrix_LC.CopyKeepInStockQty(TempInventoryMatrixRec_GTT, TempInventoryMatrix_GTT, Item, IgnoreColours_P,
+                                                            DeleteExistingKeepInStockQty_G, LocationFilter_G);
+
+
+                CurrReport.Break();
+            end;
+
+            trigger OnPreDataItem()
+            begin
+                if LocationFilter_G = '' then
+                    if not Confirm(CopyWithoutLocationFilterQst) then
+                        Error(CancelledByUserErr);
+            end;
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+            area(content)
+            {
+                group(Options)
+                {
+                    Caption = 'Options';
+                    field(LocationFilter; LocationFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'From Location filter';
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            Location_LT: Record Location;
+                        begin
+                            LocationFilter_G := '';
+                            Location_LT.Reset();
+                            if Page.RunModal(0, Location_LT) = Action::LookupOK then
+                                LocationFilter_G := Location_LT.Code;
+                        end;
+                    }
+                    field(IgnoreColours; IgnoreColours_P)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Ignore Colours';
+                    }
+                    field(DeleteExistingKeepInStockQty; DeleteExistingKeepInStockQty_G)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'For item selection delete keep in stock quantities at beginning.';
+                    }
+                }
+            }
+        }
+
+        actions
+        {
+        }
+    }
+
+    labels
+    {
+    }
+
+    var
+        TempInventoryMatrixRec_GTT: Record "BET FN Inventory Matrix" temporary;
+        TempInventoryMatrix_GTT: Record "BET FN Inventory Matrix" temporary;
+        DeleteExistingKeepInStockQty_G: Boolean;
+        IgnoreColours_P: Boolean;
+        LocationFilter_G: Code[50];
+        CopyWithoutLocationFilterQst: Label 'Do you really want to copy without Location Filter?';
+        CancelledByUserErr: Label 'Cancelled by user.';
+
+    [Scope('OnPrem')]
+    procedure SetMatrix(var InventoryMatrixRec_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
+    begin
+        TempInventoryMatrixRec_GTT := InventoryMatrixRec_PT;
+        InventoryMatrix_PT.Reset();
+        if InventoryMatrix_PT.Find('-') then
+            repeat
+                TempInventoryMatrix_GTT.Init();
+                TempInventoryMatrix_GTT.TransferFields(InventoryMatrix_PT);
+                TempInventoryMatrix_GTT.Insert();
+            until InventoryMatrix_PT.Next() = 0;
+    end;
+}
+

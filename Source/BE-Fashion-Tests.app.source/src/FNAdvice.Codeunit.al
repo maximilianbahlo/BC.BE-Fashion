@@ -21,7 +21,7 @@ codeunit 92014 "FN Advice"
     [Test]
     procedure CreatePurchOrderWithWhseReceiptAndAdvice()
     var
-        AdviceHeader: Record "Advice Header";
+        AdviceHeader: Record "BET FN Advice Header";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         Vendor: Record Vendor;
@@ -55,8 +55,8 @@ codeunit 92014 "FN Advice"
         WarehouseReceiptLine.FindSet();
 
         WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
-        WarehouseReceiptHeader."Create Advice" := TRUE;
-        WarehouseReceiptHeader."Expected Receipt Date" := WorkDate();
+        WarehouseReceiptHeader."BET FN Create Advice" := TRUE;
+        WarehouseReceiptHeader."BET FN Expected Receipt Date" := WorkDate();
         WarehouseReceiptHeader.Modify();
         // 2. Mit Schleife über alle WE-Zeilen laufen und "Menge akt. Lieferung" gleich der Menge setzen (eventuell validiereun, wenn notwendig)
         REPEAT
@@ -69,7 +69,7 @@ codeunit 92014 "FN Advice"
 
         // [THEN] Prüfen, ob Avis erstellt wurde
         Location.Get(Vendor."Location Code");
-        Location.TESTFIELD("Advice Location", TRUE);
+        Location.TESTFIELD("BET FN Advice Location", TRUE);
         Vendor.TESTFIELD("Location Code", Location.Code);
         PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
         PurchaseHeader.TESTFIELD(Status, PurchaseHeader.Status::Released);
@@ -83,7 +83,7 @@ codeunit 92014 "FN Advice"
     [Test]
     procedure CreatePurchOrderWithWhseReceiptAndAdviceAndPostAdvice()
     var
-        AdviceHeader: Record "Advice Header";
+        AdviceHeader: Record "BET FN Advice Header";
         ItemLedgerEntry: Record "Item Ledger Entry";
         Location: Record Location;
         PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
@@ -95,8 +95,8 @@ codeunit 92014 "FN Advice"
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
-        GetSourceAdvices: Report "Get Source Advices";
-        WhsePostReceiptFN: Codeunit "Whse.-Post Receipt FN";
+        GetSourceAdvices: Report "BET FN Get Source Advices";
+        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt FN";
     begin
         // beterna SKe 24.07.2019
         // [FEATURE] [Purchase] [ADVICE]
@@ -125,8 +125,8 @@ codeunit 92014 "FN Advice"
         WarehouseReceiptLine.FindSet();
 
         WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
-        WarehouseReceiptHeader."Create Advice" := TRUE;
-        WarehouseReceiptHeader."Expected Receipt Date" := WorkDate();
+        WarehouseReceiptHeader."BET FN Create Advice" := TRUE;
+        WarehouseReceiptHeader."BET FN Expected Receipt Date" := WorkDate();
         WarehouseReceiptHeader.Modify();
         REPEAT
             WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
@@ -146,18 +146,18 @@ codeunit 92014 "FN Advice"
 
         CLEAR(WarehouseReceiptHeader);
         LibraryWarehouse.CreateWarehouseReceiptHeader(WarehouseReceiptHeader);
-        WarehouseReceiptHeader.Validate("Destination Type", WarehouseReceiptHeader."Destination Type"::Vendor);
-        WarehouseReceiptHeader.Validate("Destination No.", PurchaseHeader."Buy-from Vendor No.");
-        WarehouseReceiptHeader.Validate("Location Code", Location."Advice Default Target Location");
+        WarehouseReceiptHeader.Validate("BET FN Destination Type", WarehouseReceiptHeader."BET FN Destination Type"::Vendor);
+        WarehouseReceiptHeader.Validate("BET FN Destination No", PurchaseHeader."Buy-from Vendor No.");
+        WarehouseReceiptHeader.Validate("Location Code", Location."BET FN Advice Def Target Loc");
         WarehouseReceiptHeader.Modify();
 
         WarehouseRequest.SetRange(Type, WarehouseRequest.Type::Inbound);
         WarehouseRequest.SetRange("Source No.", AdviceHeader."No.");
         WarehouseRequest.SetRange("Document Status", WarehouseRequest."Document Status"::Released);
         WarehouseRequest.SetRange("Destination Type", WarehouseRequest."Destination Type"::Vendor);
-        WarehouseRequest.SetRange("Destination No.", WarehouseReceiptHeader."Vendor No.");
+        WarehouseRequest.SetRange("Destination No.", WarehouseReceiptHeader."BET FN Vendor No");
         WarehouseRequest.SetRange("Location Code", WarehouseReceiptHeader."Location Code");
-        WarehouseRequest.SetRange("Currency Code", WarehouseReceiptHeader."Currency Code");
+        WarehouseRequest.SetRange("BET FN Currency Code", WarehouseReceiptHeader."BET FN Currency Code");
         WarehouseRequest.SetRange("Completely Handled", FALSE);
         WarehouseRequest.FindFirst();
 
@@ -190,7 +190,7 @@ codeunit 92014 "FN Advice"
         PostedWhseReceiptLine.SetRange("No.", PostedWhseReceiptHeader."No.");
         PostedWhseReceiptLine.FindSet();
         repeat
-            PostedWhseReceiptLine.TestField("Posted Source Document FN", PostedWhseReceiptLine."Posted Source Document FN"::"Posted Advice");
+            PostedWhseReceiptLine.TestField("BET FN Posted Source Doc FN", PostedWhseReceiptLine."BET FN Posted Source Doc FN"::"Posted Advice");
         until PostedWhseReceiptLine.Next() = 0;
 
         // [THEN] Die Artikel müssen vom Avislagerort an Ziellagerort umgelagert sein ToDo
@@ -207,10 +207,10 @@ codeunit 92014 "FN Advice"
             ItemLedgerEntry.SetRange(Quantity, -PurchaseLine.Quantity);
             Assert.RecordIsNotEmpty(ItemLedgerEntry);
 
-            // all stock on main location ("Advice Default Target Location") (positive ile)
+            // all stock on main location ("BET FN Advice Def Target Loc") (positive ile)
             ItemLedgerEntry.SetRange("Item No.", PurchaseLine."No.");
             ItemLedgerEntry.SetRange("Variant Code", PurchaseLine."Variant Code");
-            ItemLedgerEntry.SetRange("Location Code", Location."Advice Default Target Location");
+            ItemLedgerEntry.SetRange("Location Code", Location."BET FN Advice Def Target Loc");
             ItemLedgerEntry.SetRange(Quantity, PurchaseLine.Quantity);
             Assert.RecordIsNotEmpty(ItemLedgerEntry);
         until PurchaseLine.Next() = 0;
@@ -220,12 +220,12 @@ codeunit 92014 "FN Advice"
     [Test]
     procedure PostAdviceWithCronusWhseEntryPosting()
     var
-        AdviceHeader: Record "Advice Header";
+        AdviceHeader: Record "BET FN Advice Header";
         Bin: Record Bin;
         ItemLedgerEntry: Record "Item Ledger Entry";
         AdviceLocation: Record Location;
         Location: Record Location;
-        PostedAdviceHeader: Record "Posted Advice Header";
+        PostedAdviceHeader: Record "BET FN Posted Advice Header";
         PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
         PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
         PurchaseHeader: Record "Purchase Header";
@@ -235,8 +235,8 @@ codeunit 92014 "FN Advice"
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
-        GetSourceAdvices: Report "Get Source Advices";
-        WhsePostReceiptFN: Codeunit "Whse.-Post Receipt FN";
+        GetSourceAdvices: Report "BET FN Get Source Advices";
+        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt FN";
         NoOfILE: Integer;
         NoOfWE: Integer;
     begin
@@ -251,7 +251,7 @@ codeunit 92014 "FN Advice"
         Location.Get(Vendor."Location Code");
 
         // Add bin to advice location
-        AdviceLocation.Get(Location."Advice Default Target Location");
+        AdviceLocation.Get(Location."BET FN Advice Def Target Loc");
         LibraryWarehouse.CreateBin(Bin, AdviceLocation.Code, LibraryUtility.GenerateGUID(), '', '');
         AdviceLocation."Bin Mandatory" := true;
         AdviceLocation."Receipt Bin Code" := Bin.Code;
@@ -268,8 +268,8 @@ codeunit 92014 "FN Advice"
         WarehouseReceiptLine.FindSet();
 
         WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
-        WarehouseReceiptHeader."Create Advice" := true;
-        WarehouseReceiptHeader."Expected Receipt Date" := WorkDate();
+        WarehouseReceiptHeader."BET FN Create Advice" := true;
+        WarehouseReceiptHeader."BET FN Expected Receipt Date" := WorkDate();
         WarehouseReceiptHeader.Modify();
         repeat
             WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
@@ -289,18 +289,18 @@ codeunit 92014 "FN Advice"
 
         Clear(WarehouseReceiptHeader);
         LibraryWarehouse.CreateWarehouseReceiptHeader(WarehouseReceiptHeader);
-        WarehouseReceiptHeader.Validate("Destination Type", WarehouseReceiptHeader."Destination Type"::Vendor);
-        WarehouseReceiptHeader.Validate("Destination No.", PurchaseHeader."Buy-from Vendor No.");
-        WarehouseReceiptHeader.Validate("Location Code", Location."Advice Default Target Location");
+        WarehouseReceiptHeader.Validate("BET FN Destination Type", WarehouseReceiptHeader."BET FN Destination Type"::Vendor);
+        WarehouseReceiptHeader.Validate("BET FN Destination No", PurchaseHeader."Buy-from Vendor No.");
+        WarehouseReceiptHeader.Validate("Location Code", Location."BET FN Advice Def Target Loc");
         WarehouseReceiptHeader.Modify();
 
         WarehouseRequest.SetRange(Type, WarehouseRequest.Type::Inbound);
         WarehouseRequest.SetRange("Source No.", AdviceHeader."No.");
         WarehouseRequest.SetRange("Document Status", WarehouseRequest."Document Status"::Released);
         WarehouseRequest.SetRange("Destination Type", WarehouseRequest."Destination Type"::Vendor);
-        WarehouseRequest.SetRange("Destination No.", WarehouseReceiptHeader."Vendor No.");
+        WarehouseRequest.SetRange("Destination No.", WarehouseReceiptHeader."BET FN Vendor No");
         WarehouseRequest.SetRange("Location Code", WarehouseReceiptHeader."Location Code");
-        WarehouseRequest.SetRange("Currency Code", WarehouseReceiptHeader."Currency Code");
+        WarehouseRequest.SetRange("BET FN Currency Code", WarehouseReceiptHeader."BET FN Currency Code");
         WarehouseRequest.SetRange("Completely Handled", false);
         WarehouseRequest.FindFirst();
 
@@ -336,7 +336,7 @@ codeunit 92014 "FN Advice"
         PostedWhseReceiptLine.SetRange("No.", PostedWhseReceiptHeader."No.");
         PostedWhseReceiptLine.FindSet();
         repeat
-            PostedWhseReceiptLine.TestField("Source Document FN", PostedWhseReceiptLine."Source Document FN"::Advice);
+            PostedWhseReceiptLine.TestField("BET FN Source Document Fashion", PostedWhseReceiptLine."BET FN Source Document Fashion"::Advice);
 
             // Transfer - Neg Adj.
             ItemLedgerEntry.Reset();
@@ -384,12 +384,12 @@ codeunit 92014 "FN Advice"
     [Test]
     procedure PostAdviceWithFNWhseEntryPosting()
     var
-        AdviceHeader: Record "Advice Header";
+        AdviceHeader: Record "BET FN Advice Header";
         Bin: Record Bin;
         ItemLedgerEntry: Record "Item Ledger Entry";
         AdviceLocation: Record Location;
         Location: Record Location;
-        PostedAdviceHeader: Record "Posted Advice Header";
+        PostedAdviceHeader: Record "BET FN Posted Advice Header";
         PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
         PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
         PurchaseHeader: Record "Purchase Header";
@@ -399,8 +399,8 @@ codeunit 92014 "FN Advice"
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
-        GetSourceAdvices: Report "Get Source Advices";
-        WhsePostReceiptFN: Codeunit "Whse.-Post Receipt FN";
+        GetSourceAdvices: Report "BET FN Get Source Advices";
+        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt FN";
         NoOfILE: Integer;
         NoOfWE: Integer;
     begin
@@ -416,7 +416,7 @@ codeunit 92014 "FN Advice"
         Location.Get(Vendor."Location Code");
 
         // Add bin to advice location
-        AdviceLocation.Get(Location."Advice Default Target Location");
+        AdviceLocation.Get(Location."BET FN Advice Def Target Loc");
         LibraryWarehouse.CreateBin(Bin, AdviceLocation.Code, LibraryUtility.GenerateGUID(), '', '');
         AdviceLocation."Bin Mandatory" := true;
         AdviceLocation."Receipt Bin Code" := Bin.Code;
@@ -433,8 +433,8 @@ codeunit 92014 "FN Advice"
         WarehouseReceiptLine.FindSet();
 
         WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
-        WarehouseReceiptHeader."Create Advice" := true;
-        WarehouseReceiptHeader."Expected Receipt Date" := WorkDate();
+        WarehouseReceiptHeader."BET FN Create Advice" := true;
+        WarehouseReceiptHeader."BET FN Expected Receipt Date" := WorkDate();
         WarehouseReceiptHeader.Modify();
         repeat
             WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
@@ -454,18 +454,18 @@ codeunit 92014 "FN Advice"
 
         Clear(WarehouseReceiptHeader);
         LibraryWarehouse.CreateWarehouseReceiptHeader(WarehouseReceiptHeader);
-        WarehouseReceiptHeader.Validate("Destination Type", WarehouseReceiptHeader."Destination Type"::Vendor);
-        WarehouseReceiptHeader.Validate("Destination No.", PurchaseHeader."Buy-from Vendor No.");
-        WarehouseReceiptHeader.Validate("Location Code", Location."Advice Default Target Location");
+        WarehouseReceiptHeader.Validate("BET FN Destination Type", WarehouseReceiptHeader."BET FN Destination Type"::Vendor);
+        WarehouseReceiptHeader.Validate("BET FN Destination No", PurchaseHeader."Buy-from Vendor No.");
+        WarehouseReceiptHeader.Validate("Location Code", Location."BET FN Advice Def Target Loc");
         WarehouseReceiptHeader.Modify();
 
         WarehouseRequest.SetRange(Type, WarehouseRequest.Type::Inbound);
         WarehouseRequest.SetRange("Source No.", AdviceHeader."No.");
         WarehouseRequest.SetRange("Document Status", WarehouseRequest."Document Status"::Released);
         WarehouseRequest.SetRange("Destination Type", WarehouseRequest."Destination Type"::Vendor);
-        WarehouseRequest.SetRange("Destination No.", WarehouseReceiptHeader."Vendor No.");
+        WarehouseRequest.SetRange("Destination No.", WarehouseReceiptHeader."BET FN Vendor No");
         WarehouseRequest.SetRange("Location Code", WarehouseReceiptHeader."Location Code");
-        WarehouseRequest.SetRange("Currency Code", WarehouseReceiptHeader."Currency Code");
+        WarehouseRequest.SetRange("BET FN Currency Code", WarehouseReceiptHeader."BET FN Currency Code");
         WarehouseRequest.SetRange("Completely Handled", false);
         WarehouseRequest.FindFirst();
 
@@ -501,7 +501,7 @@ codeunit 92014 "FN Advice"
         PostedWhseReceiptLine.SetRange("No.", PostedWhseReceiptHeader."No.");
         PostedWhseReceiptLine.FindSet();
         repeat
-            PostedWhseReceiptLine.TestField("Source Document FN", PostedWhseReceiptLine."Source Document FN"::Advice);
+            PostedWhseReceiptLine.TestField("BET FN Source Document Fashion", PostedWhseReceiptLine."BET FN Source Document Fashion"::Advice);
 
             // [THEN] Transfer - Negative Adjustment must be posted
             ItemLedgerEntry.Reset();
@@ -550,14 +550,14 @@ codeunit 92014 "FN Advice"
     [HandlerFunctions('AdviceCardConfirmHandler,WhseRecPageHandler,WhseRecCreatedMsgHandler')]
     procedure CreateWhseReceiptFromAdvicePage()
     var
-        AdviceHeader: Record "Advice Header";
+        AdviceHeader: Record "BET FN Advice Header";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         Vendor: Record Vendor;
         WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        AdvicePage: TestPage Advice;
+        AdvicePage: TestPage "BET FN Advice";
     begin
         // beterna SKe 10.08.2020
         // [FEATURE] [Purchase] [Advice]
@@ -579,8 +579,8 @@ codeunit 92014 "FN Advice"
         WarehouseReceiptLine.FindSet();
 
         WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
-        WarehouseReceiptHeader."Create Advice" := true;
-        WarehouseReceiptHeader."Expected Receipt Date" := WorkDate();
+        WarehouseReceiptHeader."BET FN Create Advice" := true;
+        WarehouseReceiptHeader."BET FN Expected Receipt Date" := WorkDate();
         WarehouseReceiptHeader.Modify();
         repeat
             WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
@@ -632,7 +632,7 @@ codeunit 92014 "FN Advice"
 
     local procedure EnableFNWhseEntryPosting()
     var
-        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
         // beterna SKe 06.06.2019
         // Nachgelagerte FN Whse Buchung aktivieren

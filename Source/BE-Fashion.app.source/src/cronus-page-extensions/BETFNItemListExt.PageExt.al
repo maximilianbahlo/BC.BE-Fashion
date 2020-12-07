@@ -1,0 +1,410 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407713 "BET FN Item List Ext" extends "Item List"
+{
+
+    layout
+    {
+        addafter("No.")
+        {
+            field("No. 2"; "No. 2")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the No. 2.';
+            }
+        }
+
+        addafter("Vendor No.")
+        {
+            field("Vendor Name"; "BET FN Vendor Name")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Vendor Name.';
+            }
+        }
+
+        addafter("Item Category Code")
+        {
+            field("Item Category Description"; "BET FN Item Category Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Item Category Description.';
+            }
+            field("Country/Region of Origin Code"; "Country/Region of Origin Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Country/Region of Origin Code.';
+            }
+            field("Country/Region Purchased Code"; "Country/Region Purchased Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Country/Region Purchased Code.';
+            }
+            field("Gross Weight"; "Gross Weight")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Gross Weight.';
+            }
+            field("Net Weight"; "Net Weight")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Net Weight.';
+            }
+            field("No Check Unit Cost necessary"; "BET FN No Check Unit Cost Nec")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies if a check of the Unit Cost is not necessary.';
+            }
+        }
+
+        addlast(Control1)
+        {
+            field("Description 2"; "Description 2")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Description 2.';
+            }
+            field("Model Status"; "BET FN Model Status")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Model Status.';
+            }
+            field(Division; "BET FN Division")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Division.';
+            }
+            field("Division Description"; "BET FN Division Description")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Division Description.';
+            }
+            field("Main Waregroup"; "BET FN Main Waregroup")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Main Waregroup.';
+            }
+            field("Main Waregroup Description"; "BET FN Main Waregroup Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Main Waregroup Description.';
+            }
+            field(Brand; "BET FN Brand")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Brand.';
+            }
+            field("Brand Description"; "BET FN Brand Description")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Brand Description.';
+            }
+            field(Collection; "BET FN Collection")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Collection.';
+            }
+            field("Collection Description"; "BET FN Collection Description")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Collection Description.';
+            }
+            field(Season; "BET FN Season")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Season.';
+            }
+        }
+
+        addfirst(factboxes)
+        {
+            part(Control5079261; "BET FN Fashion Item Dtl Part")
+            {
+                ApplicationArea = All;
+                SubPageLink = "No." = FIELD("No."),
+                              "Date Filter" = FIELD("Date Filter"),
+                              "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
+                              "Global Dimension 2 Filter" = FIELD("Global Dimension 1 Filter"),
+                              "Location Filter" = FIELD("Location Filter"),
+                              "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
+                              "Bin Filter" = FIELD("Bin Filter"),
+                              "Variant Filter" = FIELD("Variant Filter"),
+                              "Lot No. Filter" = FIELD("Lot No. Filter"),
+                              "Serial No. Filter" = FIELD("Serial No. Filter");
+            }
+            part(Control5079206; "BET FN Model Assgd Colrs FactB")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Item No." = FIELD("No.");
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        addfirst(Item)
+        {
+            action("BET FN Card")
+            {
+                ApplicationArea = All;
+                Caption = 'Card';
+                Tooltip = 'Card';
+                Image = ViewPage;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                begin
+                    case "BET FN Item Type" of
+                        "BET FN Item Type"::Production:
+                            Page.Run(Page::"BET FN Model Card", Rec);
+                        else
+                            Page.Run(Page::"Item Card", Rec);
+                    end;
+                end;
+            }
+        }
+
+        addafter("Va&riants")
+        {
+            action("BET FN AdvancedTexts")
+            {
+                ApplicationArea = All;
+                Caption = 'Advanced Texts';
+                Tooltip = 'Advanced Texts';
+                Image = Text;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
+                    RecordRef_LRR: RecordRef;
+                begin
+                    // TB
+                    RecordRef_LRR.GetTable(Rec);
+                    AdvancedTextMgt_LC.EditAdvancedText(RecordRef_LRR, true);
+                end;
+            }
+            action("BET FN &Picture")
+            {
+                ApplicationArea = All;
+                Caption = '&Picture';
+                Tooltip = '&Picture';
+                Image = Picture;
+                RunObject = Page "BET FN Item Picture Part";
+                RunPageLink = "No." = FIELD("No."),
+                                  "Date Filter" = FIELD("Date Filter"),
+                                  "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
+                                  "Global Dimension 2 Filter" = FIELD("Global Dimension 2 Filter"),
+                                  "Location Filter" = FIELD("Location Filter"),
+                                  "Drop Shipment Filter" = FIELD("Drop Shipment Filter"),
+                                  "Variant Filter" = FIELD("Variant Filter");
+            }
+        }
+
+        addafter("&Phys. Inventory Ledger Entries")
+        {
+            action("BET FN Deducer Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Deducer Entries';
+                Tooltip = 'Deducer Entries';
+                Image = ValueLedger;
+                RunObject = Page "BET FN Price Mgt Entries";
+                RunPageLink = "Item No." = FIELD("No.");
+                RunPageView = SORTING("Entry No.");
+            }
+            action("BET FN Sales Bonus Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Sales Bonus Entries';
+                Tooltip = 'Sales Bonus Entries';
+                Image = EntriesList;
+                RunObject = Page "BET FN Sales Bonus Entries";
+                RunPageLink = "Item No." = FIELD("No.");
+            }
+            action("BET FN Correction Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Correction Entries';
+                Tooltip = 'Correction Entries';
+                Image = EntriesList;
+                RunObject = Page "BET FN Correction Entry Item";
+                RunPageLink = "Item No." = FIELD("No.");
+                RunPageView = SORTING("Item No.", "Correction Done");
+            }
+            action("BET FN NOS Sales Entry To Replenish")
+            {
+                ApplicationArea = All;
+                Caption = 'NOS Sales Entry to Replenish';
+                Tooltip = 'NOS Sales Entry to Replenish';
+                Image = EntriesList;
+                RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
+                RunPageLink = "Item No." = FIELD("No.");
+                RunPageView = SORTING("Item No.");
+            }
+        }
+
+        addafter("Adjust Item Cost/Price")
+        {
+            action("BET FN Manual Restocking")
+            {
+                ApplicationArea = All;
+                Caption = 'Manual Restocking';
+                Tooltip = 'Manual Restocking';
+                Image = TransferToLines;
+
+                trigger OnAction()
+                var
+                    InventoryMatrixRestacking_LP: Page "BET FN Inventory Matrix Rstkg";
+                begin
+                    InventoryMatrixRestacking_LP.SetRecord(Rec);
+                    InventoryMatrixRestacking_LP.Run();
+                end;
+            }
+        }
+
+        addfirst(Availability)
+        {
+            group(Action5079301)
+            {
+                Caption = 'Inventory';
+                Image = Inventory;
+                action("BET FN Items b&y Colours And Sizes")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Items b&y colours and sizes';
+                    Tooltip = 'Items b&y colours and sizes';
+                    Image = ItemTrackingLines;
+                    Promoted = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    var
+                        InventoryMatrix_LP: Page "BET FN Inventory Matrix";
+                    begin
+                        Clear(InventoryMatrix_LP);
+                        InventoryMatrix_LP.SetItemNoFilter("No.");
+                        InventoryMatrix_LP.RunModal();
+                    end;
+                }
+                action("BET FN Advanced Inventory Information")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Advanced Inventory Information';
+                    Tooltip = 'Advanced Inventory Information';
+                    Image = ItemTracing;
+                    Promoted = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    var
+                        AdvancedInventoryInformation_LP: Page "BET FN Advanced Inventory Info";
+                    begin
+                        Clear(AdvancedInventoryInformation_LP);
+                        AdvancedInventoryInformation_LP.SetItemFilter("No.");
+                        AdvancedInventoryInformation_LP.Run();
+                    end;
+                }
+            }
+        }
+
+        movefirst(Action5079301; "Items b&y Location")
+
+        addlast("&Item Availability by")
+        {
+            action("BET FN Timeline")
+            {
+                ApplicationArea = Advanced;
+                Caption = 'Timeline';
+                Image = Timeline;
+                ToolTip = 'Get a graphical view of an item''s projected inventory based on future supply and demand events, with or without planning suggestions. The result is a graphical representation of the inventory profile.';
+
+                trigger OnAction()
+                begin
+                    ShowTimelineFromItem(Rec);
+                end;
+            }
+            action("BET FN Calculated")
+            {
+                ApplicationArea = All;
+                Caption = 'Calculated';
+                Tooltip = 'Calculated';
+                Image = ItemAvailability;
+                RunObject = Page "BET FN Whole Sale Availability";
+                RunPageLink = "Item No." = FIELD("No.");
+                RunPageView = SORTING("Item No.", "Colour Code");
+            }
+            action("BET FN Item Availibilitymatrix")
+            {
+                ApplicationArea = All;
+                Caption = 'Item Availibilitymatrix';
+                Tooltip = 'Item Availibilitymatrix';
+                Image = Reconcile;
+
+                trigger OnAction()
+                var
+                    ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
+                begin
+                    Clear(ItemAvailabilityMatrix_LP);
+                    ItemAvailabilityMatrix_LP.SetItemNoFilter("No.");
+                    ItemAvailabilityMatrix_LP.RunModal();
+                end;
+            }
+        }
+
+        addlast(Production)
+        {
+            action("BET FN &Reservation Entries")
+            {
+                ApplicationArea = All;
+                Caption = '&Reservation Entries';
+                Tooltip = '&Reservation Entries';
+                Image = ReservationLedger;
+                RunObject = Page "Reservation Entries";
+                RunPageLink = "Reservation Status" = CONST(Reservation),
+                                      "Item No." = FIELD("No.");
+                RunPageView = SORTING("Item No.", "Variant Code", "Location Code", "Reservation Status");
+            }
+            action("BET FN &Value Entries")
+            {
+                ApplicationArea = All;
+                Caption = '&Value Entries';
+                Tooltip = '&Value Entries';
+                Image = ValueLedger;
+                RunObject = Page "Value Entries";
+                RunPageLink = "Item No." = FIELD("No.");
+                RunPageView = SORTING("Item No.");
+            }
+            action("BET FN Item &Tracking Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Item &Tracking Entries';
+                Tooltip = 'Item &Tracking Entries';
+                Image = ItemTrackingLedger;
+
+                trigger OnAction()
+                var
+                    ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
+                begin
+                    ItemTrackingDocMgt.ShowItemTrackingForEntity(3, "No.", '', '', '');
+                end;
+            }
+            action("BET FN &Warehouse Entries")
+            {
+                ApplicationArea = All;
+                Caption = '&Warehouse Entries';
+                Tooltip = '&Warehouse Entries';
+                Image = BinLedger;
+                RunObject = Page "Warehouse Entries";
+                RunPageLink = "Item No." = FIELD("No.");
+                RunPageView = SORTING("Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code", "Lot No.", "Serial No.", "Entry Type", Dedicated);
+            }
+        }
+    }
+
+}

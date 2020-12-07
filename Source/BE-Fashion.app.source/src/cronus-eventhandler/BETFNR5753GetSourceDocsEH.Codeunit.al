@@ -1,0 +1,61 @@
+/// <summary>
+/// Codeunit contains event subscribers for report 5753 "Get Source Documents".
+/// Modules: [cronus-object-functions]
+/// </summary>
+codeunit 5232615 "BET FN R5753GetSourceDocsEH"
+{
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnSalesLineOnAfterCreateRcptHeader', '', false, false)]
+    local procedure OnSalesLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; SalesHeader: Record "Sales Header"; WarehouseRequest: Record "Warehouse Request")
+    var
+        GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
+    begin
+        // [cronus-object-functions] Fill FN fields on warehouse receipt header with values from sales line.
+        GetSourceDocumentsMgt_LC.FillFNFieldsForSalesLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnSalesLineOnAfterCreateShptHeader', '', false, false)]
+    local procedure OnSalesLineOnAfterGetRecordOnAfterCreateShptHeader_FN(var WhseShptHeader: Record "Warehouse Shipment Header"; WhseHeaderCreated: Boolean; SalesHeader: Record "Sales Header"; WarehouseRequest: Record "Warehouse Request")
+    var
+        GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
+    begin
+        // [cronus-object-functions] Fill FN fields from whse request.
+        GetSourceDocumentsMgt_LC.FillFNFieldsFromWhseRequest(WarehouseRequest, WhseShptHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnPurchaseLineOnAfterCreateRcptHeader', '', false, false)]
+    local procedure OnPurchaseLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; PurchaseHeader: Record "Purchase Header"; WarehouseRequest: Record "Warehouse Request")
+    var
+        GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
+    begin
+        // [cronus-object-functions] Fill FN fields on warehouse receipt header with values from purchase line.
+        GetSourceDocumentsMgt_LC.FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnTransferLineOnAfterCreateRcptHeader', '', false, false)]
+    local procedure OnTransferLineOnAfterGetRecordOnAfterCreateRcptHeader_FN(var WhseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; TransferHeader: Record "Transfer Header"; WarehouseRequest: Record "Warehouse Request")
+    var
+        GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
+    begin
+        // [cronus-object-functions] Fill FN fields on warehouse receipt header with values from transfer line.
+        GetSourceDocumentsMgt_LC.FillFNFieldsForTransferLineOnRcptHeader_FN(WarehouseRequest, WhseReceiptHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnBeforeWhseShptHeaderInsert', '', false, false)]
+    local procedure OnBeforeWhseShptHeaderInsert_FN(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseRequest: Record "Warehouse Request"; SalesLine: Record "Sales Line"; TransferLine: Record "Transfer Line")
+    var
+        WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
+    begin
+        // [cronus-object-functions] Fill FN fields in Warehouse Shipment Header.
+        WhseShpmtHeaderFunctions_LC.FillFNFieldsInWhseShptHeader(WarehouseShipmentHeader, WarehouseRequest, SalesLine, TransferLine);
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnAfterProcessDocumentLine', '', false, false)]
+    local procedure OnAfterProcessDocumentLine_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; LineCreated: Boolean)
+    var
+        GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
+    begin
+        // [cronus-object-functions] Sort warehouse document.
+        GetSourceDocumentsMgt_LC.SortWhseDoc(WarehouseShipmentHeader, WarehouseRequest);
+    end;
+
+}

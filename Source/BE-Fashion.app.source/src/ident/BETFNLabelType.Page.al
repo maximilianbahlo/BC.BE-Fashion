@@ -1,0 +1,62 @@
+/// <summary>
+/// [ident]
+/// Modules: 
+/// </summary>
+page 5079245 "BET FN Label Type"
+{
+    ApplicationArea = All;
+    Caption = 'Label Type';
+    DataCaptionFields = "Code";
+    PageType = List;
+    SourceTable = "BET FN Label Type";
+    UsageCategory = Lists;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1)
+            {
+                ShowCaption = false;
+                field("Code"; Code)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Code.';
+                }
+                field(Description; Description)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
+                }
+                field(Process; Process)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Process.';
+                }
+                field("Weighting Base"; "Weighting Base")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Weighting Base.';
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

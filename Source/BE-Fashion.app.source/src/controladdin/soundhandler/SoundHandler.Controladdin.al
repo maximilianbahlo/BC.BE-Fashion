@@ -24,5 +24,5 @@ controladdin "BET FN SoundHandler"
     /// Plays a sound.
     /// </summary>
     /// <param name="AudioType">The AudioType to play.</param>
-    procedure Play(AudioType: Enum "BET FN AudioType")
+    procedure Play(AudioType: Enum "BET FN BET FN AudioType")
 }

@@ -1,0 +1,89 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase Invoice"
+{
+    layout
+    {
+        addafter("Payment Terms Code")
+        {
+            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Payment Terms Description.';
+            }
+        }
+
+        addafter("Payment Method Code")
+        {
+            field("Payment Method Description"; "BET FN Payment Method Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Payment Method Description.';
+            }
+        }
+
+        addafter("Shipment Method Code")
+        {
+            field("Shipment Method Description"; "BET FN Shipment Method Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Shipment Method Description.';
+            }
+        }
+    }
+
+    actions
+    {
+        addlast("&Invoice")
+        {
+            separator(Action5079200)
+            {
+            }
+            action("BET FN &Consignment Invoice Entries")
+            {
+                ApplicationArea = All;
+                Caption = '&Consignment Invoice Entries';
+                Tooltip = 'Consignment Invoice Entries';
+                Image = Invoice;
+                RunObject = Page "BET FN Consignment Invoice Ent";
+                RunPageLink = "Document Type" = CONST(Invoice),
+                                  "Document No." = FIELD("Pre-Assigned No.");
+                RunPageView = SORTING("Document Type", "Document No.", "Document Line No.", "Line No.");
+            }
+            action("BET FN Purchase Orders")
+            {
+                ApplicationArea = All;
+                Caption = 'Purchase Orders';
+                Tooltip = 'Purchase Orders';
+                Image = PurchaseInvoice;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+                begin
+                    AvailabilityCalcMgt_LC.ShowPurchOrdersFromInvoice("No.");
+                end;
+            }
+            action("BET FN A&rchived Purchase Orders")
+            {
+                ApplicationArea = All;
+                Caption = 'A&rchived Purchase Orders';
+                Tooltip = 'Archived Purchase Orders';
+                Image = Archive;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+                begin
+                    AvailabilityCalcMgt_LC.ShowArchPurchOrdersFromInvoice("No.");
+                end;
+            }
+        }
+    }
+}

@@ -1,0 +1,70 @@
+/// <summary>
+/// [picking-proposal]
+/// Modules: 
+/// </summary>
+report 5232714 "BET FN Picking Proposal Presel"
+{
+    // beterna MTH 26.09.18 Kundengruppe
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Picking Proposal Preselection';
+    ProcessingOnly = true;
+
+    dataset
+    {
+        dataitem("Picking Proposal Pres. Filter"; "BET FN Picking Prpsl Pres Fltr")
+        {
+            DataItemTableView = SORTING("Picking Proposal No.");
+            RequestFilterFields = "Shipment Date", "Order Season", "Item No.", "Item No. 2", Colour, "Size Run", Size, "Location Code", "Sales Document No.", "Sell-to Customer No.", "Customer Group", "Ship-to Country/Region Code", "Shipping Agent Code", "Order Type (variable)", "Currency Code";
+
+            trigger OnPreDataItem()
+            begin
+                CurrReport.Break();
+            end;
+        }
+    }
+
+    requestpage
+    {
+
+        layout
+        {
+        }
+
+        actions
+        {
+        }
+
+        trigger OnOpenPage()
+        begin
+            "Picking Proposal Pres. Filter".SetFilter("Shipment Date", '..%1', WorkDate());
+        end;
+    }
+
+    labels
+    {
+    }
+
+    trigger OnPostReport()
+    var
+        PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
+    begin
+        Clear(PickingProposalMgt_LC);
+        PickingProposalMgt_LC.Preselection(
+          "Picking Proposal Pres. Filter", PickingProposalHeader_GT, false, OrdersWithItemNo_G, OrdersWithItemNo2_G, OrdersItemCat_G);
+    end;
+
+    var
+        PickingProposalHeader_GT: Record "BET FN Picking Proposal Header";
+        OrdersWithItemNo2_G: Code[200];
+        OrdersItemCat_G: Code[200];
+        OrdersWithItemNo_G: Code[200];
+
+    [Scope('OnPrem')]
+    procedure SetPickPropHeader(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
+    begin
+        PickingProposalHeader_GT := PickingProposalHeader_PT;
+    end;
+}
+

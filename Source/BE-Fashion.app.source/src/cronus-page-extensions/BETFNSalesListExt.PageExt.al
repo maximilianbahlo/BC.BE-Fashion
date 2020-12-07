@@ -1,0 +1,79 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407901 "BET FN Sales List Ext" extends "Sales List"
+{
+    layout
+    {
+        modify("No.")
+        {
+            StyleExpr = NoStyle_G;
+        }
+
+        addafter("No.")
+        {
+            field("Block Order"; "BET FN Block Order")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies if the sales order is a Block Order.';
+            }
+            field("Attached to Block Order No."; "BET FN Attached To Blk Ord No")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Doument No. of the Block Order where this Sales Order is attached to.';
+            }
+        }
+
+        addafter("Sell-to Customer Name")
+        {
+            field("Order Season"; "BET FN Order Season")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Order Season.';
+            }
+            field("Order Type (variable)"; "BET FN Order Type Variable")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Order Type (variable).';
+            }
+            field("Shipment Date"; "Shipment Date")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Shipment Date.';
+                StyleExpr = ShipDateStyle_G;
+            }
+        }
+
+        addafter(Status)
+        {
+            field("Outstanding Order Quantity"; "BET FN Outstanding Order Qty")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Outstanding Order Quantity.';
+                DecimalPlaces = 0 : 2;
+            }
+            field("Net Outstanding Order Amount"; "BET FN Net Outstanding Ord Amt")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Net Outstanding Order Amount.';
+                BlankZero = true;
+                DecimalPlaces = 0 : 2;
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        NoStyle_G := SalesHeaderFunctions_LC.SetNoStyle_FN(Rec);
+        ShipDateStyle_G := SalesHeaderFunctions_LC.SetShipDateStyle_FN(Rec);
+    end;
+
+    var
+        [InDataSet]
+        NoStyle_G: Text;
+        [InDataSet]
+        ShipDateStyle_G: Text;
+}

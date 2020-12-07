@@ -1,0 +1,82 @@
+/// <summary>
+/// [label-print-job]
+/// Modules: 
+/// </summary>
+page 5079320 "BET FN Label Print Jobs"
+{
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Label Print Jobs';
+    CardPageID = "BET FN Label Print Job";
+    Editable = false;
+    PageType = List;
+    SourceTable = "BET FN Label Print Job Header";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("No."; "No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the number of the Label Print Job according to the specific number series.';
+                }
+                field("Document Date"; "Document Date")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the date when the related document was created.';
+                }
+                field(Status; Status)
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies whether the document is open, has been released to the next stage of processing or has already been printed.';
+                }
+                field("Label Type"; "Label Type")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the code of the label type used in the label print job.';
+                }
+                field("Label Type Description"; "Label Type Description")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the description of the label type used in the label print job.';
+                    Visible = false;
+                }
+                field("Printer Name"; "Printer Name")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the printer that the user will be allowed to use or on which the labels will be printed.';
+                }
+                field("Source No."; "Source No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the number of the source document that the label print job originates from.';
+                }
+                field("Location Code"; "Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the location of the source document or the location or the location where the label print job is used for.';
+                    Visible = false;
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control5079215; Notes)
+            {
+                ApplicationArea = All;
+            }
+            systempart(Control5079216; Links)
+            {
+                ApplicationArea = All;
+            }
+        }
+    }
+
+    actions
+    {
+    }
+}
+

@@ -57,14 +57,14 @@ codeunit 92019 "Create Fashion Demo Data"
 
     local procedure InsertSetupTables()
     var
-        FashionSetup: Record "Fashion Setup";
-        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
-        ICSetup: Record "IC Setup";
+        ICSetup: Record "BET FN Intercompany Setup";
         WhseSetup: Record "Warehouse Setup";
-        EDISetup: Record "EDI Setup";
+        EDISetup: Record "BET FN EDI Setup";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
-        QualityCheckSetup: Record "Quality Check Setup";
+        QualityCheckSetup: Record "BET FN Quality Check Setup";
         GeneralLedgerSetup: Record "General Ledger Setup";
         InventorySetup: Record "Inventory Setup";
         CompanyInformation: Record "Company Information";
@@ -148,7 +148,7 @@ codeunit 92019 "Create Fashion Demo Data"
     procedure CreatePostingGroupSetup()
     var
         CustomerPostingGroup: Record "Customer Posting Group";
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         GLAccount: Record "G/L Account";
         GenBusinessPostingGroup: Record "Gen. Business Posting Group";
         GenProdPostingGroup: Record "Gen. Product Posting Group";
@@ -1154,7 +1154,7 @@ codeunit 92019 "Create Fashion Demo Data"
     local procedure CreateCustomerPriceGroups()
     var
         CustomerPriceGroup: Record "Customer Price Group";
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 18.12.2019
         // Create FN Customer Price Groups
@@ -1194,7 +1194,7 @@ codeunit 92019 "Create Fashion Demo Data"
 
     local procedure CreateNoSeries()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         InventorySetup: Record "Inventory Setup";
         NoSeries: Record "No. Series";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
@@ -1578,7 +1578,7 @@ codeunit 92019 "Create Fashion Demo Data"
 
     procedure SetupAdviceProcess()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 20.12.2019
         // Setup Advice Process
@@ -1590,8 +1590,8 @@ codeunit 92019 "Create Fashion Demo Data"
 
     local procedure CreateOrderTypes()
     var
-        FashionSetup: Record "Fashion Setup";
-        OrderType: Record "Order Type";
+        FashionSetup: Record "BET FN Fashion Setup";
+        OrderType: Record "BET FN Order Type";
     begin
         // beterna SKe 20.12.2019
         // Create FN Order Types
@@ -1622,7 +1622,7 @@ codeunit 92019 "Create Fashion Demo Data"
 
     local procedure CreateLocations()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
     begin
         // beterna SKe 20.12.2019
@@ -1640,10 +1640,10 @@ codeunit 92019 "Create Fashion Demo Data"
         Location."Phone No." := '034297 6480';
         Location."E-Mail" := 'info@be-terna.com';
         // FN
-        Location.Type := Location.Type::"Whole Sale";
-        Location.Validate(Active, true);
-        Location.Validate("Location Price Group", 'RETAIL');
-        Location.Validate("Main Warehouse", true);
+        Location."BET FN Type" := Location."BET FN Type"::"Whole Sale";
+        Location.Validate("BET FN Active", true);
+        Location.Validate("BET FN Location Price Group", 'RETAIL');
+        Location.Validate("BET FN Main Warehouse", true);
         // Location."Advice Location" := '05';
         // Location."Global Dimension 1 Code" := '2200';
         // Location."Avail. Loc. Group Purchase" := 'V01EK';
@@ -1663,10 +1663,10 @@ codeunit 92019 "Create Fashion Demo Data"
         Location."Phone No." := '034297 6480';
         Location."E-Mail" := 'info@be-terna.com';
         // FN
-        Location.Type := Location.Type::Retail;
-        Location.Validate(Active, true);
+        Location."BET FN Type" := Location."BET FN Type"::Retail;
+        Location.Validate("BET FN Active", true);
         // Location.Validate("Location Price Group", 'RETAIL');
-        Location.Validate("Main Warehouse", true);
+        Location.Validate("BET FN Main Warehouse", true);
         // Location."Advice Location" := '05';
         // Location."Global Dimension 1 Code" := '2200';
         // Location."Avail. Loc. Group Purchase" := 'V01EK';

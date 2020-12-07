@@ -1,0 +1,180 @@
+/// <summary>
+/// [pmde]
+/// Modules:
+/// </summary>
+page 5407692 "BET FN MDE Warehouse Statistic"
+{
+    // FN Action erst nach Eingabe eines Paketes auf Enable True stellen, sonst ist beim Start der Page der Cursor auf der Action und nicht im Scanfeld
+
+    Caption = 'MDE Warehouse Statistic';
+    Editable = false;
+    PageType = Document;
+    PromotedActionCategories = 'New,Process,Report,Warehouse Shipment';
+
+    layout
+    {
+        area(content)
+        {
+            group(Control5079208)
+            {
+                ShowCaption = false;
+                field("WarehouseShipmentHeader_GT.""No."""; WarehouseShipmentHeader_GT."No.")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Whse. Ship. No.';
+                    Editable = false;
+                    ToolTip = 'Specifies the current Warehouse Shipment No.';
+                }
+                field(CustNo_N; Customer_GT."No.")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Customer No.';
+                    Editable = false;
+                    ToolTip = 'Specifies the current Customer No.';
+                }
+                field(CustName_N; Customer_GT.Name)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Customer Name';
+                    Editable = false;
+                    ToolTip = 'Specifies the current Customer Name.';
+                }
+                field(NumberPackge_N; NumberOfPackage_G)
+                {
+                    ApplicationArea = All;
+                    BlankZero = true;
+                    Caption = 'Number of Packages';
+                    Editable = false;
+                    ToolTip = 'Specifies the no. of Package to the Whse. Shipment.';
+                }
+                field(PackageWeight_N; TotalWeight_G)
+                {
+                    ApplicationArea = All;
+                    BlankZero = true;
+                    Caption = 'Total of Packageweight';
+                    Editable = false;
+                    ToolTip = 'Specifies the total weight from the Whse. Shipment.';
+                }
+                field(TotalQuantity_N; TotalWSQuantity_G)
+                {
+                    ApplicationArea = All;
+                    BlankZero = true;
+                    Caption = 'Total Quantity';
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                    ToolTip = 'Specifies the total quantity from the Whse. Shipment.';
+                }
+                field(TotalPQuantity_N; TotalPQuantity_G)
+                {
+                    ApplicationArea = All;
+                    BlankZero = true;
+                    Caption = 'Quantity in Packages';
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                    ToolTip = 'Specifies the quantity in package, which are packed.';
+                }
+                field(OPEN_N; TotalWSQuantity_G - TotalPQuantity_G)
+                {
+                    ApplicationArea = All;
+                    BlankZero = true;
+                    Caption = 'to pack';
+                    DecimalPlaces = 0 : 2;
+                    Editable = false;
+                    Style = Unfavorable;
+                    StyleExpr = TRUE;
+                    ToolTip = 'Specifies the quantity to pack.';
+                }
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action("&Details")
+            {
+                ApplicationArea = All;
+                Caption = '&Details';
+                Tooltip = '&Details';
+                Image = Statistics;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    ScanformStatisticDetails_LF: Page "BET FN Scnp Whse Shpt StatsDtl";
+                begin
+                    ScanformStatisticDetails_LF.SetWhseShipmentHeader(WarehouseShipmentHeader_GT);
+                    ScanformStatisticDetails_LF.RunModal;
+                end;
+            }
+        }
+    }
+
+    trigger OnOpenPage()
+    begin
+        ActionEnabled_G := false;
+    end;
+
+    var
+        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine_GT: Record "Warehouse Shipment Line";
+        Customer_GT: Record Customer;
+        PackageHeader_GT: Record "BET FN Package Header";
+        PackageLine_GT: Record "BET FN Package Line";
+        LogisticMgt_GC: Codeunit "BET FN General Scan Mgt";
+        CustNo_G: Code[20];
+        CustFromCompany_G: Text[30];
+        NumberOfLines_G: Integer;
+        NumberOfPackage_G: Integer;
+        TotalWeight_G: Decimal;
+        TotalWSQuantity_G: Decimal;
+        TotalPQuantity_G: Decimal;
+        Details_G: Option "True","False";
+        [InDataSet]
+        ActionEnabled_G: Boolean;
+        WhsShipNo_G: Code[20];
+
+
+    procedure SetWhsShipNo(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    begin
+        WarehouseShipmentHeader_GT := WarehouseShipmentHeader_PT;
+    end;
+
+
+    procedure CalculateValues()
+    begin
+        LogisticMgt_GC.GetCustNoForWhsShip(WarehouseShipmentHeader_GT, CustNo_G, CustFromCompany_G);
+        Clear(Customer_GT);
+        Customer_GT.ChangeCompany(CustFromCompany_G);
+        if Customer_GT.Get(CustNo_G) then;
+
+        WarehouseShipmentLine_GT.Reset();
+        WarehouseShipmentLine_GT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
+        NumberOfLines_G := WarehouseShipmentLine_GT.Count;
+
+        PackageHeader_GT.Reset();
+        PackageHeader_GT.SetCurrentKey("Shipment No.");
+        PackageHeader_GT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
+        WarehouseShipmentHeader_GT.CalcFields("BET FN Total Quantity");
+        TotalWSQuantity_G := WarehouseShipmentHeader_GT."BET FN Total Quantity";
+
+        NumberOfPackage_G := 0;
+        TotalWeight_G := 0;
+        TotalPQuantity_G := 0;
+
+        if PackageHeader_GT.FindSet then begin
+            repeat
+                NumberOfPackage_G := NumberOfPackage_G + 1;
+                TotalWeight_G := TotalWeight_G + PackageHeader_GT.Weight;
+                PackageLine_GT.Reset();
+                PackageLine_GT.SetRange("Document No.", PackageHeader_GT."No.");
+                PackageLine_GT.CalcSums(Quantity);
+                TotalPQuantity_G := TotalPQuantity_G + PackageLine_GT.Quantity;
+            until PackageHeader_GT.Next() = 0;
+        end;
+    end;
+}
+

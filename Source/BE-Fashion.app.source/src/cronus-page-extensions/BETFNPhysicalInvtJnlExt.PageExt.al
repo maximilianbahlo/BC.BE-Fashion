@@ -1,0 +1,149 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Journal"
+{
+    layout
+    {
+        addafter("Variant Code")
+        {
+            field(Colour; "BET FN Colour")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour.';
+            }
+            field("Size Run"; "BET FN Size Run")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size Run.';
+            }
+            field(Size; "BET FN Size")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size.';
+            }
+            field("EAN-Code"; "BET FN EAN Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the EAN-Code.';
+            }
+            field("Serial No."; "Serial No.")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Serial No.';
+            }
+            field("Lot No."; "Lot No.")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Lot No.';
+            }
+        }
+    }
+
+    actions
+    {
+        addafter(CalculateInventory)
+        {
+            action("BET FN CalcBinInventory")
+            {
+                ApplicationArea = All;
+                Caption = '&Lagerbestand berechnen - Stellplatzgeführt & gesteuerte Einlagerung';
+                Tooltip = 'Calculate Inventory';
+                Image = CalculateBinReplenishment;
+                Promoted = true;
+                PromotedCategory = Process;
+                Scope = Repeater;
+
+                trigger OnAction()
+                var
+                    WHSPostMgt_LC: Codeunit "BET FN Whse Posting Mgt";
+                begin
+                    Clear(WHSPostMgt_LC);
+                    WHSPostMgt_LC.FillInvJournalLineFromAdjBins(Rec);
+                end;
+            }
+        }
+
+        addafter(CalculateCountingPeriod)
+        {
+            action("BET FN Record Physical Inventory")
+            {
+                ApplicationArea = All;
+                Caption = 'Record Phys. Inventory';
+                Tooltip = 'Record Phys. Inventory';
+                Image = PhysicalInventoryLedger;
+                Visible = false;
+
+                trigger OnAction()
+                var
+                    PhysInvRecordingScanform_LP: Page "BET FN Phys Invt Rcdg Barc";
+                begin
+                    PhysInvRecordingScanform_LP.SetFormParameters("Journal Template Name", "Journal Batch Name", true, '', 0, false, '', false);
+                    PhysInvRecordingScanform_LP.Run();
+                end;
+            }
+        }
+
+        addafter(Print)
+        {
+            action("BET FN Physical Inventory Difference List")
+            {
+                ApplicationArea = All;
+                Caption = 'Phys. Inventory Diff. List';
+                Tooltip = 'Phys. Inventory Diff. List';
+                Ellipsis = true;
+                Image = Print;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    PhysInventoryDiffList_LR: Report "BET FN Physical Invt Diff Lt";
+                begin
+                    PhysInventoryDiffList_LR.SetRec(Rec);
+                    PhysInventoryDiffList_LR.RunModal();
+                    Clear(PhysInventoryDiffList_LR);
+                end;
+            }
+            action("BET FN Inventory List")
+            {
+                ApplicationArea = All;
+                Caption = 'Inventory List';
+                Tooltip = 'Inventory List';
+                Ellipsis = true;
+                Image = Print;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    ItemJournalBatch_LT: Record "Item Journal Batch";
+                begin
+                    ItemJournalBatch_LT.SetFilter("Journal Template Name", "Journal Template Name");
+                    ItemJournalBatch_LT.SetFilter(Name, "Journal Batch Name");
+                    Report.RunModal(Report::"BET FN Physical Invt Lt FN", true, true, ItemJournalBatch_LT);
+                end;
+            }
+            action("BET FN Inventory List Location Item Category")
+            {
+                ApplicationArea = All;
+                Caption = 'Inventory List Location / Item Category';
+                Tooltip = 'Inventory List Location / Item Category';
+                Ellipsis = true;
+                Image = Print;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    PhysInvListLocItemCat_LR: Report "BET FN Phys Invt Loc Item Cat";
+                begin
+                    PhysInvListLocItemCat_LR.SetRec(Rec);
+                    PhysInvListLocItemCat_LR.RunModal();
+                    Clear(PhysInvListLocItemCat_LR);
+                end;
+            }
+        }
+    }
+}

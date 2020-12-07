@@ -1,0 +1,466 @@
+/// <summary>
+/// [item-distribution-purchase]
+/// Modules: 
+/// </summary>
+page 5079310 "BET FN Item Distribution"
+{
+    // BEDAV YB 29.11.2016 Sollmengen erstellen (Ticket 750)
+    // BEDAV DAN #786 23.12.16 Aufruf Verteilerposten
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Item Distribution';
+    DataCaptionFields = "Allocation Type", "No.";
+    PageType = Document;
+    SourceTable = "BET FN Distribution Hdr Purch";
+
+    layout
+    {
+        area(content)
+        {
+            group(Kopf)
+            {
+                Caption = 'General';
+                group(Control5079222)
+                {
+                    ShowCaption = false;
+                    field("Allocation Type"; "Allocation Type")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Allocation Type.';
+                    }
+                    field("No."; "No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
+
+                        trigger OnAssistEdit()
+                        begin
+                            if AssistEdit(xRec) then
+                                CurrPage.Update();
+                        end;
+                    }
+                    field("Item No."; "Item No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
+                        Editable = Editable_G;
+
+                        trigger OnValidate()
+                        begin
+                            CurrPage.Update();
+                        end;
+                    }
+                    field("Item Description"; "Item Description")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Description.';
+                    }
+                    field(Colour; Colour)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour.';
+                        Editable = Editable_G;
+
+                        trigger OnValidate()
+                        begin
+                            CurrPage.Update();
+                        end;
+                    }
+                    field("Colour Description"; "Colour Description")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Description.';
+                    }
+                    field("Size Run"; "Size Run")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run.';
+                        Editable = Editable_G;
+                    }
+                    field("Distribute from Location Code"; "Distribute from Location Code")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the location code from which will be distributed.';
+                        Editable = Editable_G;
+                    }
+                    field(Stored; Stored)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if Stored.';
+                        Editable = Stored;
+                    }
+                }
+                group(Control5079213)
+                {
+                    ShowCaption = false;
+                    field("Distribute %"; "Distribute %")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Distribute %.';
+
+                        trigger OnValidate()
+                        begin
+                            CurrPage.Update(true);
+                        end;
+                    }
+                    field("Distribution Option"; "Distribution Option")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Distribution Option.';
+
+                        trigger OnValidate()
+                        begin
+                            CurrPage.Update();
+                        end;
+                    }
+                    field("Purchaser Code"; "Purchaser Code")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Purchaser Code.';
+                    }
+                    field("Purchasers Distribution Ranki."; "Purchasers Distribution Ranki.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Purchasers Distribution Ranking.';
+                    }
+                    field("Distribution Key"; "Distribution Key")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Distribution Key.';
+                    }
+                    field("Qty. of Proposal Lines"; "Qty. of Proposal Lines")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Quantity of Proposal Lines.';
+                    }
+                    field("Distribute Rests"; "Distribute Rests")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Distribute Rests.';
+
+                        trigger OnValidate()
+                        begin
+                            CurrPage.Update();
+                        end;
+                    }
+                }
+            }
+            part(DistribSubform; "BET FN Item Distribution Lines")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Allocation Type" = FIELD("Allocation Type"),
+                              "Distribution No." = FIELD("No.");
+                SubPageView = SORTING("Attached to");
+            }
+        }
+        area(factboxes)
+        {
+            part(Control5079203; "BET FN Item Picture Part")
+            {
+                ApplicationArea = All;
+                SubPageLink = "No." = FIELD("Item No.");
+                Visible = true;
+            }
+            part(Control5079202; "Item Replenishment FactBox")
+            {
+                ApplicationArea = All;
+                SubPageLink = "No." = FIELD("Item No.");
+                Visible = true;
+            }
+            systempart(Control5079201; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control5079200; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'F&unctions';
+                action("&Create New Distribution")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Create New Distribution';
+                    Tooltip = 'Create New Distribution';
+                    Image = NewWarehouseShipment;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    begin
+
+                        CurrPage.SaveRecord();
+
+                        Clear(ItemDistributionMgt_GC);
+                        ItemDistributionMgt_GC.CreateDistrLines(Rec);
+                    end;
+                }
+                action(Distribute)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Distribute';
+                    Tooltip = 'Distribute';
+                    Enabled = DistrEnabled_G;
+                    Image = Track;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    begin
+                        Clear(ItemDistributionMgt_GC);
+
+                        case "Distribution Option" of
+                            "Distribution Option"::Ranking:
+                                ItemDistributionMgt_GC.DistributeQty(Rec);
+                            "Distribution Option"::"Packing Unit":
+                                ItemDistributionMgt_GC.DistributeLots(Rec);
+                        end;
+
+                        if "Distribute Rests" then
+                            ItemDistributionMgt_GC.DistributeRest(Rec);
+                    end;
+                }
+                action("Distribute &rests")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Distribute &rests';
+                    Tooltip = 'Distribute rests';
+                    Enabled = RestEnabled_G;
+                    Image = Reconcile;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    begin
+                        TestField("Distribute Rests", false); // Manuelle Verteilung nicht erlaubt
+
+                        Clear(ItemDistributionMgt_GC);
+                        ItemDistributionMgt_GC.DistributeRest(Rec);
+                    end;
+                }
+                action("C&opy Disribution")
+                {
+                    ApplicationArea = All;
+                    Caption = 'C&opy Disribution';
+                    Tooltip = 'C&opy Disribution';
+                    Image = CopyDocument;
+                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
+                    //PromotedCategory = Process;
+
+                    trigger OnAction()
+                    begin
+                        Clear(ItemDistributionMgt_GC);
+                        ItemDistributionMgt_GC.CopyDistribution(Rec);
+                    end;
+                }
+                action("Direct &Shipment Y/N")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Direct &Shipment Y/N';
+                    Tooltip = 'Direct &Shipment Y/N';
+                    Image = CreateInteraction;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    Visible = NOT CreateTransfOrderVisible_G;
+
+                    trigger OnAction()
+                    begin
+
+                        Clear(ItemDistributionMgt_GC);
+                        ItemDistributionMgt_GC.SetDirectShipment(Rec);
+                    end;
+                }
+                action("Change Order &Quantities")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Change Order &Quantities';
+                    Tooltip = 'Change Order &Quantities';
+                    Image = SuggestLines;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    Visible = NOT CreateTransfOrderVisible_G;
+
+                    trigger OnAction()
+                    var
+                        ChangeOrderQtyQst: Label 'Change order quantities?';
+                    begin
+                        Clear(ItemDistributionMgt_GC);
+
+                        if Confirm(ChangeOrderQtyQst, true) then
+                            ItemDistributionMgt_GC.AdjustOrderQuantity(Rec);
+                    end;
+                }
+                action("Sa&ve (Create Direct Orders)")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sa&ve (Create Direct Orders)';
+                    Tooltip = 'Save (Create Direct Orders)';
+                    Enabled = NOT CreateTransfOrderVisible_G;
+                    Image = NewDocument;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    Visible = NOT CreateTransfOrderVisible_G;
+
+                    trigger OnAction()
+                    begin
+                        Clear(ItemDistributionMgt_GC);
+                        ItemDistributionMgt_GC.StoreDistributionHeader(Rec);
+                    end;
+                }
+                action("Sa&ve (Create Transfer Order)")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sa&ve (Create Transfer Order)';
+                    Tooltip = 'Save (Create Transfer Order)';
+                    Enabled = CreateTransfOrderVisible_G;
+                    Image = NewDocument;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    Visible = CreateTransfOrderVisible_G;
+
+                    trigger OnAction()
+                    begin
+                        Clear(ItemDistributionMgt_GC);
+                        ItemDistributionMgt_GC.StoreDistributionHeader(Rec);
+                    end;
+                }
+                action("Create IC Orders")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create IC Orders';
+                    Tooltip = 'Create IC Orders';
+                    Enabled = false;
+                    Image = IntercompanyOrder;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    Visible = false;
+
+                    trigger OnAction()
+                    begin
+                        Clear(ItemDistributionMgt_GC);
+                        ItemDistributionMgt_GC.CreateICSalesOrder(Rec);
+                    end;
+                }
+                action("Create &Keep in Stock Qties.")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create &Keep in Stock Qties.';
+                    Tooltip = 'Create Keep in Stock Qties.';
+                    Image = CreateForm;
+
+                    trigger OnAction()
+                    var
+                        KeepInStockMgt_LC: Codeunit "BET FN Keep In Stock Mgt";
+                    begin
+                        KeepInStockMgt_LC.CreateKeepInStockQtyFromDistribPurchaseFromDocument(Rec, true);
+                    end;
+                }
+            }
+            group("&Print")
+            {
+                Caption = '&Print';
+                action("Distribution List")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Distribution List';
+                    Tooltip = 'Distribution List';
+                    Ellipsis = true;
+                    Image = PrintDocument;
+                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
+                    //PromotedCategory = "Report";
+
+                    trigger OnAction()
+                    var
+                        DistributionHeader_LT: Record "BET FN Distribution Hdr Purch";
+                    begin
+                        DistributionHeader_LT.Reset();
+                        DistributionHeader_LT.SetRange("Allocation Type", "Allocation Type");
+                        DistributionHeader_LT.SetRange("No.", "No.");
+                        Report.RunModal(Report::"BET FN Distribution List", true, true, DistributionHeader_LT);
+                    end;
+                }
+            }
+        }
+        area(navigation)
+        {
+            action(Verteilerposten)
+            {
+                ApplicationArea = All;
+                Caption = 'Verteilerposten';
+                Tooltip = 'Verteilerposten';
+                Image = Entries;
+                RunObject = Page "BET FN Distribution Entry List";
+                RunPageLink = "Distribution No." = FIELD("No."),
+                              "Allocation Type" = FIELD("Allocation Type");
+                RunPageView = SORTING("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    var
+        DistribLinePurch_LT: Record "BET FN Distribution Line Purch";
+    begin
+        DistribLinePurch_LT.Reset();
+        DistribLinePurch_LT.SetRange("Allocation Type", "Allocation Type");
+        DistribLinePurch_LT.SetRange("Distribution No.", "No.");
+        DistribLinePurch_LT.SetRange("Line Type", DistribLinePurch_LT."Line Type"::Size);
+        DistribLinePurch_LT.SetRange("Item No.", "Item No.");
+        DistribLinePurch_LT.SetRange(Colour, Colour);
+        if DistribLinePurch_LT.Find('-') then
+            CurrPage.DistribSubform.Page.ShowSize(DistribLinePurch_LT);
+
+        CurrPage.DistribSubform.Page.SetColumnVisible("Distribution Option");
+
+        Editable_G := "Allocation Type" = "Allocation Type"::Inventory;
+        DistrEnabled_G := not ("Distribution Option" in ["Distribution Option"::"Shop Class", "Distribution Option"::Proposal]);
+        RestEnabled_G := (not "Distribute Rests") and ("Distribution Option" in ["Distribution Option"::Ranking, "Distribution Option"::"Shop Class", "Distribution Option"::"Packing Unit"]);
+        CreateTransfOrderVisible_G := "Allocation Type" <> "Allocation Type"::Purchase;
+    end;
+
+    trigger OnOpenPage()
+    begin
+        FashionSetup_GT.Get();
+        CurrPage.DistribSubform.Page.SetColumnVisible(FashionSetup_GT."Default Distribution Option");
+    end;
+
+    var
+        FashionSetup_GT: Record "BET FN Fashion Setup";
+        ItemDistributionMgt_GC: Codeunit "BET FN Item Distribution Mgt";
+        Editable_G: Boolean;
+        DistrEnabled_G: Boolean;
+        RestEnabled_G: Boolean;
+        CreateTransfOrderVisible_G: Boolean;
+
+    local procedure DeleteLines()
+    var
+        DistributionLine_LT: Record "BET FN Distribution Line Purch";
+    begin
+        TestField(Stored, false);
+
+        DistributionLine_LT.Reset();
+        DistributionLine_LT.SetRange("Allocation Type", "Allocation Type");
+        DistributionLine_LT.SetRange("Distribution No.", "No.");
+        DistributionLine_LT.DeleteAll();
+    end;
+}
+

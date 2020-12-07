@@ -19,8 +19,8 @@ codeunit 92015 "Library - Advice FN"
 
         // Zugehöriger Avis-Lagerort anlegen.
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, TRUE, FALSE);
-        Location."Advice Location" := TRUE;
-        Location."Advice Default Target Location" := Location2.Code;
+        Location."BET FN Advice Location" := TRUE;
+        Location."BET FN Advice Def Target Loc" := Location2.Code;
         Location.Modify();
     end;
 

@@ -1,0 +1,18 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407866 "BET FN Printer Selections Ext" extends "Printer Selections"
+{
+    layout
+    {
+        addafter("Printer Name")
+        {
+            field("Printer Path"; "BET FN Printer Path")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Printer Path.';
+            }
+        }
+    }
+}

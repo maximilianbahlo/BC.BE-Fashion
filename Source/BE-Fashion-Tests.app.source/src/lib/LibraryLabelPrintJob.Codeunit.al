@@ -5,11 +5,11 @@ codeunit 92024 "Library - Label Print Job"
         LibraryRandom: Codeunit "Library - Random";
         LibraryInventoryFN: Codeunit "Library - Inventory FN";
 
-    procedure CreateLabelPrintJob(var LabelPrintJobHeader: Record "Label Print Job Header")
+    procedure CreateLabelPrintJob(var LabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
         Item: Record Item;
         ItemVariant: Record "Item Variant";
-        LabelPrintJobLine: Record "Label Print Job Line";
+        LabelPrintJobLine: Record "BET FN Label Print Job Line";
         Index: Integer;
         Quantity: Decimal;
     begin
@@ -22,9 +22,9 @@ codeunit 92024 "Library - Label Print Job"
         end;
     end;
 
-    procedure CreateLabelPrintJobHeader(var LabelPrintJobHeader: Record "Label Print Job Header")
+    procedure CreateLabelPrintJobHeader(var LabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
-        LabelType: Record "Label Type";
+        LabelType: Record "BET FN Label Type";
         Printer: Text[250];
     begin
         // beterna THK 23.04.20
@@ -44,7 +44,7 @@ codeunit 92024 "Library - Label Print Job"
     end;
 
 
-    procedure CreateLabelPrintJobLine(var LabelPrintJobLine: Record "Label Print Job Line"; LabelPrintJobHeader: Record "Label Print Job Header"; ItemNo: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal)
+    procedure CreateLabelPrintJobLine(var LabelPrintJobLine: Record "BET FN Label Print Job Line"; LabelPrintJobHeader: Record "BET FN Label Print Job Header"; ItemNo: Code[20]; VariantCode_P: Code[10]; Quantity_P: Decimal)
     var
         RecRefR: RecordRef;
     begin
@@ -61,25 +61,25 @@ codeunit 92024 "Library - Label Print Job"
     end;
 
 
-    procedure ReleaseLabelPrintJob(var LabelPrintJobHeader: Record "Label Print Job Header")
+    procedure ReleaseLabelPrintJob(var LabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
-        LabelPrintJobMgt: Codeunit "Label Print Job Mgt.";
+        LabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
     begin
         LabelPrintJobMgt.Release(LabelPrintJobHeader, true);
     end;
 
 
-    procedure ReOpenLabelPrintJob(var LabelPrintJobHeader: Record "Label Print Job Header")
+    procedure ReOpenLabelPrintJob(var LabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
-        LabelPrintJobMgt: Codeunit "Label Print Job Mgt.";
+        LabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
     begin
         LabelPrintJobMgt.ReOpen(LabelPrintJobHeader, true);
     end;
 
 
-    procedure PrintLabelPrintJob(var LabelPrintJobHeader: Record "Label Print Job Header")
+    procedure PrintLabelPrintJob(var LabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
-        LabelPrintJobMgt: Codeunit "Label Print Job Mgt.";
+        LabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
     begin
         LabelPrintJobMgt.PrintLabels(LabelPrintJobHeader, TRUE);
         //LabelPrintJobMgt.Preview(LabelPrintJobHeader);
@@ -89,10 +89,10 @@ codeunit 92024 "Library - Label Print Job"
     /// Create Label Type
     /// </summary>
     /// <param name="LabelType"></param>
-    procedure CreateLabelType(var LabelType: Record "Label Type")
+    procedure CreateLabelType(var LabelType: Record "BET FN Label Type")
     begin
         LabelType.Init();
-        LabelType.Code := LibraryUtility.GenerateRandomCode(LabelType.FieldNo(Code), DATABASE::"Label Type");
+        LabelType.Code := LibraryUtility.GenerateRandomCode(LabelType.FieldNo(Code), DATABASE::"BET FN Label Type");
         LabelType.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(LabelType.Description)), 1, 30);
         LabelType.Process := LabelType.Process::"Self printing";
         LabelType.Insert();

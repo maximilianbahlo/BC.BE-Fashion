@@ -1,0 +1,31 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5079238 "BET FN Warehouse Jnl Bat Ext" extends "Whse. Journal Batches"
+{
+    actions
+    {
+        addfirst(Processing)
+        {
+            action("BET FN Edit Journal")
+            {
+                ApplicationArea = All;
+                Caption = 'Edit Journal';
+                Tooltip = 'Edit Journal';
+                Image = OpenJournal;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ShortCutKey = 'Return';
+
+                trigger OnAction()
+                var
+                    WHSPostMgt_LC: Codeunit "BET FN Whse Posting Mgt";
+                begin
+                    WHSPostMgt_LC.WhseTemplateSelectionFromBatch(Rec);
+                end;
+            }
+        }
+    }
+}

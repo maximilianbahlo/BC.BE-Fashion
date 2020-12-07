@@ -50,7 +50,7 @@ codeunit 92017 "FN Warehouse"
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry.FindLast();
-        WarehouseEntry.TESTFIELD(Open, TRUE);
+        WarehouseEntry.TESTFIELD("BET FN Open", TRUE);
 
         // [WHEN] Abgangsbuchung für einen Artikel
         CreateAndPostItemJournalLine(3, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
@@ -66,7 +66,7 @@ codeunit 92017 "FN Warehouse"
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry.FindLast();
-        WarehouseEntry.TESTFIELD(Open, FALSE);
+        WarehouseEntry.TESTFIELD("BET FN Open", FALSE);
     end;
 
     [Test]
@@ -99,9 +99,9 @@ codeunit 92017 "FN Warehouse"
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry.FindLast();
-        WarehouseEntry.TestField("Size Run", ItemVariant."Size Run");
-        WarehouseEntry.TestField(Size, ItemVariant.Size);
-        WarehouseEntry.TestField(Colour, ItemVariant.Colour);
+        WarehouseEntry.TestField("BET FN Size Run", ItemVariant."BET FN Size Run");
+        WarehouseEntry.TestField("BET FN Size", ItemVariant."BET FN Size");
+        WarehouseEntry.TestField("BET FN Colour", ItemVariant."BET FN Colour");
     end;
 
     [Test]
@@ -135,7 +135,7 @@ codeunit 92017 "FN Warehouse"
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry.FindLast();
-        WarehouseEntry.TESTFIELD(Open, TRUE);
+        WarehouseEntry.TESTFIELD("BET FN Open", TRUE);
 
         // [WHEN] Post negative adjustment 
         CreateAndPostItemJournalLine(3, Item."No.", ItemVariant.Code, Location.Code, Bin.Code, 1);
@@ -148,7 +148,7 @@ codeunit 92017 "FN Warehouse"
         WarehouseEntry.SetRange("Item No.", Item."No.");
         WarehouseEntry.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry.FindLast();
-        WarehouseEntry.TESTFIELD(Open, false);
+        WarehouseEntry.TESTFIELD("BET FN Open", false);
 
         // Find negative entry
         WarehouseEntry2.Reset();
@@ -159,7 +159,7 @@ codeunit 92017 "FN Warehouse"
         WarehouseEntry2.SetRange("Variant Code", ItemVariant.Code);
         WarehouseEntry2.FindLast();
 
-        WarehouseEntry.testfield("Closed by Entry No.", WarehouseEntry2."Entry No.");
+        WarehouseEntry.testfield("BET FN Closed By Entry No", WarehouseEntry2."Entry No.");
 
     end;
 
@@ -188,12 +188,12 @@ codeunit 92017 "FN Warehouse"
 
         // [THEN] Fashion attributes must be filled on warehouse entry
         BinContent.Get(Location.Code, Bin.Code, Item."No.", ItemVariant.Code, Item."Base Unit of Measure");
-        BinContent.TestField("Size Run", ItemVariant."Size Run");
-        BinContent.TestField(Size, ItemVariant.Size);
-        BinContent.TestField(Colour, ItemVariant.Colour);
-        BinContent.TestField("Item Category Code", Item."Item Category Code");
-        BinContent.TestField("Item Description", Item.Description);
-        BinContent.TestField("Item No. 2", Item."No. 2");
+        BinContent.TestField("BET FN Size Run", ItemVariant."BET FN Size Run");
+        BinContent.TestField("BET FN Size", ItemVariant."BET FN Size");
+        BinContent.TestField("BET FN Colour", ItemVariant."BET FN Colour");
+        BinContent.TestField("BET FN Item Category Code", Item."Item Category Code");
+        BinContent.TestField("BET FN Item Description", Item.Description);
+        BinContent.TestField("BET FN Item No 2", Item."No. 2");
     end;
 
     #region helpers

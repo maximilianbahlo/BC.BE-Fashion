@@ -39,7 +39,7 @@ codeunit 92018 "FN Package"
         WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
         WarehouseShipmentLine.FindSet();
         repeat
-            Assert.AreEqual(WarehouseShipmentLine.Quantity, WarehouseShipmentLine."Quantity for manual Package", StrSubstNo(EmptyLbl, WarehouseShipmentLine.FieldCaption("Quantity for manual Package")));
+            Assert.AreEqual(WarehouseShipmentLine.Quantity, WarehouseShipmentLine."BET FN Quantity For Manual Pkg", StrSubstNo(EmptyLbl, WarehouseShipmentLine.FieldCaption("BET FN Quantity For Manual Pkg")));
         until WarehouseShipmentLine.Next() = 0;
     end;
 
@@ -76,8 +76,8 @@ codeunit 92018 "FN Package"
         WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
         WarehouseShipmentLine.FindSet();
         repeat
-            WarehouseShipmentLine.CalcFields("Quantity in Package");
-            Assert.AreEqual(WarehouseShipmentLine.Quantity, WarehouseShipmentLine."Quantity in Package", StrSubstNo(EmptyLbl, WarehouseShipmentLine.FieldCaption("Quantity for manual Package")));
+            WarehouseShipmentLine.CalcFields("BET FN Quantity In Package");
+            Assert.AreEqual(WarehouseShipmentLine.Quantity, WarehouseShipmentLine."BET FN Quantity In Package", StrSubstNo(EmptyLbl, WarehouseShipmentLine.FieldCaption("BET FN Quantity For Manual Pkg")));
         until WarehouseShipmentLine.Next() = 0;
     end;
 
@@ -88,7 +88,7 @@ codeunit 92018 "FN Package"
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
-        PackageHeaderArchive: Record "Package Header Archive";
+        PackageHeaderArchive: Record "BET FN Package Header Archive";
     begin
         // beterna SKe 29.05.2019
         // [FEATURE] [Sales] [FN WHS] [Package]

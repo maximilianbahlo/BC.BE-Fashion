@@ -2,7 +2,7 @@
 /// [notification]
 /// Modules: 
 /// </summary>
-table 5232612 "Notification Use Setup"
+table 5232612 "BET FN Notification Use Setup"
 {
     // !!! Achtung: Für weitere Verwendungen muss das Optionsfeld "Type of Use" erweitert werden und entsprechend die Programmierung in dem Prozess integriert werden!!!
     // BEDAV SF 16.02.16 Type of Use erw. um Webshop
@@ -11,8 +11,8 @@ table 5232612 "Notification Use Setup"
     //                              TableRelation/LookUp von Feldern "Page No. to Show Rec in NAV", "Page Name to Show Rec in NAV" auf AllObjWithCaption geändert
 
     Caption = 'Notification Use Setup';
-    DrillDownPageID = "Notification Use Setup View";
-    LookupPageID = "Notification Use Setup View";
+    DrillDownPageID = "BET FN Notif Use Setup View";
+    LookupPageID = "BET FN Notif Use Setup View";
 
     fields
     {
@@ -39,7 +39,7 @@ table 5232612 "Notification Use Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Notification Template Code';
-            TableRelation = "Notification Template Header";
+            TableRelation = "BET FN Notification Tmplt Hdr";
         }
         field(30; Active; Boolean)
         {
@@ -68,7 +68,7 @@ table 5232612 "Notification Use Setup"
         field(100; "No. of Receipents"; Integer)
         {
 
-            CalcFormula = Count ("Not. Temp. Receip. assigned" WHERE("Notification Template Code" = FIELD("Notification Template Code")));
+            CalcFormula = Count("BET FN Notif Temp Rcpt Assgd" WHERE("Notification Template Code" = FIELD("Notification Template Code")));
             Caption = 'No. of Receipents';
             Editable = false;
             FieldClass = FlowField;
@@ -76,7 +76,7 @@ table 5232612 "Notification Use Setup"
         field(110; "Notification Template Desc."; Text[50])
         {
 
-            CalcFormula = Lookup ("Notification Template Header".Description WHERE(Code = FIELD("Notification Template Code")));
+            CalcFormula = Lookup("BET FN Notification Tmplt Hdr".Description WHERE(Code = FIELD("Notification Template Code")));
             Caption = 'Notification Template Desc.';
             Editable = false;
             FieldClass = FlowField;
@@ -84,7 +84,7 @@ table 5232612 "Notification Use Setup"
         field(120; "Page Name to Show Rec in NAV"; Text[80])
         {
 
-            CalcFormula = Lookup (AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Page),
+            CalcFormula = Lookup(AllObjWithCaption."Object Caption" WHERE("Object Type" = CONST(Page),
                                                                            "Object ID" = FIELD("Page No. to Show Rec in NAV")));
             Caption = 'Page Name to Show Rec in NAV';
             Editable = false;
@@ -110,7 +110,7 @@ table 5232612 "Notification Use Setup"
     [Scope('OnPrem')]
     procedure SEND(RecRef_P: RecordRef)
     var
-        NotificationTemplateHeader_LT: Record "Notification Template Header";
+        NotificationTemplateHeader_LT: Record "BET FN Notification Tmplt Hdr";
         TempCommentLine_LTT: Record "Comment Line" temporary;
     begin
         NotificationTemplateHeader_LT.SendNOT(Code, RecRef_P, TempCommentLine_LTT);

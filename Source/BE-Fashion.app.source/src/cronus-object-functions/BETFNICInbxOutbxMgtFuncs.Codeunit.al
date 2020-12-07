@@ -1,0 +1,89 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
+codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
+{
+    // beterna SKe 27.06.2019 - erstellt.
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [Scope('OnPrem')]
+    procedure DisableCreateOutboxSalesInvTrans(var SalesInvHdr: Record "Sales Invoice Header"; var IsHandled: Boolean)
+    var
+        ICSetup_LT: Record "BET FN Intercompany Setup";
+    begin
+        // beterna SKe 27.06.2019
+        // CreateOutboxSalesInvTrans() deaktivieren
+        if ICSetup_LT.Get() then
+            IsHandled := ICSetup_LT."Use Fashion IC"
+        else
+            IsHandled := false;
+    end;
+
+    [Scope('OnPrem')]
+    procedure DisableCreateOutboxSalesCrMemoTrans(var SalesCrMemoHdr: Record "Sales Cr.Memo Header"; var IsHandled: Boolean)
+    var
+        ICSetup_LT: Record "BET FN Intercompany Setup";
+    begin
+        // beterna SKe 27.06.2019
+        // CreateOutboxSalesCrMemoTrans() deaktivieren
+        if ICSetup_LT.Get() then
+            IsHandled := ICSetup_LT."Use Fashion IC"
+        else
+            IsHandled := false;
+    end;
+
+    [Scope('OnPrem')]
+    procedure FillFNFieldsInOutboxTransToInbox(ICOutboxTrans_PT: Record "IC Outbox Transaction"; var ICInboxTrans_PT: Record "IC Inbox Transaction")
+    begin
+        // beterna SKe 27.06.2019
+        // FN-Felder in OutboxTransToInbox() füllen
+        ICInboxTrans_PT."BET FN Delete Sales Order No" := ICOutboxTrans_PT."BET FN Delete Sales Order No";
+        ICInboxTrans_PT."BET FN Undo Return Shipment No" := ICOutboxTrans_PT."BET FN Undo Return Shipment No";
+        ICInboxTrans_PT."BET FN Park" := ICOutboxTrans_PT."BET FN Park";
+        ICInboxTrans_PT."BET FN Delete Purchase Ord No" := ICOutboxTrans_PT."BET FN Delete Purchase Ord No";
+        ICInboxTrans_PT."Document Type" := ICOutboxTrans_PT."Document Type";
+    end;
+
+    [Scope('OnPrem')]
+    procedure MoveItemChargeOutboxToInbox(ICOutboxTransaction_PT: Record "IC Outbox Transaction")
+    var
+        ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";
+        ICInboxItemChargeAs_LT: Record "BET FN IC Inbox Item Chrg";
+        ICPartner_LT: Record "IC Partner";
+    begin
+        // BEDAV THK 17.02.17
+        // IC-Eingang Artikel Zu-/Abschl.-Zuweisung aus IC Ausgang kopieren
+        if not ICPartner_LT.Get(ICOutboxTransaction_PT."IC Partner Code") then
+            exit;
+
+        if (ICPartner_LT."Inbox Type" <> ICPartner_LT."Inbox Type"::Database) or (ICPartner_LT."Inbox Details" = '') then
+            exit;
+
+        ICInboxItemChargeAs_LT.LockTable();
+        ICInboxItemChargeAs_LT.Reset();
+        ICInboxItemChargeAs_LT.ChangeCompany(ICPartner_LT."Inbox Details");
+        ICOutboxItemChargeAs_LT.Reset();
+        ICOutboxItemChargeAs_LT.SetRange("IC Transaction No.", ICOutboxTransaction_PT."Transaction No.");
+        if ICOutboxItemChargeAs_LT.FindSet(true, false) then
+            repeat
+                ICInboxItemChargeAs_LT.Init();
+                ICInboxItemChargeAs_LT.TransferFields(ICOutboxItemChargeAs_LT);
+                case ICOutboxItemChargeAs_LT.Type of
+                    ICOutboxItemChargeAs_LT.Type::Purchase:
+                        ICInboxItemChargeAs_LT.Type := ICInboxItemChargeAs_LT.Type::Sale;
+                    ICOutboxItemChargeAs_LT.Type::Sale:
+                        ICInboxItemChargeAs_LT.Type := ICInboxItemChargeAs_LT.Type::Purchase;
+                end;
+                ICInboxItemChargeAs_LT.Insert();
+
+                ICOutboxItemChargeAs_LT.Handled := true;
+                ICOutboxItemChargeAs_LT.Modify();
+            until ICOutboxItemChargeAs_LT.Next() = 0;
+    end;
+}
+

@@ -1,0 +1,286 @@
+/// <summary>
+/// Codeunit contains event subscribers for table 36 "Sales Header".
+/// Modules: [cronus-object-functions] [commission] [intercompany] [transfer-customer] [customer-block]
+/// </summary>
+codeunit 5407803 "BET FN T36SalesHeaderEH"
+{
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeDeleteEvent', '', false, false)]
+    local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        if RunTrigger then
+            // [cronus-object-functions] Set "Deleted Manually" on record.
+            SalesHeaderFunctions_LC.SetDeletedManually(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterDeleteEvent', '', false, false)]
+    local procedure OnAfterDeleteEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
+    var
+        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+    begin
+        if not Rec.IsTemporary() then
+            if RunTrigger then begin
+                // [commission] Set "commission calculation header" status to closed.
+                if (Rec."Document Type" = Rec."Document Type"::"Credit Memo") then
+                    CommissionMgt_LC.ResetCommissionHeaderClosed(2, Rec."No.");
+
+                // [intercompany] Verknüpfte Einkaufsbestellung löschen, wenn Verkaufsauftrag gelöscht wird.
+                ICPostingMgt_LC.SendICSalesOrderOnSalesHeaderDelete(Rec);
+            end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'BET FN Customer Block Rsn Code', false, false)]
+    local procedure OnAfterValidateBlockReason_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
+    begin
+        // [customer-block] Create change log entry.
+        CustomerBlockReasonMgt_LC.CreateChangeLogEntryForSalesHeader(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInitRecord', '', false, false)]
+    local procedure OnAfterInitRecord_FN(var SalesHeader: Record "Sales Header")
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Initialize FN fields on new sales header.
+        SalesHeaderFunctions_LC.InitSalesHeader_FN(SalesHeader);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnUpdateSalesLineByChangedFieldName', '', false, false)]
+    local procedure OnUpdateSalesLineByChangedFieldName_FN(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; ChangedFieldName: Text[100])
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Update sales line fields with values from sales header.
+        SalesHeaderFunctions_LC.UpdateSalesLineByChangedFieldName_FN(SalesHeader, SalesLine, ChangedFieldName);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeModifyEvent', '', false, false)]
+    local procedure OnBeforeModifyEvent_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; RunTrigger: Boolean)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Set modification fields.
+        if RunTrigger then
+            SalesHeaderFunctions_LC.SetModificationFieldsOnSalesHeader_FN(Rec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Promised Delivery Date', false, false)]
+    local procedure OnAfterValidatePromisedDeliveryDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Validate "Shipmend Date" with "Promised Delivery Date".
+        SalesHeaderFunctions_LC.OnAfterValidatePromisedDeliveryDate_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Ship-to Country/Region Code', false, false)]
+    local procedure OnAfterValidateShiptoCountryRegionCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Update "Ship-to Country/Region Code" on sales line.
+        SalesHeaderFunctions_LC.UpdateShiptoCountryRegionCodeOnSalesLines(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Document Date', false, false)]
+    local procedure OnAfterValidateDocumentDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Validate "Valuta Days".
+        SalesHeaderFunctions_LC.ValidateValutaDays(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Shipment Method Code', false, false)]
+    local procedure OnAfterValidateShipmentMethodCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Validate "Valuta Days".
+        SalesHeaderFunctions_LC.ValidateValutaDays2(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Order Date', false, false)]
+    local procedure OnAfterValidateOrderDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Update "Order Date" on sales line.
+        SalesHeaderFunctions_LC.UpdateOrderDateOnSalesLines(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Ship-to Code', false, false)]
+    local procedure OnAfterValidateShiptoCode(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // beterna KWE 20.08.2019
+        // [cronus-object-functions] Update "Ship-to Code" on sales line.
+        SalesHeaderFunctions_LC.UpdateShipToCodeOnSalesLines(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Due Date', false, false)]
+    local procedure OnAfterValidateDueDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] update "Due Date" on sales line.
+        SalesHeaderFunctions_LC.UpdateDueDateOnSalesLines(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterValidateEvent', 'Shipment Date', false, false)]
+    local procedure OnAfterValidateShipmentDate(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Validate "Valuta Days".
+        SalesHeaderFunctions_LC.ValidateValutaDays(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeCalcDueDate', '', false, false)]
+    local procedure OnValidatePaymentTermsCodeOnBeforeCalcDueDate(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] "Due Date"-calculation using payment terms.
+        SalesHeaderFunctions_LC.CalcDueDate2_FN(SalesHeader, xSalesHeader, CalledByFieldNo, CallingFieldNo, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate', '', false, false)]
+    local procedure OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate(var SalesHeader: Record "Sales Header"; var xSalesHeader: Record "Sales Header"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] "Pmt. Discount Date"-calculation using payment terms.
+        SalesHeaderFunctions_LC.CalcPmtDiscDate_FN(SalesHeader, xSalesHeader, CalledByFieldNo, CallingFieldNo, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeValidateDueDate', '', false, false)]
+    local procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDate(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] "Due Date"-calculation using payment terms.
+        SalesHeaderFunctions_LC.CalcDueDate_FN(SalesHeader, xSalesHeader, CurrentFieldNo, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank', '', false, false)]
+    local procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] "Due Date"-calculation using payment terms.
+        SalesHeaderFunctions_LC.CalcDueDate_FN(SalesHeader, xSalesHeader, CurrentFieldNo, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterCheckSellToCust', '', false, false)]
+    local procedure OnAfterCheckSellToCust_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; Customer: Record Customer)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+        TransferCustomerMgt_LC: Codeunit "BET FN Transfer Customer Mgt";
+        CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
+    begin
+        // [transfer-customer] Set transfer customer fields.
+        TransferCustomerMgt_LC.SetTransferCustomerFields(SalesHeader, Customer);
+
+        // [customer-block] Set "Customer Block Reason Code".
+        CustomerBlockReasonMgt_LC.SetBlockReasonFromCustomer(SalesHeader, Customer);
+
+        // [cronus-object-functions] Set "Block Order".
+        SalesHeaderFunctions_LC.SetBlockOrderFromCustomer(SalesHeader, Customer);
+
+        // [cronus-object-functions] Set "Priority".
+        SalesHeaderFunctions_LC.SetPriorityFromCustomer(SalesHeader, Customer);
+
+        // [cronus-object-functions] Set "Customer Type",
+        SalesHeaderFunctions_LC.SetCustomerTypeFromCustomer(SalesHeader, Customer);
+
+        // [cronus-object-functions] Set "Business Type".
+        SalesHeaderFunctions_LC.SetBusinessTypeFromCustomer(SalesHeader, Customer);
+
+        // [cronus-object-functions] Set "Invoice Copies". #deprecated
+        SalesHeaderFunctions_LC.SetInvoiceSettingsFromCustomer(SalesHeader, Customer);
+
+        // [cronus-object-functions] Set "Agent No.".
+        SalesHeaderFunctions_LC.SetAgentNoFromCustomer(SalesHeader, Customer);
+
+        // [cronus-object-functions] Set "Supplier Condition".
+        SalesHeaderFunctions_LC.SetSupplierConditionFromCustomer(SalesHeader, Customer);
+
+        // [cronus-object-functions] Set "Def. Ship-To-Address".
+        SalesHeaderFunctions_LC.SetDefShipToAddrFromCustomer(SalesHeader, Customer);
+
+        // Set "Ship-to Country/Region Code"
+        // SalesHeaderFunctions_LC.SetShipToCountryRegionCodeFromCustomer(SalesHeader,Customer);
+
+        // [cronus-object-functions] Set whse ship settings.
+        SalesHeaderFunctions_LC.SetWhseShipSettingsFromCustomer(SalesHeader, Customer);
+
+        // [cronus-object-functions] Check if additional shipping adresses exist.
+        SalesHeaderFunctions_LC.CheckIfShipToAddressesExist(Customer);
+
+        // [cronus-object-functions] Clear "Supplier Condition"
+        // Bei nachträglichem Wechsel Debitor, Kondition zurücksetzen, da sonst ggf. falsche Rabatte im Kopf.
+        SalesHeaderFunctions_LC.ClearSupplierCondition(SalesHeader, xSalesHeader, Customer);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterCheckBillToCust', '', false, false)]
+    local procedure OnAfterCheckBillToCust_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; Customer: Record Customer)
+    var
+        CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
+    begin
+        // [customer-block] Set "Customer Block Reason Code".
+        CustomerBlockReasonMgt_LC.SetBlockReasonFromCustomer(SalesHeader, Customer);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeUpdateSalesLineAmounts', '', false, false)]
+    local procedure OnBeforeUpdateSalesLineAmounts(SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Skip update amounts on sales line for performance reasons.
+        SalesHeaderFunctions_LC.SkipUpdateAmounts(SalesHeader, xSalesHeader, CurrentFieldNo, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeCheckCreditLimitIfLineNotInsertedYet', '', false, false)]
+    local procedure OnBeforeCheckCreditLimitIfLineNotInsertedYet_FN(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    var
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [cronus-object-functions] Skip credit limit check for temporary records (FN price finding uses temporary sales header).
+        if SalesHeader.IsTemporary() then
+            SalesHeaderFunctions_LC.SkipCheckCreditLimit(SalesHeader, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterInsertTempSalesLine', '', false, false)]
+    local procedure OnAfterInsertTempSalesLine_FN(SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
+    var
+        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+    begin
+        // [commission] Fill document commission line buffer.
+        CommissionMgt_LC.SaveSalesLineCommissionLinesInBuffer(SalesLine);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterRecreateSalesLine', '', false, false)]
+    local procedure OnAfterRecreateSalesLine_FN(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
+    var
+        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+    begin
+        // [commission] Rewrite document commission line for new renumbered sales line from document commission line buffer.
+        CommissionMgt_LC.RewriteSalesLineCommissionLinesFromBuffer(TempSalesLine, SalesLine);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnBeforeRecreateSalesLinesHandler', '', false, false)]
+    local procedure OnBeforeRecreateSalesLinesHandler_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; ChangedFieldName: Text[100]; var IsHandled: Boolean)
+    var
+        DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
+    begin
+        // [commission] Clear single instance buffer before RecreateSalesLines().
+        DocCommissionLineBuffer_LC.ClearBuffer();
+    end;
+}
+

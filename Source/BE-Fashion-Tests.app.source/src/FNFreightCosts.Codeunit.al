@@ -26,7 +26,7 @@ codeunit 92026 "FN Freight Costs"
         ShipmentMethod: Record "Shipment Method";
         ShippingAgent: Record "Shipping Agent";
         ShippingAgentServices: Record "Shipping Agent Services";
-        ShippingCost: Record "Shipping Cost";
+        ShippingCost: Record "BET FN Shipping Cost";
     begin
         // beterna SKe 01.09.2020
         // [FEATURE] [Sales] [freight-costs]
@@ -56,10 +56,10 @@ codeunit 92026 "FN Freight Costs"
         ShipWarehouseDocument(SalesHeader."No.", 0, true);
 
         // [THEN] Sales invoice must exist with freight costs = 10.
-        FindFreightCostsSalesLine(ShippingAgent."Resource No.", ShippingCost.Costs);
+        FindFreightCostsSalesLine(ShippingAgent."BET FN Resource No", ShippingCost.Costs);
 
         // [THEN] Posted Whse Additional Costs for 1 package with unit price = 10 must exist.
-        FindPostedWhseAdditionalCosts(SalesHeader."No.", ShippingAgent."Resource No.", 1, 10);
+        FindPostedWhseAdditionalCosts(SalesHeader."No.", ShippingAgent."BET FN Resource No", 1, 10);
     end;
 
     [Test]
@@ -70,7 +70,7 @@ codeunit 92026 "FN Freight Costs"
         SalesLine: Record "Sales Line";
         ShippingAgent: Record "Shipping Agent";
         ShippingAgentServices: Record "Shipping Agent Services";
-        ShippingCost: Record "Shipping Cost";
+        ShippingCost: Record "BET FN Shipping Cost";
         ShipmentMethod: Record "Shipment Method";
     begin
         // beterna SKe 01.09.2020
@@ -93,7 +93,7 @@ codeunit 92026 "FN Freight Costs"
 
         // [GIVEN] Add freight cost sales line with unit pice = 10.
         Clear(SalesLine);
-        LibrarySalesFN.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Resource, ShippingAgent."Resource No.", '', 1, 10);
+        LibrarySalesFN.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Resource, ShippingAgent."BET FN Resource No", '', 1, 10);
 
         // [WHEN] Post sales order with warehouse shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
@@ -102,7 +102,7 @@ codeunit 92026 "FN Freight Costs"
         ShipWarehouseDocument(SalesHeader."No.", 0, true);
 
         // [THEN] Sales invoice line with freight costs = 10 must exist.
-        FindFreightCostsSalesLine(ShippingAgent."Resource No.", ShippingCost.Costs);
+        FindFreightCostsSalesLine(ShippingAgent."BET FN Resource No", ShippingCost.Costs);
     end;
 
     [Test]
@@ -112,7 +112,7 @@ codeunit 92026 "FN Freight Costs"
         SalesHeader: Record "Sales Header";
         ShippingAgent: Record "Shipping Agent";
         ShippingAgentServices: Record "Shipping Agent Services";
-        WhseAdditionalCosts: Record "Whse. Additional Costs";
+        WhseAdditionalCosts: Record "BET FN Warehouse Add Cst";
         ShipmentMethod: Record "Shipment Method";
     begin
         // beterna SKe 02.09.2020
@@ -136,17 +136,17 @@ codeunit 92026 "FN Freight Costs"
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [GIVEN] Add whse additional cost for whse shipment.
-        LibraryFreightCosts.CreateWhseAdditionalCost(WhseAdditionalCosts, FindLastWhseShipmentNo(SalesHeader."No."), ShippingAgent."Resource No.", 1, 10);
+        LibraryFreightCosts.CreateWhseAdditionalCost(WhseAdditionalCosts, FindLastWhseShipmentNo(SalesHeader."No."), ShippingAgent."BET FN Resource No", 1, 10);
 
         // [WHEN] Post warehouse document as ship.
         FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         ShipWarehouseDocument(SalesHeader."No.", 0, true);
 
         // [THEN] Posted Whse Additional Costs with unit price = 10 must exist.
-        FindPostedWhseAdditionalCosts(SalesHeader."No.", ShippingAgent."Resource No.", 1, 10);
+        FindPostedWhseAdditionalCosts(SalesHeader."No.", ShippingAgent."BET FN Resource No", 1, 10);
 
         // [THEN] Sales invoice line with freight costs = 10 must exist.
-        FindFreightCostsSalesLine(ShippingAgent."Resource No.", 10);
+        FindFreightCostsSalesLine(ShippingAgent."BET FN Resource No", 10);
     end;
 
     #region helpers
@@ -184,10 +184,10 @@ codeunit 92026 "FN Freight Costs"
 
     local procedure CreateSinglePackageForWhseShipment(SalesOrderNo: Code[20]; Weight_P: Decimal; ShipMethodCode_P: Code[10])
     var
-        PackageHeader: Record "Package Header";
+        PackageHeader: Record "BET FN Package Header";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        GeneralScanMgt: Codeunit "General Scan Mgt.";
+        GeneralScanMgt: Codeunit "BET FN General Scan Mgt";
     begin
         // Create a single package for a warehouse shipment.
         WarehouseShipmentLine.Reset();
@@ -195,7 +195,7 @@ codeunit 92026 "FN Freight Costs"
         WarehouseShipmentLine.SetRange("Source No.", SalesOrderNo);
         WarehouseShipmentLine.FindSet();
         repeat
-            WarehouseShipmentLine.Validate("Quantity for manual Package", WarehouseShipmentLine.Quantity);
+            WarehouseShipmentLine.Validate("BET FN Quantity For Manual Pkg", WarehouseShipmentLine.Quantity);
             WarehouseShipmentLine.Modify();
         until WarehouseShipmentLine.Next() = 0;
         WarehouseShipmentHeader.Get(WarehouseShipmentLine."No.");
@@ -225,7 +225,7 @@ codeunit 92026 "FN Freight Costs"
 
     local procedure FindPostedWhseAdditionalCosts(SalesOrderNo: Code[20]; ResourceNo: Code[20]; Qty_P: Decimal; UnitPrice_P: Decimal)
     var
-        PostedWhseAdditionalCosts: Record "Posted Whse. Additional Costs";
+        PostedWhseAdditionalCosts: Record "BET FN Posted Whse Add Cst";
         PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
     begin
         // Find posted additional costs.
@@ -262,7 +262,7 @@ codeunit 92026 "FN Freight Costs"
     var
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "Whse.-Post Shipment FN";
+        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt FN";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         // WA buchen

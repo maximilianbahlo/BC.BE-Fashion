@@ -13,7 +13,7 @@ codeunit 92027 "Library - Freight Costs"
     /// <summary>
     /// Create shippig costs for shipping agent.
     /// </summary>
-    procedure CreateShippingCosts(var ShippingCost: Record "Shipping Cost"; TypeOfCalc: Option; ShipAgentCode: Code[20]; ShipAgentServiceCode_P: Code[10]; ShippingUnit_P: Code[10]; CountryCode_P: Code[10]; UpToValue_P: Decimal; Costs: Decimal; InlAbroad_P: Option)
+    procedure CreateShippingCosts(var ShippingCost: Record "BET FN Shipping Cost"; TypeOfCalc: Option; ShipAgentCode: Code[20]; ShipAgentServiceCode_P: Code[10]; ShippingUnit_P: Code[10]; CountryCode_P: Code[10]; UpToValue_P: Decimal; Costs: Decimal; InlAbroad_P: Option)
     begin
         ShippingCost.Init();
         ShippingCost."Type of Calculation" := TypeOfCalc;
@@ -35,16 +35,16 @@ codeunit 92027 "Library - Freight Costs"
         ShipmentMethod.Init();
         ShipmentMethod.Code := LibraryUtility.GenerateRandomCode(ShipmentMethod.FieldNo(Code), DATABASE::"Shipment Method");
         ;
-        ShipmentMethod."Calculate Freight" := true;
+        ShipmentMethod."BET FN Calculate Freight" := true;
         ShipmentMethod.Insert();
     end;
 
     /// <summary>
     /// Create warehouse additional cost for a warehouse shipment
     /// </summary>
-    procedure CreateWhseAdditionalCost(var WhseAdditionalCosts: Record "Whse. Additional Costs"; WhseShipmentNo: Code[20]; ResourceNo_P: Code[20]; Quantity_P: Decimal; UnitPrice_P: Decimal)
+    procedure CreateWhseAdditionalCost(var WhseAdditionalCosts: Record "BET FN Warehouse Add Cst"; WhseShipmentNo: Code[20]; ResourceNo_P: Code[20]; Quantity_P: Decimal; UnitPrice_P: Decimal)
     var
-        ExistWhseAdditionalCosts: Record "Whse. Additional Costs";
+        ExistWhseAdditionalCosts: Record "BET FN Warehouse Add Cst";
         NextLineNo: Integer;
     begin
         ExistWhseAdditionalCosts.Reset();
@@ -72,7 +72,7 @@ codeunit 92027 "Library - Freight Costs"
     procedure CreateNewShippingAgentWithResourceNo(var ShippingAgent: Record "Shipping Agent")
     begin
         LibraryInventory.CreateShippingAgent(ShippingAgent);
-        ShippingAgent."Resource No." := LibraryResource.CreateResourceNo();
+        ShippingAgent."BET FN Resource No" := LibraryResource.CreateResourceNo();
         ShippingAgent.Modify();
     end;
 }

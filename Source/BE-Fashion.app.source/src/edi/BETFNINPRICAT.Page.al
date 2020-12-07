@@ -1,0 +1,327 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
+page 5079450 "BET FN IN PRICAT"
+{
+    // beterna BL 10.05.2017 : nicht editierbar
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'IN PRICAT';
+    DeleteAllowed = false;
+    Editable = false;
+    InsertAllowed = false;
+    PageType = Document;
+    PromotedActionCategories = 'New,Process,Report,Mapping';
+    SourceTable = "BET FN IN PRICAT Header";
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                field("No."; "No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
+                }
+                field(Description; Description)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
+                }
+                field("Import Date"; "Import Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Date.';
+                    Editable = false;
+                }
+                field("Import Time"; "Import Time")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Import Time.';
+                    Editable = false;
+                }
+                field("File Name"; "File Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
+                    Editable = false;
+                }
+                field("Event No."; "Event No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
+                    Editable = false;
+                }
+                field("Has Error"; "Has Error")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the document has an error.';
+                    Editable = false;
+                }
+                field("Error Text"; "Error Text")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Text.';
+                    Editable = false;
+                }
+                field("Record Key"; "Record Key")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Record Key.';
+                    Editable = false;
+                }
+                field("Message Name"; "Message Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Name.';
+                    Editable = false;
+                }
+                field("ID Receiver"; "ID Receiver")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver ID.';
+                }
+                field("Receiver Name"; "Receiver Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Receiver Name.';
+                }
+                field("ID Sender"; "ID Sender")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Sender ID.';
+                }
+                field("GLN Participant Name"; "GLN Participant Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the GLN Participant Name.';
+                }
+                field("Vendor No."; "Vendor No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Vendor No.';
+                }
+            }
+            part(Control7; "BET FN IN PRICAT Subpage")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Document No." = FIELD("No.");
+            }
+        }
+        area(factboxes)
+        {
+            part("EDI Sender Information"; "BET FN EDI Participant FactBox")
+            {
+                ApplicationArea = All;
+                Caption = 'EDI Sender Information';
+                Provider = Control7;
+                SubPageLink = GLN = FIELD("GLN Vendor"),
+                              "Source Type" = CONST(Vendor),
+                              "Source No." = FIELD("Vendor No.");
+            }
+            part("EDI ungemappte Informationen"; "BET FN EDI Unmapped Info")
+            {
+                ApplicationArea = All;
+                Caption = 'EDI ungemappte Informationen';
+                Provider = Control7;
+                SubPageLink = GLN = FIELD("GLN Vendor"),
+                              "Source Type" = CONST(Vendor);
+            }
+            part("EDI Pricat FactBox"; "BET FN EDI PRICAT FactBox")
+            {
+                ApplicationArea = All;
+                Caption = 'EDI Pricat FactBox';
+                Provider = Control7;
+                SubPageLink = "Document No." = FIELD("Document No."),
+                              "Line No." = FIELD("Line No.");
+            }
+            part("EDI Error Code FactBox"; "BET FN EDI Error Codes Assgd")
+            {
+                ApplicationArea = All;
+                Caption = 'EDI Error Code FactBox';
+                Provider = Control7;
+                SubPageLink = "Source Type" = CONST(5079451),
+                              "Source No." = FIELD("Document No."),
+                              "Source Line No." = FIELD("Line No.");
+            }
+            part("EDI Item Information"; "BET FN EDI Item Information")
+            {
+                ApplicationArea = All;
+                Caption = 'EDI Item Information';
+                Provider = Control7;
+                SubPageLink = Code = FIELD("EAN (internal)");
+            }
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'F&unctions';
+                action("Check &PRICAT")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Check &PRICAT';
+                    Tooltip = 'Check &PRICAT';
+                    Image = Approve;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    ShortCutKey = 'Ctrl+1';
+
+                    trigger OnAction()
+                    var
+                        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                        CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
+                    begin
+                        if Confirm(CreateConversionsQst, false, TableCaption(), "No.") then
+                            INPRICATMgt_LC.CheckINPRICAT(Rec);
+                    end;
+                }
+                action("&Verarbeite IN PRICAT")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Verarbeite IN PRICAT';
+                    Tooltip = '&Verarbeite IN PRICAT';
+                    Image = New;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    ShortCutKey = 'Ctrl+2';
+
+                    trigger OnAction()
+                    var
+                        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                    begin
+                        INPRICATMgt_LC.ProcessInPricat(Rec, false, false);
+                    end;
+                }
+                action("&Process without Errors")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Process without Errors';
+                    Tooltip = '&Process without Errors';
+                    Image = New;
+                    Promoted = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    var
+                        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+                    begin
+                        INPRICATMgt_LC.ProcessInPricat(Rec, true, false);
+                    end;
+                }
+                action("&Beleg manuell archivieren")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Beleg manuell archivieren';
+                    Tooltip = '&Beleg manuell archivieren';
+                    Image = DeleteAllBreakpoints;
+
+                    trigger OnAction()
+                    var
+                        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+                        RecRef_LTR: RecordRef;
+                    begin
+                        CurrPage.SetSelectionFilter(INPRICATHeader_LT);
+                        RecRef_LTR.GetTable(INPRICATHeader_LT);
+                        EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                    end;
+                }
+            }
+            group(Mapping)
+            {
+                Caption = 'Mapping';
+                action("&Item Categories")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Item Categories';
+                    Tooltip = '&Item Categories';
+                    Image = ItemGroup;
+                    Promoted = true;
+                    PromotedCategory = Category4;
+                    PromotedIsBig = true;
+                    RunObject = Page "BET FN EDI Item Category Conv";
+                    RunPageView = SORTING("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
+                    ShortCutKey = 'Ctrl+3';
+                }
+                action("&Sizes")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Sizes';
+                    Tooltip = '&Sizes';
+                    Image = Segment;
+                    Promoted = true;
+                    PromotedCategory = Category4;
+                    PromotedIsBig = true;
+                    RunObject = Page "BET FN EDI Size Conversion";
+                    RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
+                    RunPageView = SORTING("Vendor No. internal", "Vendor Size Run", "Vendor Size");
+                    ShortCutKey = 'Ctrl+4';
+                }
+                action("&Brands")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Brands';
+                    Tooltip = '&Brands';
+                    Image = Relationship;
+                    Promoted = true;
+                    PromotedCategory = Category4;
+                    PromotedIsBig = true;
+                    RunObject = Page "BET FN EDI Brand Conversion";
+                    RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
+                    RunPageView = SORTING("Vendor No. internal", "Vendor Brand");
+                    ShortCutKey = 'Ctrl+5';
+                }
+                action("Seas&ons")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Seas&ons';
+                    Tooltip = 'Seas&ons';
+                    Image = Calendar;
+                    Promoted = true;
+                    PromotedOnly = true;
+                    PromotedCategory = Category4;
+                    PromotedIsBig = true;
+                    RunObject = Page "BET FN EDI Season Conversion";
+                    RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
+                    RunPageView = SORTING("Vendor No. internal", "Vendor Season");
+                    ShortCutKey = 'Ctrl+6';
+                }
+                action("&Colours")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Colours';
+                    Tooltip = '&Colours';
+                    Image = Category;
+                    Promoted = true;
+                    PromotedCategory = Category4;
+                    PromotedIsBig = true;
+                    RunObject = Page "BET FN EDI Colour Conversion";
+                    RunPageLink = "Vendor No. internal" = FIELD("Vendor No.");
+                    RunPageView = SORTING("Vendor No. internal", "Vendor Colour", "Vendor Colour Text");
+                    ShortCutKey = 'Ctrl+7';
+                }
+            }
+        }
+    }
+}
+

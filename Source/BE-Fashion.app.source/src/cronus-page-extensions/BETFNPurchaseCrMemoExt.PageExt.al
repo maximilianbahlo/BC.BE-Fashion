@@ -1,0 +1,123 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Memo"
+{
+    layout
+    {
+        addafter("Payment Terms Code")
+        {
+            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Payment Terms Description.';
+            }
+        }
+
+        addafter(Application)
+        {
+            group(Item)
+            {
+                Caption = 'Item';
+                field(ScanField; Barcode_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Scanfield.';
+                    Caption = 'Scan';
+
+                    trigger OnValidate()
+                    var
+                        PurchLine_LT: Record "Purchase Line";
+                        BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
+                    begin
+                        Clear(PurchLine_LT);
+                        Modify(true);
+                        BarcodeScanMgt_LC.InsertPurchLineFromScanfield(Barcode_G, Rec, Cancel_G, '');
+
+                        Clear(Barcode_G);
+                        Cancel_G := false;
+
+                        CurrPage.Update(false);
+                    end;
+                }
+                field(Cancel_G; Cancel_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the scanned item will be cancelled.';
+                    Caption = 'Cancel';
+                }
+            }
+        }
+
+        addfirst(factboxes)
+        {
+            part(Control5079200; "BET FN Item Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = PurchLines;
+                SubPageLink = "No." = FIELD("No.");
+            }
+            part(Control5079205; "Item Replenishment FactBox")
+            {
+                ApplicationArea = All;
+                Provider = PurchLines;
+                SubPageLink = "No." = FIELD("No.");
+            }
+        }
+    }
+
+    actions
+    {
+        addafter(ApplyEntries)
+        {
+            action("BET FN Get Return Shipments")
+            {
+                ApplicationArea = All;
+                Caption = 'Get Return Shipments';
+                Tooltip = 'Get Return Shipments';
+                Image = GetOrder;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    PurchaseCreditMemoFunctions_LC: Codeunit "BET FN Purchase Cr Memo Funcs";
+                begin
+                    // Fashion BEDAV USC 28.01.15...
+                    PurchaseCreditMemoFunctions_LC.GetReturnShipmentHeaders(Rec);
+                    CurrPage.Update(false);
+                    // ...Fashion BEDAV USC 28.01.15
+                end;
+            }
+            action("BET FN Get OUT SLSRPT Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Get OUT SLSRPT Entries';
+                Tooltip = 'Get OUT SLSRPT Entries';
+                Image = GetEntries;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+                begin
+                    // Fashion BEDAV CZ 26.04.16...
+                    Clear(ConsignmentMgt_LC);
+                    ConsignmentMgt_LC.StartCalcSlsrptEntries(Rec);
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        if "No." <> xRec."No." then
+            Cancel_G := false;
+    end;
+
+    var
+        Barcode_G: Code[20];
+        Cancel_G: Boolean;
+}

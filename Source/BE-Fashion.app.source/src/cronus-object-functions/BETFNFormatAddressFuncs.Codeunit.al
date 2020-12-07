@@ -1,0 +1,89 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Modules: 
+/// </summary>
+codeunit 5079419 "BET FN Format Address Funcs"
+{
+    // beterna CLI 27.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD365 ausgelagert
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    [Scope('OnPrem')]
+    procedure WhsShipmentAddr_FN(var AddrArray_P: array[8] of Text[50]; WhsShipHeader_PT: Record "Warehouse Shipment Header"; var CustAddrArray_P: array[8] of Text[50])
+    var
+        WhsShipLine_LT: Record "Warehouse Shipment Line";
+        SalesHeader_LT: Record "Sales Header";
+        TransferHeader_LT: Record "Transfer Header";
+        FormatAddress_LC: Codeunit "Format Address";
+    begin
+        Clear(AddrArray_P);
+        Clear(CustAddrArray_P);  //BEDAV CLI 29.08.16
+        WhsShipLine_LT.Reset();
+        WhsShipLine_LT.SetRange("No.", WhsShipHeader_PT."No.");
+        WhsShipLine_LT.SetFilter("Source No.", '<>%1', '');
+        if WhsShipLine_LT.FindFirst() then
+            case WhsShipLine_LT."Source Document" of
+                WhsShipLine_LT."Source Document"::"Sales Order":
+                    begin
+                        SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, WhsShipLine_LT."Source No.");
+
+                        //BEDAV CLI 29.08.16 ...
+                        //statt:
+                        //SalesHeaderShipTo(AddrArray_P,SalesHeader_LT);
+                        FormatAddress_LC.SalesHeaderShipTo(AddrArray_P, CustAddrArray_P, SalesHeader_LT);
+                        //... BEDAV CLI 29.08.16
+
+                    end;
+
+                //BEDAV SF 10.09.15...
+                WhsShipLine_LT."Source Document"::"Outbound Transfer":
+                    begin
+                        TransferHeader_LT.Get(WhsShipLine_LT."Source No.");
+                        FormatAddress_LC.TransferHeaderTransferTo(AddrArray_P, TransferHeader_LT);
+                    end;
+            //...BEDAV SF 10.09.15
+            end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure PackageShipToAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeader_PT: Record "BET FN Package Header")
+    var
+        FormatAddress_LC: Codeunit "Format Address";
+    begin
+        FormatAddress_LC.FormatAddr(
+              AddrArray, PackageHeader_PT."Ship-to Name", PackageHeader_PT."Ship-to Name 2", PackageHeader_PT."Ship-to Contact", PackageHeader_PT."Ship-to Address", PackageHeader_PT."Ship-to Address 2",
+              PackageHeader_PT."Ship-to City", PackageHeader_PT."Ship-to Post Code", PackageHeader_PT."Ship-to County", PackageHeader_PT."Ship-to Country/Region Code");
+    end;
+
+    procedure PackageArchiveShipToAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeaderArchive_PT: Record "BET FN Package Header Archive")
+    var
+        FormatAddress_LC: Codeunit "Format Address";
+    begin
+        FormatAddress_LC.FormatAddr(
+              AddrArray, PackageHeaderArchive_PT."Ship-to Name", PackageHeaderArchive_PT."Ship-to Name 2", PackageHeaderArchive_PT."Ship-to Contact", PackageHeaderArchive_PT."Ship-to Address", PackageHeaderArchive_PT."Ship-to Address 2",
+              PackageHeaderArchive_PT."Ship-to City", PackageHeaderArchive_PT."Ship-to Post Code", PackageHeaderArchive_PT."Ship-to County", PackageHeaderArchive_PT."Ship-to Country/Region Code");
+    end;
+
+    [Scope('OnPrem')]
+    procedure PostedWhseShipmentAddr_FN(var AddrArray: array[8] of Text[50]; var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")
+    var
+        FormatAddress_LC: Codeunit "Format Address";
+    begin
+        FormatAddress_LC.FormatAddr(
+              AddrArray, PostedWhseShipmentHeader_PT."BET FN Ship To Name", PostedWhseShipmentHeader_PT."BET FN Ship To Name 2", PostedWhseShipmentHeader_PT."BET FN Ship To Contact", PostedWhseShipmentHeader_PT."BET FN Ship To Address", PostedWhseShipmentHeader_PT."BET FN Ship To Address 2",
+              PostedWhseShipmentHeader_PT."BET FN Ship To City", PostedWhseShipmentHeader_PT."BET FN Ship To Posting Code", PostedWhseShipmentHeader_PT."BET FN Ship To County", PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code");
+    end;
+
+    [Scope('OnPrem')]
+    procedure Location_FN(var AddrArray: array[8] of Text[50]; var Location: Record Location)
+    var
+        FormatAddress_LC: Codeunit "Format Address";
+    begin
+        // Fashion BEDAV SF 25.05.16
+        FormatAddress_LC.FormatAddr(AddrArray, Location.Name, Location."Name 2", Location.Contact, Location.Address, Location."Address 2", Location.City, Location."Post Code", Location.County, Location."Country/Region Code");
+    end;
+}
+

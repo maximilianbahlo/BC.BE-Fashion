@@ -11,7 +11,7 @@ codeunit 92021 "Library - Package FN"
     /// <param name="WarehouseShipmentHeader"></param>
     procedure ProposeQuantitiesForManualPackage(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
-        GeneralScanMgt: Codeunit "General Scan Mgt.";
+        GeneralScanMgt: Codeunit "BET FN General Scan Mgt";
     begin
         GeneralScanMgt.PropposalQtyManualPackage(WarehouseShipmentHeader, false);
     end;
@@ -22,7 +22,7 @@ codeunit 92021 "Library - Package FN"
     /// <param name="WarehouseShipmentHeader"></param>
     procedure CreateManualPackageForWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     var
-        GeneralScanMgt: Codeunit "General Scan Mgt.";
+        GeneralScanMgt: Codeunit "BET FN General Scan Mgt";
     begin
         GeneralScanMgt.CreateManualPackage(WarehouseShipmentHeader, false, false);
     end;

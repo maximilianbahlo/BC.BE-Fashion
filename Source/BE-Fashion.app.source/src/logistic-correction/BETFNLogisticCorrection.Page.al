@@ -1,0 +1,366 @@
+/// <summary>
+/// [logistic-correction]
+/// Modules: 
+/// </summary>
+page 5407658 "BET FN Logistic Correction"
+{
+    // BEDAV FD 29.04.16  LastScanColour_G Code10 -> Code35
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Logistic Correction';
+    PageType = Card;
+    SourceTable = "BET FN Logistic Correction Hdr";
+
+    layout
+    {
+        area(content)
+        {
+            group(Allgemein)
+            {
+                field("No."; "No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the No.';
+                    Importance = Promoted;
+
+                    trigger OnAssistEdit()
+                    begin
+                        if AssistEdit(xRec) then
+                            CurrPage.Update();
+                    end;
+                }
+                field(Description; Description)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Description.';
+                    Importance = Promoted;
+                }
+                field("Location Code"; "Location Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Location Code.';
+                    Importance = Promoted;
+                }
+                field("Document Date"; "Document Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Date.';
+                    Importance = Additional;
+                }
+                field("Posting Date"; "Posting Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Posting Date.';
+                    Importance = Promoted;
+                }
+                field("Entry Type"; "Entry Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Entry Type.';
+                    Importance = Promoted;
+                }
+                field("Reason Code"; "Reason Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Reason Code.';
+                }
+                field("Shortcut Dimension 1 Code"; "Shortcut Dimension 1 Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension 1 Code.';
+                    Importance = Additional;
+                }
+                field("Shortcut Dimension 2 Code"; "Shortcut Dimension 2 Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Shortcut Dimension 2 Code.';
+                    Importance = Additional;
+                }
+                field("Gen. Bus. Posting Group"; "Gen. Bus. Posting Group")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the General Business Posting Group.';
+                    Editable = false;
+                    Importance = Additional;
+                }
+            }
+            part(Lines; "BET FN Logistic Cor Subp")
+            {
+                ApplicationArea = All;
+                Caption = 'Lines';
+                SubPageLink = "Document No." = FIELD("No.");
+            }
+            group(Item)
+            {
+                Caption = 'Item';
+                field(ScanField; Barcode_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Scanfield.';
+                    Caption = 'Scannen';
+
+                    trigger OnValidate()
+                    begin
+                        CallEANScan();
+                    end;
+                }
+                field(Cancel; Cancel_G)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the item should be canceled.';
+                    Caption = 'Cancel';
+                }
+                usercontrol(PingPong; "Microsoft.Dynamics.Nav.Client.PingPong")
+                {
+                    ApplicationArea = All;
+
+                    trigger AddInReady()
+                    begin
+                    end;
+
+                    trigger Pong()
+                    begin
+                    end;
+                }
+                group(Information)
+                {
+                    Caption = 'Information';
+                    field("Last Scan Item No."; LastScanItemNo_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
+                        Caption = 'Item No.';
+                        Editable = false;
+                    }
+                    field("Last Scan Item Description"; LastScanItemDescription_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item Description.';
+                        Caption = 'Item Description';
+                        Editable = false;
+                    }
+                    field("Last Scan Colour"; LastScanColour_G + '  ' + LastScanColourText_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour.';
+                        Caption = 'Colour';
+                        Editable = false;
+                    }
+                    field("Last Scan Size"; LastScanSize_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size.';
+                        Caption = 'Size';
+                        Editable = false;
+                    }
+                    field("Last EAN"; LastEAN_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the EAN.';
+                        Caption = 'EAN';
+                        Editable = false;
+                    }
+                    field("Qty. Scanned Last SKU"; QtyScannedLastSKU_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the quantity of the scanned SKU.';
+                        BlankZero = true;
+                        Caption = 'Qty. last SKU scanned from User';
+                        DecimalPlaces = 0 : 2;
+                        Editable = false;
+                    }
+                    field("Qty. Total Scanned"; QtyTotalScanned_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the total scanned quantity.';
+                        BlankZero = true;
+                        Caption = 'Total Qty. scanned';
+                        DecimalPlaces = 0 : 2;
+                        Editable = false;
+                    }
+                }
+            }
+            group(Informationen)
+            {
+                Editable = false;
+                group(Values)
+                {
+                    Caption = 'Values';
+                    field("Qty. Positive Adjustment"; "Qty. Positive Adjustment")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the positive adjustment quantity.';
+                        Importance = Promoted;
+                    }
+                    field("Qty. Negative Adjustment"; "Qty. Negative Adjustment")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the negative adjustment quantity .';
+                        Importance = Promoted;
+                    }
+                }
+                group(Created)
+                {
+                    Caption = 'Created';
+                    field("Created by User"; "Created by User")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Creating User.';
+                        Editable = false;
+                    }
+                    field("Creation Date"; "Creation Date")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Creation Date.';
+                        Editable = false;
+                    }
+                    field("Creation Time"; "Creation Time")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Creation Time.';
+                        Editable = false;
+                    }
+                }
+            }
+        }
+        area(factboxes)
+        {
+            part(Control63016; "BET FN Item Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = Lines;
+                SubPageLink = "No." = FIELD("Item No.");
+            }
+            systempart(Control63015; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control63014; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            action(Dimensions)
+            {
+                ApplicationArea = All;
+                AccessByPermission = TableData Dimension = R;
+                Caption = 'Dimensions';
+                Tooltip = 'Dimensions';
+                Image = Dimensions;
+                ShortCutKey = 'Shift+Ctrl+D';
+
+                trigger OnAction()
+                begin
+                    ShowDocDim();
+                    CurrPage.SaveRecord();
+                end;
+            }
+        }
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'F&unctions';
+                Image = "Action";
+                action("Get completly Inventory")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Get completly Inventory';
+                    Tooltip = 'Get completly Inventory';
+                    Image = GetEntries;
+                    Promoted = true;
+                    PromotedOnly = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    var
+                        LogisticCorrectionMgt_LC: Codeunit "BET FN Logistic Correction Mgt";
+                    begin
+                        Clear(LogisticCorrectionMgt_LC);
+                        LogisticCorrectionMgt_LC.GetCompletlyInventory(Rec, true);
+                    end;
+                }
+            }
+            group("P&osting")
+            {
+                Caption = 'P&osting';
+                Image = Post;
+                action(Post)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Post';
+                    Tooltip = 'Post';
+                    Image = Post;
+                    Promoted = true;
+                    PromotedOnly = true;
+                    PromotedCategory = Process;
+                    ShortCutKey = 'F9';
+
+                    trigger OnAction()
+                    var
+                        PostLogisticCorrection_LC: Codeunit "BET FN Posting Logistic Cor";
+                    begin
+                        Clear(PostLogisticCorrection_LC);
+                        PostLogisticCorrection_LC.PostCorrectionDoc(Rec);
+                    end;
+                }
+            }
+        }
+    }
+
+    var
+        Barcode_G: Code[20];
+        Cancel_G: Boolean;
+        LastScanItemNo_G: Code[20];
+        LastScanItemDescription_G: Text[50];
+        LastScanSize_G: Code[10];
+        LastScanColour_G: Code[35];
+        LastScanColourText_G: Text[50];
+        LastEAN_G: Code[20];
+        QtyScannedLastSKU_G: Decimal;
+        QtyTotalScanned_G: Decimal;
+
+    local procedure CallEANScan()
+    var
+        LogisticCorrectionMgt_LC: Codeunit "BET FN Logistic Correction Mgt";
+        Barcode_L: Code[20];
+    begin
+        Clear(LastScanItemNo_G);
+        Clear(LastScanItemDescription_G);
+        Clear(LastScanSize_G);
+        Clear(LastScanColour_G);
+        Clear(LastScanColourText_G);
+        Clear(LastEAN_G);
+
+        if Barcode_G = '' then
+            exit;
+
+        Modify(true);
+        Barcode_L := Barcode_G;
+
+        Clear(LogisticCorrectionMgt_LC);
+        LogisticCorrectionMgt_LC.InsertEANFromBarcodeToLogisticCorrDocumentline(Barcode_G, Cancel_G, Rec);
+        LogisticCorrectionMgt_LC.GetLastScanInformation(Rec, Barcode_L,
+                                                        LastScanItemNo_G,
+                                                        LastScanItemDescription_G,
+                                                        LastScanSize_G,
+                                                        LastScanColour_G,
+                                                        LastScanColourText_G,
+                                                        LastEAN_G,
+                                                        QtyScannedLastSKU_G,
+                                                        QtyTotalScanned_G);
+        Clear(Barcode_G);
+        Cancel_G := false;
+        CurrPage.PingPong.Ping(0);
+    end;
+}
+

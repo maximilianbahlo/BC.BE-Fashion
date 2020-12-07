@@ -1,0 +1,342 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
+page 5079499 "BET FN EDI Event Journal"
+{
+    // BEDAV OL CZ 21.01.15 "Document Type" hinzugefügt
+    // BEDAV BL 27.05.2016 "Open Archived Documents" IN ORDERS zugefügt
+
+    ApplicationArea = All;
+    Caption = 'EDI Event Journal';
+    DeleteAllowed = false;
+    Editable = false;
+    InsertAllowed = false;
+    ModifyAllowed = false;
+    PageType = List;
+    SourceTable = "BET FN EDI Event Journal";
+    UsageCategory = History;
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Control1117300000)
+            {
+                ShowCaption = false;
+                field("Event No."; "Event No.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event No.';
+                }
+                field("Event Type"; "Event Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Type.';
+                }
+                field("Event Date"; "Event Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Date.';
+                }
+                field("Event Time"; "Event Time")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Event Time.';
+                }
+                field("File Name"; "File Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Name.';
+                }
+                field("File Date"; "File Date")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Date.';
+                }
+                field("File Time"; "File Time")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the File Time.';
+                }
+                field("Start Time"; "Start Time")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Start Time.';
+                    Visible = false;
+                }
+                field("End Time"; "End Time")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the End Time.';
+                    Visible = false;
+                }
+                field("Error Text"; "Error Text")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Text.';
+                }
+                field("Document Type"; "Document Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Document Type.';
+                }
+                field(Finished; Finished)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the process is finished.';
+                }
+                field("Finished By"; "Finished By")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the user that has finished the process.';
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action("Öffne zugeh. Belege")
+            {
+                ApplicationArea = All;
+                Caption = 'Öffne zugeh. Belege';
+                Tooltip = 'Öffne zugeh. Belege';
+                Image = OpenJournal;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    // BEDAV OL CZ 21.01.15
+                    OpenDocuments();
+                end;
+            }
+            action("Öffne archivierte Belege")
+            {
+                ApplicationArea = All;
+                Caption = 'Öffne archivierte Belege';
+                Tooltip = 'Öffne archivierte Belege';
+                Image = OpenWorksheet;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                begin
+                    // BEDAV OL CZ 21.01.15
+                    OpenArchivedDocuments();
+                end;
+            }
+            action("Set Error Entries Finished By")
+            {
+                ApplicationArea = All;
+                Caption = 'Set Error Entries Finished By';
+                Tooltip = 'Set Error Entries Finished By';
+                Image = CompleteLine;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    EDIEventJournal_LT: Record "BET FN EDI Event Journal";
+                begin
+                    // BEDAV OL CZ 30.03.15
+                    EDIEventJournal_LT.Reset();
+                    CurrPage.SetSelectionFilter(EDIEventJournal_LT);
+                    if not EDIEventJournal_LT.IsEmpty() then begin
+                        EDIEventJournal_LT.ModifyAll(Finished, true);
+                        EDIEventJournal_LT.ModifyAll("Finished By", UserId());
+                    end;
+                end;
+            }
+        }
+    }
+
+    [Scope('OnPrem')]
+    procedure OpenDocuments()
+    var
+        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
+        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
+        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+        OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
+        OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
+        OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
+        OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
+        OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
+        OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
+        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+    begin
+        // BEDAV OL CZ 21.01.15
+        case "Document Type" of
+            "Document Type"::"IN PRICAT":
+                begin
+                    INPRICATHeader_LT.Reset();
+                    INPRICATHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, INPRICATHeader_LT);
+                end;
+            "Document Type"::"IN ORDERS":
+                begin
+                    INORDERSHeader_LT.Reset();
+                    INORDERSHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, INORDERSHeader_LT);
+                end;
+            "Document Type"::"IN ORDRSP":
+                begin
+                    INORDRSPHeader_LT.Reset();
+                    INORDRSPHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, INORDRSPHeader_LT);
+                end;
+            "Document Type"::"IN DESADV":
+                begin
+                    INDESADVHeader_LT.Reset();
+                    INDESADVHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, INDESADVHeader_LT);
+                end;
+            "Document Type"::"IN SLSRPT":
+                begin
+                    INSLSRPTHeader_LT.Reset();
+                    INSLSRPTHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, INSLSRPTHeader_LT);
+                end;
+            "Document Type"::"IN INVRPT":
+                begin
+                    ININVRPTHeader_LT.Reset();
+                    ININVRPTHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, ININVRPTHeader_LT);
+                end;
+            "Document Type"::"IN INVOIC":
+                begin
+                    ININVOICHeader_LT.Reset();
+                    ININVOICHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, ININVOICHeader_LT);
+                end;
+
+            "Document Type"::"OUT PRICAT":
+                begin
+                    OUTPRICATHeader_LT.Reset();
+                    OUTPRICATHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, OUTPRICATHeader_LT);
+                end;
+            "Document Type"::"OUT ORDERS":
+                begin
+                    OUTORDERSHeader_LT.Reset();
+                    OUTORDERSHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, OUTORDERSHeader_LT);
+                end;
+            "Document Type"::"OUT ORDRSP":
+                begin
+                    OUTORDRSPHeader_LT.Reset();
+                    OUTORDRSPHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, OUTORDRSPHeader_LT);
+                end;
+            "Document Type"::"OUT DESADV":
+                begin
+                    OUTDESADVHeader_LT.Reset();
+                    OUTDESADVHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, OUTDESADVHeader_LT);
+                end;
+            "Document Type"::"OUT SLSRPT":
+                begin
+                    OUTSLSRPTHeader_LT.Reset();
+                    OUTSLSRPTHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, OUTSLSRPTHeader_LT);
+                end;
+            "Document Type"::"OUT INVRPT":
+                begin
+                    OUTINVRPTHeader_LT.Reset();
+                    OUTINVRPTHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, OUTINVRPTHeader_LT);
+                end;
+            "Document Type"::"OUT INVOIC":
+                begin
+                    OUTINVOICHeader_LT.Reset();
+                    OUTINVOICHeader_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, OUTINVOICHeader_LT);
+                end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OpenArchivedDocuments()
+    var
+        INPRICATLineArchive_LT: Record "BET FN IN PRICAT Line Archive";
+        INORDRSPHeaderArchive_LT: Record "BET FN IN ORDRSP Hdr Archive";
+        INDESADVHeaderArchive_LT: Record "BET FN IN DESADV Header Arch";
+        ININVOICHeaderArchive_LT: Record "BET FN IN INVOIC Header Arch";
+        INORDERSHeaderArchive_LT: Record "BET FN IN ORDERS Header Arch";
+    begin
+        case "Document Type" of
+            "Document Type"::"IN PRICAT":
+                begin
+                    INPRICATLineArchive_LT.Reset();
+                    INPRICATLineArchive_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, INPRICATLineArchive_LT);
+                end;
+            "Document Type"::"IN ORDRSP":
+                begin
+                    INORDRSPHeaderArchive_LT.Reset();
+                    INORDRSPHeaderArchive_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, INORDRSPHeaderArchive_LT);
+                end;
+            "Document Type"::"IN DESADV":
+                begin
+                    INDESADVHeaderArchive_LT.Reset();
+                    INDESADVHeaderArchive_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, INDESADVHeaderArchive_LT);
+                end;
+            // BEDAV BL 27.05.2016 ...
+            "Document Type"::"IN ORDERS":
+                begin
+                    INORDERSHeaderArchive_LT.Reset();
+                    INORDERSHeaderArchive_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, INORDERSHeaderArchive_LT);
+                end;
+            // ... BEDAV BL 27.05.2016
+            /*
+              "Document Type"::"IN SLSRPT":
+                BEGIN
+                  INSLSRPTHeaderArchive_LT.Reset();
+                  INSLSRPTHeaderArchive_LT.SetRange("Event No.","Event No.");
+                  Page.RunModal(0,INSLSRPTHeaderArchive_LT);
+                end;
+              "Document Type"::"IN INVRPT":
+                BEGIN
+                  ININVRPTHeaderArchive_LT.Reset();
+                  ININVRPTHeaderArchive_LT.SetRange("Event No.","Event No.");
+                  Page.RunModal(0,ININVRPTHeaderArchive_LT);
+                end;
+            */
+            "Document Type"::"IN INVOIC":
+                begin
+                    ININVOICHeaderArchive_LT.Reset();
+                    ININVOICHeaderArchive_LT.SetRange("Event No.", "Event No.");
+                    Page.RunModal(0, ININVOICHeaderArchive_LT);
+                end;
+        end;
+
+    end;
+}
+

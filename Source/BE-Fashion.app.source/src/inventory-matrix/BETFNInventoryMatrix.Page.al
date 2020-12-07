@@ -1,0 +1,996 @@
+/// <summary>
+/// [inventory-matrix]
+/// Modules: 
+/// </summary>
+page 5079316 "BET FN Inventory Matrix"
+{
+    // BEDAV SF 22.04.15 Anp. in LookUps, damit Validierung ausgelöst wird
+    // BEDAV FN BSF 09.07.2015 - Mandantenfilter eingebaut
+    // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
+    // BEDAV USC 23.12.15 Druck der Bestandsanzeigematrix ausgeblendet, da dieser mit Anzeige nicht übereinstimmt (Ticket 579)
+    // BEDAV SF 22.02.16 WA's anzeigen + new fkt DateFilterWhsShipmentGOnAfterVa
+    // beterna USC 07.04.17 Sollmengen-Actions promoted (#873)
+    // beterna MTH 15.02.17 - Datumsfilter korrekt anzeigen
+    //                      - Scanfunktion
+    // beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
+    // beterna KWE 04.06.19 - Code-Isolierung: QuickEntry auf FALSE gesetzt (außer bei Scanfield)
+
+    ApplicationArea = All;
+    Caption = 'Inventory Matrix';
+    DeleteAllowed = false;
+    PageType = ListPlus;
+    PromotedActionCategories = 'New,Process,Report,Keep in Stock Qty.';
+    SourceTable = "BET FN Inventory Matrix";
+    UsageCategory = ReportsAndAnalysis;
+
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                group("Item Filter")
+                {
+                    Caption = 'Item Filter';
+                    field("Item No. Filter"; ItemNoFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No. Filter.';
+                        Caption = 'Item No. Filter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            ItemList_LP: Page "Item List";
+                        begin
+                            ItemList_LP.LookupMode(true);
+                            if not (ItemList_LP.RunModal() = Action::LookupOK) then
+                                exit(false)
+                            else
+                                Text := ItemList_LP.GetSelectionFilter();
+                            exit(true);
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            ItemNoFilterGOnAfterValidate();
+                        end;
+                    }
+                    field("Item No.2 Filter"; ItemNo2Filter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.2 Filter.';
+                        Caption = 'Itemno. 2 Filter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            ItemSelectionList_LP: Page "BET FN Item Selection List";
+                        begin
+                            ItemSelectionList_LP.LookupMode(true);
+                            if not (ItemSelectionList_LP.RunModal() = Action::LookupOK) then
+                                exit(false)
+                            else
+                                Text := ItemSelectionList_LP.GetSelectionFilterItemNo2_FN();
+                            exit(true);
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            ItemNo2FilterGOnAfterValidate();
+                        end;
+                    }
+                    field("Division Filter"; DivisionFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Division Filter.';
+                        Caption = 'Division Filter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            Division_LT: Record "BET FN Division";
+                        begin
+                            Division_LT.Reset();
+                            if Page.RunModal(0, Division_LT) = Action::LookupOK then
+                                if DivisionFilter_G = '' then
+                                    DivisionFilter_G := Division_LT.Code
+                                else
+                                    DivisionFilter_G := DivisionFilter_G + '|' + Division_LT.Code;
+
+                            DivisionFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            DivisionFilterGOnAfterValidate();
+                        end;
+                    }
+                    field("Main Waregroup Filter"; MainWaregroupFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Main Waregroup Filter.';
+                        Caption = 'Main Waregroup Filter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            MainWaregroup_LT: Record "BET FN Main Waregroup";
+                        begin
+                            MainWaregroup_LT.Reset();
+                            if Page.RunModal(0, MainWaregroup_LT) = Action::LookupOK then
+                                if MainWaregroupFilter_G = '' then
+                                    MainWaregroupFilter_G := MainWaregroup_LT.Code
+                                else
+                                    MainWaregroupFilter_G := MainWaregroupFilter_G + '|' + MainWaregroup_LT.Code;
+
+                            MainWaregroupFilterGOnAfterVal(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            MainWaregroupFilterGOnAfterVal();
+                        end;
+                    }
+                    field("Item Cat. Filter"; ItemCatFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the item category filter.';
+                        Caption = 'Item Category Filter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            ItemCat_LT: Record "Item Category";
+                        begin
+                            ItemCat_LT.Reset();
+                            if Page.RunModal(0, ItemCat_LT) = Action::LookupOK then
+                                if ItemCatFilter_G = '' then
+                                    ItemCatFilter_G := ItemCat_LT.Code
+                                else
+                                    ItemCatFilter_G := ItemCatFilter_G + '|' + ItemCat_LT.Code;
+
+                            ItemCatFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            ItemCatFilterGOnAfterValidate();
+                        end;
+                    }
+                    field("Brand Filter"; BrandFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Brand Filter.';
+                        Caption = 'Brand Filter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            Brand_LT: Record "BET FN Brand";
+                        begin
+                            Brand_LT.Reset();
+                            if Page.RunModal(0, Brand_LT) = Action::LookupOK then
+                                if BrandFilter_G = '' then
+                                    BrandFilter_G := Brand_LT.Code
+                                else
+                                    BrandFilter_G := BrandFilter_G + '|' + Brand_LT.Code;
+
+                            BrandFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            BrandFilterGOnAfterValidate();
+                        end;
+                    }
+                    field("Vendor Filter"; VendorFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Vendor Filter.';
+                        Caption = 'Vendor Filter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            VendorList_LP: Page "Vendor List";
+                        begin
+                            VendorList_LP.LookupMode(true);
+                            if not (VendorList_LP.RunModal() = Action::LookupOK) then
+                                exit(false)
+                            else
+                                Text := VendorList_LP.GetSelectionFilter();
+                            exit(true);
+
+                            // VendorFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            VendorFilterGOnAfterValidate();
+                        end;
+                    }
+                    field("Colour Filter"; ColourFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Colour Filter.';
+                        Caption = 'Colourfilter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            Colour_LT: Record "BET FN Colour";
+                            ColoursAssigned_LT: Record "BET FN Colours Assigned";
+                        begin
+                            // BEDAV USC 30.10.13...
+                            if ItemNoFilter_G <> '' then begin
+                                ColoursAssigned_LT.Reset();
+                                ColoursAssigned_LT.SetRange("Item No.", ItemNoFilter_G);
+                                if not (Page.RunModal(0, ColoursAssigned_LT) = Action::LookupOK) then
+                                    exit(false)
+                                else
+                                    if Text = '' then
+                                        Text := ColoursAssigned_LT."Colour Code"
+                                    else
+                                        Text := Text + '|' + ColoursAssigned_LT."Colour Code";
+                            end else begin
+                                // ...BEDAV USC 30.10.13
+                                Colour_LT.Reset();
+                                if not (Page.RunModal(0, Colour_LT) = Action::LookupOK) then
+                                    exit(false)
+                                else
+                                    if Text = '' then
+                                        Text := Colour_LT.Code
+                                    else
+                                        Text := Text + '|' + Colour_LT.Code;
+                            end;  // BEDAV USC 30.10.13
+                            exit(true);  // BEDAV USC 30.10.13
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            ColourFilterGOnAfterValidate();
+                        end;
+                    }
+                    field("Size Run Filter"; SizeRunFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run Filter.';
+                        Caption = 'Size Run Filter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            SizeRun_LT: Record "BET FN Size Runs Total";
+                        begin
+                            SizeRun_LT.Reset();
+                            if Page.RunModal(0, SizeRun_LT) = Action::LookupOK then
+                                if SizeRunFilter_G = '' then
+                                    SizeRunFilter_G := SizeRun_LT.Code
+                                else
+                                    SizeRunFilter_G := SizeRunFilter_G + '|' + SizeRun_LT.Code;
+
+                            SizeRunFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            SizeRunFilterGOnAfterValidate();
+                        end;
+                    }
+                    field("Location Filter"; LocationFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Location Filter.';
+                        Caption = 'Location Filter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            LocationList_LP: Page "Location List";
+                        begin
+                            LocationList_LP.LookupMode(true);
+                            if not (LocationList_LP.RunModal() = Action::LookupOK) then
+                                exit(false)
+                            else
+                                Text := LocationList_LP.GetSelectionFilter();
+                            exit(true);
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            LocationFilterGOnAfterValidate();
+                        end;
+                    }
+                    field("Company Filter"; CompanyFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Company Filter.';
+                        Caption = 'Company Filter';
+                        QuickEntry = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            Company_LT: Record Company;
+                        begin
+                            // BEDAV FN BSF 09.07.2015 ...
+                            if Page.RunModal(Page::Companies, Company_LT) = Action::LookupOK then
+                                if CompanyFilter_G = '' then
+                                    CompanyFilter_G := Company_LT.Name
+                                else
+                                    CompanyFilter_G := CompanyFilter_G + '|' + Company_LT.Name;
+
+                            CompanyFilterGOnAfterValidate();
+                            // ... BEDAV FN BSF 09.07.2015
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            CompanyFilterGOnAfterValidate(); // ... BEDAV FN BSF 09.07.2015 ...
+                        end;
+                    }
+                    field("Items With Inventory Only"; ItemsWithInventoryOnly_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if only items with inventory will be shown.';
+                        Caption = 'Only show Items with Inventory';
+                        QuickEntry = false;
+                    }
+                    field("Season Filter"; SeasonFilter_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Season Filter.';
+                        Caption = 'Season';
+                        QuickEntry = false;
+                        Visible = false;
+
+                        trigger OnLookup(var Text: Text): Boolean
+                        var
+                            Season_LT: Record "BET FN Season";
+                        begin
+                            Season_LT.Reset();
+                            if Page.RunModal(0, Season_LT) = Action::LookupOK then
+                                if SeasonFilter_G = '' then
+                                    SeasonFilter_G := Season_LT.Code
+                                else
+                                    SeasonFilter_G := SeasonFilter_G + '|' + Season_LT.Code;
+
+                            SeasonFilterGOnAfterValidate();//BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                        end;
+
+                        trigger OnValidate()
+                        begin
+                            SeasonFilterGOnAfterValidate();
+                        end;
+                    }
+                }
+                group("Date Filter")
+                {
+                    Caption = 'Date Filter';
+                    field("Show Inventory"; ShowInventory_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the inventory will be shown.';
+                        Caption = 'Inventory';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
+                    }
+                    field("Date Filter Inventory"; DateFilterInventory_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for the Inventory.';
+                        Caption = 'Date Filter Inventory';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            DateFilterInventoryGOnAfterVal();
+                        end;
+                    }
+                    field("Show Sale"; ShowSale_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the sales will be shown.';
+                        Caption = 'Sale';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
+                    }
+                    field("Date Filter Sales"; DateFilterSales_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for Sales.';
+                        Caption = 'Date Filter Sales';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            DateFilterSalesGOnAfterValidat();
+                        end;
+                    }
+                    field("Show Purchase"; ShowPurchase_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the purchases will be shown.';
+                        Caption = 'Purchase';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
+                    }
+                    field("Date Filter Purchase"; DateFilterPurchase_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for Purchases.';
+                        Caption = 'Date Filter Purchase';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            DateFilterPurchaseGOnAfterVali();
+                        end;
+                    }
+                    field("Sales Order"; ShowSalesOrder_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if sales orders will be shown.';
+                        Caption = 'Sales Order';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
+                    }
+                    field("Sales Order Filter"; DateFilterSalesOrder_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Sales Order Filter.';
+                        Caption = 'Date Filter Sales Order';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            DateFilterSalesOrderGOnAfterVa();
+                        end;
+                    }
+                    field("Show Whse. Shipment"; ShowWhsShipment_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if warehouse shipments will be shown.';
+                        Caption = 'Warenausgänge';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            //BEDAV SF 22.02.16
+                            ShowOnPush();
+                        end;
+                    }
+                    field("Date Filter Whse. Shipment"; DateFilterWhsShipment_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for warehouse shipments.';
+                        Caption = 'Datefilter Whs. Shipment';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            //BEDAV SF 22.02.16
+                            DateFilterWhsShipmentGOnAfterVa();
+                        end;
+                    }
+                    field("Show Purchase Order"; ShowPurchaseOrder_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if purchase orders will be shown.';
+                        Caption = 'Purchase Order';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
+                    }
+                    field("Date Filter Purchase Order"; DateFilterPurchaseOrder_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Date Filter for Purchase Orders.';
+                        Caption = 'Date Filter Purchase Order';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            DateFilterPurchaseOrderGOnAfte();
+                        end;
+                    }
+                    field("Show Keep In Stock Qty."; ShowKeepInStockQty_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if the Keep In Stock quantity will be shown.';
+                        Caption = 'Keep in Stock Quantity';
+                        QuickEntry = false;
+
+                        trigger OnValidate()
+                        begin
+                            ShowOnPush();
+                        end;
+                    }
+                }
+                group(Item)
+                {
+                    Caption = 'Item';
+                    field(ScanField; Barcode_G)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Scanfield.';
+                        Caption = 'Scan';
+
+                        trigger OnValidate()
+                        var
+                            ItemVariant_LT: Record "Item Variant";
+                            BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
+                            ItemNo_L: Code[20];
+                            VarCode_L: Code[10];
+                        begin
+
+                            Clear(BarcodeScanMgt_LC);
+                            Clear(ItemNo_L);
+                            Clear(VarCode_L);
+
+                            if BarcodeScanMgt_LC.CheckBarcode(Barcode_G, ItemNo_L, VarCode_L) <> 0 then begin
+                                ItemVariant_LT.Get(ItemNo_L, VarCode_L);
+
+                                ItemNoFilter_G := ItemVariant_LT."Item No.";
+                                ColourFilter_G := ItemVariant_LT."BET FN Colour";
+                                SizeRunFilter_G := ItemVariant_LT."BET FN Size Run";
+
+                                ItemNoFilterGOnAfterValidate();
+                                ColourFilterGOnAfterValidate();
+                                SizeRunFilterGOnAfterValidate();
+
+                                StartCalcualtion();
+                            end;
+
+                            Clear(Barcode_G);
+
+                            CurrPage.Update(false);
+                        end;
+                    }
+                }
+            }
+            part(SubForm; "BET FN Inventory Matrix Subp")
+            {
+                ApplicationArea = All;
+            }
+        }
+        area(factboxes)
+        {
+            part(Control1902175407; "BET FN Item Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = SubForm;
+                SubPageLink = "No." = FIELD("Item No.");
+                Visible = true;
+            }
+            part(Control1903326807; "Item Replenishment FactBox")
+            {
+                ApplicationArea = All;
+                Provider = SubForm;
+                SubPageLink = "No." = FIELD("Item No.");
+                Visible = true;
+            }
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(processing)
+        {
+            action("Create Inventory Matrix")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Inventory Matrix';
+                Tooltip = 'Create Inventory Matrix';
+                Image = Refresh;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ShortCutKey = 'F7';
+
+                trigger OnAction()
+                begin
+                    StartCalcualtion();
+
+                    CurrPage.SubForm.Page.ActivateFirstLine();//BEDAV TK 05.04.2016 Ticket 658
+                end;
+            }
+            action("Copy &Keep in Stock Qties.")
+            {
+                ApplicationArea = All;
+                Caption = 'Copy &Keep in Stock Qties.';
+                Tooltip = 'Copy &Keep in Stock Qties.';
+                Image = Copy;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
+                    TempInventoryMatrixRec_LTT: Record "BET FN Inventory Matrix" temporary;
+                    CopyKeepInStockQty_LR: Report "BET FN Copy Keep In Stock Qty";
+                    CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
+                begin
+                    Clear(CreateInventoryMatrix_LC);
+                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
+                    CreateInventoryMatrix_LC.WriteKeepInStockQty(TempInventoryMatrix_LTT, false);
+                    Commit();
+
+                    Clear(CreateInventoryMatrix_LC);
+                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
+                    CurrPage.SubForm.Page.GetTmpRecSingle(TempInventoryMatrixRec_LTT);
+
+                    CopyKeepInStockQty_LR.SetMatrix(TempInventoryMatrixRec_LTT, TempInventoryMatrix_LTT);
+                    CopyKeepInStockQty_LR.RunModal();
+                end;
+            }
+            action("Save keep in stock quantity")
+            {
+                ApplicationArea = All;
+                Caption = 'Save keep in stock quantity';
+                Tooltip = 'Save keep in stock quantity';
+                Image = Save;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
+                    CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
+                begin
+                    Clear(CreateInventoryMatrix_LC);
+                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
+                    CreateInventoryMatrix_LC.WriteKeepInStockQty(TempInventoryMatrix_LTT, true);
+                end;
+            }
+            action("&Print")
+            {
+                ApplicationArea = All;
+                Caption = '&Print';
+                Tooltip = '&Print';
+                Image = Print;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
+                Visible = false;
+
+                trigger OnAction()
+                begin
+                    CurrPage.SubForm.Page.PrintInventoryMatrix();
+                end;
+            }
+        }
+    }
+
+    trigger OnOpenPage()
+    begin
+        SetItemNoFilter(GetFilter("Item No. Filter"));
+
+        if GetFilter("Colour Filter") <> '' then
+            SetColourFilter(GetFilter("Colour Filter"));
+
+        if GetFilter("Location Filter") <> '' then
+            SetLocationFilter(GetFilter("Location Filter"));
+
+        if GetFilter("Size Run Filter") <> '' then
+            SetSizeRunFilter(GetFilter("Size Run Filter"));
+
+        DateFilterInventory_G := '';
+        SetFilter("Date Filter Inventory", DateFilterInventory_G);
+        DateFilterSales_G := '';
+        SetFilter("Date Filter Sales", DateFilterSales_G);
+        DateFilterPurchase_G := '';
+        SetFilter("Date Filter Purchase", DateFilterPurchase_G);
+        DateFilterSalesOrder_G := '';
+        SetFilter("Date Filter Sales Order", DateFilterSalesOrder_G);
+        DateFilterPurchaseOrder_G := '';
+        SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
+
+        if not SetFilter_G then begin
+            Reset();
+            ShowInventory_G := true;
+            ColourFilter_G := '';
+            SetFilter("Colour Filter", ColourFilter_G);
+            SizeRunFilter_G := '';
+            SetFilter("Size Run Filter", SizeRunFilter_G);
+        end else begin
+            SetFilter("Colour Filter", '');
+            SetFilter("Size Run Filter", '');
+            SetFilter("Location Filter", '');
+
+            SetFilter("Item No. Filter", ItemNoFilter_G);
+
+            if ColourFilter_G <> '' then
+                SetFilter("Colour Filter", ColourFilter_G);
+            if SizeRunFilter_G <> '' then
+                SetFilter("Size Run Filter", SizeRunFilter_G);
+            if LocationFilter_G <> '' then
+                SetFilter("Location Filter", LocationFilter_G);
+
+            if not SkipSales_G then
+                ShowSale_G := true;
+
+            if not SkipPurchases_G then
+                ShowPurchase_G := true;
+
+            ShowInventory_G := true;
+            StartCalcualtion();
+        end;
+    end;
+
+    var
+        ShowInventory_G: Boolean;
+        ShowSale_G: Boolean;
+        ShowPurchase_G: Boolean;
+        ShowSalesOrder_G: Boolean;
+        ShowPurchaseOrder_G: Boolean;
+        ShowKeepInStockQty_G: Boolean;
+        SetFilter_G: Boolean;
+        SkipSales_G: Boolean;
+        SkipPurchases_G: Boolean;
+        ItemsWithInventoryOnly_G: Boolean;
+        ItemNoFilter_G: Code[250];
+        DivisionFilter_G: Code[250];
+        MainWaregroupFilter_G: Code[250];
+        ItemCatFilter_G: Code[250];
+        BrandFilter_G: Code[250];
+        VendorFilter_G: Code[250];
+        ColourFilter_G: Code[250];
+        SizeRunFilter_G: Code[250];
+        LocationFilter_G: Code[250];
+        SeasonFilter_G: Code[250];
+        DateFilterInventory_G: Text[30];
+        DateFilterSales_G: Text[30];
+        DateFilterPurchase_G: Text[30];
+        DateFilterSalesOrder_G: Text[30];
+        DateFilterPurchaseOrder_G: Text[30];
+        ItemNo2Filter_G: Code[250];
+        CompanyFilter_G: Text;
+        ShowWhsShipment_G: Boolean;
+        DateFilterWhsShipment_G: Text[30];
+        Barcode_G: Code[20];
+
+    [Scope('OnPrem')]
+    procedure StartCalcualtion()
+    begin
+        CurrPage.SaveRecord();
+        CurrPage.SubForm.Page.SetItemsWithInventoryOnly(ItemsWithInventoryOnly_G);
+        CurrPage.SubForm.Page.CallInventoryMatrixCreation(Rec, ShowInventory_G, ShowSale_G, ShowPurchase_G, ShowSalesOrder_G,
+                                                          ShowPurchaseOrder_G, ShowKeepInStockQty_G, ShowWhsShipment_G); //BEDAV SF 22.02.16 ShowWhsShipment_G
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetItemNoFilter(ItemNo_P: Code[20])
+    begin
+        if ItemNo_P <> '' then begin
+            ItemNoFilter_G := ItemNo_P;
+            SetFilter_G := true;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetColourFilter(Colour_P: Code[35])
+    begin
+        // BEDAV USC 04.11.15 Colour_P Code10=>Code35
+        if Colour_P <> '' then begin
+            ColourFilter_G := Colour_P;
+            SetFilter_G := true;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetLocationFilter(Location_P: Code[10])
+    begin
+        if Location_P <> '' then begin
+            LocationFilter_G := Location_P;
+            SetFilter_G := true;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetSizeRunFilter(SizeRun_P: Code[10])
+    begin
+        if SizeRun_P <> '' then begin
+            SizeRunFilter_G := SizeRun_P;
+            SetFilter_G := true;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetSkipSales(SkipSales_P: Boolean)
+    begin
+        SkipSales_G := SkipSales_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetSkipPurchases(SkipPurchases_P: Boolean)
+    begin
+        SkipPurchases_G := SkipPurchases_P;
+    end;
+
+    local procedure ItemNoFilterGOnAfterValidate()
+    begin
+        ShowOnPush();
+        SetFilter("Item No. Filter", ItemNoFilter_G);
+        ItemNoFilter_G := GetFilter("Item No. Filter");
+    end;
+
+    local procedure ItemNo2FilterGOnAfterValidate()
+    begin
+        ShowOnPush();
+        SetFilter("Item No. 2 Filter", ItemNo2Filter_G);
+        ItemNo2Filter_G := GetFilter("Item No. 2 Filter");
+    end;
+
+    local procedure DivisionFilterGOnAfterValidate()
+    begin
+        ShowOnPush();
+        SetFilter("Division Filter", DivisionFilter_G);
+        DivisionFilter_G := GetFilter("Division Filter");
+    end;
+
+    local procedure MainWaregroupFilterGOnAfterVal()
+    begin
+        ShowOnPush();
+        SetFilter("Main Waregroup Filter", MainWaregroupFilter_G);
+        MainWaregroupFilter_G := GetFilter("Main Waregroup Filter");
+    end;
+
+    local procedure ItemCatFilterGOnAfterValidate()
+    begin
+        ShowOnPush();
+        SetFilter("Item Category Filter", ItemCatFilter_G);
+        ItemCatFilter_G := GetFilter("Item Category Filter");
+    end;
+
+    local procedure BrandFilterGOnAfterValidate()
+    begin
+        ShowOnPush();
+        SetFilter("Brand Filter", BrandFilter_G);
+        BrandFilter_G := GetFilter("Brand Filter");
+    end;
+
+    local procedure VendorFilterGOnAfterValidate()
+    begin
+        ShowOnPush();
+        SetFilter("Vendor Filter", VendorFilter_G);
+        VendorFilter_G := GetFilter("Vendor Filter");  // BEDAV USC 30.10.13
+    end;
+
+    local procedure ColourFilterGOnAfterValidate()
+    begin
+        ShowOnPush();
+        SetFilter("Colour Filter", ColourFilter_G);
+        ColourFilter_G := GetFilter("Colour Filter");  // BEDAV USC 30.10.13
+    end;
+
+    local procedure SizeRunFilterGOnAfterValidate()
+    begin
+        ShowOnPush();
+        SetFilter("Size Run Filter", SizeRunFilter_G);
+        SizeRunFilter_G := GetFilter("Size Run Filter");  // BEDAV USC 30.10.13
+    end;
+
+    local procedure LocationFilterGOnAfterValidate()
+    begin
+        ShowOnPush();
+        SetFilter("Location Filter", LocationFilter_G);
+        LocationFilter_G := GetFilter("Location Filter");  // BEDAV USC 30.10.13
+    end;
+
+    local procedure SeasonFilterGOnAfterValidate()
+    begin
+        ShowOnPush();
+        SetFilter("Season Filter", SeasonFilter_G);
+        SeasonFilter_G := GetFilter("Season Filter");
+    end;
+
+    local procedure DateFilterInventoryGOnAfterVal()
+    begin
+        MakeDateFilter(DateFilterInventory_G);  // beterna MTH 15.02.17
+        ShowOnPush();
+        SetFilter("Date Filter Inventory", DateFilterInventory_G);
+    end;
+
+    local procedure DateFilterSalesGOnAfterValidat()
+    begin
+        MakeDateFilter(DateFilterSales_G);  // beterna MTH 15.02.17
+        ShowOnPush();
+        SetFilter("Date Filter Sales", DateFilterSales_G);
+    end;
+
+    local procedure DateFilterPurchaseGOnAfterVali()
+    begin
+        MakeDateFilter(DateFilterPurchase_G);  // beterna MTH 15.02.17
+        ShowOnPush();
+        SetFilter("Date Filter Purchase", DateFilterPurchase_G);
+    end;
+
+    local procedure DateFilterSalesOrderGOnAfterVa()
+    begin
+        MakeDateFilter(DateFilterSalesOrder_G);  // beterna MTH 15.02.17
+        ShowOnPush();
+        SetFilter("Date Filter Sales Order", DateFilterSalesOrder_G);
+    end;
+
+    local procedure DateFilterPurchaseOrderGOnAfte()
+    begin
+        MakeDateFilter(DateFilterPurchaseOrder_G);  // beterna MTH 15.02.17
+        ShowOnPush();
+        SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetOnlyItemWithInv(ItemWithInventory_P: Boolean)
+    begin
+        ItemsWithInventoryOnly_G := ItemWithInventory_P;
+    end;
+
+    local procedure ShowOnPush()
+    begin
+        CurrPage.SubForm.Page.DeleteTmpLines();
+    end;
+
+    local procedure CompanyFilterGOnAfterValidate()
+    begin
+        // BEDAV FN BSF 09.07.2015 ...
+        ShowOnPush();
+        SetFilter("Company Filter", CompanyFilter_G);
+        CompanyFilter_G := GetFilter("Company Filter");
+        // ... BEDAV FN BSF 09.07.2015
+    end;
+
+    local procedure DateFilterWhsShipmentGOnAfterVa()
+    begin
+        MakeDateFilter(DateFilterWhsShipment_G);  // beterna MTH 15.02.17
+        //BEDAV SF 22.02.16
+        ShowOnPush();
+        SetFilter("Date Filter Whs. Shipment", DateFilterWhsShipment_G);
+    end;
+
+    local procedure MakeDateFilter(var Filter_P: Text)
+    var
+        Date_LT: Record Date;
+    begin
+        // beterna MTH 15.02.17...
+        Clear(Date_LT);
+        Date_LT.SetFilter("Period Start", Filter_P);
+
+        Filter_P := Date_LT.GetFilter("Period Start");
+        // ...beterna MTH 15.02.17
+    end;
+}
+

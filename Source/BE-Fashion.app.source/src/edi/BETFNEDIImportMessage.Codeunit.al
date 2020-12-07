@@ -1,0 +1,85 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
+codeunit 5407704 "BET FN EDI Import Message"
+{
+
+    trigger OnRun()
+    var
+        EDISetup_LT: Record "BET FN EDI Setup";
+        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+        INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+        ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
+        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
+        INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
+        INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+        ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
+    begin
+        if FileName_G = '' then
+            exit;
+
+        EDISetup_LT.Get();
+
+        case SourceType_G of
+            EDISetup_LT."PRICAT Message Name":
+                begin
+                    INPRICATMgt_LC.SetHideDialog(HideDialog_G);
+                    INPRICATMgt_LC.ImportFromFile(FileName_G);
+                end;
+            EDISetup_LT."ORDRSP Message name":
+                begin
+                    INORDRSPMgt_LC.SetHideDialog(HideDialog_G);
+                    INORDRSPMgt_LC.ImportFromFile(FileName_G);
+                end;
+            EDISetup_LT."DESADV Message name":
+                begin
+                    INDESADVMgt_LC.SetHideDialog(HideDialog_G);
+                    INDESADVMgt_LC.ImportFromFile(FileName_G);
+                end;
+            EDISetup_LT."SLSRPT Message name":
+                // !! INSLSRPTMgt_LC.SetHideDialog(HideDialog_G);
+                INSLSRPTMgt_LC.ImportFromFile(FileName_G);
+            EDISetup_LT."INVRPT Message name":
+                // !! ININVRPTMgt_LC.SetHideDialog(HideDialog_G);
+                ININVRPTMgt_LC.ImportFromFile(FileName_G);
+            EDISetup_LT."ORDERS Message name":
+                begin
+                    INORDERSMgt_LC.SetHideDialog(HideDialog_G);
+                    INORDERSMgt_LC.ImportFromFile(FileName_G);
+                end;
+            EDISetup_LT."INVOIC Message name":
+                begin
+                    ININVOICMgt_LC.SetHideDialog(HideDialog_G);
+                    ININVOICMgt_LC.ImportFromFile(FileName_G);
+                end;
+            EDISetup_LT."REMADV Message Name":
+                Error('Verboten');
+        // INREMADVMgt_LC.ImportFromFile(FileName_G);
+        end;
+    end;
+
+    var
+        FileName_G: Text;
+        SourceType_G: Text;
+        HideDialog_G: Boolean;
+
+    [Scope('OnPrem')]
+    procedure SetInEdiSourceType(SourceType_P: Text)
+    begin
+        SourceType_G := SourceType_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetFileName(FileName_P: Text)
+    begin
+        FileName_G := FileName_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetHideDialog(HideDialog_P: Boolean)
+    begin
+        HideDialog_G := HideDialog_P;
+    end;
+}
+

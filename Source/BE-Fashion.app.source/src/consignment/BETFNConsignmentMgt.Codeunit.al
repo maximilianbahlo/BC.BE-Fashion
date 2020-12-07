@@ -1,0 +1,1446 @@
+/// <summary>
+/// [consignment]
+/// Modules: 
+/// </summary>
+codeunit 5407705 "BET FN Consignment Mgt"
+{
+    // !!!!! KOMPLETE CODEUNIT IST KONSI !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    // beterna CLI 17.10.2018 - #1223 Fkt. CheckVendorConsignmentVendor -> hartes GET auf KReditor entfernt
+    // beterna SKe 08.04.2019 - SetProcessedOnEDIExportEntry() (EPIC #12679).
+    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
+
+    Permissions = TableData "Item Ledger Entry" = rm,
+                  TableData "Sales Shipment Header" = rm,
+                  TableData "Sales Shipment Line" = rm,
+                  TableData "Sales Invoice Header" = rm,
+                  TableData "Sales Invoice Line" = rm,
+                  TableData "Sales Cr.Memo Header" = rm,
+                  TableData "Sales Cr.Memo Line" = rm,
+                  TableData "Purch. Rcpt. Header" = rm,
+                  TableData "Purch. Rcpt. Line" = rm,
+                  TableData "Purch. Inv. Header" = rm,
+                  TableData "Purch. Inv. Line" = rm,
+                  TableData "Purch. Cr. Memo Hdr." = rm,
+                  TableData "Purch. Cr. Memo Line" = rm,
+                  TableData "Value Entry" = rm,
+                  TableData "Return Shipment Header" = rm,
+                  TableData "Return Shipment Line" = rm,
+                  TableData "Return Receipt Header" = rm,
+                  TableData "Return Receipt Line" = rm,
+                  TableData "Warehouse Receipt Header" = rm,
+                  TableData "Warehouse Receipt Line" = rm,
+                  TableData "Posted Whse. Receipt Header" = rm,
+                  TableData "Posted Whse. Receipt Line" = rm,
+                  TableData "Warehouse Shipment Header" = rm,
+                  TableData "Warehouse Shipment Line" = rm,
+                  TableData "Posted Whse. Shipment Header" = rm,
+                  TableData "Posted Whse. Shipment Line" = rm;
+
+    trigger OnRun()
+    begin
+    end;
+
+    [Scope('OnPrem')]
+    procedure ChangePostingGroupsForItemConsignment(var Item_PT: Record Item; CheckExistingEntries_P: Boolean)
+    var
+        ItemCategory_LT: Record "Item Category";
+        LineModify_L: Boolean;
+    begin
+        if (Item_PT."Item Category Code" = '') then
+            exit;
+
+        if (Item_PT."Inventory Posting Group" = '') and (Item_PT."Gen. Prod. Posting Group" = '') then
+            CheckExistingEntries_P := false;
+
+        LineModify_L := false;
+
+        ItemCategory_LT.Get(Item_PT."Item Category Code");
+
+        case true of
+            Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::"Consignment (Inventory)",       //--> Konsignation
+            Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::"Consignment (No Inventory)":
+                begin
+                    ItemCategory_LT.TestField("BET FN Rtl Con Def Gen Prod PG");
+                    ItemCategory_LT.TestField("BET FN Rtl Con Def Inv Prod PG");
+
+                    if Item_PT."Gen. Prod. Posting Group" <> ItemCategory_LT."BET FN Rtl Con Def Gen Prod PG" then begin
+                        Item_PT.Validate("Gen. Prod. Posting Group", ItemCategory_LT."BET FN Rtl Con Def Gen Prod PG");
+                        LineModify_L := true;
+                    end;
+
+                    if Item_PT."Inventory Posting Group" <> ItemCategory_LT."BET FN Rtl Con Def Inv Prod PG" then begin
+                        Item_PT.Validate("Inventory Posting Group", ItemCategory_LT."BET FN Rtl Con Def Inv Prod PG");
+                        LineModify_L := true;
+                    end;
+                end;
+
+            Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::" ":    //--> Keine Konsignation
+                begin
+                    ItemCategory_LT.TestField("BET FN Def Gen Prod Post Gr");
+                    ItemCategory_LT.TestField("BET FN Def Inventory Post Gr");
+
+                    if Item_PT."Gen. Prod. Posting Group" <> ItemCategory_LT."BET FN Def Gen Prod Post Gr" then begin
+                        Item_PT.Validate("Gen. Prod. Posting Group", ItemCategory_LT."BET FN Def Gen Prod Post Gr");
+                        LineModify_L := true;
+                    end;
+
+                    if Item_PT."Inventory Posting Group" <> ItemCategory_LT."BET FN Def Inventory Post Gr" then begin
+                        Item_PT.Validate("Inventory Posting Group", ItemCategory_LT."BET FN Def Inventory Post Gr");
+                        LineModify_L := true;
+                    end;
+                end;
+        end;
+
+        if CheckExistingEntries_P and LineModify_L then
+            CheckEntriesForItemExists(Item_PT, true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckEntriesForItemExists(var Item_PT: Record Item; ShowError_P: Boolean): Boolean
+    var
+        PurchaseLine_LT: Record "Purchase Line";
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        SalesLine_LT: Record "Sales Line";
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        TransferLine_LT: Record "Transfer Line";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        ItemJournalLine_LT: Record "Item Journal Line";
+        PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
+        ExistingEntriesErr: Label 'The following Entries for this item existing: %1.', Comment = '%1';
+    begin
+        PurchaseLine_LT.Reset();
+        PurchaseLine_LT.SetCurrentKey(Type, "No.", "Variant Code");
+        PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
+        PurchaseLine_LT.SetRange("No.", Item_PT."No.");
+        if not PurchaseLine_LT.IsEmpty() then
+            if ShowError_P then
+                Error(ExistingEntriesErr, PurchaseLine_LT.TableCaption())
+            else
+                exit(true);
+
+        PurchRcptLine_LT.Reset();
+        PurchRcptLine_LT.SetCurrentKey(Type, "No.", "Variant Code");
+        PurchRcptLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
+        PurchRcptLine_LT.SetRange("No.", Item_PT."No.");
+        PurchRcptLine_LT.SetRange("BET FN Complete In Invoice", false);
+        if not PurchRcptLine_LT.IsEmpty() then
+            if ShowError_P then
+                Error(ExistingEntriesErr, PurchRcptLine_LT.TableCaption())
+            else
+                exit(true);
+
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey(Type, "No.", "Variant Code");
+        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        SalesLine_LT.SetRange("No.", Item_PT."No.");
+        if not SalesLine_LT.IsEmpty() then
+            if ShowError_P then
+                Error(ExistingEntriesErr, SalesLine_LT.TableCaption())
+            else
+                exit(true);
+
+        SalesShipmentLine_LT.Reset();
+        SalesShipmentLine_LT.SetCurrentKey(Type, "No.", "Variant Code");
+        SalesShipmentLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
+        SalesShipmentLine_LT.SetRange("No.", Item_PT."No.");
+        SalesShipmentLine_LT.SetRange("BET FN Complete In Invoice", false);
+        if not SalesShipmentLine_LT.IsEmpty() then
+            if ShowError_P then
+                Error(ExistingEntriesErr, SalesShipmentLine_LT.TableCaption())
+            else
+                exit(true);
+
+        TransferLine_LT.Reset();
+        TransferLine_LT.SetCurrentKey("Item No.", "Variant Code");
+        TransferLine_LT.SetRange("Item No.", Item_PT."No.");
+        if not TransferLine_LT.IsEmpty() then
+            if ShowError_P then
+                Error(ExistingEntriesErr, TransferLine_LT.TableCaption())
+            else
+                exit(true);
+
+        ItemJournalLine_LT.Reset();
+        ItemJournalLine_LT.SetCurrentKey("Item No.", "Variant Code");
+        ItemJournalLine_LT.SetRange("Item No.", Item_PT."No.");
+        if not ItemJournalLine_LT.IsEmpty() then
+            if ShowError_P then
+                Error(ExistingEntriesErr, ItemJournalLine_LT.TableCaption())
+            else
+                exit(true);
+
+        ItemLedgerEntry_LT.Reset();
+        ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code");
+        ItemLedgerEntry_LT.SetRange("Item No.", Item_PT."No.");
+        ItemLedgerEntry_LT.SetRange(Open, true);
+        if not ItemLedgerEntry_LT.IsEmpty() then
+            if ShowError_P then
+                Error(ExistingEntriesErr, ItemLedgerEntry_LT.TableCaption())
+            else
+                exit(true);
+
+        PhysInventoryOrderLine_LT.Reset();
+        PhysInventoryOrderLine_LT.SetCurrentKey("Item No.", "Variant Code");
+        PhysInventoryOrderLine_LT.SetRange("Item No.", Item_PT."No.");
+        if not PhysInventoryOrderLine_LT.IsEmpty() then
+            if ShowError_P then
+                Error(ExistingEntriesErr, PhysInventoryOrderLine_LT.TableCaption())
+            else
+                exit(true);
+        // ggf. weitere Tabellen hier erfassen...
+
+        exit(false);
+    end;
+
+    local procedure SetConsignmentValues(ItemNo_P: Code[20]; ItemVariant_P: Code[10]; LocationCode_P: Code[10]; var RetailConsignmentType_P: Option; var GenProdPostingGroup_P: Code[20]; var InventoryPostingGroup_P: Code[20])
+    var
+        Item_LT: Record Item;
+    begin
+        // eine universale Allgemeine Fkt. um den Retail Consignment Typ und ggf. abweichende Buchungsgruppen zu holen
+        // Achtung: aktuell wird der REtail Consignmenttype NUR vom Artikel geholt und auch KEINE abweichenden Buchungsgruppen!!!
+
+
+        Clear(RetailConsignmentType_P);
+        Clear(GenProdPostingGroup_P);
+        Clear(InventoryPostingGroup_P);
+
+        if not Item_LT.Get(ItemNo_P) then
+            exit;
+
+        RetailConsignmentType_P := Item_LT."BET FN Retail Consignment Type";
+        GenProdPostingGroup_P := Item_LT."Gen. Prod. Posting Group";
+        InventoryPostingGroup_P := Item_LT."Inventory Posting Group";
+
+
+        // hier ggf. abweichende Fkt. um den Retail Consignement Type und Buchungsgruppen zu füllen. Aktuell könnten diese nur für Artikelvariante / Lagerort geholt werden, wobei dies nach akt. Einschätzung die maximalen Ausprägungen wären
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetConsignmentValuesOnPurchLine(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
+    var
+        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
+    begin
+        if PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item then
+            exit;
+
+        if PurchaseLine_PT."No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        if CurrFieldNo_P <> PurchaseLine_PT.FieldNo(PurchaseLine_PT."No.") then
+            exit;
+
+        SetConsignmentValues(PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+
+        if RetailConsignmentType_L <> PurchaseLine_PT."BET FN Retail Consignment Type" then
+            PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Retail Consignment Type", RetailConsignmentType_L);
+
+        if GenProdPostingGroup_L <> PurchaseLine_PT."Gen. Prod. Posting Group" then
+            PurchaseLine_PT.Validate(PurchaseLine_PT."Gen. Prod. Posting Group", GenProdPostingGroup_L);
+
+        if InventoryPostingGroup_L <> PurchaseLine_PT."Posting Group" then
+            PurchaseLine_PT.Validate(PurchaseLine_PT."Posting Group", InventoryPostingGroup_L);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetConsignmentValuesOnSalesLine(var SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
+    var
+        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
+    begin
+        if SalesLine_PT.Type <> SalesLine_PT.Type::Item then
+            exit;
+
+        if SalesLine_PT."No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        if CurrFieldNo_P <> SalesLine_PT.FieldNo(SalesLine_PT."No.") then
+            exit;
+
+        SetConsignmentValues(SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+
+        if RetailConsignmentType_L <> SalesLine_PT."BET FN Retail Consignment Type" then
+            SalesLine_PT.Validate(SalesLine_PT."BET FN Retail Consignment Type", RetailConsignmentType_L);
+
+        if GenProdPostingGroup_L <> SalesLine_PT."Gen. Prod. Posting Group" then
+            SalesLine_PT.Validate(SalesLine_PT."Gen. Prod. Posting Group", GenProdPostingGroup_L);
+
+        if InventoryPostingGroup_L <> SalesLine_PT."Posting Group" then
+            SalesLine_PT.Validate(SalesLine_PT."Posting Group", InventoryPostingGroup_L);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetConsignmentValuesOnItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; CurrFieldNo_P: Integer)
+    var
+        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
+    begin
+        if ItemJournalLine_PT."Item No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        if CurrFieldNo_P <> ItemJournalLine_PT.FieldNo(ItemJournalLine_PT."Item No.") then
+            exit;
+
+        SetConsignmentValues(ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+
+        if RetailConsignmentType_L <> ItemJournalLine_PT."BET FN Retail Consignment Type" then
+            ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN Retail Consignment Type", RetailConsignmentType_L);
+
+        if GenProdPostingGroup_L <> ItemJournalLine_PT."Gen. Prod. Posting Group" then
+            ItemJournalLine_PT.Validate(ItemJournalLine_PT."Gen. Prod. Posting Group", GenProdPostingGroup_L);
+
+        if InventoryPostingGroup_L <> ItemJournalLine_PT."Inventory Posting Group" then
+            ItemJournalLine_PT.Validate(ItemJournalLine_PT."Inventory Posting Group", InventoryPostingGroup_L);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetConsignmentValuesOnTransferLine(var TransferLine_PT: Record "Transfer Line"; CurrFieldNo_P: Integer)
+    var
+        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
+        LocationCode_L: Code[10];
+    begin
+        if TransferLine_PT."Item No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        // ACHTUNG: Aktuell KEINE Unterscheidung nach Lagerort aus Umlag. von und Umlag nach...
+        if CurrFieldNo_P <> TransferLine_PT.FieldNo(TransferLine_PT."Item No.") then
+            exit;
+
+        LocationCode_L := TransferLine_PT."Transfer-from Code";
+        SetConsignmentValues(TransferLine_PT."Item No.", TransferLine_PT."Variant Code", LocationCode_L, RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+
+        if RetailConsignmentType_L <> TransferLine_PT."BET FN Retail Consignment Type" then
+            TransferLine_PT.Validate(TransferLine_PT."BET FN Retail Consignment Type", RetailConsignmentType_L);
+
+        if GenProdPostingGroup_L <> TransferLine_PT."Gen. Prod. Posting Group" then
+            TransferLine_PT.Validate(TransferLine_PT."Gen. Prod. Posting Group", GenProdPostingGroup_L);
+
+        if InventoryPostingGroup_L <> TransferLine_PT."Inventory Posting Group" then
+            TransferLine_PT.Validate(TransferLine_PT."Inventory Posting Group", InventoryPostingGroup_L);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetConsignmentValuesOnPhyInventoryOrderLine(var PhysInventoryOrderLine_PT: Record "Phys. Invt. Order Line"; CurrFieldNo_P: Integer)
+    var
+        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
+        ItemWithConsignmentTypeNotAvailableErr: Label 'Item %1 with Consign type "%2" could not be use in inventory order.', Comment = '%1 %2';
+    begin
+        if PhysInventoryOrderLine_PT."Item No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        // ACHTUNG: Aktuell KEINE Unterscheidung nach Lagerort aus Umlag. von und Umlag nach...
+        if CurrFieldNo_P <> PhysInventoryOrderLine_PT.FieldNo(PhysInventoryOrderLine_PT."Item No.") then
+            exit;
+
+        SetConsignmentValues(PhysInventoryOrderLine_PT."Item No.", PhysInventoryOrderLine_PT."Variant Code", PhysInventoryOrderLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        // Inventur für KONSI Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
+        if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
+            Error(ItemWithConsignmentTypeNotAvailableErr, PhysInventoryOrderLine_PT."Item No.", Format(RetailConsignmentType_L));
+
+        if RetailConsignmentType_L <> PhysInventoryOrderLine_PT."BET FN Retail Consignment Type" then
+            PhysInventoryOrderLine_PT.Validate(PhysInventoryOrderLine_PT."BET FN Retail Consignment Type", RetailConsignmentType_L);
+
+        if GenProdPostingGroup_L <> PhysInventoryOrderLine_PT."Gen. Prod. Posting Group" then
+            PhysInventoryOrderLine_PT.Validate(PhysInventoryOrderLine_PT."Gen. Prod. Posting Group", GenProdPostingGroup_L);
+
+        if InventoryPostingGroup_L <> PhysInventoryOrderLine_PT."Inventory Posting Group" then
+            PhysInventoryOrderLine_PT.Validate(PhysInventoryOrderLine_PT."Inventory Posting Group", InventoryPostingGroup_L);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetConsignmentValuesOnPhyInventoryRecordingOrderLine(var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; CurrFieldNo_P: Integer)
+    var
+        RetailConsignmentType_L: Option " ","Consignment (Inventory)","Consignment (No Inventory)";
+        GenProdPostingGroup_L: Code[20];
+        InventoryPostingGroup_L: Code[20];
+        CouldNotUseItemWithConsignmentTypeErr: Label 'Item %1 with consignment type "%2" could not be used in inventory order.', Comment = '%1 %2';
+    begin
+        if PhysInvtRecordingLine_PT."Item No." = '' then
+            exit;
+        // ACHTUNG: Aktuell wird alles nur vom Artikel geholt und KEINE Abweichenden Buchungsgruppen, so dass es hier Projektspezifisch ein SKIP für Aufrufe vom Lagerort / Variante gibt!!!
+        // ACHTUNG: Aktuell KEINE Unterscheidung nach Lagerort aus Umlag. von und Umlag nach...
+        if CurrFieldNo_P <> PhysInvtRecordingLine_PT.FieldNo(PhysInvtRecordingLine_PT."Item No.") then
+            exit;
+
+
+        SetConsignmentValues(PhysInvtRecordingLine_PT."Item No.", PhysInvtRecordingLine_PT."Variant Code", PhysInvtRecordingLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
+        // Inventur für KONSI Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
+        if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
+            Error(CouldNotUseItemWithConsignmentTypeErr, PhysInvtRecordingLine_PT."Item No.", Format(RetailConsignmentType_L));
+
+        if RetailConsignmentType_L <> PhysInvtRecordingLine_PT."BET FN Retail Consignment Type" then
+            PhysInvtRecordingLine_PT.Validate(PhysInvtRecordingLine_PT."BET FN Retail Consignment Type", RetailConsignmentType_L);
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckProcessPOSReturnSale(VendorNo_P: Code[20]; ThrowError_P: Boolean): Integer
+    var
+        Vendor_LT: Record Vendor;
+        ErrorText_L: Text;
+        ValueForXShouldBeYErr: Label 'Value for %1 should be %2 or %3. Current Value is %4.', Comment = '%1 %2 %3 %4';
+    begin
+        // BEDAV CZ 08.02.16
+        // Exit Parameter:
+        // 0 - Keine Verarbeitung
+        // 1 - Erstellung einer EK-Bestellung mit einer pos. sowie einer neg. Zeile
+        // 2 - Erstellung einer EK-Reklamation und einer EK-Bestellung
+
+        if not Vendor_LT.Get(VendorNo_P) then
+            exit;
+
+        if not (Vendor_LT."BET FN Procs POS Ret Sale Per" in [Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Order", Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Ret. Order"]) then begin
+            ErrorText_L := StrSubstNo(ValueForXShouldBeYErr, Vendor_LT.FieldCaption("BET FN Procs POS Ret Sale Per"),
+                                                Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Order",
+                                                Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Ret. Order",
+                                                Vendor_LT."BET FN Procs POS Ret Sale Per"::" ");
+            if ThrowError_P then
+                Error(ErrorText_L);
+        end;
+
+        exit(Vendor_LT."BET FN Procs POS Ret Sale Per");
+    end;
+
+    [Scope('OnPrem')]
+    procedure ResetConsignmentInvoice_FN(var PurchaseHeader_PT: Record "Purchase Header")
+    var
+        ConsiInvEntries_LT: Record "BET FN Consignment Invoice Ent";
+        ItemLedgEntries_LT: Record "Item Ledger Entry";
+    begin
+        // beterna KWE 06.08.2019
+        // Reset consignment invoice entries
+        // Orig: TAB38 Purchase Header
+        if not ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) and (PurchaseHeader_PT."BET FN Purchase Type" = PurchaseHeader_PT."BET FN Purchase Type"::"Consigned Goods")) then
+            exit;
+
+        ConsiInvEntries_LT.Reset();
+        ConsiInvEntries_LT.SetRange(ConsiInvEntries_LT."Document Type", PurchaseHeader_PT."Document Type");
+        ConsiInvEntries_LT.SetRange(ConsiInvEntries_LT."Document No.", PurchaseHeader_PT."No.");
+        if ConsiInvEntries_LT.Find('-') then
+            repeat
+                ItemLedgEntries_LT.Get(ConsiInvEntries_LT."Item Ledger Entry No.");
+                if ItemLedgEntries_LT."BET FN Consignment Invoice Qty" <= ConsiInvEntries_LT."Consigm. Invoice Qty." then
+                    ItemLedgEntries_LT."BET FN Consignment Invoice Qty" :=
+                      ItemLedgEntries_LT."BET FN Consignment Invoice Qty" - ConsiInvEntries_LT."Consigm. Invoice Qty."
+                else
+                    ItemLedgEntries_LT."BET FN Consignment Invoice Qty" := 0;
+                if (ItemLedgEntries_LT.Quantity + ItemLedgEntries_LT."BET FN Consignment Invoice Qty" <> 0) then
+                    ItemLedgEntries_LT."BET FN Consignment Done" := false;
+                ItemLedgEntries_LT.Modify();
+                ConsiInvEntries_LT.Delete();
+            until ConsiInvEntries_LT.Next() = 0;
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure ResetConsigInvLine_FN(PurchaseLine_PT: Record "Purchase Line")
+    var
+        ConsiInvEntries_LT: Record "BET FN Consignment Invoice Ent";
+        ItemLedgEntries_LT: Record "Item Ledger Entry";
+    begin
+        // beterna CLI 06.08.2019 aus TAB39 Purchase Line
+        // Reset consigment entries
+        if not ((PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."BET FN Purchase Type" = PurchaseLine_PT."BET FN Purchase Type"::"Consigned Goods")) then
+            exit;
+
+        ConsiInvEntries_LT.Reset();
+        ConsiInvEntries_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
+        ConsiInvEntries_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
+        ConsiInvEntries_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
+        if ConsiInvEntries_LT.Find('-') then
+            repeat
+                ItemLedgEntries_LT.Get(ConsiInvEntries_LT."Item Ledger Entry No.");
+                if ItemLedgEntries_LT."BET FN Consignment Invoice Qty" <= ConsiInvEntries_LT."Consigm. Invoice Qty." then
+                    ItemLedgEntries_LT."BET FN Consignment Invoice Qty" :=
+                      ItemLedgEntries_LT."BET FN Consignment Invoice Qty" - ConsiInvEntries_LT."Consigm. Invoice Qty."
+                else
+                    ItemLedgEntries_LT."BET FN Consignment Invoice Qty" := 0;
+                if (ItemLedgEntries_LT.Quantity + ItemLedgEntries_LT."BET FN Consignment Invoice Qty" <> 0) then
+                    ItemLedgEntries_LT."BET FN Consignment Done" := false;
+                ItemLedgEntries_LT.Modify();
+                ConsiInvEntries_LT.Delete();
+            until ConsiInvEntries_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckVendorConsignmentVendor(VendorNo_P: Code[20]; ThrowError_P: Boolean): Boolean
+    var
+        Vendor_LT: Record Vendor;
+        ErrorText_L: Text;
+        VendorTxt: Label 'Vendor %1-%2. %3 %4 %5 %6', Comment = '%1 %2 %3 %4 %5 %6';
+        NotAvailableErr: Label '%1 ''%2'' is not available. Identifiying fields and values: %3 = ''%4''', Comment = '%1 %2 %3 %4';
+    begin
+        // Prüfung, ob es sich um einen Konsignationswarelieferanten handelt
+        // beterna CLI 17.10.2018...
+        // Vendor_LT.Get(VendorNo_P);
+        if not Vendor_LT.Get(VendorNo_P) then
+            if ThrowError_P then
+                Error(NotAvailableErr, Vendor_LT.TableCaption(), VendorNo_P, Vendor_LT.FieldCaption("No."), VendorNo_P)
+            else
+                exit(false);
+        // ...beterna CLI 17.10.2018
+        if not (Vendor_LT."BET FN Retail Consignment Type" in [Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"]) then begin
+            if ThrowError_P then begin
+                ErrorText_L := StrSubstNo(VendorTxt, Vendor_LT."No.", Vendor_LT.Name, Vendor_LT.FieldCaption("BET FN Retail Consignment Type"),
+                                                    Vendor_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)", Vendor_LT."BET FN Retail Consignment Type"::"Consignment (No Inventory)",
+                                                    Vendor_LT."BET FN Retail Consignment Type");
+                Error(ErrorText_L);
+            end;
+
+            exit(false);
+        end;
+
+        exit(true);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CalcPropertiesOutSlsrptEntry(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
+    begin
+        // Berechnet div. Eigenschaften für OUT SLSRPT Entry
+
+        SetExpDirectUnitCostFormula(EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."VAT Bus. Posting Gr. (Price)", EDIExportEntry_PT."VAT Prod. Posting Group",
+                                    EDIExportEntry_PT."Realized Gross Sales Price", EDIExportEntry_PT."Exp. Direct Unit Cost");
+
+        UpdateCostAmountExpected(EDIExportEntry_PT);
+
+        SetCreatePurchDiffOrder(EDIExportEntry_PT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetExpDirectUnitCostFormula(VendorNo_P: Code[20]; VatBusPostingGrPrice_P: Code[10]; VatProdPostingGr_P: Code[10]; RealGrSalesPrice_P: Decimal; var ExpDirectUnitCost_P: Decimal)
+    var
+        Vendor_LT: Record Vendor;
+        VATPostingSetup_LT: Record "VAT Posting Setup";
+        VatFactor_L: Decimal;
+    begin
+        // Berechnet den EK-Preis für den OUT SLSRPT Posten in Abhängigkeit vom Real. VK-Preis
+        if Vendor_LT.Get(VendorNo_P) and
+           (Vendor_LT."BET FN Retail Consgt Net Marg" > 0) and
+           VATPostingSetup_LT.Get(VatBusPostingGrPrice_P, VatProdPostingGr_P)
+        then begin
+            VatFactor_L := (1 + (VATPostingSetup_LT."VAT %" / 100));
+
+            ExpDirectUnitCost_P := (RealGrSalesPrice_P / VatFactor_L) / 100 * (100 - Vendor_LT."BET FN Retail Consgt Net Marg");
+
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetCreatePurchDiffOrder(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
+    begin
+        // Kundenreklamation für Depotware
+
+        if EDIExportEntry_PT."Purch. Diff. Order Created" then
+            exit;
+
+        if (EDIExportEntry_PT.Quantity > 0) and
+           (EDIExportEntry_PT."Retail Consigment Type" in [EDIExportEntry_PT."Retail Consigment Type"::"Consignment (Inventory)"])
+        then
+            EDIExportEntry_PT."Create Purch. Diff. Order" := true
+        else
+            EDIExportEntry_PT."Create Purch. Diff. Order" := false;
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateCostAmountExpected(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
+    begin
+        // Berechnet den erw. Einstandsbetrag
+
+        EDIExportEntry_PT."Cost Amount (Expected)" := Round(EDIExportEntry_PT.Quantity * EDIExportEntry_PT."Exp. Direct Unit Cost");
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateCostAmountActual(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
+    begin
+        // Berechnet den tats. Einstandsbetrag
+
+        EDIExportEntry_PT."Cost Amount (Expected)" := 0;
+        EDIExportEntry_PT."Real. Direct Unit Cost" := Round(EDIExportEntry_PT."Cost Amount (Actual)" / EDIExportEntry_PT.Quantity);
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpateItemsAssignedConsignment(Vendor_PT: Record Vendor; AksQuestion_P: Boolean)
+    var
+        Item_LT: Record Item;
+        ChangeRetailConsignmentTypeQst: Label 'For items of actuall vendor change Retail Consignment type. Continue?';
+        QuitErr: Label 'Quit.';
+    begin
+        Item_LT.Reset();
+        Item_LT.SetCurrentKey("Vendor No.");
+        Item_LT.SetRange("Vendor No.", Vendor_PT."No.");
+        if Item_LT.IsEmpty() then
+            exit;
+
+        Item_LT.SetFilter("BET FN Retail Consignment Type", '<>%1', Vendor_PT."BET FN Retail Consignment Type");
+        if Item_LT.IsEmpty() then
+            exit;
+
+        if AksQuestion_P then
+            if not Confirm(ChangeRetailConsignmentTypeQst, false) then
+                Error(QuitErr);
+
+        Item_LT.FindSet(true, false);
+        repeat
+            Item_LT.Validate("BET FN Retail Consignment Type", Vendor_PT."BET FN Retail Consignment Type");
+            Item_LT.Modify();
+
+        until Item_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckPurchLineConsignementDiffPostingGroups(var PurchaseHeader_PT: Record "Purchase Header"; ShowError_P: Boolean): Boolean
+    var
+        RetailConignPurchlineCheck_LQ: Query "BET FN Rtl Consgt Purch Ln Chk";
+        PostingGroupsAreNotTheSameErr: Label 'Item %1 is a Consignment Item. Prod. Posting Group / Inventor Posting Group are not the same as the base datas.', Comment = '%1';
+    begin
+        Clear(RetailConignPurchlineCheck_LQ);
+        RetailConignPurchlineCheck_LQ.SetRange(Document_Type_Filter, PurchaseHeader_PT."Document Type");
+        RetailConignPurchlineCheck_LQ.SetRange(Document_No_Filter, PurchaseHeader_PT."No.");
+        RetailConignPurchlineCheck_LQ.SetFilter(Retail_Consigment_Type_Filter, '%1|%2', 1, 2);
+        RetailConignPurchlineCheck_LQ.Open();
+        while RetailConignPurchlineCheck_LQ.Read() do
+            if (RetailConignPurchlineCheck_LQ.T39_Gen_Prod_Posting_Group <> RetailConignPurchlineCheck_LQ.T27_Gen_Prod_Posting_Group) or
+             (RetailConignPurchlineCheck_LQ.T39_Gen_Prod_Posting_Group <> RetailConignPurchlineCheck_LQ.Retail_Con_Def_Gen_P_P_G) or
+             (RetailConignPurchlineCheck_LQ.T39_Inventory_Posting_Group <> RetailConignPurchlineCheck_LQ.T27_Inventory_Posting_Group) or
+             (RetailConignPurchlineCheck_LQ.T39_Inventory_Posting_Group <> RetailConignPurchlineCheck_LQ.Retail_Con_Def_Inv_Post_G)
+            then
+                if ShowError_P then
+                    Error(PostingGroupsAreNotTheSameErr, RetailConignPurchlineCheck_LQ.Vendor_Item_No)
+                else
+                    exit(true);
+        RetailConignPurchlineCheck_LQ.Close();
+
+        exit(false);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckPurchInvoiceCrMemoConsignmentLines(PurchaseHeader_PT: Record "Purchase Header")
+    var
+        PurchaseLine_LT: Record "Purchase Line";
+        ConsignmentWithoutRelationToPostedDocumentErr: Label 'In Line %1 is a conisgnment item wihtout relation to a posted document. %2 - %3 - %4', Comment = '%1 %2 %3 %4';
+    begin
+        // In EK-RG / EK-GS Beleg darf es keine Zeilen mit KONSI Artikeln geben, welche nicht über "Lieferzeilen holen" "Rücklieferzeilen holen" übernommen wurden
+        if not (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) then
+            exit;
+
+        PurchaseLine_LT.Reset();
+        PurchaseLine_LT.SetCurrentKey("Document No.", Type, "No.");
+        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
+        PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
+        PurchaseLine_LT.SetFilter("No.", '<>%1', '');
+        PurchaseLine_LT.SetRange("BET FN Retail Consignment Type", PurchaseLine_LT."BET FN Retail Consignment Type"::"Consignment (Inventory)");
+
+        case PurchaseHeader_PT."Document Type" of
+            PurchaseHeader_PT."Document Type"::Invoice:
+                begin
+                    PurchaseLine_LT.SetRange("Receipt No.", '');
+                    PurchaseLine_LT.SetRange("Receipt Line No.", 0);
+
+                end;
+            PurchaseHeader_PT."Document Type"::"Credit Memo":
+                begin
+                    PurchaseLine_LT.SetRange("Return Shipment No.", '');
+                    PurchaseLine_LT.SetRange("Return Shipment Line No.", 0);
+                end;
+        end;
+
+        if PurchaseLine_LT.FindFirst() then
+            Error(ConsignmentWithoutRelationToPostedDocumentErr, PurchaseLine_LT."Line No.", PurchaseLine_LT."Vendor Item No.", PurchaseLine_LT."BET FN Colour", PurchaseLine_LT."BET FN Size");
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckValueEntryConsignmentIsAllowed(ValueEntry: Record "Value Entry")
+    var
+        PostingNotAllowedErr: Label 'Posting with Type %1 for Item %2 with Consignment Type %3 is not allowed.', Comment = '%1 %2 %3';
+    begin
+        // Nur für Wertposten mit einem Mengen Artikelposten dazu.....
+        if ValueEntry."Item Ledger Entry Quantity" = 0 then
+            exit;
+
+
+        // Nur für Konsignationsartikel........
+        if ValueEntry."BET FN Retail Consignment Type" = ValueEntry."BET FN Retail Consignment Type"::" " then
+            exit;
+
+        // Prüfung der Buchung für Konsignationsart...
+        case true of
+            // Prüfung für Konsignation MIT Bestand...
+            ValueEntry."BET FN Retail Consignment Type" = ValueEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)":
+                case true of
+                    // Posten vom Typ Zugang darf es nicht geben, diese müssen über eine EK-Lieferung gebucht werden...
+                    ValueEntry."Item Ledger Entry Type" = ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.":
+                        Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."BET FN Vendor Item No", Format(ValueEntry."BET FN Retail Consignment Type"));
+
+                // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
+                // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
+
+                // Weitere Postenarten wie Verbrauch, Produktion,... wird nicht geprüft, da zu erwarten ist, dass es diese Postenart nicht für Retail KONSI Artikel gibt...
+                end;
+            // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
+            // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
+
+            // Prüfung für Konsignation OHNE Bestand...
+            ValueEntry."BET FN Retail Consignment Type" = ValueEntry."BET FN Retail Consignment Type"::"Consignment (No Inventory)":
+                case true of
+                    // Es darf KEINE Umlagerungen geben, da es nicht positiven Bestand geben kann, da dieser IMMER ins MINUS verkauft wird...
+                    ValueEntry."Item Ledger Entry Type" = ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.":
+                        Error(PostingNotAllowedErr, Format(ValueEntry."Item Ledger Entry Type"), ValueEntry."BET FN Vendor Item No", Format(ValueEntry."BET FN Retail Consignment Type"));
+
+                // Posten vom Typ Zugang darf es geben, da Abverkäufe und ggf. Abgänge per SLSRPT gemeldet werden und die EK-Rechnung immer inkl. Lieferung gebucht wird...
+
+                // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
+                // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
+                // Posten vom Typ Zugang darf es geben, da Abverkäufe und ggf. Abgänge per SLSRPT gemeldet werden und die EK-Rechnung immer inkl. Lieferung gebucht wird...
+                // Weitere Postenarten wie Verbrauch, Produktion,... wird nicht geprüft, da zu erwarten ist, dass es diese Postenart nicht für Retail KONSI Artikel gibt...
+                // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
+                // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
+                end;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure StartCalcSlsrptEntries(var PurchaseHeader_PT: Record "Purchase Header")
+    var
+        TempEDIExportEntry_LTT: Record "BET FN EDI Export Entry" temporary;
+        ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+        OUTSLSRPTEntryList_LP: Page "BET FN OUT SLSRPT Entry List";
+    begin
+        // Startet die Berchnung der Temp. OUT SLSRPT Liste aus dem EK-Rechnungsbeleg/EK-Gutschriftsbeleg heraus
+        Clear(ConsignmentMgt_LC);
+        ConsignmentMgt_LC.CalcSlsrptEntries(PurchaseHeader_PT, TempEDIExportEntry_LTT);
+
+        Clear(OUTSLSRPTEntryList_LP);
+        OUTSLSRPTEntryList_LP.SetTempRecord(TempEDIExportEntry_LTT);
+        OUTSLSRPTEntryList_LP.LookupMode(true);
+        if OUTSLSRPTEntryList_LP.RunModal() = Action::LookupOK then begin
+            OUTSLSRPTEntryList_LP.GetFocusTempRec(TempEDIExportEntry_LTT);
+            ConsignmentMgt_LC.StartCallFromPurchDocuments(PurchaseHeader_PT, TempEDIExportEntry_LTT, false, false);
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CalcSlsrptEntries(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
+    var
+        EDIExportEntry_LT: Record "BET FN EDI Export Entry";
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        CalculateEntriesTxt: Label 'Calculate Entries: ';
+        DocTypeInvalidErr: Label 'Doc. Type have to be %1 or %2. Current Value %3.', Comment = '%1 %2 %3';
+    begin
+        // Berechnet OUT SLSRPT Posten
+
+        // Bei EK-Beleg muss es sich um einen Gutschrift oder eine EK-Rechnung handeln
+        if not (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) then
+            Error(DocTypeInvalidErr, PurchaseHeader_PT."Document Type"::"Credit Memo", PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type");
+
+        // Prüfen, ob es sich um einen Konsignationswarelieferanten handelt
+        CheckVendorConsignmentVendor(PurchaseHeader_PT."Buy-from Vendor No.", true);
+        CheckProcessPOSReturnSale(PurchaseHeader_PT."Buy-from Vendor No.", true);
+
+        EDIExportEntry_LT.Reset();
+        EDIExportEntry_LT.SetCurrentKey("Vendor No.", "Location Code", "Posting Date", Brand);
+        EDIExportEntry_LT.SetRange("Vendor No.", PurchaseHeader_PT."Buy-from Vendor No.");
+        EDIExportEntry_LT.SetRange("OUT Document Exported", true);
+        EDIExportEntry_LT.SetRange(Invoiced, false);
+
+        if CheckProcessPOSReturnSale(PurchaseHeader_PT."Buy-from Vendor No.", true) = 2 then // Es sollen die Kundenrückgaben in einer EK-Gutschrift verarbeitet werden
+            case PurchaseHeader_PT."Document Type" of
+                PurchaseHeader_PT."Document Type"::Invoice:
+                    EDIExportEntry_LT.SetFilter(Quantity, '<%1', 0);   // Verkäufe
+                PurchaseHeader_PT."Document Type"::"Credit Memo":
+                    EDIExportEntry_LT.SetFilter(Quantity, '>%1', 0);   // Kundenrückgaben am POS
+            end;
+
+        if EDIExportEntry_LT.FindSet() then begin
+            Clear(DialogMgt_LC);
+            DialogMgt_LC.OpenDialog(EDIExportEntry_LT.Count(), CalculateEntriesTxt);
+            repeat
+                DialogMgt_LC.UpdateDialog(20);
+                if not EDIExportEntry_PT.Get(EDIExportEntry_LT."Entry No.") and
+                   CheckOutSlsrptPurchLineExists(PurchaseHeader_PT, EDIExportEntry_LT)
+                then begin
+                    EDIExportEntry_PT.Init();
+                    EDIExportEntry_PT.TransferFields(EDIExportEntry_LT);
+                    EDIExportEntry_PT.Insert();
+                end;
+            until EDIExportEntry_LT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckOutSlsrptPurchLineExists(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"): Boolean
+    var
+        PurchaseLine_LT: Record "Purchase Line";
+    begin
+        // Prüft, ob ein OUT SLSRPT Posten bereits in einer EK-Zeile enthalten ist
+        PurchaseLine_LT.Reset();
+        PurchaseLine_LT.SetCurrentKey("BET FN Source Entry No", "BET FN Source Type");  //!!--> aktuell dafür noch kein Schlüssel, ggf. muss später dazu noch ein echter Schlüssel angelegt werden!!!!
+        PurchaseLine_LT.SetRange("Buy-from Vendor No.", EDIExportEntry_PT."Vendor No.");
+        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+        PurchaseLine_LT.SetRange("BET FN Source Type", Database::"BET FN EDI Export Entry");
+        PurchaseLine_LT.SetRange("BET FN Source Entry No", EDIExportEntry_PT."Entry No.");
+        exit(PurchaseLine_LT.IsEmpty());
+    end;
+
+    [Scope('OnPrem')]
+    procedure StartCallFromPurchDocuments(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
+    var
+        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
+    begin
+        // Liste der OUT SLSRPT Posten wurde im NAV im Beleg EK-Rechnung/EK-Gutschrift über "OUT SLSRPT Posten holen" gestartet
+        // Startet die Verarbeitung dafür
+        TempPurchaseHeader_LTT.Reset();
+        TempPurchaseHeader_LTT.DeleteAll();
+
+        TempPurchaseHeader_LTT.Init();
+        TempPurchaseHeader_LTT.TransferFields(PurchaseHeader_PT);
+        TempPurchaseHeader_LTT.Insert();
+
+        StartCreatePurchInvFromOutSlsrptEntry(TempPurchaseHeader_LTT, EDIExportEntry_PT, ShowRequest_P, CreateRcptReturnShptLines_P);
+    end;
+
+    [Scope('OnPrem')]
+    procedure StartCreatePurchInvFromOutSlsrptEntry(var PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
+    var
+        EDIExportEntry_LT: Record "BET FN EDI Export Entry";
+        TempEDIExportEntry_LTT: Record "BET FN EDI Export Entry" temporary;
+        TempReturnShipmentLine_LTT: Record "Return Shipment Line" temporary;
+        TempPurchRcptLine_LTT: Record "Purch. Rcpt. Line" temporary;
+        Vendor_LT: Record Vendor;
+        ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        NextLineNo_L: Integer;
+    begin
+        // Start der Konsignationsabrechnung über OUT SLSRPT Posten
+
+        // Prüfen, ob es sich um einen Konsignationswarelieferanten handelt
+        CheckVendorConsignmentVendor(PurchaseHeader_PT."Buy-from Vendor No.", true);
+
+        // 0. Einen Lauf durchführen, s.d. alle Kundenreklamationen für diesen Lieferanten per geb. EK-Lieferung wieder reingehen (Bestandsneutral)
+        Clear(ConsignmentMgt_LC);
+        ConsignmentMgt_LC.CreateAndPostShipReceivePurchHeader(EDIExportEntry_LT, '', PurchaseHeader_PT."Buy-from Vendor No.", PurchaseHeader_PT."Location Code", '');
+
+        // 1. Komprimieren der OUT SLSRPT Posten
+        CompressOutSlsrptEntries(PurchaseHeader_PT, EDIExportEntry_PT, TempEDIExportEntry_LTT);
+
+        Vendor_LT.Get(PurchaseHeader_PT."Buy-from Vendor No.");
+
+        // 2. aus Komprimierten Zeilen die EK-Rechnung/EK-Gutschrift erstellen
+        TempEDIExportEntry_LTT.Reset();
+        if TempEDIExportEntry_LTT.FindSet() then begin
+
+            Clear(DialogMgt_LC);
+            DialogMgt_LC.OpenDialog(TempEDIExportEntry_LTT.Count(), 'Übernehme Posten: ');
+
+            repeat
+
+                DialogMgt_LC.UpdateDialog(20);
+
+                // !Achtung: Es können nur Geb. Lieferungen mit Währungscode aus dem EK-Beleg hinzugefügt werden
+                // !         Geb. EK-Lieferungen mit einen anderen Währungscode werden ignoriert
+
+                // !         Je nach Einrichtung am Kreditor mit Verarbeitungsart der Kundenrückgaben am POS als
+                // !         neg. EK-Bestellungen können geb. EK-Lieferzeilen sowohl mit pos. als auch neg. Menge in die EK-Rechnung gezogen!
+
+                // !! PurchaseHeader_PT.Reset();
+                // !! PurchaseHeader_PT.SetRange("Document Type",PurchaseHeader_PT."Document Type"::Invoice);
+                // !! PurchaseHeader_PT.FindFirst();
+
+                if TempEDIExportEntry_LTT."Retail Consigment Type" = TempEDIExportEntry_LTT."Retail Consigment Type"::"Consignment (Inventory)" then
+
+                    // Bestandsgeführter Konsignationswarelieferant
+                    case PurchaseHeader_PT."Document Type" of
+                        PurchaseHeader_PT."Document Type"::Invoice:
+                            CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT,                          // zugeh. EK-Rechnung
+                                                             TempEDIExportEntry_LTT,                         // zugeh. OUT SLSRPT Nr.
+                                                             '',                                         // zugeh. Buchungszeitraum
+                                                             '',                                         // Filter, ob nur VK/bzw. Kundenrückgaben angezeigt werden sollen
+                                                             TempPurchRcptLine_LTT,
+                                                             ShowRequest_P,
+                                                             CreateRcptReturnShptLines_P);
+
+                        PurchaseHeader_PT."Document Type"::"Credit Memo":
+                            CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT,                          // zugeh. EK-Rechnung
+                                                             TempEDIExportEntry_LTT,                         // zugeh. OUT SLSRPT Nr.
+                                                             '',                                         // zugeh. Buchungszeitraum
+                                                             '',                                         // Filter, ob nur VK/bzw. Kundenrückgaben angezeigt werden sollen
+                                                             TempReturnShipmentLine_LTT,
+                                                             ShowRequest_P,
+                                                             CreateRcptReturnShptLines_P);
+                    end
+
+                else
+                    // Nicht Bestandsgeführter Konsignationswarelieferant
+                    // Erstelle EK-Rechnungszeile:
+                    CreatePurchInvLine(PurchaseHeader_PT, TempPurchRcptLine_LTT, -TempEDIExportEntry_LTT.Quantity, TempEDIExportEntry_LTT."Exp. Direct Unit Cost", NextLineNo_L, TempEDIExportEntry_LTT, false, false);
+
+            until TempEDIExportEntry_LTT.Next() = 0;
+            DialogMgt_LC.CloseDialog();
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CompressOutSlsrptEntries(var PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; var EDIExportEntry2_PT: Record "BET FN EDI Export Entry")
+    var
+        TempEDIExportEntry_LTT: Record "BET FN EDI Export Entry" temporary;
+    begin
+        // Komprimieren der OUT SLSRPT Entries auf Artikelnr., Variante, Lagerort, Gar. EK-Preis
+
+        TempEDIExportEntry_LTT.Reset();
+        TempEDIExportEntry_LTT.DeleteAll();
+
+        if EDIExportEntry_PT.FindSet() then
+            repeat
+
+                EDIExportEntry2_PT.Reset();
+                EDIExportEntry2_PT.SetRange("Entry No.", EDIExportEntry_PT."Entry No.");
+
+                // !Es sollen 1 zu 1 die OUT SLSRPT Posten in die EK-Rechnung gezogen werden...
+                // !Dies ermöglicht einen besseren Abgleich im System
+
+                if not EDIExportEntry2_PT.FindFirst() and
+                   CheckOutSlsrptPurchLineExists(PurchaseHeader_PT, EDIExportEntry_PT)
+                then begin
+                    EDIExportEntry2_PT.Init();
+                    EDIExportEntry2_PT.TransferFields(EDIExportEntry_PT);
+                    EDIExportEntry2_PT.Insert();
+                end;
+
+            until EDIExportEntry_PT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; PostingDateFilter_P: Text; QuantityFilter_P: Text; var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
+    var
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        GetPurRcptOUTSLSRPTEntry_LQ: Query "BET FN Purch Rcpt OUT SLSRPT";
+        QuantityBuffer_L: Integer;
+        NextLineNo_L: Integer;
+        NotEnoughPostedPurchaseLinesErr: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Bitte prüfen Sie, ob bereits alle Kundenreklamationen verarbeitet wurden und alle Wareneingänge für Kreditorennr. %4 verbucht sind.', Comment = '%1 %2 %3 %4';
+        CreatePurchaseLinesQst: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Evtl. sind noch nicht alle Kundenreklamationen verarbeitet. Sollen dennoch EK-Lieferzeilen erzeugt werden?', Comment = '%1 %2 %3';
+    begin
+        // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
+
+        if EDIExportEntry_PT.Quantity > 0 then
+            QuantityBuffer_L := -Abs(EDIExportEntry_PT.Quantity)         // Bei OUT SLSPRT . Quantity > 0 handelt es sich um Kundenrückgaben
+        else
+            QuantityBuffer_L := Abs(EDIExportEntry_PT.Quantity);         // Bei OUT SLSPRT . Quantity < 0 handelt es sich um Abverkäufe
+
+        Clear(GetPurRcptOUTSLSRPTEntry_LQ);
+
+        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(OUTSLSRPTNo_Filter, EDIExportEntry_PT."OUT Document No.");
+        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(PostingDate_Filter, PostingDateFilter_P);
+
+        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(ItemNo_Filter, EDIExportEntry_PT."Item No.");
+        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(VariantCode_Filter, EDIExportEntry_PT."Variant Code");
+
+        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(LocationCode_Filter, EDIExportEntry_PT."Location Code");
+        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(Quantity_Filter, QuantityFilter_P);
+
+        GetPurRcptOUTSLSRPTEntry_LQ.SetRange(OUTSLSRPTExported_Filter, true);
+        GetPurRcptOUTSLSRPTEntry_LQ.SetRange(OUTSLSRPTCreated_Filter, true);
+        GetPurRcptOUTSLSRPTEntry_LQ.SetRange(Type_Filter, 2);
+        GetPurRcptOUTSLSRPTEntry_LQ.SetRange(CompleteinInvoice_Filter, false);
+
+        if EDIExportEntry_PT.Quantity > 0 then
+            GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(QtyRcdNotInvoiced_Filter, '<%1', 0)         // Bei OUT SLSPRT . Quantity > 0 handelt es sich um Kundenrückgaben
+        else
+            GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(QtyRcdNotInvoiced_Filter, '>%1', 0);        // Bei OUT SLSPRT . Quantity < 0 handelt es sich um Abverkäufe
+
+        GetPurRcptOUTSLSRPTEntry_LQ.SetRange(CurrencyCode_Filter, PurchaseHeader_PT."Currency Code");
+        GetPurRcptOUTSLSRPTEntry_LQ.Open();
+
+        while (GetPurRcptOUTSLSRPTEntry_LQ.Read()) do
+
+            if QuantityBuffer_L <> 0 then begin
+                if not PurchRcptLine_PT.Get(GetPurRcptOUTSLSRPTEntry_LQ.DocumentNo, GetPurRcptOUTSLSRPTEntry_LQ.LineNo) then begin
+                    PurchRcptLine_LT.Get(GetPurRcptOUTSLSRPTEntry_LQ.DocumentNo, GetPurRcptOUTSLSRPTEntry_LQ.LineNo);
+                    PurchRcptLine_PT.Init();
+                    PurchRcptLine_PT.TransferFields(PurchRcptLine_LT);
+                    PurchRcptLine_PT.Insert();
+                end;
+
+                if PurchRcptLine_PT."Qty. Rcd. Not Invoiced" - QuantityBuffer_L <= 0 then begin
+
+                    if PurchRcptLine_PT."Qty. Rcd. Not Invoiced" <> 0 then begin
+                        // Erstelle EK-Rechnungszeile:
+                        PurchRcptLine_LT.Get(GetPurRcptOUTSLSRPTEntry_LQ.DocumentNo, GetPurRcptOUTSLSRPTEntry_LQ.LineNo);
+                        CreatePurchInvLine(PurchaseHeader_PT, PurchRcptLine_LT, PurchRcptLine_PT."Qty. Rcd. Not Invoiced",
+                                           EDIExportEntry_PT."Exp. Direct Unit Cost", NextLineNo_L, EDIExportEntry_PT, true, false);
+                        QuantityBuffer_L := QuantityBuffer_L - PurchRcptLine_PT."Qty. Rcd. Not Invoiced";
+                        PurchRcptLine_PT."Qty. Rcd. Not Invoiced" := 0;
+                        PurchRcptLine_PT.Modify();
+                    end;
+
+                end else begin
+                    // Erstelle EK-Rechnungszeile:
+                    PurchRcptLine_LT.Get(GetPurRcptOUTSLSRPTEntry_LQ.DocumentNo, GetPurRcptOUTSLSRPTEntry_LQ.LineNo);
+                    CreatePurchInvLine(PurchaseHeader_PT, PurchRcptLine_LT, QuantityBuffer_L,
+                                       EDIExportEntry_PT."Exp. Direct Unit Cost", NextLineNo_L, EDIExportEntry_PT, true, false);
+                    PurchRcptLine_PT."Qty. Rcd. Not Invoiced" := PurchRcptLine_PT."Qty. Rcd. Not Invoiced" - QuantityBuffer_L;
+                    PurchRcptLine_PT.Modify();
+                    QuantityBuffer_L := 0;
+                end;
+            end;
+
+        if QuantityBuffer_L > 0 then begin
+
+            // Sachkontozeile erstellen für die Restmenge
+            //
+
+            if ShowRequest_P and
+               not CreateRcptReturnShptLines_P
+            then
+                if Confirm(StrSubstNo(CreatePurchaseLinesQst, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size), false) then
+                    CreateRcptReturnShptLines_P := true;
+
+            if not CreateRcptReturnShptLines_P then
+                Error(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No.");
+
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePurchInvLine(PurchaseHeader_PT: Record "Purchase Header"; var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; Quantity_P: Decimal; DirectUnitCost_P: Decimal; var LineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; InsertFromRcptLine_P: Boolean; InsertGLAccount_P: Boolean)
+    var
+        PurchaseLine_LT: Record "Purchase Line";
+        PurchaseLine2_LT: Record "Purchase Line";
+    begin
+        // Erstellt eine EK-Rechnungszeile
+        PurchaseLine2_LT.Reset();
+        PurchaseLine2_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+        PurchaseLine2_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
+        if PurchaseLine2_LT.FindLast() then
+            LineNo_P := PurchaseLine2_LT."Line No."
+        else
+            LineNo_P := 0;
+
+        PurchaseLine_LT.Init();
+        PurchaseLine_LT."Document Type" := PurchaseHeader_PT."Document Type";
+        PurchaseLine_LT."Document No." := PurchaseHeader_PT."No.";
+
+        case true of
+            not InsertGLAccount_P and InsertFromRcptLine_P:                     // Bestandsgeführte Konsigntion mit Lieferzeilen
+                begin
+
+                    PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+                    PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
+                    PurchRcptLine_PT.InsertInvLineFromRcptLine(PurchaseLine_LT);
+
+                    PurchaseLine_LT.Validate(Quantity, Quantity_P);
+                    if DirectUnitCost_P > 0 then
+                        PurchaseLine_LT.Validate("Direct Unit Cost", DirectUnitCost_P);
+
+                end;
+            not InsertGLAccount_P and not InsertFromRcptLine_P:
+                begin
+                    LineNo_P := LineNo_P + 10000;
+                    PurchaseLine_LT."Line No." := LineNo_P;
+                    PurchaseLine_LT.Type := PurchaseLine_LT.Type::Item;
+                    PurchaseLine_LT.Insert();
+
+                    PurchaseLine_LT.Validate("No.", EDIExportEntry_PT."Item No.");
+                    PurchaseLine_LT.Validate("Variant Code", EDIExportEntry_PT."Variant Code");
+                    PurchaseLine_LT.Validate("Location Code", EDIExportEntry_PT."Location Code");
+                    PurchaseLine_LT.Validate(Quantity, Quantity_P);
+
+                    if DirectUnitCost_P > 0 then
+                        PurchaseLine_LT.Validate("Direct Unit Cost", DirectUnitCost_P);
+
+                end;
+            else
+                Error('Fehler');
+        end;
+
+        PurchaseLine_LT."BET FN Source Type" := Database::"BET FN EDI Export Entry";
+        PurchaseLine_LT."BET FN Source Subtype" := 0;
+        PurchaseLine_LT."BET FN Source No" := EDIExportEntry_PT."OUT Document No.";
+        PurchaseLine_LT."BET FN Source Line No" := 0;
+        PurchaseLine_LT."BET FN Source Entry No" := EDIExportEntry_PT."Entry No.";
+
+        PurchaseLine_LT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; PostingDateFilter_P: Text; QuantityFilter_P: Text; var ReturnShipmentLine_PT: Record "Return Shipment Line"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
+    var
+        ReturnShipmentLine_LT: Record "Return Shipment Line";
+        GetRetShptOUTSLSRPTEntry_LQ: Query "BET FN Return Rcpt OUT SLSRPT";
+        QuantityBuffer_L: Integer;
+        NextLineNo_L: Integer;
+        NotEnoughPostedPurchaseLinesErr: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Bitte prüfen Sie, ob bereits alle Kundenreklamationen verarbeitet wurden und alle Wareneingänge für Kreditorennr. %4 verbucht sind.', Comment = '%1 %2 %3 %4';
+        CreatePurchaseLinesQst: Label 'Für Artikel %1, Farbe %2, Größe %3 sind nicht genügend Geb. EK-Lieferzeilen vorhanden. Evtl. sind noch nicht alle Kundenreklamationen verarbeitet. Sollen dennoch EK-Lieferzeilen erzeugt werden?', Comment = '%1 %2 %3';
+    begin
+        // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
+
+        if EDIExportEntry_PT.Quantity > 0 then
+            QuantityBuffer_L := Abs(EDIExportEntry_PT.Quantity);         // Bei OUT SLSPRT . Quantity > 0 handelt es sich um Kundenrückgaben
+
+        Clear(GetRetShptOUTSLSRPTEntry_LQ);
+
+        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(OUTSLSRPTNo_Filter, EDIExportEntry_PT."OUT Document No.");
+        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(PostingDate_Filter, PostingDateFilter_P);
+
+        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(ItemNo_Filter, EDIExportEntry_PT."Item No.");
+        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(VariantCode_Filter, EDIExportEntry_PT."Variant Code");
+
+        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(LocationCode_Filter, EDIExportEntry_PT."Location Code");
+        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(Quantity_Filter, QuantityFilter_P);
+
+        GetRetShptOUTSLSRPTEntry_LQ.SetRange(OUTSLSRPTExported_Filter, true);
+        GetRetShptOUTSLSRPTEntry_LQ.SetRange(OUTSLSRPTCreated_Filter, true);
+        GetRetShptOUTSLSRPTEntry_LQ.SetRange(Type_Filter, 2);
+        GetRetShptOUTSLSRPTEntry_LQ.SetRange(CompleteinCrMemo_Filter, false);
+
+        GetRetShptOUTSLSRPTEntry_LQ.SetRange(CurrencyCode_Filter, PurchaseHeader_PT."Currency Code");
+        GetRetShptOUTSLSRPTEntry_LQ.Open();
+
+        while (GetRetShptOUTSLSRPTEntry_LQ.Read()) do
+
+            if QuantityBuffer_L <> 0 then begin
+
+                if not ReturnShipmentLine_PT.Get(GetRetShptOUTSLSRPTEntry_LQ.DocumentNo, GetRetShptOUTSLSRPTEntry_LQ.LineNo) then begin
+                    ReturnShipmentLine_LT.Get(GetRetShptOUTSLSRPTEntry_LQ.DocumentNo, GetRetShptOUTSLSRPTEntry_LQ.LineNo);
+                    ReturnShipmentLine_PT.Init();
+                    ReturnShipmentLine_PT.TransferFields(ReturnShipmentLine_LT);
+                    ReturnShipmentLine_PT.Insert();
+                end;
+
+                if ReturnShipmentLine_PT.Quantity >= ReturnShipmentLine_PT."BET FN Quantity In Cr Memo" + QuantityBuffer_L then begin
+                    // Erstelle EK-Gutschriftszeile:
+                    ReturnShipmentLine_LT.Get(GetRetShptOUTSLSRPTEntry_LQ.DocumentNo, GetRetShptOUTSLSRPTEntry_LQ.LineNo);
+                    CreatePurchCrMemoLine(PurchaseHeader_PT, ReturnShipmentLine_LT, QuantityBuffer_L,
+                                          EDIExportEntry_PT."Exp. Direct Unit Cost", NextLineNo_L, EDIExportEntry_PT, true, false);
+
+                    ReturnShipmentLine_PT."BET FN Quantity In Cr Memo" := ReturnShipmentLine_PT."BET FN Quantity In Cr Memo" + QuantityBuffer_L;
+                    QuantityBuffer_L := 0;
+                    ReturnShipmentLine_PT.Modify();
+
+                end;
+            end;
+
+        if QuantityBuffer_L > 0 then begin
+
+            // Sachkontozeile erstellen für die Restmenge
+            //
+
+            if ShowRequest_P and
+               not CreateRcptReturnShptLines_P
+            then
+                if Confirm(StrSubstNo(CreatePurchaseLinesQst, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size), false) then
+                    CreateRcptReturnShptLines_P := true;
+
+            if not CreateRcptReturnShptLines_P then
+                Error(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No.");
+
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePurchCrMemoLine(PurchaseHeader_PT: Record "Purchase Header"; var ReturnShipmentLine_PT: Record "Return Shipment Line"; Quantity_P: Decimal; DirectUnitCost_P: Decimal; var LineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; InsertFromRcptLine_P: Boolean; InsertGLAccount_P: Boolean)
+    var
+        PurchaseLine_LT: Record "Purchase Line";
+        PurchaseLine2_LT: Record "Purchase Line";
+    begin
+        // Erstellt eine EK-Rechnungszeile
+        PurchaseLine2_LT.Reset();
+        PurchaseLine2_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+        PurchaseLine2_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
+        if PurchaseLine2_LT.FindLast() then
+            LineNo_P := PurchaseLine2_LT."Line No."
+        else
+            LineNo_P := 0;
+
+        PurchaseLine_LT.Init();
+        PurchaseLine_LT."Document Type" := PurchaseHeader_PT."Document Type";
+        PurchaseLine_LT."Document No." := PurchaseHeader_PT."No.";
+
+        case true of
+            not InsertGLAccount_P and InsertFromRcptLine_P:                     // Bestandsgeführte Konsigntion mit Lieferzeilen
+                begin
+
+                    PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+                    PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
+                    ReturnShipmentLine_PT.InsertInvLineFromRetShptLine(PurchaseLine_LT);
+
+                    PurchaseLine_LT.Validate(Quantity, Quantity_P);
+                    if DirectUnitCost_P > 0 then
+                        PurchaseLine_LT.Validate("Direct Unit Cost", DirectUnitCost_P);
+
+                end;
+            else
+                Error('Fehler');
+        end;
+
+        PurchaseLine_LT."BET FN Source Type" := Database::"BET FN EDI Export Entry";
+        PurchaseLine_LT."BET FN Source Subtype" := 0;
+        PurchaseLine_LT."BET FN Source No" := EDIExportEntry_PT."OUT Document No.";
+        PurchaseLine_LT."BET FN Source Line No" := 0;
+        PurchaseLine_LT."BET FN Source Entry No" := EDIExportEntry_PT."Entry No.";
+
+        PurchaseLine_LT.Modify();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateAndPostShipReceivePurchHeader(var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; EntryNoFilter_P: Text; VendorNoFilter_P: Text; LocationCodeFilter_P: Text; PostingDateFilter_P: Text)
+    var
+        Vendor_LT: Record Vendor;
+        TempRetPurchOrdHeader_LTT: Record "Purchase Header" temporary;
+        TempPurchOrdHeader_LTT: Record "Purchase Header" temporary;
+        EDISetup_LT: Record "BET FN EDI Setup";
+        LineNo_L: Integer;
+    begin
+        // Erstellt EK-Reklamation/EK-Bestellung
+
+        TempRetPurchOrdHeader_LTT.Reset();
+        TempRetPurchOrdHeader_LTT.DeleteAll();
+
+        TempPurchOrdHeader_LTT.Reset();
+        TempPurchOrdHeader_LTT.DeleteAll();
+
+        EDISetup_LT.Get();
+
+        EDIExportEntry_PT.SetCurrentKey("Vendor No.", "Location Code", "Posting Date", "Create Purch. Diff. Order");
+        EDIExportEntry_PT.SetRange("Create Purch. Diff. Order", true);
+        EDIExportEntry_PT.SetFilter("Entry No.", EntryNoFilter_P);
+        EDIExportEntry_PT.SetFilter("Posting Date", PostingDateFilter_P);
+        EDIExportEntry_PT.SetFilter("Location Code", LocationCodeFilter_P);
+        EDIExportEntry_PT.SetFilter("Vendor No.", VendorNoFilter_P);
+        if EDIExportEntry_PT.FindSet(true, false) then
+            // Pro Kreditorennr., Buchungsdatum und Lagerort wird eine EK-Reklamation erstellt und alle Posten werden zur EK-Reklamation hinzugefügt ...
+            // Anschließend wird die EK-Reklamation gebucht ...
+
+            repeat
+
+                // Für Kundenretouren werden je nach Einstellung am Kreditor EK-Reklamationen oder EK-Bestellungen angelegt.
+                // 1. Erstellt den EK-Bestellkopf/EK-Reklamationskopf ...
+                CreatePurchHeader(TempPurchOrdHeader_LTT, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Location Code", EDIExportEntry_PT."Posting Date",
+                                  TempPurchOrdHeader_LTT."Document Type"::Order, Database::"BET FN EDI Export Entry", '', 0, EDIExportEntry_PT.Brand);
+
+                // 2. Prüfen, ob EK-Reklamation zu erstellen ist ...
+                if CheckProcessPOSReturnSale(EDIExportEntry_PT."Vendor No.", true) = Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Ret. Order" then
+                    CreatePurchHeader(TempPurchOrdHeader_LTT, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Location Code", EDIExportEntry_PT."Posting Date",
+                                      TempPurchOrdHeader_LTT."Document Type"::"Return Order", Database::"BET FN EDI Export Entry", '', 0, EDIExportEntry_PT.Brand);
+
+                // 3. Erstellt EK-Belegzeilen
+                CreatePurchLine(TempPurchOrdHeader_LTT, LineNo_L, EDIExportEntry_PT, EDISetup_LT."Def. Return Reason Code");
+
+            until EDIExportEntry_PT.Next() = 0;
+
+        // 4. Buchen der EK-Bestellungen ...
+        PostPurchHeader(TempPurchOrdHeader_LTT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePurchHeader(var PurchaseHeader_PT: Record "Purchase Header"; VendorNo_P: Code[20]; LocationCode_P: Code[10]; PostingDate_P: Date; DocumentType_P: Enum "Purchase Document Type"; SourceType_P: Integer; SourceNo_P: Code[20]; SourceSubType_P: Integer; Brand_P: Code[10])
+    var
+        EDISetup_LT: Record "BET FN EDI Setup";
+        PurchaseHeader_LT: Record "Purchase Header";
+    begin
+        PurchaseHeader_PT.Reset();
+        PurchaseHeader_PT.SetRange("Document Type", DocumentType_P);
+        PurchaseHeader_PT.SetRange("Buy-from Vendor No.", VendorNo_P);
+        PurchaseHeader_PT.SetRange("Location Code", LocationCode_P);
+        PurchaseHeader_PT.SetRange("Posting Date", PostingDate_P);
+
+        if not PurchaseHeader_PT.FindFirst() then begin
+
+            // Erstellt den EK-Reklamationskopf/EK-Bestellkopf
+            EDISetup_LT.Get();
+            EDISetup_LT.TestField("Def. Order Type Purch. Diff");
+
+            PurchaseHeader_LT.Init();
+            PurchaseHeader_LT."Document Type" := DocumentType_P;
+            PurchaseHeader_LT."No." := '';
+            PurchaseHeader_LT.Insert(true);
+
+            PurchaseHeader_LT."BET FN Source Type" := SourceType_P;
+            PurchaseHeader_LT."BET FN Source Subtype" := SourceSubType_P;
+            PurchaseHeader_LT."BET FN Source No" := SourceNo_P;
+
+            PurchaseHeader_LT.Validate("Buy-from Vendor No.", VendorNo_P);
+            PurchaseHeader_LT.Validate("Location Code", LocationCode_P);
+            PurchaseHeader_LT.Validate("Expected Receipt Date", PostingDate_P);
+            PurchaseHeader_LT.Validate("Posting Date", PostingDate_P);
+
+            PurchaseHeader_LT.Validate("BET FN Order Type Variable", EDISetup_LT."Def. Order Type Purch. Diff");
+
+            PurchaseHeader_LT.Modify();
+
+            if not PurchaseHeader_PT.Get(PurchaseHeader_LT."Document Type", PurchaseHeader_LT."No.") then begin
+                PurchaseHeader_PT.Init();
+                PurchaseHeader_PT.TransferFields(PurchaseHeader_LT);
+                PurchaseHeader_PT.Insert();
+            end;
+
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreatePurchLine(var PurchaseHeader_PT: Record "Purchase Header"; var NextLineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ReturnReasonCode_P: Code[10])
+    var
+        Vendor_LT: Record Vendor;
+        PurchaseLine_LT: Record "Purchase Line";
+    begin
+        PurchaseHeader_PT.Reset();
+        PurchaseHeader_PT.SetRange("Document Type", PurchaseHeader_PT."Document Type"::Order);
+        PurchaseHeader_PT.SetRange("Buy-from Vendor No.", EDIExportEntry_PT."Vendor No.");
+        PurchaseHeader_PT.SetRange("Location Code", EDIExportEntry_PT."Location Code");
+        PurchaseHeader_PT.SetRange("Posting Date", EDIExportEntry_PT."Posting Date");
+        PurchaseHeader_PT.FindFirst();
+
+        // Erstellt die EK-Reklamationszeilen/EK-Bestellzeilen
+        PurchaseLine_LT.Reset();
+        PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+        PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
+        if PurchaseLine_LT.FindLast() then
+            NextLineNo_P := PurchaseLine_LT."Line No." + 10000
+        else
+            NextLineNo_P := 10000;
+
+        // 1. Zeile für Bestandszubuchung
+
+        PurchaseLine_LT.Init();
+        PurchaseLine_LT."Document Type" := PurchaseHeader_PT."Document Type";
+        PurchaseLine_LT."Document No." := PurchaseHeader_PT."No.";
+        PurchaseLine_LT."Line No." := NextLineNo_P;
+
+        PurchaseLine_LT.Type := PurchaseLine_LT.Type::Item;
+        PurchaseLine_LT.Validate("No.", EDIExportEntry_PT."Item No.");
+        PurchaseLine_LT.Validate("Variant Code", EDIExportEntry_PT."Variant Code");
+        PurchaseLine_LT.Validate(Quantity, Abs(EDIExportEntry_PT.Quantity));
+
+        if EDIExportEntry_PT."Exp. Direct Unit Cost" > 0 then
+            PurchaseLine_LT.Validate("Direct Unit Cost", EDIExportEntry_PT."Exp. Direct Unit Cost");
+        PurchaseLine_LT.Validate("BET FN Gross Sales Price LCY", Abs(EDIExportEntry_PT."Realized Gross Sales Price"));
+
+        PurchaseLine_LT."BET FN Source Type" := Database::"BET FN EDI Export Entry";
+        PurchaseLine_LT."BET FN Source Subtype" := 0;
+        PurchaseLine_LT."BET FN Source No" := '';
+        PurchaseLine_LT."BET FN Source Line No" := 0;
+        PurchaseLine_LT."BET FN Source Entry No" := EDIExportEntry_PT."Entry No.";
+
+        PurchaseLine_LT."Return Reason Code" := ReturnReasonCode_P;
+
+        PurchaseLine_LT.Insert();
+
+        NextLineNo_P := NextLineNo_P + 10000;
+
+        // 2. Zeile für Bestandsrückbuchung
+        if CheckProcessPOSReturnSale(EDIExportEntry_PT."Vendor No.", true) = Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Ret. Order" then begin
+            // Für Kundenretouren werden je nach Einstellung am Kreditor EK-Reklamationen oder EK-Bestellungen angelegt.
+            // Für Inventurdifferenzen werden immer EK-Bestellungen angelegt.
+
+            PurchaseHeader_PT.Reset();
+            PurchaseHeader_PT.SetRange("Document Type", PurchaseHeader_PT."Document Type"::"Return Order");
+            PurchaseHeader_PT.SetRange("Buy-from Vendor No.", EDIExportEntry_PT."Vendor No.");
+            PurchaseHeader_PT.SetRange("Location Code", EDIExportEntry_PT."Location Code");
+            PurchaseHeader_PT.SetRange("Posting Date", EDIExportEntry_PT."Posting Date");
+            PurchaseHeader_PT.FindFirst();
+
+            // Erstellt die EK-Reklamationszeilen/EK-Bestellzeilen
+            PurchaseLine_LT.Reset();
+            PurchaseLine_LT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
+            PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
+            if PurchaseLine_LT.FindLast() then
+                NextLineNo_P := NextLineNo_P + 10000
+            else
+                NextLineNo_P := 10000;
+        end;
+
+        PurchaseLine_LT.Init();
+        PurchaseLine_LT."Document Type" := PurchaseHeader_PT."Document Type";
+        PurchaseLine_LT."Document No." := PurchaseHeader_PT."No.";
+        PurchaseLine_LT."Line No." := NextLineNo_P;
+
+        PurchaseLine_LT.Type := PurchaseLine_LT.Type::Item;
+        PurchaseLine_LT.Validate("No.", EDIExportEntry_PT."Item No.");
+        PurchaseLine_LT.Validate("Variant Code", EDIExportEntry_PT."Variant Code");
+
+        case PurchaseHeader_PT."Document Type" of
+            PurchaseHeader_PT."Document Type"::Order:
+                PurchaseLine_LT.Validate(Quantity, -Abs(EDIExportEntry_PT.Quantity));
+            PurchaseHeader_PT."Document Type"::"Return Order":
+                PurchaseLine_LT.Validate(Quantity, Abs(EDIExportEntry_PT.Quantity));
+        end;
+
+
+        if EDIExportEntry_PT."Exp. Direct Unit Cost" > 0 then
+            PurchaseLine_LT.Validate("Direct Unit Cost", EDIExportEntry_PT."Exp. Direct Unit Cost");
+        PurchaseLine_LT.Validate("BET FN Gross Sales Price LCY", Abs(EDIExportEntry_PT."Realized Gross Sales Price"));
+
+        PurchaseLine_LT."BET FN Source Type" := Database::"BET FN EDI Export Entry";
+        PurchaseLine_LT."BET FN Source Subtype" := 0;
+        PurchaseLine_LT."BET FN Source No" := '';
+        PurchaseLine_LT."BET FN Source Line No" := 0;
+        PurchaseLine_LT."BET FN Source Entry No" := EDIExportEntry_PT."Entry No.";
+
+        PurchaseLine_LT."Return Reason Code" := ReturnReasonCode_P;
+
+        PurchaseLine_LT.Insert();
+    end;
+
+    [Scope('OnPrem')]
+    procedure PostPurchHeader(var PurchaseHeader_PT: Record "Purchase Header")
+    var
+        PurchaseHeader_LT: Record "Purchase Header";
+        PurchPost_LC: Codeunit "Purch.-Post";
+        ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
+    begin
+        // Buchen der EK-Köpfe auf zu liefern ( Ship := True (EK-Bestellung) oder Receive := True (EK-Reklamation) )
+        PurchaseHeader_PT.Reset();
+        if PurchaseHeader_PT.FindSet() then
+            repeat
+                PurchaseHeader_LT.Get(PurchaseHeader_PT."Document Type", PurchaseHeader_PT."No.");
+                PurchaseHeader_LT.SetRecFilter();
+
+                // Freigeben der EK-Köpfe !!
+                Clear(ReleasePurchaseDocument_LC);
+                PurchaseHeader_LT."BET FN Send As EDI" := false;
+                PurchaseHeader_LT.Modify();
+                ReleasePurchaseDocument_LC.PerformManualRelease(PurchaseHeader_LT);
+
+                case PurchaseHeader_PT."Document Type" of
+                    PurchaseHeader_PT."Document Type"::Order:
+                        PurchaseHeader_LT.Receive := true;
+                    PurchaseHeader_PT."Document Type"::"Return Order":
+                        PurchaseHeader_LT.Ship := true;
+                end;
+
+                Clear(PurchPost_LC);
+                PurchPost_LC.Run(PurchaseHeader_LT);
+
+            until PurchaseHeader_PT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetProcessedOnEDIExportEntry(PurchRcptLine_PT: Record "Purch. Rcpt. Line")
+    var
+        EDIExportEntry_LT: Record "BET FN EDI Export Entry";
+    begin
+        // beterna SKe 08.04.2019
+        // EDI Export Posten als verarbeitet markieren bei Buchung der EK-Lieferung
+        if (PurchRcptLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry") then begin
+            EDIExportEntry_LT.LockTable();
+            if EDIExportEntry_LT.Get(PurchRcptLine_PT."BET FN Source Entry No") then
+                if EDIExportEntry_LT."Create Purch. Diff. Order" then begin
+                    EDIExportEntry_LT."Create Purch. Diff. Order" := false;
+                    EDIExportEntry_LT."Purch. Diff. Order Created" := true;
+                    EDIExportEntry_LT.Modify();
+                end;
+        end;
+    end;
+}
+

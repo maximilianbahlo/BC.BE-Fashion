@@ -1,0 +1,620 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipment"
+{
+    layout
+    {
+        addafter(Status)
+        {
+            field("Destination No."; "BET FN Destination No")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Destination No.';
+            }
+            field("Customer Name"; "BET FN Customer Name")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Customer Name.';
+            }
+        }
+
+        addafter("Sorting Method")
+        {
+            field("Per Order one Whs.Shipment"; "BET FN Per Order One Whse Shpt")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies that a warehouse shipment contains only lines from a single sales order and not from multiple sales orders.';
+                Editable = false;
+            }
+            field("Charge forward"; "BET FN Charge Forward")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies if the Charge is forwarded.';
+                Editable = false;
+            }
+            field("Customer Block Reason Code"; "BET FN Customer Block Rsn Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Customer Block Reason Code.';
+                Editable = false;
+                Importance = Additional;
+            }
+            field("Customer Block Reason Descript"; "BET FN Customer Block Rsn Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Customer Block Reason Description.';
+            }
+        }
+
+        addafter(WhseShptLines)
+        {
+            group(Shipmentaddress)
+            {
+                Caption = 'Shipmentaddress';
+                field("Ship-to Name"; "BET FN Ship To Name")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Name.';
+                    Editable = false;
+                }
+                field("Ship-to Name 2"; "BET FN Ship To Name 2")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Name 2.';
+                    Editable = false;
+                }
+                field("Ship-to Address"; "BET FN Ship To Address")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Address.';
+                    Editable = false;
+                }
+                field("Ship-to Address 2"; "BET FN Ship To Address 2")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Address 2.';
+                    Editable = false;
+                }
+                field("Ship-to Contact"; "BET FN Ship To Contact")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Contact.';
+                    Editable = false;
+                }
+                field("Ship-to Post Code"; "BET FN Ship To Posting Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Post Code.';
+                    Editable = false;
+                }
+                field("Ship-to City"; "BET FN Ship To City")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to City.';
+                    Editable = false;
+                }
+                field("Ship-to County"; "BET FN Ship To County")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to County.';
+                    Editable = false;
+                }
+                field("Ship-to Country/Region Code"; "BET FN Ship To Cntry Rgn Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Ship-to Country/Region Code.';
+                    Editable = false;
+                }
+            }
+        }
+
+        addfirst(Shipping)
+        {
+            field("Ship. Consolidation No."; "BET FN Shipment Consoldt No")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Shipping Consolidation No.';
+                Editable = false;
+            }
+        }
+
+        modify("Shipping Agent Code")
+        {
+            ShowMandatory = true;
+        }
+
+        addafter("Shipment Method Code")
+        {
+            field("Payment Terms Code"; "BET FN Payment Terms Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Payment Terms Code.';
+            }
+            field("Payment Method Code"; "BET FN Payment Method Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Payment Method Code.';
+            }
+            field("Currency Code"; "BET FN Currency Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Currency Code.';
+                Editable = false;
+            }
+            field("Collective Delivery"; "BET FN Collective Delivery")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies if Collective Delivery is used.';
+                Editable = false;
+            }
+            group("1 Step Multipicking")
+            {
+                Caption = '1 Step Multipicking';
+                field("1 Step Multip. Doc. No."; "BET FN 1MP Document No")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the "1 Step Multip. Doc. No.".';
+                }
+            }
+            group("2 Step Multipicking")
+            {
+                Caption = '2 Step Multipicking';
+                field("2 Step Multip. Whse. Act. Doc."; "BET FN 2MP Whse Activ Doc")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the "2 Step Multip. Whse. Act. Doc.".';
+                    Editable = false;
+                }
+                field("2 Step Multip. P. W. Act. Doc."; "BET FN 2MP Pstd Whse Activ Doc")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the "2 Step Multip. P. W. Act. Doc.".';
+                    Editable = false;
+                }
+                field("2 Step Multip. Pick From Bin"; "BET FN 2MP Pick From Bin")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the "2 Step Multip. Pick From Bin".';
+                    Editable = false;
+                }
+            }
+        }
+
+        addafter(Shipping)
+        {
+            group(Prepayment)
+            {
+                Caption = 'Prepayment';
+                field("Prepayment Necessary"; "BET FN Prepayment Necessary")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if a prepayment is necessary.';
+                    Editable = false;
+                }
+                field("Prepayment Invoice Posted"; "BET FN Prepayment Invoice Pstd")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the prepayment invoice was posted.';
+                    Editable = false;
+                }
+                field("Prepayment Invoice No."; "BET FN Prepayment Invoice No")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prepayment Invoice No.';
+                }
+                field("Prepayment Cr. Memo Posted"; "BET FN Prepayment Cr Memo Pstd")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the the prepayment Credit Memo was posted.';
+                    Editable = false;
+                }
+                field("Prepayment Cr. Memo No."; "BET FN Prepayment Cr Memo No")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Prepayment Cr. Memo No.';
+                }
+                field("Advance Prepayments"; "BET FN Advance Prepayments")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies whether the prepayment has been made.';
+                }
+                field("Advance Prepayments from"; "BET FN Advance Prepayments Frm")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies who made the prepayment.';
+                    Editable = false;
+                }
+                field("Advance Prepayments at"; "BET FN Advance Prepayments At")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies when the prepayment has been made.';
+                    Editable = false;
+                }
+            }
+            group(Information)
+            {
+                Caption = 'Information';
+                field("Total Quantity"; "BET FN Total Quantity")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Total Quantity.';
+                }
+                field("Total Qty. To Ship"; "BET FN Total Quantity To Ship")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the total quantity that will be shipped.';
+                }
+                field("Total Qty. Shipped"; "BET FN Total Quantity Shipped")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the total quantity that is shipped.';
+                }
+                field("Pickinglist Printed"; "BET FN Picking List Printed")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the Pickinglist was printed.';
+                    Editable = false;
+                }
+                field("First Printdate Pickinglist"; "BET FN First Print D Pickg Lt")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the first printing date of the Pickinglist.';
+                    Editable = false;
+                }
+                field("No. Printed"; "BET FN No Printed")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the number of prints.';
+                    Editable = false;
+                }
+            }
+            group("Credit Limit")
+            {
+                Caption = 'Credit Limit';
+                field("Credit Limit Exceeding %"; "BET FN Credit Limit Excdg Pctg")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Credit Limit Exceeding %.';
+                }
+                field("Due Balance"; "BET FN Due Balance")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies "Due Balance".';
+                }
+                field(Blocked; "BET FN Blocked")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the warehouse shipment is blocked.';
+                }
+            }
+            #region [pmde]
+            group(MDE)
+            {
+                Caption = 'MDE';
+                field("Picking Type"; "Picking Type")
+                {
+                }
+                field("Shipping No. Series"; "Shipping No. Series")
+                {
+                    Importance = Additional;
+                }
+                field("Shipping No."; "Shipping No.")
+                {
+                    Editable = false;
+                }
+                field("Zone for Picking"; "BET FN Zone For Picking")
+                {
+                }
+            }
+            #endregion [pmde]
+        }
+
+        addfirst(factboxes)
+        {
+            part(Control5079227; "BET FN Item Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = WhseShptLines;
+                SubPageLink = "No." = FIELD("Item No.");
+                Visible = true;
+            }
+            part(Control5079228; "Item Replenishment FactBox")
+            {
+                ApplicationArea = All;
+                Provider = WhseShptLines;
+                SubPageLink = "No." = FIELD("Item No.");
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        modify(List)
+        {
+            ShortcutKey = 'Shift+Ctrl+L';
+        }
+
+        addafter(List)
+        {
+            action("BET FN Statistics")
+            {
+                ApplicationArea = All;
+                Caption = 'Statistics';
+                Tooltip = 'Statistics';
+                Image = Statistics;
+                Promoted = true;
+                PromotedCategory = Process;
+                ShortCutKey = 'F7';
+
+                trigger OnAction()
+                var
+                    WhseDocStatistics_LP: Page "BET FN Warehouse Doc Stats";
+                begin
+                    WhseDocStatistics_LP.CallCalculateValues("No.", Database::"Warehouse Shipment Header");
+                    WhseDocStatistics_LP.RunModal();
+                end;
+            }
+        }
+
+        addafter("Posted &Whse. Shipments")
+        {
+            action("BET FN Packages")
+            {
+                ApplicationArea = All;
+                Caption = 'Packages';
+                Tooltip = 'Packages';
+                Image = ShowList;
+                RunObject = Page "BET FN Package List";
+                RunPageLink = "Shipment No." = FIELD("No.");
+                RunPageView = SORTING("Shipment No.");
+            }
+            action("BET FN Label Print Jobs")
+            {
+                ApplicationArea = All;
+                Caption = 'Label Print Jobs';
+                Description = 'FN,LPJ';
+                Image = PrintChecklistReport;
+                RunObject = Page "BET FN Label Print Jobs";
+                RunPageLink = "Source Type" = CONST(7320),
+                                  "Source No." = FIELD("No.");
+                ToolTip = 'Shows all label print jobs that were created from this warehouse shipment.';
+            }
+            action("BET FN Warehouse Additional Costs")
+            {
+                ApplicationArea = All;
+                Caption = 'Whse. Additional Costs';
+                Tooltip = 'Whse. Additional Costs';
+                Image = ViewPage;
+                RunObject = Page "BET FN Warehouse Add Cst";
+                RunPageLink = "Warehouse Shipment No." = FIELD("No.");
+            }
+        }
+
+        addafter("&Shipment")
+        {
+            group(Customer)
+            {
+                Caption = 'Customer';
+                action("BET FN Comment")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Comment';
+                    Image = ViewComments;
+                    RunObject = Page "Comment Sheet";
+                    RunPageLink = "Table Name" = CONST(Customer),
+                                  "No." = FIELD("BET FN Destination No");
+                    ToolTip = 'Comment';
+                }
+            }
+        }
+
+        addafter(Action17)
+        {
+            action("BET FN Propose Quantities For Manual Package")
+            {
+                ApplicationArea = All;
+                Caption = 'Propose quantities for manual package';
+                Tooltip = 'Propose quantities for manual package';
+                Ellipsis = true;
+                Image = NewItem;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    ScanMgt_LC: Codeunit "BET FN General Scan Mgt";
+                begin
+                    Clear(ScanMgt_LC);
+                    ScanMgt_LC.PropposalQtyManualPackage(Rec, true);
+                end;
+            }
+            action("BET FN Create Manual Package")
+            {
+                ApplicationArea = All;
+                Caption = 'Create manual Package';
+                Tooltip = 'Create manual Package';
+                Ellipsis = true;
+                Image = NewItem;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    ScanMgt_LC: Codeunit "BET FN General Scan Mgt";
+                begin
+                    Clear(ScanMgt_LC);
+                    ScanMgt_LC.CreateManualPackage(Rec, true, true);
+                end;
+            }
+        }
+
+        addafter("Create Pick")
+        {
+            action("BET FN Create Label Print Jobs")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Label Print Jobs';
+                Description = 'FN,LPJ';
+                Image = PrintForm;
+                ToolTip = 'One label print job per label type of the used items in the warehouse shipment will be created.';
+
+                trigger OnAction()
+                var
+                    LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
+                begin
+                    // beterna THK 20.04.20
+                    LabelPrintJobMgt_LC.CreateLabelPrintJobFromWarehouseShipment(Rec, false, false, false, true);
+                end;
+            }
+            action("BET FN Calculate Credit Limit")
+            {
+                ApplicationArea = All;
+                Caption = '%Calculate Credit Limit';
+                Tooltip = '%Calculate Credit Limit';
+                Image = CalculateCost;
+
+                trigger OnAction()
+                var
+                    WhseShipmentReleFunctions_LC: Codeunit "BET FN Whse Shpt Rlse Funcs";
+                begin
+                    WhseShipmentReleFunctions_LC.CheckCreditLimit_FN(Rec);
+                end;
+            }
+            action("BET FN Create Posting Prepayment Invoice")
+            {
+                ApplicationArea = All;
+                Caption = 'Create/Post Prepayment Invoice';
+                Tooltip = 'Create/Post Prepayment Invoice';
+                Image = PrepaymentPost;
+                Promoted = true;
+
+                trigger OnAction()
+                var
+                    PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
+                begin
+                    Clear(PrepaymentFNMgt_LC);
+                    PrepaymentFNMgt_LC.CalculateandPostPrepaymentsSO(Rec, true);
+                    CurrPage.Update(false);
+                end;
+            }
+            action("BET FN Create Posting Prepayment ")
+            {
+                ApplicationArea = All;
+                Caption = 'Create/Post Prepayment Cr.Memo';
+                Tooltip = 'Create/Post Prepayment Cr.Memo';
+                Image = PrepaymentPost;
+                Promoted = true;
+
+                trigger OnAction()
+                var
+                    PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
+                begin
+                    Clear(PrepaymentFNMgt_LC);
+                    PrepaymentFNMgt_LC.CalculatePostPrepaymentsCRMemo(Rec, true);
+                    CurrPage.Update(false);
+                end;
+            }
+            action("BET FN Create Shipping Label")
+            {
+                ApplicationArea = All;
+                Caption = 'Create Shipping Label';
+                Tooltip = 'Create Shipping Label';
+                Image = BarCode;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
+                begin
+                    SalMgt_LC.CreateShipment_WhseShipment(Rec, '', true);
+                end;
+            }
+            action("BET FN SetCustomerBlockReason")
+            {
+                ApplicationArea = All;
+                Caption = 'Set/modify customer block reason';
+                Tooltip = 'Set/modify customer block reason';
+                Image = VoidCheck;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
+                begin
+                    CustomerBlockReasonMgt_LC.CallChangeCustomerBlockOnWhseShpt(Rec);
+                end;
+            }
+        }
+
+        addafter("&Print")
+        {
+            action("BET FN Picking Document")
+            {
+                ApplicationArea = All;
+                Caption = 'Picking Document';
+                Tooltip = 'Picking Document';
+                Image = PrintForm;
+                Promoted = true;
+                PromotedCategory = Category7;
+
+                trigger OnAction()
+                var
+                    WhsShipHeader_LT: Record "Warehouse Shipment Header";
+                    PickingDocument_LR: Report "BET FN Picking Document FN";
+                begin
+                    Clear(WhsShipHeader_LT);
+                    Clear(PickingDocument_LR);
+                    WhsShipHeader_LT.SetRange("No.", "No.");
+                    PickingDocument_LR.SetTableView(WhsShipHeader_LT);
+                    PickingDocument_LR.RunModal();
+                end;
+            }
+            action("BET FN Delivery Information")
+            {
+                ApplicationArea = All;
+                Caption = 'Delivery Information';
+                Tooltip = 'Delivery Information';
+                Image = PrintForm;
+                Promoted = true;
+                PromotedCategory = Category7;
+
+                trigger OnAction()
+                var
+                    WhsShipHeader_LT: Record "Warehouse Shipment Header";
+                    DeliveryInformation_LR: Report "BET FN Whse Shpt Dlvy Info FN";
+                begin
+                    WhsShipHeader_LT.Reset();
+                    WhsShipHeader_LT.SetRange("No.", "No.");
+                    DeliveryInformation_LR.SetTableView(WhsShipHeader_LT);
+                    DeliveryInformation_LR.RunModal();
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    var
+        WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
+        TotalOrderAmtLCY_L: Decimal;
+        TotalOrderAmtWorkdateLCY_L: Decimal;
+        OtherAllocatedAmtLCY_L: Decimal;
+        NotAllocOrdersDueLCY_L: Decimal;
+    begin
+        DeliveryStatus_G := WhseShpmtHeaderFunctions_LC.CalcDeliveryStatus_FN(Rec, TotalOrderAmtLCY_L, TotalOrderAmtWorkdateLCY_L, OtherAllocatedAmtLCY_L,
+                            NotAllocOrdersDueLCY_L) * 100;
+        StatusAttention_G := Status = Status::Open;
+    end;
+
+    var
+        DeliveryStatus_G: Decimal;
+        [InDataSet]
+        StatusAttention_G: Boolean;
+}

@@ -1,0 +1,565 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subform"
+{
+    layout
+    {
+        modify(Control1)
+        {
+            FreezeColumn = Description;
+        }
+
+        modify("No.")
+        {
+            trigger OnAssistEdit()
+            // var
+            //     ItemSearch_LP: Page "Item Search";
+            begin
+                // BEDAV USC 24.07.14..
+                // if Type <> Type::Item then
+                //     exit;
+
+                // ItemSearch_LP.LookupMode(true);
+                // if ItemSearch_LP.RunModal() = Action::LookupOK then
+                //     Validate("No.", ItemSearch_LP.GetSelectedItemNo());
+                // CurrPage.Update(true);
+
+                // ShowShortcutDimCode(ShortcutDimCode);
+                // NoOnAfterValidate();
+                // ..BEDAV USC 24.07.14
+            end;
+        }
+
+        addafter("No.")
+        {
+            field("No. 2"; "BET FN No 2")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the No. 2.';
+                Visible = false;
+            }
+        }
+
+        moveafter("No."; Description)
+
+        modify("Cross-Reference No.")
+        {
+            trigger OnBeforeValidate()
+            begin
+                CrossReferenceNoOnAfterValidat();
+            end;
+        }
+
+        addafter("Variant Code")
+        {
+            field(Colour; "BET FN Colour")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour.';
+            }
+            field("Colour Description"; "BET FN Colour Description")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour Description.';
+            }
+            field("Size Run"; "BET FN Size Run")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size Run.';
+            }
+            field(Size; "BET FN Size")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size.';
+            }
+            field("EAN-Code"; "BET FN EAN Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the EAN-Code.';
+            }
+        }
+
+        addafter(Description)
+        {
+            field("Lot Code"; "BET FN Lot Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Lot Code.';
+                Visible = false;
+
+                trigger OnValidate()
+                begin
+                    CurrPage.Update(true);
+                end;
+            }
+            field("Lot Quantity"; "BET FN Lot Quantity")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Lot Quantity.';
+                Visible = false;
+
+                trigger OnValidate()
+                var
+                    SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                begin
+                    SalesLineFunctions_LC.UpdateLotQuantity_FN(Rec);
+                    CurrPage.Update(true);
+                end;
+            }
+            field("Lot Quantity (Base)"; "BET FN Lot Quantity Base")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Lot Quantity (Base).';
+                Visible = false;
+            }
+        }
+
+        addafter("Unit Price")
+        {
+            field("Suggested Retail Price"; "BET FN Suggested Retail Price")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Suggested Retail Price.';
+            }
+        }
+
+        modify("Qty. to Assign")
+        {
+            BlankZero = true;
+        }
+
+        addafter("Qty. Assigned")
+        {
+            field(Canceled; "BET FN Canceled")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies if the record is canceled.';
+            }
+            field("Cancel Date"; "BET FN Cancel Date")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Cancel Date.';
+            }
+            field("Canceled Quantity"; "BET FN Canceled Quantity")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the canceled quantity.';
+                BlankZero = true;
+            }
+        }
+
+        addlast(Control1)
+        {
+            field("Agent No."; "BET FN Agent No")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Agent No.';
+            }
+            field("Commission Code"; "BET FN Commission Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Commission Code.';
+            }
+            field("No. of Commission Lines"; "BET FN No Of Commission Lines")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the number of Commission Lines.';
+            }
+        }
+    }
+
+    actions
+    {
+        addafter("Insert Ext. Texts")
+        {
+            action("BET FN InsertAdvancedTexts")
+            {
+                ApplicationArea = All;
+                Caption = 'Insert Advanced Texts';
+                Tooltip = 'Insert Advanced Texts';
+                Image = Text;
+
+                trigger OnAction()
+                var
+                    AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
+                    RecRef_LRR: RecordRef;
+                begin
+                    // Fashion TB
+                    CurrPage.SaveRecord();
+                    RecRef_LRR.GetTable(Rec);
+                    AdvancedTextMgt_LC.InsertAdvancedTexts(RecRef_LRR, false, FieldNo("No."), true);
+                end;
+            }
+            action("BET FN EditAdvancedTexts")
+            {
+                ApplicationArea = All;
+                Caption = 'Edit Advanced Texts';
+                Tooltip = 'Edit Advanced Texts';
+                Image = TransferToLines;
+
+                trigger OnAction()
+                var
+                    AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
+                    RecRef_LRR: RecordRef;
+                begin
+                    // Fashion TB
+                    RecRef_LRR.GetTable(Rec);
+                    AdvancedTextMgt_LC.EditAdvancedText(RecRef_LRR, false);
+                end;
+            }
+        }
+
+        addafter("F&unctions")
+        {
+            action("BET FN Distribution Shipment Dates")
+            {
+                ApplicationArea = All;
+                Caption = 'Distribution Shipment Dates';
+                Tooltip = 'Distribution Shipment Dates';
+                Image = Track;
+
+                trigger OnAction()
+                begin
+                    CallDistribShipDate();
+                end;
+            }
+            action("BET FN Matrix In")
+            {
+                ApplicationArea = All;
+                Caption = 'Matrix Input';
+                Tooltip = 'Matrix Input';
+                Image = CalculateLines;
+                ShortCutKey = 'Alt+F7';
+
+                trigger OnAction()
+                begin
+                    CallSalesLineMatrix(false, true);
+                end;
+            }
+            action("BET FN Matrix Delivery")
+            {
+                ApplicationArea = All;
+                Caption = 'Matrix Delivery';
+                Tooltip = 'Matrix Delivery';
+                Image = ShowMatrix;
+                ShortCutKey = 'Alt+F8';
+
+                trigger OnAction()
+                begin
+                    MatrixOpenStockReceipt();
+                end;
+            }
+            action("BET FN Activate Cancel")
+            {
+                ApplicationArea = All;
+                Caption = 'Activate cancel';
+                Tooltip = 'Activate cancel';
+                Image = CancelLine;
+
+                trigger OnAction()
+                begin
+                    CancelSelectedLines(true);
+                end;
+            }
+            action("BET FN Deactivate Cancel")
+            {
+                ApplicationArea = All;
+                Caption = 'Deactivate cancel';
+                Tooltip = 'Deactivate cancel';
+                Image = Stop;
+
+                trigger OnAction()
+                begin
+                    CancelSelectedLines(false);
+                end;
+            }
+            action("Provision % ändern")
+            {
+                ApplicationArea = All;
+                Caption = 'Change Commission %';
+                Tooltip = 'Change Commission %';
+                Image = Percentage;
+
+                trigger OnAction()
+                begin
+                    ChangeCommission(); //BEDAV SF 04.05.15...
+                end;
+            }
+            action("BET FN Change Warehouse Shipment Dates")
+            {
+                ApplicationArea = All;
+                Caption = 'Change Warehouse Shipment Dates';
+                Tooltip = 'Change Warehouse Shipment Dates';
+                Image = ChangeDates;
+
+                trigger OnAction()
+                begin
+                    ChangeWhseShipmentDate(); //BEDAV SF 04.05.15
+                end;
+            }
+        }
+
+        addafter(SelectItemSubstitution)
+        {
+            action("BET FN DocCommissionLines")
+            {
+                ApplicationArea = All;
+                Caption = 'Commission Lines';
+                Tooltip = 'Commission Lines';
+                Image = WageLines;
+                RunObject = Page "BET FN Document Commission Lns";
+                RunPageLink = Type = CONST(Sale),
+                                    "Document Type" = FIELD("Document Type"),
+                                    "Document No." = FIELD("Document No."),
+                                    "Document Line No." = FIELD("Line No.");
+                RunPageMode = View;
+            }
+            action("BET FN Select Item Substitution")
+            {
+                ApplicationArea = All;
+                Caption = 'Select Item Substitution';
+                Tooltip = 'Select Item Substitution';
+                Image = SelectItemSubstitution;
+
+                trigger OnAction()
+                begin
+                    ShowItemSub();
+                end;
+            }
+        }
+    }
+
+    local procedure CrossReferenceNoOnAfterValidat()
+    var
+        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+    begin
+        //beterna MTH 15.11.17...
+        if "BET FN Agent No" <> '' then begin
+            CurrPage.SaveRecord();
+            Clear(CommissionMgt_LC);
+            CommissionMgt_LC.CreateSalesCommissionLines(Rec);
+        end;
+        //...beterna MTH 15.11.17
+    end;
+
+    [Scope('OnPrem')]
+    procedure ChangeCommission()
+    var
+        SalesLine_LT: Record "Sales Line";
+        CommissionValue_L: Decimal;
+        EnterNewCommissionValueTxt: Label 'Please, give an new Commission Value (No of. Lines %1):', Comment = '%1';
+    // Text002_L: Label 'The new commission rate %1% has been applied to the marked sale lines.\\Modified: %2\Skipped: %3';
+    begin
+        //BEDAV SF 04.05.15...
+        CurrPage.SetSelectionFilter(SalesLine_LT);
+
+        //IF ManualCommissionChange_LP.RunModal() <> Action::OK THEN
+        //  exit;
+
+        if (not Evaluate(CommissionValue_L, InputDialog(StrSubstNo(EnterNewCommissionValueTxt, SalesLine_LT.Count())))) and
+           (CommissionValue_L <= 0)
+        then
+            exit;
+
+        // if SalesLine_LT.FindSet() then begin
+        //     repeat
+        //         if SalesLineFunctions_LC.ProvManualChange_FN(SalesLine_LT, CommissionValue_L) then
+        //             Changed_L += 1
+        //         else
+        //             Skipped_L += 1;
+        //     until SalesLine_LT.Next() = 0;
+        // end;
+        // Message(Text002_L, CommissionValue_L, Changed_L, Skipped_L);
+        //...BEDAV SF 04.05.15
+    end;
+
+    [Scope('OnPrem')]
+    procedure ChangeWhseShipmentDate()
+    var
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+        EnterNewWHSShipmentDataTxt: Label 'Please, give an new Warehouse Shipment Daten (No of. Lines %1):', Comment = '%1';
+        OrderTypeRequiresInventoryCheckErr: Label 'The Input was prevented because the order type %1 requires an inventory check.\\Input in an order type without inventory check are allowed.', Comment = '%1';
+        WHSShipmentDateChangedMsg: Label 'Whse. Shipment Date was changed.';
+        WhsShipmentDate_L: Date;
+    begin
+        //BEDAV SF 04.05.15...
+        CurrPage.SetSelectionFilter(SalesLine_LT);
+        if SalesLine_LT.FindSet() then begin
+            SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
+            if SalesHeaderFunctions_LC.IsReorder_FN(SalesHeader_LT) then
+                Error(OrderTypeRequiresInventoryCheckErr, "BET FN Order Type Variable");
+
+            if (Evaluate(WhsShipmentDate_L, InputDialog(StrSubstNo(EnterNewWHSShipmentDataTxt, SalesLine_LT.Count())))) and
+               (WhsShipmentDate_L <> 0D)
+            then
+                SalesLineFunctions_LC.ChangeWhseShipmentDateOnSalesLines_FN(SalesLine_LT, WhsShipmentDate_L);
+            Message(WHSShipmentDateChangedMsg);
+        end;
+        //...BEDAV SF 04.05.15
+    end;
+
+    local procedure InputDialog(LabelCaption: Text) RetVal: Text
+    var
+        InputDia: Dialog;
+        // InputDefaultText: Text[250];
+        InputConstTxt: Label '#1########', Comment = '%1';
+    begin
+        RetVal := '';
+        InputDia.Open(LabelCaption + InputConstTxt, RetVal);
+        // Dialog.Input() obsolete since NAV2013 R2
+        // if InputDia.Input(1) = 0 then //ESC bzw. Abbrechen
+        //     RetVal := '';
+        InputDia.Close();
+        exit;
+    end;
+
+    [Scope('OnPrem')]
+    procedure MatrixOpenPrefacing()
+    var
+        MatrixLine_LT: Record "BET FN Sales Line Matrix";
+        SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
+    begin
+        TestField(Type, Type::Item);
+
+        TestField("No.");
+        MatrixLine_LT.CreateLines(Rec, true);
+        Commit();
+        MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Sale);
+        MatrixLine_LT.SetRange("Document Type", MatrixLine_LT."Document Type"::Order);
+        MatrixLine_LT.SetRange("Document No.", "Document No.");
+        MatrixLine_LT.SetFilter("Line Type", '<>%1&<>%2', MatrixLine_LT."Line Type"::"Unit Cost",
+                                                             MatrixLine_LT."Line Type"::"Gross S. Price");
+
+        SalesLineMatrix_LP.DefPrefacing(Rec, true);
+        SalesLineMatrix_LP.RunModal();
+        Clear(SalesLineMatrix_LP);
+    end;
+
+    [Scope('OnPrem')]
+    procedure MatrixOpenStockReceipt()
+    var
+        MatrixLine_LT: Record "BET FN Sales Line Matrix";
+        SalesLineMatrix_LP: Page "BET FN Sales Line Matrix";
+    begin
+        TestField(Type, Type::Item);
+
+        TestField("No.");
+        MatrixLine_LT.CreateLines(Rec, false);
+        Commit();
+        MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Sale);
+        MatrixLine_LT.SetRange("Document Type", MatrixLine_LT."Document Type"::Order);
+        MatrixLine_LT.SetRange("Document No.", "Document No.");
+        MatrixLine_LT.SetFilter("Line Type", '<>%1&<>%2', MatrixLine_LT."Line Type"::"Unit Cost", MatrixLine_LT."Line Type"::"Gross S. Price");
+
+        SalesLineMatrix_LP.DefPrefacing(Rec, false);
+        SalesLineMatrix_LP.RunModal();
+        Clear(SalesLineMatrix_LP);
+    end;
+
+    [Scope('OnPrem')]
+    procedure CancelSelectedLines(IsCancel_P: Boolean)
+    var
+        SalesLine_LT: Record "Sales Line";
+        SalesLine2_LT: Record "Sales Line";
+        SalesHeader_LT: Record "Sales Header";
+        CancelReason_LT: Record "BET FN Cancel Reason";
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
+        DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
+        CancelledTxt: Label 'Canceled...';
+    begin
+        SalesLine_LT.Reset();
+        CurrPage.SetSelectionFilter(SalesLine_LT);
+        if SalesLine_LT.FindFirst() then begin
+            SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
+            SalesHeader_LT.TestStatusOpen();
+
+            if IsCancel_P then
+                if not (Page.RunModal(Page::"BET FN Cancel Reason", CancelReason_LT) = Action::LookupOK) then
+                    exit;
+
+            if IsCancel_P then
+                if not Confirm(ActivatingCancelQst, false, SalesLine_LT.Count()) then
+                    exit
+                else
+                    if not Confirm(DeactivatingCancelQst, false, SalesLine_LT.Count()) then
+                        exit;
+
+            SalesLine_LT.FindSet(true, false);
+            //BEDAV LT 20.04.15...
+            Clear(DialogMgt_LC);
+            DialogMgt_LC.OpenDialog(SalesLine_LT.Count(), CancelledTxt);
+            //...BEDAV LT 20.04.15
+            repeat
+                DialogMgt_LC.UpdateDialog(50); //BEDAV LT 20.04.15
+                SalesLine2_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");// Fashion beterna SFI 06.07.18 alle nachfolgenden Variablen von SalesLine_LT auf SalesLine2_LT
+                if IsCancel_P then begin
+                    SalesLine2_LT.Validate("BET FN Canceled", true);
+                    if SalesLine2_LT."BET FN Canceled Quantity" > 0 then //BEDAV LT 20.04.15
+                        SalesLine2_LT."BET FN Cancel Reason Code" := CancelReason_LT.Code;
+                end else begin
+                    SalesLine2_LT.Validate("BET FN Canceled", false);
+                    SalesLine2_LT."BET FN Cancel Reason Code" := '';
+                end;
+
+                SalesLine2_LT.Modify();
+            until SalesLine_LT.Next() = 0;
+            DialogMgt_LC.CloseDialog();  //BEDAV 20.04.15
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CallSalesLineMatrix(IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
+    var
+        SlsLineMatrix_LP: Page "BET FN Sales Line Matrix 2";
+    begin
+        SlsLineMatrix_LP.SetSalesLine(Rec, IsCompleteDocument_P, ShowAllColours_P);
+        SlsLineMatrix_LP.Run();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CallDistribShipDate()
+    var
+        SalesLine_LT: Record "Sales Line";
+        DistribHeader_LT: Record "BET FN Distribution Hdr Sale";
+        DistribShipDate_LF: Page "BET FN Distribution Shipment D";
+    begin
+        TestField("BET FN Block Order");
+        Clear(DistribShipDate_LF);
+        Clear(DistribHeader_LT);
+        SalesLine_LT := Rec;
+        SalesLine_LT.TestField(Type, SalesLine_LT.Type::Item);
+        DistribHeader_LT.SetRange("Document Type", SalesLine_LT."Document Type");
+        DistribHeader_LT.SetRange("Document No.", SalesLine_LT."Document No.");
+        DistribHeader_LT.SetRange("Item No.", SalesLine_LT."No.");
+        if SalesLine_LT."BET FN Lot Code" = '' then begin
+            SalesLine_LT.TestField("BET FN Colour");
+            SalesLine_LT.TestField("BET FN Size Run");
+            DistribHeader_LT.SetRange("Size Run", SalesLine_LT."BET FN Size Run");
+            DistribHeader_LT.SetRange(Colour, SalesLine_LT."BET FN Colour");
+        end;
+        DistribHeader_LT.SetRange("Allocation Type", DistribHeader_LT."Allocation Type"::Receivable);
+        DistribShipDate_LF.SetTableView(DistribHeader_LT);
+        DistribShipDate_LF.Editable(true);
+        DistribShipDate_LF.Run();
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetNewLineNo(SalesLine_PT: Record "Sales Line"): Integer
+    var
+        SalesLine_LT: Record "Sales Line";
+    begin
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
+        SalesLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
+        if SalesLine_LT.FindLast() then
+            exit(SalesLine_LT."Line No." + 10000)
+        else
+            exit(10000);
+    end;
+}

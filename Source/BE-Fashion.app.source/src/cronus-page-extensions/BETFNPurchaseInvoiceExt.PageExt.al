@@ -1,0 +1,245 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
+{
+    layout
+    {
+        addafter("Responsibility Center")
+        {
+            field("Freight Charge"; "BET FN Freight Charge")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Freight Charge.';
+                Style = Strong;
+                StyleExpr = TRUE;
+            }
+            field("Freight Charge Code"; "BET FN Freight Charge Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Freight Charge Code.';
+            }
+            field("Check Total (Document)"; "BET FN Check Total Document")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the total amount of the invoice including VAT.';
+                Caption = 'Invoice Amount incl. VAT (Document)';
+                Style = Strong;
+                StyleExpr = TRUE;
+            }
+            field("Invoice Amount Difference"; "BET FN Invoice Amount Diff")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the difference of the invoice amount.';
+                Editable = false;
+            }
+        }
+
+        addafter("Job Queue Status")
+        {
+            field("Released User"; "BET FN Released User")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the user that has released the document.';
+                Editable = false;
+            }
+            field("Released Date"; "BET FN Released Date")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Release Date.';
+                Editable = false;
+            }
+            field("Released Time"; "BET FN Released Time")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Release Time.';
+                Editable = false;
+            }
+        }
+
+        addafter("Shipment Method Code")
+        {
+            field("Shipment Method Description"; "BET FN Shipment Method Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Shipment Method Description.';
+            }
+            field("Valuta Days"; "BET FN Value Date Days")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Valuta Days.';
+            }
+            field("Valuta Date"; "BET FN Value Date Date")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Valuta Date.';
+            }
+        }
+
+        addafter("Payment Terms Code")
+        {
+            field("Payment Terms Description"; "BET FN Payment Terms Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Payment Terms Description.';
+            }
+        }
+
+        addafter("Payment Method Code")
+        {
+            field("Payment Method Description"; "BET FN Payment Method Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Payment Method Description.';
+            }
+        }
+
+        addfirst(Control88)
+        {
+            field("Pay-to Vendor No."; "Pay-to Vendor No.")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Pay-to Vendor No.';
+                Importance = Promoted;
+
+                trigger OnValidate()
+                begin
+                    CurrPage.Update();
+                end;
+            }
+        }
+
+        addafter(ApprovalFactBox)
+        {
+            part(Control5079202; "BET FN Item Picture Part")
+            {
+                ApplicationArea = All;
+                Provider = PurchLines;
+                SubPageLink = "No." = FIELD("No.");
+            }
+            part(Control1903326807; "Item Replenishment FactBox")
+            {
+                ApplicationArea = All;
+                Provider = PurchLines;
+                SubPageLink = "No." = FIELD("No.");
+            }
+            part(Control1906354007; "Approval FactBox")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Table ID" = CONST(38),
+                              "Document Type" = FIELD("Document Type"),
+                              "Document No." = FIELD("No.");
+                Visible = false;
+            }
+        }
+    }
+
+    actions
+    {
+        addafter(DocAttach)
+        {
+            action("BET FN Consignment &Invoice Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Consignment &Invoice Entries';
+                Tooltip = 'Consignment Invoice Entries';
+                Image = EntriesList;
+                RunObject = Page "BET FN Consignment Invoice Ent";
+                RunPageLink = "Document Type" = FIELD("Document Type"),
+                                  "Document No." = FIELD("No.");
+                RunPageView = SORTING("Document Type", "Document No.", "Document Line No.", "Line No.");
+            }
+        }
+
+        addafter(GetRecurringPurchaseLines)
+        {
+            action("BET FN CalcOverheadRate")
+            {
+                ApplicationArea = All;
+                Caption = 'Calculate Overhead Rate';
+                Tooltip = 'Calculate Overhead Rate';
+                Image = CalculateCost;
+
+                trigger OnAction()
+                var
+                    PurchaseComponentMgt_LC: Codeunit "BET FN Purchase Component Mgt";
+                begin
+
+                    // beterna MTH 25.07.18... KBS
+                    Clear(PurchaseComponentMgt_LC);
+                    PurchaseComponentMgt_LC.UpdatePurchHeaderComponentCost(Rec, false);
+                    // ...beterna MTH 25.07.18
+                end;
+            }
+            separator(Action133)
+            {
+            }
+            action("BET FN Get St&d. Vendor Purchase Codes")
+            {
+                ApplicationArea = All;
+                Caption = 'Get St&d. Vend. Purchase Codes';
+                Tooltip = 'Get St&d. Vend. Purchase Codes';
+                Ellipsis = true;
+                Image = VendorCode;
+
+                trigger OnAction()
+                var
+                    StdVendPurchCode_LT: Record "Standard Vendor Purchase Code";
+                begin
+                    StdVendPurchCode_LT.InsertPurchLines(Rec);
+                end;
+            }
+            action("BET FN Get Receipts")
+            {
+                ApplicationArea = All;
+                Caption = 'Get Receipts';
+                Tooltip = 'Get Receipts';
+                Image = GetOrder;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
+                begin
+                    PurchaseHeaderFunctions_LC.GetReceiptHeaders_FN(Rec);
+                    CurrPage.Update(false);
+                end;
+            }
+            action("BET FN &Get Receipt Lines")
+            {
+                ApplicationArea = All;
+                Caption = '&Get Receipt Lines';
+                Tooltip = '&Get Receipt Lines';
+                Ellipsis = true;
+                Image = GetLines;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                begin
+                    CurrPage.PurchLines.Page.GetReceipt();
+                end;
+            }
+            action("BET FN Get OUT SLSRPT Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Get OUT SLSRPT Entries';
+                Tooltip = 'Get OUT SLSRPT Entries';
+                Image = GetEntries;
+                Promoted = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                var
+                    ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+                begin
+                    // BEDAV CZ 26.04.16
+                    Clear(ConsignmentMgt_LC);
+                    ConsignmentMgt_LC.StartCalcSlsrptEntries(Rec);
+                end;
+            }
+        }
+    }
+}

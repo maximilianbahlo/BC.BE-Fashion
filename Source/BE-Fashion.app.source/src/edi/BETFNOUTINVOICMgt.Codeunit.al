@@ -1,0 +1,1923 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
+codeunit 5079461 "BET FN OUT INVOIC Mgt"
+{
+    // BEDAV CZ 14.03.16 FinishEventJournalEntry um Parameter erweitert
+    //                   GetFileName um Parameter erweitert
+    //                   AddBom hinzugefügt
+    //                   Use UTF-8 Files ergänzt
+    // BEDAV BL 02.01.2017 Farbbeschreibung mit CopyStr (#803)
+    // BEDAV BL 03.01.2017 Fkt. GetShipmentInformation (#805)
+    // BEDAV BL 15.02.2017 Fkt. GetResourcesFromSalesCrMemo -> EXIT eingefügt (#871)
+    // beterna DAN 18.09.17 Fehlerhebung bei Export ohne Zusammenfassen.
+    // beterna BL 30.07.2018 : Zeilennummern in Einer statt 1000-er Schritten (#990)
+
+
+    trigger OnRun()
+    var
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+    begin
+        EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN OUT INVOIC Header", '', 0, false, HideDialog_G);
+    end;
+
+    var
+        TempOUTINVOICHeader_GTT: Record "BET FN OUT INVOIC Header" temporary;
+        HideDialog_G: Boolean;
+
+    [Scope('OnPrem')]
+    procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
+    var
+        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
+        EDIEventJournal_LT: Record "BET FN EDI Event Journal";
+        TempGLN_LTT: Record "BET FN GLN" temporary;
+        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+        OUTINVOICHeader2_LT: Record "BET FN OUT INVOIC Header";
+        OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        RecRef_LTR: RecordRef;
+        File_L: File;
+        FileDate_L: Date;
+        FileTime_L: Time;
+        TempFileName_L: Text;
+        FileName_L: Text;
+        Line_L: Text;
+        ConstSeparator_L: Text;
+        LastFieldNo_L: Integer;
+        FileCreated_L: Boolean;
+        ExportingToFileTxt: Label 'Exporting to file';
+    begin
+        if TempOUTINVOICHeader_GTT.IsEmpty() then
+            exit;
+
+        EDISetup_LT.Get();
+        EDISetup_LT.TestField(Separator);
+        ConstSeparator_L := EDISetup_LT.Separator;
+
+        TempOUTINVOICHeader_GTT.Reset();
+        TempOUTINVOICHeader_GTT.SetCurrentKey("ID Receiver");
+        if TempOUTINVOICHeader_GTT.FindSet(true, false) then
+            repeat
+                if (not TempGLN_LTT.Get(TempOUTINVOICHeader_GTT."ID Receiver")) or
+                   (not SummarizedExport_P)
+                then begin
+                    EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVOIC", FileCreated_L);
+
+                    if not EDIMgt_LC.CheckCreateFile(FileName_L, TempFileName_L, TempOUTINVOICHeader_GTT."Message Name", TempOUTINVOICHeader_GTT."ID Receiver", TempOUTINVOICHeader_GTT."No.",
+                                                     EDIEventJournal_LT."Document Type"::"OUT INVOIC", File_L, FileCreated_L, FileDate_L, FileTime_L, EDIEventJournal_LT)
+                    then
+                        exit;
+
+                    // Datei Kopfsatz
+                    RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
+                    LastFieldNo_L := TempOUTINVOICHeader_GTT.FieldNo("ID Sender");
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, true, false) then
+                        File_L.Write(Line_L);
+
+                    if SummarizedExport_P then begin      //beterna DAN 18.09.17
+                        TempGLN_LTT.Init();
+                        TempGLN_LTT.GLN := TempOUTINVOICHeader_GTT."ID Receiver";
+                        TempGLN_LTT.Insert();
+                    end;                                  //beterna DAN 18.09.17
+                end;
+
+                // INVKOP
+                RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
+                LastFieldNo_L := TempOUTINVOICHeader_GTT.FieldNo("Valuta Days");
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 2"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                    File_L.Write(Line_L);
+
+                // INVKO2
+                if OUTINVOICHeaderExtension_LT.Get(TempOUTINVOICHeader_GTT."No.") then begin
+                    RecRef_LTR.GetTable(OUTINVOICHeaderExtension_LT);
+                    LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVOICHeaderExtension_LT);
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICHeaderExtension_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                        File_L.Write(Line_L);
+                end;
+
+                // Positionsdaten
+                OUTINVOICLine_LT.Reset();
+                OUTINVOICLine_LT.SetRange("Document No.", TempOUTINVOICHeader_GTT."No.");
+                if OUTINVOICLine_LT.Find('-') then begin
+                    LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTINVOICLine_LT);
+                    if not HideDialog_G then
+                        DialogMgt_LC.OpenDialog(OUTINVOICLine_LT.Count(), ExportingToFileTxt);
+                    repeat
+                        RecRef_LTR.GetTable(OUTINVOICLine_LT);
+                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTINVOICLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                            File_L.Write(Line_L);
+                        if not HideDialog_G then
+                            DialogMgt_LC.UpdateDialog(0);
+                    until OUTINVOICLine_LT.Next() = 0;
+                    if not HideDialog_G then
+                        DialogMgt_LC.CloseDialog();
+                end;
+
+                // Summensatz
+                RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
+                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTINVOICHeader_GTT);
+                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTINVOICHeader_GTT.FieldNo("Record Key 3"), LastFieldNo_L, ConstSeparator_L, false, false) then
+                    File_L.Write(Line_L);
+
+                OUTINVOICHeader_LT.Get(TempOUTINVOICHeader_GTT."No.");
+                OUTINVOICHeader_LT."File created" := true;
+                OUTINVOICHeader_LT."File Creation Date" := FileDate_L;
+                OUTINVOICHeader_LT."File Creation Time" := FileTime_L;
+                OUTINVOICHeader_LT."File Name" := FileName_L;
+                OUTINVOICHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
+                OUTINVOICHeader_LT.Modify();
+
+                OUTINVOICHeader2_LT.Reset();
+                OUTINVOICHeader2_LT.SetFilter("No.", '<>%1', OUTINVOICHeader_LT."No.");
+                OUTINVOICHeader2_LT.SetRange("Export Entry No.", OUTINVOICHeader_LT."Export Entry No.");
+                OUTINVOICHeader2_LT.SetRange("File created", false);
+                if OUTINVOICHeader2_LT.IsEmpty() then
+                    EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+
+            until TempOUTINVOICHeader_GTT.Next() = 0;
+
+        EDIMgt_LC.CopyTempFile2File(File_L, FileName_L, TempFileName_L, EDIEventJournal_LT, EDIEventJournal_LT."Document Type"::"OUT INVOIC", FileCreated_L);
+    end;
+
+    [Scope('OnPrem')]
+    procedure AddINVOICToGlobalTempRec(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header")
+    var
+        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+    begin
+        if not OUTINVOICHeader_LT.Get(OUTINVOICHeader_PT."No.") then
+            exit;
+
+        OUTINVOICHeader_LT.TestField("File created", false);
+
+        EDIExportHandler_LT.Get(OUTINVOICHeader_LT."Export Entry No.");
+        EDIExportHandler_LT.TestField(Status, EDIExportHandler_LT.Status::Export);
+
+        TempOUTINVOICHeader_GTT.Init();
+        TempOUTINVOICHeader_GTT.TransferFields(OUTINVOICHeader_LT);
+        TempOUTINVOICHeader_GTT.Insert();
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckEDIInfoOnSlsInvoice(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        ErrorText_L: Text;
+        NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
+    begin
+        //Check bevor das Dokument erstellt wird
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+        EDIErrorCodesSetup_LT.Get();
+
+        Clear(EDIMgt_LC);
+        EDIMgt_LC.SetSkipError(true);
+        EDIExportHandler_PT."Has Error" := false;
+
+        CheckEDIInfoOnSlsInvHeader(EDIExportHandler_PT, SalesInvoiceHeader_PT, EDIMgt_LC);
+
+        //Zeilen überprüfen
+        SalesInvoiceLine_LT.Reset();
+        SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
+        SalesInvoiceLine_LT.SetRange(Type, SalesInvoiceLine_LT.Type::Item);
+        SalesInvoiceLine_LT.SetFilter(Quantity, '<>%1', 0);
+
+        if SalesInvoiceLine_LT.FindSet() then
+            repeat
+                CheckEDIInfoOnSlsInvLine(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_LT, EDIMgt_LC);
+            until SalesInvoiceLine_LT.Next() = 0
+        else
+            //Keine Zeilen vorhanden
+            EDIExportHandler_PT."Has Error" := true;
+        ErrorText_L := StrSubstNo(NoLinesInErr, SalesInvoiceLine_LT.TableCaption(), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+
+        EDIExportHandler_PT.Modify();
+        exit(not EDIExportHandler_PT."Has Error");
+    end;
+
+    local procedure CheckEDIInfoOnSlsInvHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt"): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        EDIPartner_LT: Record "BET FN EDI Partner";
+        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        ErrorText_L: Text;
+        Parameter_L: Code[10];
+        EDIPartnerCode_L: Code[10];
+        CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
+        CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
+        CannotBeEarlierThanErr: Label '%1 (%2) cannot be earlier than %3 (%4).', Comment = '%1 %2 %3 %4';
+    begin
+        EDIErrorCodesSetup_LT.Get();
+        Parameter_L := ''; //muss nicht gefüllt sein
+        EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesInvoiceHeader_PT."Sell-to Customer No.", 0);
+        EDIPartner_LT.Get(EDIPartnerCode_L);
+
+        //Kopf Übertragung
+        if GetINVOICReceiverFromEdiPartnerCode(EDIPartnerCode_L, Parameter_L, ErrorText_L) = '' then
+            EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("ID Receiver"));
+        end;
+
+        //Absender ID - Eigene GLN
+        if EDIMgt_PC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, Parameter_L, ErrorText_L) = '' then
+            EDIMgt_PC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("ID Sender"));
+        end;
+
+        //Kopfsatz
+        //Belegnummer
+        if SalesInvoiceHeader_PT."No." = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT.FieldCaption("No."), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("No."));
+        end;
+
+        //Datum der Rechnung
+        if EDIMgt_PC.ConvertInternalDate(SalesInvoiceHeader_PT."Posting Date") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT.FieldCaption("Posting Date"), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Invoice Date"));
+        end;
+
+        //GLN Käufer
+        EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Customer"));
+        end;
+
+        //GLN Kreditor
+        EDIMgt_PC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Vendor"));
+        end;
+
+        //GLN Warenempfänger
+        if SalesInvoiceHeader_PT."Ship-to Code" <> '' then
+            EDIMgt_PC.GetGLN(3, SalesInvoiceHeader_PT."Sell-to Customer No.", SalesInvoiceHeader_PT."Ship-to Code", Parameter_L, ErrorText_L)
+        else
+            EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Consignee"));
+        end;
+
+        //GLN Rechnungsempfänger
+        EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Invoice Recipient"));
+        end;
+
+        //GLN Rechnungssteller
+        EDIMgt_PC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Invoicing Party"));
+        end;
+
+        //Währung, codiert
+        if EDIMgt_PC.GetEDICurrency(SalesInvoiceHeader_PT."Currency Code") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTINVOICHeader_LT.FieldCaption("Currency Code"));
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Currency Code"));
+        end;
+
+        //Nettozahlungsziel, Datum
+        if EDIMgt_PC.ConvertInternalDate(SalesInvoiceHeader_PT."Due Date") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT.FieldCaption("Due Date"), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Payment Target Date"));
+        end else
+            //Nettozahlungsziel in Tagen
+            if (CalcDateDifference(SalesInvoiceHeader_PT."Due Date", SalesInvoiceHeader_PT."BET FN Value Date Date") < 0)
+               and (EDIMgt_PC.ConvertInternalDate(SalesInvoiceHeader_PT."BET FN Value Date Date") = '')
+            then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeEarlierThanErr, OUTINVOICHeader_LT.FieldCaption("Valuta Date"), SalesInvoiceHeader_PT."BET FN Value Date Date", OUTINVOICHeader_LT.FieldCaption("Payment Target Date"), SalesInvoiceHeader_PT."Due Date");
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Payment Target Days"));
+            end;
+
+        //Extension
+        CheckEDIInfoOnSlsInvHeaderExtension(EDIExportHandler_PT, SalesInvoiceHeader_PT, EDIMgt_PC);
+
+        //Prüfung Zu-/Abschlagsberechnung  - für Summensatz
+        SalesInvoiceHeader_PT.CalcFields(Amount, "Amount Including VAT");
+        GetResourcesFromSalesInvoice(OUTINVOICHeader_LT, SalesInvoiceHeader_PT, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        end;
+    end;
+
+    local procedure CheckEDIInfoOnSlsInvHeaderExtension(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
+    var
+        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        CompanyInformation_LT: Record "Company Information";
+        OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
+        ErrorText_L: Text;
+        CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
+    begin
+        //Extension
+        //Rechnungssteller Adresse
+        CompanyInformation_LT.Get();
+        if CompanyInformation_LT.Name = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.Name, CompanyInformation_LT.TableCaption(), '');
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Name 1"));
+        end;
+
+        if CompanyInformation_LT.Address = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.Address, CompanyInformation_LT.TableCaption(), '');
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Address"));
+        end;
+
+        if CompanyInformation_LT."Post Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT."Post Code", CompanyInformation_LT.TableCaption(), '');
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Post Code"));
+        end;
+
+        if CompanyInformation_LT.City = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.City, CompanyInformation_LT.TableCaption(), '');
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party City"));
+        end;
+
+        if CompanyInformation_LT."Country/Region Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT."Country/Region Code", CompanyInformation_LT.TableCaption(), '');
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Country Code"));
+        end;
+
+        //Rechnungsempfänger Adresse
+        if SalesInvoiceHeader_PT."Bill-to Name" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT."Bill-to Name", SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Name 1"));
+        end;
+
+        if SalesInvoiceHeader_PT."Bill-to Address" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT."Bill-to Address", SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Address"));
+        end;
+
+        if SalesInvoiceHeader_PT."Bill-to Post Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT."Bill-to Post Code", SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Post Code"));
+        end;
+
+        if SalesInvoiceHeader_PT."Bill-to City" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT."Bill-to City", SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient City"));
+        end;
+
+        if SalesInvoiceHeader_PT."Bill-to Country/Region Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceHeader_PT."Bill-to Country/Region Code", SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Country Code"));
+        end;
+    end;
+
+    local procedure CheckEDIInfoOnSlsInvLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesInvoiceLine_PT: Record "Sales Invoice Line"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
+    var
+        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
+        RecRef_L: RecordRef;
+        ErrorText_L: Text;
+        CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
+        CannotBeFoundOrIsEmptyErr: Label '%1 in %2 %3 cannot be found or is empty.', Comment = '%1 %2 %3';
+    begin
+        EDIErrorCodesSetup_LT.Get();
+
+        //EAN
+        if SalesInvoiceLine_PT."BET FN EAN Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption("BET FN EAN Code"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
+        end;
+
+        //Berechnete Menge
+        if SalesInvoiceLine_PT.Quantity = 0 then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption(Quantity), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Invoiced Quantity"));
+        end;
+
+        //Masseinheit
+        if EDIMgt_PC.GetEDIUnitOfMeasure(SalesInvoiceLine_PT."Unit of Measure Code") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption("Unit of Measure Code"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Unit of Measure"));
+        end;
+
+        //Nettopreis
+        if SalesInvoiceLine_PT."Unit Price" = 0 then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption("Unit Price"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Net Price"));
+        end;
+
+
+        //Positionsbetrag (exkl. Zu-/Abschläge)
+        if SalesInvoiceLine_PT.Quantity * SalesInvoiceLine_PT."Unit Price" = 0 then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption(Quantity) + '*' + SalesInvoiceLine_PT.FieldCaption("Unit Price"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Line Amount excl. Charge"));
+        end;
+
+        //Positionsbetrag (inkl. Zu-/Abschläge)
+        if SalesInvoiceLine_PT."Line Amount" = 0 then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption("Line Amount"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Line Amount incl. Charge"));
+        end;
+
+        //Lieferscheinnummer
+        RecRef_L.GetTable(SalesInvoiceLine_PT);
+        GetShipmentInformation(RecRef_L, OUTINVOICLine_LT."Delivery Receipt No.", OUTINVOICLine_LT."Shipment Date");
+        if OUTINVOICLine_LT."Delivery Receipt No." = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTINVOICLine_LT.FieldCaption("Delivery Receipt No."), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Delivery Receipt No."));
+        end;
+
+        //Lieferscheindatum
+        if EDIMgt_PC.ConvertInternalDate(SalesInvoiceHeader_PT."Posting Date") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption("BET FN EAN Code"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CheckEDIInfoOnSlsCrMemo(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        ErrorText_L: Text;
+        NoXInYErr: Label 'No %1 in %2 %3.', Comment = '%1 %2 %3';
+    begin
+        //Check bevor das Dokument erstellt wird
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+        EDIErrorCodesSetup_LT.Get();
+
+        Clear(EDIMgt_LC);
+        EDIMgt_LC.SetSkipError(true);
+        EDIExportHandler_PT."Has Error" := false;
+
+        CheckEDIInfoOnSlsCrMemoHeader(EDIExportHandler_PT, SalesCrMemoHeader_PT, EDIMgt_LC);
+
+        //Zeilen überprüfen
+        SalesCrMemoLine_LT.Reset();
+        SalesCrMemoLine_LT.SetRange("Document No.", SalesCrMemoHeader_PT."No.");
+        SalesCrMemoLine_LT.SetRange(Type, SalesCrMemoLine_LT.Type::Item);
+        SalesCrMemoLine_LT.SetFilter(Quantity, '<>%1', 0);
+
+        if SalesCrMemoLine_LT.FindSet() then
+            repeat
+                CheckEDIInfoOnSlsCrMemoLine(EDIExportHandler_PT, SalesCrMemoHeader_PT, SalesCrMemoLine_LT, EDIMgt_LC);
+            until SalesCrMemoLine_LT.Next() = 0
+        else begin
+            //Keine Zeilen vorhanden
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(NoXInYErr, SalesCrMemoLine_LT.TableCaption(), SalesCrMemoHeader_PT.TableCaption(), SalesCrMemoHeader_PT."No.");
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        end;
+
+        EDIExportHandler_PT.Modify();
+        exit(not EDIExportHandler_PT."Has Error");
+    end;
+
+    local procedure CheckEDIInfoOnSlsCrMemoHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt"): Boolean
+    var
+        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        EDIPartner_LT: Record "BET FN EDI Partner";
+        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        ErrorText_L: Text;
+        Parameter_L: Code[10];
+        EDIPartnerCode_L: Code[10];
+        CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
+        CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
+        CannotBeEarlierThanErr: Label '%1 (%2) cannot be earlier than %3 (%4).', Comment = '%1 %2 %3 %4';
+    begin
+        EDIErrorCodesSetup_LT.Get();
+        Parameter_L := ''; //muss nicht gefüllt sein
+        EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesCrMemoHeader_PT."Sell-to Customer No.", 0);
+        EDIPartner_LT.Get(EDIPartnerCode_L);
+
+        //Kopf Übertragung
+        if GetINVOICReceiverFromEdiPartnerCode(EDIPartnerCode_L, Parameter_L, ErrorText_L) = '' then
+            EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("ID Receiver"));
+        end;
+
+        //Absender ID - Eigene GLN
+        if EDIMgt_PC.GetSenderFromEdiPartnerCode(EDIPartnerCode_L, Parameter_L, ErrorText_L) = '' then
+            EDIMgt_PC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("ID Sender"));
+        end;
+
+        //Kopfsatz
+        //Belegnummer
+        if SalesCrMemoHeader_PT."No." = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoHeader_PT.FieldCaption("No."), SalesCrMemoHeader_PT.TableCaption(), SalesCrMemoHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("No."));
+        end;
+
+        //Datum der Rechnung
+        if EDIMgt_PC.ConvertInternalDate(SalesCrMemoHeader_PT."Posting Date") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoHeader_PT.FieldCaption("Posting Date"), SalesCrMemoHeader_PT.TableCaption(), SalesCrMemoHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Invoice Date"));
+        end;
+
+        //GLN Käufer
+        EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Customer"));
+        end;
+
+        //GLN Kreditor
+        EDIMgt_PC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Vendor"));
+        end;
+
+        //GLN Warenempfänger
+        if SalesCrMemoHeader_PT."Ship-to Code" <> '' then
+            EDIMgt_PC.GetGLN(3, SalesCrMemoHeader_PT."Sell-to Customer No.", SalesCrMemoHeader_PT."Ship-to Code", Parameter_L, ErrorText_L)
+        else
+            EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Consignee"));
+        end;
+
+        //GLN Rechnungsempfänger
+        EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Invoice Recipient"));
+        end;
+
+        //GLN Rechnungssteller
+        EDIMgt_PC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Invoicing Party"));
+        end;
+
+        //Währung, codiert
+        if EDIMgt_PC.GetEDICurrency(SalesCrMemoHeader_PT."Currency Code") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTINVOICHeader_LT."Currency Code");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Currency Code"));
+        end;
+
+        //Nettozahlungsziel, Datum
+        if EDIMgt_PC.ConvertInternalDate(SalesCrMemoHeader_PT."Due Date") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoHeader_PT."Due Date", SalesCrMemoHeader_PT.TableCaption(), SalesCrMemoHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Payment Target Date"));
+        end else
+            //Nettozahlungsziel in Tagen
+            if (CalcDateDifference(SalesCrMemoHeader_PT."Due Date", SalesCrMemoHeader_PT."BET FN Value Date Date") < 0)
+               and (EDIMgt_PC.ConvertInternalDate(SalesCrMemoHeader_PT."BET FN Value Date Date") = '')
+            then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeEarlierThanErr, OUTINVOICHeader_LT.FieldCaption("Valuta Date"), SalesCrMemoHeader_PT."BET FN Value Date Date", OUTINVOICHeader_LT.FieldCaption("Payment Target Date"), SalesCrMemoHeader_PT."Due Date");
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("Payment Target Days"));
+            end;
+
+        //Extension
+        CheckEDIInfoOnSlsCrMemoHeaderExtension(EDIExportHandler_PT, SalesCrMemoHeader_PT, EDIMgt_PC);
+
+        //Prüfung Zu-/Abschlagsberechnung  - für Summensatz
+        SalesCrMemoHeader_PT.CalcFields(Amount, "Amount Including VAT");
+        GetResourcesFromSalesCrMemo(OUTINVOICHeader_LT, SalesCrMemoHeader_PT, ErrorText_L);
+        if ErrorText_L <> '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        end;
+    end;
+
+    local procedure CheckEDIInfoOnSlsCrMemoHeaderExtension(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
+    var
+        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        CompanyInformation_LT: Record "Company Information";
+        OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
+        ErrorText_L: Text;
+        CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
+    begin
+        //Extension
+        //Rechnungssteller Adresse
+        CompanyInformation_LT.Get();
+        if CompanyInformation_LT.Name = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.Name, CompanyInformation_LT.TableCaption(), '');
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Name 1"));
+        end;
+
+        if CompanyInformation_LT.Address = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.Address, CompanyInformation_LT.TableCaption(), '');
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Address"));
+        end;
+
+        if CompanyInformation_LT."Post Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT."Post Code", CompanyInformation_LT.TableCaption(), '');
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Post Code"));
+        end;
+
+        if CompanyInformation_LT.City = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT.City, CompanyInformation_LT.TableCaption(), '');
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party City"));
+        end;
+
+        if CompanyInformation_LT."Country/Region Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, CompanyInformation_LT."Country/Region Code", CompanyInformation_LT.TableCaption(), '');
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoicing Party Country Code"));
+        end;
+
+        //Rechnungsempfänger Adresse
+        if SalesCrMemoHeader_PT."Bill-to Name" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoHeader_PT."Bill-to Name", SalesCrMemoHeader_PT.TableCaption(), SalesCrMemoHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Name 1"));
+        end;
+
+        if SalesCrMemoHeader_PT."Bill-to Address" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoHeader_PT."Bill-to Address", SalesCrMemoHeader_PT.TableCaption(), SalesCrMemoHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Address"));
+        end;
+
+        if SalesCrMemoHeader_PT."Bill-to Post Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoHeader_PT."Bill-to Post Code", SalesCrMemoHeader_PT.TableCaption(), SalesCrMemoHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Post Code"));
+        end;
+
+        if SalesCrMemoHeader_PT."Bill-to City" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoHeader_PT."Bill-to City", SalesCrMemoHeader_PT.TableCaption(), SalesCrMemoHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient City"));
+        end;
+
+        if SalesCrMemoHeader_PT."Bill-to Country/Region Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoHeader_PT."Bill-to Country/Region Code", SalesCrMemoHeader_PT.TableCaption(), SalesCrMemoHeader_PT."No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Country Code"));
+        end;
+    end;
+
+    local procedure CheckEDIInfoOnSlsCrMemoLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
+    var
+        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
+        RecRef_L: RecordRef;
+        ErrorText_L: Text;
+        CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
+        CannotBeFoundOrIsEmptyErr: Label '%1 in %2 %3 cannot be found or is empty.', Comment = '%1 %2 %3';
+    begin
+        EDIErrorCodesSetup_LT.Get();
+
+        //EAN
+        if SalesCrMemoLine_PT."BET FN EAN Code" = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption("BET FN EAN Code"), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
+        end;
+
+        //Berechnete Menge
+        if SalesCrMemoLine_PT.Quantity = 0 then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption(Quantity), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Invoiced Quantity"));
+        end;
+
+        //Positionsbetrag (exkl. Zu-/Abschläge)
+        if SalesCrMemoLine_PT.Quantity * SalesCrMemoLine_PT."Unit Price" = 0 then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption(Quantity) + '*' + SalesCrMemoLine_PT.FieldCaption("Unit Price"), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Line Amount excl. Charge"));
+        end;
+
+        //Masseinheit
+        if EDIMgt_PC.GetEDIUnitOfMeasure(SalesCrMemoLine_PT."Unit of Measure Code") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption("Unit of Measure Code"), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Unit of Measure"));
+        end;
+
+        //Nettopreis
+        if SalesCrMemoLine_PT."Unit Price" = 0 then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption("Unit Price"), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Net Price"));
+        end;
+
+        //Positionsbetrag (inkl. Zu-/Abschläge)
+        if SalesCrMemoLine_PT."Line Amount" = 0 then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption("Line Amount"), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Line Amount incl. Charge"));
+        end;
+
+        //Lieferscheinnummer
+        RecRef_L.GetTable(SalesCrMemoLine_PT);
+        GetShipmentInformation(RecRef_L, OUTINVOICLine_LT."Delivery Receipt No.", OUTINVOICLine_LT."Shipment Date");
+        if OUTINVOICLine_LT."Delivery Receipt No." = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTINVOICLine_LT.FieldCaption("Delivery Receipt No."), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Delivery Receipt No."));
+        end;
+
+        //Lieferscheindatum
+        if EDIMgt_PC.ConvertInternalDate(SalesCrMemoHeader_PT."Posting Date") = '' then begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesCrMemoLine_PT.FieldCaption("BET FN EAN Code"), SalesCrMemoLine_PT.TableCaption(), SalesCrMemoLine_PT."Line No.");
+            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateOUTINVOICFromSlsInvoice(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header")
+    var
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+        NextLineNo_L: Integer;
+    begin
+        NextLineNo_L := 1;
+        SalesInvoiceLine_LT.Reset();
+        SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
+        SalesInvoiceLine_LT.SetFilter(Quantity, '<>%1', 0);
+        SalesInvoiceLine_LT.SetRange(Type, SalesInvoiceLine_LT.Type::Item);
+
+        if SalesInvoiceLine_LT.FindSet(true, false) then begin
+            CreateOUTINVOICHeaderFromSlsInvoiceHeader(OUTINVOICHeader_LT, SalesInvoiceHeader_PT, EDIExportHandler_PT);
+            CreateOUTINVOICExtensionFromSlsInvoice(OUTINVOICHeader_LT, SalesInvoiceHeader_PT);
+            repeat
+                CreateOUTINVOICLineFromSlsInvoiceLine(OUTINVOICHeader_LT, NextLineNo_L, SalesInvoiceHeader_PT, SalesInvoiceLine_LT);
+                NextLineNo_L += 1;
+            until SalesInvoiceLine_LT.Next() = 0;
+        end;
+    end;
+
+    local procedure CreateOUTINVOICHeaderFromSlsInvoiceHeader(var OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
+    var
+        EDISetup_LT: Record "BET FN EDI Setup";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        Parameter_L: Code[10];
+        ErrorText_L: Text;
+        ValutaDate_L: Date;
+    begin
+        EDISetup_LT.Get();
+
+        //interne Felder
+        OUTINVOICHeader_PT.Init();
+        OUTINVOICHeader_PT."No." := '';
+        OUTINVOICHeader_PT.Insert(true);
+
+        OUTINVOICHeader_PT.Description := '';
+        OUTINVOICHeader_PT."Creation Date" := WorkDate();
+        OUTINVOICHeader_PT."Creation Time" := Time();
+
+        OUTINVOICHeader_PT."Source Type" := Database::"Sales Invoice Header";
+        OUTINVOICHeader_PT."Source No." := SalesInvoiceHeader_PT."No.";
+        OUTINVOICHeader_PT."Source Subtype" := 0;
+        OUTINVOICHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
+        OUTINVOICHeader_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesInvoiceHeader_PT."Sell-to Customer No.", 0);
+
+        //Kopfsatz Übertragung
+        OUTINVOICHeader_PT."Record Key" := 'BTEINV';
+        OUTINVOICHeader_PT."Message Name" := EDISetup_LT."INVOIC Message name";
+
+        OUTINVOICHeader_PT."ID Receiver" := GetINVOICReceiverFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", Parameter_L, ErrorText_L);
+        if OUTINVOICHeader_PT."ID Receiver" = '' then
+            OUTINVOICHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+
+        OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", Parameter_L, ErrorText_L);
+        if OUTINVOICHeader_PT."ID Sender" = '' then
+            OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+
+        //Kopfsatz 1
+        OUTINVOICHeader_PT."Record Key 2" := 'INVKOP';
+        OUTINVOICHeader_PT."INVOIC Document Type" := '380';
+        OUTINVOICHeader_PT."Invoice No." := SalesInvoiceHeader_PT."No.";
+        OUTINVOICHeader_PT."Invoice Date" := EDIMgt_LC.ConvertInternalDate(SalesInvoiceHeader_PT."Posting Date");
+
+        if SalesInvoiceHeader_PT."BET FN Value Date Date" = 0D then
+            ValutaDate_L := SalesInvoiceHeader_PT."Posting Date"
+        else
+            ValutaDate_L := SalesInvoiceHeader_PT."BET FN Value Date Date";
+
+        OUTINVOICHeader_PT."Valuta Date" := EDIMgt_LC.ConvertInternalDate(ValutaDate_L);
+
+        OUTINVOICHeader_PT."Delivery Receipt No." := '';
+        OUTINVOICHeader_PT."Customer Order No." := '';
+        OUTINVOICHeader_PT."Invoice No. Ref. Credit Memo" := '';
+        OUTINVOICHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."VAT ID Customer" := EDIMgt_LC.GetVATID(1, SalesInvoiceHeader_PT."Sell-to Customer No.", false);
+        OUTINVOICHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."VAT ID Vendor" := EDIMgt_LC.GetVATID(0, '', true);
+
+        if SalesInvoiceHeader_PT."Ship-to Code" <> '' then
+            OUTINVOICHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesInvoiceHeader_PT."Sell-to Customer No.", SalesInvoiceHeader_PT."Ship-to Code", Parameter_L, ErrorText_L)
+        else
+            OUTINVOICHeader_PT."GLN Consignee" := OUTINVOICHeader_PT."GLN Customer";
+
+        OUTINVOICHeader_PT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."VAT ID Invoice Recipient" := EDIMgt_LC.GetVATID(1, SalesInvoiceHeader_PT."Bill-to Customer No.", false);
+        OUTINVOICHeader_PT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."VAT ID Invoicing Party" := EDIMgt_LC.GetVATID(0, '', true);
+        OUTINVOICHeader_PT."VAT %" := '';
+        OUTINVOICHeader_PT."Currency Code" := EDIMgt_LC.GetEDICurrency(SalesInvoiceHeader_PT."Currency Code");
+
+        OUTINVOICHeader_PT."Transport Type Code" := '';
+        OUTINVOICHeader_PT."Means of Transport Type Code" := '';
+        OUTINVOICHeader_PT."Carrier Name" := '';
+        OUTINVOICHeader_PT."Shipment Methods INCOTERMS" := '';
+
+        //Zu-/Abschlagskennzeichen - Felder füllen
+        GetResourcesFromSalesInvoice(OUTINVOICHeader_PT, SalesInvoiceHeader_PT, ErrorText_L);
+
+        //Discount 1 - Felder nur füllen wenn Discount <> 0
+        if SalesInvoiceHeader_PT."Payment Discount %" <> 0 then begin
+            OUTINVOICHeader_PT."No. of Days for Discount 1" := Format(CalcDateDifference(SalesInvoiceHeader_PT."Pmt. Discount Date", ValutaDate_L));
+            OUTINVOICHeader_PT."Discount % 1" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT."Payment Discount %");
+            OUTINVOICHeader_PT."Discount Date 1" := EDIMgt_LC.ConvertInternalDate(SalesInvoiceHeader_PT."Pmt. Discount Date");
+            OUTINVOICHeader_PT."Discount Amount 1" := '';
+        end;
+
+        OUTINVOICHeader_PT."No. of Days for Discount 2" := '';
+        OUTINVOICHeader_PT."Discount % 2" := '';
+        OUTINVOICHeader_PT."Discount Date 2" := '';
+        OUTINVOICHeader_PT."Discount Amount 2" := '';
+
+        OUTINVOICHeader_PT."Payment Target Days" := Format(CalcDateDifference(SalesInvoiceHeader_PT."Due Date", ValutaDate_L));
+        OUTINVOICHeader_PT."Payment Target Date" := EDIMgt_LC.ConvertInternalDate(SalesInvoiceHeader_PT."Due Date");
+        OUTINVOICHeader_PT."Valuta Days" := Format(CalcDateDifference(ValutaDate_L, SalesInvoiceHeader_PT."Document Date"));
+        OUTINVOICHeader_PT."Bank Statement Number" := '';
+
+        //Summensatz
+        SalesInvoiceHeader_PT.CalcFields(Amount, "Amount Including VAT");
+        OUTINVOICHeader_PT."Record Key 3" := 'INVSUM';
+        OUTINVOICHeader_PT."Line Amount Sum" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT.Amount -
+                                                                               OUTINVOICHeader_PT."Charge Amount 1 (internal)" -
+                                                                               OUTINVOICHeader_PT."Charge Amount 2 (internal)" -
+                                                                               OUTINVOICHeader_PT."Charge Amount 3 (internal)");
+        OUTINVOICHeader_PT."Charge Amount Sum" := EDIMgt_LC.ConvertInternalPrice(OUTINVOICHeader_PT."Charge Amount 1 (internal)" +
+                                                                                 OUTINVOICHeader_PT."Charge Amount 2 (internal)" +
+                                                                                 OUTINVOICHeader_PT."Charge Amount 3 (internal)");
+        OUTINVOICHeader_PT."VAT Base Amount" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT.Amount);
+        OUTINVOICHeader_PT."VAT Amount Sum" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT."Amount Including VAT" - SalesInvoiceHeader_PT.Amount);
+        OUTINVOICHeader_PT."Payable Amount" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT."Amount Including VAT");
+        OUTINVOICHeader_PT."Discount Base Amount" := '';
+        OUTINVOICHeader_PT."VAT % 1" := '';
+        OUTINVOICHeader_PT."Line Amount Sum VAT % 1" := '';
+        OUTINVOICHeader_PT."VAT Amount Sum VAT % 1" := '';
+        OUTINVOICHeader_PT."Charge Amount Sum VAT % 1" := '';
+        OUTINVOICHeader_PT."VAT % 2" := '';
+        OUTINVOICHeader_PT."Line Amount Sum VAT % 2" := '';
+        OUTINVOICHeader_PT."VAT Amount Sum VAT % 2" := '';
+        OUTINVOICHeader_PT."Charge Amount Sum VAT % 2" := '';
+        OUTINVOICHeader_PT."Electronic Signature" := '';
+        OUTINVOICHeader_PT."Taxable Amount VAT % 1" := '';
+        OUTINVOICHeader_PT."Taxable Amount VAT % 2" := '';
+
+        OUTINVOICHeader_PT.Modify();
+    end;
+
+    local procedure CreateOUTINVOICLineFromSlsInvoiceLine(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; NextLineNo_P: Integer; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesInvoiceLine_PT: Record "Sales Invoice Line")
+    var
+        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
+        Item_LT: Record Item;
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        EDIChargeSign_LT: Record "BET FN EDI Charge Sign";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        RecRef_L: RecordRef;
+    begin
+        OUTINVOICLine_LT.Init();
+        OUTINVOICLine_LT."Document No." := OUTINVOICHeader_PT."No.";
+        OUTINVOICLine_LT."Line No." := NextLineNo_P * 10000;
+        OUTINVOICLine_LT.Insert();
+
+        OUTINVOICLine_LT."Source No." := SalesInvoiceLine_PT."No.";
+        OUTINVOICLine_LT."Source Subtype" := 0;
+        OUTINVOICLine_LT."Source Type" := Database::"Sales Invoice Line";
+        OUTINVOICLine_LT."Source Line No." := SalesInvoiceLine_PT."Line No.";
+
+        Item_LT.Get(SalesInvoiceLine_PT."No.");
+        ColoursAssigned_LT.Get(SalesInvoiceLine_PT."No.", SalesInvoiceLine_PT."BET FN Colour");
+
+        OUTINVOICLine_LT."Record Key" := 'INVPOS';
+        OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: Format(SalesInvoiceLine_PT."Line No.");
+        OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
+        OUTINVOICLine_LT.EAN := SalesInvoiceLine_PT."BET FN EAN Code";
+        OUTINVOICLine_LT."Vendor Item No." := SalesInvoiceLine_PT."No.";
+        OUTINVOICLine_LT."Customer Item No." := CopyStr(SalesInvoiceLine_PT."Item Reference No.", 1, MaxStrLen(OUTINVOICLine_LT."Customer Item No."));
+        OUTINVOICLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesInvoiceLine_PT."BET FN Size Run", SalesInvoiceLine_PT."BET FN Size");
+        OUTINVOICLine_LT.Colour := SalesInvoiceLine_PT."BET FN Colour";
+        OUTINVOICLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTINVOICLine_LT."Colour Description")); //BEDAV BL 02.01.2017
+        //statt: OUTINVOICLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description" //BEDAV BL 02.01.2017
+        OUTINVOICLine_LT."Item Description" := Item_LT.Description;
+        OUTINVOICLine_LT."Tariff No." := '';
+        OUTINVOICLine_LT."Product Group Code" := SalesInvoiceLine_PT."Item Category Code";
+        OUTINVOICLine_LT."Invoiced Quantity" := EDIMgt_LC.ConvertInternalQuantity(SalesInvoiceLine_PT.Quantity);
+        OUTINVOICLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesInvoiceLine_PT."Unit of Measure Code");
+        OUTINVOICLine_LT."Not Invoiced Quantity" := '';
+        OUTINVOICLine_LT."Net Weight" := EDIMgt_LC.ConvertInternalWeight(SalesInvoiceLine_PT."Net Weight");
+        OUTINVOICLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
+        OUTINVOICLine_LT."Tariff Regulation Type" := '';
+        OUTINVOICLine_LT."Discount Code" := '';
+        OUTINVOICLine_LT."Net Price" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Unit Price");
+        OUTINVOICLine_LT."Gross Price" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."BET FN Gross Sales Price LCY");
+        OUTINVOICLine_LT."Line Amount excl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT.Quantity * SalesInvoiceLine_PT."Unit Price");
+        OUTINVOICLine_LT."Line Amount incl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Line Amount");
+
+        RecRef_L.GetTable(SalesInvoiceLine_PT);
+        GetShipmentInformation(RecRef_L, OUTINVOICLine_LT."Delivery Receipt No.", OUTINVOICLine_LT."Shipment Date");
+
+        OUTINVOICLine_LT."Customer Order No." := SalesInvoiceHeader_PT."External Document No.";
+
+        if SalesInvoiceLine_PT."Line Discount Amount" <> 0 then begin
+            EDISetup_LT.Get();
+            OUTINVOICLine_LT."Charge Sign 1" := EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign");
+            OUTINVOICLine_LT."Calculation Sequence Index 1" := '';
+            OUTINVOICLine_LT."Charge % 1" := '';
+            OUTINVOICLine_LT."Charge Amount 1" := EDIMgt_LC.ConvertInternalPrice(-SalesInvoiceLine_PT."Line Discount Amount");
+            ;
+        end else begin
+            OUTINVOICLine_LT."Charge Sign 1" := '';
+            OUTINVOICLine_LT."Calculation Sequence Index 1" := '';
+            OUTINVOICLine_LT."Charge % 1" := '';
+            OUTINVOICLine_LT."Charge Amount 1" := '';
+        end;
+
+        OUTINVOICLine_LT."Charge Sign 2" := '';
+        OUTINVOICLine_LT."Calculation Sequence Index 2" := '';
+        OUTINVOICLine_LT."Charge % 2" := '';
+        OUTINVOICLine_LT."Charge Amount 2" := '';
+        OUTINVOICLine_LT."Charge Sign 3" := '';
+        OUTINVOICLine_LT."Calculation Sequence Index 3" := '';
+        OUTINVOICLine_LT."Charge % 3" := '';
+        OUTINVOICLine_LT."Charge Amount 3" := '';
+        OUTINVOICLine_LT."Order Response No." := '';
+        OUTINVOICLine_LT."Vendor Order No." := SalesInvoiceLine_PT."Order No.";
+        OUTINVOICLine_LT."VAT %" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."VAT %");
+        OUTINVOICLine_LT."Performance Date" := '';
+        OUTINVOICLine_LT."Salesreport No." := '';
+        OUTINVOICLine_LT."Posting Date" := EDIMgt_LC.ConvertInternalDate(SalesInvoiceLine_PT."BET FN Order Date");
+        OUTINVOICLine_LT."Order Date" := EDIMgt_LC.ConvertInternalDate(SalesInvoiceLine_PT."BET FN Order Date");
+        OUTINVOICLine_LT."Answer Date" := '';
+
+        OUTINVOICLine_LT."RECADV No." := '';
+        OUTINVOICLine_LT."RECADV Date" := '';
+        OUTINVOICLine_LT."INVRPT No." := '';
+        OUTINVOICLine_LT."INVRPT Date" := '';
+        OUTINVOICLine_LT."DESADV No." := '';
+        OUTINVOICLine_LT."DESADV Date" := '';
+        OUTINVOICLine_LT."Serial No." := '';
+        OUTINVOICLine_LT."Assortment Classification" := '';
+        OUTINVOICLine_LT."Charge No." := '';
+        OUTINVOICLine_LT."Campaign Item" := '';
+        OUTINVOICLine_LT."Invoice Unit of Measure" := '';
+        OUTINVOICLine_LT."Consumption Unit of Measure" := '';
+        OUTINVOICLine_LT."Size Description" := '';
+        OUTINVOICLine_LT."Quantity Shipped" := '';
+        OUTINVOICLine_LT."Recommended Sales Price" := '';
+        OUTINVOICLine_LT."Free Text" := '';
+        OUTINVOICLine_LT."Order Position No." := '';
+        OUTINVOICLine_LT.Modify();
+    end;
+
+    local procedure CreateOUTINVOICExtensionFromSlsInvoice(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; SalesInvoiceHeader_PT: Record "Sales Invoice Header")
+    var
+        BillToCustomer_LT: Record Customer;
+        SellToCustomer_LT: Record Customer;
+        OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
+        CompanyInformation_LT: Record "Company Information";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        Parameter_L: Code[10];
+        ErrorText_L: Text;
+    begin
+        BillToCustomer_LT.Get(SalesInvoiceHeader_PT."Bill-to Customer No.");
+        SellToCustomer_LT.Get(SalesInvoiceHeader_PT."Sell-to Customer No.");
+        CompanyInformation_LT.Get();
+
+        OUTINVOICHeaderExtension_LT.Init();
+        OUTINVOICHeaderExtension_LT."No." := OUTINVOICHeader_PT."No.";
+        OUTINVOICHeaderExtension_LT.Insert(true);
+
+        OUTINVOICHeaderExtension_LT."Source No." := OUTINVOICHeader_PT."Source No.";
+        OUTINVOICHeaderExtension_LT."Source Subtype" := OUTINVOICHeader_PT."Source Subtype";
+        OUTINVOICHeaderExtension_LT."Source Type" := OUTINVOICHeader_PT."Source Type";
+
+        //1 - 10
+        OUTINVOICHeaderExtension_LT."Record Key" := 'INVKO2';
+        OUTINVOICHeaderExtension_LT."Invoicing Party Name 1" := CopyStr(CompanyInformation_LT.Name, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 1"));
+        OUTINVOICHeaderExtension_LT."Invoicing Party Name 2" := CopyStr(CompanyInformation_LT."Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2"));
+        OUTINVOICHeaderExtension_LT."Invoicing Party Name 3" := '';
+        OUTINVOICHeaderExtension_LT."Invoicing Party Address" := CopyStr(CompanyInformation_LT.Address, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Address"));
+        OUTINVOICHeaderExtension_LT."Invoicing Party Post Code" := CompanyInformation_LT."Post Code";
+        OUTINVOICHeaderExtension_LT."Invoicing Party City" := CopyStr(CompanyInformation_LT.City, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient City"));
+        OUTINVOICHeaderExtension_LT."Invoicing Party Country Code" := CompanyInformation_LT."Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Name 1" := CopyStr(SalesInvoiceHeader_PT."Bill-to Name", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 1"));
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2" := CopyStr(SalesInvoiceHeader_PT."Bill-to Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2"));
+
+        //11 - 20
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Name 3" := '';
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Address" := CopyStr(SalesInvoiceHeader_PT."Bill-to Address", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Address"));
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Post Code" := SalesInvoiceHeader_PT."Bill-to Post Code";
+        OUTINVOICHeaderExtension_LT."Invoice Recipient City" := CopyStr(SalesInvoiceHeader_PT."Bill-to City", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient City"));
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Country Code" := SalesInvoiceHeader_PT."Bill-to Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Accounting Period" := '';
+        OUTINVOICHeaderExtension_LT."Regulation Method" := '';
+        OUTINVOICHeaderExtension_LT."Performing Party Code" := '';
+        OUTINVOICHeaderExtension_LT."Charge Reduction Code" := '';
+        OUTINVOICHeaderExtension_LT."Charge Reduction Free Text" := '';
+
+        //21 - 30
+        OUTINVOICHeaderExtension_LT."Sign Intra-Community Shipment" := '';
+        OUTINVOICHeaderExtension_LT."Sign Inventory Correction" := '';
+        OUTINVOICHeaderExtension_LT."Delivery Receipt Date" := '';
+        OUTINVOICHeaderExtension_LT."Delivery Report No." := '';
+        OUTINVOICHeaderExtension_LT."Delivery Report Date" := '';
+        OUTINVOICHeaderExtension_LT."Invoice List No." := '';
+        OUTINVOICHeaderExtension_LT."Invoice List Date" := '';
+        OUTINVOICHeaderExtension_LT."Contract No." := '';
+        OUTINVOICHeaderExtension_LT."Contract Date" := '';
+        OUTINVOICHeaderExtension_LT."Credit Memo Date" := '';
+
+        //31 - 40
+        OUTINVOICHeaderExtension_LT."Return Order No." := '';
+        OUTINVOICHeaderExtension_LT."Return Order Date" := '';
+        OUTINVOICHeaderExtension_LT."Referring Document No." := '';
+        OUTINVOICHeaderExtension_LT."Referring Document Date" := '';
+        OUTINVOICHeaderExtension_LT."Return Shipment No." := '';
+        OUTINVOICHeaderExtension_LT."Return Shipment Date" := '';
+        OUTINVOICHeaderExtension_LT."Vendor Customer No." := SalesInvoiceHeader_PT."Sell-to Customer No.";
+        OUTINVOICHeaderExtension_LT."Internal Customer No." := SellToCustomer_LT."Our Account No.";
+        OUTINVOICHeaderExtension_LT."Vendor Invoice Recipient No." := SalesInvoiceHeader_PT."Bill-to Customer No.";
+        OUTINVOICHeaderExtension_LT."Internal Invoice Recipient No." := BillToCustomer_LT."Our Account No.";
+
+        //41 - 50
+        OUTINVOICHeaderExtension_LT."Consignee Name 1" := CopyStr(SalesInvoiceHeader_PT."Ship-to Name", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Consignee Name 1"));
+        OUTINVOICHeaderExtension_LT."Consignee Name 2" := CopyStr(SalesInvoiceHeader_PT."Ship-to Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Consignee Name 2"));
+        OUTINVOICHeaderExtension_LT."Consignee Name 3" := '';
+        OUTINVOICHeaderExtension_LT."Consignee Address" := CopyStr(SalesInvoiceHeader_PT."Ship-to Address", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Consignee Address"));
+        OUTINVOICHeaderExtension_LT."Consignee Post Code" := SalesInvoiceHeader_PT."Ship-to Post Code";
+        OUTINVOICHeaderExtension_LT."Consignee City" := CopyStr(SalesInvoiceHeader_PT."Ship-to City", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Consignee City"));
+        OUTINVOICHeaderExtension_LT."Consignee Country Code" := SalesInvoiceHeader_PT."Ship-to Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Ship-to Aux. ID" := '';
+        OUTINVOICHeaderExtension_LT."Vendor System Customer No." := '';
+        OUTINVOICHeaderExtension_LT."Purchase Department" := '';
+
+        //51 - 60
+        OUTINVOICHeaderExtension_LT."Ship-to Contact" := '';
+        OUTINVOICHeaderExtension_LT."GLN End Recipient" := '';
+        OUTINVOICHeaderExtension_LT."End Recipient Name 1" := CopyStr(SalesInvoiceHeader_PT."Sell-to Customer Name", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient Name 1"));
+        OUTINVOICHeaderExtension_LT."End Recipient Name 2" := CopyStr(SalesInvoiceHeader_PT."Sell-to Customer Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient Name 2"));
+        OUTINVOICHeaderExtension_LT."End Recipient Name 3" := '';
+        OUTINVOICHeaderExtension_LT."End Recipient Address" := CopyStr(SalesInvoiceHeader_PT."Sell-to Address", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient Address"));
+        OUTINVOICHeaderExtension_LT."End Recipient Post Code" := SalesInvoiceHeader_PT."Sell-to Post Code";
+        OUTINVOICHeaderExtension_LT."End Recipient City" := CopyStr(SalesInvoiceHeader_PT."Sell-to City", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient City"));
+        OUTINVOICHeaderExtension_LT."End Recipient Country Code" := SalesInvoiceHeader_PT."Sell-to Country/Region Code";
+        OUTINVOICHeaderExtension_LT."End Recipient Aux. ID" := '';
+
+        //61 - 70
+        OUTINVOICHeaderExtension_LT."Business Letter Details" := '';
+        OUTINVOICHeaderExtension_LT."Customer Vendor No." := BillToCustomer_LT."Our Account No.";
+        OUTINVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeaderExtension_LT."Payment Recipient Name 1" := CopyStr(CompanyInformation_LT.Name, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 1"));
+        OUTINVOICHeaderExtension_LT."Payment Recipient Name 2" := CopyStr(CompanyInformation_LT."Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 2"));
+        OUTINVOICHeaderExtension_LT."Payment Recipient Name 3" := '';
+        OUTINVOICHeaderExtension_LT."Payment Recipient Address" := CopyStr(CompanyInformation_LT.Address, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Address"));
+        OUTINVOICHeaderExtension_LT."Payment Recipient Post Code" := CompanyInformation_LT."Post Code";
+        OUTINVOICHeaderExtension_LT."Payment Recipient City" := CopyStr(CompanyInformation_LT.City, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient City"));
+        OUTINVOICHeaderExtension_LT."Payment Recipient Country Code" := CompanyInformation_LT."Country/Region Code";
+
+        //71 - 77
+        OUTINVOICHeaderExtension_LT."Payment Recipient Aux. ID" := '';
+        OUTINVOICHeaderExtension_LT."VAT ID Payment Recipient" := CompanyInformation_LT."VAT Registration No.";
+        OUTINVOICHeaderExtension_LT."GLN Shipment Point" := '';
+        OUTINVOICHeaderExtension_LT."Base Amount Document Cond. 1" := '';
+        OUTINVOICHeaderExtension_LT."Base Amount Document Cond. 2" := '';
+        OUTINVOICHeaderExtension_LT."Base Amount Document Cond. 3" := '';
+        OUTINVOICHeaderExtension_LT."Free Text" := '';
+
+        OUTINVOICHeaderExtension_LT.Modify();
+    end;
+
+    local procedure GetResourcesFromSalesInvoice(var OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var ErrorText_P: Text)
+    var
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        TempEDIChargeSign_LTT: Record "BET FN EDI Charge Sign" temporary;
+        Resource_LT: Record Resource;
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        ChargeIndex_L: Integer;
+        NotDefinedForExportErr: Label '%1 %2 in %3 %4 %5 is not defined for export', Comment = '%1 %2 %3 %4 %5';
+        NotMoreThanThreeChargeTypesAllowedErr: Label 'Not more then 3 Charge Types allowed';
+        CannotBeEmptyErr: Label '%1 in %2 cannot be empty.', Comment = '%1 %2';
+    begin
+        TempEDIChargeSign_LTT.Reset();
+        TempEDIChargeSign_LTT.DeleteAll();
+
+        //1. Kopfrabatt
+        SalesInvoiceHeader_PT.CalcFields("Invoice Discount Amount");
+        if SalesInvoiceHeader_PT."Invoice Discount Amount" <> 0 then begin
+            EDISetup_LT.Get();
+            if EDISetup_LT."Discount Charge Sign" = '' then begin
+                ErrorText_P := StrSubstNo(CannotBeEmptyErr, EDISetup_LT.FieldCaption("Discount Charge Sign"), EDISetup_LT.TableCaption());
+                exit;
+            end;
+            if not UpdateChargeSignBuffer(EDISetup_LT."Discount Charge Sign", -SalesInvoiceHeader_PT."Invoice Discount Amount", TempEDIChargeSign_LTT, ErrorText_P) then
+                exit;
+        end;
+
+        //2. Ressourcen aus Zeilen
+        SalesInvoiceLine_LT.Reset();
+        SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
+        SalesInvoiceLine_LT.SetFilter(Type, '<>%1', SalesInvoiceLine_LT.Type::Item);
+        if SalesInvoiceLine_LT.FindSet() then
+            repeat
+                if SalesInvoiceLine_LT.Type <> SalesInvoiceLine_LT.Type::" " then
+                    if SalesInvoiceLine_LT.Type = SalesInvoiceLine_LT.Type::Resource then begin
+                        Resource_LT.Get(SalesInvoiceLine_LT."No.");
+                        if not UpdateChargeSignBuffer(Resource_LT."BET FN EDI Charge Sign Code", SalesInvoiceLine_LT."Line Amount", TempEDIChargeSign_LTT, ErrorText_P) then
+                            exit;
+                    end else
+                        if (SalesInvoiceLine_LT.Quantity <> 0) or (SalesInvoiceLine_LT."Line Amount" <> 0) then begin
+                            ErrorText_P := StrSubstNo(NotDefinedForExportErr, SalesInvoiceLine_LT.FieldCaption(Type), SalesInvoiceLine_LT.Type, SalesInvoiceLine_LT.TableCaption(), SalesInvoiceLine_LT."Document No.", SalesInvoiceLine_LT."Line No.");
+                            exit;
+                        end;
+            until SalesInvoiceLine_LT.Next() = 0;
+
+        TempEDIChargeSign_LTT.Reset();
+        if TempEDIChargeSign_LTT.FindSet() then begin
+            Clear(ChargeIndex_L);
+            repeat
+                ChargeIndex_L := ChargeIndex_L + 1;
+                case ChargeIndex_L of
+                    1:
+                        begin
+                            OUTINVOICHeader_PT."Charge Sign 1" := TempEDIChargeSign_LTT."Charge Sign";
+                            OUTINVOICHeader_PT."Calculation Sequence Index 1" := '';
+                            OUTINVOICHeader_PT."Charge % 1" := '';
+                            OUTINVOICHeader_PT."Charge Amount 1" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            OUTINVOICHeader_PT."Charge Amount 1 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
+                        end;
+                    2:
+                        begin
+                            OUTINVOICHeader_PT."Charge Sign 2" := TempEDIChargeSign_LTT."Charge Sign";
+                            OUTINVOICHeader_PT."Calculation Sequence Index 2" := '';
+                            OUTINVOICHeader_PT."Charge % 2" := '';
+                            OUTINVOICHeader_PT."Charge Amount 2" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            ;
+                            OUTINVOICHeader_PT."Charge Amount 2 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
+                        end;
+                    3:
+                        begin
+                            OUTINVOICHeader_PT."Charge Sign 3" := TempEDIChargeSign_LTT."Charge Sign";
+                            OUTINVOICHeader_PT."Calculation Sequence Index 3" := '';
+                            OUTINVOICHeader_PT."Charge % 3" := '';
+                            OUTINVOICHeader_PT."Charge Amount 3" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            OUTINVOICHeader_PT."Charge Amount 3 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
+                        end;
+                    else begin
+                            ErrorText_P := NotMoreThanThreeChargeTypesAllowedErr;
+                            exit;
+                        end;
+                end;
+            until TempEDIChargeSign_LTT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure CreateOUTINVOICFromSlsCrMemo(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
+    var
+        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
+        NextLineNo_L: Integer;
+    begin
+        NextLineNo_L := 1;
+        SalesCrMemoLine_LT.Reset();
+        SalesCrMemoLine_LT.SetRange("Document No.", SalesCrMemoHeader_PT."No.");
+        SalesCrMemoLine_LT.SetFilter(Quantity, '<>%1', 0);
+        SalesCrMemoLine_LT.SetRange(Type, SalesCrMemoLine_LT.Type::Item);
+
+        if SalesCrMemoLine_LT.FindSet(true, false) then begin
+            CreateOUTINVOICHeaderFromSlsCrMemoHeader(OUTINVOICHeader_LT, SalesCrMemoHeader_PT, EDIExportHandler_PT);
+            CreateOUTINVOICExtensionFromSlsCrMemo(OUTINVOICHeader_LT, SalesCrMemoHeader_PT);
+            repeat
+                CreateOUTINVOICLineFromSlsCrMemoLine(OUTINVOICHeader_LT, NextLineNo_L, SalesCrMemoHeader_PT, SalesCrMemoLine_LT);
+                NextLineNo_L += 1;
+            until SalesCrMemoLine_LT.Next() = 0;
+        end;
+    end;
+
+    local procedure CreateOUTINVOICHeaderFromSlsCrMemoHeader(var OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var EDIExportHandler_LT: Record "BET FN EDI Export Handler")
+    var
+        EDISetup_LT: Record "BET FN EDI Setup";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        Parameter_L: Code[10];
+        ErrorText_L: Text;
+        ValutaDate_L: Date;
+    begin
+        EDISetup_LT.Get();
+
+        //interne Felder
+        OUTINVOICHeader_PT.Init();
+        OUTINVOICHeader_PT."No." := '';
+        OUTINVOICHeader_PT.Insert(true);
+
+        OUTINVOICHeader_PT.Description := '';
+        OUTINVOICHeader_PT."Creation Date" := WorkDate();
+        OUTINVOICHeader_PT."Creation Time" := Time();
+
+        OUTINVOICHeader_PT."Source Type" := Database::"Sales Cr.Memo Header";
+        OUTINVOICHeader_PT."Source No." := SalesCrMemoHeader_PT."No.";
+        OUTINVOICHeader_PT."Source Subtype" := 0;
+        OUTINVOICHeader_PT."Export Entry No." := EDIExportHandler_LT."Entry No.";
+        OUTINVOICHeader_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesCrMemoHeader_PT."Sell-to Customer No.", 0);
+
+        //Kopfsatz Übertragung
+        OUTINVOICHeader_PT."Record Key" := 'BTEINV';
+        OUTINVOICHeader_PT."Message Name" := EDISetup_LT."INVOIC Message name";
+
+        OUTINVOICHeader_PT."ID Receiver" := GetINVOICReceiverFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", Parameter_L, ErrorText_L);
+        if OUTINVOICHeader_PT."ID Receiver" = '' then
+            OUTINVOICHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+
+        OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", Parameter_L, ErrorText_L);
+        if OUTINVOICHeader_PT."ID Sender" = '' then
+            OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+
+        //Kopfsatz 1
+        OUTINVOICHeader_PT."Record Key 2" := 'INVKOP';
+        OUTINVOICHeader_PT."INVOIC Document Type" := '381';
+        OUTINVOICHeader_PT."Invoice No." := SalesCrMemoHeader_PT."No.";
+        OUTINVOICHeader_PT."Invoice Date" := EDIMgt_LC.ConvertInternalDate(SalesCrMemoHeader_PT."Posting Date");
+
+        if SalesCrMemoHeader_PT."BET FN Value Date Date" = 0D then
+            ValutaDate_L := SalesCrMemoHeader_PT."Posting Date"
+        else
+            ValutaDate_L := SalesCrMemoHeader_PT."BET FN Value Date Date";
+
+        OUTINVOICHeader_PT."Valuta Date" := EDIMgt_LC.ConvertInternalDate(ValutaDate_L);
+
+        OUTINVOICHeader_PT."Delivery Receipt No." := '';
+        OUTINVOICHeader_PT."Customer Order No." := '';
+        OUTINVOICHeader_PT."Invoice No. Ref. Credit Memo" := '';
+        OUTINVOICHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."VAT ID Customer" := EDIMgt_LC.GetVATID(1, SalesCrMemoHeader_PT."Sell-to Customer No.", false);
+        OUTINVOICHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."VAT ID Vendor" := EDIMgt_LC.GetVATID(0, '', true);
+
+        if SalesCrMemoHeader_PT."Ship-to Code" <> '' then
+            OUTINVOICHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesCrMemoHeader_PT."Sell-to Customer No.", SalesCrMemoHeader_PT."Ship-to Code", Parameter_L, ErrorText_L)
+        else
+            OUTINVOICHeader_PT."GLN Consignee" := OUTINVOICHeader_PT."GLN Customer";
+
+        OUTINVOICHeader_PT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."VAT ID Invoice Recipient" := EDIMgt_LC.GetVATID(1, SalesCrMemoHeader_PT."Bill-to Customer No.", false);
+        OUTINVOICHeader_PT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."VAT ID Invoicing Party" := EDIMgt_LC.GetVATID(0, '', true);
+        OUTINVOICHeader_PT."VAT %" := '';
+        OUTINVOICHeader_PT."Currency Code" := EDIMgt_LC.GetEDICurrency(SalesCrMemoHeader_PT."Currency Code");
+        OUTINVOICHeader_PT."No. of Days for Discount 1" := Format(CalcDateDifference(SalesCrMemoHeader_PT."Pmt. Discount Date", ValutaDate_L));
+        OUTINVOICHeader_PT."Discount % 1" := EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT."Payment Discount %");
+        OUTINVOICHeader_PT."Transport Type Code" := '';
+        OUTINVOICHeader_PT."Means of Transport Type Code" := '';
+        OUTINVOICHeader_PT."Carrier Name" := '';
+        OUTINVOICHeader_PT."Shipment Methods INCOTERMS" := '';
+
+        //Zu-/Abschlagskennzeichen - Felder füllen
+        GetResourcesFromSalesCrMemo(OUTINVOICHeader_PT, SalesCrMemoHeader_PT, ErrorText_L);
+
+        OUTINVOICHeader_PT."Discount Date 1" := EDIMgt_LC.ConvertInternalDate(SalesCrMemoHeader_PT."Pmt. Discount Date");
+        OUTINVOICHeader_PT."Discount Amount 1" := '';
+        OUTINVOICHeader_PT."No. of Days for Discount 2" := '';
+        OUTINVOICHeader_PT."Discount % 2" := '';
+        OUTINVOICHeader_PT."Discount Date 2" := '';
+        OUTINVOICHeader_PT."Discount Amount 2" := '';
+        OUTINVOICHeader_PT."Payment Target Days" := Format(CalcDateDifference(SalesCrMemoHeader_PT."Due Date", ValutaDate_L));
+        OUTINVOICHeader_PT."Payment Target Date" := EDIMgt_LC.ConvertInternalDate(SalesCrMemoHeader_PT."Due Date");
+        OUTINVOICHeader_PT."Valuta Days" := Format(CalcDateDifference(ValutaDate_L, SalesCrMemoHeader_PT."Document Date"));
+        OUTINVOICHeader_PT."Bank Statement Number" := '';
+
+        //Summensatz
+        SalesCrMemoHeader_PT.CalcFields(Amount, "Amount Including VAT");
+        OUTINVOICHeader_PT."Record Key 3" := 'INVSUM';
+        OUTINVOICHeader_PT."Line Amount Sum" := EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT.Amount -
+                                                                               OUTINVOICHeader_PT."Charge Amount 1 (internal)" -
+                                                                               OUTINVOICHeader_PT."Charge Amount 2 (internal)" -
+                                                                               OUTINVOICHeader_PT."Charge Amount 3 (internal)");
+        OUTINVOICHeader_PT."Charge Amount Sum" := EDIMgt_LC.ConvertInternalPrice(OUTINVOICHeader_PT."Charge Amount 1 (internal)" +
+                                                                                 OUTINVOICHeader_PT."Charge Amount 2 (internal)" +
+                                                                                 OUTINVOICHeader_PT."Charge Amount 3 (internal)");
+        OUTINVOICHeader_PT."VAT Base Amount" := EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT.Amount);
+        OUTINVOICHeader_PT."VAT Amount Sum" := EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT."Amount Including VAT" - SalesCrMemoHeader_PT.Amount);
+        OUTINVOICHeader_PT."Payable Amount" := EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT."Amount Including VAT");
+        OUTINVOICHeader_PT."Discount Base Amount" := '';
+        OUTINVOICHeader_PT."VAT % 1" := '';
+        OUTINVOICHeader_PT."Line Amount Sum VAT % 1" := '';
+        OUTINVOICHeader_PT."VAT Amount Sum VAT % 1" := '';
+        OUTINVOICHeader_PT."Charge Amount Sum VAT % 1" := '';
+        OUTINVOICHeader_PT."VAT % 2" := '';
+        OUTINVOICHeader_PT."Line Amount Sum VAT % 2" := '';
+        OUTINVOICHeader_PT."VAT Amount Sum VAT % 2" := '';
+        OUTINVOICHeader_PT."Charge Amount Sum VAT % 2" := '';
+        OUTINVOICHeader_PT."Electronic Signature" := '';
+        OUTINVOICHeader_PT."Taxable Amount VAT % 1" := '';
+        OUTINVOICHeader_PT."Taxable Amount VAT % 2" := '';
+
+        OUTINVOICHeader_PT.Modify();
+    end;
+
+    local procedure CreateOUTINVOICLineFromSlsCrMemoLine(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; NextLineNo_P: Integer; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; SalesCreditMemoLine_PT: Record "Sales Cr.Memo Line")
+    var
+        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Item_LT: Record Item;
+        EDISetup_LT: Record "BET FN EDI Setup";
+        EDIChargeSign_LT: Record "BET FN EDI Charge Sign";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        RecRef_L: RecordRef;
+    begin
+        OUTINVOICLine_LT.Init();
+        OUTINVOICLine_LT."Document No." := OUTINVOICHeader_PT."No.";
+        OUTINVOICLine_LT."Line No." := NextLineNo_P * 10000;
+        OUTINVOICLine_LT.Insert();
+
+        OUTINVOICLine_LT."Source No." := SalesCreditMemoLine_PT."No.";
+        OUTINVOICLine_LT."Source Subtype" := 0;
+        OUTINVOICLine_LT."Source Type" := OUTINVOICHeader_PT."Source Type";
+        OUTINVOICLine_LT."Source Line No." := SalesCreditMemoLine_PT."Line No.";
+
+        Item_LT.Get(SalesCreditMemoLine_PT."No.");
+        ColoursAssigned_LT.Get(SalesCreditMemoLine_PT."No.", SalesCreditMemoLine_PT."BET FN Colour");
+
+        OUTINVOICLine_LT."Record Key" := 'INVPOS';
+        OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: Format(SalesCreditMemoLine_PT."Line No.");
+        OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
+        OUTINVOICLine_LT.EAN := SalesCreditMemoLine_PT."BET FN EAN Code";
+        OUTINVOICLine_LT."Vendor Item No." := SalesCreditMemoLine_PT."No.";
+        OUTINVOICLine_LT."Customer Item No." := CopyStr(SalesCreditMemoLine_PT."Item Reference No.", 1, MaxStrLen(OUTINVOICLine_LT."Customer Item No."));
+        OUTINVOICLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesCreditMemoLine_PT."BET FN Size Run", SalesCreditMemoLine_PT."BET FN Size");
+        OUTINVOICLine_LT.Colour := SalesCreditMemoLine_PT."BET FN Colour";
+        OUTINVOICLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
+        OUTINVOICLine_LT."Item Description" := Item_LT.Description;
+        OUTINVOICLine_LT."Tariff No." := '';
+        OUTINVOICLine_LT."Product Group Code" := SalesCreditMemoLine_PT."Item Category Code";
+        OUTINVOICLine_LT."Invoiced Quantity" := EDIMgt_LC.ConvertInternalQuantity(SalesCreditMemoLine_PT.Quantity);
+        OUTINVOICLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesCreditMemoLine_PT."Unit of Measure Code");
+        OUTINVOICLine_LT."Not Invoiced Quantity" := '';
+        OUTINVOICLine_LT."Net Weight" := EDIMgt_LC.ConvertInternalWeight(SalesCreditMemoLine_PT."Net Weight");
+        OUTINVOICLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
+        OUTINVOICLine_LT."Tariff Regulation Type" := '';
+        OUTINVOICLine_LT."Discount Code" := '';
+        OUTINVOICLine_LT."Net Price" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Unit Price");
+        OUTINVOICLine_LT."Gross Price" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."BET FN Gross Sales Price LCY");
+        OUTINVOICLine_LT."Line Amount excl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT.Quantity * SalesCreditMemoLine_PT."Unit Price");
+        OUTINVOICLine_LT."Line Amount incl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Line Amount");
+
+        RecRef_L.GetTable(SalesCreditMemoLine_PT);
+        GetShipmentInformation(RecRef_L, OUTINVOICLine_LT."Delivery Receipt No.", OUTINVOICLine_LT."Shipment Date");
+
+        OUTINVOICLine_LT."Customer Order No." := SalesCrMemoHeader_PT."External Document No.";
+
+        if SalesCreditMemoLine_PT."Line Discount Amount" <> 0 then begin
+            EDISetup_LT.Get();
+            OUTINVOICLine_LT."Charge Sign 1" := EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign");
+            OUTINVOICLine_LT."Calculation Sequence Index 1" := '';
+            OUTINVOICLine_LT."Charge % 1" := '';
+            OUTINVOICLine_LT."Charge Amount 1" := EDIMgt_LC.ConvertInternalPrice(-SalesCreditMemoLine_PT."Line Discount Amount");
+            ;
+        end else begin
+            OUTINVOICLine_LT."Charge Sign 1" := '';
+            OUTINVOICLine_LT."Calculation Sequence Index 1" := '';
+            OUTINVOICLine_LT."Charge % 1" := '';
+            OUTINVOICLine_LT."Charge Amount 1" := '';
+        end;
+
+        OUTINVOICLine_LT."Charge Sign 2" := '';
+        OUTINVOICLine_LT."Calculation Sequence Index 2" := '';
+        OUTINVOICLine_LT."Charge % 2" := '';
+        OUTINVOICLine_LT."Charge Amount 2" := '';
+        OUTINVOICLine_LT."Charge Sign 3" := '';
+        OUTINVOICLine_LT."Calculation Sequence Index 3" := '';
+        OUTINVOICLine_LT."Charge % 3" := '';
+        OUTINVOICLine_LT."Charge Amount 3" := '';
+        OUTINVOICLine_LT."Order Response No." := '';
+        OUTINVOICLine_LT."Vendor Order No." := SalesCreditMemoLine_PT."Order No.";
+        OUTINVOICLine_LT."VAT %" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."VAT %");
+        OUTINVOICLine_LT."Performance Date" := '';
+        OUTINVOICLine_LT."Salesreport No." := '';
+        OUTINVOICLine_LT."Posting Date" := EDIMgt_LC.ConvertInternalDate(SalesCreditMemoLine_PT."BET FN Order Date");
+        OUTINVOICLine_LT."Order Date" := EDIMgt_LC.ConvertInternalDate(SalesCreditMemoLine_PT."BET FN Order Date");
+        OUTINVOICLine_LT."Answer Date" := '';
+        OUTINVOICLine_LT."Shipment Date" := EDIMgt_LC.ConvertInternalDate(SalesCreditMemoLine_PT."Posting Date");
+        OUTINVOICLine_LT."RECADV No." := '';
+        OUTINVOICLine_LT."RECADV Date" := '';
+        OUTINVOICLine_LT."INVRPT No." := '';
+        OUTINVOICLine_LT."INVRPT Date" := '';
+        OUTINVOICLine_LT."DESADV No." := '';
+        OUTINVOICLine_LT."DESADV Date" := '';
+        OUTINVOICLine_LT."Serial No." := '';
+        OUTINVOICLine_LT."Assortment Classification" := '';
+        OUTINVOICLine_LT."Charge No." := '';
+        OUTINVOICLine_LT."Campaign Item" := '';
+        OUTINVOICLine_LT."Invoice Unit of Measure" := '';
+        OUTINVOICLine_LT."Consumption Unit of Measure" := '';
+        OUTINVOICLine_LT."Size Description" := '';
+        OUTINVOICLine_LT."Quantity Shipped" := '';
+        OUTINVOICLine_LT."Recommended Sales Price" := '';
+        OUTINVOICLine_LT."Free Text" := '';
+        OUTINVOICLine_LT."Order Position No." := '';
+        OUTINVOICLine_LT.Modify();
+    end;
+
+    local procedure CreateOUTINVOICExtensionFromSlsCrMemo(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
+    var
+        BillToCustomer_LT: Record Customer;
+        SellToCustomer_LT: Record Customer;
+        CompanyInformation_LT: Record "Company Information";
+        OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        Parameter_L: Code[10];
+        ErrorText_L: Text;
+    begin
+        BillToCustomer_LT.Get(SalesCrMemoHeader_PT."Bill-to Customer No.");
+        SellToCustomer_LT.Get(SalesCrMemoHeader_PT."Sell-to Customer No.");
+        CompanyInformation_LT.Get();
+
+        OUTINVOICHeaderExtension_LT.Init();
+        OUTINVOICHeaderExtension_LT."No." := OUTINVOICHeader_PT."No.";
+        OUTINVOICHeaderExtension_LT.Insert(true);
+
+        OUTINVOICHeaderExtension_LT."Source No." := OUTINVOICHeader_PT."Source No.";
+        OUTINVOICHeaderExtension_LT."Source Subtype" := OUTINVOICHeader_PT."Source Subtype";
+        OUTINVOICHeaderExtension_LT."Source Type" := OUTINVOICHeader_PT."Source Type";
+
+        //1 - 10
+        OUTINVOICHeaderExtension_LT."Record Key" := 'INVKO2';
+        OUTINVOICHeaderExtension_LT."Invoicing Party Name 1" := CopyStr(CompanyInformation_LT.Name, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 1"));
+        OUTINVOICHeaderExtension_LT."Invoicing Party Name 2" := CopyStr(CompanyInformation_LT."Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2"));
+        OUTINVOICHeaderExtension_LT."Invoicing Party Name 3" := '';
+        OUTINVOICHeaderExtension_LT."Invoicing Party Address" := CopyStr(CompanyInformation_LT.Address, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Address"));
+        OUTINVOICHeaderExtension_LT."Invoicing Party Post Code" := CompanyInformation_LT."Post Code";
+        OUTINVOICHeaderExtension_LT."Invoicing Party City" := CopyStr(CompanyInformation_LT.City, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient City"));
+        OUTINVOICHeaderExtension_LT."Invoicing Party Country Code" := CompanyInformation_LT."Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Name 1" := CopyStr(SalesCrMemoHeader_PT."Bill-to Name", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 1"));
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2" := CopyStr(SalesCrMemoHeader_PT."Bill-to Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2"));
+
+        //11 - 20
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Name 3" := '';
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Address" := CopyStr(SalesCrMemoHeader_PT."Bill-to Address", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Address"));
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Post Code" := SalesCrMemoHeader_PT."Bill-to Post Code";
+        OUTINVOICHeaderExtension_LT."Invoice Recipient City" := CopyStr(SalesCrMemoHeader_PT."Bill-to City", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient City"));
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Country Code" := SalesCrMemoHeader_PT."Bill-to Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Accounting Period" := '';
+        OUTINVOICHeaderExtension_LT."Regulation Method" := '';
+        OUTINVOICHeaderExtension_LT."Performing Party Code" := '';
+        OUTINVOICHeaderExtension_LT."Charge Reduction Code" := '';
+        OUTINVOICHeaderExtension_LT."Charge Reduction Free Text" := '';
+
+        //21 - 30
+        OUTINVOICHeaderExtension_LT."Sign Intra-Community Shipment" := '';
+        OUTINVOICHeaderExtension_LT."Sign Inventory Correction" := '';
+        OUTINVOICHeaderExtension_LT."Delivery Receipt Date" := '';
+        OUTINVOICHeaderExtension_LT."Delivery Report No." := '';
+        OUTINVOICHeaderExtension_LT."Delivery Report Date" := '';
+        OUTINVOICHeaderExtension_LT."Invoice List No." := '';
+        OUTINVOICHeaderExtension_LT."Invoice List Date" := '';
+        OUTINVOICHeaderExtension_LT."Contract No." := '';
+        OUTINVOICHeaderExtension_LT."Contract Date" := '';
+        OUTINVOICHeaderExtension_LT."Credit Memo Date" := '';
+
+        //31 - 40
+        OUTINVOICHeaderExtension_LT."Return Order No." := '';
+        OUTINVOICHeaderExtension_LT."Return Order Date" := '';
+        OUTINVOICHeaderExtension_LT."Referring Document No." := '';
+        OUTINVOICHeaderExtension_LT."Referring Document Date" := '';
+        OUTINVOICHeaderExtension_LT."Return Shipment No." := '';
+        OUTINVOICHeaderExtension_LT."Return Shipment Date" := '';
+        OUTINVOICHeaderExtension_LT."Vendor Customer No." := SalesCrMemoHeader_PT."Sell-to Customer No.";
+        OUTINVOICHeaderExtension_LT."Internal Customer No." := SellToCustomer_LT."Our Account No.";
+        OUTINVOICHeaderExtension_LT."Vendor Invoice Recipient No." := SalesCrMemoHeader_PT."Bill-to Customer No.";
+        OUTINVOICHeaderExtension_LT."Internal Invoice Recipient No." := BillToCustomer_LT."Our Account No.";
+
+        //41 - 50
+        OUTINVOICHeaderExtension_LT."Consignee Name 1" := '';
+        OUTINVOICHeaderExtension_LT."Consignee Name 2" := '';
+        OUTINVOICHeaderExtension_LT."Consignee Name 3" := '';
+        OUTINVOICHeaderExtension_LT."Consignee Address" := '';
+        OUTINVOICHeaderExtension_LT."Consignee Post Code" := '';
+        OUTINVOICHeaderExtension_LT."Consignee City" := '';
+        OUTINVOICHeaderExtension_LT."Consignee Country Code" := '';
+        OUTINVOICHeaderExtension_LT."Ship-to Aux. ID" := '';
+        OUTINVOICHeaderExtension_LT."Vendor System Customer No." := '';
+        OUTINVOICHeaderExtension_LT."Purchase Department" := '';
+
+        //51 - 60
+        OUTINVOICHeaderExtension_LT."Ship-to Contact" := '';
+        OUTINVOICHeaderExtension_LT."GLN End Recipient" := '';
+        OUTINVOICHeaderExtension_LT."End Recipient Name 1" := CopyStr(SalesCrMemoHeader_PT."Sell-to Customer Name", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient Name 1"));
+        OUTINVOICHeaderExtension_LT."End Recipient Name 2" := CopyStr(SalesCrMemoHeader_PT."Sell-to Customer Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient Name 2"));
+        OUTINVOICHeaderExtension_LT."End Recipient Name 3" := '';
+        OUTINVOICHeaderExtension_LT."End Recipient Address" := CopyStr(SalesCrMemoHeader_PT."Sell-to Address", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient Address"));
+        OUTINVOICHeaderExtension_LT."End Recipient Post Code" := SalesCrMemoHeader_PT."Sell-to Post Code";
+        OUTINVOICHeaderExtension_LT."End Recipient City" := CopyStr(SalesCrMemoHeader_PT."Sell-to City", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient City"));
+        OUTINVOICHeaderExtension_LT."End Recipient Country Code" := SalesCrMemoHeader_PT."Sell-to Country/Region Code";
+        OUTINVOICHeaderExtension_LT."End Recipient Aux. ID" := '';
+
+        //61 - 70
+        OUTINVOICHeaderExtension_LT."Business Letter Details" := '';
+        OUTINVOICHeaderExtension_LT."Customer Vendor No." := BillToCustomer_LT."Our Account No.";
+        OUTINVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeaderExtension_LT."Payment Recipient Name 1" := CopyStr(CompanyInformation_LT.Name, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 1"));
+        OUTINVOICHeaderExtension_LT."Payment Recipient Name 2" := CopyStr(CompanyInformation_LT."Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 2"));
+        OUTINVOICHeaderExtension_LT."Payment Recipient Name 3" := '';
+        OUTINVOICHeaderExtension_LT."Payment Recipient Address" := CopyStr(CompanyInformation_LT.Address, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Address"));
+        OUTINVOICHeaderExtension_LT."Payment Recipient Post Code" := CompanyInformation_LT."Post Code";
+        OUTINVOICHeaderExtension_LT."Payment Recipient City" := CopyStr(CompanyInformation_LT.City, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient City"));
+        OUTINVOICHeaderExtension_LT."Payment Recipient Country Code" := CompanyInformation_LT."Country/Region Code";
+
+        //71 - 77
+        OUTINVOICHeaderExtension_LT."Payment Recipient Aux. ID" := '';
+        OUTINVOICHeaderExtension_LT."VAT ID Payment Recipient" := CompanyInformation_LT."VAT Registration No.";
+        OUTINVOICHeaderExtension_LT."GLN Shipment Point" := '';
+        OUTINVOICHeaderExtension_LT."Base Amount Document Cond. 1" := '';
+        OUTINVOICHeaderExtension_LT."Base Amount Document Cond. 2" := '';
+        OUTINVOICHeaderExtension_LT."Base Amount Document Cond. 3" := '';
+        OUTINVOICHeaderExtension_LT."Free Text" := '';
+
+        OUTINVOICHeaderExtension_LT.Modify();
+    end;
+
+    local procedure GetResourcesFromSalesCrMemo(var OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var ErrorText_P: Text)
+    var
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        Resource_LT: Record Resource;
+        TempEDIChargeSign_LTT: Record "BET FN EDI Charge Sign" temporary;
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        ChargeIndex_L: Integer;
+        NotDefinedForExportErr: Label '%1 %2 in %3 %4 %5 is not defined for export', Comment = '%1 %2 %3 %4 %5';
+        NotMoreThanThreeChargeTypesAllowedErr: Label 'Not more then 3 Charge Types allowed.';
+        CannotBeEmptyErr: Label '%1 in %2 cannot be empty.', Comment = '%1 %2';
+    begin
+        TempEDIChargeSign_LTT.Reset();
+        TempEDIChargeSign_LTT.DeleteAll();
+
+        //1. Kopfrabatt
+        SalesCrMemoHeader_PT.CalcFields("Invoice Discount Amount");
+        if SalesCrMemoHeader_PT."Invoice Discount Amount" <> 0 then begin
+            EDISetup_LT.Get();
+            if EDISetup_LT."Discount Charge Sign" = '' then begin
+                ErrorText_P := StrSubstNo(CannotBeEmptyErr, EDISetup_LT.FieldCaption("Discount Charge Sign"), EDISetup_LT.TableCaption());
+                exit;
+            end;
+            if not UpdateChargeSignBuffer(EDISetup_LT."Discount Charge Sign", -SalesCrMemoHeader_PT."Invoice Discount Amount", TempEDIChargeSign_LTT, ErrorText_P) then
+                exit;
+        end;
+
+        //2. Ressourcen aus Zeilen
+        SalesCrMemoLine_LT.Reset();
+        SalesCrMemoLine_LT.SetRange("Document No.", SalesCrMemoHeader_PT."No.");
+        SalesCrMemoLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::Item);
+        if SalesCrMemoLine_LT.FindSet() then
+            repeat
+                if SalesCrMemoLine_LT.Type <> SalesCrMemoLine_LT.Type::" " then
+                    if SalesCrMemoLine_LT.Type = SalesCrMemoLine_LT.Type::Resource then begin
+                        Resource_LT.Get(SalesCrMemoLine_LT."No.");
+                        if not UpdateChargeSignBuffer(Resource_LT."BET FN EDI Charge Sign Code", SalesCrMemoLine_LT."Line Amount", TempEDIChargeSign_LTT, ErrorText_P) then
+                            exit;
+                    end else
+                        if (SalesCrMemoLine_LT.Quantity <> 0) or (SalesCrMemoLine_LT."Line Amount" <> 0) then begin
+                            ErrorText_P := StrSubstNo(NotDefinedForExportErr, SalesCrMemoLine_LT.FieldCaption(Type), SalesCrMemoLine_LT.Type, SalesCrMemoLine_LT.TableCaption(), SalesCrMemoLine_LT."Document No.", SalesCrMemoLine_LT."Line No.");
+                            exit; //BEDAV BL 15.02.2017
+                        end;
+            until SalesCrMemoLine_LT.Next() = 0;
+
+        TempEDIChargeSign_LTT.Reset();
+        if TempEDIChargeSign_LTT.FindSet() then begin
+            Clear(ChargeIndex_L);
+            repeat
+                ChargeIndex_L := ChargeIndex_L + 1;
+                case ChargeIndex_L of
+                    1:
+                        begin
+                            OUTINVOICHeader_PT."Charge Sign 1" := TempEDIChargeSign_LTT."Charge Sign";
+                            OUTINVOICHeader_PT."Calculation Sequence Index 1" := '';
+                            OUTINVOICHeader_PT."Charge % 1" := '';
+                            OUTINVOICHeader_PT."Charge Amount 1" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            OUTINVOICHeader_PT."Charge Amount 1 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
+                        end;
+                    2:
+                        begin
+                            OUTINVOICHeader_PT."Charge Sign 2" := TempEDIChargeSign_LTT."Charge Sign";
+                            OUTINVOICHeader_PT."Calculation Sequence Index 2" := '';
+                            OUTINVOICHeader_PT."Charge % 2" := '';
+                            OUTINVOICHeader_PT."Charge Amount 2" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            ;
+                            OUTINVOICHeader_PT."Charge Amount 2 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
+                        end;
+                    3:
+                        begin
+                            OUTINVOICHeader_PT."Charge Sign 3" := TempEDIChargeSign_LTT."Charge Sign";
+                            OUTINVOICHeader_PT."Calculation Sequence Index 3" := '';
+                            OUTINVOICHeader_PT."Charge % 3" := '';
+                            OUTINVOICHeader_PT."Charge Amount 3" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            OUTINVOICHeader_PT."Charge Amount 3 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
+                        end;
+                    else
+                        ErrorText_P := NotMoreThanThreeChargeTypesAllowedErr;
+                end;
+            until TempEDIChargeSign_LTT.Next() = 0;
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetHideDialog(HideDialog_P: Boolean)
+    begin
+        HideDialog_G := HideDialog_P;
+    end;
+
+    local procedure UpdateChargeSignBuffer(ChargeSignCode_P: Code[10]; ChargeAmount_P: Decimal; var TempEDIChargeSign_PTT: Record "BET FN EDI Charge Sign" temporary; var ErrorText_P: Text): Boolean
+    var
+        EDIChargeSign_LT: Record "BET FN EDI Charge Sign";
+        IsEmptyOrCannotBeFoundErr: Label '%1 in %2 %3 ist empty or cannot be found.', Comment = '%1 %2 %3';
+    begin
+        if (not EDIChargeSign_LT.Get(ChargeSignCode_P)) or (EDIChargeSign_LT."Charge Sign" = '') then begin
+            ErrorText_P := StrSubstNo(IsEmptyOrCannotBeFoundErr, EDIChargeSign_LT.FieldCaption("Charge Sign"), EDIChargeSign_LT.TableCaption(), ChargeSignCode_P);
+            exit(false);
+        end;
+
+        if not TempEDIChargeSign_PTT.Get(EDIChargeSign_LT.Code) then begin
+            TempEDIChargeSign_PTT.Init();
+            TempEDIChargeSign_PTT.TransferFields(EDIChargeSign_LT);
+            TempEDIChargeSign_PTT."Decimal Buffer" := ChargeAmount_P;
+            TempEDIChargeSign_PTT.Insert();
+        end else begin
+            TempEDIChargeSign_PTT."Decimal Buffer" := TempEDIChargeSign_PTT."Decimal Buffer" + ChargeAmount_P;
+            TempEDIChargeSign_PTT.Modify();
+        end;
+
+        exit(true);
+    end;
+
+    local procedure GetINVOICReceiverFromEdiPartnerCode(EdiPartnerCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text) GLN_RP: Code[13]
+    var
+        EDIPartner_LT: Record "BET FN EDI Partner";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+    begin
+        GLN_RP := '';
+        ErrorText_P := '';
+        if EdiPartnerCode_P = '' then
+            exit('');
+
+        EDIPartner_LT.Get(EdiPartnerCode_P);
+
+        Clear(EDIMgt_LC);
+        EDIMgt_LC.SetSkipError(true);
+        case EDIPartner_LT."Message Receiver Type" of
+            EDIPartner_LT."Message Receiver Type INVOIC"::Customer:
+                GLN_RP := EDIMgt_LC.GetGLN(1, EDIPartner_LT."Message Receiver INVOIC", '', Parameter_P, ErrorText_P);
+            EDIPartner_LT."Message Receiver Type INVOIC"::Vendor:
+                GLN_RP := EDIMgt_LC.GetGLN(0, EDIPartner_LT."Message Receiver INVOIC", '', Parameter_P, ErrorText_P);
+            else
+                GLN_RP := '';
+        end;
+
+        exit(GLN_RP);
+    end;
+
+    local procedure GetShipmentInformation(RecRef_P: RecordRef; var ShipmentNo_P: Text[35]; var ShipmentDate_P: Text[8])
+    var
+        EDISetup_LT: Record "BET FN EDI Setup";
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
+        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
+        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+    begin
+        ShipmentDate_P := '';
+        ShipmentNo_P := '';
+
+        case RecRef_P.Name() of
+            SalesInvoiceLine_LT.TableName():
+                begin
+                    RecRef_P.SetTable(SalesInvoiceLine_LT);
+                    EDISetup_LT.Get();
+                    case EDISetup_LT."OUT DESADV Source Type" of
+                        EDISetup_LT."OUT DESADV Source Type"::"Sales Shipment":
+                            begin
+                                ShipmentNo_P := SalesInvoiceLine_LT."Shipment No.";
+                                if SalesShipmentLine_LT.Get(SalesInvoiceLine_LT."Shipment No.", SalesInvoiceLine_LT."Shipment Line No.") then //BEDAV BL 03.01.2017
+                                    ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(SalesShipmentLine_LT."Posting Date"); //BEDAV BL 03.01.2017 statt: SalesInvoiceLine_LT."Posting Date"
+                            end;
+                        EDISetup_LT."OUT DESADV Source Type"::"Posted Warehouse Shipment":
+                            //BEDAV BL 03.01.2017...
+                            if PostedWhseShipmentLine_LT.Get(SalesInvoiceLine_LT."BET FN Posted Whse Shpt No", SalesInvoiceLine_LT."BET FN Posted Whse Shpt Ln No") then begin
+                                ShipmentNo_P := PostedWhseShipmentLine_LT."No.";
+                                ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(PostedWhseShipmentLine_LT."Posting Date");
+                            end else begin
+                                ShipmentNo_P := SalesInvoiceLine_LT."Shipment No.";
+                                if SalesShipmentLine_LT.Get(SalesInvoiceLine_LT."Shipment No.", SalesInvoiceLine_LT."Shipment Line No.") then
+                                    ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(SalesShipmentLine_LT."Posting Date");
+                            end;
+                    /*statt:
+                    PostedWhseShipmentLine_LT.Get(SalesInvoiceLine_LT."Posted Whs. Shipm. No.",SalesInvoiceLine_LT."Posted Whs. Shipm. Line No.");
+                    ShipmentNo_P := PostedWhseShipmentLine_LT."No.";
+                    ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(PostedWhseShipmentLine_LT."Posting Date");
+                    */
+                    //...BEDAV BL 03.01.2017
+                    /*BEDAV BL 03.01.2017 auskomm.
+                    ELSE BEGIN
+                      ShipmentNo_P := SalesInvoiceLine_LT."Shipment No.";
+                      ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(SalesInvoiceLine_LT."Posting Date");
+                    end;
+                    */
+                    end;
+                end;
+            SalesCrMemoLine_LT.TableName():
+                begin
+                    RecRef_P.SetTable(SalesCrMemoLine_LT);
+                    //BEDAV BL 03.01.2017...
+                    ShipmentNo_P := SalesCrMemoLine_LT."Return Receipt No.";
+                    if ReturnReceiptLine_LT.Get(SalesCrMemoLine_LT."Return Receipt No.", SalesCrMemoLine_LT."Return Receipt Line No.") then
+                        ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(ReturnReceiptLine_LT."Shipment Date");
+                    /*statt:
+                    ReturnReceiptLine_LT.Get(SalesCrMemoLine_LT."Return Receipt No.",SalesCrMemoLine_LT."Return Receipt Line No.");
+                    ShipmentNo_P := ReturnReceiptLine_LT."Document No.";
+                    ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(ReturnReceiptLine_LT."Shipment Date");
+                    */
+                    //...BEDAV BL 03.01.2017
+                end;
+            else
+                exit;
+        end;
+
+        exit;
+
+    end;
+
+    [Scope('OnPrem')]
+    procedure UpdateInvoiceDifference(var PurchaseHeader_PT: Record "Purchase Header")
+    begin
+        // beterna SKe 17.06.2019
+        // BEDAV CZ 24.02.16 aus COD 415 Release Purchase Document
+        PurchaseHeader_PT."BET FN Invoice Amount Diff" := 0;
+        PurchaseHeader_PT."BET FN Released User" := '';
+        PurchaseHeader_PT."BET FN Released Date" := 0D;
+        PurchaseHeader_PT."BET FN Released Time" := 0T;
+        if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) or
+            (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo")
+        then begin
+            CalcInvoiceDifference_FN(PurchaseHeader_PT);
+            PurchaseHeader_PT."BET FN Released User" := UserId();
+            PurchaseHeader_PT."BET FN Released Date" := Today();
+            PurchaseHeader_PT."BET FN Released Time" := Time();
+        end;
+
+    end;
+
+    [Scope('OnPrem')]
+    local procedure CalcInvoiceDifference_FN(var PurchaseHeader_PT: Record "Purchase Header")
+    var
+        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+        ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
+    begin
+        // Fashion BEDAV CZ 24.02.16
+        // Rechnungsbetrag Differenz berechnen und EDI IN INVOIC aktualisieren
+        if PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"] then begin
+            PurchaseHeader_PT.TestField(Status, PurchaseHeader_PT.Status::Released);
+            PurchaseHeader_PT.CalcFields("Amount Including VAT");
+            PurchaseHeader_PT."BET FN Invoice Amount Diff" := PurchaseHeader_PT."BET FN Check Total Document" - PurchaseHeader_PT."Amount Including VAT";
+
+            if PurchaseHeader_PT."BET FN Source Type" in [Database::"BET FN IN INVOIC Header"] then begin
+                ININVOICHeader_LT.LockTable();
+                if ININVOICHeader_LT.Get(PurchaseHeader_PT."BET FN Source No") then begin
+                    Clear(ININVOICMgt_LC);
+                    ININVOICMgt_LC.UpdateInInvoicAmount(PurchaseHeader_PT, ININVOICHeader_LT);
+                    ININVOICHeader_LT.Modify();
+                end;
+            end;
+        end;
+    end;
+
+    local procedure CalcDateDifference(Date1_P: Date; Date2_P: Date): Integer
+    begin
+        if (Date1_P <> 0D) and (Date2_P <> 0D) then
+            exit(Date1_P - Date2_P)
+        else
+            exit(0);
+    end;
+}
+

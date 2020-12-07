@@ -1,0 +1,85 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
+page 5407754 "BET FN EDI Error Codes"
+{
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'EDI Error Codes';
+    PageType = List;
+    SourceTable = "BET FN EDI Error Codes";
+
+    layout
+    {
+        area(content)
+        {
+            repeater(Group)
+            {
+                field("Error Code"; "Error Code")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Code.';
+                }
+                field("Message Type"; "Message Type")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Message Type.';
+                }
+                field("Error Description"; "Error Description")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Error Description.';
+                }
+            }
+        }
+        area(factboxes)
+        {
+            systempart(Control71506; Notes)
+            {
+                ApplicationArea = All;
+            }
+            systempart(Control71507; Links)
+            {
+                ApplicationArea = All;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            action("EDI Fehlercodes Einrichtung")
+            {
+                ApplicationArea = All;
+                Image = Setup;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                RunObject = Page "BET FN EDI Error Codes Setup";
+                ToolTip = 'EDI Fehlercodes Einrichtung';
+            }
+        }
+        area(creation)
+        {
+            action("EDI Fehlercodes initialisieren")
+            {
+                ApplicationArea = All;
+                Image = Default;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ToolTip = 'EDI Fehlercodes initialisieren';
+
+                trigger OnAction()
+                begin
+                    CreateEdiErrorCodes();
+                end;
+            }
+        }
+    }
+}
+

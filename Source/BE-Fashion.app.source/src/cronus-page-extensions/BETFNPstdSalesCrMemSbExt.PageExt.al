@@ -1,0 +1,61 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407814 "BET FN Pstd Sales Cr MemSb Ext" extends "Posted Sales Cr. Memo Subform"
+{
+    layout
+    {
+        addafter("No.")
+        {
+            field("No. 2"; "BET FN No 2")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the No. 2.';
+            }
+        }
+
+        addafter("Return Reason Code")
+        {
+            field(Colour; "BET FN Colour")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour.';
+            }
+            field("Colour Description"; "BET FN Colour Description")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour Description.';
+            }
+            field("Size Run"; "BET FN Size Run")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size Run.';
+            }
+            field(Size; "BET FN Size")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size.';
+            }
+        }
+    }
+
+    actions
+    {
+        addafter(DocumentLineTracking)
+        {
+            action("BET FN DocCommissionLines")
+            {
+                ApplicationArea = All;
+                Caption = 'Commission Lines';
+                Tooltip = 'Commission Lines';
+                Image = LineDiscount;
+                RunObject = Page "BET FN Posted Doc Comm Lns";
+                RunPageLink = Type = CONST(Sale),
+                                  "Posted Document No." = FIELD("Document No."),
+                                  "Posted Document Line No." = FIELD("Line No.");
+                RunPageMode = View;
+            }
+        }
+    }
+}

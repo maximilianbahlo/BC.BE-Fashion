@@ -79,7 +79,7 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.FindSet();
         REPEAT
-            PurchaseLine.TESTFIELD(Status, PurchaseLine.Status::Released);
+            PurchaseLine.TESTFIELD("BET FN Status", PurchaseLine."BET FN Status"::Released);
         UNTIL PurchaseLine.Next() = 0;
     end;
 
@@ -108,7 +108,7 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.FindSet();
         REPEAT
-            PurchaseLine.TESTFIELD(Status, PurchaseLine.Status::Released);
+            PurchaseLine.TESTFIELD("BET FN Status", PurchaseLine."BET FN Status"::Released);
         UNTIL PurchaseLine.Next() = 0;
 
         // [WHEN] Einkaufsbestellung zurücksetzen
@@ -123,7 +123,7 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.FindSet();
         REPEAT
-            PurchaseLine.TESTFIELD(Status, PurchaseLine.Status::Open);
+            PurchaseLine.TESTFIELD("BET FN Status", PurchaseLine."BET FN Status"::Open);
         UNTIL PurchaseLine.Next() = 0;
     end;
 
@@ -162,7 +162,7 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseHeaderArchive.SetRange("Doc. No. Occurrence", PurchaseHeader."Doc. No. Occurrence");
         PurchaseHeaderArchive.SetRange("Version No.", 1);
         PurchaseHeaderArchive.FindFirst();
-        PurchaseHeaderArchive.TESTFIELD("Deleted manually", TRUE);
+        PurchaseHeaderArchive.TESTFIELD("BET FN Deleted Manually", TRUE);
     end;
 
     [Test]
@@ -289,18 +289,18 @@ codeunit 92005 "FN Purchase Documents"
             PurchRcptLine.TESTFIELD("No.", PurchaseLine."No.");
             PurchRcptLine.TESTFIELD("Variant Code", PurchaseLine."Variant Code");
             PurchRcptLine.TESTFIELD("Item Category Code", PurchaseLine."Item Category Code");
-            PurchRcptLine.TESTFIELD("Size Run", PurchaseLine."Size Run");
-            PurchRcptLine.TESTFIELD(Size, PurchaseLine.Size);
-            PurchRcptLine.TESTFIELD("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
-            PurchRcptLine.TESTFIELD(Colour, PurchaseLine.Colour);
-            PurchRcptLine.TESTFIELD(Season, PurchaseLine.Season);
-            PurchRcptLine.TESTFIELD("Order Season", PurchaseLine."Order Season");
-            PurchRcptLine.TESTFIELD(Brand, PurchaseLine.Brand);
-            PurchRcptLine.TESTFIELD("Order Type (variable)", PurchaseLine."Order Type (variable)");
-            PurchRcptLine.TESTFIELD(Division, PurchaseLine.Division);
-            PurchRcptLine.TESTFIELD("Main Waregroup", PurchaseLine."Main Waregroup");
-            PurchRcptLine.TESTFIELD("Agent No.", PurchaseLine."Agent No.");
-            PurchRcptLine.TESTFIELD("Purchaser Code", PurchaseLine."Purchaser Code");
+            PurchRcptLine.TESTFIELD("BET FN Size Run", PurchaseLine."BET FN Size Run");
+            PurchRcptLine.TESTFIELD("BET FN Size", PurchaseLine."BET FN Size");
+            PurchRcptLine.TESTFIELD("BET FN Statistic Colour Code", PurchaseLine."BET FN Statistic Colour Code");
+            PurchRcptLine.TESTFIELD("BET FN Colour", PurchaseLine."BET FN Colour");
+            PurchRcptLine.TESTFIELD("BET FN Season", PurchaseLine."BET FN Season");
+            PurchRcptLine.TESTFIELD("BET FN Order Season", PurchaseLine."BET FN Order Season");
+            PurchRcptLine.TESTFIELD("BET FN Brand", PurchaseLine."BET FN Brand");
+            PurchRcptLine.TESTFIELD("BET FN Order Type Variable", PurchaseLine."BET FN Order Type Variable");
+            PurchRcptLine.TESTFIELD("BET FN Division", PurchaseLine."BET FN Division");
+            PurchRcptLine.TESTFIELD("BET FN Main Waregroup", PurchaseLine."BET FN Main Waregroup");
+            PurchRcptLine.TESTFIELD("BET FN Agent No", PurchaseLine."BET FN Agent No");
+            PurchRcptLine.TESTFIELD("BET FN Purchaser Code", PurchaseLine."BET FN Purchaser Code");
 
             // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
             PostedWhseReceiptLine.Reset();
@@ -313,15 +313,15 @@ codeunit 92005 "FN Purchase Documents"
             PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine.TABLECAPTION,
               PostedWhseReceiptLine.TABLECAPTION));
             PostedWhseReceiptLine.TESTFIELD("Item No.", PurchaseLine."No.");
-            PostedWhseReceiptLine.TESTFIELD("Item No. 2", PurchaseLine."No. 2");
+            PostedWhseReceiptLine.TESTFIELD("BET FN Item No 2", PurchaseLine."BET FN No 2");
             PostedWhseReceiptLine.TESTFIELD("Variant Code", PurchaseLine."Variant Code");
-            PostedWhseReceiptLine.TESTFIELD("Size Run", PurchaseLine."Size Run");
-            PostedWhseReceiptLine.TESTFIELD(Size, PurchaseLine.Size);
-            PostedWhseReceiptLine.TESTFIELD("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
-            PostedWhseReceiptLine.TESTFIELD(Colour, PurchaseLine.Colour);
+            PostedWhseReceiptLine.TESTFIELD("BET FN Size Run", PurchaseLine."BET FN Size Run");
+            PostedWhseReceiptLine.TESTFIELD("BET FN Size", PurchaseLine."BET FN Size");
+            PostedWhseReceiptLine.TESTFIELD("BET FN Statistic Colour Code", PurchaseLine."BET FN Statistic Colour Code");
+            PostedWhseReceiptLine.TESTFIELD("BET FN Colour", PurchaseLine."BET FN Colour");
 
-            PurchRcptLine.TESTFIELD("Posted Whs. Receipt No.", PostedWhseReceiptLine."No.");
-            PurchRcptLine.TESTFIELD("Posted Whs. Receipt Line No.", PostedWhseReceiptLine."Line No.");
+            PurchRcptLine.TESTFIELD("BET FN Posted Whse Rcpt No", PostedWhseReceiptLine."No.");
+            PurchRcptLine.TESTFIELD("BET FN Posted Whse Rcpt Ln No", PostedWhseReceiptLine."Line No.");
 
             // [THEN] Prüfe Artikelposten (Artikel, Mengen etc.)
             ItemLedgerEntry.Reset();
@@ -335,17 +335,17 @@ codeunit 92005 "FN Purchase Documents"
             ItemLedgerEntry.TESTFIELD("Item No.", PurchRcptLine."No.");
             ItemLedgerEntry.TESTFIELD("Variant Code", PurchRcptLine."Variant Code");
             ItemLedgerEntry.TESTFIELD("Item Category Code", PurchRcptLine."Item Category Code");
-            ItemLedgerEntry.TESTFIELD("Size Run", PurchRcptLine."Size Run");
-            ItemLedgerEntry.TESTFIELD(Size, PurchRcptLine.Size);
-            ItemLedgerEntry.TESTFIELD("Statistic Colour Code", PurchRcptLine."Statistic Colour Code");
-            ItemLedgerEntry.TESTFIELD(Colour, PurchRcptLine.Colour);
-            ItemLedgerEntry.TESTFIELD(Season, PurchRcptLine.Season);
-            ItemLedgerEntry.TESTFIELD("Order Season", PurchRcptLine."Order Season");
-            ItemLedgerEntry.TESTFIELD(Brand, PurchRcptLine.Brand);
-            ItemLedgerEntry.TESTFIELD("Order Type (variable)", PurchRcptLine."Order Type (variable)");
-            ItemLedgerEntry.TESTFIELD(Division, PurchRcptLine.Division);
-            ItemLedgerEntry.TESTFIELD("Main Waregroup", PurchRcptLine."Main Waregroup");
-            ItemLedgerEntry.TESTFIELD("Agent No.", PurchRcptLine."Agent No.");
+            ItemLedgerEntry.TESTFIELD("BET FN Size Run", PurchRcptLine."BET FN Size Run");
+            ItemLedgerEntry.TESTFIELD("BET FN Size", PurchRcptLine."BET FN Size");
+            ItemLedgerEntry.TESTFIELD("BET FN Statistic Colour Code", PurchRcptLine."BET FN Statistic Colour Code");
+            ItemLedgerEntry.TESTFIELD("BET FN Colour", PurchRcptLine."BET FN Colour");
+            ItemLedgerEntry.TESTFIELD("BET FN Season", PurchRcptLine."BET FN Season");
+            ItemLedgerEntry.TESTFIELD("BET FN Order Season", PurchRcptLine."BET FN Order Season");
+            ItemLedgerEntry.TESTFIELD("BET FN Brand", PurchRcptLine."BET FN Brand");
+            ItemLedgerEntry.TESTFIELD("BET FN Order Type Variable", PurchRcptLine."BET FN Order Type Variable");
+            ItemLedgerEntry.TESTFIELD("BET FN Division", PurchRcptLine."BET FN Division");
+            ItemLedgerEntry.TESTFIELD("BET FN Main Waregroup", PurchRcptLine."BET FN Main Waregroup");
+            ItemLedgerEntry.TESTFIELD("BET FN Agent No", PurchRcptLine."BET FN Agent No");
         UNTIL PurchaseLine.Next() = 0;
     end;
 
@@ -381,7 +381,7 @@ codeunit 92005 "FN Purchase Documents"
 
         WarehouseReceiptHeader.Reset();
         WarehouseReceiptHeader.FindLast();
-        WarehouseReceiptHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FIELDNO("Vendor Invoice No."), DATABASE::"Warehouse Receipt Header"));
+        WarehouseReceiptHeader.Validate("BET FN Vendor Invoice No", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FIELDNO("BET FN Vendor Invoice No"), DATABASE::"Warehouse Receipt Header"));
         WarehouseReceiptHeader.Modify();
 
         // [WHEN] Wareneingang buchen
@@ -420,7 +420,7 @@ codeunit 92005 "FN Purchase Documents"
             // [THEN] Prüfe ob Einkaufsrechnung erstellt ist
             PurchaseHeader2.Reset();
             PurchaseHeader2.SetRange("Document Type", PurchaseHeader2."Document Type"::Invoice);
-            PurchaseHeader2.SetRange("Whse. Receipt No.", PostedWhseReceiptLine."Whse. Receipt No.");
+            PurchaseHeader2.SetRange("BET FN Warehouse Receipt No", PostedWhseReceiptLine."Whse. Receipt No.");
             PurchaseHeader2.FindSet();
             REPEAT
             // Pro Bestellung eine Rechnung für ggf. weitere Testfunktionen
@@ -432,7 +432,7 @@ codeunit 92005 "FN Purchase Documents"
     [Test]
     procedure PurchaseOrderWarehouseReceiveWithFNWhsePosting_FN()
     var
-        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Bin: Record Bin;
         ItemLedgerEntry: Record "Item Ledger Entry";
         Location: Record Location;
@@ -478,7 +478,7 @@ codeunit 92005 "FN Purchase Documents"
 
         WarehouseReceiptHeader.Reset();
         WarehouseReceiptHeader.FindLast();
-        WarehouseReceiptHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FIELDNO("Vendor Invoice No."), DATABASE::"Warehouse Receipt Header"));
+        WarehouseReceiptHeader.Validate("BET FN Vendor Invoice No", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FIELDNO("BET FN Vendor Invoice No"), DATABASE::"Warehouse Receipt Header"));
         WarehouseReceiptHeader.Modify();
 
         // [GIVEN] Lagerplätze auf WE-Zeilen zuweisen
@@ -524,18 +524,18 @@ codeunit 92005 "FN Purchase Documents"
             PurchRcptLine.TESTFIELD("No.", PurchaseLine."No.");
             PurchRcptLine.TESTFIELD("Variant Code", PurchaseLine."Variant Code");
             PurchRcptLine.TESTFIELD("Item Category Code", PurchaseLine."Item Category Code");
-            PurchRcptLine.TESTFIELD("Size Run", PurchaseLine."Size Run");
-            PurchRcptLine.TESTFIELD(Size, PurchaseLine.Size);
-            PurchRcptLine.TESTFIELD("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
-            PurchRcptLine.TESTFIELD(Colour, PurchaseLine.Colour);
-            PurchRcptLine.TESTFIELD(Season, PurchaseLine.Season);
-            PurchRcptLine.TESTFIELD("Order Season", PurchaseLine."Order Season");
-            PurchRcptLine.TESTFIELD(Brand, PurchaseLine.Brand);
-            PurchRcptLine.TESTFIELD("Order Type (variable)", PurchaseLine."Order Type (variable)");
-            PurchRcptLine.TESTFIELD(Division, PurchaseLine.Division);
-            PurchRcptLine.TESTFIELD("Main Waregroup", PurchaseLine."Main Waregroup");
-            PurchRcptLine.TESTFIELD("Agent No.", PurchaseLine."Agent No.");
-            PurchRcptLine.TESTFIELD("Purchaser Code", PurchaseLine."Purchaser Code");
+            PurchRcptLine.TESTFIELD("BET FN Size Run", PurchaseLine."BET FN Size Run");
+            PurchRcptLine.TESTFIELD("BET FN Size", PurchaseLine."BET FN Size");
+            PurchRcptLine.TESTFIELD("BET FN Statistic Colour Code", PurchaseLine."BET FN Statistic Colour Code");
+            PurchRcptLine.TESTFIELD("BET FN Colour", PurchaseLine."BET FN Colour");
+            PurchRcptLine.TESTFIELD("BET FN Season", PurchaseLine."BET FN Season");
+            PurchRcptLine.TESTFIELD("BET FN Order Season", PurchaseLine."BET FN Order Season");
+            PurchRcptLine.TESTFIELD("BET FN Brand", PurchaseLine."BET FN Brand");
+            PurchRcptLine.TESTFIELD("BET FN Order Type Variable", PurchaseLine."BET FN Order Type Variable");
+            PurchRcptLine.TESTFIELD("BET FN Division", PurchaseLine."BET FN Division");
+            PurchRcptLine.TESTFIELD("BET FN Main Waregroup", PurchaseLine."BET FN Main Waregroup");
+            PurchRcptLine.TESTFIELD("BET FN Agent No", PurchaseLine."BET FN Agent No");
+            PurchRcptLine.TESTFIELD("BET FN Purchaser Code", PurchaseLine."BET FN Purchaser Code");
 
             // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
             PostedWhseReceiptLine.Reset();
@@ -548,15 +548,15 @@ codeunit 92005 "FN Purchase Documents"
             PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, STRSUBSTNO(FieldErr, PostedWhseReceiptLine.TABLECAPTION,
               PostedWhseReceiptLine.TABLECAPTION));
             PostedWhseReceiptLine.TESTFIELD("Item No.", PurchaseLine."No.");
-            PostedWhseReceiptLine.TESTFIELD("Item No. 2", PurchaseLine."No. 2");
+            PostedWhseReceiptLine.TESTFIELD("BET FN Item No 2", PurchaseLine."BET FN No 2");
             PostedWhseReceiptLine.TESTFIELD("Variant Code", PurchaseLine."Variant Code");
-            PostedWhseReceiptLine.TESTFIELD("Size Run", PurchaseLine."Size Run");
-            PostedWhseReceiptLine.TESTFIELD(Size, PurchaseLine.Size);
-            PostedWhseReceiptLine.TESTFIELD("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
-            PostedWhseReceiptLine.TESTFIELD(Colour, PurchaseLine.Colour);
+            PostedWhseReceiptLine.TESTFIELD("BET FN Size Run", PurchaseLine."BET FN Size Run");
+            PostedWhseReceiptLine.TESTFIELD("BET FN Size", PurchaseLine."BET FN Size");
+            PostedWhseReceiptLine.TESTFIELD("BET FN Statistic Colour Code", PurchaseLine."BET FN Statistic Colour Code");
+            PostedWhseReceiptLine.TESTFIELD("BET FN Colour", PurchaseLine."BET FN Colour");
 
-            PurchRcptLine.TESTFIELD("Posted Whs. Receipt No.", PostedWhseReceiptLine."No.");
-            PurchRcptLine.TESTFIELD("Posted Whs. Receipt Line No.", PostedWhseReceiptLine."Line No.");
+            PurchRcptLine.TESTFIELD("BET FN Posted Whse Rcpt No", PostedWhseReceiptLine."No.");
+            PurchRcptLine.TESTFIELD("BET FN Posted Whse Rcpt Ln No", PostedWhseReceiptLine."Line No.");
 
             // [THEN] Prüfe Artikelposten (Artikel, Mengen etc.)
             ItemLedgerEntry.Reset();
@@ -570,17 +570,17 @@ codeunit 92005 "FN Purchase Documents"
             ItemLedgerEntry.TESTFIELD("Item No.", PurchRcptLine."No.");
             ItemLedgerEntry.TESTFIELD("Variant Code", PurchRcptLine."Variant Code");
             ItemLedgerEntry.TESTFIELD("Item Category Code", PurchRcptLine."Item Category Code");
-            ItemLedgerEntry.TESTFIELD("Size Run", PurchRcptLine."Size Run");
-            ItemLedgerEntry.TESTFIELD(Size, PurchRcptLine.Size);
-            ItemLedgerEntry.TESTFIELD("Statistic Colour Code", PurchRcptLine."Statistic Colour Code");
-            ItemLedgerEntry.TESTFIELD(Colour, PurchRcptLine.Colour);
-            ItemLedgerEntry.TESTFIELD(Season, PurchRcptLine.Season);
-            ItemLedgerEntry.TESTFIELD("Order Season", PurchRcptLine."Order Season");
-            ItemLedgerEntry.TESTFIELD(Brand, PurchRcptLine.Brand);
-            ItemLedgerEntry.TESTFIELD("Order Type (variable)", PurchRcptLine."Order Type (variable)");
-            ItemLedgerEntry.TESTFIELD(Division, PurchRcptLine.Division);
-            ItemLedgerEntry.TESTFIELD("Main Waregroup", PurchRcptLine."Main Waregroup");
-            ItemLedgerEntry.TESTFIELD("Agent No.", PurchRcptLine."Agent No.");
+            ItemLedgerEntry.TESTFIELD("BET FN Size Run", PurchRcptLine."BET FN Size Run");
+            ItemLedgerEntry.TESTFIELD("BET FN Size", PurchRcptLine."BET FN Size");
+            ItemLedgerEntry.TESTFIELD("BET FN Statistic Colour Code", PurchRcptLine."BET FN Statistic Colour Code");
+            ItemLedgerEntry.TESTFIELD("BET FN Colour", PurchRcptLine."BET FN Colour");
+            ItemLedgerEntry.TESTFIELD("BET FN Season", PurchRcptLine."BET FN Season");
+            ItemLedgerEntry.TESTFIELD("BET FN Order Season", PurchRcptLine."BET FN Order Season");
+            ItemLedgerEntry.TESTFIELD("BET FN Brand", PurchRcptLine."BET FN Brand");
+            ItemLedgerEntry.TESTFIELD("BET FN Order Type Variable", PurchRcptLine."BET FN Order Type Variable");
+            ItemLedgerEntry.TESTFIELD("BET FN Division", PurchRcptLine."BET FN Division");
+            ItemLedgerEntry.TESTFIELD("BET FN Main Waregroup", PurchRcptLine."BET FN Main Waregroup");
+            ItemLedgerEntry.TESTFIELD("BET FN Agent No", PurchRcptLine."BET FN Agent No");
 
             // [THEN] Prüfe Lagerplatzposten (Artikel, Mengen etc.)
             WarehouseEntry.Reset();
@@ -593,13 +593,13 @@ codeunit 92005 "FN Purchase Documents"
             WarehouseEntry.SetRange("Variant Code", PurchRcptLine."Variant Code");
             WarehouseEntry.SetRange(Quantity, PurchRcptLine.Quantity);
             WarehouseEntry.FindFirst();
-            WarehouseEntry.TestField("Size Run", PurchaseLine."Size Run");
-            WarehouseEntry.TestField(Size, PurchaseLine.Size);
-            WarehouseEntry.TestField(Colour, PurchaseLine.Colour);
+            WarehouseEntry.TestField("BET FN Size Run", PurchaseLine."BET FN Size Run");
+            WarehouseEntry.TestField("BET FN Size", PurchaseLine."BET FN Size");
+            WarehouseEntry.TestField("BET FN Colour", PurchaseLine."BET FN Colour");
             // WarehouseEntry.TESTFIELD("EAN Code", PurchaseLine."EAN-Code");
-            WarehouseEntry.TestField("Vendor Item No.", PurchaseLine."Vendor Item No.");
-            WarehouseEntry.TestField("Item Category Code", PurchaseLine."Item Category Code");
-            WarehouseEntry.TestField("Item No. 2", PurchaseLine."No. 2");
+            WarehouseEntry.TestField("BET FN Vendor Item No", PurchaseLine."Vendor Item No.");
+            WarehouseEntry.TestField("BET FN Item Category Code", PurchaseLine."Item Category Code");
+            WarehouseEntry.TestField("BET FN Item No 2", PurchaseLine."BET FN No 2");
 
         UNTIL PurchaseLine.Next() = 0;
 
@@ -616,7 +616,7 @@ codeunit 92005 "FN Purchase Documents"
     [Test]
     procedure PurchaseOrderWarehouseReceiveWithBins()
     var
-        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Bin: Record Bin;
         ItemLedgerEntry: Record "Item Ledger Entry";
         Location: Record Location;
@@ -660,7 +660,7 @@ codeunit 92005 "FN Purchase Documents"
 
         WarehouseReceiptHeader.Reset();
         WarehouseReceiptHeader.FindLast();
-        WarehouseReceiptHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FieldNo("Vendor Invoice No."), DATABASE::"Warehouse Receipt Header"));
+        WarehouseReceiptHeader.Validate("BET FN Vendor Invoice No", LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FieldNo("BET FN Vendor Invoice No"), DATABASE::"Warehouse Receipt Header"));
         WarehouseReceiptHeader.Modify();
 
         // [GIVEN] Lagerplätze auf WE-Zeilen zuweisen
@@ -703,18 +703,18 @@ codeunit 92005 "FN Purchase Documents"
             PurchRcptLine.TestField("No.", PurchaseLine."No.");
             PurchRcptLine.TestField("Variant Code", PurchaseLine."Variant Code");
             PurchRcptLine.TestField("Item Category Code", PurchaseLine."Item Category Code");
-            PurchRcptLine.TestField("Size Run", PurchaseLine."Size Run");
-            PurchRcptLine.TestField(Size, PurchaseLine.Size);
-            PurchRcptLine.TestField("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
-            PurchRcptLine.TestField(Colour, PurchaseLine.Colour);
-            PurchRcptLine.TestField(Season, PurchaseLine.Season);
-            PurchRcptLine.TestField("Order Season", PurchaseLine."Order Season");
-            PurchRcptLine.TestField(Brand, PurchaseLine.Brand);
-            PurchRcptLine.TestField("Order Type (variable)", PurchaseLine."Order Type (variable)");
-            PurchRcptLine.TestField(Division, PurchaseLine.Division);
-            PurchRcptLine.TestField("Main Waregroup", PurchaseLine."Main Waregroup");
-            PurchRcptLine.TestField("Agent No.", PurchaseLine."Agent No.");
-            PurchRcptLine.TestField("Purchaser Code", PurchaseLine."Purchaser Code");
+            PurchRcptLine.TestField("BET FN Size Run", PurchaseLine."BET FN Size Run");
+            PurchRcptLine.TestField("BET FN Size", PurchaseLine."BET FN Size");
+            PurchRcptLine.TestField("BET FN Statistic Colour Code", PurchaseLine."BET FN Statistic Colour Code");
+            PurchRcptLine.TestField("BET FN Colour", PurchaseLine."BET FN Colour");
+            PurchRcptLine.TestField("BET FN Season", PurchaseLine."BET FN Season");
+            PurchRcptLine.TestField("BET FN Order Season", PurchaseLine."BET FN Order Season");
+            PurchRcptLine.TestField("BET FN Brand", PurchaseLine."BET FN Brand");
+            PurchRcptLine.TestField("BET FN Order Type Variable", PurchaseLine."BET FN Order Type Variable");
+            PurchRcptLine.TestField("BET FN Division", PurchaseLine."BET FN Division");
+            PurchRcptLine.TestField("BET FN Main Waregroup", PurchaseLine."BET FN Main Waregroup");
+            PurchRcptLine.TestField("BET FN Agent No", PurchaseLine."BET FN Agent No");
+            PurchRcptLine.TestField("BET FN Purchaser Code", PurchaseLine."BET FN Purchaser Code");
 
             // [THEN] Prüfe Geb. WE-Zeilen (Artikel, Mengen etc.)
             PostedWhseReceiptLine.Reset();
@@ -727,15 +727,15 @@ codeunit 92005 "FN Purchase Documents"
             PurchaseLine."Quantity Received", PostedWhseReceiptLine.Quantity, StrSubstNo(FieldErr, PostedWhseReceiptLine.TableCaption,
               PostedWhseReceiptLine.TableCaption));
             PostedWhseReceiptLine.TestField("Item No.", PurchaseLine."No.");
-            PostedWhseReceiptLine.TestField("Item No. 2", PurchaseLine."No. 2");
+            PostedWhseReceiptLine.TestField("BET FN Item No 2", PurchaseLine."BET FN No 2");
             PostedWhseReceiptLine.TestField("Variant Code", PurchaseLine."Variant Code");
-            PostedWhseReceiptLine.TestField("Size Run", PurchaseLine."Size Run");
-            PostedWhseReceiptLine.TestField(Size, PurchaseLine.Size);
-            PostedWhseReceiptLine.TestField("Statistic Colour Code", PurchaseLine."Statistic Colour Code");
-            PostedWhseReceiptLine.TestField(Colour, PurchaseLine.Colour);
+            PostedWhseReceiptLine.TestField("BET FN Size Run", PurchaseLine."BET FN Size Run");
+            PostedWhseReceiptLine.TestField("BET FN Size", PurchaseLine."BET FN Size");
+            PostedWhseReceiptLine.TestField("BET FN Statistic Colour Code", PurchaseLine."BET FN Statistic Colour Code");
+            PostedWhseReceiptLine.TestField("BET FN Colour", PurchaseLine."BET FN Colour");
 
-            PurchRcptLine.TestField("Posted Whs. Receipt No.", PostedWhseReceiptLine."No.");
-            PurchRcptLine.TestField("Posted Whs. Receipt Line No.", PostedWhseReceiptLine."Line No.");
+            PurchRcptLine.TestField("BET FN Posted Whse Rcpt No", PostedWhseReceiptLine."No.");
+            PurchRcptLine.TestField("BET FN Posted Whse Rcpt Ln No", PostedWhseReceiptLine."Line No.");
 
             // [THEN] Prüfe Artikelposten (Artikel, Mengen etc.)
             ItemLedgerEntry.Reset();
@@ -749,17 +749,17 @@ codeunit 92005 "FN Purchase Documents"
             ItemLedgerEntry.TestField("Item No.", PurchRcptLine."No.");
             ItemLedgerEntry.TestField("Variant Code", PurchRcptLine."Variant Code");
             ItemLedgerEntry.TestField("Item Category Code", PurchRcptLine."Item Category Code");
-            ItemLedgerEntry.TestField("Size Run", PurchRcptLine."Size Run");
-            ItemLedgerEntry.TestField(Size, PurchRcptLine.Size);
-            ItemLedgerEntry.TestField("Statistic Colour Code", PurchRcptLine."Statistic Colour Code");
-            ItemLedgerEntry.TestField(Colour, PurchRcptLine.Colour);
-            ItemLedgerEntry.TestField(Season, PurchRcptLine.Season);
-            ItemLedgerEntry.TestField("Order Season", PurchRcptLine."Order Season");
-            ItemLedgerEntry.TestField(Brand, PurchRcptLine.Brand);
-            ItemLedgerEntry.TestField("Order Type (variable)", PurchRcptLine."Order Type (variable)");
-            ItemLedgerEntry.TestField(Division, PurchRcptLine.Division);
-            ItemLedgerEntry.TestField("Main Waregroup", PurchRcptLine."Main Waregroup");
-            ItemLedgerEntry.TestField("Agent No.", PurchRcptLine."Agent No.");
+            ItemLedgerEntry.TestField("BET FN Size Run", PurchRcptLine."BET FN Size Run");
+            ItemLedgerEntry.TestField("BET FN Size", PurchRcptLine."BET FN Size");
+            ItemLedgerEntry.TestField("BET FN Statistic Colour Code", PurchRcptLine."BET FN Statistic Colour Code");
+            ItemLedgerEntry.TestField("BET FN Colour", PurchRcptLine."BET FN Colour");
+            ItemLedgerEntry.TestField("BET FN Season", PurchRcptLine."BET FN Season");
+            ItemLedgerEntry.TestField("BET FN Order Season", PurchRcptLine."BET FN Order Season");
+            ItemLedgerEntry.TestField("BET FN Brand", PurchRcptLine."BET FN Brand");
+            ItemLedgerEntry.TestField("BET FN Order Type Variable", PurchRcptLine."BET FN Order Type Variable");
+            ItemLedgerEntry.TestField("BET FN Division", PurchRcptLine."BET FN Division");
+            ItemLedgerEntry.TestField("BET FN Main Waregroup", PurchRcptLine."BET FN Main Waregroup");
+            ItemLedgerEntry.TestField("BET FN Agent No", PurchRcptLine."BET FN Agent No");
 
             // [THEN] Prüfe Lagerplatzposten (Artikel, Mengen etc.)
             WarehouseEntry.Reset();
@@ -772,13 +772,13 @@ codeunit 92005 "FN Purchase Documents"
             WarehouseEntry.SetRange("Variant Code", PurchRcptLine."Variant Code");
             WarehouseEntry.SetRange(Quantity, PurchRcptLine.Quantity);
             WarehouseEntry.FindFirst();
-            WarehouseEntry.TestField("Size Run", PurchaseLine."Size Run");
-            WarehouseEntry.TestField(Size, PurchaseLine.Size);
-            WarehouseEntry.TestField(Colour, PurchaseLine.Colour);
+            WarehouseEntry.TestField("BET FN Size Run", PurchaseLine."BET FN Size Run");
+            WarehouseEntry.TestField("BET FN Size", PurchaseLine."BET FN Size");
+            WarehouseEntry.TestField("BET FN Colour", PurchaseLine."BET FN Colour");
             // WarehouseEntry.TESTFIELD("EAN Code", PurchaseLine."EAN-Code");
-            WarehouseEntry.TestField("Vendor Item No.", PurchaseLine."Vendor Item No.");
-            WarehouseEntry.TestField("Item Category Code", PurchaseLine."Item Category Code");
-            WarehouseEntry.TestField("Item No. 2", PurchaseLine."No. 2");
+            WarehouseEntry.TestField("BET FN Vendor Item No", PurchaseLine."Vendor Item No.");
+            WarehouseEntry.TestField("BET FN Item Category Code", PurchaseLine."Item Category Code");
+            WarehouseEntry.TestField("BET FN Item No 2", PurchaseLine."BET FN No 2");
 
         until PurchaseLine.Next() = 0;
 
@@ -794,9 +794,9 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         Location: Record Location;
         Vendor: Record Vendor;
-        EDIPartner: Record "EDI Partner";
-        EDIPartnerOrderType: Record "EDI Partner Order Type";
-        EDIExportHandler: Record "EDI Export Handler";
+        EDIPartner: Record "BET FN EDI Partner";
+        EDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
+        EDIExportHandler: Record "BET FN EDI Export Handler";
     begin
         // beterna SKe 05.07.2019
         // [FEATURE] [Purchase] [EDI]
@@ -808,7 +808,7 @@ codeunit 92005 "FN Purchase Documents"
         // [GIVEN] Kreditor mit EDI Partner und "Create OUT ORDER" = true
         Vendor.Get(LibraryPurchase.CreateVendorNo());
         LibraryEDIFN.CreateEDIPartner(EDIPartner);
-        Vendor."EDI Partner Code" := EDIPartner.Code;
+        Vendor."BET FN EDI Partner Code" := EDIPartner.Code;
         Vendor.Modify();
 
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
@@ -821,7 +821,7 @@ codeunit 92005 "FN Purchase Documents"
         EDIPartnerOrderType.Init();
         EDIPartnerOrderType."EDI Partner Code" := EDIPartner.Code;
         EDIPartnerOrderType."Order Type" := EDIPartnerOrderType."Order Type"::Purchase;
-        EDIPartnerOrderType."Order Code" := PurchaseHeader."Order Type (variable)";
+        EDIPartnerOrderType."Order Code" := PurchaseHeader."BET FN Order Type Variable";
         EDIPartnerOrderType."Create OUT ORDER" := EDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release";
         EDIPartnerOrderType.Insert();
 
@@ -842,9 +842,9 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         Location: Record Location;
         Vendor: Record Vendor;
-        EDIPartner: Record "EDI Partner";
-        EDIPartnerOrderType: Record "EDI Partner Order Type";
-        EDIExportHandler: Record "EDI Export Handler";
+        EDIPartner: Record "BET FN EDI Partner";
+        EDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
+        EDIExportHandler: Record "BET FN EDI Export Handler";
     begin
         // beterna SKe 05.07.2019
         // [FEATURE] [Purchase]
@@ -856,7 +856,7 @@ codeunit 92005 "FN Purchase Documents"
         // [GIVEN] Kreditor mit EDI Partner und "Create OUT ORDER" = true
         Vendor.Get(LibraryPurchase.CreateVendorNo());
         LibraryEDIFN.CreateEDIPartner(EDIPartner);
-        Vendor."EDI Partner Code" := EDIPartner.Code;
+        Vendor."BET FN EDI Partner Code" := EDIPartner.Code;
         Vendor.Modify();
 
         LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
@@ -869,12 +869,12 @@ codeunit 92005 "FN Purchase Documents"
         EDIPartnerOrderType.Init();
         EDIPartnerOrderType."EDI Partner Code" := EDIPartner.Code;
         EDIPartnerOrderType."Order Type" := EDIPartnerOrderType."Order Type"::Purchase;
-        EDIPartnerOrderType."Order Code" := PurchaseHeader."Order Type (variable)";
+        EDIPartnerOrderType."Order Code" := PurchaseHeader."BET FN Order Type Variable";
         EDIPartnerOrderType."Create OUT ORDER" := EDIPartnerOrderType."Create OUT ORDER"::"Purchase Order Release";
         EDIPartnerOrderType.Insert();
 
         // [GIVEN] Einkaufsbestellung mit "Send as EDI" = false markieren
-        PurchaseHeader."Send as EDI" := FALSE;
+        PurchaseHeader."BET FN Send as EDI" := FALSE;
         PurchaseHeader.Modify();
 
         // [WHEN] Freigabe der Einkaufsbestellung
@@ -950,7 +950,7 @@ codeunit 92005 "FN Purchase Documents"
             PurchRcptLine2.SetRange("Order Line No.", PurchaseLine."Line No.");
             PurchRcptLine2.SetRange(Quantity, PurchaseLine.Quantity * (-1));
             PurchRcptLine2.FindFirst();
-            PurchRcptLine2.TESTFIELD(Amount, PurchRcptLine.Amount * (-1));
+            PurchRcptLine2.TESTFIELD("BET FN Amount", PurchRcptLine."BET FN Amount" * (-1));
         UNTIL PurchaseLine.Next() = 0;
     end;
 
@@ -998,7 +998,7 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
-        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
+        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [AdvText]
@@ -1031,7 +1031,7 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
-        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
+        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [AdvText]
@@ -1076,7 +1076,7 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
-        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
+        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
         ItemVariant: Record "Item Variant";
         Item: Record Item;
     begin
@@ -1117,7 +1117,7 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseLine: Record "Purchase Line";
         PurchasePrice: Record "Purchase Price";
         Vendor: Record Vendor;
-        PurchPriceCalcFunctions: Codeunit "Purch. Price Calc. Functions";
+        PurchPriceCalcFunctions: Codeunit "BET FN Purchase Pr Calc Funcs";
     begin
         // beterna SKe 30.09.2019
         // [SCENARIO] Check fashion purchase price finding
@@ -1153,7 +1153,7 @@ codeunit 92005 "FN Purchase Documents"
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [Invoice]
-        // [SCENARIO] Create purchase invoice for purchase receipt and check "Quantity in Invoice"
+        // [SCENARIO] Create purchase invoice for purchase receipt and check "BET FN Quantity In Invoice"
 
         Initialize();
 
@@ -1175,8 +1175,8 @@ codeunit 92005 "FN Purchase Documents"
             PurchRcptLine.SetRange("Order No.", PurchaseLine."Document No.");
             PurchRcptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
             PurchRcptLine.FindFirst();
-            PurchRcptLine.TESTFIELD("Complete in Invoice", TRUE);
-            PurchRcptLine.TESTFIELD("Quantity in Invoice", PurchaseLine.Quantity);
+            PurchRcptLine.TESTFIELD("BET FN Complete In Invoice", TRUE);
+            PurchRcptLine.TESTFIELD("BET FN Quantity In Invoice", PurchaseLine.Quantity);
         UNTIL PurchaseLine.Next() = 0;
     end;
 
@@ -1191,7 +1191,7 @@ codeunit 92005 "FN Purchase Documents"
     begin
         // beterna SKe 23.09.2019
         // [FEATURE] [Purchase] [Invoice]
-        // [SCENARIO] Create purchase invoice for purchase receipt. Delete sales line and check "Quantity in Invoice" on sales shipment line.
+        // [SCENARIO] Create purchase invoice for purchase receipt. Delete sales line and check "BET FN Quantity In Invoice" on sales shipment line.
 
         Initialize();
 
@@ -1217,13 +1217,13 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseLine.FindFirst();
         PurchaseLine.DELETE(TRUE);
 
-        // [THEN] Purchase receipt line is not complete in purchase invoice "quantity in invoice" is zero.
+        // [THEN] Purchase receipt line is not complete in purchase invoice "BET FN Quantity In Invoice" is zero.
         PurchRcptLine.Reset();
         PurchRcptLine.SetRange("Order No.", PurchaseHeader."No.");
         PurchRcptLine.SetRange("Order Line No.", 10000);
         PurchRcptLine.FindFirst();
-        PurchRcptLine.TESTFIELD("Complete in Invoice", FALSE);
-        PurchRcptLine.TESTFIELD("Quantity in Invoice", 0);
+        PurchRcptLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
+        PurchRcptLine.TESTFIELD("BET FN Quantity In Invoice", 0);
     end;
 
     [Test]
@@ -1269,7 +1269,7 @@ codeunit 92005 "FN Purchase Documents"
     begin
         // beterna SKe 01.10.2019
         // [FEATURE] [Purchase] [Credit Memo]
-        // [SCENARIO] Create purchase credit memo for return shipment and check "Quantity in Cr. Memo"
+        // [SCENARIO] Create purchase credit memo for return shipment and check "BET FN Quantity In Cr Memo"
 
         Initialize();
 
@@ -1295,13 +1295,13 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseLine.FindFirst();
         PurchaseLine.DELETE(TRUE);
 
-        // [THEN] Purchase receipt line is not complete in purchase invoice "quantity in invoice" is zero.
+        // [THEN] Purchase receipt line is not complete in purchase invoice "BET FN Quantity In Invoice" is zero.
         ReturnShipmentLine.Reset();
         ReturnShipmentLine.SetRange("Return Order No.", PurchaseHeader."No.");
         ReturnShipmentLine.SetRange("Return Order Line No.", 10000);
         ReturnShipmentLine.FindFirst();
-        ReturnShipmentLine.TESTFIELD("Complete in Cr. Memo", FALSE);
-        ReturnShipmentLine.TESTFIELD("Quantity in Cr. Memo", 0);
+        ReturnShipmentLine.TESTFIELD("BET FN Complete In Cr Memo", FALSE);
+        ReturnShipmentLine.TESTFIELD("BET FN Quantity In Cr Memo", 0);
     end;
 
     [Test]
@@ -1315,7 +1315,7 @@ codeunit 92005 "FN Purchase Documents"
     begin
         // beterna SKe 01.10.2019
         // [FEATURE] [Purchase] [Credit Memo]
-        // [SCENARIO] Create purchase credit memo for return shipment and check "Quantity in Cr. Memo"
+        // [SCENARIO] Create purchase credit memo for return shipment and check "BET FN Quantity In Cr Memo"
 
         // [GIVEN] FN Test Setup.
         Initialize();
@@ -1338,16 +1338,16 @@ codeunit 92005 "FN Purchase Documents"
             ReturnShipmentLine.SetRange("Return Order No.", PurchaseLine."Document No.");
             ReturnShipmentLine.SetRange("Return Order Line No.", PurchaseLine."Line No.");
             ReturnShipmentLine.FindFirst();
-            ReturnShipmentLine.TESTFIELD("Complete in Cr. Memo", TRUE);
-            ReturnShipmentLine.TESTFIELD("Quantity in Cr. Memo", PurchaseLine.Quantity);
+            ReturnShipmentLine.TESTFIELD("BET FN Complete In Cr Memo", TRUE);
+            ReturnShipmentLine.TESTFIELD("BET FN Quantity In Cr Memo", PurchaseLine.Quantity);
         UNTIL PurchaseLine.Next() = 0;
     end;
 
     [Test]
     procedure PurchaseOrderCreationWithCommission()
     var
-        Agent: Record Agent;
-        DocumentCommissionLine: Record "Document Commission Line";
+        Agent: Record "BET FN Agent";
+        DocumentCommissionLine: Record "BET FN Document Commission Ln";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
@@ -1367,7 +1367,7 @@ codeunit 92005 "FN Purchase Documents"
         // Create agent
         LibrarySalesFN.CreateAgent(Agent);
         LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
-        PurchaseHeader.Validate("Agent No.", Agent.Code);
+        PurchaseHeader.Validate("BET FN Agent No", Agent.Code);
         PurchaseHeader.Modify();
 
         // [WHEN] Release purchase order
@@ -1379,7 +1379,7 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.FindSet();
         REPEAT
-            PurchaseLine.TESTFIELD("Agent No.", PurchaseHeader."Agent No.");
+            PurchaseLine.TESTFIELD("BET FN Agent No", PurchaseHeader."BET FN Agent No");
 
             // check existance (on purchase line insert)
             DocumentCommissionLine.Reset();
@@ -1387,7 +1387,7 @@ codeunit 92005 "FN Purchase Documents"
             DocumentCommissionLine.SetRange("Document No.", PurchaseHeader."No.");
             DocumentCommissionLine.SetRange("Document Line No.", PurchaseLine."Line No.");
             DocumentCommissionLine.FindFirst();
-            DocumentCommissionLine.TESTFIELD("Agent No.", PurchaseLine."Agent No.");
+            DocumentCommissionLine.TESTFIELD("Agent No.", PurchaseLine."BET FN Agent No");
 
             // check calculation (on release)
             DocumentCommissionLine.TESTFIELD(Amount, PurchaseLine.Amount);
@@ -1407,8 +1407,8 @@ codeunit 92005 "FN Purchase Documents"
     [Test]
     procedure PurchaseOrderCreationWithCommissionAndReopenSO()
     var
-        Agent: Record Agent;
-        DocumentCommissionLine: Record "Document Commission Line";
+        Agent: Record "BET FN Agent";
+        DocumentCommissionLine: Record "BET FN Document Commission Ln";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
@@ -1426,7 +1426,7 @@ codeunit 92005 "FN Purchase Documents"
         // Create agent
         LibrarySalesFN.CreateAgent(Agent);
         LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
-        PurchaseHeader.Validate("Agent No.", Agent.Code);
+        PurchaseHeader.Validate("BET FN Agent No", Agent.Code);
         PurchaseHeader.Modify();
 
         // [GIVEN] Release purchase order
@@ -1463,8 +1463,8 @@ codeunit 92005 "FN Purchase Documents"
     [Test]
     procedure PurchaseOrderCreationWithCommissionAndRecreatePurchaseLines()
     var
-        Agent: Record Agent;
-        DocumentCommissionLine: Record "Document Commission Line";
+        Agent: Record "BET FN Agent";
+        DocumentCommissionLine: Record "BET FN Document Commission Ln";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
@@ -1501,7 +1501,7 @@ codeunit 92005 "FN Purchase Documents"
         NoOfPurchLines := PurchaseLine.Count;
 
         // validate agent no. to trigger commission line creation
-        PurchaseHeader.Validate("Agent No.", Agent.Code);
+        PurchaseHeader.Validate("BET FN Agent No", Agent.Code);
         PurchaseHeader.Modify();
 
         // [WHEN] Trigger RecreateSalesLines() by validating new customer no. Store existing comm. lines in buffer
@@ -1532,8 +1532,8 @@ codeunit 92005 "FN Purchase Documents"
     [Test]
     procedure PurchaseOrderCreationWithCommissionAndLineUpdates()
     var
-        Agent: Record Agent;
-        DocumentCommissionLine: Record "Document Commission Line";
+        Agent: Record "BET FN Agent";
+        DocumentCommissionLine: Record "BET FN Document Commission Ln";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
@@ -1560,7 +1560,7 @@ codeunit 92005 "FN Purchase Documents"
         PurchaseLine.FindFirst();
         CLEAR(Agent);
         LibrarySalesFN.CreateAgent(Agent);
-        PurchaseLine.Validate("Agent No.", Agent.Code);
+        PurchaseLine.Validate("BET FN Agent No", Agent.Code);
         PurchaseLine.Modify();
 
         // [THEN] commission line must be updated with new agent.
@@ -1570,13 +1570,13 @@ codeunit 92005 "FN Purchase Documents"
         DocumentCommissionLine.SetRange("Document Line No.", PurchaseLine."Line No.");
         DocumentCommissionLine.FindFirst();
         Assert.AreEqual(Agent."Commission %", DocumentCommissionLine."Commission %", 'Commission % not identical');
-        Assert.AreEqual(PurchaseLine."Agent No.", DocumentCommissionLine."Agent No.", 'Agent No.not identical');
+        Assert.AreEqual(PurchaseLine."BET FN Agent No", DocumentCommissionLine."Agent No.", 'Agent No. not identical');
     end;
 
     [Test]
     procedure CheckCompleteWhseReceipts()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
@@ -1637,7 +1637,7 @@ codeunit 92005 "FN Purchase Documents"
     [Test]
     procedure CheckDoNotCompleteWhseReceipts()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
@@ -1736,11 +1736,11 @@ codeunit 92005 "FN Purchase Documents"
             PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
             PostedWhseReceiptLine.FindFirst();
             // Direct Unit Cost must be filled
-            Assert.AreNotEqual(PostedWhseReceiptLine."Direct Unit Cost", 0, 'Dir. Unit Cost is zero');
+            Assert.AreNotEqual(PostedWhseReceiptLine."BET FN Direct Unit Cost", 0, 'Dir. Unit Cost is zero');
             // Use Currency code of company
-            Assert.AreEqual(PostedWhseReceiptLine."Currency Code", '', 'Currency Code differs');
+            Assert.AreEqual(PostedWhseReceiptLine."BET FN Currency Code", '', 'Currency Code differs');
             // Check Amount fields
-            Assert.AreEqual(PostedWhseReceiptLine."Amount (LCY)", PostedWhseReceiptLine.Amount, '"Amount (LCY)" differs');
+            Assert.AreEqual(PostedWhseReceiptLine."BET FN Amount LCY", PostedWhseReceiptLine."BET FN Amount", '"Amount (LCY)" differs');
 
         until PurchaseLine.Next() = 0;
     end;
@@ -1796,11 +1796,11 @@ codeunit 92005 "FN Purchase Documents"
             PostedWhseReceiptLine.SetRange("Source Line No.", PurchaseLine."Line No.");
             PostedWhseReceiptLine.FindFirst();
             // Direct Unit Cost must be filled
-            Assert.AreEqual(PostedWhseReceiptLine."Direct Unit Cost", 0, 'Dir. Unit Cost not zero');
+            Assert.AreEqual(PostedWhseReceiptLine."BET FN Direct Unit Cost", 0, 'Dir. Unit Cost not zero');
             // Use Currency code of company
-            Assert.AreEqual(PostedWhseReceiptLine."Currency Code", '', 'Currency Code differs');
+            Assert.AreEqual(PostedWhseReceiptLine."BET FN Currency Code", '', 'Currency Code differs');
             // Check Amount fields
-            Assert.AreEqual(PostedWhseReceiptLine."Amount (LCY)", 0, '"Amount (LCY)" not zero');
+            Assert.AreEqual(PostedWhseReceiptLine."BET FN Amount LCY", 0, '"Amount (LCY)" not zero');
         until PurchaseLine.Next() = 0;
     end;
 

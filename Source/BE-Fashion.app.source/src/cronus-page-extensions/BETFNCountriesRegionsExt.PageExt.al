@@ -1,0 +1,27 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5407695 "BET FN Countries Regions Ext" extends "Countries/Regions"
+{
+    layout
+    {
+        addlast(Control1)
+        {
+            field("Reference Size"; "BET FN Reference Size")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Reference Size.';
+            }
+        }
+    }
+
+    procedure GetSelectionFilter_FN(): Text
+    var
+        CountryRegion_LT: Record "Country/Region";
+        SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+    begin
+        CurrPage.SetSelectionFilter(CountryRegion_LT);
+        exit(SelectionFilterManagement_LC.GetSelectionFilterForCountryRegionCode_FN(CountryRegion_LT));
+    end;
+}

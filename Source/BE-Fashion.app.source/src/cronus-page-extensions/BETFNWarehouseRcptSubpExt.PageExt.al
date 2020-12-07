@@ -1,0 +1,156 @@
+/// <summary>
+/// [cronus-page-extensions]
+/// Modules: 
+/// </summary>
+pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Subform"
+{
+    layout
+    {
+        addafter("Source No.")
+        {
+            field("Order No."; "BET FN Order No")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Order No.';
+                Editable = false;
+            }
+            field("Order Line No."; "BET FN Order Line No")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Order Line No.';
+                Editable = false;
+            }
+        }
+
+        addafter("Item No.")
+        {
+            field("Item No. 2"; "BET FN Item No 2")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Item No. 2.';
+            }
+            field("Vendor Item No."; "BET FN Vendor Item No")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Vendor Item No.';
+            }
+        }
+
+        addafter("Variant Code")
+        {
+            field(Colour; "BET FN Colour")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Colour.';
+            }
+            field("Size Run"; "BET FN Size Run")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size Run.';
+            }
+            field(Size; "BET FN Size")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Size.';
+            }
+        }
+
+        addafter(Description)
+        {
+            field("Vendor Colour Code"; "BET FN Vendor Colour Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Vendor Colour Code.';
+            }
+            field("Vendor Colour Description"; "BET FN Vendor Colour Desc")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Vendor Colour Description.';
+            }
+            field("EAN-Code"; "BET FN EAN Code")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the EAN-Code.';
+            }
+        }
+
+        addafter("Qty. to Receive")
+        {
+            field("Change Outstanding Qty"; "BET FN Change Outstanding Qty")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies if outstanding quantity should be changed.';
+            }
+        }
+
+        addafter("Qty. per Unit of Measure")
+        {
+            field("Qty. to Receive Part QM"; "BET FN Quantity To Rc Part QM")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the "Qty. to Receive Part QM".';
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        addfirst(processing)
+        {
+            group(Functions)
+            {
+                Caption = 'Functions';
+                Image = "Action";
+                action("BET FN Enter Matrix")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Enter Matrix';
+                    Tooltip = 'Enter Matrix';
+                    Image = CalculateLines;
+                    ShortCutKey = 'Alt+F7';
+
+                    trigger OnAction()
+                    var
+                        WarehouseReceiptFunctions_LC: Codeunit "BET FN Warehouse Receipt Funcs";
+                    begin
+                        WarehouseReceiptFunctions_LC.CallEnterMatrix_FN(Rec);
+                    end;
+                }
+                action("BET FN Get Items From Order")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Get items from order';
+                    Tooltip = 'Get items from order';
+                    Image = Item;
+                    ShortCutKey = 'Shift+F11';
+
+                    trigger OnAction()
+                    var
+                        WarehouseReceiptFunctions_LC: Codeunit "BET FN Warehouse Receipt Funcs";
+                    begin
+                        WarehouseReceiptFunctions_LC.GetOrderLinesFromReceiptLine_FN(Rec);
+
+                        CurrPage.SaveRecord();
+                        if FindLast() then;
+                        CurrPage.Update(false);
+                    end;
+                }
+                action("BET FN Insert Not Ordered Line")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Insert not ordered line';
+                    Tooltip = 'Insert not ordered line';
+                    Image = Insert;
+
+                    trigger OnAction()
+                    var
+                        WarehouseReceiptFunctions_LC: Codeunit "BET FN Warehouse Receipt Funcs";
+                    begin
+                        WarehouseReceiptFunctions_LC.CallEnterNewSize_FN(Rec);
+                    end;
+                }
+            }
+        }
+    }
+}

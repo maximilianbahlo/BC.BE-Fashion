@@ -1,0 +1,355 @@
+/// <summary>
+/// [cronus-object-functions]
+/// Codeunit contains functions that are related to codeunit 915 "Assembly Info-Pane Management".
+/// Modules: 
+/// </summary>
+codeunit 5079418 "BET FN Assembly Line Functions"
+{
+    // beterna CLI 26.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD903 ausgelagert
+    // beterna CLI 09.05.19 Code-Isolierung: Fkt. aus COD905 ausgelagert
+    // beterna KWE 19.07.2019 - Fkt. "FillFNFieldsInPostItemConsumption","FillFNFieldsInPostItemOutput" angelegt
+    // beterna CLI 05.08.19 Code-Isolierung: - FN-Funktionen aus TAB901 "Assembly Line" ausgelagert:
+    //                                                 - VerifyFashionAttributes_FN
+    //                                                 - GetItemVariant_FN
+    //                                                 - GetUnitPrice_FN
+    //                                                 - GetEAN
+    // beterna KWE 22.08.2019 - "OnAfterCopyFromItem_FN", "OnAfterValidateLocationCode_FN", "OnAfterValidateVariantCode_FN" aus TAB901 ausgelagert
+
+
+    trigger OnRun()
+    begin
+    end;
+
+    /// <summary>
+    /// Check the unit cost for an assembly header.
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    procedure CheckUnitCost_FN(var AssemblyHeader_PT: Record "Assembly Header")
+    begin
+        // beterna CLI 26.02.19
+        if AssemblyHeader_PT."Unit Cost" = 0 then
+            AssemblyHeader_PT.UpdateUnitCost();
+
+        AssemblyHeader_PT.TestField("Unit Cost");
+
+        CheckAssemblyLinesUnitCost_FN(AssemblyHeader_PT);
+    end;
+
+    /// <summary>
+    /// Check the unit cost for assembly lines.
+    /// </summary>
+    /// <param name="AssemblyHeader"></param>
+    procedure CheckAssemblyLinesUnitCost_FN(AssemblyHeader: Record "Assembly Header")
+    var
+        AssemblyLine_LT: Record "Assembly Line";
+        UnitCostDoNotExistErr: Label 'In the assembly order lines %1 does not exist Unit Cost (Item %2, %3 Variant).', Comment = '%1, %2, %3';
+    begin
+        // beterna CLI 26.02.19
+        AssemblyLine_LT.Reset();
+        AssemblyLine_LT.SetRange("Document Type", AssemblyHeader."Document Type");
+        AssemblyLine_LT.SetRange("Document No.", AssemblyHeader."No.");
+        AssemblyLine_LT.SetRange("Unit Cost", 0);
+        if not AssemblyLine_LT.IsEmpty() then begin
+            AssemblyLine_LT.FindFirst();
+            Error(UnitCostDoNotExistErr, AssemblyLine_LT."Document No.", AssemblyLine_LT."No.", AssemblyLine_LT."Variant Code");
+        end;
+    end;
+
+    [Scope('OnPrem')]
+    procedure OnReplaceAsmLinesFromBOM_FN(var AsmHeader_PT: Record "Assembly Header"; var TempAssemblyLine_PTT: Record "Assembly Line" temporary; var IsHandled_P: Boolean)
+    var
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        ProductionBOMLine_LT: Record "Production BOM Line";
+    begin
+        // beterna CLI 09.05.19
+        FashionSetup_LT.Get();
+        if FashionSetup_LT."Assembly Order with Produc.Bom" then
+            if SetLinkToProductionBOM(AsmHeader_PT, ProductionBOMLine_LT) then
+                if ProductionBOMLine_LT.FindSet() then begin
+                    repeat
+                        InsertAsmLine(AsmHeader_PT, TempAssemblyLine_PTT, true);
+                        AddProductionBOMLine2(AsmHeader_PT, TempAssemblyLine_PTT, true, ProductionBOMLine_LT, false);
+                    until ProductionBOMLine_LT.Next() <= 0;
+                    IsHandled_P := true
+                end;
+    end;
+
+    local procedure SetLinkToProductionBOM(AssemblyHeader_PT: Record "Assembly Header"; var ProductionBOMLine_PT: Record "Production BOM Line"): Boolean
+    var
+        Item_LT: Record Item;
+        ProductionBOMHeader_LT: Record "Production BOM Header";
+    begin
+        // beterna CLI 09.05.19
+        Item_LT.Get(AssemblyHeader_PT."Item No.");
+
+        ProductionBOMHeader_LT.Reset();
+        ProductionBOMHeader_LT.SetRange("BET FN Model No", AssemblyHeader_PT."Item No.");
+        if ProductionBOMHeader_LT.FindLast() then begin
+            ProductionBOMLine_PT.Reset();
+            ProductionBOMLine_PT.SetRange("Production BOM No.", ProductionBOMHeader_LT."No.");
+            ProductionBOMLine_PT.SetRange("BET FN Base BOM", false);
+            ProductionBOMLine_PT.SetFilter("BET FN Model Variant", AssemblyHeader_PT."Variant Code");
+            exit(true);
+        end else
+            exit(false);
+    end;
+
+    local procedure AddProductionBOMLine2(AsmHeader: Record "Assembly Header"; var AssemblyLine: Record "Assembly Line"; AsmLineRecordIsTemporary: Boolean; ProductionBOMLine_PT: Record "Production BOM Line"; ShowDueDateBeforeWorkDateMessage: Boolean)
+    var
+        DueDateBeforeWorkDateMsgShown: Boolean;
+        SkipVerificationsThatChangeDatabase: Boolean;
+    begin
+        // beterna CLI 09.05.19
+        SkipVerificationsThatChangeDatabase := AsmLineRecordIsTemporary;
+        AssemblyLine.SetSkipVerificationsThatChangeDatabase(SkipVerificationsThatChangeDatabase);
+        AssemblyLine.Validate(Type, ProductionBOMLine_PT.Type);
+        AssemblyLine.Validate("No.", ProductionBOMLine_PT."No.");
+
+        AssemblyLine.Validate("Unit of Measure Code", ProductionBOMLine_PT."Unit of Measure Code");
+        if AssemblyLine.Type <> AssemblyLine.Type::" " then
+            AssemblyLine.Validate(
+              "Quantity per",
+              AssemblyLine.CalcQuantityFromBOM(
+                ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", 1, AsmHeader."Qty. per Unit of Measure", AssemblyLine."Resource Usage Type"));
+        AssemblyLine.Validate(
+          Quantity,
+          AssemblyLine.CalcQuantityFromBOM(
+            ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", AsmHeader.Quantity, AsmHeader."Qty. per Unit of Measure", AssemblyLine."Resource Usage Type"));
+        AssemblyLine.Validate(
+          "Quantity to Consume",
+          AssemblyLine.CalcQuantityFromBOM(
+            ProductionBOMLine_PT.Type, ProductionBOMLine_PT."Quantity per", AsmHeader."Quantity to Assemble", AsmHeader."Qty. per Unit of Measure",
+            AssemblyLine."Resource Usage Type"));
+        AssemblyLine.ValidateDueDate(AsmHeader, AsmHeader."Starting Date", ShowDueDateBeforeWorkDateMessage);
+        DueDateBeforeWorkDateMsgShown := (AssemblyLine."Due Date" < WorkDate()) and ShowDueDateBeforeWorkDateMessage;
+        AssemblyLine.ValidateLeadTimeOffset(
+          AsmHeader, ProductionBOMLine_PT."Lead-Time Offset", not DueDateBeforeWorkDateMsgShown and ShowDueDateBeforeWorkDateMessage);
+        AssemblyLine.Description := ProductionBOMLine_PT.Description;
+        AssemblyLine."Description 2" := AsmHeader."Description 2";
+        if AssemblyLine.Type = AssemblyLine.Type::Item then
+            AssemblyLine.Validate("Variant Code", ProductionBOMLine_PT."Variant Code");
+        AssemblyLine.Position := ProductionBOMLine_PT.Position;
+        AssemblyLine."Position 2" := ProductionBOMLine_PT."Position 2";
+        AssemblyLine."Position 3" := ProductionBOMLine_PT."Position 3";
+        if AsmHeader."Location Code" <> '' then
+            if AssemblyLine.Type = AssemblyLine.Type::Item then
+                AssemblyLine.Validate("Location Code", AsmHeader."Location Code");
+
+        AssemblyLine.Modify(true);
+
+    end;
+
+    local procedure InsertAsmLine(AsmHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; AsmLineRecordIsTemporary_P: Boolean)
+    var
+        AssemblyLineManagement_LC: Codeunit "Assembly Line Management";
+    begin
+        // beterna CLI 09.05.19
+        // kopiert aus COD905
+        AssemblyLine_PT.Init();
+        AssemblyLine_PT."Document Type" := AsmHeader_PT."Document Type";
+        AssemblyLine_PT."Document No." := AsmHeader_PT."No.";
+        AssemblyLine_PT."Line No." := AssemblyLineManagement_LC.GetNextAsmLineNo(AssemblyLine_PT, AsmLineRecordIsTemporary_P);
+        AssemblyLine_PT.Insert(true);
+
+    end;
+
+    /// <summary>
+    /// FN-Felder füllen in PostItemConsumption().
+    /// </summary>
+    /// <param name="AssemblyHeader_PT"></param>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <param name="ItemJournalLine_PT"></param>
+    procedure FillFNFieldsInPostItemConsumption(var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ItemJournalLine_PT: Record "Item Journal Line")
+    begin
+        ItemJournalLine_PT.Validate("Item No.", AssemblyLine_PT."No.");
+        ItemJournalLine_PT.Validate("Variant Code", AssemblyLine_PT."Variant Code");
+
+    end;
+
+    /// <summary>
+    /// FN-Felder füllen in PostItemOutput().
+    /// </summary>
+    /// <param name="ItemJournalLine_PT"></param>
+    /// <param name="AssemblyHeader_PT"></param>
+    procedure FillFNFieldsInPostItemOutput(var ItemJournalLine_PT: Record "Item Journal Line"; var AssemblyHeader_PT: Record "Assembly Header")
+    begin
+        ItemJournalLine_PT.Validate("Item No.", AssemblyHeader_PT."Item No.");
+        ItemJournalLine_PT.Validate("Variant Code", AssemblyHeader_PT."Variant Code");
+
+    end;
+
+    /// <summary>
+    /// beterna CLI 05.08.19 aus TAB901 Assembly Line
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <param name="CalledByFieldNo_P"></param>
+    procedure VerifyFashionAttributes_FN(var AssemblyLine_PT: Record "Assembly Line"; CalledByFieldNo_P: Integer)
+    var
+        ItemVariant_LT: Record "Item Variant";
+    begin
+        case true of
+            CalledByFieldNo_P in [AssemblyLine_PT.FieldNo("Variant Code")]:
+                if AssemblyLine_PT."Variant Code" <> '' then begin
+                    ItemVariant_LT.Get(AssemblyLine_PT."No.", AssemblyLine_PT."Variant Code");
+                    AssemblyLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
+                    AssemblyLine_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
+                    AssemblyLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
+                    AssemblyLine_PT.Validate("BET FN Size Run");
+                    AssemblyLine_PT.Validate("BET FN Size");
+                    AssemblyLine_PT.Validate("BET FN Colour");
+                end else begin
+                    AssemblyLine_PT.Validate("BET FN Size Run", '');
+                    AssemblyLine_PT.Validate("BET FN Size", '');
+                    AssemblyLine_PT.Validate("BET FN Colour", '');
+                end;
+            (CalledByFieldNo_P = AssemblyLine_PT.FieldNo("BET FN Size Run")) or
+            (CalledByFieldNo_P = AssemblyLine_PT.FieldNo("BET FN Size")) or
+            (CalledByFieldNo_P = AssemblyLine_PT.FieldNo("BET FN Colour")):
+                if (AssemblyLine_PT."BET FN Size Run" <> '') and (AssemblyLine_PT."BET FN Size" <> '') and (AssemblyLine_PT."BET FN Colour" <> '') then begin
+                    GetItemVariant_FN(ItemVariant_LT,
+                                        AssemblyLine_PT."No.",
+                                        AssemblyLine_PT."BET FN Size Run",
+                                        AssemblyLine_PT."BET FN Size",
+                                        AssemblyLine_PT."BET FN Colour",
+                                        true);
+
+                    if ItemVariant_LT.Code <> AssemblyLine_PT."Variant Code" then
+                        AssemblyLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
+                end else
+                    if AssemblyLine_PT."Variant Code" <> '' then
+                        AssemblyLine_PT.Validate("Variant Code", '');
+        end;
+    end;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="ItemVariant_PT"></param>
+    /// <param name="ItemNo_P"></param>
+    /// <param name="SizeRunCode_P"></param>
+    /// <param name="SizeCode_P"></param>
+    /// <param name="ColourCode_P"></param>
+    /// <param name="ThrowError_P"></param>
+    /// <returns></returns>
+    procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
+    var
+        MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
+    begin
+        ItemVariant_PT.Reset();
+        ItemVariant_PT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+        ItemVariant_PT.SetRange("Item No.", ItemNo_P);
+        ItemVariant_PT.SetRange("BET FN Size Run", SizeRunCode_P);
+        ItemVariant_PT.SetRange("BET FN Size", SizeCode_P);
+        ItemVariant_PT.SetRange("BET FN Colour", ColourCode_P);
+        if ThrowError_P then begin
+            ItemVariant_PT.FindFirst();
+            if ItemVariant_PT.Next() <> 0 then
+                Error(MultipleVariantsErr, ItemVariant_PT.FieldCaption("Item No."), ItemVariant_PT."Item No.",
+                  ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
+                  ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
+                  ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
+        end else
+            if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
+                exit(true)
+            else
+                exit(false);
+    end;
+
+    /// <summary>
+    /// Aus TAB901 Assembly Line.
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <returns></returns>
+    procedure GetUnitPrice_FN(AssemblyLine_PT: Record "Assembly Line"): Decimal
+    var
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        TempPurchaseLine_LTT: Record "Purchase Line" temporary;
+        PurchPriceCalcFunctions_LC: Codeunit "BET FN Purchase Pr Calc Funcs";
+    begin
+        Clear(PurchPriceCalcFunctions_LC);
+        Item_LT.Get(AssemblyLine_PT."No.");
+        ItemVariant_LT.Get(AssemblyLine_PT."No.", AssemblyLine_PT."Variant Code");
+        PurchPriceCalcFunctions_LC.GetPurchPrice_FN(TempPurchaseLine_LTT,
+                                              Item_LT."Vendor No.",
+                                              Item_LT."No.",
+                                              ItemVariant_LT,
+                                              '',
+                                              WorkDate(),
+                                              Item_LT."Base Unit of Measure",
+                                              '');
+
+        exit(TempPurchaseLine_LTT."Direct Unit Cost");
+    end;
+
+    /// <summary>
+    /// Aus TAB901 Assembly Line.
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    procedure GetEAN(var AssemblyLine_PT: Record "Assembly Line")
+    var
+        EAN_LT: Record "BET FN EAN";
+    begin
+        if (AssemblyLine_PT."Variant Code" = '') or (AssemblyLine_PT.Type <> AssemblyLine_PT.Type::Item) then
+            exit;
+
+        EAN_LT.Reset();
+        EAN_LT.SetCurrentKey("Item No.", "Variant Code");
+        EAN_LT.SetRange("Item No.", AssemblyLine_PT."No.");
+        EAN_LT.SetRange("Variant Code", AssemblyLine_PT."Variant Code");
+        if EAN_LT.Find('-') and (EAN_LT.Next() = 0) then
+            AssemblyLine_PT."BET FN EAN Code" := EAN_LT.Code
+    end;
+
+    /// <summary>
+    /// AssemblyLineFunctions_LC: Codeunit "Assembly Line Functions";
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <param name="Item_PT"></param>
+    /// <param name="AssemblyHeader_PT"></param>
+    procedure OnAfterCopyFromItem_FN(var AssemblyLine_PT: Record "Assembly Line"; Item_PT: Record Item; AssemblyHeader_PT: Record "Assembly Header")
+    var
+        AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";
+    begin
+        AssemblyLine_PT."BET FN Item No 2" := Item_PT."No. 2";
+        AssemblyLineFunctions_LC.GetEAN(AssemblyLine_PT);
+
+    end;
+
+    /// <summary>
+    /// Übernommen aus TAB901 "Assembly Line" Location Code - OnValidate().
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <param name="xAssemblyLine_PT"></param>
+    /// <param name="CurrFieldNo_P"></param>
+    procedure OnAfterValidateLocationCode_FN(var AssemblyLine_PT: Record "Assembly Line"; var xAssemblyLine_PT: Record "Assembly Line"; CurrFieldNo_P: Integer)
+    var
+        AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";
+    begin
+        if AssemblyLine_PT."Unit Cost" = 0 then
+            AssemblyLine_PT."Unit Cost" := AssemblyLineFunctions_LC.GetUnitPrice_FN(AssemblyLine_PT);
+    end;
+
+    /// <summary>
+    /// Übernommen aus TAB901 "Assembly Line" Variant Code - OnValidate().
+    /// </summary>
+    /// <param name="AssemblyLine_PT"></param>
+    /// <param name="xAssemblyLine_PT"></param>
+    /// <param name="CurrFieldNo_P"></param>
+    procedure OnAfterValidateVariantCode_FN(var AssemblyLine_PT: Record "Assembly Line"; var xAssemblyLine_PT: Record "Assembly Line"; CurrFieldNo_P: Integer)
+    var
+        AssemblyLineFunctions_LC: Codeunit "BET FN Assembly Line Functions";
+    begin
+        case AssemblyLine_PT.Type of
+            AssemblyLine_PT.Type::Item:
+                begin
+                    AssemblyLineFunctions_LC.VerifyFashionAttributes_FN(AssemblyLine_PT, AssemblyLine_PT.FieldNo(AssemblyLine_PT."Variant Code"));
+                    AssemblyLineFunctions_LC.GetEAN(AssemblyLine_PT);
+                end;
+        end;
+
+        if AssemblyLine_PT."Unit Cost" = 0 then
+            AssemblyLine_PT."Unit Cost" := AssemblyLineFunctions_LC.GetUnitPrice_FN(AssemblyLine_PT);
+    end;
+}
+

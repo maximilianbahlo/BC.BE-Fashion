@@ -49,7 +49,7 @@ codeunit 92016 "FN Archive Management"
         PurchaseHeaderArchive.SetRange("Doc. No. Occurrence", PurchaseHeader."Doc. No. Occurrence");
         PurchaseHeaderArchive.SetRange("Version No.", 1);
         PurchaseHeaderArchive.FindFirst();
-        PurchaseHeaderArchive.TESTFIELD("Last archieved version", FALSE);
+        PurchaseHeaderArchive.TESTFIELD("BET FN Last Archived Version", FALSE);
 
         PurchaseLineArchive.SetRange("Document Type", PurchaseHeaderArchive."Document Type");
         PurchaseLineArchive.SetRange("Document No.", PurchaseHeaderArchive."No.");
@@ -57,17 +57,17 @@ codeunit 92016 "FN Archive Management"
         PurchaseLineArchive.SetRange("Version No.", PurchaseHeaderArchive."Version No.");
         PurchaseLineArchive.FindSet();
         REPEAT
-            PurchaseLineArchive.TESTFIELD("Last archieved version", FALSE);
+            PurchaseLineArchive.TESTFIELD("BET FN Last Archived Version", FALSE);
         UNTIL PurchaseLineArchive.Next() = 0;
 
-        // [THEN] 2. Version muss den Haken "Last archieved version" = true haben.
+        // [THEN] 2. Version muss den Haken "BET FN Last Archived Version" = true haben.
         PurchaseHeaderArchive.Reset();
         PurchaseHeaderArchive.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseHeaderArchive.SetRange("No.", PurchaseHeader."No.");
         PurchaseHeaderArchive.SetRange("Doc. No. Occurrence", PurchaseHeader."Doc. No. Occurrence");
         PurchaseHeaderArchive.SetRange("Version No.", 2);
         PurchaseHeaderArchive.FindFirst();
-        PurchaseHeaderArchive.TESTFIELD("Last archieved version", TRUE);
+        PurchaseHeaderArchive.TESTFIELD("BET FN Last Archived Version", TRUE);
 
         PurchaseLineArchive.SetRange("Document Type", PurchaseHeaderArchive."Document Type");
         PurchaseLineArchive.SetRange("Document No.", PurchaseHeaderArchive."No.");
@@ -75,7 +75,7 @@ codeunit 92016 "FN Archive Management"
         PurchaseLineArchive.SetRange("Version No.", PurchaseHeaderArchive."Version No.");
         PurchaseLineArchive.FindSet();
         REPEAT
-            PurchaseLineArchive.TESTFIELD("Last archieved version", TRUE);
+            PurchaseLineArchive.TESTFIELD("BET FN Last Archived Version", TRUE);
         UNTIL PurchaseLineArchive.Next() = 0;
     end;
 
@@ -111,7 +111,7 @@ codeunit 92016 "FN Archive Management"
         SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
         SalesHeaderArchive.SetRange("Version No.", 1);
         SalesHeaderArchive.FindFirst();
-        SalesHeaderArchive.TESTFIELD("Last archieved version", FALSE);
+        SalesHeaderArchive.TESTFIELD("BET FN Last Archived Version", FALSE);
 
         SalesLineArchive.SetRange("Document Type", SalesHeaderArchive."Document Type");
         SalesLineArchive.SetRange("Document No.", SalesHeaderArchive."No.");
@@ -119,7 +119,7 @@ codeunit 92016 "FN Archive Management"
         SalesLineArchive.SetRange("Version No.", SalesHeaderArchive."Version No.");
         SalesLineArchive.FindSet();
         REPEAT
-            SalesLineArchive.TESTFIELD("Last archieved version", FALSE);
+            SalesLineArchive.TESTFIELD("BET FN Last Archived Version", FALSE);
         UNTIL SalesLineArchive.Next() = 0;
 
         // [THEN] 2. Version muss den Haken "Last archieved version" = true haben.
@@ -129,7 +129,7 @@ codeunit 92016 "FN Archive Management"
         SalesHeaderArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
         SalesHeaderArchive.SetRange("Version No.", 2);
         SalesHeaderArchive.FindFirst();
-        SalesHeaderArchive.TESTFIELD("Last archieved version", TRUE);
+        SalesHeaderArchive.TESTFIELD("BET FN Last Archived Version", TRUE);
 
         SalesLineArchive.SetRange("Document Type", SalesHeaderArchive."Document Type");
         SalesLineArchive.SetRange("Document No.", SalesHeaderArchive."No.");
@@ -137,7 +137,7 @@ codeunit 92016 "FN Archive Management"
         SalesLineArchive.SetRange("Version No.", SalesHeaderArchive."Version No.");
         SalesLineArchive.FindSet();
         REPEAT
-            SalesLineArchive.TESTFIELD("Last archieved version", TRUE);
+            SalesLineArchive.TESTFIELD("BET FN Last Archived Version", TRUE);
         UNTIL SalesLineArchive.Next() = 0;
 
         // Tear Down: Cleanup of Setup Done.

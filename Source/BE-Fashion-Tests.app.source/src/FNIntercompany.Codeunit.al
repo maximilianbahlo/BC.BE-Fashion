@@ -65,7 +65,7 @@ codeunit 92009 "FN Intercompany"
         PurchaseLine: Record "Purchase Line";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
         // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
@@ -98,8 +98,8 @@ codeunit 92009 "FN Intercompany"
 
         // [THEN] Erstellte Einkaufsbestellung prüfen
         PurchaseHeader.Reset();
-        PurchaseHeader.SetRange("IC Destination Subtype", SalesHeader."Document Type");
-        PurchaseHeader.SetRange("IC Destination No.", SalesHeader."No.");
+        PurchaseHeader.SetRange("BET FN Intercompany Dest Subt", SalesHeader."Document Type");
+        PurchaseHeader.SetRange("BET FN Intercompany Dest No", SalesHeader."No.");
         Assert.RecordIsNotEmpty(PurchaseHeader);
 
         SalesLine.Reset();
@@ -108,9 +108,9 @@ codeunit 92009 "FN Intercompany"
         IF SalesLine.FindSet() THEN
             REPEAT
                 PurchaseLine.Reset();
-                PurchaseLine.SetRange("IC Destination Subtype", SalesLine."Document Type");
-                PurchaseLine.SetRange("IC Destination No.", SalesLine."Document No.");
-                PurchaseLine.SetRange("IC Destination Line No.", SalesLine."Line No.");
+                PurchaseLine.SetRange("BET FN Intercompany Dest Subt", SalesLine."Document Type");
+                PurchaseLine.SetRange("BET FN Intercompany Dest No", SalesLine."Document No.");
+                PurchaseLine.SetRange("BET FN Intercompany Dest Ln No", SalesLine."Line No.");
                 PurchaseLine.FindFirst();
                 PurchaseLine.TESTFIELD(Type, SalesLine.Type);
                 PurchaseLine.TESTFIELD("No.", SalesLine."No.");
@@ -130,7 +130,7 @@ codeunit 92009 "FN Intercompany"
         PurchaseLine: Record "Purchase Line";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
         LastLineNo: Integer;
     begin
         // beterna SKe 17.06.2019
@@ -192,9 +192,9 @@ codeunit 92009 "FN Intercompany"
         IF SalesLine.FindSet() THEN
             REPEAT
                 PurchaseLine.Reset();
-                PurchaseLine.SetRange("IC Destination Subtype", SalesLine."Document Type");
-                PurchaseLine.SetRange("IC Destination No.", SalesLine."Document No.");
-                PurchaseLine.SetRange("IC Destination Line No.", SalesLine."Line No.");
+                PurchaseLine.SetRange("BET FN Intercompany Dest Subt", SalesLine."Document Type");
+                PurchaseLine.SetRange("BET FN Intercompany Dest No", SalesLine."Document No.");
+                PurchaseLine.SetRange("BET FN Intercompany Dest Ln No", SalesLine."Line No.");
                 PurchaseLine.FindFirst();
                 PurchaseLine.TESTFIELD(Type, SalesLine.Type);
                 PurchaseLine.TESTFIELD("No.", SalesLine."No.");
@@ -205,9 +205,9 @@ codeunit 92009 "FN Intercompany"
 
         // [THEN] Bestellzeile zur gelöschten Auftragszeile darf nicht mehr existieren
         PurchaseLine.Reset();
-        PurchaseLine.SetRange("IC Destination Subtype", SalesLine."Document Type");
-        PurchaseLine.SetRange("IC Destination No.", SalesLine."Document No.");
-        PurchaseLine.SetRange("IC Destination Line No.", LastLineNo);
+        PurchaseLine.SetRange("BET FN Intercompany Dest Subt", SalesLine."Document Type");
+        PurchaseLine.SetRange("BET FN Intercompany Dest No", SalesLine."Document No.");
+        PurchaseLine.SetRange("BET FN Intercompany Dest Ln No", LastLineNo);
         Assert.RecordIsEmpty(PurchaseLine);
     end;
 
@@ -220,7 +220,7 @@ codeunit 92009 "FN Intercompany"
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
     // Text001Msg: Label 'Intercompany posting is not supported for directly posted orders (ship/invoice). Please use a warehouse shipment document for posting.';
     begin
         // beterna SKe 26.06.2019
@@ -272,7 +272,7 @@ codeunit 92009 "FN Intercompany"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
         NoSeriesManagement: Codeunit NoSeriesManagement;
     begin
         // beterna SKe 17.06.2019
@@ -322,9 +322,9 @@ codeunit 92009 "FN Intercompany"
         IF SalesLine.FindSet() THEN
             REPEAT
                 PurchaseLine.Reset();
-                PurchaseLine.SetRange("IC Destination Subtype", SalesLine."Document Type");
-                PurchaseLine.SetRange("IC Destination No.", SalesLine."Document No.");
-                PurchaseLine.SetRange("IC Destination Line No.", SalesLine."Line No.");
+                PurchaseLine.SetRange("BET FN Intercompany Dest Subt", SalesLine."Document Type");
+                PurchaseLine.SetRange("BET FN Intercompany Dest No", SalesLine."Document No.");
+                PurchaseLine.SetRange("BET FN Intercompany Dest Ln No", SalesLine."Line No.");
                 PurchaseLine.FindFirst();
                 PurchaseLine.TESTFIELD(Type, SalesLine.Type);
                 PurchaseLine.TESTFIELD("No.", SalesLine."No.");
@@ -334,8 +334,8 @@ codeunit 92009 "FN Intercompany"
 
                 // [THEN] Geb. WA-Zeile für Bestellzeile muss existeiren
                 PostedWhseReceiptLine.Reset();
-                PostedWhseReceiptLine.SetRange("Order No.", PurchaseLine."Document No.");
-                PostedWhseReceiptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
+                PostedWhseReceiptLine.SetRange("BET FN Order No", PurchaseLine."Document No.");
+                PostedWhseReceiptLine.SetRange("BET FN Order Line No", PurchaseLine."Line No.");
                 Assert.RecordIsNotEmpty(PostedWhseReceiptLine);
             UNTIL SalesLine.Next() = 0;
     end;
@@ -354,9 +354,9 @@ codeunit 92009 "FN Intercompany"
         SalesInvoiceHeader: Record "Sales Invoice Header";
         SalesInvoiceLine: Record "Sales Invoice Line";
         SalesLine: Record "Sales Line";
-        TypeofSendDocument: Record "Type of Send Document";
+        TypeofSendDocument: Record "BET FN Type Of Send Document";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
         NoSeriesManagement: Codeunit NoSeriesManagement;
         NoOfICInboxTransactions: Integer;
         NoOfICOutboxTransactions: Integer;
@@ -388,7 +388,7 @@ codeunit 92009 "FN Intercompany"
         // [GIVEN] WA mit Verkaufsrechnung anlegen und beide Belege buchen
         LibrarySalesFN.CreateTypeOfSendDocument_FN(TypeofSendDocument, 0, TRUE, FALSE, FALSE, FALSE);
         Customer.Get(SalesHeader."Sell-to Customer No.");
-        Customer."Type of Send Invoice" := TypeofSendDocument.Code;
+        Customer."BET FN Type Of Send Invoice" := TypeofSendDocument.Code;
         Customer.Modify();
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
         NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
@@ -426,11 +426,11 @@ codeunit 92009 "FN Intercompany"
                 SalesInvoiceLine.SetRange("Order Line No.", SalesLine."Line No.");
                 SalesInvoiceLine.FindFirst();
                 SalesInvoiceHeader.Get(SalesInvoiceLine."Document No.");
-                SalesInvoiceHeader.TESTFIELD("IC Source Company", ICPartner."Inbox Details");
+                SalesInvoiceHeader.TESTFIELD("BET FN Intercompany Source Co", ICPartner."Inbox Details");
                 // [THEN] zug. Geb. Einkaufsrechnungszeile
                 PurchInvLine.Reset();
-                PurchInvLine.SetRange("Posted Sales Doc. No.", SalesInvoiceLine."Document No.");
-                PurchInvLine.SetRange("Posted Sales Doc. Line No.", SalesInvoiceLine."Line No.");
+                PurchInvLine.SetRange("BET FN Posted Sales Doc No", SalesInvoiceLine."Document No.");
+                PurchInvLine.SetRange("BET FN Posted Sales Doc Ln No", SalesInvoiceLine."Line No.");
                 PurchInvLine.FindFirst();
                 PurchInvLine.TESTFIELD("Direct Unit Cost", SalesInvoiceLine."Unit Price");
                 PurchInvLine.TESTFIELD("Line Discount %", SalesInvoiceLine."Line Discount %");
@@ -454,7 +454,7 @@ codeunit 92009 "FN Intercompany"
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         SalesHeader: Record "Sales Header";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
         // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
@@ -483,8 +483,8 @@ codeunit 92009 "FN Intercompany"
         ICPostingMgt.RUN(ICInboxTransaction);
 
         PurchaseHeader.Reset();
-        PurchaseHeader.SetRange("IC Destination Subtype", SalesHeader."Document Type");
-        PurchaseHeader.SetRange("IC Destination No.", SalesHeader."No.");
+        PurchaseHeader.SetRange("BET FN Intercompany Dest Subt", SalesHeader."Document Type");
+        PurchaseHeader.SetRange("BET FN Intercompany Dest No", SalesHeader."No.");
         PurchaseHeader.FindFirst();
 
         // [WHEN] Verkaufsauftrag öffnen und löschen, IC Inbox Transaktion verarbeiten
@@ -500,7 +500,7 @@ codeunit 92009 "FN Intercompany"
 
         // [THEN] Es darf keine neue IC Inbox zum Löschen des VK-Auftrags erzeugt worden sein (Endlosschleife)
         ICInboxTransaction.Reset();
-        ICInboxTransaction.SetRange("Delete Sales Order No.", PurchaseHeader."IC Destination No.");
+        ICInboxTransaction.SetRange("BET FN Delete Sales Order No", PurchaseHeader."BET FN Intercompany Dest No");
         Assert.RecordIsEmpty(ICInboxTransaction);
 
         // [THEN] Handled IC Inbox Transaktion mit "Delete Purch. Order No." finden
@@ -509,13 +509,13 @@ codeunit 92009 "FN Intercompany"
         HandledICInboxTrans.SetRange("Document Type", 5);
         HandledICInboxTrans.SetRange("Document No.", SalesHeader."No.");
         HandledICInboxTrans.FindLast();
-        HandledICInboxTrans.TESTFIELD("Delete Purch. Order No.", PurchaseHeader."No.");
+        HandledICInboxTrans.TESTFIELD("BET FN Delete Purchase Ord No", PurchaseHeader."No.");
         // Bestellung prüfen
 
         // [THEN] Einkaufsbestellung darf nicht mehr existieren
         PurchaseHeader.Reset();
-        PurchaseHeader.SetRange("IC Destination Subtype", SalesHeader."Document Type");
-        PurchaseHeader.SetRange("IC Destination No.", SalesHeader."No.");
+        PurchaseHeader.SetRange("BET FN Intercompany Dest Subt", SalesHeader."Document Type");
+        PurchaseHeader.SetRange("BET FN Intercompany Dest No", SalesHeader."No.");
         // IF PurchaseHeader.FindFirst() THEN
         //     ERROR('Einkaufsbestellung nicht gelöscht');
         Assert.RecordIsEmpty(PurchaseHeader);
@@ -569,7 +569,7 @@ codeunit 92009 "FN Intercompany"
         PurchaseLine: Record "Purchase Line";
         SalesLine: Record "Sales Line";
         SalesHeader: Record "Sales Header";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
         // beterna SKe 28.06.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
@@ -595,14 +595,14 @@ codeunit 92009 "FN Intercompany"
 
         // [THEN] Verkaufsauftrag muss angelegt sein
         SalesHeader.Reset();
-        SalesHeader.SetRange("IC Source Subtype", PurchaseHeader."Document Type");
-        SalesHeader.SetRange("IC Source No.", PurchaseHeader."No.");
+        SalesHeader.SetRange("BET FN Intercompany Src Subt", PurchaseHeader."Document Type");
+        SalesHeader.SetRange("BET FN Intercompany Source No", PurchaseHeader."No.");
         SalesHeader.FindFirst();
 
         PurchaseHeader.Get(PurchaseHeader."Document Type", PurchaseHeader."No.");
-        PurchaseHeader.TESTFIELD("IC Destination Company", COMPANYNAME);
-        PurchaseHeader.TESTFIELD("IC Destination Subtype", SalesHeader."Document Type");
-        PurchaseHeader.TESTFIELD("IC Destination No.", SalesHeader."No.");
+        PurchaseHeader.TESTFIELD("BET FN Intercompany Dest Co", COMPANYNAME);
+        PurchaseHeader.TESTFIELD("BET FN Intercompany Dest Subt", SalesHeader."Document Type");
+        PurchaseHeader.TESTFIELD("BET FN Intercompany Dest No", SalesHeader."No.");
 
         // [THEN] Auftragszeilen müssen zu Bestellzeilen passen
         PurchaseLine.Reset();
@@ -611,10 +611,10 @@ codeunit 92009 "FN Intercompany"
         PurchaseLine.FindSet();
         REPEAT
             SalesLine.Reset();
-            SalesLine.SetRange("IC Source Subtype", PurchaseLine."Document Type");
-            SalesLine.SetRange("IC Source No.", PurchaseLine."Document No.");
-            SalesLine.SetRange("IC Source Line No.", PurchaseLine."Line No.");
-            SalesLine.SetRange("IC Source Company", PurchaseHeader."IC Destination Company");
+            SalesLine.SetRange("BET FN Intercompany Src Subt", PurchaseLine."Document Type");
+            SalesLine.SetRange("BET FN Intercompany Source No", PurchaseLine."Document No.");
+            SalesLine.SetRange("BET FN Intercompany Src Ln No", PurchaseLine."Line No.");
+            SalesLine.SetRange("BET FN Intercompany Source Co", PurchaseHeader."BET FN Intercompany Dest Co");
             SalesLine.FindFirst();
             SalesLine.TESTFIELD(Type, PurchaseLine.Type);
             SalesLine.TESTFIELD("No.", PurchaseLine."No.");
@@ -622,10 +622,10 @@ codeunit 92009 "FN Intercompany"
             SalesLine.TESTFIELD("Unit Price", PurchaseLine."Direct Unit Cost");
             SalesLine.TESTFIELD("Line Discount %", PurchaseLine."Line Discount %");
 
-            PurchaseLine.TESTFIELD("IC Destination Company", COMPANYNAME);
-            PurchaseLine.TESTFIELD("IC Destination Subtype", SalesLine."Document Type");
-            PurchaseLine.TESTFIELD("IC Destination No.", SalesLine."Document No.");
-            PurchaseLine.TESTFIELD("IC Destination Line No.", SalesLine."Line No.");
+            PurchaseLine.TESTFIELD("BET FN Intercompany Dest Co", COMPANYNAME);
+            PurchaseLine.TESTFIELD("BET FN Intercompany Dest Subt", SalesLine."Document Type");
+            PurchaseLine.TESTFIELD("BET FN Intercompany Dest No", SalesLine."Document No.");
+            PurchaseLine.TESTFIELD("BET FN Intercompany Dest Ln No", SalesLine."Line No.");
 
         UNTIL PurchaseLine.Next() = 0;
     end;
@@ -640,7 +640,7 @@ codeunit 92009 "FN Intercompany"
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         SalesLine: Record "Sales Line";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
         LastLineNo: Integer;
     begin
         // beterna SKe 28.06.2019
@@ -702,10 +702,10 @@ codeunit 92009 "FN Intercompany"
         PurchaseLine.FindSet();
         REPEAT
             SalesLine.Reset();
-            SalesLine.SetRange("IC Source Subtype", PurchaseLine."Document Type");
-            SalesLine.SetRange("IC Source No.", PurchaseLine."Document No.");
-            SalesLine.SetRange("IC Source Line No.", PurchaseLine."Line No.");
-            SalesLine.SetRange("IC Source Company", PurchaseHeader."IC Destination Company");
+            SalesLine.SetRange("BET FN Intercompany Src Subt", PurchaseLine."Document Type");
+            SalesLine.SetRange("BET FN Intercompany Source No", PurchaseLine."Document No.");
+            SalesLine.SetRange("BET FN Intercompany Src Ln No", PurchaseLine."Line No.");
+            SalesLine.SetRange("BET FN Intercompany Source Co", PurchaseHeader."BET FN Intercompany Dest Co");
             SalesLine.FindFirst();
             SalesLine.TESTFIELD(Type, PurchaseLine.Type);
             SalesLine.TESTFIELD("No.", PurchaseLine."No.");
@@ -716,10 +716,10 @@ codeunit 92009 "FN Intercompany"
 
         // [THEN] Auftragszeile zur gelöschten Bestellzeile darf nicht mehr existieren
         SalesLine.Reset();
-        SalesLine.SetRange("IC Source Subtype", SalesLine."Document Type");
-        SalesLine.SetRange("IC Source No.", SalesLine."Document No.");
-        SalesLine.SetRange("IC Source Line No.", LastLineNo);
-        SalesLine.SetRange("IC Source Company", PurchaseHeader."IC Destination Company");
+        SalesLine.SetRange("BET FN Intercompany Src Subt", SalesLine."Document Type");
+        SalesLine.SetRange("BET FN Intercompany Source No", SalesLine."Document No.");
+        SalesLine.SetRange("BET FN Intercompany Src Ln No", LastLineNo);
+        SalesLine.SetRange("BET FN Intercompany Source Co", PurchaseHeader."BET FN Intercompany Dest Co");
         // IF SalesLine.FindFirst() THEN
         //     ERROR('Auftragszeile nicht gelöscht');
         Assert.RecordIsEmpty(SalesLine);
@@ -738,7 +738,7 @@ codeunit 92009 "FN Intercompany"
         SalesHeader: Record "Sales Header";
         SalesShipmentHeader: Record "Sales Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
         // beterna SKe 28.06.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
@@ -763,7 +763,7 @@ codeunit 92009 "FN Intercompany"
 
         // [GIVEN] WA für VK-Auftrag anlegen und buchen
         SalesHeader.Reset();
-        SalesHeader.SetRange("IC Source No.", PurchaseHeader."No.");
+        SalesHeader.SetRange("BET FN Intercompany Source No", PurchaseHeader."No.");
         SalesHeader.FindFirst();
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
@@ -792,8 +792,8 @@ codeunit 92009 "FN Intercompany"
         PurchaseLine.FindSet();
         REPEAT
             PostedWhseReceiptLine.Reset();
-            PostedWhseReceiptLine.SetRange("Order No.", PurchaseLine."Document No.");
-            PostedWhseReceiptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
+            PostedWhseReceiptLine.SetRange("BET FN Order No", PurchaseLine."Document No.");
+            PostedWhseReceiptLine.SetRange("BET FN Order Line No", PurchaseLine."Line No.");
             PostedWhseReceiptLine.FindFirst();
             PostedWhseReceiptLine.TESTFIELD("Item No.", PurchaseLine."No.");
             PostedWhseReceiptLine.TESTFIELD("Variant Code", PurchaseLine."Variant Code");
@@ -818,9 +818,9 @@ codeunit 92009 "FN Intercompany"
         SalesInvoiceHeader: Record "Sales Invoice Header";
         SalesInvoiceLine: Record "Sales Invoice Line";
         SalesLine: Record "Sales Line";
-        TypeofSendDocument: Record "Type of Send Document";
+        TypeofSendDocument: Record "BET FN Type Of Send Document";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
         // beterna SKe 01.07.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
@@ -836,7 +836,7 @@ codeunit 92009 "FN Intercompany"
         LibraryICFN.UpdateICPartnerInCompanyInformation(ICPartner.Code);
         LibrarySalesFN.CreateTypeOfSendDocument_FN(TypeofSendDocument, 0, TRUE, FALSE, FALSE, FALSE);
         Customer.Get(ICPartner2."Customer No.");
-        Customer."Type of Send Invoice" := TypeofSendDocument.Code;
+        Customer."BET FN Type Of Send Invoice" := TypeofSendDocument.Code;
         Customer.Modify();
 
         // [GIVEN] EK-Bestellung anlegen und freigeben
@@ -849,7 +849,7 @@ codeunit 92009 "FN Intercompany"
 
         // [GIVEN] WA für VK-Auftrag anlegen und buchen
         SalesHeader.Reset();
-        SalesHeader.SetRange("IC Source No.", PurchaseHeader."No.");
+        SalesHeader.SetRange("BET FN Intercompany Source No", PurchaseHeader."No.");
         SalesHeader.FindFirst();
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
@@ -881,8 +881,8 @@ codeunit 92009 "FN Intercompany"
         PurchaseLine.FindSet();
         REPEAT
             PostedWhseReceiptLine.Reset();
-            PostedWhseReceiptLine.SetRange("Order No.", PurchaseLine."Document No.");
-            PostedWhseReceiptLine.SetRange("Order Line No.", PurchaseLine."Line No.");
+            PostedWhseReceiptLine.SetRange("BET FN Order No", PurchaseLine."Document No.");
+            PostedWhseReceiptLine.SetRange("BET FN Order Line No", PurchaseLine."Line No.");
             PostedWhseReceiptLine.FindFirst();
             PostedWhseReceiptLine.TESTFIELD("Item No.", PurchaseLine."No.");
             PostedWhseReceiptLine.TESTFIELD("Variant Code", PurchaseLine."Variant Code");
@@ -903,8 +903,8 @@ codeunit 92009 "FN Intercompany"
                 SalesInvoiceHeader.Get(SalesInvoiceLine."Document No.");
                 // Zug. Geb. Einkaufsrechnung
                 PurchInvLine.Reset();
-                PurchInvLine.SetRange("Posted Sales Doc. No.", SalesInvoiceLine."Document No.");
-                PurchInvLine.SetRange("Posted Sales Doc. Line No.", SalesInvoiceLine."Line No.");
+                PurchInvLine.SetRange("BET FN Posted Sales Doc No", SalesInvoiceLine."Document No.");
+                PurchInvLine.SetRange("BET FN Posted Sales Doc Ln No", SalesInvoiceLine."Line No.");
                 PurchInvLine.FindFirst();
                 PurchInvLine.TESTFIELD("Direct Unit Cost", SalesInvoiceLine."Unit Price");
                 PurchInvLine.TESTFIELD("Line Discount %", SalesInvoiceLine."Line Discount %");
@@ -922,7 +922,7 @@ codeunit 92009 "FN Intercompany"
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         SalesHeader: Record "Sales Header";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
         // beterna SKe 28.06.2019
         // [FEATURE] [Sales] [Purchase] [intercompany]
@@ -950,8 +950,8 @@ codeunit 92009 "FN Intercompany"
 
         // Verkaufsauftrag finden
         SalesHeader.Reset();
-        SalesHeader.SetRange("IC Source Subtype", PurchaseHeader."Document Type");
-        SalesHeader.SetRange("IC Source No.", PurchaseHeader."No.");
+        SalesHeader.SetRange("BET FN Intercompany Src Subt", PurchaseHeader."Document Type");
+        SalesHeader.SetRange("BET FN Intercompany Source No", PurchaseHeader."No.");
         SalesHeader.FindFirst();
 
         // [GIVEN] EK-Bestellung öffnen und löschen
@@ -968,7 +968,7 @@ codeunit 92009 "FN Intercompany"
 
         // [THEN] Es darf keine neue IC Inbox zum Löschen der EK-Bestellung erzeugt worden sein (Endlosschleife)
         ICInboxTransaction.Reset();
-        ICInboxTransaction.SetRange("Delete Purch. Order No.", SalesHeader."IC Source No.");
+        ICInboxTransaction.SetRange("BET FN Delete Purchase Ord No", SalesHeader."BET FN Intercompany Source No");
         Assert.RecordIsEmpty(ICInboxTransaction);
 
         // [THEN] Handled IC Inbox Transaktion mit "Delete Sales Order No." muss existieren
@@ -977,12 +977,12 @@ codeunit 92009 "FN Intercompany"
         HandledICInboxTrans.SetRange("Document Type", 5);
         HandledICInboxTrans.SetRange("Document No.", PurchaseHeader."No.");
         HandledICInboxTrans.FindLast();
-        HandledICInboxTrans.TESTFIELD("Delete Sales Order No.", SalesHeader."No.");
+        HandledICInboxTrans.TESTFIELD("BET FN Delete Sales Order No", SalesHeader."No.");
 
         // [THEN] Verkaufsauftrag muss gelöscht sein
         SalesHeader.Reset();
-        SalesHeader.SetRange("IC Source Subtype", PurchaseHeader."Document Type");
-        SalesHeader.SetRange("IC Source No.", PurchaseHeader."No.");
+        SalesHeader.SetRange("BET FN Intercompany Src Subt", PurchaseHeader."Document Type");
+        SalesHeader.SetRange("BET FN Intercompany Source No", PurchaseHeader."No.");
         Assert.RecordIsEmpty(SalesHeader);
     end;
 
@@ -998,7 +998,7 @@ codeunit 92009 "FN Intercompany"
         ReturnShipmentLine: Record "Return Shipment Line";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        ICPostingMgt: Codeunit "IC Posting Mgt.";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
         PostedDocumentNo: Code[20];
     begin
         // beterna SKe 31.08.2020
@@ -1029,8 +1029,8 @@ codeunit 92009 "FN Intercompany"
 
         // [THEN] Verkaufsreklamation muss existieren.
         SalesHeader.Reset();
-        SalesHeader.SetRange("IC Source Subtype", 0);
-        SalesHeader.SetRange("IC Source No.", PostedDocumentNo);
+        SalesHeader.SetRange("BET FN Intercompany Src Subt", 0);
+        SalesHeader.SetRange("BET FN Intercompany Source No", PostedDocumentNo);
         SalesHeader.FindFirst();
         SalesHeader.TestField("Sell-to Customer No.", ICPartner."Customer No.");
         SalesHeader.TestField("Bill-to Customer No.", ICPartner."Customer No.");
@@ -1041,8 +1041,8 @@ codeunit 92009 "FN Intercompany"
         repeat
             SalesLine.Reset();
             SalesLine.SetRange("Document No.", SalesHeader."No.");
-            SalesLine.SetRange("IC Source No.", ReturnShipmentLine."Document No.");
-            SalesLine.SetRange("IC Source Line No.", ReturnShipmentLine."Line No.");
+            SalesLine.SetRange("BET FN Intercompany Source No", ReturnShipmentLine."Document No.");
+            SalesLine.SetRange("BET FN Intercompany Src Ln No", ReturnShipmentLine."Line No.");
             SalesLine.FindFirst();
             SalesLine.TestField("No.", ReturnShipmentLine."No.");
             SalesLine.TestField("Variant Code", ReturnShipmentLine."Variant Code");
@@ -1050,10 +1050,10 @@ codeunit 92009 "FN Intercompany"
             SalesLine.TestField("Unit Price", ReturnShipmentLine."Direct Unit Cost");
             SalesLine.TestField("Line Discount %", ReturnShipmentLine."Line Discount %");
             SalesLine.TestField("Return Reason Code", ReturnShipmentLine."Return Reason Code");
-            SalesLine.TestField("IC Source Company", ICPartner."Inbox Details");
-            SalesLine.TestField("IC Source Subtype", 0);
-            SalesLine.TestField("IC Source No.", ReturnShipmentLine."Document No.");
-            SalesLine.TestField("IC Source Line No.", ReturnShipmentLine."Line No.");
+            SalesLine.TestField("BET FN Intercompany Source Co", ICPartner."Inbox Details");
+            SalesLine.TestField("BET FN Intercompany Src Subt", 0);
+            SalesLine.TestField("BET FN Intercompany Source No", ReturnShipmentLine."Document No.");
+            SalesLine.TestField("BET FN Intercompany Src Ln No", ReturnShipmentLine."Line No.");
         until ReturnShipmentLine.Next() = 0;
 
         // [THEN] Handled IC Inbox Transaktion muss existieren.
@@ -1063,7 +1063,7 @@ codeunit 92009 "FN Intercompany"
     #region handler
 
     [ReportHandler]
-    procedure HandleReportSalesInvoice(var SalesInvoiceFN: Report "Sales - Invoice FN")
+    procedure HandleReportSalesInvoice(var SalesInvoiceFN: Report "BET FN Sales Invoice Fashion")
     begin
         // beterna SKe 24.06.2019
         // FN Verkaufsrechnung
@@ -1144,7 +1144,7 @@ codeunit 92009 "FN Intercompany"
         ShippingAgent: Record "Shipping Agent";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "Whse.-Post Shipment FN";
+        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt FN";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         // beterna SKe 20.06.2019
@@ -1222,7 +1222,7 @@ codeunit 92009 "FN Intercompany"
 
     local procedure Initialize()
     var
-        ICSetup: Record "IC Setup";
+        ICSetup: Record "BET FN Intercompany Setup";
         CreateFashionDemoData: Codeunit "Create Fashion Demo Data";
         InitializeBeFashion: Codeunit "Initialize Be-Fashion";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";

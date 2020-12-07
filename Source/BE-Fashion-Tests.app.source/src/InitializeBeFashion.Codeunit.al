@@ -182,7 +182,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableSalesOrderReleaseChecks()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         // Verkaufsauftrag
@@ -193,7 +193,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableSalesOrderReleaseChecks()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         // Verkaufsauftrag
@@ -204,7 +204,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnablePurchOrderReleaseChecks()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         // Einkaufsbestellung
@@ -215,7 +215,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisablePurchOrderReleaseChecks()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 05.07.2019
         // Einkaufsbestellung
@@ -226,7 +226,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableCentralWhseAsDefaultLocationInSalesOrder()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -236,7 +236,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableCentralWhseAsDefaultLocationInSalesOrder()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -246,7 +246,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableItemHierarchy()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -258,7 +258,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableItemHierarchy()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -270,7 +270,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableFNItemVariant()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -280,7 +280,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableFNItemVariant()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -290,7 +290,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableInitQtyToShipInWhseShipment()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -300,7 +300,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableInitQtyToShipInWhseShipment()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -310,7 +310,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableReturnReasonInSalesDocs()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -320,7 +320,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableReturnReasonInSalesDocs()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -330,7 +330,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableUnitPriceCheckInSalesDocument()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -340,7 +340,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableUnitPriceCheckInSalesDocument()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -350,7 +350,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnablePostWithEmptVATBusPosGrAllowed()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -360,7 +360,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisablePostWithEmptVATBusPosGrAllowed()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -370,7 +370,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableBrandCheck()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         // Marken
@@ -381,7 +381,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableBrandCheck()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         // Marken
@@ -392,7 +392,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableWarehouseShimentChecks()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 20.06.2019
         // Warenausgang
@@ -404,7 +404,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableWarehouseShimentChecks()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 20.06.2019
         // Warenausgang
@@ -428,7 +428,7 @@ codeunit 92025 "Initialize Be-Fashion"
     begin
         // beterna SKe 29.05.2019
         // Buchung ohne Einstandspreis erlauben
-        Location."No Check Unit Cost necessary" := true;
+        Location."BET FN No Check Unit Cost Nec" := true;
         Location.Modify();
     end;
 
@@ -439,12 +439,12 @@ codeunit 92025 "Initialize Be-Fashion"
         // beterna SKe 29.05.2019
         // Buchung ohne Einstandspreis auf allen Lagerorten erlauben
         Location.Reset();
-        Location.ModifyAll("No Check Unit Cost necessary", true);
+        Location.ModifyAll("BET FN No Check Unit Cost Nec", true);
     end;
 
     procedure DisableDefaultBinLength()
     var
-        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
         // beterna SKe 29.05.2019
         // Vorgabelänge für Lagerplatzcode deaktivieren
@@ -461,7 +461,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableExpRecDateInPurchOrder()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 29.05.2019
         // Erw. WE-Datum EK-Bestellung
@@ -472,7 +472,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableExpRecDateInPurchOrder()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 29.05.2019
         // Erw. WE-Datum EK-Bestellung
@@ -483,7 +483,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableOrderDateInPurchOrder()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 29.05.2019
         // Bestelldatum EK-Bestellung
@@ -494,7 +494,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableOrderDateInPurchOrder()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 29.05.2019
         // Bestelldatum EK-Bestellung
@@ -505,7 +505,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableReturnReasonInPurchaseDocs()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -515,7 +515,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableReturnReasonInPurchaseDocs()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 27.05.2019
         FashionSetup.Get();
@@ -544,7 +544,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure SetDefBinLengthToMax()
     var
-        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Bin: Record Bin;
     begin
         // beterna SKe 07.06.2019
@@ -575,7 +575,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableFashionIC()
     var
-        ICSetup: Record "IC Setup";
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
         // beterna SKe 27.06.2019
         // Fashion IC aktivieren
@@ -587,7 +587,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableFashionIC()
     var
-        ICSetup: Record "IC Setup";
+        ICSetup: Record "BET FN Intercompany Setup";
     begin
         // beterna SKe 27.06.2019
         // Fashion IC deaktivieren
@@ -599,7 +599,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnablePostDirectTransferWithFN()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna CLI 08.07.2019
         // Direkte Umlagerung mit FN aktivieren
@@ -611,7 +611,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisablePostDirectTransferWithFN()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna CLI 08.07.2019
         // Direkte Umlagerung mit FN deaktivieren
@@ -637,7 +637,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableSalesPricePerShipmentDate()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 06.08.2019
         // Verkaufspreis per Warenausg.-Datum
@@ -649,7 +649,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableSalesPricePerShipmentDate()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 06.08.2019
         // Verkaufspreis per Warenausg.-Datum
@@ -661,7 +661,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableItemVariantMandatoryForBOM()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 08.08.2019
         // Artikelvariantenpflicht in Stückliste
@@ -673,7 +673,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableItemVariantMandatoryForBOM()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 08.08.2019
         // Artikelvariantenpflicht in Stückliste
@@ -684,7 +684,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableNonGrossSalesPricenecess()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 23.12.2019
         // Verkaufspreispflicht in Verkaufsbelegen deaktivieren
@@ -695,7 +695,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableNonGrossSalesPricenecess()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna SKe 23.12.2019
         // Verkaufspreispflicht in Verkaufsbelegen deaktivieren
@@ -706,7 +706,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableUniqueBinCode()
     var
-        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
         BEWarehouseSetup.Get();
         BEWarehouseSetup."Unique Bin Code" := false;
@@ -715,7 +715,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableUniqueBinCode()
     var
-        BEWarehouseSetup: Record "BE.Warehouse Setup";
+        BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
         BEWarehouseSetup.Get();
         BEWarehouseSetup."Unique Bin Code" := false;
@@ -724,7 +724,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableCompleteWhseShipment()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         FashionSetup.Get();
         FashionSetup."Complete Whse. Shipment" := true;
@@ -733,7 +733,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableCompleteWhseShipment()
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         FashionSetup.Get();
         FashionSetup."Complete Whse. Shipment" := false;
@@ -742,7 +742,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableUseCalendarForSale()
     var
-        FashionSetup_LT: Record "Fashion Setup";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
         FashionSetup_LT.Get();
         FashionSetup_LT."Use Calendar for Sale" := true;
@@ -751,7 +751,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableUseCalendarForSale()
     var
-        FashionSetup_LT: Record "Fashion Setup";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
         FashionSetup_LT.Get();
         FashionSetup_LT."Use Calendar for Sale" := false;
@@ -760,7 +760,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure EnableUseCalendarForPurchase()
     var
-        FashionSetup_LT: Record "Fashion Setup";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
         FashionSetup_LT.Get();
         FashionSetup_LT."Use Calendar for Purchase" := true;
@@ -769,7 +769,7 @@ codeunit 92025 "Initialize Be-Fashion"
 
     procedure DisableUseCalendarForPurchase()
     var
-        FashionSetup_LT: Record "Fashion Setup";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
         FashionSetup_LT.Get();
         FashionSetup_LT."Use Calendar for Purchase" := false;

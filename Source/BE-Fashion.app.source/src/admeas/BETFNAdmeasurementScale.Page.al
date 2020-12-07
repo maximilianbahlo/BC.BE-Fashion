@@ -1,0 +1,295 @@
+/// <summary>
+/// [admeas]
+/// Modules: 
+/// </summary>
+page 5138691 "BET FN Admeasurement Scale"
+{
+    // BEDAV DAN 15.04.2014 Anpassung für FDOC
+    // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
+    // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel, Update aus AS
+
+    ApplicationArea = All;
+    UsageCategory = Administration;
+    Caption = 'Admeasurement Scale';
+    DelayedInsert = true;
+    InsertAllowed = false;
+    PageType = ListPlus;
+    PopulateAllFields = true;
+    RefreshOnActivate = true;
+    SourceTable = "BET FN Admeasurement Scale";
+
+    layout
+    {
+        area(content)
+        {
+            group(General)
+            {
+                Caption = 'General';
+                Editable = PageEditable_G;
+                group(Control5079203)
+                {
+                    ShowCaption = false;
+                    field("No."; "No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the No.';
+
+                        trigger OnAssistEdit()
+                        begin
+                            // beterna FD 21.06.17...
+                            if AssistEdit() then
+                                CurrPage.Update();
+                            // ...beterna FD 21.06.17
+                        end;
+                    }
+                    field("Item No."; "Item No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Item No.';
+                        Editable = false;
+                    }
+                    field("Size Run"; "Size Run")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Size Run.';
+                        Editable = false;
+                    }
+                    field(Description; Description)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Description.';
+                    }
+                    field("Template Name"; "Template Name")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Template Name.';
+
+                        trigger OnValidate()
+                        begin
+                            TemplateNameOnAfterValidate();
+                        end;
+                    }
+                    field("Template Description"; "Template Description")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Template Description.';
+                    }
+                    field("Gradin Size Run"; "Gradin Size Run")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Gradin Size Run.';
+                        Lookup = false;
+                    }
+                    field("Gradin Reference Size"; "Gradin Reference Size")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Gradin Reference Size.';
+                        Lookup = false;
+                    }
+                }
+                group(Control5079205)
+                {
+                    ShowCaption = false;
+                    field("Version No."; "Version No.")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Version No.';
+                    }
+                    field("Active Version"; "Active Version")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Active Version.';
+                        Editable = false;
+                    }
+                    field(Status; Status)
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Status.';
+                        Editable = false;
+                    }
+                    field("Creation Date/Time"; "Creation Date/Time")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the creation date and the creation time.';
+                        Editable = false;
+                    }
+                    field("Created by User"; "Created by User")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the creating user.';
+                        Editable = false;
+                    }
+                    field("Last Date/Time Modified"; "Last Date/Time Modified")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the timestamp of the last modification.';
+                        Editable = false;
+                    }
+                    field("Last Modified by User"; "Last Modified by User")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the Last Modified User.';
+                        Editable = false;
+                    }
+                }
+            }
+            part(SubForm; "BET FN Admeasurement Scale Ln")
+            {
+                ApplicationArea = All;
+                Editable = PageEditable_G;
+                SubPageLink = "Document No." = FIELD("No."),
+                              "Line Type" = CONST(Admeasurement);
+            }
+        }
+        area(factboxes)
+        {
+            part(Control5079201; "BET FN Fashion Doc Prevw Part")
+            {
+                ApplicationArea = All;
+                SubPageLink = "Source Table" = CONST(5138689),
+                              "Source Field 1" = FIELD("Item No."),
+                              "Source Field 2" = FIELD("Size Run"),
+                              "Default Picture" = CONST(true);
+                SubPageView = SORTING("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4");
+            }
+            systempart(Control1900383207; Links)
+            {
+                ApplicationArea = All;
+                Visible = false;
+            }
+            systempart(Control1905767507; Notes)
+            {
+                ApplicationArea = All;
+                Visible = true;
+            }
+        }
+    }
+
+    actions
+    {
+        area(navigation)
+        {
+            group("&Admeasurement Scale")
+            {
+                Caption = '&Admeasurement Scale';
+                action(Text)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Text';
+                    Tooltip = 'Text';
+                    Image = Text;
+                    RunObject = Page "BET FN Admeasurement Scale Txt";
+                    RunPageLink = "Document No." = FIELD("No.");
+                }
+                action("&External Procedures")
+                {
+                    ApplicationArea = All;
+                    Caption = '&External Procedures';
+                    Tooltip = '&External Procedures';
+                    Image = ExternalDocument;
+                    Promoted = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    var
+                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                        RecordRef_LRR: RecordRef;
+                    begin
+                        RecordRef_LRR.GetTable(Rec);
+                        FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                    end;
+                }
+            }
+        }
+        area(processing)
+        {
+            group("F&unctions")
+            {
+                Caption = 'F&unctions';
+                action("Create &New Version")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create &New Version';
+                    Tooltip = 'Create &New Version';
+                    Image = NewDocument;
+                    Promoted = true;
+                    PromotedOnly = true;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    begin
+                        // beterna FD 21.06.17
+                        CreateNewVersion(Rec);
+                        CurrPage.Update(false);
+                    end;
+                }
+                action(Release)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Release';
+                    Tooltip = 'Release';
+                    Image = ReleaseDoc;
+                    Promoted = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    begin
+                        SetStatus(Rec, Status::Released);
+                        CurrPage.Update();
+                    end;
+                }
+                action("Reset Status")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Reset Status';
+                    Tooltip = 'Reset Status';
+                    Image = ReOpen;
+                    Promoted = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    begin
+                        CurrPage.Editable(true);
+                        SetStatus(Rec, Status::Open);
+                        CurrPage.Update();
+                    end;
+                }
+            }
+            action("&Print")
+            {
+                ApplicationArea = All;
+                Caption = '&Print';
+                Tooltip = '&Print';
+                Image = Print;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
+
+                trigger OnAction()
+                begin
+                    Report.Run(5138645, true, true, Rec);
+                end;
+            }
+        }
+    }
+
+    trigger OnAfterGetRecord()
+    begin
+        PageEditable_G := (Status = Status::Open) and "Active Version";  // beterna FD 21.06.17
+    end;
+
+    trigger OnOpenPage()
+    begin
+        PageEditable_G := true;  // USC 15.07.11
+    end;
+
+    var
+        [InDataSet]
+        PageEditable_G: Boolean;
+
+    local procedure TemplateNameOnAfterValidate()
+    begin
+        CurrPage.Update();
+    end;
+}
+

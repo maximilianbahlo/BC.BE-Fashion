@@ -15,8 +15,8 @@ codeunit 92023 "FN Label Print Job"
     [Test]
     procedure CreateLabelPrintJob()
     var
-        LabelPrintJobHeader: Record "Label Print Job Header";
-        LabelPrintJobLine: Record "Label Print Job Line";
+        LabelPrintJobHeader: Record "BET FN Label Print Job Header";
+        LabelPrintJobLine: Record "BET FN Label Print Job Line";
     begin
         // beterna THK 23.04.2020
         // [FEATURE] [LPJ]
@@ -49,10 +49,10 @@ codeunit 92023 "FN Label Print Job"
     [Test]
     procedure LabelPrintJobDeletion()
     var
-        LabelPrintJobHeader: Record "Label Print Job Header";
-        LabelPrintJobHeader2: Record "Label Print Job Header";
-        LabelPrintJobLine: Record "Label Print Job Line";
-        LabelPrintJobTrackingLine: Record "Label Print Job Tracking Line";
+        LabelPrintJobHeader: Record "BET FN Label Print Job Header";
+        LabelPrintJobHeader2: Record "BET FN Label Print Job Header";
+        LabelPrintJobLine: Record "BET FN Label Print Job Line";
+        LabelPrintJobTrackingLine: Record "BET FN Label Print Job Trkg Ln";
         DelIncompleteErr: Label 'Deletion incomplete';
     begin
         // beterna THK 23.04.2020
@@ -87,8 +87,8 @@ codeunit 92023 "FN Label Print Job"
     [Test]
     procedure CreateAndReleaseLabelPrintJob()
     var
-        LabelPrintJobHeader: Record "Label Print Job Header";
-        LabelPrintJobLine: Record "Label Print Job Line";
+        LabelPrintJobHeader: Record "BET FN Label Print Job Header";
+        LabelPrintJobLine: Record "BET FN Label Print Job Line";
     begin
         // beterna THK 24.04.2020
         // [FEATURE] [LPJ]
@@ -116,8 +116,8 @@ codeunit 92023 "FN Label Print Job"
     [Test]
     procedure ReOpenLabelPrintJob()
     var
-        LabelPrintJobHeader: Record "Label Print Job Header";
-        LabelPrintJobLine: Record "Label Print Job Line";
+        LabelPrintJobHeader: Record "BET FN Label Print Job Header";
+        LabelPrintJobLine: Record "BET FN Label Print Job Line";
     begin
         // beterna THK 24.04.2020
         // [FEATURE] [LPJ]
@@ -149,8 +149,8 @@ codeunit 92023 "FN Label Print Job"
     [Test]
     procedure PrintLabelPrintJob()
     var
-        LabelPrintJobHeader: Record "Label Print Job Header";
-        LabelPrintJobLine: Record "Label Print Job Line";
+        LabelPrintJobHeader: Record "BET FN Label Print Job Header";
+        LabelPrintJobLine: Record "BET FN Label Print Job Line";
     begin
         // beterna THK 24.04.2020
         // [FEATURE] [LPJ]
@@ -183,14 +183,14 @@ codeunit 92023 "FN Label Print Job"
     #region handler
 
     [ReportHandler]
-    procedure ItemLabelReportHandler(var ItemLabel: Report "Item Label")
+    procedure ItemLabelReportHandler(var ItemLabel: Report "BET FN Item Label")
     begin
         ;
         //ItemLabel_PR.
     end;
 
     [RequestPageHandler]
-    procedure ItemLabelRequestPageHandler(var ItemLabel: TestRequestPage "Item Label")
+    procedure ItemLabelRequestPageHandler(var ItemLabel: TestRequestPage "BET FN Item Label")
     begin
         ;
     end;

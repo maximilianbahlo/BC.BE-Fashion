@@ -21,11 +21,11 @@ codeunit 92000 "Library - Sales FN"
     procedure CreateSalesOrder_FN(var SalesHeader: Record "Sales Header"; LocationCode: Code[10]; UseBins_P: Boolean; CustomerCode_P: Code[20])
     var
         Bin: Record Bin;
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
-        OrderType: Record "Order Type";
+        OrderType: Record "BET FN Order Type";
         SalesLine: Record "Sales Line";
         Quantity: Decimal;
         Counter: Integer;
@@ -36,7 +36,7 @@ codeunit 92000 "Library - Sales FN"
         SalesHeader.SetHideValidationDialog(true);
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, CustomerCode_P);
         CreateOrderType_FN(OrderType, TRUE);
-        SalesHeader."Order Type (variable)" := OrderType.Code;
+        SalesHeader."BET FN Order Type Variable" := OrderType.Code;
         SalesHeader.Validate("Location Code", LocationCode);
 
         // Use retail customer price group
@@ -56,7 +56,7 @@ codeunit 92000 "Library - Sales FN"
                 LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", LocationCode, Bin.Code, Quantity);
                 ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
                 ItemJournalLine.Validate("Bin Code", Bin.Code);
-                ItemJournalLine.Validate("Valuation Price", 1);
+                ItemJournalLine.Validate("BET FN Valuation Price", 1);
                 ItemJournalLine.Modify();
                 CODEUNIT.RUN(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
             END;
@@ -72,7 +72,7 @@ codeunit 92000 "Library - Sales FN"
     /// <param name="CustomerCode_P"></param>
     procedure CreateSalesReturnOrder_FN(var SalesHeader: Record "Sales Header"; LocationCode: Code[10]; CustomerCode_P: Code[20])
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         ReturnReason: Record "Return Reason";
@@ -111,7 +111,7 @@ codeunit 92000 "Library - Sales FN"
     /// <param name="SalesOrderHeader"></param>
     procedure CreateSalesReturnOrderForSalesOrder_FN(var SalesHeader: Record "Sales Header"; SalesOrderHeader: Record "Sales Header")
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         ReturnReason: Record "Return Reason";
         SalesLine: Record "Sales Line";
         SalesLineOrder: Record "Sales Line";
@@ -181,12 +181,12 @@ codeunit 92000 "Library - Sales FN"
     /// <summary>
     /// Create Order Type
     /// </summary>
-    procedure CreateOrderType_FN(var OrderType: Record "Order Type"; UpdateFashionSetup: Boolean)
+    procedure CreateOrderType_FN(var OrderType: Record "BET FN Order Type"; UpdateFashionSetup: Boolean)
     var
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         OrderType.Init();
-        OrderType.Code := LibraryUtility.GenerateRandomCode(OrderType.FIELDNO(Code), DATABASE::"Order Type");
+        OrderType.Code := LibraryUtility.GenerateRandomCode(OrderType.FIELDNO(Code), DATABASE::"BET FN Order Type");
         OrderType.Type := OrderType.Type::Sale;
         OrderType.Insert();
 
@@ -202,10 +202,10 @@ codeunit 92000 "Library - Sales FN"
     /// <summary>
     /// Create Type of Send Document for Customer
     /// </summary>
-    procedure CreateTypeOfSendDocument_FN(var TypeofSendDocument: Record "Type of Send Document"; Type: Option Invoice,"Cr.Memo"; InPackage_P: Boolean; Letter_P: Boolean; EMail_P: Boolean; EDI_P: Boolean)
+    procedure CreateTypeOfSendDocument_FN(var TypeofSendDocument: Record "BET FN Type Of Send Document"; Type: Option Invoice,"Cr.Memo"; InPackage_P: Boolean; Letter_P: Boolean; EMail_P: Boolean; EDI_P: Boolean)
     begin
         TypeofSendDocument.Init();
-        TypeofSendDocument.Code := LibraryUtility.GenerateRandomCode(TypeofSendDocument.FIELDNO(Code), DATABASE::"Type of Send Document");
+        TypeofSendDocument.Code := LibraryUtility.GenerateRandomCode(TypeofSendDocument.FIELDNO(Code), DATABASE::"BET FN Type Of Send Document");
         TypeofSendDocument.Type := Type;
         TypeofSendDocument."In Package" := InPackage_P;
         TypeofSendDocument.Letter := Letter_P;
@@ -217,10 +217,10 @@ codeunit 92000 "Library - Sales FN"
     /// <summary>
     /// Create Customer Block Reason
     /// </summary>
-    procedure CreateCustomerBlockReason(var CustomerBlockReason: Record "Customer Block Reason"; BlockOrder: Boolean; BlockAllocation_P: Boolean; BlockShipment_P: Boolean; CustomerBlock_P: Integer)
+    procedure CreateCustomerBlockReason(var CustomerBlockReason: Record "BET FN Customer Block Reason"; BlockOrder: Boolean; BlockAllocation_P: Boolean; BlockShipment_P: Boolean; CustomerBlock_P: Integer)
     begin
         CustomerBlockReason.Init();
-        CustomerBlockReason.Code := LibraryUtility.GenerateRandomCode(CustomerBlockReason.FIELDNO(Code), DATABASE::"Customer Block Reason");
+        CustomerBlockReason.Code := LibraryUtility.GenerateRandomCode(CustomerBlockReason.FIELDNO(Code), DATABASE::"BET FN Customer Block Reason");
         CustomerBlockReason."Block Order" := BlockOrder;
         CustomerBlockReason."Block Allocation" := BlockAllocation_P;
         CustomerBlockReason."Block Shipment" := BlockShipment_P;
@@ -232,10 +232,10 @@ codeunit 92000 "Library - Sales FN"
     /// Create Agent
     /// </summary>
     /// <param name="Agent"></param>
-    procedure CreateAgent(var Agent: Record Agent)
+    procedure CreateAgent(var Agent: Record "BET FN Agent")
     begin
         Agent.Init();
-        Agent.Code := LibraryUtility.GenerateRandomCode(Agent.FIELDNO(Code), DATABASE::Agent);
+        Agent.Code := LibraryUtility.GenerateRandomCode(Agent.FIELDNO(Code), DATABASE::"BET FN Agent");
         Agent."Commission %" := 1; // 1%
         // Agent."Commission Code"
         // Agent."Accounting Type"
@@ -252,8 +252,8 @@ codeunit 92000 "Library - Sales FN"
         ItemVariant: Record "Item Variant";
         Item: Record Item;
         SalesLine: Record "Sales Line";
-        AdvancedTextMgtHeader: Record "Advanced Text Mgt. Header";
-        AdvancedTextMgtLine: Record "Advanced Text Mgt. Line";
+        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
+        AdvancedTextMgtLine: Record "BET FN Advanced Text Mgt Ln";
         Counter: Integer;
         Quantity: Decimal;
     begin
@@ -294,7 +294,7 @@ codeunit 92000 "Library - Sales FN"
         ShippingAgent: Record "Shipping Agent";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WhsePostShipmentFN: Codeunit "Whse.-Post Shipment FN";
+        WhsePostShipmentFN: Codeunit "BET FN Warehouse Post Shpt FN";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
     begin
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
@@ -321,13 +321,13 @@ codeunit 92000 "Library - Sales FN"
     var
         Bin: Record Bin;
         Customer: Record Customer;
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
         Location: Record Location;
         Location2: Record Location;
-        OrderType: Record "Order Type";
+        OrderType: Record "BET FN Order Type";
         SalesLine: Record "Sales Line";
         Quantity: Decimal;
         Counter: Integer;
@@ -343,15 +343,15 @@ codeunit 92000 "Library - Sales FN"
 
         // Create customer with transfer location code
         Customer.Get(LibrarySales.CreateCustomerNo());
-        Customer."Transfer Customer" := true;
-        Customer."Transfer Cust. Location Code" := Location.Code;
+        Customer."BET FN Transfer Customer" := true;
+        Customer."BET FN Transfer Cust Loc Code" := Location.Code;
         Customer.Modify();
 
         // Set "Transfer with Invoice/Cr. Memo"
         if TransfWithInvoiceCrMemo then begin
-            Location.Validate("Buy-from Vendor No.", LibraryPurchase.CreateVendorNo());
-            Location.Validate("Sell-to Customer No.", Customer."No.");
-            Location."Transfer with Invoice/Cr. Memo" := true;
+            Location.Validate("BET FN Buying From Vendor No", LibraryPurchase.CreateVendorNo());
+            Location.Validate("BET FN Sell To Customer No", Customer."No.");
+            Location."BET FN Trans With Inv Cr Memo" := true;
             Location.Modify();
         end;
 
@@ -360,7 +360,7 @@ codeunit 92000 "Library - Sales FN"
         OrderType.SetRange(Type, OrderType.Type::Sale);
         OrderType.SetRange("Check Availability", false);
         CreateOrderType_FN(OrderType, true);
-        SalesHeader."Order Type (variable)" := OrderType.Code;
+        SalesHeader."BET FN Order Type Variable" := OrderType.Code;
         SalesHeader.Validate("Location Code", Location2.Code);
 
         // Use retail customer price group
@@ -394,7 +394,7 @@ codeunit 92000 "Library - Sales FN"
     var
         Bin: Record Bin;
         Customer: Record Customer;
-        FashionSetup: Record "Fashion Setup";
+        FashionSetup: Record "BET FN Fashion Setup";
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
@@ -414,15 +414,15 @@ codeunit 92000 "Library - Sales FN"
 
         // Create customer with transfer location code
         Customer.Get(LibrarySales.CreateCustomerNo());
-        Customer."Transfer Customer" := true;
-        Customer."Transfer Cust. Location Code" := Location.Code;
+        Customer."BET FN Transfer Customer" := true;
+        Customer."BET FN Transfer Cust Loc Code" := Location.Code;
         Customer.Modify();
 
         // Set "Transfer with Invoice/Cr. Memo"
         if TransfWithInvoiceCrMemo then begin
-            Location.Validate("Buy-from Vendor No.", LibraryPurchase.CreateVendorNo());
-            Location.Validate("Sell-to Customer No.", Customer."No.");
-            Location."Transfer with Invoice/Cr. Memo" := true;
+            Location.Validate("BET FN Buying From Vendor No", LibraryPurchase.CreateVendorNo());
+            Location.Validate("BET FN Sell To Customer No", Customer."No.");
+            Location."BET FN Trans With Inv Cr Memo" := true;
             Location.Modify();
         end;
 
@@ -443,7 +443,7 @@ codeunit 92000 "Library - Sales FN"
             LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
             // Post positive adjustment to transfer customer location code
-            LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", SalesHeader."Transfer Cust. Location Code", '', Quantity);
+            LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", SalesHeader."BET FN Transfer Cust Loc Code", '', Quantity);
             ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
             ItemJournalLine.Modify();
             CODEUNIT.Run(CODEUNIT::"Item Jnl.-Post Batch", ItemJournalLine);
