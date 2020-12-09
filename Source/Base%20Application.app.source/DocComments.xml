@@ -4,7 +4,7 @@
         <id>437dbf0e-84ff-417a-965d-ed2bb9650972</id>
         <name>Base Application</name>
         <publisher>Microsoft</publisher>
-        <version>17.0.16993.0</version>
+        <version>17.1.18256.18474</version>
     </application>
     <members>
         <member name="M:.Price Asset.GetNo(Price Asset@)">
@@ -136,6 +136,30 @@
             <param name="PriceSource">....</param>
             <returns>  .</returns>
         </member>
+        <member name="O:Table::Purchase Discount Access">
+            <summary>
+            The purpose of the table is to setup access to UX and logic of the purchase discount calculation.
+            TableType is not set to Temporary only because the ReadPermission() method always returns true.
+            </summary>
+        </member>
+        <member name="O:Table::Purchase Price Access">
+            <summary>
+            The purpose of the table is to setup access to UX and logic of the purchase price calculation.
+            TableType is not set to Temporary only because the ReadPermission() method always returns true.
+            </summary>
+        </member>
+        <member name="O:Table::Sales Discount Access">
+            <summary>
+            The purpose of the table is to setup access to UX and logic of the sales discount calculation.
+            TableType is not set to Temporary only because the ReadPermission() method always returns true.
+            </summary>
+        </member>
+        <member name="O:Table::Sales Price Access">
+            <summary>
+            The purpose of the table is to setup access to UX and logic of the sales price calculation.
+            TableType is not set to Temporary only because the ReadPermission() method always returns true.
+            </summary>
+        </member>
         <member name="M:Table::SMTP Mail Setup.HasSetup:Boolean">
             <summary>
             Checks if SMTP Mail Setup record has been initialized.
@@ -263,6 +287,21 @@
             <summary>
             Copies pricing data from old tables to "Price List Line" and "Price List Header" table.
             </summary>
+        </member>
+        <member name="M:Codeunit::File Management.GetFileContents(Text):Text">
+            <summary>
+            Gets the file contents as text from the file path provided in UTF8 text encoding.
+            </summary>
+            <param name="FilePath">The path to the file.</param>
+            <returns>The text content of the file in UTF8 text encoding.</returns>
+        </member>
+        <member name="M:Codeunit::File Management.GetFileContents(Text,TextEncoding):Text">
+            <summary>
+            Gets the file contents as text from the file path provided in the requested text encoding.
+            </summary>
+            <param name="FilePath">The path to the file.</param>
+            <param name="Encoding">The text encoding to open the file with.</param>
+            <returns>The text content of the file in requested text encoding.</returns>
         </member>
         <member name="M:Codeunit::NoSeriesManagement.DoGetNextNo(Code[20],Date,Boolean,Boolean):Code[20]">
             <summary>

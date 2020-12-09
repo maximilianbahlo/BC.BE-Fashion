@@ -36,5 +36,10 @@ codeunit 379 "Transfer Old Ext. Text Lines"
 
         exit(0);
     end;
+
+    procedure GetLineNoBuffer(var TempLineNoBuffer: Record "Line Number Buffer" temporary)
+    begin
+        TempLineNoBuffer.Copy(LineNoBuffer, true);
+    end;
 }
 

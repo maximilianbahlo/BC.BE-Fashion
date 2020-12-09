@@ -575,7 +575,7 @@ table 339 "Item Application Entry"
     var
         ItemLedgEntry: Record "Item Ledger Entry";
     begin
-        ItemLedgEntry.SetCurrentKey("Item No.", "Entry Type");  // Fashion
+        ItemLedgEntry.SetCurrentKey("Item No.", "Entry Type");  // BE-Fashion
         ItemLedgEntry.SetRange("Item No.", ItemNo);
         ItemLedgEntry.SetRange("Entry Type", ItemLedgEntry."Entry Type"::Output);
         exit(not ItemLedgEntry.IsEmpty);
@@ -590,7 +590,8 @@ table 339 "Item Application Entry"
 
         if ItemLedgEntry.Quantity < 0 then
             exit;
-        ItemApplnEntry.SetCurrentKey("Inbound Item Entry No.");  // Fashion
+
+        ItemApplnEntry.SetCurrentKey("Inbound Item Entry No.");  // BE-Fashion
         ItemApplnEntry.SetRange("Inbound Item Entry No.", ItemLedgEntry."Entry No.");
         ItemApplnEntry.ModifyAll("Outbound Entry is Updated", false);
     end;
@@ -599,15 +600,15 @@ table 339 "Item Application Entry"
     var
         ItemApplnEntry: Record "Item Application Entry";
     begin
-        ItemApplnEntry.SetCurrentKey("Outbound Item Entry No.");   // Fashion
         ItemApplnEntry.SetRange("Outbound Item Entry No.", ItemLedgEntry."Entry No.");
         if ItemLedgEntry."Completely Invoiced" then
-            // Fashion ...
+            // BE-Fashion ...
             // statt:
             // if ItemApplnEntry.Count = 1 then begin
             //  ItemApplnEntry.FindFirst;
             if ItemApplnEntry.Find('-') and (ItemApplnEntry.Next = 0) then begin
-                // ... Fashion
+                // ... BE-Fashion
+                ItemApplnEntry.FindFirst;
                 ItemApplnEntry."Outbound Entry is Updated" := true;
                 ItemApplnEntry.Modify();
             end;

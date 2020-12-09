@@ -2,7 +2,7 @@
   "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
   "name": "BE-Fashion",
   "publisher": "BE-terna GmbH",
-  "version": "17.0.16993.0",
+  "version": "17.1.18256.18792",
   "brief": "BE-Fashion",
   "description": "BE-Fashion",
   "privacyStatement": "https://www.be-terna.com/de/datenschutz/",
@@ -14,7 +14,7 @@
   ],
   "screenshots": [],
   "platform": "17.0.0.0",
-  "application": "17.0.0.0",
+  "application": "17.1.0.0",
   "idRanges": [
     {
       "from": 5079200,

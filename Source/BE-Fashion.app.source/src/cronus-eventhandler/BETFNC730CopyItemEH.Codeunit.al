@@ -19,13 +19,13 @@ codeunit 5079223 "BET FN C730CopyItemEH"
         CopyItemMgt_LC.SetFNFieldsOnNewItem(TargetItem);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", 'OnBeforeCopyItemVariants_FN', '', false, false)]
-    local procedure OnBeforeCopyItemVariants_FN(var CopyItemBuffer: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Item", 'OnBeforeCopyItemVariants', '', false, false)]
+    local procedure OnBeforeCopyItemVariants_FN(var TempCopyItemBuffer: Record "Copy Item Buffer" temporary; FromItemNo: Code[20]; ToItemNo: Code[20]; var IsHandled: Boolean)
     var
         CopyItemMgt_LC: Codeunit "BET FN Copy Item Mgt";
     begin
         // [copy-item] Copy the item variants to the target item.
-        CopyItemMgt_LC.CopyItemVariants(CopyItemBuffer, FromItemNo, ToItemNo, IsHandled);
+        CopyItemMgt_LC.CopyItemVariants(TempCopyItemBuffer, FromItemNo, ToItemNo, IsHandled);
     end;
 
 }
