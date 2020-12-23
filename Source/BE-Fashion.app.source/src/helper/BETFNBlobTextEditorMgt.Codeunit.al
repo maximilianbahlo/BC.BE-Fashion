@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407543 "BET FN Blob Text Editor Mgt"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV CLI 29.08.16 Anpassung des Subtype diverser DotNet-Variablen
     //                    - Fkt. EditHTML -> WordHelper_LD, WordHandler_LD, App_Handling_LD
     // beterna BL 21.06.2018 : Version WordHelper/WordHandler angepasst (in Fkt. EditHTML)

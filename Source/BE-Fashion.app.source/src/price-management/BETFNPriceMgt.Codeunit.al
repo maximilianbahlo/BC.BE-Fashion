@@ -25,7 +25,7 @@ codeunit 5079252 "BET FN Price Mgt"
     procedure DeleteDetailLines(PriceManagementLine_PT: Record "BET FN Price Mgt Line")
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
-        PriceManagement_LT: Record "BET FN Price Mgt";
+        PriceManagement_LT: Record "BET FN Price Mgt Header";
     begin
         // Delete existing price management details line for given price management line
         if PriceManagement_LT.Get(PriceManagementLine_PT."Document No.") then
@@ -218,7 +218,7 @@ codeunit 5079252 "BET FN Price Mgt"
     procedure UpdateDetailLines(PriceManagementLine_PT: Record "BET FN Price Mgt Line"; FieldNo_P: Integer)
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
-        PriceManagement_LT: Record "BET FN Price Mgt";
+        PriceManagement_LT: Record "BET FN Price Mgt Header";
     begin
         // Update detail lines for price management line
         if PriceManagement_LT.Get(PriceManagementLine_PT."Document No.") then
@@ -295,7 +295,7 @@ codeunit 5079252 "BET FN Price Mgt"
             end;
     end;
 
-    procedure ReleasePriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt")
+    procedure ReleasePriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
@@ -358,7 +358,7 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
     end;
 
-    procedure ReopenPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt")
+    procedure ReopenPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         IsHandled: Boolean;
@@ -392,7 +392,7 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
     end;
 
-    procedure FinishProcessing(var PriceManagement_PT: Record "BET FN Price Mgt")
+    procedure FinishProcessing(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         IsHandled: Boolean;
@@ -519,7 +519,7 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
     end;
 
-    procedure CheckIfZeroPosting(PriceManagement_PT: Record "BET FN Price Mgt"): Boolean
+    procedure CheckIfZeroPosting(PriceManagement_PT: Record "BET FN Price Mgt Header"): Boolean
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         PerformItemReductionQst: Label 'This document contain items which will be reduced to 0.\\Is this correct and shall the reduction be performed?';
@@ -547,7 +547,7 @@ codeunit 5079252 "BET FN Price Mgt"
 
     procedure CreatePriceMgtFromItem(Item_PT: Record Item)
     var
-        PriceManagement_LT: Record "BET FN Price Mgt";
+        PriceManagement_LT: Record "BET FN Price Mgt Header";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         CreateRedLines_LR: Report "BET FN Create Price Mgt Lns";
@@ -1115,7 +1115,7 @@ codeunit 5079252 "BET FN Price Mgt"
 
     procedure CreatePriceMgtDoc(ItemNo_P: Code[20]; VariantCode_P: Code[10]; SalesPrice_P: Decimal; SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]; FinishProcessing_P: Boolean; ReleaseDocument_P: Boolean)
     var
-        PriceManagement_LT: Record "BET FN Price Mgt";
+        PriceManagement_LT: Record "BET FN Price Mgt Header";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         PriceManagementDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         ItemVariant_LT: Record "Item Variant";
@@ -1245,7 +1245,7 @@ codeunit 5079252 "BET FN Price Mgt"
         ReductionDate_G := ReductionDate_P;
     end;
 
-    procedure GetLastLineNo(PriceManagement_PT: Record "BET FN Price Mgt"): Integer
+    procedure GetLastLineNo(PriceManagement_PT: Record "BET FN Price Mgt Header"): Integer
     var
         PriceManagementLine_PT: Record "BET FN Price Mgt Line";
     begin
@@ -1273,22 +1273,22 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeReleasePriceManagement(var PriceManagement: Record "BET FN Price Mgt"; var IsHandled: Boolean)
+    local procedure OnBeforeReleasePriceManagement(var PriceManagement: Record "BET FN Price Mgt Header"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeReopenPricemanagement(var PriceManagement: Record "BET FN Price Mgt"; var IsHandled: Boolean)
+    local procedure OnBeforeReopenPricemanagement(var PriceManagement: Record "BET FN Price Mgt Header"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFinishProcessing(var PriceManagement: Record "BET FN Price Mgt"; var IsHandled: Boolean)
+    local procedure OnBeforeFinishProcessing(var PriceManagement: Record "BET FN Price Mgt Header"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFinishProcessing(var PriceManagement: Record "BET FN Price Mgt")
+    local procedure OnAfterFinishProcessing(var PriceManagement: Record "BET FN Price Mgt Header")
     begin
     end;
 
@@ -1348,12 +1348,12 @@ codeunit 5079252 "BET FN Price Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePriceManagementInsert(PriceManagement: Record "BET FN Price Mgt")
+    local procedure OnBeforePriceManagementInsert(PriceManagement: Record "BET FN Price Mgt Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePriceManagementLine(PriceManagementLine: Record "BET FN Price Mgt Line"; PriceManagement: Record "BET FN Price Mgt")
+    local procedure OnBeforePriceManagementLine(PriceManagementLine: Record "BET FN Price Mgt Line"; PriceManagement: Record "BET FN Price Mgt Header")
     begin
     end;
 }

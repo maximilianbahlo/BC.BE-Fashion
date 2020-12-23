@@ -4,7 +4,7 @@
 /// </summary>
 page 5407568 "BET FN WS Event Journal"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 16.02.16 markierte DS als geprüft setzen
 
     ApplicationArea = All;

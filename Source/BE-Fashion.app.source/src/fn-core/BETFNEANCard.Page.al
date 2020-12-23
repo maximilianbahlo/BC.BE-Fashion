@@ -106,7 +106,7 @@ page 5079220 "BET FN EAN Card"
             }
             group("Order")
             {
-                Caption = 'Order';
+                Caption = 'Purchase Order';
                 group(Control5079204)
                 {
                     ShowCaption = false;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407557 "BET FN WS Item List"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

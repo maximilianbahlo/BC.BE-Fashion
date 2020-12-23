@@ -4,7 +4,7 @@
 /// </summary>
 page 5407558 "BET FN WS Item Card"
 {
-    // BE.Commerce
+    // [be-commerce]
     // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
 
     ApplicationArea = All;

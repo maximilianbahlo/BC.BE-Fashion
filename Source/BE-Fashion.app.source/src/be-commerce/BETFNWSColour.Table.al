@@ -4,7 +4,7 @@
 /// </summary>
 table 5407569 "BET FN WS Colour"
 {
-    // BE.Commerce
+    // [be-commerce]
     // 
     // beterna USC 03.07.17 LookupPageID und DrillDownPageID ergänzt (#948)
 

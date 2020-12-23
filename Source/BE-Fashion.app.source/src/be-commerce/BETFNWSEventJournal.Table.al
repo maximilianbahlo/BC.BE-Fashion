@@ -4,7 +4,7 @@
 /// </summary>
 table 5407551 "BET FN WS Event Journal"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 16.02.16 new field 15
 
     Caption = 'Webshop Event Journal';

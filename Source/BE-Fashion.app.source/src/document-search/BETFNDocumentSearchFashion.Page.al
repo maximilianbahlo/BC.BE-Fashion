@@ -8,13 +8,13 @@ page 5407525 "BET FN Document Search Fashion"
 
     ApplicationArea = All;
     UsageCategory = Administration;
-    Caption = 'Document Search FN';
+    Caption = 'BE-Fashion Document Search';
     DataCaptionExpression = DocumentSearchLbl;
     DeleteAllowed = false;
     InsertAllowed = false;
     LinksAllowed = false;
     ModifyAllowed = false;
-    PageType = Document;
+    PageType = ListPlus;
     PromotedActionCategories = 'New,Process,Report,Search,Document';
     SourceTable = "BET FN Document Search";
     SourceTableTemporary = true;
@@ -32,14 +32,14 @@ page 5407525 "BET FN Document Search Fashion"
                     field("Search Area"; SearchArea_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Search Area.';
+                        Tooltip = 'Specifies whether to search for purchasing documents or sales documents.';
                         Caption = 'Search Area';
-                        OptionCaption = 'Verkauf,Einkauf';
+                        OptionCaption = 'Sales,Purchase';
                     }
                     field(SearchLevel_Ctrl; SearchLevel_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Starting Level.';
+                        Tooltip = 'Specifies at which document level the search should start.';
                         Caption = 'Starting Level';
                         Editable = SearchArea_G = SearchArea_G::Sales;
                         OptionCaption = ' ,Order,Whse. Shipment,Posted W. Shipment,Invoice,Posted Invoice,Return Order,Posted Return Order,Cr. Memo,Posted Cr. Memo';
@@ -215,7 +215,7 @@ page 5407525 "BET FN Document Search Fashion"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies whether the search should also take document archives into account';
-                        Caption = 'Incl. Archive';
+                        Caption = 'Include Document Archives';
                     }
                     field("Show Only Originally Root"; ShowOnlyOriginallyRoot_G)
                     {
@@ -301,7 +301,7 @@ page 5407525 "BET FN Document Search Fashion"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the maximum number of search results.';
                     BlankZero = true;
-                    Caption = 'Max. No of Entries';
+                    Caption = 'Max. No. of Search Results';
                 }
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
@@ -325,64 +325,58 @@ page 5407525 "BET FN Document Search Fashion"
     {
         area(navigation)
         {
-            group(Document)
+            action("Open Document")
             {
-                Caption = 'Document';
-                action("Open Document")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Open Document';
-                    Tooltip = 'Open Document';
-                    Image = ViewOrder;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category5;
-                    ShortCutKey = 'Shift+F7';
+                ApplicationArea = All;
+                Caption = 'Open Document';
+                Tooltip = 'Open Document';
+                Image = ViewOrder;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedOnly = true;
+                ShortCutKey = 'Shift+F7';
 
-                    trigger OnAction()
-                    begin
-                        OpenSourceDocument(Rec);
-                    end;
-                }
+                trigger OnAction()
+                begin
+                    OpenSourceDocument(Rec);
+                end;
             }
         }
         area(processing)
         {
-            group("F&unctions")
+            action("&Search")
             {
-                Caption = 'F&unctions';
-                action("&Search")
-                {
-                    ApplicationArea = All;
-                    Caption = '&Search';
-                    Tooltip = '&Search';
-                    Image = Find;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category4;
-                    PromotedIsBig = true;
-                    ShortCutKey = 'F7';
+                ApplicationArea = All;
+                Caption = '&Search';
+                Tooltip = '&Search';
+                Image = Find;
+                Promoted = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
+                PromotedOnly = true;
+                ShortCutKey = 'F7';
 
-                    trigger OnAction()
-                    begin
-                        CallSearch();
-                    end;
-                }
-                action("Clear Filter")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Clear Filter';
-                    Tooltip = 'Clear Filter';
-                    Image = ClearFilter;
-                    Promoted = true;
-                    PromotedCategory = Category4;
-                    ShortCutKey = 'Shift+Ctrl+F9';
+                trigger OnAction()
+                begin
+                    CallSearch();
+                end;
+            }
+            action("Clear Filter")
+            {
+                ApplicationArea = All;
+                Caption = 'Clear Filters';
+                Tooltip = 'Clear Filters';
+                Image = ClearFilter;
+                Promoted = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
+                PromotedOnly = true;
+                ShortCutKey = 'Shift+Ctrl+F9';
 
-                    trigger OnAction()
-                    begin
-                        ReleaseFilters();
-                    end;
-                }
+                trigger OnAction()
+                begin
+                    ReleaseFilters();
+                end;
             }
         }
     }
@@ -432,30 +426,30 @@ page 5407525 "BET FN Document Search Fashion"
     end;
 
     var
-        TempDocumentSearchBuffer_GTT: Record "BET FN Document Search" temporary;
         TempDocumentSearch_GTT: Record "BET FN Document Search" temporary;
-        SearchMgt_GC: Codeunit "BET FN Search Mgt";
-        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
-        ParaTallSmall_G: Code[10];
-        RespectTallSmall_G: Boolean;
-        MaxNoOfEntries_G: Integer;
-        NoOfDocuments_G: Integer;
-        SearchArea_G: Option Sales,Purchases;
-        SearchLevel_G: Option " ","Order","Whse. Shipment","Posted W. Shipment",Invoice,"Posted Invoice","Return Order","Posted Return Order","Cr. Memo","Posted Cr. Memo";
+        TempDocumentSearchBuffer_GTT: Record "BET FN Document Search" temporary;
+        BETFNDocumentSearchMgt: Codeunit "BET FN Document Search Mgt.";
         CalledFromExternal_G: Boolean;
-        ItemFilter_G: Text[1024];
-        CustFilter_G: Text[1024];
-        VendFilter_G: Text[1024];
-        SeasonFilter_G: Text[1024];
-        LocationFilter_G: Text[1024];
-        DocNoFilter_G: Text[1024];
-        ShowOnlyOriginallyRoot_G: Boolean;
+        DirectSearch_G: Boolean;
         InclArchiv_G: Boolean;
+        RespectTallSmall_G: Boolean;
+        ShowOnlyOriginallyRoot_G: Boolean;
+        ParaTallSmall_G: Code[10];
         [InDataSet]
         DescriptionIndent: Integer;
-        Style_G: Text;
-        DirectSearch_G: Boolean;
+        MaxNoOfEntries_G: Integer;
+        NoOfDocuments_G: Integer;
         DocumentSearchLbl: Label 'Document Search';
+        SearchLevel_G: Option " ","Order","Whse. Shipment","Posted W. Shipment",Invoice,"Posted Invoice","Return Order","Posted Return Order","Cr. Memo","Posted Cr. Memo";
+        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
+        SearchArea_G: Option Sales,Purchases;
+        Style_G: Text;
+        CustFilter_G: Text[1024];
+        DocNoFilter_G: Text[1024];
+        ItemFilter_G: Text[1024];
+        LocationFilter_G: Text[1024];
+        SeasonFilter_G: Text[1024];
+        VendFilter_G: Text[1024];
 
     local procedure ReleaseFilters()
     begin
@@ -468,11 +462,11 @@ page 5407525 "BET FN Document Search Fashion"
 
     local procedure CallSearch()
     begin
-        Clear(SearchMgt_GC);
-        SearchMgt_GC.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
-        SearchMgt_GC.SetInclArchiv(InclArchiv_G);
+        Clear(BETFNDocumentSearchMgt);
+        BETFNDocumentSearchMgt.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
+        BETFNDocumentSearchMgt.SetInclArchiv(InclArchiv_G);
         "Starting Level" := SearchLevel_G;
-        SearchMgt_GC.DocumentSearch(Rec, SearchArea_G);
+        BETFNDocumentSearchMgt.DocumentSearch(Rec, SearchArea_G);
         FillTempTable();
         NoOfDocuments_G := Count();
         CurrPage.Update(false);

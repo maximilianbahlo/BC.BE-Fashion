@@ -4,7 +4,7 @@
 /// </summary>
 page 5407570 "BET FN Free Text Attrs Assgd"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Free Text Attributes Assigned';
     PageType = ListPart;

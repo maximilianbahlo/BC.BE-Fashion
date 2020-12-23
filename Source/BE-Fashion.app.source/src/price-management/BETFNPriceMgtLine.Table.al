@@ -18,11 +18,12 @@ table 5079252 "BET FN Price Mgt Line"
 
     fields
     {
-        field(1; "Document No."; Code[20])
+        field(1; "Document No.";
+        Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "BET FN Price Mgt";
+            TableRelation = "BET FN Price Mgt Header";
         }
         field(2; "Line No."; Integer)
         {
@@ -325,7 +326,6 @@ table 5079252 "BET FN Price Mgt Line"
 
             trigger OnValidate()
             var
-                FashionSetup_LT: Record "BET FN Fashion Setup";
                 Item_LT: Record Item;
                 PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
                 PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
@@ -333,8 +333,8 @@ table 5079252 "BET FN Price Mgt Line"
                 ItemAlreadyRecordedMsg: Label 'Item %1 is already recorded in Price Management %2.', Comment = '%1 %2';
             begin
                 //BEDAV FD 18.12.15...
-                FashionSetup_LT.Get();
-                if FashionSetup_LT."Default Reduction Level" = FashionSetup_LT."Default Reduction Level"::"Item Colour" then
+                GetFashionSetup();
+                if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then
                     TestField("Colour Code");
                 //...BEDAV FD 18.12.15
 
@@ -343,7 +343,7 @@ table 5079252 "BET FN Price Mgt Line"
                     PriceMgtDetailLine_LT.Reset();
                     PriceMgtDetailLine_LT.SetCurrentKey("Item No.", "Variant Code");
                     PriceMgtDetailLine_LT.SetRange("Item No.", "Item No.");
-                    if FashionSetup_LT."Default Reduction Level" = FashionSetup_LT."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
+                    if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
                         PriceMgtDetailLine_LT.SetRange("Colour Code", "Colour Code");                                               //BEDAV FD 18.12.15
                     if PriceMgtDetailLine_LT.FindFirst() then begin
                         Notification_L.Message := StrSubstNo(ItemAlreadyRecordedMsg, "Item No.", PriceMgtDetailLine_LT."Document No.");
@@ -359,7 +359,7 @@ table 5079252 "BET FN Price Mgt Line"
                 if "Perform Reduction" then begin
                     if "Perform Reduction" <> xRec."Perform Reduction" then begin
                         Item_LT.Get("Item No.");
-                        if FashionSetup_LT."Default Reduction Level" = FashionSetup_LT."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
+                        if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
                             Item_LT.SetRange("BET FN Colour Filter", "Colour Code");                                                            //BEDAV FD 18.12.15
                         PriceManagementMgt_LC.InsertDetailLines(Rec, Item_LT);
                     end;
@@ -506,30 +506,21 @@ table 5079252 "BET FN Price Mgt Line"
 
     trigger OnInsert()
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        PriceManagement_LT: Record "BET FN Price Mgt";
+        PriceManagement_LT: Record "BET FN Price Mgt Header";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
         ItemAlreadyExistsErr: Label 'The Item %1 does already exist in this document.', Comment = '%1';
     begin
-        FashionSetup_LT.Get(); //BEDAV FD 18.12.15
+        GetFashionSetup();
         Prepared := true;
         "Preparing Date" := WorkDate();
 
-        PriceManagement_LT.Reset();
-        if PriceManagement_LT.Get("Document No.") then begin
-            "Reduction Date" := PriceManagement_LT."Reduction Date";
-            "Use Rounded Prices Table" := PriceManagement_LT."Use Rounded Prices";
-        end;
-
-        PriceManagement_LT.Get("Document No.");
-        "Customer Price Group" := PriceManagement_LT."Customer Price Group";
-        "Rounded Price Code" := PriceManagement_LT."Rounded Price Code";
+        InitHeaderDefaults();
 
         PriceManagementLine_LT.Reset();
         PriceManagementLine_LT.SetRange("Document No.", "Document No.");
         PriceManagementLine_LT.SetRange("Item No.", "Item No.");
-        if FashionSetup_LT."Default Reduction Level" = FashionSetup_LT."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
+        if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
             PriceManagementLine_LT.SetRange("Colour Code", "Colour Code");                                              //BEDAV FD 18.12.15
         if not PriceManagementLine_LT.IsEmpty() then
             Error(ItemAlreadyExistsErr, "Item No.");
@@ -540,7 +531,7 @@ table 5079252 "BET FN Price Mgt Line"
 
     trigger OnModify()
     var
-        PriceManagement_LT: Record "BET FN Price Mgt";
+        PriceManagement_LT: Record "BET FN Price Mgt Header";
     begin
         if PriceManagement_LT.Get("Document No.") then
             PriceManagement_LT.TestField(Status, PriceManagement_LT.Status::Open);
@@ -555,6 +546,36 @@ table 5079252 "BET FN Price Mgt Line"
         RenameNotAllowedErr: Label 'Renaming is not allowed.';
     begin
         Error(RenameNotAllowedErr);
+    end;
+
+    var
+        FashionSetupRead: Boolean;
+        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+
+    local procedure GetFashionSetup()
+    begin
+        if not FashionSetupRead then
+            FashionSetup.Get();
+        FashionSetupRead := true;
+    end;
+
+    local procedure GetHeader()
+    var
+        myInt: Integer;
+    begin
+        TestField("Document No.");
+        If "Document No." <> BETFNPriceMgtHeader."No." then
+            BETFNPriceMgtHeader.get("Document No.");
+    end;
+
+    local procedure InitHeaderDefaults()
+    begin
+        GetHeader();
+        "Reduction Date" := BETFNPriceMgtHeader."Reduction Date";
+        "Use Rounded Prices Table" := BETFNPriceMgtHeader."Use Rounded Prices";
+        "Customer Price Group" := BETFNPriceMgtHeader."Customer Price Group";
+        "Rounded Price Code" := BETFNPriceMgtHeader."Rounded Price Code";
     end;
 }
 

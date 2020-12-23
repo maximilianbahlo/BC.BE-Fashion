@@ -1,0 +1,465 @@
+/// <summary>
+/// [item-search]
+/// </summary>
+codeunit 5079232 "BET FN Item Search Mgt."
+{
+
+    trigger OnRun()
+    begin
+    end;
+
+    var
+        Window_G: Dialog;
+        ParaTallSmall_G: Code[10];
+        Count_G: Integer;
+        Total_G: Integer;
+        MaxNoOfEntries_G: Integer;
+        Indentation_G: Integer;
+        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
+        OnlyWithInventory_G: Boolean;
+        InclArchiv_G: Boolean;
+        CustomerLbl: Label 'Customer';
+        StepLbl: Label 'Step';
+        FilteringCustomersLbl: Label 'Filtering Customers';
+        ItemLbl: Label 'Item';
+        FilteringItemsLbl: Label 'Filtering Items';
+        GettingItemsLbl: Label 'Getting Items';
+
+    [Scope('OnPrem')]
+    procedure GetCustomers(var SearchTable_PT: Record "BET FN Item Search"; var RelatedCustomers_PT: Record "BET FN Related Customers Buf")
+    var
+        SalesLine_LT: Record "Sales Line";
+        SalesLine2_LT: Record "Sales Line";
+        SalesInvLine_LT: Record "Sales Invoice Line";
+        UserMgt_LC: Codeunit "User Setup Management";
+    begin
+        RelatedCustomers_PT.Reset();
+        RelatedCustomers_PT.DeleteAll();
+
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey("No.");
+        SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
+        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        SalesLine_LT.SetRange("No.", SearchTable_PT."Item No.");
+        SalesLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
+        if SearchTable_PT.GetFilter("Colour Filter") <> '' then
+            SalesLine_LT.SetFilter("BET FN Colour", SearchTable_PT.GetFilter("Colour Filter"));
+        if SearchTable_PT.GetFilter("Size Run Filter") <> '' then
+            SalesLine_LT.SetFilter("BET FN Size Run", SearchTable_PT.GetFilter("Size Run Filter"));
+        if SearchTable_PT.GetFilter("Size Filter") <> '' then
+            SalesLine_LT.SetFilter("BET FN Size", SearchTable_PT.GetFilter("Size Filter"));
+        if SearchTable_PT.GetFilter("Location Filter") <> '' then
+            SalesLine_LT.SetFilter("Location Code", SearchTable_PT."Location Filter");
+        if SearchTable_PT.GetFilter("Customer No. Filter") <> '' then
+            SalesLine_LT.SetFilter("Sell-to Customer No.", SearchTable_PT.GetFilter("Customer No. Filter"));
+        if UserMgt_LC.GetSalesFilter() <> '' then
+            SalesLine_LT.SetRange("Responsibility Center", UserMgt_LC.GetSalesFilter());
+        if SalesLine_LT.FindSet() then
+            repeat
+                if not RelatedCustomers_PT.Get(SalesLine_LT."No.", SalesLine_LT."Sell-to Customer No.") then begin
+                    RelatedCustomers_PT.Init();
+                    RelatedCustomers_PT."Item No." := SalesLine_LT."No.";
+                    RelatedCustomers_PT."Customer No." := SalesLine_LT."Sell-to Customer No.";
+                    RelatedCustomers_PT.Insert();
+
+                    Clear(SalesLine2_LT);
+                    SalesLine2_LT.Reset();
+                    SalesLine2_LT.SetCurrentKey("Document Type", Type, "No.", "Shipment Date", "BET FN Size Run",
+                                               "BET FN Colour", "Document No.", "Location Code", "BET FN Size", "Sell-to Customer No.");
+                    SalesLine2_LT.CopyFilters(SalesLine_LT);
+                    SalesLine2_LT.SetRange("Responsibility Center");
+                    SalesLine2_LT.SetRange("Sell-to Customer No.", SalesLine_LT."Sell-to Customer No.");
+                    if not SalesLine2_LT.IsEmpty() then begin
+                        SalesLine2_LT.CalcSums("Outstanding Quantity", "Outstanding Amount");
+                        RelatedCustomers_PT."Outstanding Quantity" := SalesLine2_LT."Outstanding Quantity";
+                        RelatedCustomers_PT."Outstanding Amount" := SalesLine2_LT."Outstanding Amount";
+                        RelatedCustomers_PT.Modify();
+                    end;
+                end;
+            until SalesLine_LT.Next() = 0;
+
+        // Historie
+        SalesInvLine_LT.Reset();
+        SalesInvLine_LT.SetCurrentKey("No.");
+        SalesInvLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        SalesInvLine_LT.SetFilter("No.", SearchTable_PT."Item No.");
+        if SalesInvLine_LT.FindSet() then
+            repeat
+                if not RelatedCustomers_PT.Get(SalesInvLine_LT."No.", SalesInvLine_LT."Sell-to Customer No.") then begin
+                    RelatedCustomers_PT.Init();
+                    RelatedCustomers_PT."Item No." := SalesInvLine_LT."No.";
+                    RelatedCustomers_PT."Customer No." := SalesInvLine_LT."Sell-to Customer No.";
+                    RelatedCustomers_PT.Insert();
+                end;
+            until SalesInvLine_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure GetOrders(var SearchTable_PT: Record "BET FN Item Search"; var RelatedOrders_PT: Record "BET FN Related Sales Order Buf")
+    var
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
+        SalesLine2_LT: Record "Sales Line";
+        UserMgt_LC: Codeunit "User Setup Management";
+    begin
+        RelatedOrders_PT.Reset();
+        RelatedOrders_PT.DeleteAll();
+
+        SalesLine_LT.Reset();
+        SalesLine_LT.SetCurrentKey("No.");
+        SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
+        SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+        SalesLine_LT.SetRange("No.", SearchTable_PT."Item No.");
+        SalesLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
+        if SearchTable_PT.GetFilter("Colour Filter") <> '' then
+            SalesLine_LT.SetFilter("BET FN Colour", SearchTable_PT.GetFilter("Colour Filter"));
+        if SearchTable_PT.GetFilter("Size Run Filter") <> '' then
+            SalesLine_LT.SetFilter("BET FN Size Run", SearchTable_PT.GetFilter("Size Run Filter"));
+        if SearchTable_PT.GetFilter("Size Filter") <> '' then
+            SalesLine_LT.SetFilter("BET FN Size", SearchTable_PT.GetFilter("Size Filter"));
+        if SearchTable_PT.GetFilter("Location Filter") <> '' then
+            SalesLine_LT.SetFilter("Location Code", SearchTable_PT.GetFilter("Location Filter"));
+        if SearchTable_PT.GetFilter("Customer No. Filter") <> '' then
+            SalesLine_LT.SetFilter("Sell-to Customer No.", SearchTable_PT.GetFilter("Customer No. Filter"));
+        if UserMgt_LC.GetSalesFilter() <> '' then
+            SalesLine_LT.SetRange("Responsibility Center", UserMgt_LC.GetSalesFilter());
+        if SalesLine_LT.FindSet() then
+            repeat
+                if not RelatedOrders_PT.Get(SalesLine_LT."No.", SalesLine_LT."Document No.") then begin
+                    SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
+
+                    RelatedOrders_PT.Init();
+                    RelatedOrders_PT."Item No." := SalesLine_LT."No.";
+                    RelatedOrders_PT."Order No." := SalesLine_LT."Document No.";
+                    RelatedOrders_PT."Sell-to Customer No." := SalesLine_LT."Sell-to Customer No.";
+                    RelatedOrders_PT."Sell-to Name" := SalesHeader_LT."Sell-to Customer Name";
+                    RelatedOrders_PT.Insert();
+
+                    Clear(SalesLine2_LT);
+                    SalesLine2_LT.Reset();
+                    SalesLine2_LT.SetCurrentKey("Document Type", Type, "No.", "Shipment Date", "BET FN Size Run",
+                                               "BET FN Colour", "Document No.", "Location Code", "BET FN Size", "Sell-to Customer No.");
+                    SalesLine2_LT.CopyFilters(SalesLine_LT);
+                    SalesLine2_LT.SetRange("Responsibility Center");
+                    SalesLine2_LT.SetRange("Document No.", SalesLine_LT."Document No.");
+                    if not SalesLine2_LT.IsEmpty() then begin
+                        SalesLine2_LT.CalcSums("Outstanding Quantity", "Outstanding Amount");
+                        RelatedOrders_PT."Outstanding Quantity" := SalesLine2_LT."Outstanding Quantity";
+                        RelatedOrders_PT."Outstanding Amount" := SalesLine2_LT."Outstanding Amount";
+                        RelatedOrders_PT.Modify();
+                    end;
+                end;
+            until SalesLine_LT.Next() = 0;
+    end;
+
+    [Scope('OnPrem')]
+    procedure ItemSearch(var SearchTable_PT: Record "BET FN Item Search")
+    var
+        SearchTable_LT: Record "BET FN Item Search";
+    begin
+        SearchTable_LT.Reset();
+        SearchTable_LT.CopyFilters(SearchTable_PT);
+        SearchTable_PT.Reset();
+        SearchTable_PT.DeleteAll();
+        SearchTable_PT.CopyFilters(SearchTable_LT);
+
+        Window_G.Open('#1##########' + ' ' + '@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\' +
+                      '#3##########' + ' ' + '#4##############################');
+        Window_G.Update(1, ItemLbl);
+        Window_G.Update(3, StepLbl);
+
+        PreSearchItems(SearchTable_PT);
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetOnlyWithInventory(SetOnlyWithInventory_P: Boolean)
+    begin
+        OnlyWithInventory_G := SetOnlyWithInventory_P;
+    end;
+
+    [Scope('OnPrem')]
+    procedure SetSearchOptions(SearchOption_P: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen"; ParaTallSmall_P: Code[10]; MaxNoOfEntries_P: Integer)
+    begin
+        SearchOption_G := SearchOption_P;
+        ParaTallSmall_G := ParaTallSmall_P;
+        MaxNoOfEntries_G := MaxNoOfEntries_P;
+    end;
+
+    local procedure DetailSearchItems(var SearchTable_PT: Record "BET FN Item Search"; var Item_PT: Record Item): Boolean
+    var
+        ItemVariant_LT: Record "Item Variant";
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        SeasonColour_LT: Record "BET FN Season Colour";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        SalesLine_LT: Record "Sales Line";
+        SalesInvLine_LT: Record "Sales Invoice Line";
+        SalesLineArchive_LT: Record "Sales Line Archive";
+        PurchLine_LT: Record "Purchase Line";
+        PurchLineArchive_LT: Record "Purchase Line Archive";
+        UnitPrice_L: Decimal;
+        Copy_L: Boolean;
+    begin
+        Copy_L := true;
+
+        // Detaillierte Ausschlusskriterien
+        // Größengang-/Größenfilter
+        if ((SearchTable_PT.GetFilter("Size Run Filter") <> '') or
+           (SearchTable_PT.GetFilter("Size Filter") <> '')) and
+           Copy_L
+        then begin
+            ItemVariant_LT.Reset();
+            ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
+            if SearchTable_PT.GetFilter("Size Run Filter") <> '' then
+                ItemVariant_LT.SetFilter("BET FN Size Run", SearchTable_PT.GetFilter("Size Run Filter"));
+            if SearchTable_PT.GetFilter("Size Filter") <> '' then
+                ItemVariant_LT.SetFilter("BET FN Size", SearchTable_PT.GetFilter("Size Filter"));
+            if ItemVariant_LT.IsEmpty() then
+                Copy_L := false;
+        end;
+
+        //  Hausfarbe
+        if (SearchTable_PT.GetFilter("Colour Filter") <> '') and
+           Copy_L
+        then begin
+            ColoursAssigned_LT.Reset();
+            ColoursAssigned_LT.SetRange("Item No.", Item_PT."No.");
+            ColoursAssigned_LT.SetFilter("Colour Code", SearchTable_PT.GetFilter("Colour Filter"));  // BEDAV USC 16.10.15
+            if ColoursAssigned_LT.IsEmpty() then
+                Copy_L := false;
+        end;
+
+        // Farbsaisonfilter
+        if Copy_L then
+            if SearchTable_PT.GetFilter("Colour Season Filter") <> '' then begin
+                SeasonColour_LT.Reset();
+                SeasonColour_LT.SetRange("Item No.", Item_PT."No.");
+                SeasonColour_LT.SetFilter("Colour Code", SearchTable_PT.GetFilter("Colour Filter"));
+                SeasonColour_LT.SetFilter("Season Code", SearchTable_PT.GetFilter("Colour Season Filter"));
+                Copy_L := not SeasonColour_LT.IsEmpty();
+            end;
+
+        // VK-Preis Filter
+        Clear(UnitPrice_L);
+        if Copy_L then
+            if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then
+                Copy_L := FilterSalesPrice(SearchTable_PT, Item_PT, UnitPrice_L, '', '', WorkDate());
+
+        // Lagerortfilter / Nur Artikel mit Bestand
+        if Copy_L then
+            if (SearchTable_PT.GetFilter("Location Filter") <> '')
+               or OnlyWithInventory_G then begin //TK 30.06.2015 Ticket 462
+                ItemLedgerEntry_LT.Reset();
+                ItemLedgerEntry_LT.SetCurrentKey("Item No.", "Location Code", "Variant Code");
+                ItemLedgerEntry_LT.SetRange("Item No.", Item_PT."No.");
+                if (SearchTable_PT.GetFilter("Location Filter") <> '') then //TK 30.06.2015 Ticket 462
+                    ItemLedgerEntry_LT.SetFilter("Location Code", SearchTable_PT.GetFilter("Location Filter"));
+                if not ItemLedgerEntry_LT.IsEmpty() then begin
+                    ItemLedgerEntry_LT.CalcSums(Quantity);
+                    Copy_L := ItemLedgerEntry_LT.Quantity > 0;
+                    //TK 30.06.2015 Ticket 462
+                end else
+                    Copy_L := false;
+                //Ende
+            end;
+
+        // Debitorenfilter
+        if Copy_L then
+            if SearchTable_PT.GetFilter("Customer No. Filter") <> '' then begin
+                SalesLine_LT.Reset();
+                SalesLine_LT.SetCurrentKey("No.");
+                SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
+                SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                SalesLine_LT.SetRange("No.", Item_PT."No.");
+                SalesLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
+                if SearchTable_PT.GetFilter("Colour Filter") <> '' then
+                    SalesLine_LT.SetFilter("BET FN Colour", SearchTable_PT.GetFilter("Colour Filter"));
+                if SearchTable_PT.GetFilter("Size Run Filter") <> '' then
+                    SalesLine_LT.SetFilter("BET FN Size Run", SearchTable_PT.GetFilter("Size Run Filter"));
+                if SearchTable_PT.GetFilter("Size Filter") <> '' then
+                    SalesLine_LT.SetFilter("BET FN Size", SearchTable_PT.GetFilter("Size Filter"));
+                if SearchTable_PT.GetFilter("Customer No. Filter") <> '' then
+                    SalesLine_LT.SetFilter("Sell-to Customer No.", SearchTable_PT.GetFilter("Customer No. Filter"));
+                if SearchTable_PT.GetFilter("Location Filter") <> '' then
+                    SalesLine_LT.SetFilter("Location Code", SearchTable_PT.GetFilter("Location Filter"));
+                Copy_L := not SalesLine_LT.IsEmpty();
+
+                if not Copy_L then begin
+                    // Historie
+                    SalesInvLine_LT.Reset();
+                    SalesInvLine_LT.SetCurrentKey("No.");
+                    SalesInvLine_LT.SetRange(Type, SalesInvLine_LT.Type::Item);
+                    SalesInvLine_LT.SetRange("No.", Item_PT."No.");
+                    if SearchTable_PT.GetFilter("Colour Filter") <> '' then
+                        SalesInvLine_LT.SetFilter("BET FN Colour", SearchTable_PT.GetFilter("Colour Filter"));
+                    if SearchTable_PT.GetFilter("Size Run Filter") <> '' then
+                        SalesInvLine_LT.SetFilter("BET FN Size Run", SearchTable_PT.GetFilter("Size Run Filter"));
+                    if SearchTable_PT.GetFilter("Size Filter") <> '' then
+                        SalesInvLine_LT.SetFilter("BET FN Size", SearchTable_PT.GetFilter("Size Filter"));
+                    if SearchTable_PT.GetFilter("Customer No. Filter") <> '' then
+                        SalesInvLine_LT.SetFilter("Sell-to Customer No.", SearchTable_PT.GetFilter("Customer No. Filter"));
+                    if SearchTable_PT.GetFilter("Location Filter") <> '' then
+                        SalesInvLine_LT.SetFilter("Location Code", SearchTable_PT.GetFilter("Location Filter"));
+                    Copy_L := not SalesInvLine_LT.IsEmpty();
+                end;
+            end;
+
+        // Bestellnr.Filter
+        if (SearchTable_PT.GetFilter("Purchase Order No. Filter") <> '') and
+           Copy_L
+        then begin
+            PurchLine_LT.Reset();
+            PurchLine_LT.SetCurrentKey("Document No.", Type, "No.");
+            PurchLine_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
+            PurchLine_LT.SetFilter("Document No.", SearchTable_PT.GetFilter("Purchase Order No. Filter"));
+            PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
+            PurchLine_LT.SetRange("No.", Item_PT."No.");
+            if PurchLine_LT.IsEmpty() then begin
+                PurchLineArchive_LT.Reset();
+                PurchLineArchive_LT.SetCurrentKey("Document No.", Type, "No.");
+                PurchLineArchive_LT.SetRange("Document Type", PurchLine_LT."Document Type"::Order);
+                PurchLineArchive_LT.SetFilter("Document No.", SearchTable_PT.GetFilter("Purchase Order No. Filter"));
+                PurchLineArchive_LT.SetRange(Type, PurchLine_LT.Type::Item);
+                PurchLineArchive_LT.SetRange("No.", Item_PT."No.");
+                if PurchLineArchive_LT.IsEmpty() then
+                    Copy_L := false;
+            end;
+        end;
+
+        // Auftragsnr.Filter
+        if (SearchTable_PT.GetFilter("Sales Order No. Filter") <> '') and
+           Copy_L
+        then begin
+            SalesLine_LT.Reset();
+            SalesLine_LT.SetCurrentKey("Document No.", Type, "No.");
+            SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
+            SalesLine_LT.SetFilter("Document No.", SearchTable_PT.GetFilter("Sales Order No. Filter"));
+            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+            SalesLine_LT.SetRange("No.", Item_PT."No.");
+            if SalesLine_LT.IsEmpty() then begin
+                SalesLineArchive_LT.Reset();
+                SalesLineArchive_LT.SetCurrentKey("Document No.", Type, "No.");
+                SalesLineArchive_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
+                SalesLineArchive_LT.SetFilter("Document No.", SearchTable_PT.GetFilter("Sales Order No. Filter"));
+                SalesLineArchive_LT.SetRange(Type, SalesLine_LT.Type::Item);
+                SalesLineArchive_LT.SetRange("No.", Item_PT."No.");
+                if SalesLineArchive_LT.IsEmpty() then
+                    Copy_L := false;
+            end;
+        end;
+
+        Window_G.Update(4, GettingItemsLbl);
+
+        if Copy_L then begin
+            SearchTable_PT.Init();
+            SearchTable_PT."Item No." := Item_PT."No.";
+            SearchTable_PT."No. 2" := Item_PT."No. 2";
+            SearchTable_PT."Vendor Item No." := Item_PT."Vendor Item No.";
+            SearchTable_PT."Vendor No." := Item_PT."Vendor No.";
+            SearchTable_PT.Brand := Item_PT."BET FN Brand";
+            SearchTable_PT."Item Category Code" := Item_PT."Item Category Code";
+            SearchTable_PT."Main Waregroup Code" := Item_PT."BET FN Main Waregroup";
+            SearchTable_PT."Division Code" := Item_PT."BET FN Division";
+            SearchTable_PT.Insert();
+        end;
+
+        exit(Copy_L);
+    end;
+
+    local procedure FilterSalesPrice(var SearchTable_PT: Record "BET FN Item Search"; var Item_PT: Record Item; var UnitPrice_P: Decimal; VariantCode_P: Code[10]; CurrencyCode_P: Code[10]; StartingDate_P: Date): Boolean
+    var
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        SalesPrice_LT: Record "Sales Price";
+    begin
+        //PRÜFEN!!!
+
+        FashionSetup_LT.Get();
+        SalesPrice_LT.Reset();
+        SalesPrice_LT.SetRange(SalesPrice_LT."Item No.", Item_PT."No.");
+        SalesPrice_LT.SetFilter(SalesPrice_LT."Ending Date", '%1|>=%2', 0D, StartingDate_P);
+        SalesPrice_LT.SetFilter(SalesPrice_LT."Currency Code", '%1|%2', CurrencyCode_P, '');
+        if Item_PT."Base Unit of Measure" <> '' then
+            SalesPrice_LT.SetFilter(SalesPrice_LT."Unit of Measure Code", '%1|%2', Item_PT."Base Unit of Measure", '');
+        SalesPrice_LT.SetRange(SalesPrice_LT."Starting Date", 0D, StartingDate_P);
+
+        if FashionSetup_LT."Retail Price Group" <> '' then begin
+            SalesPrice_LT.SetRange(SalesPrice_LT."Sales Type", SalesPrice_LT."Sales Type"::"Customer Price Group");
+            SalesPrice_LT.SetRange(SalesPrice_LT."Sales Code", FashionSetup_LT."Retail Price Group");
+        end;
+
+        if SearchTable_PT.GetFilter("Sales Price Filter") <> '' then
+            SalesPrice_LT.SetFilter(SalesPrice_LT."Unit Price", SearchTable_PT.GetFilter("Sales Price Filter"));
+
+        if SalesPrice_LT.FindFirst() and (SalesPrice_LT."Unit Price" <> 0) then begin
+            UnitPrice_P := SalesPrice_LT."Unit Price";
+            exit(true);
+        end;
+
+    end;
+
+    local procedure GetFilterString(FilterString_P: Text[1024]): Text[1024]
+    begin
+        if FilterString_P <> '' then
+            case SearchOption_G of
+                0:
+                    exit(ParaTallSmall_G + FilterString_P);
+                1:
+                    exit(ParaTallSmall_G + FilterString_P + '*');
+                2:
+                    exit(ParaTallSmall_G + '*' + FilterString_P + '*');
+            end;
+    end;
+
+    local procedure PreSearchItems(var SearchTable_PT: Record "BET FN Item Search")
+    var
+        Item_LT: Record Item;
+        MaxCount_L: Integer;
+    begin
+        Item_LT.Reset();
+
+        if SearchTable_PT.GetFilter("Item No. Filter") <> '' then
+            Item_LT.SetFilter("No.", GetFilterString(SearchTable_PT.GetFilter("Item No. Filter")));
+
+        if SearchTable_PT.GetFilter("Item No. 2 Filter") <> '' then
+            Item_LT.SetFilter("No. 2", GetFilterString(SearchTable_PT.GetFilter("Item No. 2 Filter")));
+
+        if SearchTable_PT.GetFilter("Vendor Item No. Filter") <> '' then
+            Item_LT.SetFilter("Vendor Item No.", GetFilterString(SearchTable_PT.GetFilter("Vendor Item No. Filter")));
+
+        if SearchTable_PT.GetFilter("Vendor No. Filter") <> '' then
+            Item_LT.SetFilter("Vendor No.", GetFilterString(SearchTable_PT.GetFilter("Vendor No. Filter")));
+
+        if SearchTable_PT.GetFilter("Brand Filter") <> '' then
+            Item_LT.SetFilter("BET FN Brand", GetFilterString(SearchTable_PT.GetFilter("Brand Filter")));
+
+        if SearchTable_PT.GetFilter("Item Category Filter") <> '' then
+            Item_LT.SetFilter("Item Category Code", GetFilterString(SearchTable_PT.GetFilter("Item Category Filter")));
+
+        if SearchTable_PT.GetFilter("Main Waregroup Filter") <> '' then
+            Item_LT.SetFilter("BET FN Main Waregroup", GetFilterString(SearchTable_PT.GetFilter("Main Waregroup Filter")));
+
+        if SearchTable_PT.GetFilter("Division Filter") <> '' then
+            Item_LT.SetFilter("BET FN Division", GetFilterString(SearchTable_PT.GetFilter("Division Filter")));
+
+        if SearchTable_PT.GetFilter("Item Description Filter") <> '' then
+            Item_LT.SetFilter(Description, GetFilterString(SearchTable_PT.GetFilter("Item Description Filter")));
+
+        Window_G.Update(4, FilteringItemsLbl);
+        if Item_LT.FindSet() then begin
+            Total_G := Item_LT.Count();
+            Count_G := 0;
+
+            repeat
+                if not SearchTable_PT.Get(Item_LT."No.") then
+                    if DetailSearchItems(SearchTable_PT, Item_LT) then
+                        MaxCount_L += 1;
+
+                Count_G += 1;
+                Window_G.Update(2, Round(Count_G / Total_G * 10000, 1));
+            until (Item_LT.Next() = 0) or
+                  ((MaxCount_L = MaxNoOfEntries_G) and (MaxNoOfEntries_G <> 0));
+        end;
+
+        Window_G.Close();
+    end;
+
+}

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407567 "BET FN Dyn Attrs Assgd Subp"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Dynamic Attributes Assigned Sub';
     DelayedInsert = true;

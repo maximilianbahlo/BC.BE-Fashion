@@ -5,7 +5,7 @@
 tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line"
 {
     // Fashion Keys:  Item No.,Variant Code
-    // Fashion Bonus, IC, KONSI, WHS
+    // [sales-bonus], [intercompany], [consignment], WHS
     // 
     // BEDAV FL 26.09.14 Brutto VK-Preis (MW) aus der VK-Preistabelle über die "Lagerort Preisgruppe" am Lagerort
     // BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe für Umlagerung befüllen
@@ -29,7 +29,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
     // beterna BL 30.07.2018 : #1031 CalcGrossSalesPrices_FN nur bei gefüllter Artikelnummer
     // beterna NL 24.08.2018 Erweiterung um Felder von BE-POS
     // beterna CLI 09.12.2018 - Feld 5707 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken, Code angepasst
-    // beterna SKe 09.04.2019 Feld 5407701 "Cr. Phys. Invt. for Con. Item" gelöscht, Anp. CopyFromPurchLine() KONSI-Code (EPIC #12679)
+    // beterna SKe 09.04.2019 Feld 5407701 "Cr. Phys. Invt. for Con. Item" gelöscht, Anp. CopyFromPurchLine() [consignment]-Code (EPIC #12679)
     // beterna KWE 05.08.2019 - Fkt. "InitFields_FN", "GetVariant_FN", "GetEANValues_FN", "GetSalesBonus_FN",
     //                          "GetEAN_FN", "ReservationIsDisabled_FN", "ShowNewDimensions_FN", "CalcGrossSalesPrices_FN",
     //                          "CreateNewDim_FN" in COD5079407 ausgelagert
@@ -82,7 +82,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -106,7 +105,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
-            Description = 'FN BEDAV USC 14.10.15';
             Editable = false;
             TableRelation = "BET FN Statistic Colour";
         }
@@ -114,7 +112,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
-            Description = 'FN BEDAV USC 15.10.15 Text30 => Text50';
             Editable = true;
         }
         field(5079220; "BET FN EAN Code"; Code[20])
@@ -248,7 +245,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Source Purchaser Code';
-            Description = 'FN, beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(5079271; "BET FN Source Document No"; Code[20])
@@ -592,14 +588,12 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'VAT Bus. Posting Gr. (Price)';
-            Description = 'FN, beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "VAT Business Posting Group";
         }
         field(5079392; "BET FN VAT Prod Posting Group"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'VAT Prod. Posting Group';
-            Description = 'FN, beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "VAT Product Posting Group";
         }
         field(5079400; "BET FN Valuation Price"; Decimal)
@@ -612,28 +606,24 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Contact No.';
-            Description = 'FN Bonus BEDAV THK 23.03.14';
             TableRelation = Contact;
         }
         field(5232650; "BET FN Warehouse Source Type"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            Description = 'FN WHS';
             Editable = false;
         }
         field(5232651; "BET FN Warehouse Source Subt"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            Description = 'FN WHS';
             Editable = false;
         }
         field(5232652; "BET FN Warehouse Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            Description = 'FN WHS';
             Editable = false;
         }
         field(5232653; "BET FN Warehouse Source Ln No"; Integer)
@@ -641,7 +631,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Line No.';
-            Description = 'FN WHS';
             Editable = false;
         }
         field(5232654; "BET FN Warehouse Src Subl No"; Integer)
@@ -649,7 +638,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Subline No.';
-            Description = 'FN WHS';
             Editable = false;
         }
         field(5232655; "BET FN Warehouse Source Doc"; Enum "Warehouse Journal Source Document")
@@ -657,14 +645,12 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Document';
-            Description = 'FN WHS';
             Editable = false;
         }
         field(5232656; "BET FN Warehouse Source Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source Code';
-            Description = 'FN WHS';
             Editable = false;
             TableRelation = "Source Code";
         }
@@ -672,7 +658,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Zone Code';
-            Description = 'FN WHS';
             Editable = false;
             NotBlank = true;
             TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
@@ -681,7 +666,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
-            Description = 'FN WHS';
 
             trigger OnLookup()
             var
@@ -721,7 +705,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'New Gross Sales Price (LCY)';
-            Description = 'FN, FL 29.09.14';
 
             trigger OnValidate()
             begin
@@ -732,53 +715,52 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'New Valuation Price';
-            Description = 'FN, FL 29.09.14';
             Editable = false;
         }
+        #region [intercompany]
         field(5232661; "BET FN Is Intercompany Sale"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Is IC Sale';
-            Description = 'FN IC BEDAV FL 15.10.14';
         }
+        #endregion [intercompany]
         field(5232662; "BET FN Container No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Container No.';
-            Description = 'FN WHS';
         }
         field(5232663; "BET FN New Zone Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'New Zone Code';
-            Description = 'FN WHS';
             Editable = false;
             NotBlank = true;
             TableRelation = Zone.Code WHERE("Location Code" = FIELD("New Location Code"));
         }
+        #region FN LDIFF 
         field(5232680; "BET FN Origin Purchase Ord No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Origin Order No.';
-            Description = 'FN LDIFF BEDAV SF 10.03.16';
         }
         field(5232681; "BET FN Receipt Correction"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Receipt Correction';
-            Description = 'FN LDIFF BEDAV SF 10.03.16';
         }
+        #endregion FN LDIFF
+        #region [innercompany-posting]
         field(5232682; "BET FN Is Innercompany Posting"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Is Innercompany-Posting';
-            Description = 'FN BEDAV TJ 08.02.17';
+            Caption = 'Is Innercompany Posting';
         }
+        #endregion [innercompany-posting]
+        #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consigment Type';
-            Description = 'FN KONSI BEDAV CZ 12.02.16';
             OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
         }
@@ -786,9 +768,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Phys. Inventory Doc. No.';
-            Description = 'FN KONSI BEDAV CZ 12.02.16';
             Editable = false;
         }
+        #endregion [consignment]
     }
 
     var

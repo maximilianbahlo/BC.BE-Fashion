@@ -5,7 +5,7 @@
 page 5138670 "BET FN PDM Setup"
 {
     // BEDAV USC 21.08.12 Feld "Lookup Page" eingebaut. Dieses steuert, welche Page beim Lookup auf eine Artikelnummer geöffnet wird.
-    // BEDAV DAN 22.11.16 div. Pfad-Felder entfernt, da durch FDOC abgelöst
+    // BEDAV DAN 22.11.16 div. Pfad-Felder entfernt, da durch [fashion-documents] abgelöst
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel Maßtabellen
     // beterna FD 25.07.17  - Einrichtbarer Faktor bei Hervorhebung von Toleranzüberschreitung bei Maßtabellen
 

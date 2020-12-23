@@ -1795,7 +1795,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICELineAmount_L: Decimal;
         RoundingPrecision_L: Decimal;
     begin
-        // KONSI BEDAV MR CZ 21.09.2015
+        // [consignment] BEDAV MR CZ 21.09.2015
         // Erstellt eine Konsignationsabrechnung für die IN INVOIC
         EDIPartner_LT.Get(ININVOICHeader_PT."EDI Partner Code");
 
@@ -1890,7 +1890,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
     begin
-        // KONSI BEDAV MR CZ 28.09.15
+        // [consignment] BEDAV MR CZ 28.09.15
 
 
         // 1. Mit Artikelnr., Variante + gar. EK-Preis suchen

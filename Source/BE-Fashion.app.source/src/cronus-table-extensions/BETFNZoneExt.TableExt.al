@@ -16,31 +16,26 @@ tableextension 5232670 "BET FN Zone Ext" extends Zone
         {
             DataClassification = CustomerContent;
             Caption = 'Fixed';
-            Description = 'FN WHS';
         }
         field(5232651; "BET FN Picking Zone"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Picking Zone';
-            Description = 'FN WHS';
         }
         field(5232652; "BET FN Reserve Zone"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Reserve Zone';
-            Description = 'FN WHS';
         }
         field(5232653; "BET FN Short Name"; Text[15])
         {
             DataClassification = CustomerContent;
             Caption = 'MDE Short Name';
-            Description = 'FN WHS';
         }
         field(5232654; "BET FN Replenish"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Replenish';
-            Description = 'FN WHS';
 
             trigger OnValidate()
             begin
@@ -54,7 +49,6 @@ tableextension 5232670 "BET FN Zone Ext" extends Zone
         {
             DataClassification = CustomerContent;
             Caption = 'Replenish from Location';
-            Description = 'FN WHS';
             Editable = false;
 
             trigger OnValidate()
@@ -72,7 +66,6 @@ tableextension 5232670 "BET FN Zone Ext" extends Zone
         {
             DataClassification = CustomerContent;
             Caption = 'Nachsortierung aus Zone';
-            Description = 'FN WHS';
             TableRelation = Zone.Code WHERE("Location Code" = FIELD("BET FN Replenish From Location"));
 
             trigger OnValidate()

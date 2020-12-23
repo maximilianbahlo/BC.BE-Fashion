@@ -4,7 +4,7 @@
 /// </summary>
 page 5407571 "BET FN Cross Sellg Items Subp"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     AutoSplitKey = true;
     Caption = 'Cross Selling Items Sub';

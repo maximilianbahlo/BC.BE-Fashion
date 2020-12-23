@@ -4,7 +4,7 @@
 /// </summary>
 page 5079338 "BET FN Photos"
 {
-    // BEDAV DAN 15.04.2014 Wiederhergestellt für FDOC
+    // BEDAV DAN 15.04.2014 Wiederhergestellt für [fashion-documents]
     // beterna KWE 26.04.19 - Code-Isolierung: OnAfterGetCurrRecord() entfernt
 
     ApplicationArea = All;

@@ -58,7 +58,7 @@ codeunit 5079410 "BET FN Item Functions"
         if Item_PT.IsTemporary() then
             exit;
 
-        WebshopMgt_LC.CallUpdateItemFromItem(Item_PT, xItem_PT, '');  // Fashion BE.Commerce
+        WebshopMgt_LC.CallUpdateItemFromItem(Item_PT, xItem_PT, '');  // Fashion [be-commerce]
     end;
 
     [Scope('OnPrem')]
@@ -506,12 +506,12 @@ codeunit 5079410 "BET FN Item Functions"
         KeepInStock_LT.SetRange("Item No.", Item_PT."No.");
         KeepInStock_LT.DeleteAll();
         // Fashion PDM...
-        // Fashion FDOC ...
+        // [fashion-documents] ...
         RecRef_LRR.GetTable(Item_PT);
         FashionDocumentMgt_LC.SetCalledFromItemDelete(true);
         //BEDAV DAN 06.12.16
         FashionDocumentMgt_LC.RemoveDocumentsforRec(RecRef_LRR, false);
-        // ...Fashion FDOC
+        // ...[fashion-documents]
         Calculation_LT.Reset();
         Calculation_LT.SetCurrentKey("Item No.");
         Calculation_LT.SetRange("Item No.", Item_PT."No.");
@@ -783,14 +783,14 @@ codeunit 5079410 "BET FN Item Functions"
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Webshop Item - OnValidate().
-        // Fashion BE.Commerce...
+        // Fashion [be-commerce]...
         Clear(WebshopMgt_LC);
         WebshopMgt_LC.UpdateItemFieldsOnWebshopAssigned(Item_PT, Item_PT.FieldCaption(Item_PT."BET FN WS Item"));
 
         Clear(WebshopItemSelectionMgt_LC);
         WebshopItemSelectionMgt_LC.StartCalculateWebshopItem(Item_PT, CurrFieldNo_P <> 0);
 
-        // ...Fashion BE.Commerce
+        // ...Fashion [be-commerce]
     end;
 
     [Scope('OnPrem')]
@@ -825,9 +825,9 @@ codeunit 5079410 "BET FN Item Functions"
                 FashionSetup_LT.Get();
                 if (FashionSetup_LT."Item Numbering" = FashionSetup_LT."Item Numbering"::"Item Category") and (Item_PT."No. Series" <> '') then
                     Item_PT.TestField(Item_PT."No. Series", ItemCategory_LT."BET FN Def No Series");
-                // KONSI BEDAV CZ 12.02.16 ...
+                // [consignment] BEDAV CZ 12.02.16 ...
                 ConsignmentMgt_LC.ChangePostingGroupsForItemConsignment(Item_PT, true);
-                // ...KONSI BEDAV CZ 12.02.16
+                // ...[consignment] BEDAV CZ 12.02.16
                 Item_PT.Validate(Item_PT."BET FN Identification Nos Type", ItemCategory_LT."BET FN Def Ident No Type");
                 FashionSetup_LT.Get();
                 if FashionSetup_LT."Division used" then
@@ -896,7 +896,7 @@ codeunit 5079410 "BET FN Item Functions"
         // Übernommen aus TAB27 Vendor No. - OnValidate().
         // Fashion Correction..
         if (xItem_PT."Vendor No." <> Item_PT."Vendor No.") and (Item_PT."Vendor No." <> '') then
-            // KONSI BEDAV CZ 12.02.16
+            // [consignment] BEDAV CZ 12.02.16
             if Vendor_LT.Get(Item_PT."Vendor No.") then
                 Item_PT.Validate(Item_PT."BET FN Retail Consignment Type", Vendor_LT."BET FN Retail Consignment Type");
 

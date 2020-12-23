@@ -4,7 +4,7 @@
 /// </summary>
 table 5407553 "BET FN Free Text Attr Assgd"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Free Text Attribute Assigned';
     DataCaptionFields = "Item No.", "Free Text Attribute Code";

@@ -499,7 +499,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     end;
 
 
-    procedure CreateLabelPrintJobFromPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt"; HideDialog_P: Boolean; Release_P: Boolean; Print_P: Boolean; OpenCard_P: Boolean)
+    procedure CreateLabelPrintJobFromPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header"; HideDialog_P: Boolean; Release_P: Boolean; Print_P: Boolean; OpenCard_P: Boolean)
     var
         Item_LT: Record Item;
         PriceManagementDetailLine_LT: Record "BET FN Price Mgt Detail Line";
@@ -554,7 +554,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 Item_LT.Get(PriceManagementDetailLine_LT."Item No.");
                 if CreateNewLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT, LabelTypeCode_L, Item_LT."BET FN Label Type") then begin
                     OnBeforeCreateLabelPrintJobHeaderFromPriceManagement(PriceManagement_PT, PriceManagementDetailLine_LT, LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L);
-                    CreateLabelPrintJobHeader(LabelPrintJobHeader_LT, Database::"BET FN Price Mgt", 0, PriceManagement_PT."No.", LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L, 1,
+                    CreateLabelPrintJobHeader(LabelPrintJobHeader_LT, Database::"BET FN Price Mgt Header", 0, PriceManagement_PT."No.", LabelTypeCode_L, PrinterName_L, LocationCode_L, CurrencyCode_L, 1,
                                               PriceManagement_PT."Customer Price Group", PriceManagement_PT."Reduction Date");
 
                     CreateTempLabelPrintJobHeader(TempLabelPrintJobHeader_LTT, LabelPrintJobHeader_LT);
@@ -1438,27 +1438,27 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateLabelPrintJobFromPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt"; var HideDialog_P: Boolean; var Release_P: Boolean; var Print_P: Boolean; var OpenCard_P: Boolean; var IsHandled_P: Boolean)
+    local procedure OnBeforeCreateLabelPrintJobFromPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header"; var HideDialog_P: Boolean; var Release_P: Boolean; var Print_P: Boolean; var OpenCard_P: Boolean; var IsHandled_P: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateLabelPrintJobHeaderFromPriceManagement(PriceManagement_PT: Record "BET FN Price Mgt"; PriceManagementDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var LabelTypeCode_P: Code[10]; var PrinterName_P: Text; var LocationCode_P: Code[10]; var CurrencyCode_P: Code[10])
+    local procedure OnBeforeCreateLabelPrintJobHeaderFromPriceManagement(PriceManagement_PT: Record "BET FN Price Mgt Header"; PriceManagementDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var LabelTypeCode_P: Code[10]; var PrinterName_P: Text; var LocationCode_P: Code[10]; var CurrencyCode_P: Code[10])
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateLabelPrintJobLineFromPriceManagement(PriceManagement_PT: Record "BET FN Price Mgt"; PriceManagementDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var CurrencyCode_P: Code[10]; var Quantity_P: Decimal; var UnitPrice_P: Decimal; var LabelPrice_P: Decimal)
+    local procedure OnBeforeCreateLabelPrintJobLineFromPriceManagement(PriceManagement_PT: Record "BET FN Price Mgt Header"; PriceManagementDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var CurrencyCode_P: Code[10]; var Quantity_P: Decimal; var UnitPrice_P: Decimal; var LabelPrice_P: Decimal)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeOpenInventoryQueryFromPriceManagement(var LabelPrintJobInventory_LQ: Query "BET FN Label Print Job Invt"; LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; PriceManagement_PT: Record "BET FN Price Mgt"; PriceManagementDetailLine_PT: Record "BET FN Price Mgt Detail Line")
+    local procedure OnBeforeOpenInventoryQueryFromPriceManagement(var LabelPrintJobInventory_LQ: Query "BET FN Label Print Job Invt"; LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; PriceManagement_PT: Record "BET FN Price Mgt Header"; PriceManagementDetailLine_PT: Record "BET FN Price Mgt Detail Line")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeOpenBinContentQueryFromPriceManagement(var LabelPrintJobBinContent_LQ: Query "BET FN Label Prt Job Bin Ctnt"; LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; PriceManagement_PT: Record "BET FN Price Mgt"; PriceManagementDetailLine_PT: Record "BET FN Price Mgt Detail Line")
+    local procedure OnBeforeOpenBinContentQueryFromPriceManagement(var LabelPrintJobBinContent_LQ: Query "BET FN Label Prt Job Bin Ctnt"; LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; PriceManagement_PT: Record "BET FN Price Mgt Header"; PriceManagementDetailLine_PT: Record "BET FN Price Mgt Detail Line")
     begin
     end;
 

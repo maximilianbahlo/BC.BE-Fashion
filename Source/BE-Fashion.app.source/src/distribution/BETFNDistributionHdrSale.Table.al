@@ -832,7 +832,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         //IF CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.") THEN
         //  CustHeadquarter_LT.TestField("No.",CustHeadquarter_LT."Head Establishment");
         CustHeadquarter_LT.Get(DistribHead_PT."Sell-to Customer No.");
-        if CustHeadquarter_LT."BET FN Head Establishment" = '' then begin
+        if CustHeadquarter_LT."BET FN Head Establishment No" = '' then begin
             PreFillDistribLine(DistributionLine_LT, DistributionLine_LT."Line Type"::Branch);
             DistributionLine_LT."Branch No." := CustHeadquarter_LT."No.";
             DistributionLine_LT.Description := CustHeadquarter_LT.Name + ',  ' + CustHeadquarter_LT.City;
@@ -843,11 +843,11 @@ table 5079291 "BET FN Distribution Hdr Sale"
             DistributionLine_LT.Modify();
         end else begin
             // ..BEDAV DAN #790
-            CustHeadquarter_LT.TestField("No.", CustHeadquarter_LT."BET FN Head Establishment");
+            CustHeadquarter_LT.TestField("No.", CustHeadquarter_LT."BET FN Head Establishment No");
 
             CustBranch_LT.Reset();
-            CustBranch_LT.SetCurrentKey("BET FN Head Establishment", "BET FN Branch No");
-            CustBranch_LT.SetRange("BET FN Head Establishment", CustHeadquarter_LT."No.");
+            CustBranch_LT.SetCurrentKey("BET FN Head Establishment No", "BET FN Branch No");
+            CustBranch_LT.SetRange("BET FN Head Establishment No", CustHeadquarter_LT."No.");
             if CustBranch_LT.Find('-') then
                 repeat
                     if CustBranch_LT."No." <> CustHeadquarter_LT."No." then begin

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407603 "BET FN WS Category Assigned"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

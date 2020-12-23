@@ -4,7 +4,7 @@
 /// </summary>
 table 5407544 "BET FN Table Translation"
 {
-    // BE.Commerce
+    // [be-commerce]
     // beterna OST 05.01.18 neuer Clustered Index für Perfornamceoptimierung
 
     Caption = 'Table Translation';

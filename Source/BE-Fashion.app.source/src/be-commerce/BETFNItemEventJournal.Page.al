@@ -4,7 +4,7 @@
 /// </summary>
 page 5407562 "BET FN Item Event Journal"
 {
-    // BE.Commerce
+    // [be-commerce]
     // 
     // beterna USC 03.07.17 Control <Item No. 2> auf Editable FALSE gesetzt (#948)
 

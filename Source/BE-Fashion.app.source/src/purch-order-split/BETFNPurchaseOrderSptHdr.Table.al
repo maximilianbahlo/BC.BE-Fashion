@@ -133,7 +133,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         field(16; "Lead Time Calculation"; DateFormula)
         {
             DataClassification = CustomerContent;
-            Caption = 'Transport Time';
+            Caption = 'Lead Time Calculation';
 
             trigger OnValidate()
             begin

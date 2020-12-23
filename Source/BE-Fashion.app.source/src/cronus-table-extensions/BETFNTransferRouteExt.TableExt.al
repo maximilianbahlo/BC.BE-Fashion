@@ -4,7 +4,6 @@
 /// </summary>
 tableextension 5232672 "BET FN Transfer Route Ext" extends "Transfer Route"
 {
-    // Fashion WHS
 
     fields
     {
@@ -12,7 +11,6 @@ tableextension 5232672 "BET FN Transfer Route Ext" extends "Transfer Route"
         {
             DataClassification = CustomerContent;
             Caption = 'In-Transit Bin Code';
-            Description = 'FN WHS';
             TableRelation = Bin.Code WHERE("Location Code" = FIELD("In-Transit Code"));
         }
     }

@@ -4,7 +4,7 @@
 /// </summary>
 table 5079237 "BET FN Agents Assigned"
 {
-    // Fashion PROV
+    // [commission]
     // beterna BL 29.09.2017 : Feld 3 Text30 -> Text50
 
     Caption = 'Agents Assigned';

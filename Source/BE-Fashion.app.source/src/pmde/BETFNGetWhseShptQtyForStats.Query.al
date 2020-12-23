@@ -18,7 +18,7 @@ query 5407665 "BET FN GetWhseShptQtyForStats"
             filter(Status; Status)
             {
             }
-            filter(Picking_Type; "Picking Type")
+            filter(Picking_Type; "BET FN Picking Type")
             {
             }
             column(Sum_Total_Quantity_Outstanding; "BET FN Total Quantity Outstd")

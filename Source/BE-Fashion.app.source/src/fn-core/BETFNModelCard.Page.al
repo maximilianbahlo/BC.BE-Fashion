@@ -9,7 +9,7 @@ page 5138671 "BET FN Model Card"
     // 
     // BEDAV USC 29.08.13 Filtergroup und Filter im OnOpenPage-Trigger entfernt
     // BEDAV BSF 31.03.2014 - neue Action "VK-Preisliste ausgeben"
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
+    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
     // BEDAV USC 03.07.2014 neue Action - RelatedInformation - Pflegesymbole
     // BEDAV USC 18.09.15 - OptionCaptionML bei Feld "Replenishment System" auf Default zurückgesetzt (Sharepoint Fehler ID 543)
     // BEDAV USC 18.09.15 - fehlende Images für ActionButtons ergänzt (Sharepoint Fehler ID 542)
@@ -553,10 +553,10 @@ page 5138671 "BET FN Model Card"
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecordRef_LRR: RecordRef;
                     begin
-                        // Fashion FDOC ...
+                        // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
                         FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                        // ...Fashion FDOC
+                        // ...[fashion-documents]
                     end;
                 }
                 action(ExtDocs)
@@ -574,10 +574,10 @@ page 5138671 "BET FN Model Card"
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecordRef_LRR: RecordRef;
                     begin
-                        // Fashion FDOC ...
+                        // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
                         FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                        // ...Fashion FDOC
+                        // ...[fashion-documents]
                     end;
                 }
                 action(ProcessChainNew)
@@ -2153,7 +2153,7 @@ page 5138671 "BET FN Model Card"
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
         RecRef_LRR: RecordRef;
     begin
-        // FDOC..
+        // [fashion-documents]..
         RecRef_LRR.GetTable(Rec);
         if FashionDocumentMgt_LC.CheckHasDocument(RecRef_LRR) then begin
             ExtDocsNewVisible_G := false;
@@ -2162,7 +2162,7 @@ page 5138671 "BET FN Model Card"
             ExtDocsNewVisible_G := true;
             ExtDocsVisible_G := false;
         end;
-        // ..FDOC
+        // ..[fashion-documents]
 
         // Lieferkette/Prozesskette
         ProcessChainHeader_LT.Reset();

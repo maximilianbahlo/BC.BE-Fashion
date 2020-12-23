@@ -4,7 +4,7 @@
 /// </summary>
 table 5407555 "BET FN WS Item Selection"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 18.05.15 Anp. Freigabe zurücksetzen
     // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
     // BEDAV SF 22.03.16 new key Item No.,Variant Code,Webshop Channel Code

@@ -25,14 +25,14 @@ codeunit 5232554 "BET FN Customer Functions"
         // Orig: Fashion BEDAV SF 14.03.16
         // Check Customer hierarchy
         Customer_LT.Reset();
-        Customer_LT.SetCurrentKey("BET FN Head Establishment", "BET FN Organization Unit No");
-        Customer_LT.SetRange("BET FN Head Establishment", Customer_PT."No.");
+        Customer_LT.SetCurrentKey("BET FN Head Establishment No", "BET FN Organization Unit No");
+        Customer_LT.SetRange("BET FN Head Establishment No", Customer_PT."No.");
         Customer_LT.SetFilter("No.", '<>%1', Customer_PT."No.");
         if not Customer_LT.IsEmpty() then
-            Error(CannotDeleteBecauseOutstandingSalesErr, Customer_PT.TableCaption(), Customer_PT."No.", Customer_PT.FieldCaption(Customer_PT."BET FN Head Establishment"));
+            Error(CannotDeleteBecauseOutstandingSalesErr, Customer_PT.TableCaption(), Customer_PT."No.", Customer_PT.FieldCaption(Customer_PT."BET FN Head Establishment No"));
 
         Customer_LT.Reset();
-        Customer_LT.SetCurrentKey("BET FN Head Establishment", "BET FN Organization Unit No");
+        Customer_LT.SetCurrentKey("BET FN Head Establishment No", "BET FN Organization Unit No");
         Customer_LT.SetRange("BET FN Organization Unit No", Customer_PT."No.");
         Customer_LT.SetFilter("No.", '<>%1', Customer_PT."No.");
         if not Customer_LT.IsEmpty() then

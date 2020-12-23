@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407550 "BET FN WS Import Error Mgt"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
     // 
     // TODO NotificationTemplateHeader_LT ist nicht in DEMO vorhanden!!!!
 

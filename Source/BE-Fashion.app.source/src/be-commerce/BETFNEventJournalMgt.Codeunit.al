@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407551 "BET FN Event Journal Mgt"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
     // Verwaltung des HTTP Event Journal
 
 

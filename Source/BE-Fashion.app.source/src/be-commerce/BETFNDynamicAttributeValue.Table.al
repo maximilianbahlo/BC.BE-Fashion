@@ -4,7 +4,7 @@
 /// </summary>
 table 5407549 "BET FN Dynamic Attribute Value"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Dynamic Attribute Value';
     DrillDownPageID = "BET FN Dynamic Attribute Vals";

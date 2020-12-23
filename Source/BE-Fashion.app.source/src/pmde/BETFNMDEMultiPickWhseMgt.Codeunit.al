@@ -182,7 +182,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         if WarehouseActivityHeader_PT."No." <> '' then
             WarehouseActivityHeader_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
 
-        WarehouseActivityHeader_LT.SetRange("Picking Carriage No.", PickingCarriageHeader_PT."No.");
+        WarehouseActivityHeader_LT.SetRange("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
         WarehouseActivityHeader_LT.FindSet();
         if PickingCarriageHeader_PT."User-ID Picking" <> UserId then
             Error(PickCarrInUseErr, PickingCarriageHeader_PT."User-ID Picking", WarehouseActivityHeader_LT."No.");
@@ -256,9 +256,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     begin
         // prüfen das alle KommZeilen je WA einen Container zugewiesen haben
         //1. Wurde auf dem Kopf bereits ein Waagen gesetzt
-        if WarehouseActivityHeader_PT."Picking Carriage No." <> '' then begin
-            if WarehouseActivityHeader_PT."Picking Carriage No." <> PickingCarriageHeader_PT."No." then begin
-                Error(PickCarrNoErr, WarehouseActivityHeader_PT."No.", WarehouseActivityHeader_PT."Picking Carriage No.");
+        if WarehouseActivityHeader_PT."BET FN Picking Carriage No" <> '' then begin
+            if WarehouseActivityHeader_PT."BET FN Picking Carriage No" <> PickingCarriageHeader_PT."No." then begin
+                Error(PickCarrNoErr, WarehouseActivityHeader_PT."No.", WarehouseActivityHeader_PT."BET FN Picking Carriage No");
                 exit(false);
             end;
         end;
@@ -267,16 +267,16 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseActivityLine_LT.Reset();
         WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityLine_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
-        WarehouseActivityLine_LT.SetFilter("Picking Carriage No.", '<>%1&<>%2', PickingCarriageHeader_PT."No.", '');
+        WarehouseActivityLine_LT.SetFilter("BET FN Picking Carriage No", '<>%1&<>%2', PickingCarriageHeader_PT."No.", '');
         if WarehouseActivityLine_LT.FindFirst then begin
             if ShowError_P then
-                Error(PickCarrNoErr, WarehouseActivityHeader_PT."No.", WarehouseActivityLine_LT."Picking Carriage No.");
+                Error(PickCarrNoErr, WarehouseActivityHeader_PT."No.", WarehouseActivityLine_LT."BET FN Picking Carriage No");
             exit(false);
         end;
 
 
         //3. wurden allen Zeilen ein Container zugewiesen?
-        WarehouseActivityLine_LT.SetRange("Picking Carriage No.");
+        WarehouseActivityLine_LT.SetRange("BET FN Picking Carriage No");
         WarehouseActivityLine_LT.SetRange("Picking Container No.", '');
         if WarehouseActivityLine_LT.IsEmpty() then
             exit(true);
@@ -293,10 +293,10 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         PickingCarriageHeader_LTT.DeleteAll();
 
         //über alle Zeilen gehen und prüfen, wer welche Container Zuordnung bekommen hat
-        WarehouseActivityLine_LT.SetRange("Picking Carriage No.");
+        WarehouseActivityLine_LT.SetRange("BET FN Picking Carriage No");
         WarehouseActivityLine_LT.SetRange("Picking Container No.");
 
-        WarehouseActivityHeader_PT."Picking Carriage No." := PickingCarriageHeader_PT."No.";
+        WarehouseActivityHeader_PT."BET FN Picking Carriage No" := PickingCarriageHeader_PT."No.";
         WarehouseActivityHeader_PT.Modify();
 
         PickingCarriageHeader_PT."Warehouse Activity Header Type" := WarehouseActivityHeader_PT.Type;
@@ -305,9 +305,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         PickingCarriageHeader_PT.Modify();
         //wenn Ein Artikel Auftrag und Wagen ausgewählt, dann nur ein Behälter existent
         if PickingCarriageHeader_PT.Type = PickingCarriageHeader_PT.Type::"One Item Order" then begin
-            WarehouseActivityHeader_PT.TestField("Picking Type", WarehouseActivityHeader_PT."Picking Type"::"One Item Order");
+            WarehouseActivityHeader_PT.TestField("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"One Item Order");
         end else begin
-            WarehouseActivityHeader_PT.TestField("Picking Type", WarehouseActivityHeader_PT."Picking Type"::"Multi Order");
+            WarehouseActivityHeader_PT.TestField("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"Multi Order");
         end;
 
         WarehouseActivityLine_LT.FindSet(true, false);
@@ -336,7 +336,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 //wenn bereits ein Container zugewiesen wurde
                 if UpdateWarehouseActivityLine_LT.FindFirst then begin
                     //sollte hier eigentlich nie rein kommen!
-                    UpdateWarehouseActivityLine_LT.TestField("Picking Carriage No.", PickingCarriageHeader_PT."No.");
+                    UpdateWarehouseActivityLine_LT.TestField("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
 
                     //prüfung ob einem WA ausversehen schon mehrere Container zugewiesen wurde, sollte aber nicht sein!
                     UpdateWarehouseActivityLine_LT.SetFilter("Picking Container No.", '<>%1|<>%2', UpdateWarehouseActivityLine_LT."Picking Container No.", '');
@@ -349,7 +349,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
                     UpdateWarehouseActivityLine_LT.SetRange("Picking Container No.", '');
                     if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, PickingCarriageHeader_LTT) then begin
-                        UpdateWarehouseActivityLine_LT.ModifyAll("Picking Carriage No.", PickingCarriageHeader_PT."No.");
+                        UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
                         UpdateWarehouseActivityLine_LT.ModifyAll("Picking Container No.", CurrContainerNo_L);
                         //Paket erstellen
                         FindOrCreatePackageForContainer(PackageHeader_LT, WarehouseShipmentHeader_LTT."No.", WarehouseActivityHeader_PT."No.", PickingCarriageHeader_PT."No.", CurrContainerNo_L);
@@ -366,7 +366,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                         IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT, CurrContainerNo_L);//harter Fehler, sollte nicht sein!
                         UpdateWarehouseActivityLine_LT.SetRange("Picking Container No.", '');
                         if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, PickingCarriageHeader_LTT) then begin
-                            UpdateWarehouseActivityLine_LT.ModifyAll("Picking Carriage No.", PickingCarriageHeader_PT."No.");
+                            UpdateWarehouseActivityLine_LT.ModifyAll("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
                             UpdateWarehouseActivityLine_LT.ModifyAll("Picking Container No.", CurrContainerNo_L);
                             FindFreeContainer_L := true;
                             //Paket erstellen
@@ -518,9 +518,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseShipmentHeader_LT.SetRange(Status, WarehouseShipmentHeader_LT.Status::Released);
         case PickingCarriageHeader_PT.Type of
             PickingCarriageHeader_PT.Type::"Multi Order":
-                WarehouseShipmentHeader_LT.SetRange("Picking Type", WarehouseShipmentHeader_LT."Picking Type"::"Multi Order");
+                WarehouseShipmentHeader_LT.SetRange("BET FN Picking Type", WarehouseShipmentHeader_LT."BET FN Picking Type"::"Multi Order");
             PickingCarriageHeader_PT.Type::"One Item Order":
-                WarehouseShipmentHeader_LT.SetRange("Picking Type", WarehouseShipmentHeader_LT."Picking Type"::"One Item Order");
+                WarehouseShipmentHeader_LT.SetRange("BET FN Picking Type", WarehouseShipmentHeader_LT."BET FN Picking Type"::"One Item Order");
         end;
         WarehouseShipmentHeader_LT.SetFilter("Document Status", '<>%1&<>%2', WarehouseShipmentHeader_LT."Document Status"::"Completely Picked", WarehouseShipmentHeader_LT."Document Status"::"Completely Shipped");
         WarehouseShipmentHeader_LT.SetRange("BET FN No Printed", 0);
@@ -625,7 +625,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         if BEWarehouseSetup_LT."Mulit Order Max.No.Of.Qty.Whse" <= 0 then
             exit;
 
-        if WarehouseShipmentHeader_PT."Picking Type" = WarehouseShipmentHeader_PT."Picking Type"::"One Item Order" then
+        if WarehouseShipmentHeader_PT."BET FN Picking Type" = WarehouseShipmentHeader_PT."BET FN Picking Type"::"One Item Order" then
             exit;
 
         WarehouseShipmentLine_LT.Reset();
@@ -638,11 +638,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                           (NoOfSumQuantity_L <= BEWarehouseSetup_LT."Mulit Order Max.No.Of.Qty.Whse");
 
         if IsMultiOrder_L then begin
-            if WarehouseShipmentHeader_PT."Picking Type" <> WarehouseShipmentHeader_PT."Picking Type"::"Multi Order" then begin
+            if WarehouseShipmentHeader_PT."BET FN Picking Type" <> WarehouseShipmentHeader_PT."BET FN Picking Type"::"Multi Order" then begin
                 //prüfung ob  Kom existiert, sollte nicht Fehlschlagen da ein WA nicht zurück gesetzt werden kann, wenn Komm Zeilen existieren
                 //Und bei WA erstellen existieren auch keine Komm Zeilen
                 //nur wichtig, wenn das Kennzeichen manuell umgestellt wird
-                WarehouseShipmentHeader_PT.Validate("Picking Type", WarehouseShipmentHeader_PT."Picking Type"::"Multi Order");
+                WarehouseShipmentHeader_PT.Validate("BET FN Picking Type", WarehouseShipmentHeader_PT."BET FN Picking Type"::"Multi Order");
                 WarehouseShipmentHeader_PT.Modify();
             end;
         end;
@@ -669,13 +669,13 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
     begin
         //WENN Whse. Act. Header gelöscht wird, wo eventuell ein Waagen hinterlegt war, dann muss der Waagen vom Status offen gestellt werden, Pakete gelöscht werden
-        if WarehouseActivityHeader_PT."Picking Carriage No." = '' then
+        if WarehouseActivityHeader_PT."BET FN Picking Carriage No" = '' then
             exit;
         //wenn gebucht wurde, dann nix machen, dann wird auch gelöscht, wenn keine Zeilen existieren
         if WarehouseActivityHeader_PT."Last Registering No." <> '' then
             exit;
 
-        PickingCarriageHeader_LT.Get(WarehouseActivityHeader_PT."Picking Carriage No.");
+        PickingCarriageHeader_LT.Get(WarehouseActivityHeader_PT."BET FN Picking Carriage No");
         if PickingCarriageHeader_LT.Status <> PickingCarriageHeader_LT.Status::Open then begin
 
             //manuelles löschen

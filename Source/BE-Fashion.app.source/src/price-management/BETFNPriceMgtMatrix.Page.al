@@ -758,7 +758,7 @@ page 5232625 "BET FN Price Mgt Matrix"
     end;
 
     var
-        PriceManagement_GT: Record "BET FN Price Mgt";
+        PriceManagement_GT: Record "BET FN Price Mgt Header";
         PriceManagementLine_GT: Record "BET FN Price Mgt Line";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
         PriceManagementMgt_GC: Codeunit "BET FN Price Mgt";

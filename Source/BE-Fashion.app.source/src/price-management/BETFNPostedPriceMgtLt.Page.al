@@ -8,11 +8,11 @@ page 5232621 "BET FN Posted Price Mgt Lt"
     // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
     ApplicationArea = All;
-    Caption = 'Posted Price Management List';
+    Caption = 'Posted Price Managements';
     CardPageID = "BET FN Posted Price Mgt";
     Editable = false;
     PageType = List;
-    SourceTable = "BET FN Posted Price Mgt";
+    SourceTable = "BET FN Posted Price Mgt Header";
     UsageCategory = History;
 
     layout

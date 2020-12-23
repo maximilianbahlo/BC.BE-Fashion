@@ -4,7 +4,7 @@
 /// </summary>
 page 5138721 "BET FN Accessory Card"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
+    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
 
     ApplicationArea = All;
     UsageCategory = Administration;

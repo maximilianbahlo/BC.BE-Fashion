@@ -90,9 +90,9 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     begin
         // beterna SKe 03.05.2019
         // FN-Felder füllen in InsertPhysInventoryEntry().
-        // EDI / KONSI
+        // EDI / [consignment]
         PhysInvtLedgEntry_PT."BET FN Retail Consignment Type" := ItemJournalLine_PT."BET FN Retail Consignment Type";
-        // KONSI BEDAV CZ 12.02.16
+        // [consignment] BEDAV CZ 12.02.16
         // BEDAV CZ 11.03.16 ...
         if ItemJournalLine_PT."BET FN Physical Invt Doc No" <> '' then
             PhysInvtLedgEntry_PT."Document No." := ItemJournalLine_PT."BET FN Physical Invt Doc No";
@@ -254,15 +254,15 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         ValueEntry_PT."BET FN FDim8" := ItemLedgerEntry_PT."BET FN FDim8";
         ValueEntry_PT."BET FN FDim9" := ItemLedgerEntry_PT."BET FN FDim9";
         ValueEntry_PT."BET FN FDim10" := ItemLedgerEntry_PT."BET FN FDim10";
-        // EDI / KONSI
+        // EDI / [consignment]
         ValueEntry_PT."BET FN Retail Consignment Type" := ItemJournalLine_PT."BET FN Retail Consignment Type";
-        // KONSI BEDAV CZ 12.02.16
-        // KONSI BEDAV CZ 26.05.16 ...
+        // [consignment] BEDAV CZ 12.02.16
+        // [consignment] BEDAV CZ 26.05.16 ...
         if ValueEntry_PT."BET FN Retail Consignment Type" in [ValueEntry_PT."BET FN Retail Consignment Type"::"Consignment (Inventory)", ValueEntry_PT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"] then begin
             ValueEntry_PT."BET FN VAT Bus Posting Gr Pr" := ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr";
             ValueEntry_PT."BET FN VAT Prod Posting Group" := ItemJournalLine_PT."BET FN VAT Prod Posting Group";
         end;
-        // ... KONSI BEDAV CZ 26.05.16
+        // ... [consignment] BEDAV CZ 26.05.16
         if ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY" <> 0 then
             ValueEntry_PT."BET FN Real Gs Sales Pr LCY" := ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY"
         else
@@ -338,10 +338,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
         ValueEntry_PT."BET FN Cost Amount LCY" := ValueEntry_PT."Cost Amount (Expected)" + ValueEntry_PT."Cost Amount (Actual)";
         ValueEntry_PT."BET FN Physical Inventory" := ItemLedgerEntry_PT."BET FN Physical Inventory";
-        // POS
-        ValueEntry_PT."BET FN POS Process No" := ItemLedgerEntry_PT."BET FN POS Process No";
-        ValueEntry_PT."BET FN Receipt No" := ItemLedgerEntry_PT."BET FN Receipt No";
-        ValueEntry_PT."BET FN Receipt Line No" := ItemLedgerEntry_PT."BET FN Receipt Line No";
+
         // BEDAV FL 20.04.16...
         // Prüfung dass es zu jedem Zugang einen Einstandspreis gibt. ToDo: Prüfen ob andere Stelle besser für Test
         CheckValueEntryWithoutCostAmount(ValueEntry_PT);
@@ -516,13 +513,13 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgEntry_PT."BET FN FDim10" := ItemJournalLine_PT."BET FN FDim10";
 
         NewItemLedgEntry_PT."BET FN Retail Consignment Type" := ItemJournalLine_PT."BET FN Retail Consignment Type";
-        // KONSI BEDAV CZ 12.02.16
-        // KONSI BEDAV CZ 26.05.16 ...
+        // [consignment] BEDAV CZ 12.02.16
+        // [consignment] BEDAV CZ 26.05.16 ...
         if NewItemLedgEntry_PT."BET FN Retail Consignment Type" in [NewItemLedgEntry_PT."BET FN Retail Consignment Type"::"Consignment (Inventory)", NewItemLedgEntry_PT."BET FN Retail Consignment Type"::"Consignment (No Inventory)"] then begin
             NewItemLedgEntry_PT."BET FN VAT Bus Posting Gr Pr" := ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr";
             NewItemLedgEntry_PT."BET FN VAT Prod Posting Group" := ItemJournalLine_PT."BET FN VAT Prod Posting Group";
         end;
-        // ... KONSI BEDAV CZ 26.05.16
+        // ... [consignment] BEDAV CZ 26.05.16
         // BEDAV SF 10.03.16 ... LDIFF Lieferdifferenzen
         NewItemLedgEntry_PT."BET FN Receipt Correction" := ItemJournalLine_PT."BET FN Receipt Correction";
         NewItemLedgEntry_PT."BET FN Origin Purchase Ord No" := ItemJournalLine_PT."BET FN Origin Purchase Ord No";
@@ -622,13 +619,13 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         //  NewItemLedgerEntry_PT.FDim8 := FDim8;
         //  NewItemLedgerEntry_PT.FDim9 := FDim9;
         //  NewItemLedgerEntry_PT.FDim10 := FDim10;
-        //  NewItemLedgerEntry_PT."Retail Consigment Type" := "Retail Consigment Type";  // KONSI BEDAV CZ 12.02.16
-        //  // KONSI BEDAV CZ 26.05.16 ...
+        //  NewItemLedgerEntry_PT."Retail Consigment Type" := "Retail Consigment Type";  // [consignment] BEDAV CZ 12.02.16
+        //  // [consignment] BEDAV CZ 26.05.16 ...
         //  IF NewItemLedgerEntry_PT."Retail Consigment Type" IN [NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (Inventory)",NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (No Inventory)"] then begin
         //    NewItemLedgerEntry_PT."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Gr. (Price)";
         //    NewItemLedgerEntry_PT."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
         //  end;
-        //  // ... KONSI BEDAV CZ 26.05.16
+        //  // ... [consignment] BEDAV CZ 26.05.16
         //TODO: kann ggf. wegfallen, da in OnAfterInitItemLedgEntry_FN bereits behandelt
         if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer) then
             NewItemLedgerEntry_PT."BET FN Equation Location Code" := ItemJournalLine_PT."Location Code";

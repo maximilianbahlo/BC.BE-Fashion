@@ -725,7 +725,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     local procedure CollectReductions(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; var Item_PT: Record Item; IncludeNOS_P: Boolean; IncludeReturn_P: Boolean; HideValidationDialog_P: Boolean)
     var
-        GrossSalesPriceReduction_LT: Record "BET FN Price Mgt";
+        GrossSalesPriceReduction_LT: Record "BET FN Price Mgt Header";
         GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         CreateRedLines_LR: Report "BET FN Create Price Mgt Lns";

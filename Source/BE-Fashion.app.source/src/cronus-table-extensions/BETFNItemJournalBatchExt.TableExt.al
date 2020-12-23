@@ -16,7 +16,6 @@ tableextension 5407861 "BET FN Item Journal Batch Ext" extends "Item Journal Bat
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            Description = 'FN WHS';
             TableRelation = Location.Code WHERE("Use As In-Transit" = CONST(false));
 
             trigger OnValidate()
@@ -46,19 +45,16 @@ tableextension 5407861 "BET FN Item Journal Batch Ext" extends "Item Journal Bat
         {
             DataClassification = CustomerContent;
             Caption = 'Posting Date';
-            Description = 'FN WHS';
         }
         field(5232652; "BET FN Inventory To Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Inventory To Date';
-            Description = 'FN WHS';
         }
         field(5232653; "BET FN Document No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            Description = 'FN WHS';
         }
     }
 }

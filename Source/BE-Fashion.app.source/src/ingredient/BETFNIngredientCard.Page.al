@@ -4,7 +4,7 @@
 /// </summary>
 page 5138672 "BET FN Ingredient Card"
 {
-    // Fashion FDOC
+    // [fashion-documents]
     // 
     // BEDAV LT 20.04.15 No.2
     // BEDAV SF 27.04.15 Felder ein/aus etc.
@@ -990,10 +990,10 @@ page 5138672 "BET FN Ingredient Card"
                             FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                             RecordRef_LRR: RecordRef;
                         begin
-                            // Fashion FDOC ...
+                            // [fashion-documents] ...
                             RecordRef_LRR.GetTable(Rec);
                             FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                            // ...Fashion FDOC
+                            // ...[fashion-documents]
                         end;
                     }
                 }

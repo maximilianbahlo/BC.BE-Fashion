@@ -4,7 +4,7 @@
 /// </summary>
 page 5407573 "BET FN WS Change Queue"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'Webshop Change Queue';

@@ -4,28 +4,7 @@
 /// </summary>
 tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
 {
-    // Fashion Keys:
-    // key(Key5; "Item No.")
-    // {
-    // }
-    // key(Key6; "Document No.", "Item No.", "Variant Code")
-    // {
-    // }
-    // key(Key7; "Item No.", "Variant Code", "Transfer-to Code", "Derived From Line No.", "Shipment Date")
-    // {
-    //     SumIndexFields = "Outstanding Quantity";
-    // }
-    // key(Key8; "Transfer-to Code", "Receipt Date", "Item No.", "Variant Code")
-    // {
-    // }
-    // key(Key9; "Transfer-from Code", "Shipment Date", "Item No.", "Variant Code")
-    // {
-    // }
-
-    // Fashion Keys:  Document No.,Item No.,Variant Code  => Matrix
-    //                Item No.,Variant Code,Transfer-to Code,Derived From Line No.,Shipment Date  => NOS
-    // 
-    // Fashion BC,KONSI,NOS,WHS
+    // [be-commerce],[consignment],[nos],WHS
     // 
     // Fashion USC 04.09.14 Vorgabe DIM vom Lagerort holen
     //                      neue Funktionen CreateNewDim_FN, CreateTransitDim_FN, ShowNewDimensions_FN, ShowTransitDimensions_FN
@@ -33,7 +12,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
     // BEDAV FL 29.09.14 Neuer Brutto VK-Preis / Transit Brutto VK-Preis füllen
     // BEDAV LT 30.10.14 Validate Item No. 2 --> GetSingleFashionAttributes_FN
     // BEDAV LT 06.01.15 GetVariant_FN -->CalcGrossSalesPrices_FN
-    // Fashion BE.Commerce USC 08.04.15 neue Felder 5407541..5407545
+    // Fashion [be-commerce] USC 08.04.15 neue Felder 5407541..5407545
     // BEDAV CZ 22.04.15 Geschätsbuchungsgruppe aus dem Kopf
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
     // BEDAV HW 30.10.15 +Fkt ShowReclasDimensions_FN
@@ -69,7 +48,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
-            Description = 'FN';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
         }
@@ -77,7 +55,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            Description = 'FN';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -96,7 +73,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            Description = 'FN';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()
@@ -114,7 +90,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -133,7 +108,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'EAN-Code';
-            Description = 'FN';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
 
@@ -162,29 +136,27 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'VAT Bus. Posting Gr. (Price)';
-            Description = 'FN, beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "VAT Business Posting Group";
         }
         field(5079224; "BET FN VAT Prod Posting Group"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'VAT Prod. Posting Group';
-            Description = 'FN, beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "VAT Product Posting Group";
         }
+        #region [nos]
         field(5079250; "BET FN From Rplnsht Doc No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'From Replenishment Doc.-No.';
-            Description = 'FN NOS';
             Editable = false;
         }
+        #endregion [nos]
         field(5079301; "BET FN New Shortcut Dim 1 Code"; Code[20])
         {
             DataClassification = CustomerContent;
             CaptionClass = '5079200,2,1,New';
             Caption = 'New Shortcut Dimension 1 Code';
-            Description = 'FN';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
 
             trigger OnValidate()
@@ -197,7 +169,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             CaptionClass = '5079200,2,2,New';
             Caption = 'New Shortcut Dimension 2 Code';
-            Description = 'FN';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
 
             trigger OnValidate()
@@ -210,7 +181,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             CaptionClass = '5079200,2,1,Transit';
             Caption = 'Transit Shortcut Dimension 1 Code';
-            Description = 'FN';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
 
             trigger OnValidate()
@@ -223,7 +193,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             CaptionClass = '5079200,2,2,Transit';
             Caption = 'Transit Shortcut Dimension 2 Code';
-            Description = 'FN';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
 
             trigger OnValidate()
@@ -235,7 +204,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'New Dimension Set ID';
-            Description = 'FN';
             TableRelation = "Dimension Set Entry";
 
             trigger OnLookup()
@@ -249,7 +217,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Transit Dimension Set ID';
-            Description = 'FN';
             Editable = false;
             TableRelation = "Dimension Set Entry";
 
@@ -264,7 +231,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
-            Description = 'FN WHS';
 
             trigger OnLookup()
             var
@@ -308,7 +274,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("BET FN Colour")));
             Caption = 'Colour Description';
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -319,7 +284,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
                                                                                 "Variant Code" = FIELD("Variant Code"),
                                                                                 "Location Code" = FIELD("Transfer-from Code")));
             Caption = 'Inventory Quantiy';
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -327,13 +291,11 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-from Zone Code';
-            Description = 'FN WHS';
         }
         field(5232655; "BET FN Transfer To Zone Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer-to Zone Code';
-            Description = 'FN WHS';
         }
         field(5232656; "BET FN New Gross Sales Pr LCY"; Decimal)
         {
@@ -341,7 +303,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             AutoFormatType = 2;
             Caption = 'New Gross Sales Price (LCY)';
             DecimalPlaces = 2 : 2;
-            Description = 'FN';
+
         }
         field(5232657; "BET FN Transit Gs Sales Pr LCY"; Decimal)
         {
@@ -349,44 +311,42 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             AutoFormatType = 2;
             Caption = 'Transit Gross Sales Price (LCY)';
             DecimalPlaces = 2 : 2;
-            Description = 'FN';
+
         }
         field(5232658; "BET FN General Bus Post Gr"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Gen. Bus. Posting Group';
-            Description = 'FN BEDAV CZ 22.04.15, beterna USC 13.03.2018 Code10 => Code20';
 
             trigger OnValidate()
             begin
                 TestStatusOpen_BETFN(Rec);
             end;
         }
+        #region [innercompany-posting]
         field(5232659; "BET FN Is Innercompany Posting"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Is Innercompany Posting';
-            Description = 'FN BEDAV TJ 08.02.17';
         }
+        #endregion [innercompany-posting]
+        #region [be-commerce]
         field(5407541; "BET FN Source Type"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            Description = 'FN BE.Commerce';
             Editable = false;
         }
         field(5407542; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            Description = 'FN BE.Commerce';
             Editable = false;
         }
         field(5407543; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            Description = 'FN BE.Commerce';
             Editable = false;
         }
         field(5407544; "BET FN Source Line No"; Integer)
@@ -394,7 +354,6 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Line No.';
-            Description = 'FN BE.Commerce';
             Editable = false;
         }
         field(5407545; "BET FN Source Subline No"; Integer)
@@ -402,17 +361,42 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Subline No.';
-            Description = 'FN BE.Commerce';
             Editable = false;
         }
+        #endregion [be-commerce]
+        #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consigment Type';
-            Description = 'FN KONSI BEDAV CZ 12.02.16';
             OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
         }
+        #endregion [consignment]
+    }
+
+    keys
+    {
+        // Fashion Keys:  Document No.,Item No.,Variant Code  => Matrix
+        //                Item No.,Variant Code,Transfer-to Code,Derived From Line No.,Shipment Date  => NOS
+        // 
+        // Fashion Keys:
+        // key(Key5; "Item No.")
+        // {
+        // }
+        // key(Key6; "Document No.", "Item No.", "Variant Code")
+        // {
+        // }
+        // key(Key7; "Item No.", "Variant Code", "Transfer-to Code", "Derived From Line No.", "Shipment Date")
+        // {
+        //     SumIndexFields = "Outstanding Quantity";
+        // }
+        // key(Key8; "Transfer-to Code", "Receipt Date", "Item No.", "Variant Code")
+        // {
+        // }
+        // key(Key9; "Transfer-from Code", "Shipment Date", "Item No.", "Variant Code")
+        // {
+        // }
     }
 
     local procedure TestStatusOpen_BETFN(TransferLine_PT: Record "Transfer Line")

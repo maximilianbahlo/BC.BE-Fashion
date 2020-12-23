@@ -4,7 +4,7 @@
 /// </summary>
 page 5079392 "BET FN Sales Order Selctn Lt"
 {
-    // Fashion KS
+    // [customer-structure]
     // 
     // BEDAV USC 22.07.14 Fktn. GetSelectionFilter_FN, SetSelection_FN
     // BEDAV SF 20.03.15 Felder ein/aus

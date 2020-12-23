@@ -5,7 +5,7 @@
 page 5138689 "BET FN Model List"
 {
     // Fashion TB (Textbausteine)
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
+    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
     // BEDAV LT 02.03.16 Lagerplatzinhalte
     // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part
     // beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung - Anzeige Artikel- oder Farbbild
@@ -260,10 +260,10 @@ page 5138689 "BET FN Model List"
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecordRef_LRR: RecordRef;
                     begin
-                        // Fashion FDOC ...
+                        // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
                         FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                        // ...Fashion FDOC
+                        // ...[fashion-documents]
                     end;
                 }
                 action(ExtDocs)
@@ -281,10 +281,10 @@ page 5138689 "BET FN Model List"
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecordRef_LRR: RecordRef;
                     begin
-                        // Fashion FDOC ...
+                        // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
                         FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                        // ...Fashion FDOC
+                        // ...[fashion-documents]
                     end;
                 }
                 action(ProcessChainNew)
@@ -1654,7 +1654,7 @@ page 5138689 "BET FN Model List"
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
         RecRef_LRR: RecordRef;
     begin
-        // Fashion FDOC...
+        // [fashion-documents]...
         RecRef_LRR.GetTable(Rec);
         if FashionDocumentMgt_LC.CheckHasDocument(RecRef_LRR) then begin
             ExtDocsNewVisible_G := false;
@@ -1663,7 +1663,7 @@ page 5138689 "BET FN Model List"
             ExtDocsNewVisible_G := true;
             ExtDocsVisible_G := false;
         end;
-        // ..Fashion FDOC
+        // ..[fashion-documents]
 
         // Lieferkette
         ProcessChainHeader_LT.Reset();

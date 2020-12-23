@@ -153,14 +153,14 @@ page 5232671 "BET FN Quality Check"
             }
             group("Order")
             {
-                Caption = 'Order';
+                Caption = 'Purchase Order';
                 group(Control5079229)
                 {
                     ShowCaption = false;
                     field("Order No."; "Order No.")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Order No.';
+                        Tooltip = 'Specifies the Purchase Order No.';
                         Editable = false;
                         Importance = Promoted;
                     }
@@ -432,10 +432,10 @@ page 5232671 "BET FN Quality Check"
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
-                    // Fashion FDOC ...
+                    // [fashion-documents] ...
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                    // ...Fashion FDOC
+                    // ...[fashion-documents]
                 end;
             }
             action("Value Entries")

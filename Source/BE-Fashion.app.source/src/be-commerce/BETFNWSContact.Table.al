@@ -4,7 +4,7 @@
 /// </summary>
 table 5407568 "BET FN WS Contact"
 {
-    // BE.Commerce
+    // [be-commerce]
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'Webshop Contact';

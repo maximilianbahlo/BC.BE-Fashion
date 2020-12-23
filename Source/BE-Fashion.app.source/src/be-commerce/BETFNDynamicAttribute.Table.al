@@ -4,7 +4,7 @@
 /// </summary>
 table 5407548 "BET FN Dynamic Attribute"
 {
-    // BE.Commerce
+    // [be-commerce]
     // 
     // beterna USC 03.07.17 DrillDownPage und LookupPage korrigiert (#948)
 

@@ -10,7 +10,6 @@ tableextension 5407856 "BET FN Inventory Setup Ext" extends "Inventory Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Logo Position on Documents';
-            Description = 'FN';
             OptionCaption = 'No Logo,Left,Center,Right';
             OptionMembers = "No Logo",Left,Center,Right;
         }

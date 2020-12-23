@@ -4,7 +4,7 @@
 /// </summary>
 table 5232724 "BET FN Fashion Doc Src Tabs"
 {
-    // BEDAV DAN 15.04.2014 Neu erstellt für FDOC
+    // BEDAV DAN 15.04.2014 Neu erstellt für [fashion-documents]
     // beterna DAN 29.03.18 Storage Type um Link erweitert
 
     Caption = 'Fashion Document Source Tables';

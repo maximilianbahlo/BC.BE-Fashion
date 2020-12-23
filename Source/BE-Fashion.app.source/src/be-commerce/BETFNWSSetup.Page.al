@@ -4,7 +4,7 @@
 /// </summary>
 page 5407607 "BET FN WS Setup"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'Webshop Setup';

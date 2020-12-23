@@ -4,7 +4,7 @@
 /// </summary>
 table 5407571 "BET FN Http Request Command"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'HTTP Request Command';
     DrillDownPageID = "BET FN Http Request Commands";

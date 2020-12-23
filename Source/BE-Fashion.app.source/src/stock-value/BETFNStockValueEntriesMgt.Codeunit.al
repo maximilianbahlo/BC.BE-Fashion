@@ -416,7 +416,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     end;
 
     [Scope('OnPrem')]
-    procedure InsertStockValueEntryForPriceMgtDetailLine(ItemLedgerEntry_PT: Record "Item Ledger Entry"; var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PstdPriceManagement_PT: Record "BET FN Posted Price Mgt"; var NextStockValueEntryNo_P: Integer)
+    procedure InsertStockValueEntryForPriceMgtDetailLine(ItemLedgerEntry_PT: Record "Item Ledger Entry"; var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PstdPriceManagement_PT: Record "BET FN Posted Price Mgt Header"; var NextStockValueEntryNo_P: Integer)
     var
         StockValueEntry_LT: Record "BET FN Stock Value Entry";
         OldValuationPrice_L: Decimal;

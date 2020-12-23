@@ -95,9 +95,9 @@ page 5407523 "BET FN Related Sales Orders"
     [Scope('OnPrem')]
     procedure CallTempTableCreationFromItem(var SearchTable_PT: Record "BET FN Item Search")
     var
-        SearchMgt_LC: Codeunit "BET FN Search Mgt";
+        BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
     begin
-        SearchMgt_LC.GetOrders(SearchTable_PT, Rec);
+        BETFNItemSearchMgt.GetOrders(SearchTable_PT, Rec);
     end;
 
     [Scope('OnPrem')]

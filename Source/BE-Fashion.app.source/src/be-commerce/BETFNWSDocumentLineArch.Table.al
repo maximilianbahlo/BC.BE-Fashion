@@ -4,7 +4,7 @@
 /// </summary>
 table 5407563 "BET FN WS Document Line Arch"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 07.09.15 new fields 115,116,1015,1016
     // BEDAV SF 16.02.16 new field 1017, 117
 

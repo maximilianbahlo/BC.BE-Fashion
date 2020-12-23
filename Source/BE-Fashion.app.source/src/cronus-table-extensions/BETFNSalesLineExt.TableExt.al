@@ -4,18 +4,9 @@
 /// </summary>
 tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 {
-    // Fashion Keys: Document Type,Document No.,Type,No.,Size Run,Size,Colour,Lot Code,Location Code,Shipment Date
-    //               No.,Variant Code,Location Code,Shipment Date,Type,Latest Shipment Date
-    //               Document No.,No.,Variant Code,Location Code,Shipment Date,Latest Shipment Date,Unit Price,Suggested Retail Price,Line Discount %,Type
-    //               No.,Order Type (variable),Completely Shipped,Status,Block Order,Type,Priority,Order Date
-    //               Document Type,Sell-to Customer No.,Type,Shipment Date,Order Date
-    //               Document Type,Type,No.,Shipment Date,Size Run,Colour,Document No.,Location Code,Size,Sell-to Customer No.
-    //               Document Type,Type,No.,Size Run,Colour,Shipment Date,Document No.,Sell-to Customer No.
-    //               Location Code,Item Category Code,Brand,Document Type,Type,No.,Sell-to Customer No.,Shipment Date
-    //               Document Type,Document No.,EAN-Code
-    //               Sell-to Customer No.,Type,Shipment Date,Order Date,Document Type
+
     // 
-    // Fashion BC,FK,IC,KBS,KONSI,PROV,TB
+    // [be-commerce],FK,[intercompany],KBS,[consignment],[commission],TB
     // 
     // BEDAV USC 05.12.14 TableData Ship-to Address=rm
     // BEDAV LT 30.10.14 Preis von letzter Rechnung: Zeilenrabatt mit holen u. diesen nicht durch Kopfrabatt überschreiben
@@ -69,150 +60,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     //                          "MatrixOpenPrefacing_FN", "CheckAvailabilityInSalesOrderLine_FN", "ProvManualChange_FN",
     //                          "ChangeWhseShipmentDateOnSalesLines_FN", "ChangeReturnReason_FN", "GetWeights_FN" in COD5079401 ausgelagert
     // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
-
-    // Alte Fashion Keys:
-    // key(Key1; "Document Type", "Document No.", "Line No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = Amount, "Amount Including VAT", "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)";
-    // }
-    // key(Key2; "Document No.", "Line No.", "Document Type")
-    // {
-    //     Clustered = true;
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key3; "Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Shipment Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "No.", "Variant Code", "Drop Shipment", "Location Code", "Shipment Date", "Document Type", Type;
-    //     SumIndexFields = "Outstanding Qty. (Base)";
-    // }
-    // key(Key4; "Document Type", "Bill-to Customer No.", "Currency Code", "Document No.")
-    // {
-    //     SQLIndex = "Bill-to Customer No.", "Currency Code", "Document Type";
-    //     SumIndexFields = "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)", "Return Rcd. Not Invd. (LCY)", "Prepmt. Amount Inv. (LCY)", "Prepmt. VAT Amount Inv. (LCY)";
-    // }
-    // key(Key5; "Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Location Code", "Shipment Date")
-    // {
-    //     Enabled = false;
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Outstanding Qty. (Base)";
-    // }
-    // key(Key6; "Document Type", "Bill-to Customer No.", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Currency Code", "Document No.")
-    // {
-    //     Enabled = false;
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)";
-    // }
-    // key(Key7; "Document Type", "Blanket Order No.", "Blanket Order Line No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Blanket Order No.", "Blanket Order Line No.", "Document Type";
-    // }
-    // key(Key8; "Document Type", "Document No.", "Location Code")
-    // {
-    //     Enabled = false;
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Document No.", "Location Code", "Document Type";
-    // }
-    // key(Key9; "Document Type", "Shipment No.", "Shipment Line No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Shipment No.", "Shipment Line No.", "Document Type", "Document No.", "Line No.";
-    // }
-    // key(Key10; Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Document Type", "Shipment Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    //     SQLIndex = "No.", "Variant Code", "Drop Shipment", "Location Code", "Document Type", Type, "Shipment Date";
-    // }
-    // key(Key11; "Document Type", "Sell-to Customer No.", "Shipment No.", "Document No.")
-    // {
-    //     SQLIndex = "Sell-to Customer No.", "Shipment No.", "Document Type";
-    //     SumIndexFields = "Outstanding Amount (LCY)";
-    // }
-    // key(Key12; "Job Contract Entry No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key13; "Document Type", "Document No.", "Qty. Shipped Not Invoiced")
-    // {
-    //     Enabled = false;
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Document No.", "Qty. Shipped Not Invoiced", "Document Type";
-    // }
-    // key(Key14; "Document Type", "Document No.", Type, "No.")
-    // {
-    //     Enabled = false;
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Document No.", "Document Type", Type, "No.", "Line No.";
-    // }
-    // key(Key15; "Document Type", "Document No.", Type, "No.", "Size Run", Size, Colour, "Lot Code", "Location Code", "Shipment Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Document No.", "No.", "Size Run", Size, Colour, "Lot Code", "Location Code", "Shipment Date", "Document Type", Type;
-    //     SumIndexFields = Quantity, "Outstanding Amount", "Outstanding Quantity", "Outstanding Qty. (Base)", "Net Outstanding Amount (LCY)";
-    // }
-    // key(Key16; "No.", "Variant Code", "Location Code", "Shipment Date", Type, "Latest Shipment Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Outstanding Qty. (Base)";
-    // }
-    // key(Key17; "Document No.", "No.", "Variant Code", "Location Code", "Shipment Date", "Latest Shipment Date", "Unit Price", "Suggested Retail Price", "Line Discount %", Type)
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = Quantity;
-    // }
-    // key(Key18; "No.", "Order Type (variable)", "Completely Shipped", Status, "Block Order", Type, Priority, "Order Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key19; "Document Type", "Sell-to Customer No.", Type, "Shipment Date", "Order Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    //     SumIndexFields = "Outstanding Amount (LCY)", "Amount (LCY)", "Net Outstanding Amount (LCY)";
-    // }
-    // key(Key20; "Document Type", Type, "No.", "Shipment Date", "Size Run", Colour, "Document No.", "Location Code", Size, "Sell-to Customer No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "No.", "Size Run", Colour, "Document No.", "Location Code", Size, "Sell-to Customer No.", "Shipment Date", "Document Type", Type;
-    // }
-    // key(Key21; "Document Type", Type, "No.", "Size Run", Colour, "Shipment Date", "Document No.", "Sell-to Customer No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    // }
-    // key(Key22; "Location Code", "Item Category Code", Brand, "Document Type", Type, "No.", "Sell-to Customer No.", "Shipment Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    //     SumIndexFields = "Net Outstanding Amount (LCY)", "Outstanding Qty. (Base)";
-    // }
-    // key(Key23; "Document Type", "Document No.", "EAN-Code")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "EAN-Code", "Document No.", "Document Type";
-    // }
-    // key(Key24; "Sell-to Customer No.", Type, "Shipment Date", "Order Date", "Document Type")
-    // {
-    //     SumIndexFields = "Outstanding Quantity", "Shipped Not Invoiced", "Net Outstanding Amount", "Quantity Shipped", "Net Outstanding Amount (LCY)";
-    // }
-    // key(Key25; "Attached to Line No.", "Line No.")
-    // {
-    // }
-    // key(Key26; "Recalculate Invoice Disc.")
-    // {
-    // }
-    // key(Key27; "Qty. Shipped Not Invoiced")
-    // {
-    // }
-    // key(Key28; "Qty. Shipped (Base)")
-    // {
-    // }
-    // key(Key29; "Shipment Date", "Outstanding Quantity")
-    // {
-    // }
 
     fields
     {
@@ -284,14 +131,12 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
-            Description = 'FN BEDAV USC 14.10.15';
             TableRelation = "BET FN Statistic Colour";
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 14.10.15 Code10 => Code35';
             TableRelation = IF (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
             ELSE
@@ -514,21 +359,22 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Fashion Dimension 10 Code';
             TableRelation = "BET FN Fashion Dimension 10".Code;
         }
+        #region [commission]
         field(5079361; "BET FN Agent No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Agent No.';
-            Description = 'FN PROV';
             TableRelation = "BET FN Agent";
 
             trigger OnValidate()
             var
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
             begin
-                // Fashion PROV
+                // [commission]
                 CommissionMgt_LC.UpdateSalesCommissionLines(FieldName("BET FN Agent No"), Rec);
             end;
         }
+        #endregion [commission]
         field(5079362; "BET FN Option Order"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -565,14 +411,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Commission Code';
-            Description = 'FN PROV';
             TableRelation = "BET FN Commission";
 
             trigger OnValidate()
             var
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
             begin
-                // Fashion PROV
+                // [commission]
                 CommissionMgt_LC.UpdateSalesCommissionLines(FieldCaption("BET FN Commission Code"), Rec);
             end;
         }
@@ -585,7 +430,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                                                                   "Document No." = FIELD("Document No."),
                                                                   "Document Line No." = FIELD("Line No.")));
             Caption = 'No. of Commission Lines';
-            Description = 'FN PROV';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -670,10 +514,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                         "BET FN Canceled" := true;
                         "BET FN Canceled Amount LCY" := SalesLineFunctions_LC.CalcCanceledAmountLCY_FN(SalesLineSave_LT);
                     end;
-                    // BE.Commerce...
+                    // [be-commerce]...
                     Clear(WebshopMgt_LC);
                     WebshopMgt_LC.InsertHistoricalSalesHeaderCancel(Rec);
-                    // ...BE.Commerce
+                    // ...[be-commerce]
                 end else
                     Error(InvalidDataErr, FieldCaption("BET FN Canceled Quantity"));
             end;
@@ -853,7 +697,6 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
-            Description = 'FN BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
         }
         field(5079402; "BET FN Comment"; Boolean)
@@ -964,13 +807,11 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Whs. Shipm. No.';
-            Description = 'FN für Lieferung BEDAV FD 31.01.17 reaktiviert';
         }
         field(5079416; "BET FN Posted Whse Shpt Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Whs. Shipm. Line No.';
-            Description = 'FN für Lieferung BEDAV FD 31.01.17 reaktiviert';
         }
         field(5079417; "BET FN Return Reason Desc"; Text[50])
         {
@@ -984,19 +825,17 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Geb. Warenausgangsnr.';
-            Description = 'FN FK BEDAV SF 26.02.16';
         }
         field(5079419; "BET FN Post Whse Shpt FrtCstLn"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Whse.Ship.FreigtCost Line No.';
-            Description = 'FN FK BEDAV SF 26.02.16';
         }
+        #region [intercompany]
         field(5232600; "BET FN Intercompany Source Co"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'IC Source Company';
-            Description = 'FN IC';
             Editable = false;
             TableRelation = Company;
         }
@@ -1004,92 +843,240 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'IC Source Subtype';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232602; "BET FN Intercompany Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'IC Source No.';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232603; "BET FN Intercompany Src Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'IC Source Line No.';
-            Description = 'FN IC';
             Editable = false;
         }
+        #endregion [intercompany]
+        #region [innercompany-posting]
         field(5232604; "BET FN Is Innercompany Posting"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Is Innercompany Posting';
-            Description = 'FN BEDAV TJ 08.02.17';
         }
+        #endregion [innercompany-posting]
+        #region [be-commerce]
         field(5407541; "BET FN Returned Sales Order No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Returned Sales Order No.';
-            Description = 'FN BE.Commerce';
         }
         field(5407542; "BET FN Retd Sales Ord Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Returned Sales Order Line No.';
-            Description = 'FN BE.Commerce';
         }
+        #endregion [be-commerce]
+        #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consigment Type';
-            Description = 'FN KONSI BEDAV CZ 12.02.16';
             OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
         }
+        #endregion [consignment]
         field(5407701; "BET FN Source Type"; Integer)
         {
-
             Caption = 'Source Type';
             DataClassification = CustomerContent;
-            Description = 'beterna SKe 03.06.2019';
         }
         field(5407702; "BET FN Source Subtype"; Integer)
         {
-
             Caption = 'Source Subtype';
             DataClassification = CustomerContent;
-            Description = 'beterna SKe 03.06.2019';
         }
         field(5407703; "BET FN Source No"; Code[20])
         {
-
             Caption = 'Source No.';
             DataClassification = CustomerContent;
-            Description = 'beterna SKe 03.06.2019';
         }
         field(5407704; "BET FN Source Line No"; Integer)
         {
-
             Caption = 'Source Line No.';
             DataClassification = CustomerContent;
-            Description = 'beterna SKe 03.06.2019';
         }
+        #region FN KBS
         field(5407832; "BET FN Component Prov Doc No"; Code[20])
         {
-
             Caption = 'Comp. Document No.';
             DataClassification = CustomerContent;
-            Description = 'FN KBS beterna MTH 25.07.18';
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
         field(5407833; "BET FN Component Prov Line No"; Integer)
         {
-
             Caption = 'Purch. Comp. Document Line No.';
             DataClassification = CustomerContent;
-            Description = 'FN KBS beterna MTH 25.07.18';
         }
+        #endregion FN KBS
+    }
+
+    keys
+    {
+        // Fashion Keys: Document Type,Document No.,Type,No.,Size Run,Size,Colour,Lot Code,Location Code,Shipment Date
+        //               No.,Variant Code,Location Code,Shipment Date,Type,Latest Shipment Date
+        //               Document No.,No.,Variant Code,Location Code,Shipment Date,Latest Shipment Date,Unit Price,Suggested Retail Price,Line Discount %,Type
+        //               No.,Order Type (variable),Completely Shipped,Status,Block Order,Type,Priority,Order Date
+        //               Document Type,Sell-to Customer No.,Type,Shipment Date,Order Date
+        //               Document Type,Type,No.,Shipment Date,Size Run,Colour,Document No.,Location Code,Size,Sell-to Customer No.
+        //               Document Type,Type,No.,Size Run,Colour,Shipment Date,Document No.,Sell-to Customer No.
+        //               Location Code,Item Category Code,Brand,Document Type,Type,No.,Sell-to Customer No.,Shipment Date
+        //               Document Type,Document No.,EAN-Code
+        //               Sell-to Customer No.,Type,Shipment Date,Order Date,Document Type
+        // 
+        // Alte Fashion Keys:
+        // key(Key1; "Document Type", "Document No.", "Line No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = Amount, "Amount Including VAT", "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)";
+        // }
+        // key(Key2; "Document No.", "Line No.", "Document Type")
+        // {
+        //     Clustered = true;
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key3; "Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Shipment Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "No.", "Variant Code", "Drop Shipment", "Location Code", "Shipment Date", "Document Type", Type;
+        //     SumIndexFields = "Outstanding Qty. (Base)";
+        // }
+        // key(Key4; "Document Type", "Bill-to Customer No.", "Currency Code", "Document No.")
+        // {
+        //     SQLIndex = "Bill-to Customer No.", "Currency Code", "Document Type";
+        //     SumIndexFields = "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)", "Return Rcd. Not Invd. (LCY)", "Prepmt. Amount Inv. (LCY)", "Prepmt. VAT Amount Inv. (LCY)";
+        // }
+        // key(Key5; "Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Location Code", "Shipment Date")
+        // {
+        //     Enabled = false;
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Outstanding Qty. (Base)";
+        // }
+        // key(Key6; "Document Type", "Bill-to Customer No.", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Currency Code", "Document No.")
+        // {
+        //     Enabled = false;
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)";
+        // }
+        // key(Key7; "Document Type", "Blanket Order No.", "Blanket Order Line No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Blanket Order No.", "Blanket Order Line No.", "Document Type";
+        // }
+        // key(Key8; "Document Type", "Document No.", "Location Code")
+        // {
+        //     Enabled = false;
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Document No.", "Location Code", "Document Type";
+        // }
+        // key(Key9; "Document Type", "Shipment No.", "Shipment Line No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Shipment No.", "Shipment Line No.", "Document Type", "Document No.", "Line No.";
+        // }
+        // key(Key10; Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Document Type", "Shipment Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        //     SQLIndex = "No.", "Variant Code", "Drop Shipment", "Location Code", "Document Type", Type, "Shipment Date";
+        // }
+        // key(Key11; "Document Type", "Sell-to Customer No.", "Shipment No.", "Document No.")
+        // {
+        //     SQLIndex = "Sell-to Customer No.", "Shipment No.", "Document Type";
+        //     SumIndexFields = "Outstanding Amount (LCY)";
+        // }
+        // key(Key12; "Job Contract Entry No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key13; "Document Type", "Document No.", "Qty. Shipped Not Invoiced")
+        // {
+        //     Enabled = false;
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Document No.", "Qty. Shipped Not Invoiced", "Document Type";
+        // }
+        // key(Key14; "Document Type", "Document No.", Type, "No.")
+        // {
+        //     Enabled = false;
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Document No.", "Document Type", Type, "No.", "Line No.";
+        // }
+        // key(Key15; "Document Type", "Document No.", Type, "No.", "Size Run", Size, Colour, "Lot Code", "Location Code", "Shipment Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Document No.", "No.", "Size Run", Size, Colour, "Lot Code", "Location Code", "Shipment Date", "Document Type", Type;
+        //     SumIndexFields = Quantity, "Outstanding Amount", "Outstanding Quantity", "Outstanding Qty. (Base)", "Net Outstanding Amount (LCY)";
+        // }
+        // key(Key16; "No.", "Variant Code", "Location Code", "Shipment Date", Type, "Latest Shipment Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Outstanding Qty. (Base)";
+        // }
+        // key(Key17; "Document No.", "No.", "Variant Code", "Location Code", "Shipment Date", "Latest Shipment Date", "Unit Price", "Suggested Retail Price", "Line Discount %", Type)
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = Quantity;
+        // }
+        // key(Key18; "No.", "Order Type (variable)", "Completely Shipped", Status, "Block Order", Type, Priority, "Order Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key19; "Document Type", "Sell-to Customer No.", Type, "Shipment Date", "Order Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        //     SumIndexFields = "Outstanding Amount (LCY)", "Amount (LCY)", "Net Outstanding Amount (LCY)";
+        // }
+        // key(Key20; "Document Type", Type, "No.", "Shipment Date", "Size Run", Colour, "Document No.", "Location Code", Size, "Sell-to Customer No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "No.", "Size Run", Colour, "Document No.", "Location Code", Size, "Sell-to Customer No.", "Shipment Date", "Document Type", Type;
+        // }
+        // key(Key21; "Document Type", Type, "No.", "Size Run", Colour, "Shipment Date", "Document No.", "Sell-to Customer No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        // }
+        // key(Key22; "Location Code", "Item Category Code", Brand, "Document Type", Type, "No.", "Sell-to Customer No.", "Shipment Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        //     SumIndexFields = "Net Outstanding Amount (LCY)", "Outstanding Qty. (Base)";
+        // }
+        // key(Key23; "Document Type", "Document No.", "EAN-Code")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "EAN-Code", "Document No.", "Document Type";
+        // }
+        // key(Key24; "Sell-to Customer No.", Type, "Shipment Date", "Order Date", "Document Type")
+        // {
+        //     SumIndexFields = "Outstanding Quantity", "Shipped Not Invoiced", "Net Outstanding Amount", "Quantity Shipped", "Net Outstanding Amount (LCY)";
+        // }
+        // key(Key25; "Attached to Line No.", "Line No.")
+        // {
+        // }
+        // key(Key26; "Recalculate Invoice Disc.")
+        // {
+        // }
+        // key(Key27; "Qty. Shipped Not Invoiced")
+        // {
+        // }
+        // key(Key28; "Qty. Shipped (Base)")
+        // {
+        // }
+        // key(Key29; "Shipment Date", "Outstanding Quantity")
+        // {
+        // }
     }
 
     var

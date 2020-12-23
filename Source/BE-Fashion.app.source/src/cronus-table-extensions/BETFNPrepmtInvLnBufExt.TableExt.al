@@ -12,19 +12,16 @@ tableextension 5079434 "BET FN Prepmt Inv Ln Buf Ext" extends "Prepayment Inv. L
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document No.';
-            Description = 'FN BEDAV SF 15.03.16';
         }
         field(5079201; "BET FN Source Document Line No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document Line No.';
-            Description = 'FN BEDAV SF 15.03.16';
         }
         field(5079202; "BET FN Source Type"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            Description = 'FN BEDAV SF 15.03.16';
             Editable = false;
         }
     }

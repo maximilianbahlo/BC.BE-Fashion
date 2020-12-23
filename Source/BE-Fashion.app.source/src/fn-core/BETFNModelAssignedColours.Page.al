@@ -9,7 +9,7 @@ page 5232578 "BET FN Model Assigned Colours"
 
     ApplicationArea = All;
     UsageCategory = Administration;
-    Caption = 'Model assigned Colours';
+    Caption = 'Assigned Colours';
     CardPageID = "BET FN Model Assigned Colours";
     DataCaptionFields = "Item No.", "Colour Code";
     PageType = List;
@@ -154,10 +154,10 @@ page 5232578 "BET FN Model Assigned Colours"
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
-                    // Fashion FDOC ...
+                    // [fashion-documents] ...
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                    // ...Fashion FDOC
+                    // ...[fashion-documents]
                 end;
             }
         }

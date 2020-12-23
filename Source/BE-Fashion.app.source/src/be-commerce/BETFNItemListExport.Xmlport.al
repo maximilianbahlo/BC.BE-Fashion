@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407542 "BET FN Item List Export"
 {
-    // BE.Commerce
+    // [be-commerce]
     // 
     // TODO und Sorting auf dieser Tabelle einstellen (SourceTableView)
 

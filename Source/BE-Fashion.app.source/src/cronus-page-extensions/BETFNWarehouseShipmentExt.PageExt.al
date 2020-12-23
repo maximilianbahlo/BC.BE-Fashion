@@ -293,7 +293,7 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             group(MDE)
             {
                 Caption = 'MDE';
-                field("Picking Type"; "Picking Type")
+                field("Picking Type"; "BET FN Picking Type")
                 {
                 }
                 field("Shipping No. Series"; "Shipping No. Series")

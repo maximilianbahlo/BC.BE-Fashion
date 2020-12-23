@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407557 "BET FN WS Contact Import"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
 
     Caption = 'Webshop Contact Import';
     Encoding = UTF8;

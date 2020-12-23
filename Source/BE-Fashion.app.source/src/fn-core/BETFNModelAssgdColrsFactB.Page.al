@@ -9,7 +9,7 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
     // beterna YB 05.04.17  Farbenbild
     // beterna KWE 26.04.19 - Code-Isolierung: RGB Value OnAssistEdit() entfernt
 
-    Caption = 'Model assigned Colours';
+    Caption = 'Assigned Colours';
     DataCaptionFields = "Item No.", "Colour Code";
     Editable = false;
     PageType = ListPart;

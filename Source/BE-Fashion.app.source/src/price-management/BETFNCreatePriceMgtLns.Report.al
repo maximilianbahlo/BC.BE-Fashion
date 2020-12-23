@@ -18,7 +18,7 @@ report 5079251 "BET FN Create Price Mgt Lns"
 
     dataset
     {
-        dataitem(PriceManagement; "BET FN Price Mgt")
+        dataitem(PriceManagement; "BET FN Price Mgt Header")
         {
             DataItemTableView = SORTING("No.");
             dataitem(Item; Item)

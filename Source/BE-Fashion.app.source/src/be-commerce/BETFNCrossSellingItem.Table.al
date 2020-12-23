@@ -4,7 +4,7 @@
 /// </summary>
 table 5407554 "BET FN Cross Selling Item"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV USC 20.10.15 + 29.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Cross Selling Item';

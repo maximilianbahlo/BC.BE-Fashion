@@ -4,7 +4,7 @@
 /// </summary>
 page 5407604 "BET FN Http Setup List"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'HTTP Setup List';

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407547 "BET FN WS Change Mgt"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
     // // TODO nach Einbau BE.Pos() die Funktionen, die mit Voucher und DiscountReason arbeiten, wieder aktivieren
     // BEDAV BC CW  11.05.15 WebshopChannel durchweg auf Code20
     // BEDAV SF 22.03.16 Senden optimieren (Sperren)

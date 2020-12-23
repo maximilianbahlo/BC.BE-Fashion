@@ -19,16 +19,16 @@ tableextension 5232679 "BET FN Shipping Agent Ext" extends "Shipping Agent"
         {
             DataClassification = CustomerContent;
             Caption = 'Resource No.';
-            Description = 'FN';
             TableRelation = Resource;
         }
+        #region [shipping-agent-label]
         field(5079207; "BET FN Interface Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Interface Type';
-            Description = 'FN SAL';
             OptionCaption = ' ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden,Post CH,DHL Express';
             OptionMembers = " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express";
         }
+        #endregion [shipping-agent-label]
     }
 }

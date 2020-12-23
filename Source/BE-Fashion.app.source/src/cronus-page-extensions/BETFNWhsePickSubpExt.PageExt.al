@@ -22,7 +22,7 @@ pageextension 5079254 "BET FN Whse Pick Subp Ext" extends "Whse. Pick Subform"
             {
             }
             #region [pmde]
-            field("Picking Carriage No."; "Picking Carriage No.")
+            field("Picking Carriage No."; "BET FN Picking Carriage No")
             {
                 Editable = false;
             }

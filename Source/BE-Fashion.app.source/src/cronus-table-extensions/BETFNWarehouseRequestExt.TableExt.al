@@ -10,7 +10,6 @@ tableextension 5079202 "BET FN Warehouse Request Ext" extends "Warehouse Request
         {
             DataClassification = CustomerContent;
             Caption = 'Currency Code';
-            Description = 'FN';
             TableRelation = Currency;
         }
     }

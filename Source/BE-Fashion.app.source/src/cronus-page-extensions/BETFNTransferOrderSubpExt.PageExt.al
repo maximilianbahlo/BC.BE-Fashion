@@ -90,6 +90,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
                 Tooltip = 'Specifies if the transfer order will be posted using the "innercompany"-process.';
                 Editable = false;
                 Visible = false;
+                Caption = 'Is Innercompany Posting';
             }
         }
     }

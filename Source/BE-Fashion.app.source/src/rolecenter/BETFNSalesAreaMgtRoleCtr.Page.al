@@ -256,7 +256,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = Page "BET FN Label Print Jobs";
-                ToolTip = 'Label Print Jobs.';
+                ToolTip = 'Label Print Jobs';
             }
             action("Models List")
             {

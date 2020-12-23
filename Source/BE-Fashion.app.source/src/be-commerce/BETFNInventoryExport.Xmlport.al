@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407543 "BET FN Inventory Export"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
 
     Caption = 'Inventory Export';
     Direction = Export;
@@ -147,7 +147,7 @@ xmlport 5407543 "BET FN Inventory Export"
         Availability_L: Decimal;
     begin
         ItemVariant_LT.Get(WebshopItemSelectionVariant_PT."Source Code 1", WebshopItemSelectionVariant_PT."Source Code 2");
-        // BEDAV BE.Commerce CW 23.01.15 ...
+        // BEDAV [be-commerce] CW 23.01.15 ...
         Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT, '', WebshopItemSelectionVariant_PT."Webshop Channel Code", AvailabilityFromContainer_G);
         //statt:
         /*
@@ -157,7 +157,7 @@ xmlport 5407543 "BET FN Inventory Export"
           Availability_L := WebshopMgt_LC.GetWebshopAvailabilityByItemVariant(ItemVariant_LT,'',WebshopItemSelectionVariant_PT."Webshop Channel Code");
         end;
         */
-        // ... BEDAV BE.Commerce CW 23.01.15
+        // ... BEDAV [be-commerce] CW 23.01.15
 
         exit(Availability_L);
 

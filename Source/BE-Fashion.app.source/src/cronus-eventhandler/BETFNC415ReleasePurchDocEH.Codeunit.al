@@ -64,7 +64,7 @@ codeunit 5407843 "BET FN C415ReleasePurchDocEH"
         // [purch-freight-cost] Frachkostenzeile hinzufügen nach Betrag für EK-Rechnung.
         PurchFreightChargeMgt_LC.CreateFreightChargeLine_FN(PurchaseHeader, PurchaseHeader."BET FN Freight Charge", 2);
 
-        // [consignment] In EK-RG / EK-GS Beleg darf es keine Zeilen mit KONSI Artikeln geben, welche nicht über "Lieferzeilen holen" "Rücklieferzeilen holen" übernommen wurden
+        // [consignment] In EK-RG / EK-GS Beleg darf es keine Zeilen mit [consignment] Artikeln geben, welche nicht über "Lieferzeilen holen" "Rücklieferzeilen holen" übernommen wurden
         ConsignmentMgt_LC.CheckPurchInvoiceCrMemoConsignmentLines(PurchaseHeader);
 
         // [consignment] Zur Sicherheit --> Prüfung, dass für Konsi Artikel die Buchungsgruppen im Beleg gleich zum Artikel --> gleich zur Vorgabe in der Artikelkategorie sind

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407595 "BET FN WS Contacts"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'Webshop Contacts';

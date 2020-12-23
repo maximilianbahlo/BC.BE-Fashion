@@ -4,7 +4,7 @@
 /// </summary>
 table 5079325 "BET FN Commission Line"
 {
-    // Fashion PROV
+    // [commission]
 
     Caption = 'Commission Code Line';
     DrillDownPageID = "BET FN Commission Lines";

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407593 "BET FN WS Order History"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

@@ -6,7 +6,7 @@ page 5407536 "BET FN Purchase Order Spt Crd"
 {
     ApplicationArea = All;
     UsageCategory = Administration;
-    Caption = 'Order Split';
+    Caption = 'Purchase Order Split';
     InsertAllowed = false;
     PageType = ListPlus;
     SourceTable = "BET FN Purchase Order Spt Hdr";
@@ -100,7 +100,7 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                     field(Finished; Finished)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies if the process is finished.';
+                        Tooltip = 'Specifies if a new split purchase order has been created.';
                         Editable = false;
                     }
                 }
@@ -122,7 +122,7 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                 ApplicationArea = All;
                 Caption = 'Create Split Purchase Order';
                 Tooltip = 'Create Split Purchase Order';
-                Image = Split;
+                Image = MakeOrder;
                 Promoted = true;
                 PromotedOnly = true;
                 PromotedCategory = Process;
@@ -132,9 +132,9 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                 trigger OnAction()
                 var
                     OrderSplitMgt_LC: Codeunit "BET FN Purchase Order Spt Mgt";
-                    SplitPurchOrderQst: Label 'Do you really want to split the purchase order %2?', Comment = '%2';
-                    PurchOrderGeneratedMsg: Label 'To purchase order %1 the purchase order %2 was generated.', Comment = '%1 %2';
-                    NoSplitQtyInsertedErr: Label 'There were no split quantities inserted.';
+                    SplitPurchOrderQst: Label 'Do you want to split the purchase order %1?', Comment = '%1';
+                    PurchOrderGeneratedMsg: Label 'The purchase split order %2 was created for purchase order %1.', Comment = '%1 %2';
+                    NoSplitQtyInsertedErr: Label 'No split quantities are given.';
                 begin
                     TestField(Finished, false);
                     if not OrderSplitMgt_LC.CheckSplitQuantities(Rec) then
@@ -145,16 +145,6 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                             Message(PurchOrderGeneratedMsg, "Source Document No.", "Destination Document No.");
                 end;
             }
-            //     action(Comments)
-            //     {
-            //    ApplicationArea = All;
-            //         Caption = 'Comment';
-            //         Tooltip = 'Comment';
-            //         Image = ViewComments;
-            //         // RunObject = Page "Comment Sheet";
-            //         // RunPageLink = "Table Name" = Const(17),
-            //         //               "No." = FIELD("No.");
-            //     }
         }
     }
 

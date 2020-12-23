@@ -14,7 +14,7 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
                 Tooltip = 'Specifies if the warehouse shipment is blocked.';
             }
             #region [pmde]
-            field("Picking Type"; "Picking Type")
+            field("Picking Type"; "BET FN Picking Type")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the picking type.';

@@ -293,7 +293,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = Page "BET FN Label Print Jobs";
-                ToolTip = 'Label Print Jobs.';
+                ToolTip = 'Label Print Jobs';
             }
             action("Picking Proposals")
             {

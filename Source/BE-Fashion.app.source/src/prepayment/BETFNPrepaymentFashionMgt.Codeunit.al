@@ -386,5 +386,29 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
                 end;
         end;
     end;
+
+    procedure CreateWhseRequestForPendingPrepayment(SalesHeader: Record "Sales Header")
+    var
+        SalesLine: Record "Sales Line";
+        WhseSalesRelease: Codeunit "Whse.-Sales Release";
+    begin
+        if SalesHeader.Status <> Salesheader.Status::"Pending Prepayment" then
+            exit;
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetFilter(Type, '<>%1', SalesLine.Type::" ");
+        SalesLine.SetFilter(Quantity, '>0');
+        SalesLine.SetRange("Drop Shipment", false);
+        If SalesLine.IsEmpty() then
+            exit;
+
+        if not (SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::"Return Order"]) then
+            exit;
+
+        WhseSalesRelease.Release(SalesHeader);
+    end;
+
 }
 

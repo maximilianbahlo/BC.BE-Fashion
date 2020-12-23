@@ -18,7 +18,7 @@ codeunit 5232542 "BET FN Sales Invoice Ln Funcs"
     begin
         // beterna KWE 05.08.2019
         // Übernommen aus TAB113
-        // Fashion PROV
+        // [commission]
         PostedDocCommissionLine_LT.Reset();
         PostedDocCommissionLine_LT.SetRange("Posted Document No.", SalesInvoiceLine_PT."Document No.");
         PostedDocCommissionLine_LT.SetRange("Posted Document Line No.", SalesInvoiceLine_PT."Line No.");
@@ -32,7 +32,7 @@ codeunit 5232542 "BET FN Sales Invoice Ln Funcs"
         // beterna KWE 05.08.2019
         // Übernommen aus TAB113 InitFromSalesLine()
         // Lieferungsnr. füllen wenn Artikel in Rechnung eingetragen u. nicht Lief.zeilen holen...
-        // Fashion IC (wg. Sachkontenrechnung)
+        // [intercompany] (wg. Sachkontenrechnung)
         if (SalesInvoiceLine_PT."Shipment No." = '') and
            (SalesInvoiceLine_PT."Shipment Line No." = 0) and
            (SalesLine_PT."Return Receipt No." = '') and

@@ -12,10 +12,8 @@ tableextension 5407850 "BET FN Country Region Ext" extends "Country/Region"
     {
         field(5079201; "BET FN Reference Size"; Boolean)
         {
-
             Caption = 'Reference Size';
             DataClassification = CustomerContent;
-            Description = 'FN ROP 29.06.18';
         }
     }
 }

@@ -33,7 +33,7 @@ codeunit 5079431 "BET FN Functions"
         // beterna CLI 15.03.19
         case PurchaseHeader_PT."Document Type" of
             PurchaseHeader_PT."Document Type"::"Return Order":
-                // Fashion IC
+                // [intercompany]
                 if PurchaseHeader_PT."Buy-from IC Partner Code" <> '' then
                     if not Confirm(PostConfirmQst, false, PurchaseHeader_PT."Document Type") then begin
                         IsHandled_P := true;

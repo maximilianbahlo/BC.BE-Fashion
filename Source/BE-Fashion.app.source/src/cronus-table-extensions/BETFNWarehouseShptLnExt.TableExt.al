@@ -30,65 +30,12 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
     // beterna KWE 26.08.2019 - OnDelete(), Qty. to Ship - OnValidate(), Qty. to Ship (Base) - OnValidate(),
     //                          Variant Code - OnValidate() in COD5232641 ausgelagert
 
-    // Alte Fashion Keys:
-    // key(Key9; "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Assemble to Order")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Qty. Outstanding", "Qty. Outstanding (Base)", Amount, "Amount (LCY)", "Amount Qty. to Ship", "Amount (LCY) Qty. to Ship";
-    // }
-    // key(Key10; "No.", "Source Type", "Source Subtype", "Source No.", "Source Line No.")
-    // {
-    //     MaintainSQLIndex = false;
-    //     SumIndexFields = Quantity, "Qty. to Ship", "Qty. Shipped";
-    // }
-    // key(Key11; "Item No.", "Location Code", "Variant Code", "Due Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Qty. Outstanding (Base)", "Qty. Picked (Base)", "Qty. Shipped (Base)";
-    // }
-    // key(Key12; "Bin Code", "Location Code")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = Cubage, Weight;
-    // }
-    // key(Key13; "Item No.", "Location Code", "Size Run", Size, Colour, "Header Status", "Shipment Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Qty. Outstanding", "Qty. Outstanding (Base)", "Qty. to Ship";
-    // }
-    // key(Key14; "Header Status")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Qty. to Ship";
-    // }
-    // key(Key15; "Source No.", "Source Line No.", "Source Subtype", "Source Type")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key16; "Item No.", "Variant Code", "Location Code")
-    // {
-    // }
-    // key(Key17; "Allocation Document No.")
-    // {
-    //     SumIndexFields = Quantity;
-    // }
-    // key(Key18; "Item No.", "Location Code", "Variant Code", "Header Status", "Shipment Date")
-    // {
-    //     SumIndexFields = "Qty. Outstanding", "Qty. Outstanding (Base)", "Qty. to Ship";
-    // }
-    // key(Key19; "Destination No.", "Destination Type", "Source Type", "Source Subtype", "Header Status")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Amount (LCY)";
-    // }
-
     fields
     {
         field(5079200; "BET FN Allocation Document No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Allocation Document No.';
-            Description = 'FN';
         }
         field(5079202; "BET FN Sales Order Outstd Qty"; Decimal)
         {
@@ -98,7 +45,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
                                                                          "Line No." = FIELD("Source Line No.")));
             Caption = 'Sales Order Outst. Qty.';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -106,7 +52,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            Description = 'FN';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -120,7 +65,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            Description = 'FN';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()
@@ -142,7 +86,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -164,7 +107,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            Description = 'FN';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
                                             "Colour Code" = FIELD("BET FN Colour"),
                                             "Size Run" = FIELD("BET FN Size Run"),
@@ -174,14 +116,12 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
-            Description = 'FN, beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(5079226; "BET FN Header Status"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Header Status';
-            Description = 'FN';
             Editable = false;
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
@@ -190,14 +130,12 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
-            Description = 'FN BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
         }
         field(5079228; "BET FN Size Sequence"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Size Sequence';
-            Description = 'FN';
             Editable = false;
         }
         field(5079229; "BET FN Comment"; Boolean)
@@ -207,7 +145,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
                                                             "No." = FIELD("Source No."),
                                                             "Document Line No." = FIELD("Source Line No.")));
             Caption = 'Comment';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -217,7 +154,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Price';
-            Description = 'FN';
             Editable = false;
         }
         field(5079231; "BET FN Line Discount Pctg"; Decimal)
@@ -226,7 +162,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             BlankZero = true;
             Caption = 'Line Discount %';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             MaxValue = 100;
             MinValue = 0;
@@ -237,7 +172,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Amount';
-            Description = 'FN';
             Editable = false;
         }
         field(5079233; "BET FN Amount LCY"; Decimal)
@@ -246,14 +180,12 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Amount (LCY)';
-            Description = 'FN';
             Editable = false;
         }
         field(5079234; "BET FN Currency Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Currency Code';
-            Description = 'FN';
             Editable = false;
             TableRelation = Currency;
         }
@@ -261,7 +193,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Latest Shipment Date';
-            Description = 'FN';
         }
         field(5079236; "BET FN Amount Quantity To Ship"; Decimal)
         {
@@ -269,7 +200,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Amount Qty. to Ship';
-            Description = 'FN';
             Editable = false;
         }
         field(5079237; "BET FN Amount LCY Qty To Shp"; Decimal)
@@ -278,7 +208,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Amount (LCY) Qty. to Ship';
-            Description = 'FN';
             Editable = false;
         }
         field(5079238; "BET FN Quantity In Package"; Decimal)
@@ -287,7 +216,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             CalcFormula = Sum("BET FN Package Line".Quantity WHERE("Shipment No." = FIELD("No."),
                                                              "Shipment Line No." = FIELD("Line No.")));
             Caption = 'Quantity in Package';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -297,7 +225,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatExpression = "BET FN Currency Code";
             AutoFormatType = 1;
             Caption = 'Line Discount Amount';
-            Description = 'FN';
         }
         field(5079240; "BET FN Line Amount"; Decimal)
         {
@@ -305,7 +232,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatExpression = "BET FN Currency Code";
             AutoFormatType = 1;
             Caption = 'Line Amount';
-            Description = 'FN';
         }
         field(5079241; "BET FN Gross Sales Price LCY"; Decimal)
         {
@@ -313,7 +239,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatExpression = "BET FN Currency Code";
             AutoFormatType = 2;
             Caption = 'Gross Sales Price (LCY)';
-            Description = 'FN';
         }
         field(5079242; "BET FN Invoice Discount Amount"; Decimal)
         {
@@ -321,33 +246,28 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatExpression = "BET FN Currency Code";
             AutoFormatType = 1;
             Caption = 'Inv. Discount Amount';
-            Description = 'FN';
             Editable = false;
         }
         field(5079243; "BET FN VAT Clause Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'VAT Clause Code';
-            Description = 'FN, beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "VAT Clause";
         }
         field(5079244; "BET FN Suggested Retail Price"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Suggested Retail Price';
-            Description = 'FN';
         }
         field(5079245; "BET FN Curr Code Sugd Ret Pr"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Currency Code Suggested Retail Price';
-            Description = 'FN';
         }
         field(5079246; "BET FN Customer Price Group"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Price Group';
-            Description = 'FN';
             Editable = false;
             TableRelation = "Customer Price Group";
         }
@@ -355,21 +275,18 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Zone for Picking';
-            Description = 'FN WHS';
             TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
         }
         field(5232651; "BET FN Assigned User ID"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Assigned User ID';
-            Description = 'FN WHS';
             TableRelation = "Warehouse Employee" WHERE("Location Code" = FIELD("Location Code"));
         }
         field(5407507; "BET FN Item No 2"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
-            Description = 'FN Scan';
 
             trigger OnLookup()
             var
@@ -386,7 +303,6 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             BlankZero = true;
             Caption = 'Quantity for manual Package';
             DecimalPlaces = 0 : 2;
-            Description = 'FN Scan';
             MinValue = 0;
 
             trigger OnValidate()
@@ -415,6 +331,65 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             DataClassification = CustomerContent;
             Caption = 'Total Gross Weight';
             Description = 'FN MDE BEDAV FL 11.03.16 --> nur tmp. gefüllt / in MDE Kommissionierung verwendet';
+        }
+    }
+
+    keys
+    {
+        // Alte Fashion Keys:
+        // key(Key9; "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Assemble to Order")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Qty. Outstanding", "Qty. Outstanding (Base)", Amount, "Amount (LCY)", "Amount Qty. to Ship", "Amount (LCY) Qty. to Ship";
+        // }
+        // key(Key10; "No.", "Source Type", "Source Subtype", "Source No.", "Source Line No.")
+        // {
+        //     MaintainSQLIndex = false;
+        //     SumIndexFields = Quantity, "Qty. to Ship", "Qty. Shipped";
+        // }
+        // key(Key11; "Item No.", "Location Code", "Variant Code", "Due Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Qty. Outstanding (Base)", "Qty. Picked (Base)", "Qty. Shipped (Base)";
+        // }
+        // key(Key12; "Bin Code", "Location Code")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = Cubage, Weight;
+        // }
+        // key(Key13; "Item No.", "Location Code", "Size Run", Size, Colour, "Header Status", "Shipment Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Qty. Outstanding", "Qty. Outstanding (Base)", "Qty. to Ship";
+        // }
+        // key(Key14; "Header Status")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Qty. to Ship";
+        // }
+        // key(Key15; "Source No.", "Source Line No.", "Source Subtype", "Source Type")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key16; "Item No.", "Variant Code", "Location Code")
+        // {
+        // }
+        // key(Key17; "Allocation Document No.")
+        // {
+        //     SumIndexFields = Quantity;
+        // }
+        // key(Key18; "Item No.", "Location Code", "Variant Code", "Header Status", "Shipment Date")
+        // {
+        //     SumIndexFields = "Qty. Outstanding", "Qty. Outstanding (Base)", "Qty. to Ship";
+        // }
+        // key(Key19; "Destination No.", "Destination Type", "Source Type", "Source Subtype", "Header Status")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Amount (LCY)";
+        // }
+        key(Key1; "BET FN Allocation Document No")
+        {
+            // SumIndexFields = Quantity;
         }
     }
 }

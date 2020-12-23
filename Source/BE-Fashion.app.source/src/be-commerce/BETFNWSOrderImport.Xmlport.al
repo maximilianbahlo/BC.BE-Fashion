@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407555 "BET FN WS Order Import"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
     // BEDAV SF 16.02.16 WA Datum Kopf und Zeilen
 
     Caption = 'Webshop Order Import';

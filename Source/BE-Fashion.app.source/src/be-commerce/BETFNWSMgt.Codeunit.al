@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407541 "BET FN WS Mgt"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 17.04.15 BC
     // BEDAV BC CW 11.05.15 WebhsopChannel durchweg auf Code20
     // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell

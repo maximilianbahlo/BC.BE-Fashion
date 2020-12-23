@@ -655,8 +655,8 @@ page 5407529 "BET FN Customer Structure List"
             ShipToAddress_LT.Reset();
             case Index_L of
                 1:
-                    if Customer_PT."BET FN Head Establishment" <> '' then
-                        ShipToAddress_LT.SetRange("Customer No.", Customer_PT."BET FN Head Establishment")
+                    if Customer_PT."BET FN Head Establishment No" <> '' then
+                        ShipToAddress_LT.SetRange("Customer No.", Customer_PT."BET FN Head Establishment No")
                     else
                         ShipToAddress_LT.SetRange("Customer No.", Customer_PT."No.");
                 2:

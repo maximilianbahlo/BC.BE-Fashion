@@ -4,7 +4,7 @@
 /// </summary>
 table 5407573 "BET FN WS Availability"
 {
-    // BE.Commerce
+    // [be-commerce]
     // 
     // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
 

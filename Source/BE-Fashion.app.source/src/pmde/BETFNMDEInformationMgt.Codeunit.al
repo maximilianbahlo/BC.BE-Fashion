@@ -87,8 +87,8 @@ codeunit 5407680 "BET FN MDE Information Mgt"
                 exit(false);
             end;
             WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_LTT.Type, WarehouseActivityHeader_LTT."No.");
-            if WarehouseActivityHeader_PT."Whse. Document No." <> '' then
-                WarehouseShipmentHeader_PT.Get(WarehouseActivityHeader_PT."Whse. Document No.");
+            if WarehouseActivityHeader_PT."BET FN Whse Document No" <> '' then
+                WarehouseShipmentHeader_PT.Get(WarehouseActivityHeader_PT."BET FN Whse Document No");
         end;
     end;
 

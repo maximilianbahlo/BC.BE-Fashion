@@ -4,18 +4,11 @@
 /// </summary>
 tableextension 5407857 "BET FN Item Ext" extends Item
 {
-    // Fashion Keys: Sorting
-    //               Ident Numbers Type
-    //               Item Category Code
-    //               Ingredient,Item Category Code
-    //               NOS,Replenishment by
-    //               Collection
-    //               To Correct
-    //               Webshop Item  => BE.Commerce (BC)
-    // Fashion BC, EDI, FDOC, KBS, KONSI, NOS, PDM, TB
+
+    // [be-commerce], EDI, [fashion-documents], KBS, [consignment], NOS, PDM, [adv-text]
     // 
     // BEDAV USC 08.01.14 Feld 5079377: Name and ENU Caption changed
-    // BEDAV DAN 15.04.14 Anpassung für FDOC
+    // BEDAV DAN 15.04.14 Anpassung für [fashion-documents]
     // BEDAV USC 05.05.14 Korrektur in Fkt. CreateEANCard_FN vorgenommen
     // BEDAV USC 19.09.14 Löschen der Saisonfarben
     // BEDAV LT 20.04.15 No.2 Prüfung eindeutig
@@ -26,11 +19,11 @@ tableextension 5407857 "BET FN Item Ext" extends Item
     // BEDAV CZ 12.02.16 Konsignation
     // BEDAV FD 17.03.16 CaptionClass für FDim und "FDim Description" erneuert
     // BEDAV DAN 08.11.16 Feld 5138678 Preview Picture für Anzeige Bild in Übersicht und Karte
-    // BEDAV DAN 06.12.16 Anpassung Löschen FDOC beim Löschen des Artikels
+    // BEDAV DAN 06.12.16 Anpassung Löschen [fashion-documents] beim Löschen des Artikels
     // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
     // beterna USC 25.04.2017 (#900)
     // beterna DAN 11.08.17 #989 Löschen zug. Pflegesymbole
-    // beterna OST 12.01.18 Umbau BE.Commerce auf Events
+    // beterna OST 12.01.18 Umbau [be-commerce] auf Events
     // beterna SFI 08.06.18 new field 5138679 No Check Unit Cost necessary Ticket 1118
     // beterna ROP 14.06.18 #1141, Anp. ItemSizesInText_FN
     // beterna MTH 25.07.18 KBS Erweiterung TableRelation "Production BOM No." WHERE(Model No.=FIELD(No.))
@@ -57,48 +50,12 @@ tableextension 5407857 "BET FN Item Ext" extends Item
     //                        - Product Group Code: ObsoleteState=Removed gesetzt
     // beterna CLI 06.09.19 #1344 LookupPageID angepasst (Item Lookup -> Item List)
 
-    // Alte FN-Keys:
-    // key(Key17; Sorting)
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key18; "Ident Numbers Type")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key19; "Item Category Code")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key20; Ingredient, "Item Category Code")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key21; NOS, "Replenishment by")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key22; Collection)
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key23; "To Correct")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    // }
-    // key(Key24; "Webshop Item")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-
     fields
     {
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
-            Description = 'FN';
             InitValue = EAN;
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
@@ -107,7 +64,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Season Code';
-            Description = 'FN';
             TableRelation = "BET FN Season";
 
             trigger OnValidate()
@@ -119,14 +75,12 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Zone Code';
-            Description = 'FN';
             TableRelation = "BET FN Sales Zone";
         }
         field(5079257; "BET FN Season Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Season Type';
-            Description = 'FN';
             Editable = false;
             OptionCaption = 'Complete Year,Summer,Winter';
             OptionMembers = "Complete Year",Summer,Winter;
@@ -135,7 +89,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Brand';
-            Description = 'FN BEDAV USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
 
             trigger OnValidate()
@@ -143,6 +96,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                 OnAfterValidateBrand(Rec, xRec, CurrFieldNo);
             end;
         }
+        #region [nos]
         field(5079266; "BET FN Replenishment By"; Option)
         {
             DataClassification = CustomerContent;
@@ -156,12 +110,12 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                 OnAfterValidateReplenishmentBy(Rec);
             end;
         }
+        #endregion [nos]
         field(5079267; "BET FN Brand Description"; Text[30])
         {
 
             CalcFormula = Lookup("BET FN Brand".Description WHERE(Code = FIELD("BET FN Brand")));
             Caption = 'Brand Description';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -170,7 +124,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
             CalcFormula = Lookup("BET FN Collection Header".Description WHERE("No." = FIELD("BET FN Collection")));
             Caption = 'Collection Description';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -178,7 +131,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Divison Code';
-            Description = 'FN';
             Editable = false;
             TableRelation = "BET FN Division";
 
@@ -191,7 +143,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Main Waregroup Code';
-            Description = 'FN';
             Editable = false;
             TableRelation = "BET FN Main Waregroup";
 
@@ -205,7 +156,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
             CalcFormula = Lookup("BET FN Division".Description WHERE(Code = FIELD("BET FN Division")));
             Caption = 'Division Description';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -214,7 +164,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
             CalcFormula = Lookup("BET FN Main Waregroup".Description WHERE(Code = FIELD("BET FN Main Waregroup")));
             Caption = 'Main Waregroup Description';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -223,7 +172,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
             CalcFormula = Lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
             Caption = 'Item Category Description';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -231,21 +179,19 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Label Price (LCY)';
-            Description = 'FN';
         }
         field(5079311; "BET FN Label Type"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Label Type';
-            Description = 'FN';
             TableRelation = "BET FN Label Type";
         }
+        #region [nos]
         field(5079339; "BET FN NOS Order Limit Qty"; Decimal)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'NOS Order Limit Quantity';
-            Description = 'FN NOS';
             MinValue = 0;
         }
         field(5079340; "BET FN NOS Pick Quantity"; Decimal)
@@ -254,14 +200,12 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             BlankZero = true;
             Caption = 'NOS Pick Quantity';
             DecimalPlaces = 0 : 3;
-            Description = 'FN NOS';
             MinValue = 0;
         }
         field(5079341; "BET FN NOS Starting Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'NOS Starting Date';
-            Description = 'FN NOS';
 
             trigger OnValidate()
             begin
@@ -272,7 +216,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'NOS Ending Date';
-            Description = 'FN NOS';
 
             trigger OnValidate()
             begin
@@ -283,25 +226,23 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'NOS';
-            Description = 'FN NOS';
 
             trigger OnValidate()
             begin
                 OnAfterValidateNOS(Rec, xRec, CurrFieldNo);
             end;
         }
+        #endregion [nos]
         field(5079344; "BET FN Set Item"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Set Item';
-            Description = 'FN';
         }
         field(5079351; "BET FN FDim1"; Code[20])
         {
             DataClassification = CustomerContent;
             CaptionClass = '12,1,1';
             Caption = 'Fashion Dimension 1 Code';
-            Description = 'FN';
             TableRelation = "BET FN Fashion Dimension 1";
 
             trigger OnValidate()
@@ -314,7 +255,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             CaptionClass = '12,2,1';
             Caption = 'Fashion Dimension 2 Code';
-            Description = 'FN';
             TableRelation = "BET FN Fashion Dimension 2";
 
             trigger OnValidate()
@@ -327,7 +267,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             CaptionClass = '12,3,1';
             Caption = 'Fashion Dimension 3 Code';
-            Description = 'FN';
             TableRelation = "BET FN Fashion Dimension 3";
 
             trigger OnValidate()
@@ -340,7 +279,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             CaptionClass = '12,4,1';
             Caption = 'Fashion Dimension 4 Code';
-            Description = 'FN';
             TableRelation = "BET FN Fashion Dimension 4";
 
             trigger OnValidate()
@@ -353,7 +291,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             CaptionClass = '12,5,1';
             Caption = 'Fashion Dimension 5 Code';
-            Description = 'FN';
             TableRelation = "BET FN Fashion Dimension 5";
 
             trigger OnValidate()
@@ -366,7 +303,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             CaptionClass = '12,6,1';
             Caption = 'Fashion Dimension 6 Code';
-            Description = 'FN';
             TableRelation = "BET FN Fashion Dimension 6";
 
             trigger OnValidate()
@@ -379,7 +315,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             CaptionClass = '12,7,1';
             Caption = 'Fashion Dimension 7 Code';
-            Description = 'FN';
             TableRelation = "BET FN Fashion Dimension 7";
 
             trigger OnValidate()
@@ -392,7 +327,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             CaptionClass = '12,8,1';
             Caption = 'Fashion Dimension 8 Code';
-            Description = 'FN';
             TableRelation = "BET FN Fashion Dimension 8";
 
             trigger OnValidate()
@@ -405,7 +339,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             CaptionClass = '12,9,1';
             Caption = 'Fashion Dimension 9 Code';
-            Description = 'FN';
             TableRelation = "BET FN Fashion Dimension 9";
 
             trigger OnValidate()
@@ -418,7 +351,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             CaptionClass = '12,10,1';
             Caption = 'Fashion Dimension 10 Code';
-            Description = 'FN';
             TableRelation = "BET FN Fashion Dimension 10";
 
             trigger OnValidate()
@@ -431,16 +363,13 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
             CalcFormula = Count("BET FN Size Runs Assigned" WHERE("Item No." = FIELD("No.")));
             Caption = 'Nos. of Size Runs';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079371; "BET FN No Of Colours"; Integer)
         {
-
             CalcFormula = Count("BET FN Colours Assigned" WHERE("Item No." = FIELD("No.")));
             Caption = 'Nos. of Colours';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -449,37 +378,30 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
             CalcFormula = Count("Item Variant" WHERE("Item No." = FIELD("No.")));
             Caption = 'Nos. of Variants';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079373; "BET FN No Of Lots"; Integer)
         {
-
             CalcFormula = Count("BET FN Lot Header" WHERE("Item No." = FIELD("No.")));
             Caption = 'Nos. of Lots';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079374; "BET FN No Of Campaign"; Integer)
         {
-
             CalcFormula = Count("BET FN Retail Action Assigned" WHERE("Item No." = FIELD("No.")));
             Caption = 'Nos. of Campaign';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079375; "BET FN Warehouse Value"; Decimal)
         {
-
             CalcFormula = Sum("Value Entry"."Cost Amount (Actual)" WHERE("Item No." = FIELD("No."),
                                                                           "Location Code" = FIELD("Location Filter"),
                                                                           "Variant Code" = FIELD("Variant Filter"),
                                                                           "Posting Date" = FIELD("Date Filter")));
             Caption = 'Warehouse Value';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -491,17 +413,14 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                                                                              "Variant Code" = FIELD("Variant Filter"),
                                                                              "Location Code" = FIELD("Location Filter")));
             Caption = 'Warehouse Value Sale';
-            Description = 'FN BEDAV TK 07.12.12';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079377; "BET FN Quantity Replenished"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Replenishment Line".Quantity WHERE("Item No." = FIELD("No.")));
             Caption = 'Quantity Replenished';
             DecimalPlaces = 0 : 0;
-            Description = 'FN USC 08.01.14 Name and ENU Caption changed';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -521,7 +440,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                                                                                   "BET FN Size Run" = FIELD("BET FN Size Run Filter"),
                                                                                   "BET FN Size" = FIELD("BET FN Sizes Filter")));
             Caption = 'Gross Sales (LCY)';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -543,19 +461,16 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                                                                                "BET FN Order Season" = FIELD("BET FN Season Filter")));
             Caption = 'Qty. on Purch. Quote';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079380; "BET FN Reduction Expected"; Decimal)
         {
-
             CalcFormula = Sum("BET FN Stock Value Entry"."Reduction (Expected)" WHERE("Item No." = FIELD("No."),
                                                                                 "Posting Date" = FIELD("Date Filter"),
                                                                                 "Variant Code" = FIELD("Variant Filter"),
                                                                                 "Location Code" = FIELD("Location Filter")));
             Caption = 'Reduction (Expected)';
-            Description = 'FN BEDAV TK 07.12.12';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -567,7 +482,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                                                                               "Variant Code" = FIELD("Variant Filter"),
                                                                               "Location Code" = FIELD("Location Filter")));
             Caption = 'Reduction (Actual)';
-            Description = 'FN BEDAV TK 07.12.12';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -575,7 +489,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Type';
-            Description = 'FN';
             OptionCaption = 'Default,Consigned Goods';
             OptionMembers = Default,"Consigned Goods";
 
@@ -586,25 +499,19 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079390; "BET FN Colour Filter"; Code[35])
         {
-
             Caption = 'Colour Filter';
-            Description = 'FN BEDAV USC 14.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."));
         }
         field(5079391; "BET FN Size Run Filter"; Code[10])
         {
-
             Caption = 'Size Run Filter';
-            Description = 'FN';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."));
         }
         field(5079392; "BET FN Sizes Filter"; Code[10])
         {
-
             Caption = 'Sizes Filter';
-            Description = 'FN';
             FieldClass = FlowFilter;
             TableRelation = IF ("BET FN Size Run Filter" = FILTER(= '')) "BET FN Sizes Assigned".Size
             ELSE
@@ -612,9 +519,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079393; "BET FN Entry Type Filter"; Option)
         {
-
             Caption = 'Entry Type Filter';
-            Description = 'FN';
             FieldClass = FlowFilter;
             OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer';
             OptionMembers = Einkauf,Verkauf,Zugang,Abgang,Umlagerung;
@@ -623,41 +528,35 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Sorting';
-            Description = 'FN';
         }
         field(5079395; "BET FN Sorting Way"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Sorting Way';
-            Description = 'FN';
             OptionCaption = 'Item,Quote,Sale(LCY),Sale(Quantity),Inventory,LUG';
             OptionMembers = Item,Quote,"Sale(LCY)","Sale(Quantity)",Inventory,LUG;
         }
         field(5079396; "BET FN Season Filter"; Code[10])
         {
-
             Caption = 'Season Filter';
-            Description = 'FN';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Season";
         }
+        #region FN Manufacturing
         field(5079400; "BET FN Width"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Widht';
-            Description = 'FN Manufacturing';
         }
         field(5079401; "BET FN Description 3"; Text[65])
         {
             DataClassification = CustomerContent;
             Caption = 'Description 3';
-            Description = 'FN Manufacturing';
         }
         field(5079402; "BET FN Ingredient"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient';
-            Description = 'FN Manufacturing';
 
             trigger OnValidate()
             begin
@@ -668,20 +567,20 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Collection';
-            Description = 'FN Manufacturing';
             TableRelation = "BET FN Collection Header";
         }
+        #endregion FN Manufacturing
+        #region [edi]
         field(5079440; "BET FN Created From IN PRICAT"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Created from IN PRICAT';
-            Description = 'FN EDI';
         }
+        #endregion [edi]
         field(5079441; "BET FN Creation Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Creation Date';
-            Description = 'FN';
         }
         field(5079442; "BET FN Keep in Stock"; Decimal)
         {
@@ -693,7 +592,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                                                                                          "Size Run" = FIELD("BET FN Size Run Filter"),
                                                                                          Size = FIELD("BET FN Sizes Filter")));
             Caption = 'Keep in Stock Quantity';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -702,7 +600,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
             CalcFormula = Lookup(Vendor.Name WHERE("No." = FIELD("Vendor No.")));
             Caption = 'Vendor Name';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -710,20 +607,17 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item Description';
-            Description = 'FN';
         }
         field(5079445; "BET FN To Correct"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'To Correct';
-            Description = 'FN';
             Editable = false;
         }
         field(5079446; "BET FN Depository Item"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Depository Item';
-            Description = 'FN';
 
             trigger OnValidate()
             begin
@@ -732,109 +626,89 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5079451; "BET FN FDim1 Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Fashion Dimension 1".Description WHERE(Code = FIELD("BET FN FDim1")));
             CaptionClass = '12,1,9';
             Caption = 'Fashion Dimension 1 Description';
-            Description = 'FN USC 19.06.14';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079452; "BET FN FDim2 Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Fashion Dimension 2".Description WHERE(Code = FIELD("BET FN FDim2")));
             CaptionClass = '12,2,9';
             Caption = 'Fashion Dimension 2 Description';
-            Description = 'FN USC 19.06.14';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079453; "BET FN FDim3 Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Fashion Dimension 3".Description WHERE(Code = FIELD("BET FN FDim3")));
             CaptionClass = '12,3,9';
             Caption = 'Fashion Dimension 3 Description';
-            Description = 'FN USC 19.06.14';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079454; "BET FN FDim4 Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Fashion Dimension 4".Description WHERE(Code = FIELD("BET FN FDim4")));
             CaptionClass = '12,4,9';
             Caption = 'Fashion Dimension 4 Description';
-            Description = 'FN USC 19.06.14';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079455; "BET FN FDim5 Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Fashion Dimension 5".Description WHERE(Code = FIELD("BET FN FDim5")));
             CaptionClass = '12,5,9';
             Caption = 'Fashion Dimension 5 Description';
-            Description = 'FN USC 19.06.14';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079456; "BET FN FDim6 Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Fashion Dimension 6".Description WHERE(Code = FIELD("BET FN FDim6")));
             CaptionClass = '12,6,9';
             Caption = 'Fashion Dimension 6 Description';
-            Description = 'FN USC 19.06.14';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079457; "BET FN FDim7 Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Fashion Dimension 7".Description WHERE(Code = FIELD("BET FN FDim7")));
             CaptionClass = '12,7,9';
             Caption = 'Fashion Dimension 7 Description';
-            Description = 'FN USC 19.06.14';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079458; "BET FN FDim8 Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Fashion Dimension 8".Description WHERE(Code = FIELD("BET FN FDim8")));
             CaptionClass = '12,8,9';
             Caption = 'Fashion Dimension 8 Description';
-            Description = 'FN USC 19.06.14';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079459; "BET FN FDim9 Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Fashion Dimension 9".Description WHERE(Code = FIELD("BET FN FDim9")));
             CaptionClass = '12,9,9';
             Caption = 'Fashion Dimension 9 Description';
-            Description = 'FN USC 19.06.14';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079460; "BET FN FDim10 Description"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Fashion Dimension 10".Description WHERE(Code = FIELD("BET FN FDim10")));
             CaptionClass = '12,10,9';
             Caption = 'Fashion Dimension 10 Description';
-            Description = 'FN USC 19.06.14';
             Editable = false;
             FieldClass = FlowField;
         }
+        #region FN PDM
         field(5138661; "BET FN Model Status"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Model Status';
-            Description = 'FN PDM';
             OptionCaption = 'Sale,Preparation,Production';
             OptionMembers = Sale,Preparation,Production;
         }
@@ -842,7 +716,6 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Item Type';
-            Description = 'FN PDM';
             OptionCaption = 'Purchase,Production,Bundle';
             OptionMembers = Purchase,Production,Bundle;
         }
@@ -850,75 +723,62 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Target Group';
-            Description = 'FN PDM';
             TableRelation = "BET FN Target Group";
         }
         field(5138666; "BET FN Price Level"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Price Level';
-            Description = 'FN PDM';
             TableRelation = "BET FN Price Level";
         }
         field(5138667; "BET FN Main Material"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Main Material';
-            Description = 'FN PDM';
             TableRelation = "BET FN Material";
         }
+        #region [fashion-documents]
         field(5138670; "BET FN Attachments"; Boolean)
         {
-
             CalcFormula = Exist("BET FN Fashion Document" WHERE("Source Table" = CONST(27),
                                                           "Source Field 1" = FIELD("No.")));
             Caption = 'Attachments';
-            Description = 'FN PDM, FDOC';
             Editable = false;
             FieldClass = FlowField;
         }
+        #endregion [fashion-documents]
         field(5138671; "BET FN Workflow"; Boolean)
         {
-
             CalcFormula = Exist("BET FN Model Procedure Line" WHERE("Item No." = FIELD("No.")));
             Caption = 'Process Chain';
-            Description = 'FN PDM, BEDAV USC 06.01.15 Caption geändert';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5138672; "BET FN Properties"; Boolean)
         {
-
             CalcFormula = Exist("BET FN Model Property" WHERE("Item No." = FIELD("No.")));
             Caption = 'Properties';
-            Description = 'FN PDM';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5138673; "BET FN Colour Break Down"; Boolean)
         {
-
             CalcFormula = Exist("BET FN Colour Position" WHERE("Item No." = FIELD("No.")));
             Caption = 'Colour Break Down';
-            Description = 'FN PDM';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5138674; "BET FN Admeasurement Scale"; Boolean)
         {
-
             CalcFormula = Exist("BET FN Admeasurement Scale" WHERE("Item No." = FIELD("No.")));
             Caption = 'Admeasurements Scales';
-            Description = 'FN PDM';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5138675; "BET FN Calculations"; Boolean)
         {
-
             CalcFormula = Exist("BET FN Calculation Header" WHERE("Item No." = FIELD("No.")));
             Caption = 'Calculations';
-            Description = 'FN PDM';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -926,17 +786,15 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Used Sizes';
-            Description = 'FN';
         }
         field(5138677; "BET FN No Of Washing Labels"; Integer)
         {
-
             CalcFormula = Count("BET FN Washing Labels Assigned" WHERE("Item No." = FIELD("No.")));
             Caption = 'Nos. of Washing Labels';
-            Description = 'FN PDM';
             Editable = false;
             FieldClass = FlowField;
         }
+        #endregion FN PDM
         field(5138678; "BET FN Preview Picture"; BLOB)
         {
             DataClassification = CustomerContent;
@@ -945,10 +803,8 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5138679; "BET FN No Check Unit Cost Nec"; Boolean)
         {
-
             Caption = 'No Check Unit Cost necessary';
             DataClassification = CustomerContent;
-            Description = 'FN beterna SFI 08.06.18';
 
             trigger OnValidate()
             begin
@@ -957,36 +813,33 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5138680; "BET FN In Seas Item Trkg Activ"; Boolean)
         {
-
             Caption = 'In-Season Item Tracking Active';
             DataClassification = CustomerContent;
-            Description = 'FN beterna FD 05.09.18';
             InitValue = true;
         }
         field(5138681; "BET FN In Seas Show Item Trkg"; Boolean)
         {
-
             Caption = 'In-Season Show Item Tracking';
             DataClassification = CustomerContent;
-            Description = 'FN beterna FD 05.09.18';
             InitValue = true;
         }
+        #region [be-commerce]
         field(5407541; "BET FN WS Item"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Webshop Item';
-            Description = 'FN BE.Commerce';
 
             trigger OnValidate()
             begin
                 OnAfterValidateWebshopItem(Rec, xRec, CurrFieldNo);
             end;
         }
+        #endregion [be-commerce]
+        #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consigment Type';
-            Description = 'FN KONSI BEDAV CZ 12.02.16';
             OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
 
@@ -995,14 +848,91 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                 OnAfterValidateRetailConsigmentType(Rec, xRec, CurrFieldNo);
             end;
         }
+        #endregion [consignment]
+        #region FN KBS
         field(5407830; "BET FN Providing Unit Of Meas"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Providing Unit of Measure';
-            Description = 'beterna MTH 11.09.18 KBS';
             TableRelation = IF ("No." = FILTER(<> '')) "Item Unit of Measure".Code WHERE("Item No." = FIELD("No."))
             ELSE
             "Unit of Measure";
+        }
+        #endregion FN KBS
+    }
+
+    keys
+    {
+        // Fashion Keys: Sorting
+        //               Ident Numbers Type
+        //               Item Category Code
+        //               Ingredient,Item Category Code
+        //               NOS,Replenishment by
+        //               Collection
+        //               To Correct
+        //               Webshop Item  => [be-commerce] (BC)
+        // Alte FN-Keys:
+        // key(Key17; Sorting)
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key18; "Ident Numbers Type")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key19; "Item Category Code")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key20; Ingredient, "Item Category Code")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key21; NOS, "Replenishment by")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key22; Collection)
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key23; "To Correct")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        // }
+        // key(Key24; "Webshop Item")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        key(Key1; "BET FN Sorting")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key2; "BET FN Identification Nos Type")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key3; "BET FN Ingredient")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key4; "BET FN NOS", "BET FN Replenishment by")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key5; "BET FN Collection")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key6; "BET FN To Correct")
+        {
+            MaintainSIFTIndex = false;
+            MaintainSQLIndex = false;
+        }
+        key(Key7; "BET FN WS Item")
+        {
+            MaintainSIFTIndex = false;
         }
     }
 

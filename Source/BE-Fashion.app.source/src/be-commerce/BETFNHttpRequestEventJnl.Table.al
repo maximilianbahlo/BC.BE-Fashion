@@ -4,7 +4,7 @@
 /// </summary>
 table 5407572 "BET FN Http Request Event Jnl"
 {
-    // BE.Commerce
+    // [be-commerce]
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series
 
     Caption = 'HTTP Request Event Journal';

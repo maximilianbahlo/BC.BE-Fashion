@@ -15,8 +15,8 @@ page 5407526 "BET FN Customer Search"
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
-    PageType = Worksheet;
-    PromotedActionCategories = 'New,Process,Report,Find,Customer';
+    LinksAllowed = false;
+    PageType = ListPlus;
     SourceTable = "BET FN Customer Search";
     UsageCategory = Tasks;
     SourceTableTemporary = true;
@@ -103,14 +103,13 @@ page 5407526 "BET FN Customer Search"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                    // CountriesRegions_LP: Page "Countries/Regions";
+                        CountriesRegions_LP: Page "Countries/Regions";
                     begin
-                        // # todo wird erst supportet wenn page in be-fashion extension liegt
-                        // CountriesRegions_LP.LookupMode(true);
-                        // if CountriesRegions_LP.RunModal() = Action::LookupOK then begin
-                        //     Text := CountriesRegions_LP.GetSelectionFilter()_FN;
-                        //     exit(true);
-                        // end;
+                        CountriesRegions_LP.LookupMode(true);
+                        if CountriesRegions_LP.RunModal() = Action::LookupOK then begin
+                            Text := CountriesRegions_LP.GetSelectionFilter_FN();
+                            exit(true);
+                        end;
                     end;
                 }
                 field("Season Filter"; CustomerSearch_GT."Season Filter")
@@ -230,7 +229,7 @@ page 5407526 "BET FN Customer Search"
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if a case-sensitive search should be performed';
+                    Tooltip = 'Specifies if a case-sensitive search should be performed.';
                     Caption = 'Match Case';
 
                     trigger OnValidate()
@@ -261,7 +260,7 @@ page 5407526 "BET FN Customer Search"
             part(RelatedSalesOrder_Ctrl; "BET FN Reld Sales Ords FactB")
             {
                 ApplicationArea = All;
-                Caption = 'Assigned Sales Order';
+                Caption = 'Assigned Sales Orders';
                 SubPageLink = "Sell-to Customer No." = FIELD("Customer No.");
             }
             part(RelatedItems_Ctrl; "BET FN Related Items FactBox")
@@ -277,76 +276,132 @@ page 5407526 "BET FN Customer Search"
     {
         area(navigation)
         {
-            group(Customer)
+            action(Card)
             {
-                Caption = 'Customer';
-                action(Card)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Card';
-                    Tooltip = 'Card';
-                    Image = View;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category5;
-                    RunObject = Page "Customer Card";
-                    RunPageLink = "No." = FIELD("Customer No.");
-                }
+                ApplicationArea = All;
+                Caption = 'Customer Card';
+                Tooltip = 'Customer Card';
+                Image = View;
+                Promoted = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
+                RunObject = Page "Customer Card";
+                RunPageLink = "No." = FIELD("Customer No.");
             }
         }
         area(processing)
         {
-            group(Find)
+            action(Search)
             {
-                Caption = 'Find';
-                action(Search)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Search';
-                    Tooltip = 'Search';
-                    Image = Find;
-                    Promoted = true;
-                    PromotedIsBig = true;
-                    PromotedCategory = Category4;
+                ApplicationArea = All;
+                Caption = 'Search';
+                Tooltip = 'Search';
+                Image = Find;
+                Promoted = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
+                PromotedOnly = true;
+                ShortCutKey = 'F7';
 
-                    trigger OnAction()
-                    begin
-                        CopyFiltersFromPage();
-                        CallSearch();
-                    end;
-                }
-                action("Clear Filters")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Clear Filters';
-                    Tooltip = 'Clear Filters';
-                    Image = ClearFilter;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Category4;
-
-                    trigger OnAction()
-                    begin
-                        ReleaseFilters();
-                    end;
-                }
+                trigger OnAction()
+                begin
+                    CopyFiltersFromPage();
+                    CallSearch();
+                end;
             }
-            group(Functions)
+            action("Clear Filters")
             {
-                Caption = 'Functions';
-                action("New Sales Order")
-                {
-                    ApplicationArea = All;
-                    Caption = 'New Sales Order';
-                    Tooltip = 'New Sales Order';
-                    Image = Document;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = New;
-                    RunObject = Page "Sales Order";
-                    RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
-                    RunPageMode = Create;
-                }
+                ApplicationArea = All;
+                Caption = 'Clear Filters';
+                Tooltip = 'Clear Filters';
+                Image = ClearFilter;
+                Promoted = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
+                PromotedOnly = true;
+
+                trigger OnAction()
+                begin
+                    ReleaseFilters();
+                end;
+            }
+            action(NewSalesQuote)
+            {
+                AccessByPermission = TableData "Sales Header" = RIM;
+                ApplicationArea = Basic, Suite;
+                Caption = 'Sales Quote';
+                Image = NewSalesQuote;
+                RunObject = Page "Sales Quote";
+                RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                RunPageMode = Create;
+                ToolTip = 'Offer items or services to a customer.';
+                Promoted = true;
+                PromotedCategory = New;
+            }
+            action(NewSalesInvoice)
+            {
+                AccessByPermission = TableData "Sales Header" = RIM;
+                ApplicationArea = Basic, Suite;
+                Caption = 'Sales Invoice';
+                Image = NewSalesInvoice;
+                RunObject = Page "Sales Invoice";
+                RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                RunPageMode = Create;
+                ToolTip = 'Create a sales invoice for the customer.';
+                Promoted = true;
+                PromotedCategory = New;
+            }
+            action(NewSalesOrder)
+            {
+                AccessByPermission = TableData "Sales Header" = RIM;
+                ApplicationArea = Basic, Suite;
+                Caption = 'Sales Order';
+                Image = Document;
+                RunObject = Page "Sales Order";
+                RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                RunPageMode = Create;
+                ToolTip = 'Create a sales order for the customer.';
+                Promoted = true;
+                PromotedCategory = New;
+            }
+            action(NewSalesCreditMemo)
+            {
+                AccessByPermission = TableData "Sales Header" = RIM;
+                ApplicationArea = Basic, Suite;
+                Caption = 'Sales Credit Memo';
+                Image = CreditMemo;
+                RunObject = Page "Sales Credit Memo";
+                RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                RunPageMode = Create;
+                ToolTip = 'Create a new sales credit memo to revert a posted sales invoice.';
+                Promoted = true;
+                PromotedCategory = New;
+            }
+            action(NewSalesReturnOrder)
+            {
+                AccessByPermission = TableData "Sales Header" = RIM;
+                ApplicationArea = SalesReturnOrder;
+                Caption = 'Sales Return Order';
+                Image = ReturnOrder;
+                RunObject = Page "Sales Return Order";
+                RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                RunPageMode = Create;
+                ToolTip = 'Create a new sales return order for items or services.';
+                Promoted = true;
+                PromotedCategory = New;
+            }
+            action(NewReminder)
+            {
+                AccessByPermission = TableData "Reminder Header" = RIM;
+                ApplicationArea = Suite;
+                Caption = 'Reminder';
+                Image = Reminder;
+                RunObject = Page Reminder;
+                RunPageLink = "Customer No." = FIELD("Customer No.");
+                RunPageMode = Create;
+                ToolTip = 'Create a new reminder for the customer.';
+                Promoted = true;
+                PromotedCategory = New;
             }
         }
     }
@@ -374,15 +429,15 @@ page 5407526 "BET FN Customer Search"
 
     var
         CustomerSearch_GT: Record "BET FN Customer Search";
-        SearchMgt_GC: Codeunit "BET FN Search Mgt";
-        CalcOrder_G: Boolean;
+        BETFNCustomerSearchMgt: Codeunit "BET FN Customer Search Mgt.";
         CalcItem_G: Boolean;
-        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
+        CalcOrder_G: Boolean;
         RespectTallSmall_G: Boolean;
-        MaxNoOfEntries_G: Integer;
         ParaTallSmall_G: Code[10];
+        MaxNoOfEntries_G: Integer;
         NoOfCust_G: Integer;
         CustomerSearchLbl: Label 'Customer Search';
+        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
 
     local procedure CopyFiltersFromPage()
     begin
@@ -409,9 +464,9 @@ page 5407526 "BET FN Customer Search"
 
     local procedure CallSearch()
     begin
-        Clear(SearchMgt_GC);
-        SearchMgt_GC.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
-        SearchMgt_GC.CustomerSearch(Rec);
+        Clear(BETFNCustomerSearchMgt);
+        BETFNCustomerSearchMgt.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
+        BETFNCustomerSearchMgt.CustomerSearch(Rec);
         NoOfCust_G := Count();
 
         Reset();

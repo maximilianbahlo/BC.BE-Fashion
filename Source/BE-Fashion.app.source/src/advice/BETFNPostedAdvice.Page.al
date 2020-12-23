@@ -286,10 +286,10 @@ page 5232560 "BET FN Posted Advice"
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecordRef_LRR: RecordRef;
                     begin
-                        // Fashion FDOC ...
+                        // [fashion-documents] ...
                         RecordRef_LRR.GetTable(Rec);
                         FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                        // ...Fashion FDOC
+                        // ...[fashion-documents]
                     end;
                 }
             }

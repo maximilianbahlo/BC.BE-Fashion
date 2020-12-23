@@ -92,14 +92,14 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
-                        Caption = 'Itemno.';
+                        Caption = 'Item No.';
                         Editable = false;
                     }
                     field(LastScanItemDescription_G; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the item description of the scanned item.';
-                        Caption = 'Itemdescription';
+                        Caption = 'Item Description';
                         Editable = false;
                     }
                     field("LastScanColour_G + '  ' + LastScanColourText_G"; LastScanColour_G + '  ' + LastScanColourText_G)

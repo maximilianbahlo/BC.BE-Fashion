@@ -4,21 +4,8 @@
 /// </summary>
 tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 {
-    // Fashion Keys:
-    // key(Key10; Status, "Shipment Date", "Responsibility Center")
-    // {
-    // }
-    // key(Key11; "Document Date")
-    // {
-    // }
-    // key(Key12; "Shipment Date", Status, "Location Code", "Responsibility Center")
-    // {
-    // }
 
-    // Fashion Keys:  Document Type,Shipment Date
-    //                Attached to Block Order No.
-    // 
-    // Fashion BC, EDI, FK, IC, KBS, PROV, WHS
+    // [be-commerce], EDI, FK, [intercompany], KBS, [commission], WHS
     // 
     // BEDAV SF 17.04.15 PostMarkedDocuments (Für Rechnung und Gutschriften im Stapel)
     // BEDAV SF 22.04.15 new fkt. ErrorIfSalesLinesExist + Anp. Validate "Order Type (variable)"
@@ -562,14 +549,14 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Collective Delivery';
-            Description = 'FN WHS';
         }
+        #region [edi]
         field(5079442; "BET FN PRICAT Catalog"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'PRICAT Catalog';
-            Description = 'FN EDI';
         }
+        #endregion [edi]
         field(5079447; "BET FN Substitute Order"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -619,7 +606,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
             CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
             Caption = 'Payment Terms Description';
-            Description = 'FN USC 30.07.14';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -628,7 +614,6 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
             CalcFormula = Lookup("Shipment Method".Description WHERE(Code = FIELD("Shipment Method Code")));
             Caption = 'Shipment Method Description';
-            Description = 'FN USC 30.07.14';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -644,42 +629,38 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Per Order one Whs.Shipment';
-            Description = 'FN LT 27.04.15';
         }
+        #region [intercompany]
         field(5232600; "BET FN Intercompany Source Co"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'IC Source Company';
-            Description = 'FN IC';
             Editable = false;
             TableRelation = Company;
+            Caption = 'IC Source Company';
         }
         field(5232601; "BET FN Intercompany Src Subt"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'IC Source Subtype';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232602; "BET FN Intercompany Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'IC Source No.';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232603; "BET FN Intercompany Transac No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'IC Transaction No.';
-            Description = 'FN IC';
             Editable = false;
         }
+        #endregion [intercompany]
         field(5232604; "BET FN Transfer Order No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer Order No.';
-            Description = 'FN BEDAV TJ 13.02.17';
             TableRelation = "Transfer Header";
         }
         field(5232650; "BET FN No FN Whse Post Code 80"; Boolean)
@@ -688,39 +669,38 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'DontPostFashWhsePostingInC80';
             Description = 'FN WHS, NUR INTERN temp. füllen, analog Ship, Invoice Felder';
         }
+        #region [shipping-agent-label]
         field(5232720; "BET FN Last Tracking ID"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Last Tracking ID';
-            Description = 'FN SAL';
         }
+        #endregion [shipping-agent-label]
+        #region [be-commerce]
         field(5407541; "BET FN WS Channel Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Webshop Channel Code';
-            Description = 'FN BE.Commerce';
             NotBlank = true;
             TableRelation = "BET FN WS Channel".Code;
         }
+        #endregion [be-commerce]
         field(5407680; "BET FN Prepmt For Whse Shpt"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Prepayment for Whse. Shipm.';
-            Description = 'FN SF 15.03.16';
             Editable = false;
         }
         field(5407699; "BET FN Need Freight Cost Check"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Need Freight Cost Check';
-            Description = 'FN FK SF 26.02.16';
             Editable = false;
         }
         field(5407700; "BET FN Freight Cost Checked"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Freight Cost Checked';
-            Description = 'FN FK SF 26.02.16';
 
             trigger OnValidate()
             var
@@ -740,31 +720,27 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Freight Cost From Shop';
-            Description = 'FN FK SF 01.03.16';
         }
         field(5407702; "BET FN Source Type"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            Description = 'FN CZ 12.04.16';
         }
         field(5407703; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            Description = 'FN CZ 12.04.16';
         }
         field(5407704; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            Description = 'FN CZ 12.04.16';
         }
+        #region [customer-block]
         field(5407705; "BET FN Customer Block Rsn Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Block Reason Code';
-            Description = 'FN FD 26.01.17';
             TableRelation = "BET FN Customer Block Reason";
         }
         field(5407706; "BET FN Customer Block Rsn Desc"; Text[50])
@@ -772,17 +748,38 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
             CalcFormula = Lookup("BET FN Customer Block Reason".Description WHERE(Code = FIELD("BET FN Customer Block Rsn Code")));
             Caption = 'Customer Block Reason Description';
-            Description = 'FN FD 26.01.17';
             Editable = false;
             FieldClass = FlowField;
         }
+        #endregion [customer-block]
+        #region FN KBS
         field(5407832; "BET FN Component Prov Doc No"; Code[20])
         {
 
             Caption = 'Comp. Document No.';
             DataClassification = CustomerContent;
-            Description = 'FN KBS beterna MTH 25.07.18';
             TableRelation = "BET FN Component Providing Hdr"."No.";
+        }
+        #endregion FN KBS
+    }
+
+    keys
+    {
+        // Fashion Keys:  Document Type,Shipment Date
+        //                Attached to Block Order No.
+        // 
+        // Fashion Keys:
+        // key(Key10; Status, "Shipment Date", "Responsibility Center")
+        // {
+        // }
+        // key(Key11; "Document Date")
+        // {
+        // }
+        // key(Key12; "Shipment Date", Status, "Location Code", "Responsibility Center")
+        // {
+        // }
+        key(Key1; "BET FN Attached To Blk Ord No")
+        {
         }
     }
 }

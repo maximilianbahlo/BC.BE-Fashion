@@ -4,7 +4,7 @@
 /// </summary>
 table 5407546 "BET FN WS Category"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Webshop Category';
     DrillDownPageID = "BET FN WS Categories";

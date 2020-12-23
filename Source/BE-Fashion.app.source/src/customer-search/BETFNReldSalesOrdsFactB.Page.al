@@ -98,18 +98,18 @@ page 5407528 "BET FN Reld Sales Ords FactB"
     [Scope('OnPrem')]
     procedure CallTempTableCreationFromCust(var SearchTable_PT: Record "BET FN Customer Search")
     var
-        SearchMgt_LC: Codeunit "BET FN Search Mgt";
+        BETFNCustomerSearchMgt: Codeunit "BET FN Customer Search Mgt.";
     begin
-        SearchMgt_LC.GetCustOrders(SearchTable_PT, Rec);
+        BETFNCustomerSearchMgt.GetCustOrders(SearchTable_PT, Rec);
         CurrPage.Update(false);
     end;
 
     [Scope('OnPrem')]
     procedure CallTempTableCreationFromItem(var SearchTable_PT: Record "BET FN Item Search")
     var
-        SearchMgt_LC: Codeunit "BET FN Search Mgt";
+        BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
     begin
-        SearchMgt_LC.GetOrders(SearchTable_PT, Rec);
+        BETFNItemSearchMgt.GetOrders(SearchTable_PT, Rec);
         CurrPage.Update(false);
     end;
 

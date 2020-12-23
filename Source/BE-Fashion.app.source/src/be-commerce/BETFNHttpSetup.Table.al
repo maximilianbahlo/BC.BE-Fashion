@@ -4,7 +4,7 @@
 /// </summary>
 table 5407570 "BET FN Http Setup"
 {
-    // BE.Commerce
+    // [be-commerce]
     // 
     // beterna USC 03.07.17 Feld 70953 TableFilter korrigiert (#948)
 

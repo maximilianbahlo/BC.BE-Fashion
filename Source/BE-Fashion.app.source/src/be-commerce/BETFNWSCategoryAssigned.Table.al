@@ -4,7 +4,7 @@
 /// </summary>
 table 5407547 "BET FN WS Category Assigned"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 16.02.16 FF Description angepasst--> Field No.
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 

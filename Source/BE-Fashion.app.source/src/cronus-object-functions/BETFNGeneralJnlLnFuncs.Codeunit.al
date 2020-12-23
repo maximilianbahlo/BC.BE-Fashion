@@ -34,7 +34,7 @@ codeunit 5079434 "BET FN General Jnl Ln Funcs"
     begin
         // beterna KWE 05.08.2019
         // Übernommen aus TAB81
-        GenJournalLine_PT."BET FN Intercompany Transac No" := PurchaseHeader_PT."BET FN Intercompany Transac No";  // Fashion IC
+        GenJournalLine_PT."BET FN Intercompany Transac No" := PurchaseHeader_PT."BET FN Intercompany Transac No";  // [intercompany]
     end;
 
     [Scope('OnPrem')]
@@ -42,7 +42,7 @@ codeunit 5079434 "BET FN General Jnl Ln Funcs"
     begin
         // beterna KWE 05.08.2019
         // Übernommen aus TAB81
-        GenJournalLine_PT."BET FN Intercompany Transac No" := SalesHeader_PT."BET FN Intercompany Transac No";  // Fashion IC
+        GenJournalLine_PT."BET FN Intercompany Transac No" := SalesHeader_PT."BET FN Intercompany Transac No";  // [intercompany]
     end;
 }
 

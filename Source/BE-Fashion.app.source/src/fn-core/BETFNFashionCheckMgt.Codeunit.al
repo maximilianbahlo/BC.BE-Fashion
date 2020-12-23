@@ -23,51 +23,60 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     trigger OnRun()
     var
         ItemVariant_LT: Record "Item Variant";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeFashionChecks(Rec, IsHandled);
+        if IsHandled then
+            exit;
+
         if "Item Charge No." <> '' then
             exit;
 
         // Lagerort muss Mandant zugeordnet sein
         CheckCompanyLocation(Rec); // BEDAV FN BSF 09.07.2015
 
-        // Warenhierarchie
-        FashSetup_GT.Get();
-        if FashSetup_GT."Division used" then
-            Rec.TestField("BET FN Division");
-        if FashSetup_GT."Main Waregroups used" then
-            Rec.TestField("BET FN Main Waregroup");
-
-        if FashSetup_GT."Use Item Category" then begin
-            TestField("Item Category Code");
-            ItemCat_GT.Get("Item Category Code");
-        end;
-
-        if FashSetup_GT."Use Item Category" then begin
+        if Rec.Type = Rec.Type::" " then begin
+            // Warenhierarchie
+            FashSetup_GT.Get();
             if FashSetup_GT."Division used" then
-                TestField("BET FN Division", ItemCat_GT."BET FN Division");
+                Rec.TestField("BET FN Division");
             if FashSetup_GT."Main Waregroups used" then
-                TestField("BET FN Main Waregroup", ItemCat_GT."BET FN Main Waregroup");
+                Rec.TestField("BET FN Main Waregroup");
+
+            if FashSetup_GT."Use Item Category" then begin
+                TestField("Item Category Code");
+                ItemCat_GT.Get("Item Category Code");
+            end;
+
+            if FashSetup_GT."Use Item Category" then begin
+                if FashSetup_GT."Division used" then
+                    TestField("BET FN Division", ItemCat_GT."BET FN Division");
+                if FashSetup_GT."Main Waregroups used" then
+                    TestField("BET FN Main Waregroup", ItemCat_GT."BET FN Main Waregroup");
+            end;
+
+            // Marken
+            if FashSetup_GT."Brands used" then
+                Rec.TestField("BET FN Brand");
+
+            // Einkaufsart Normal/Kommissionsware
+            if "Entry Type" = "Entry Type"::Purchase then begin
+                Item_GT.Get("Item No.");
+                Item_GT.TestField("BET FN Purchase Type", "BET FN Purchase Type");
+            end;
+
+            // Buchungsgruppen
+            //BEDAV SF 18.03.16...
+            if not FashSetup_GT."PostWithemptGen.Bus.PosGr.allo" then
+                TestField("Gen. Bus. Posting Group");
+            //...BEDAV SF 18.03.16
+            if not FashSetup_GT.PostWithEmptVATBusPosGrAllowed then
+                if not Adjustment and
+                   not ("Value Entry Type" = "Value Entry Type"::Rounding) then
+                    TestField("BET FN VAT Bus Posting Gr Pr");
+
         end;
-
-        // Marken
-        if FashSetup_GT."Brands used" then
-            Rec.TestField("BET FN Brand");
-
-        // Einkaufsart Normal/Kommissionsware
-        if "Entry Type" = "Entry Type"::Purchase then begin
-            Item_GT.Get("Item No.");
-            Item_GT.TestField("BET FN Purchase Type", "BET FN Purchase Type");
-        end;
-
-        // Buchungsgruppen
-        //BEDAV SF 18.03.16...
-        if not FashSetup_GT."PostWithemptGen.Bus.PosGr.allo" then
-            TestField("Gen. Bus. Posting Group");
-        //...BEDAV SF 18.03.16
-        if not FashSetup_GT.PostWithEmptVATBusPosGrAllowed then
-            if not Adjustment and
-               not ("Value Entry Type" = "Value Entry Type"::Rounding) then
-                TestField("BET FN VAT Bus Posting Gr Pr");
 
         // Exit bei Buchung ohne FN Artikelvariante
         if not FashSetup_GT."Use FN Item Variant" then
@@ -173,8 +182,10 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         // "Ident Numbers Type"::EAN:
         //     begin
 
-        //     end;
-        end
+        //     end;            
+        end;
+
+        OnAfterFashionChecks(Rec, FashSetup_GT);
     end;
 
     var
@@ -1431,6 +1442,16 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         end;
 
         exit(TableCaption_P <> '');
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFashionChecks(ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFashionChecks(ItemJournalLine: Record "Item Journal Line"; BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
     end;
 }
 

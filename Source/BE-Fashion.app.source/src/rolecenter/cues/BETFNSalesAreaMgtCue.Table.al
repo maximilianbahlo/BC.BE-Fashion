@@ -78,7 +78,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Price Mgt" WHERE(Status = CONST(Open)));
+            CalcFormula = Count("BET FN Price Mgt Header" WHERE(Status = CONST(Open)));
             Caption = 'Price Management - Open';
             Editable = false;
             FieldClass = FlowField;
@@ -87,7 +87,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Price Mgt" WHERE(Status = CONST(Released)));
+            CalcFormula = Count("BET FN Price Mgt Header" WHERE(Status = CONST(Released)));
             Caption = 'Price Management - Released';
             Editable = false;
             FieldClass = FlowField;
@@ -96,7 +96,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Posted Price Mgt");
+            CalcFormula = Count("BET FN Posted Price Mgt Header");
             Caption = 'Price Management - Posted';
             Editable = false;
             FieldClass = FlowField;

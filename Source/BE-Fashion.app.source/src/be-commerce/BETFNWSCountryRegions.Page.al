@@ -4,7 +4,7 @@
 /// </summary>
 page 5407597 "BET FN WS Country Regions"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'Webshop Country/Regions';

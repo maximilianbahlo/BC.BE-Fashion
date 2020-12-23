@@ -4,7 +4,7 @@
 /// </summary>
 page 5407563 "BET FN WS Categories"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV CLI 18.12.15 Action Export -> XMLport geändert
 
     ApplicationArea = All;

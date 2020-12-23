@@ -5,7 +5,7 @@
 //#pragma implicitwith disable
 table 5138689 "BET FN Admeasurement Scale"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
+    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
     //                      - Versionierung von Maßtabellen
     //                      - CreateNewVersion

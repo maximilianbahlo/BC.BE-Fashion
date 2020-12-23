@@ -1,12 +1,10 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [copy-item]
 /// </summary>
 tableextension 5079208 "BET FN Copy Item Buffer Ext" extends "Copy Item Buffer"
 {
-
-    // [copy-item]
-
+    #region [copy-item]
     fields
     {
         field(5079200; "BET FN Copy Only Colours"; Boolean)
@@ -30,4 +28,5 @@ tableextension 5079208 "BET FN Copy Item Buffer Ext" extends "Copy Item Buffer"
             DataClassification = CustomerContent;
         }
     }
+    #endregion [copy-item]
 }

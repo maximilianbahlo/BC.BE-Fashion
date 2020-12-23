@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407553 "BET FN WS Contact Import Mgt"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
     // BEDAV SF 31.08.15 Debitor aktualisieren
     // BEDAV SF 15.02.16 Auskommentiert
     // Fashion beterna SFI 06.07.18 Modify auf neuer Variable, wegen Sortierung

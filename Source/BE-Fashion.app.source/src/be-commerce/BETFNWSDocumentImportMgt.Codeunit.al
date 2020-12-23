@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407552 "BET FN WS Document Import Mgt"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
     // 
     // ####Im Projekt zu klärende Felder###TODO
     //   Customer_LT.Address Part 1 --> Easybox?

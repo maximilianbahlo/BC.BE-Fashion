@@ -4,7 +4,7 @@
 /// </summary>
 page 5407592 "BET FN WS Order Histories"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'Webshop Order Histories';

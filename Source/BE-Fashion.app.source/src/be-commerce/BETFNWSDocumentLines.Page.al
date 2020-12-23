@@ -4,7 +4,7 @@
 /// </summary>
 page 5407585 "BET FN WS Document Lines"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

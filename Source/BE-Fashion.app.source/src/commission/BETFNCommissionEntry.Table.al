@@ -4,7 +4,7 @@
 /// </summary>
 table 5079324 "BET FN Commission Entry"
 {
-    // Fashion PROV
+    // [commission]
     // 
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
     // beterna MTH 07.03.18 Neuer Key 5

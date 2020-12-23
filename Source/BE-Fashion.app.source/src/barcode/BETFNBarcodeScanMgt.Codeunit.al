@@ -387,7 +387,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     end;
 
     [Scope('OnPrem')]
-    procedure InsertPriceMgtDetailLineFromScanfield(var PriceManagement_PT: Record "BET FN Price Mgt"; var Barcode_P: Code[30])
+    procedure InsertPriceMgtDetailLineFromScanfield(var PriceManagement_PT: Record "BET FN Price Mgt Header"; var Barcode_P: Code[30])
     var
         EAN_LT: Record "BET FN EAN";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";

@@ -4,7 +4,7 @@
 /// </summary>
 page 5079239 "BET FN Agent List"
 {
-    // Fashion PROV
+    // [commission]
     // BEDAV SF 22.04.15 Stapel Prov für Vertreter
     // BEDAV CLI 23.09.15 Fkt. GetSelectionFilter_FN
     // BEDAV USC 13.07.16 Anzeige Belegzeilen (Ticket 724)

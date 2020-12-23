@@ -10,27 +10,27 @@ codeunit 5079251 "BET FN Posting Price Mgt"
     // BEDAV THK 27.03.14 - keine Nachrichten/Dialoge in Batchverarbeitungen
     // beterna KWE 09.12.2019 - Fashion Publisher added
 
-    TableNo = "BET FN Price Mgt";
+    TableNo = "BET FN Price Mgt Header";
 
     trigger OnRun()
     var
-        PriceManagement_LT: Record "BET FN Price Mgt";
+        PriceManagement_LT: Record "BET FN Price Mgt Header";
     begin
         PriceManagement_LT.Copy(Rec);
         Code(PriceManagement_LT);
     end;
 
     [Scope('OnPrem')]
-    local procedure "Code"(PriceManagement_PT: Record "BET FN Price Mgt")
+    local procedure "Code"(PriceManagement_PT: Record "BET FN Price Mgt Header")
     begin
         PostPriceManagement(PriceManagement_PT);
     end;
 
     [Scope('OnPrem')]
-    local procedure PostPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt")
+    local procedure PostPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
-        PstdPriceManagement_LT: Record "BET FN Posted Price Mgt";
+        PstdPriceManagement_LT: Record "BET FN Posted Price Mgt Header";
         Item_LT: Record Item;
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
         VATPostingSetup_LT: Record "VAT Posting Setup";
@@ -147,7 +147,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
     end;
 
     [Scope('OnPrem')]
-    local procedure InsertPriceMgtEntries(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PostedPriceManagement_PT: Record "BET FN Posted Price Mgt"; var NextEntryNo_P: Integer)
+    local procedure InsertPriceMgtEntries(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PostedPriceManagement_PT: Record "BET FN Posted Price Mgt Header"; var NextEntryNo_P: Integer)
     var
         PriceManagementEntry_LT: Record "BET FN Price Mgt Entry";
     begin
@@ -175,7 +175,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
     end;
 
     [Scope('OnPrem')]
-    local procedure CreatePostedDocument(var PriceManagement_PT: Record "BET FN Price Mgt"; var PostedPriceManagement_PT: Record "BET FN Posted Price Mgt")
+    local procedure CreatePostedDocument(var PriceManagement_PT: Record "BET FN Price Mgt Header"; var PostedPriceManagement_PT: Record "BET FN Posted Price Mgt Header")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         PostedPriceManagementLine_LT: Record "BET FN Posted Price Mgt Ln";
@@ -207,7 +207,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
     end;
 
     [Scope('OnPrem')]
-    local procedure CreatePostedDetailLines(var PostedPriceManagement_PT: Record "BET FN Posted Price Mgt"; var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
+    local procedure CreatePostedDetailLines(var PostedPriceManagement_PT: Record "BET FN Posted Price Mgt Header"; var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
     var
         PstdPriceMgtDetailLine_LT: Record "BET FN Posted Price Mgt Dtl Ln";
     begin
@@ -226,9 +226,9 @@ codeunit 5079251 "BET FN Posting Price Mgt"
     end;
 
     [Scope('OnPrem')]
-    local procedure DeletePriceManagement(PriceManagement_PT: Record "BET FN Price Mgt")
+    local procedure DeletePriceManagement(PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
-        PriceManagement_LT: Record "BET FN Price Mgt";
+        PriceManagement_LT: Record "BET FN Price Mgt Header";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
     begin
@@ -272,22 +272,22 @@ codeunit 5079251 "BET FN Posting Price Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostPriceManagement(var PriceManagement: Record "BET FN Price Mgt"; var IsHandled: Boolean)
+    local procedure OnBeforePostPriceManagement(var PriceManagement: Record "BET FN Price Mgt Header"; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterPostPriceManagement(var PriceManagement: Record "BET FN Price Mgt")
+    local procedure OnAfterPostPriceManagement(var PriceManagement: Record "BET FN Price Mgt Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostedPriceManagementInsert(var PriceManagement: Record "BET FN Price Mgt"; var PostedPriceManagement: Record "BET FN Posted Price Mgt")
+    local procedure OnBeforePostedPriceManagementInsert(var PriceManagement: Record "BET FN Price Mgt Header"; var PostedPriceManagement: Record "BET FN Posted Price Mgt Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforePostedPriceManagementLineInsert(PostedPriceManagementLine: Record "BET FN Posted Price Mgt Ln"; var PostedPriceManagement: Record "BET FN Posted Price Mgt")
+    local procedure OnBeforePostedPriceManagementLineInsert(PostedPriceManagementLine: Record "BET FN Posted Price Mgt Ln"; var PostedPriceManagement: Record "BET FN Posted Price Mgt Header")
     begin
     end;
 

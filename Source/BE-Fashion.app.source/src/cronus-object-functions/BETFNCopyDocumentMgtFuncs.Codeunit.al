@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 {
-    // Fashion BC,IC,PROV
+    // [be-commerce],[intercompany],[commission]
     // 
     // BEDAV SF 20.03.15 CopyTransferDocument_FN, InsertTransferLines_FN
     // BEDAV SF 17.04.15 BC
@@ -49,7 +49,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     procedure FillReturnedSalesOrderNoFromSalesShptLine(var FromSalesLine: Record "Sales Line"; var FromSalesShptLine: Record "Sales Shipment Line")
     begin
         // beterna CLI 18.07.19 aus COD6620 Fkt. CopySalesShptLinesToDoc
-        // Fashion BC SF 17.04.15
+        // [be-commerce] SF 17.04.15
         FromSalesLine."BET FN Returned Sales Order No" := FromSalesShptLine."Order No.";
         FromSalesLine."BET FN Retd Sales Ord Ln No" := FromSalesShptLine."Order Line No.";
     end;
@@ -58,7 +58,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     procedure ValidateAgentNoOnSalesLine(var ToSalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. RecalculateSalesLine
-        // Fashion PROV
+        // [commission]
         ToSalesLine_PT.Validate("BET FN Agent No");
     end;
 
@@ -66,7 +66,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     procedure ValidateAgentNoOnPurchLine(var ToPurchLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. RecalculatePurchLine
-        // Fashion PROV
+        // [commission]
         ToPurchLine_PT.Validate("BET FN Agent No");
     end;
 
@@ -76,7 +76,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesShptLinesToDoc
-        // Fashion PROV
+        // [commission]
         if not RecalculateLines_P then
             CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesShptLine_PT."Document No.", FromSalesShptLine_PT."Line No.", ToSalesLine_PT);
     end;
@@ -87,7 +87,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
-        // Fashion PROV 
+        // [commission] 
         if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then
             if not RecalculateLines_P then begin
                 Clear(CommissionMgt_LC);
@@ -99,7 +99,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     procedure CopySalesCommentLineForSalesLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesInvLine_PT: Record "Sales Invoice Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
-        // Fashion PROV 
+        // [commission] 
         if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) and SalesDocCanReceiveTracking_FN(ToSalesHeader_PT) then
             CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
     end;
@@ -110,7 +110,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesCrMemoLinesToDoc
-        // Fashion PROV
+        // [commission]
         if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then
             if not RecalculateLines_P then begin
                 Clear(CommissionMgt_LC);
@@ -131,7 +131,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopySalesReturnRcptLinesToDoc
-        // Fashion PROV
+        // [commission]
         if CopyItemTrkg_P then
             if not RecalculateLines_P then begin
                 Clear(CommissionMgt_LC);
@@ -153,7 +153,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchRcptLinesToDoc
-        // Fashion PROV
+        // [commission]
         if CopyItemTrkg_P then
             if not RecalculateLines_P then
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchRcptLine_PT."Document No.", FromPurchRcptLine_PT."Line No.", ToPurchLine_PT);
@@ -165,7 +165,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchInvLinesToDoc
-        // Fashion PROV
+        // [commission]
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') and
               PurchaseDocCanReceiveTracking_FN(ToPurchHeader)
             then
@@ -181,7 +181,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchCrMemoLinesToDoc
-        // Fashion PROV
+        // [commission]
         if (FromPurchLineBuf.Type = FromPurchLineBuf.Type::Item) and (FromPurchLineBuf.Quantity <> 0) and (FromPurchLineBuf."Prod. Order No." = '') then
             if not RecalculateLines then
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchCrMemoLine."Document No.", FromPurchCrMemoLine."Line No.", ToPurchLine);
@@ -193,7 +193,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
     begin
         // beterna CLI 23.07.19 aus COD6620 Fkt. CopyPurchReturnShptLinesToDoc
-        // Fashion PROV
+        // [commission]
         if CopyItemTrkg_P then
             if not RecalculateLines then
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromReturnShptLine."Document No.", FromReturnShptLine."Line No.", ToPurchLine);
@@ -218,8 +218,8 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchLine_PT."BET FN Cancel Date" := 0D;
         PurchLine_PT."BET FN Canceled Quantity" := 0;
         PurchLine_PT."BET FN Cancel User" := '';
-        //PurchLine_PT."Agent No." := '';     // Fashion PROV
-        PurchLine_PT."BET FN Commission Code" := '';     // Fashion PROV
+        //PurchLine_PT."Agent No." := '';     // [commission]
+        PurchLine_PT."BET FN Commission Code" := '';     // [commission]
         PurchLine_PT."BET FN Vendor Order No" := '';
         PurchLine_PT."BET FN Campaign No" := '';
         PurchLine_PT."BET FN Assigned Order Line No" := 0;
@@ -246,7 +246,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchLine_PT."BET FN Component Prov Line No" := 0;
         PurchLine_PT."BET FN Component Price LCY" := 0;
 
-        // Fashion IC
+        // [intercompany]
         PurchLine_PT."BET FN Intercompany Dest Co" := '';
         PurchLine_PT."BET FN Intercompany Dest Subt" := 0;
         PurchLine_PT."BET FN Intercompany Dest No" := '';
@@ -266,16 +266,16 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchHeader_PT."BET FN Deleted Manually" := false;
 
 
-        // Fashion IC...
+        // [intercompany]...
         PurchHeader_PT."BET FN Intercompany Dest Co" := '';
         PurchHeader_PT."BET FN Intercompany Dest Subt" := 0;
         PurchHeader_PT."BET FN Intercompany Dest No" := '';
         PurchHeader_PT."BET FN Crtd Frm ICInbx Transac" := false;
         PurchHeader_PT."BET FN Intercompany Transac No" := 0;
-        // ...Fashion IC
+        // ...[intercompany]
 
         PurchHeader_PT."BET FN Component Prov Doc No" := '';    // beterna MTH 25.07.18
-        PurchHeader_PT."BET FN Created From Commission" := false;    // Fashion PROV
+        PurchHeader_PT."BET FN Created From Commission" := false;    // [commission]
     end;
 
     [Scope('OnPrem')]
@@ -292,15 +292,15 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesHeader_PT."BET FN Deleted Manually" := false;
 
 
-        // Fashion IC...
+        // [intercompany]...
         SalesHeader_PT."BET FN Intercompany Source Co" := '';
         SalesHeader_PT."BET FN Intercompany Src Subt" := 0;
         SalesHeader_PT."BET FN Intercompany Source No" := '';
         SalesHeader_PT."BET FN Intercompany Transac No" := 0;
-        // ...Fashion IC
+        // ...[intercompany]
 
         SalesHeader_PT."BET FN Component Prov Doc No" := '';    // beterna MTH 25.07.18
-        SalesHeader_PT."BET FN Created From Commission" := false;    // Fashion PROV
+        SalesHeader_PT."BET FN Created From Commission" := false;    // [commission]
     end;
 
     [Scope('OnPrem')]
@@ -311,11 +311,11 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         //"Order Season" := ''; // beterna BL 16.05.2017
         //"Order Type (variable)" := ''; // beterna BL 16.05.2017
         SalesLine_PT."BET FN Attached To Item Line" := 0;
-        //"Agent No." := '';     // Fashion PROV
+        //"Agent No." := '';     // [commission]
         SalesLine_PT."BET FN Option Order" := false;
         SalesLine_PT."BET FN Option Order End Date" := 0D;
         //"Customer Type" := 0; // beterna BL 16.05.2017
-        //"Commission Code" := '';     // Fashion PROV // beterna BL 16.05.2017
+        //"Commission Code" := '';     // [commission] // beterna BL 16.05.2017
         //"Order Date" := 0D; // beterna BL 16.05.2017
         SalesLine_PT."BET FN Canceled" := false;
         SalesLine_PT."BET FN Cancel Date" := 0D;
@@ -349,12 +349,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesLine_PT."BET FN Component Prov Line No" := 0;
         // ...beterna MTH 25.07.18
 
-        // Fashion IC...
+        // [intercompany]...
         SalesLine_PT."BET FN Intercompany Source Co" := '';
         SalesLine_PT."BET FN Intercompany Src Subt" := 0;
         SalesLine_PT."BET FN Intercompany Source No" := '';
         SalesLine_PT."BET FN Intercompany Src Ln No" := 0;
-        // ...Fashion IC
+        // ...[intercompany]
     end;
 
     [Scope('OnPrem')]

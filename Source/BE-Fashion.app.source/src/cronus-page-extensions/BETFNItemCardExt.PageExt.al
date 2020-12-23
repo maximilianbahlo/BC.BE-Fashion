@@ -134,17 +134,19 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         }
         addlast(content)
         {
-            group(Analysis)
+            group("In-Season Controlling")
             {
-                Caption = 'Analysis';
+                Caption = 'In-Season Controlling';
                 field("In-Season Item Tracking Active"; "BET FN In Seas Item Trkg Activ")
                 {
                     ApplicationArea = All;
+                    Caption = 'Item Tracking Active';
                     Tooltip = 'Specifies if the In-Season Item Tracking is active.';
                 }
                 field("In-Season Show Item Tracking"; "BET FN In Seas Show Item Trkg")
                 {
                     ApplicationArea = All;
+                    Caption = 'Show Item Tracking';
                     Tooltip = 'Specifies if the In-Season Item Tracking is shown.';
                 }
             }

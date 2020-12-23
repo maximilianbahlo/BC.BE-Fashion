@@ -10,7 +10,6 @@ tableextension 5407848 "BET FN Company Information Ext" extends "Company Informa
         {
             DataClassification = CustomerContent;
             Caption = 'Start Sign No Series Doc. No.';
-            Description = 'FN';
         }
     }
 }

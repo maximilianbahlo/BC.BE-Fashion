@@ -28,7 +28,7 @@ table 5407685 "BET FN MDE Cue"
             CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
                                                                    "Location Code" = FIELD("Location Filter"),
                                                                    "Assigned User ID" = FIELD("User Filter"),
-                                                                   "Picking Type" = CONST("Single Order")));
+                                                                   "BET FN Picking Type" = CONST("Single Order")));
             Caption = 'Whse. Single Picks (assigned)';
             Editable = false;
             FieldClass = FlowField;
@@ -38,7 +38,7 @@ table 5407685 "BET FN MDE Cue"
             CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
                                                                    "Location Code" = FIELD("Location Filter"),
                                                                    "Assigned User ID" = CONST(''),
-                                                                   "Picking Type" = CONST("Single Order")));
+                                                                   "BET FN Picking Type" = CONST("Single Order")));
             Caption = 'Whse. Single Picks (unsigned)';
             Editable = false;
             FieldClass = FlowField;
@@ -48,7 +48,7 @@ table 5407685 "BET FN MDE Cue"
             CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
                                                                    "Location Code" = FIELD("Location Filter"),
                                                                    "Assigned User ID" = FIELD("User Filter"),
-                                                                   "Picking Type" = CONST("Multi Order")));
+                                                                   "BET FN Picking Type" = CONST("Multi Order")));
             Caption = 'Whse. Mulit Picks (assigned)';
             Editable = false;
             FieldClass = FlowField;
@@ -58,7 +58,7 @@ table 5407685 "BET FN MDE Cue"
             CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
                                                                    "Location Code" = FIELD("Location Filter"),
                                                                    "Assigned User ID" = CONST(''),
-                                                                   "Picking Type" = CONST("Multi Order")));
+                                                                   "BET FN Picking Type" = CONST("Multi Order")));
             Caption = 'Whse. Mulit Picks (unsigned)';
             Editable = false;
             FieldClass = FlowField;
@@ -68,7 +68,7 @@ table 5407685 "BET FN MDE Cue"
             CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
                                                                    "Location Code" = FIELD("Location Filter"),
                                                                    "Assigned User ID" = FIELD("User Filter"),
-                                                                   "Picking Type" = CONST("One Item Order")));
+                                                                   "BET FN Picking Type" = CONST("One Item Order")));
             Caption = 'Whse.OneItem Picks (assigned)';
             Editable = false;
             FieldClass = FlowField;
@@ -78,7 +78,7 @@ table 5407685 "BET FN MDE Cue"
             CalcFormula = Count("Warehouse Activity Header" WHERE(Type = CONST(Pick),
                                                                    "Location Code" = FIELD("Location Filter"),
                                                                    "Assigned User ID" = CONST(''),
-                                                                   "Picking Type" = CONST("One Item Order")));
+                                                                   "BET FN Picking Type" = CONST("One Item Order")));
             Caption = 'Whse.OneItemPicks (unsigned)';
             Editable = false;
             FieldClass = FlowField;

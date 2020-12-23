@@ -4,7 +4,7 @@
 /// </summary>
 table 5407543 "BET FN WS Channel"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 17.04.15 new field 29..30
     // BEDAV SF 27.04.15 new fields 31..32
     // BEDAV SF 16.02.16 notficiation
@@ -115,13 +115,13 @@ table 5407543 "BET FN WS Channel"
         {
             DataClassification = CustomerContent;
             Caption = 'Use Internal Editor';
-            Description = 'BEDAV BE.Commerce ROP 09.02.15';
+            Description = 'BEDAV [be-commerce] ROP 09.02.15';
         }
         field(22; "Confirm Ext.Type Conversion"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Confirm Ext.Type Conversion';
-            Description = 'BEDAV BE.Commerce ROP 10.02.15';
+            Description = 'BEDAV [be-commerce] ROP 10.02.15';
         }
         field(23; "Release Document"; Boolean)
         {

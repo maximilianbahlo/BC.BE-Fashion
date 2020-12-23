@@ -211,7 +211,7 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         // [pmde]
         // AM WA gibt es die Funktion KommBeleg erstellen
         // Darf nur ausgeführt werden, wenn der WA auf EInzelauftrag steht, wenn nicht, dann führt MDE die Aufträge zusammen!
-        WarehouseShipmentHeader.TestField("Picking Type", WarehouseShipmentHeader."Picking Type"::"Single Order");
+        WarehouseShipmentHeader.TestField("BET FN Picking Type", WarehouseShipmentHeader."BET FN Picking Type"::"Single Order");
 
         IsHandled := true;
         WhseShipmentCreatePick.Initialize('', Enum::"Whse. Activity Sorting Method"::"Bin Ranking", false, false, false);

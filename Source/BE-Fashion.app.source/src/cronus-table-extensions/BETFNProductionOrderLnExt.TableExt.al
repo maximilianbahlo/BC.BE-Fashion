@@ -18,7 +18,6 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         {
             DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
-            Description = 'FN';
             Editable = false;
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
@@ -39,7 +38,6 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run';
-            Description = 'FN';
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
@@ -62,7 +60,6 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            Description = 'FN';
             Editable = false;
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
@@ -78,7 +75,6 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         {
             DataClassification = CustomerContent;
             Caption = 'Colour';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
@@ -94,7 +90,6 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            Description = 'FN';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."));
             ValidateTableRelation = false;
 
@@ -106,18 +101,17 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
                     ProdOrderLineFunctions_LC.GetEANValues_FN("BET FN EAN Code", Rec);
             end;
         }
+        #region FN PDM
         field(5138661; "BET FN Source Type"; Enum "Prod. Order Source Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            Description = 'FN PDM';
             Editable = false;
         }
         field(5138662; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            Description = 'FN PDM';
             Editable = false;
             TableRelation = IF ("BET FN Source Type" = CONST(Item)) Item
             ELSE
@@ -133,7 +127,6 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
         {
             DataClassification = CustomerContent;
             Caption = 'Source Ref. No.';
-            Description = 'FN PDM';
             Editable = false;
         }
         field(5138664; "BET FN Colour Description"; Text[50])
@@ -142,7 +135,6 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("BET FN Colour")));
             Caption = 'Colour Description';
-            Description = 'FN PDM';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -152,7 +144,6 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("BET FN Colour")));
             Caption = 'Colour Description 2';
-            Description = 'FN PDM';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -161,7 +152,6 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             DataClassification = CustomerContent;
             Caption = 'Quantity to Produce';
             DecimalPlaces = 0 : 5;
-            Description = 'FN PDM';
 
             trigger OnValidate()
             var
@@ -174,5 +164,6 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
                     Error(YouCannotProduceLessThanErr, "Finished Quantity", "Unit of Measure Code");
             end;
         }
+        #endregion FN PDM
     }
 }

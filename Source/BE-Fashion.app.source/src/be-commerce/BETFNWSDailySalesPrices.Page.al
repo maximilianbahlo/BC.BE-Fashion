@@ -4,7 +4,7 @@
 /// </summary>
 page 5407580 "BET FN WS Daily Sales Prices"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

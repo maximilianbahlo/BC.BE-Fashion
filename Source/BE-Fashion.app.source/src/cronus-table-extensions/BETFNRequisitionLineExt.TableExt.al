@@ -20,7 +20,6 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
-            Description = 'FN';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
 
@@ -38,7 +37,6 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            Description = 'FN';
             TableRelation = IF (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("No."))
             ELSE
@@ -64,7 +62,6 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            Description = 'FN';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()
@@ -79,7 +76,6 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = IF (Type = CONST(Item),
                                 "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
             ELSE
@@ -98,14 +94,12 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
-            Description = 'FN';
             TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = FIELD("No."));
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            Description = 'FN';
             TableRelation = "Item Identifier".Code WHERE("Item No." = FIELD("No."));
             ValidateTableRelation = false;
 

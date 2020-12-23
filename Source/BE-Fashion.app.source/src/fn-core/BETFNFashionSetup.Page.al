@@ -10,7 +10,7 @@ page 5079200 "BET FN Fashion Setup"
 {
     // BEDAV USC 25.10.12 Control "Non Def. Doc. Dim from System" entfernt
     // BEDAV USC 07.06.13 Felder "Use G/L Analysis View" und "Use Item Analysis View" eingebaut
-    // Fashion PROV Provisionsnummernserie
+    // [commission] Provisionsnummernserie
     // BEDAV BSF 11.03.2014 - OV neues Control "Order Proposal Nos."
     // 
     // FN WHS "Purch. Location Group" entfernt, da auf die Lagerorte verschoben

@@ -16,7 +16,6 @@ tableextension 5232680 "BET FN Shipment Method Ext" extends "Shipment Method"
         {
             DataClassification = CustomerContent;
             Caption = 'Calculate Freight';
-            Description = 'FN FK BEDAV SF 26.02.16';
         }
     }
 }

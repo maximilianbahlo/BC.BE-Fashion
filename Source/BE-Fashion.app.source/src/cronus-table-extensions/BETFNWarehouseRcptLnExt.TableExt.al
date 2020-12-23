@@ -4,10 +4,8 @@
 /// </summary>
 tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt Line"
 {
-    // Fashion Keys:  No.,Item No.,Source No.,Location Code,Variant Code,Source Type,Source Subtype,Due Date
-    //                No.,Source Type,Source Subtype,Source No.,Item No.,Size Run,Colour,Size  => Wareneingangsmatrix
-    // 
-    // Fashion IC,KONSI, WHS
+
+    // [intercompany],[consignment], WHS
     // 
     // BEDAV LT 26.03.15 Artikel Nr. 2
     // BEDAV SF 27.03.15 new fields 5079307..5079308
@@ -27,22 +25,6 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
     //                             - CheckQuantities_FN
     // beterna CLI 09.08.19 Fkt. AllowingOverShip_FN gelöscht
     // beterna KWE 27.08.2019 - Variant Code - OnValidate(), Item No. - OnValidate(), Qty. to Receive - OnValidate() in COD5232640 ausgelagert
-
-    // Alte Fashion Keys:
-    // key(Key2; "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Document")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Qty. Outstanding (Base)", "Qty. Outstanding", "Qty. to Receive", Quantity, Amount, "Amount (LCY)", "Amount Qty. to Receive", "Amount (LCY) Qty. to Receive";
-    // }
-    // key(Key12; "No.", "Item No.", "Source No.", "Location Code", "Variant Code", "Source Type", "Source Subtype", "Due Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Qty. to Receive";
-    // }
-    // key(Key13; "No.", "Source Type", "Source Subtype", "Source No.", "Item No.", "Size Run", Colour, Size)
-    // {
-    //     SumIndexFields = "Qty. to Receive";
-    // }
 
     fields
     {
@@ -93,14 +75,12 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
-            Description = 'FN beterna MTH 15.02.17';
             TableRelation = "BET FN Statistic Colour";
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'FN  BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -271,7 +251,6 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
-            Description = 'FN BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
         }
         field(5079295; "BET FN Direct Unit Cost"; Decimal)
@@ -435,7 +414,6 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
-            Description = 'FN USC 05.11.15';
             Editable = true;
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("BET FN Vendor No"));
             //This property is currently not supported
@@ -446,37 +424,37 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
-            Description = 'FN USC 05.11.15';
         }
+        #region [intercompany]
         field(5232600; "BET FN Shipment No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Shipment No.';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232601; "BET FN Shipment Line No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Shipment Line No.';
-            Description = 'FN IC';
             Editable = false;
         }
+        #endregion [intercompany]
+        #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consigment Type';
-            Description = 'FN KONSI BEDAV CZ 12.02.16';
             OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
         }
+        #endregion [consignment]
+        #region [edi]
         field(5407701; "BET FN IN DESADV Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN DESADV Qty.';
             DecimalPlaces = 0 : 5;
-            Description = 'FN BEDAV CZ 12.02.16';
         }
         field(5407702; "BET FN Diff Qty IN DESADV"; Decimal)
         {
@@ -484,8 +462,9 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             BlankZero = true;
             Caption = 'Difference Qty. IN DESADV';
             DecimalPlaces = 0 : 5;
-            Description = 'FN BEDAV CZ 12.02.16';
         }
+        #endregion [edi]
+        #region [advice]
         field(5232603; "BET FN Source Document Fashion"; Option)
         {
             DataClassification = CustomerContent;
@@ -494,5 +473,28 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             OptionCaption = ',Advice';
             OptionMembers = ,Advice;
         }
+        #endregion [advice]
+    }
+
+    keys
+    {
+        // Fashion Keys:  No.,Item No.,Source No.,Location Code,Variant Code,Source Type,Source Subtype,Due Date
+        //                No.,Source Type,Source Subtype,Source No.,Item No.,Size Run,Colour,Size  => Wareneingangsmatrix
+        // 
+        // Alte Fashion Keys:
+        // key(Key2; "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Source Document")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Qty. Outstanding (Base)", "Qty. Outstanding", "Qty. to Receive", Quantity, Amount, "Amount (LCY)", "Amount Qty. to Receive", "Amount (LCY) Qty. to Receive";
+        // }
+        // key(Key12; "No.", "Item No.", "Source No.", "Location Code", "Variant Code", "Source Type", "Source Subtype", "Due Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Qty. to Receive";
+        // }
+        // key(Key13; "No.", "Source Type", "Source Subtype", "Source No.", "Item No.", "Size Run", Colour, Size)
+        // {
+        //     SumIndexFields = "Qty. to Receive";
+        // }
     }
 }

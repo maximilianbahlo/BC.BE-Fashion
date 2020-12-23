@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407546 "BET FN Free Text Attr Expt"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
 
     Caption = 'Free Text Attribute Export';
     Direction = Export;

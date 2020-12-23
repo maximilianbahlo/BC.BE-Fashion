@@ -14,7 +14,6 @@ tableextension 5407864 "BET FN Item Substitution Ext" extends "Item Substitution
             CalcFormula = Lookup("Item Variant"."BET FN Size Run" WHERE("Item No." = FIELD("No."),
                                                                   Code = FIELD("Variant Code")));
             Caption = 'Size Run Code';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -24,7 +23,6 @@ tableextension 5407864 "BET FN Item Substitution Ext" extends "Item Substitution
             CalcFormula = Lookup("Item Variant"."BET FN Size" WHERE("Item No." = FIELD("No."),
                                                             Code = FIELD("Variant Code")));
             Caption = 'Size';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -34,7 +32,6 @@ tableextension 5407864 "BET FN Item Substitution Ext" extends "Item Substitution
             CalcFormula = Lookup("Item Variant"."BET FN Colour" WHERE("Item No." = FIELD("No."),
                                                               Code = FIELD("Variant Code")));
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -44,7 +41,6 @@ tableextension 5407864 "BET FN Item Substitution Ext" extends "Item Substitution
             CalcFormula = Lookup("Item Variant"."BET FN Size Run" WHERE("Item No." = FIELD("Substitute No."),
                                                                   Code = FIELD("Substitute Variant Code")));
             Caption = 'Size Run Code';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -54,7 +50,6 @@ tableextension 5407864 "BET FN Item Substitution Ext" extends "Item Substitution
             CalcFormula = Lookup("Item Variant"."BET FN Size" WHERE("Item No." = FIELD("Substitute No."),
                                                             Code = FIELD("Substitute Variant Code")));
             Caption = 'Size';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -64,7 +59,6 @@ tableextension 5407864 "BET FN Item Substitution Ext" extends "Item Substitution
             CalcFormula = Lookup("Item Variant"."BET FN Colour" WHERE("Item No." = FIELD("Substitute No."),
                                                               Code = FIELD("Substitute Variant Code")));
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
             FieldClass = FlowField;
         }

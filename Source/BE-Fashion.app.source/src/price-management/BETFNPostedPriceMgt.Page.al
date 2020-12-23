@@ -16,7 +16,7 @@ page 5232622 "BET FN Posted Price Mgt"
     Editable = false;
     InsertAllowed = false;
     PageType = Document;
-    SourceTable = "BET FN Posted Price Mgt";
+    SourceTable = "BET FN Posted Price Mgt Header";
     SourceTableView = SORTING("No.");
 
     layout

@@ -6,12 +6,13 @@ tableextension 5407855 "BET FN GL Entry Ext" extends "G/L Entry"
 {
     fields
     {
+        #region [intercompany]
         field(5232600; "BET FN Intercompany Transac No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'IC Transaction No.';
-            Description = 'FN IC';
             Editable = false;
         }
+        #endregion [intercompany]
     }
 }

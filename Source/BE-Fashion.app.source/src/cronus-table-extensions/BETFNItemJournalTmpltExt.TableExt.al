@@ -15,7 +15,6 @@ tableextension 5407862 "BET FN Item Journal Tmplt Ext" extends "Item Journal Tem
         {
             DataClassification = CustomerContent;
             Caption = 'Phys. Inventory';
-            Description = 'FN INV';
         }
     }
 }

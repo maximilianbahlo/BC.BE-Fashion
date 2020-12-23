@@ -4,7 +4,7 @@
 /// </summary>
 page 5407601 "BET FN Http Request Commands"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

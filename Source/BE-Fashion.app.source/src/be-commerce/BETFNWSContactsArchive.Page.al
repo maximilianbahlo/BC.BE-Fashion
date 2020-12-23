@@ -4,7 +4,7 @@
 /// </summary>
 page 5407610 "BET FN WS Contacts Archive"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

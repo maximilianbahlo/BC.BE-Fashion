@@ -4,7 +4,7 @@
 /// </summary>
 page 5407559 "BET FN WS Channel"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 16.02.16 Notification
     // beterna USC 03.07.17 Page Caption DEU korrigiert (#948)
 

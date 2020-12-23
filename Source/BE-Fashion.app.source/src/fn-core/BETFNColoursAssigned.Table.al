@@ -4,8 +4,8 @@
 /// </summary>
 table 5079216 "BET FN Colours Assigned"
 {
-    // Fashion BC,NOS
-    // // TODO BE.Commerce
+    // [be-commerce],NOS
+    // // TODO [be-commerce]
     // 
     // BEDAV USC 13.05.14 Colour Text => Colour Description
     // BEDAV CLI 12.08.15 Prüfung Fashion Setup "Kreditor Farben als zugeordnete Farben benutzen" deaktiviert -> Prüfung erfolgt auf Kreditoren Kennzeichen "Einheitliche Kreditorenfarbtabelle"
@@ -16,7 +16,7 @@ table 5079216 "BET FN Colours Assigned"
     //                    Feld 20 Statistic Colour Code angelegt
     // beterna DAN 18.05.17 #896 Erweiterung für FN-Dokumentenverwaltung
     // beterna DAN 17.11.17 Kreditorfarben
-    // beterna OST 12.01.18 BE.Commerce-Umstellung auf Events
+    // beterna OST 12.01.18 [be-commerce]-Umstellung auf Events
     // beterna MTH 15.02.17 Anp. Statistikfarbe
     // beterna SFI 14.08.18 auskommentiert (analog Colours)
     // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit entfernt und durch ColorFunctions_GC ersetzt
@@ -274,7 +274,7 @@ table 5079216 "BET FN Colours Assigned"
         {
             DataClassification = CustomerContent;
             Caption = 'Webshop Colour';
-            Description = 'BE.Commerce';
+            Description = '[be-commerce]';
             TableRelation = "BET FN WS Colour";
         }
         field(5407542; "Webshop Colour Description"; Text[50])
@@ -284,7 +284,7 @@ table 5079216 "BET FN Colours Assigned"
                                                                  Code = FIELD("Webshop Colour"),
                                                                  "Line Type" = CONST("Table ID")));
             Caption = 'Webshop Colour Description';
-            Description = 'BE.Commerce';
+            Description = '[be-commerce]';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -318,7 +318,7 @@ table 5079216 "BET FN Colours Assigned"
         SeasonColour_LT.SetRange(SeasonColour_LT."Item No.", "Item No.");
         SeasonColour_LT.SetRange(SeasonColour_LT."Colour Code", "Colour Code");
         SeasonColour_LT.DeleteAll();
-        WebshopTextMgt_LC.DeleteWebshopDescriptions(Database::"BET FN Colours Assigned", "Item No.", "Colour Code", '', '');  // BE.Commerce
+        WebshopTextMgt_LC.DeleteWebshopDescriptions(Database::"BET FN Colours Assigned", "Item No.", "Colour Code", '', '');  // [be-commerce]
 
         // beterna DAN 17.11.17 Kreditorfarben
         VendorColoursAssigned_LT.Reset();
@@ -367,7 +367,7 @@ table 5079216 "BET FN Colours Assigned"
     // begin
     // beterna OST 12.01.18
     // jetzt über Events
-    // WebshopMgt_LC.CallUpdateItemFromColour(Rec,xRec,'');   // BE.Commerce
+    // WebshopMgt_LC.CallUpdateItemFromColour(Rec,xRec,'');   // [be-commerce]
     // end;
 
     trigger OnRename()

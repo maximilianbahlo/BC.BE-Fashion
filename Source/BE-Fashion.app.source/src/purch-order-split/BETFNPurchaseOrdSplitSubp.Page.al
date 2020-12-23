@@ -23,7 +23,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(TotalQuantityOrderSplit; TotalQuantityOrderSplit_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Quantity Order Split.';
+                    Tooltip = 'Specifies the total quantity for the order split.';
                     Caption = 'Total Quantity Order Split';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -31,7 +31,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
             }
             repeater(Control1)
             {
-                FreezeColumn = Value21;
+                FreezeColumn = Value41;
                 ShowCaption = false;
                 field("Document No."; "Document No.")
                 {
@@ -119,10 +119,10 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                     Editable = false;
                     StyleExpr = GeneralStyle_G;
                 }
-                field(Value21; ValueSet_G[21])
+                field(Value41; ValueSet_G[41])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 21.';
+                    Tooltip = 'Specifies the total quantity.';
                     BlankZero = true;
                     Caption = 'Total';
                     DecimalPlaces = 0 : 0;
@@ -138,7 +138,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value1; ValueSet_G[1])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 1.';
+                    Tooltip = 'Specifies the size 1.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 1");
                     DecimalPlaces = 0 : 0;
@@ -153,7 +153,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value2; ValueSet_G[2])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 2.';
+                    Tooltip = 'Specifies the size 2.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 2");
                     DecimalPlaces = 0 : 0;
@@ -168,7 +168,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value3; ValueSet_G[3])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 3.';
+                    Tooltip = 'Specifies the size 3.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 3");
                     DecimalPlaces = 0 : 0;
@@ -183,7 +183,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value4; ValueSet_G[4])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 4.';
+                    Tooltip = 'Specifies the size 4.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 4");
                     DecimalPlaces = 0 : 0;
@@ -198,7 +198,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value5; ValueSet_G[5])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 5.';
+                    Tooltip = 'Specifies the size 5.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 5");
                     DecimalPlaces = 0 : 0;
@@ -213,7 +213,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value6; ValueSet_G[6])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 6.';
+                    Tooltip = 'Specifies the size 6.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 6");
                     DecimalPlaces = 0 : 0;
@@ -228,7 +228,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value7; ValueSet_G[7])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 7.';
+                    Tooltip = 'Specifies the size 7.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 7");
                     DecimalPlaces = 0 : 0;
@@ -243,7 +243,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value8; ValueSet_G[8])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 8.';
+                    Tooltip = 'Specifies the size 8.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 8");
                     DecimalPlaces = 0 : 0;
@@ -258,7 +258,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value9; ValueSet_G[9])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 9.';
+                    Tooltip = 'Specifies the size 9.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 9");
                     DecimalPlaces = 0 : 0;
@@ -273,7 +273,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value10; ValueSet_G[10])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 10.';
+                    Tooltip = 'Specifies the size 10.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 10");
                     DecimalPlaces = 0 : 0;
@@ -288,7 +288,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value11; ValueSet_G[11])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 11.';
+                    Tooltip = 'Specifies the size 11.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 11");
                     DecimalPlaces = 0 : 0;
@@ -303,7 +303,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value12; ValueSet_G[12])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 12.';
+                    Tooltip = 'Specifies the size 12.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 12");
                     DecimalPlaces = 0 : 0;
@@ -318,7 +318,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value13; ValueSet_G[13])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 13.';
+                    Tooltip = 'Specifies the size 13.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 13");
                     DecimalPlaces = 0 : 0;
@@ -333,7 +333,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value14; ValueSet_G[14])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 14.';
+                    Tooltip = 'Specifies the size 14.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 14");
                     DecimalPlaces = 0 : 0;
@@ -348,7 +348,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value15; ValueSet_G[15])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 15.';
+                    Tooltip = 'Specifies the size 15.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 15");
                     DecimalPlaces = 0 : 0;
@@ -363,7 +363,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value16; ValueSet_G[16])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 16.';
+                    Tooltip = 'Specifies the size 16.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 16");
                     DecimalPlaces = 0 : 0;
@@ -378,7 +378,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value17; ValueSet_G[17])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 17.';
+                    Tooltip = 'Specifies the size 17.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 17");
                     DecimalPlaces = 0 : 0;
@@ -393,7 +393,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value18; ValueSet_G[18])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 18.';
+                    Tooltip = 'Specifies the size 18.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 18");
                     DecimalPlaces = 0 : 0;
@@ -408,7 +408,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value19; ValueSet_G[19])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 19.';
+                    Tooltip = 'Specifies the size 19.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 19");
                     DecimalPlaces = 0 : 0;
@@ -423,7 +423,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 field(Value20; ValueSet_G[20])
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 20.';
+                    Tooltip = 'Specifies the size 20.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue("Item No.", "Variant 20");
                     DecimalPlaces = 0 : 0;
@@ -433,6 +433,306 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                     trigger OnValidate()
                     begin
                         PostValue(Rec, "Variant 20", ValueSet_G[20]);
+                    end;
+                }
+                field(Value21; ValueSet_G[21])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 21.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 21");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable21_G;
+                    StyleExpr = Style21_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 21", ValueSet_G[21]);
+                    end;
+                }
+                field(Value22; ValueSet_G[22])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 22.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 22");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable22_G;
+                    StyleExpr = Style22_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 22", ValueSet_G[22]);
+                    end;
+                }
+                field(Value23; ValueSet_G[23])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 23.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 23");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable23_G;
+                    StyleExpr = Style23_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 23", ValueSet_G[23]);
+                    end;
+                }
+                field(Value24; ValueSet_G[24])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 24.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 24");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable24_G;
+                    StyleExpr = Style24_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 24", ValueSet_G[24]);
+                    end;
+                }
+                field(Value25; ValueSet_G[25])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 25.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 25");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable25_G;
+                    StyleExpr = Style25_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 25", ValueSet_G[25]);
+                    end;
+                }
+                field(Value26; ValueSet_G[26])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 26.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 26");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable26_G;
+                    StyleExpr = Style26_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 26", ValueSet_G[26]);
+                    end;
+                }
+                field(Value27; ValueSet_G[27])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 27.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 27");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable27_G;
+                    StyleExpr = Style27_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 27", ValueSet_G[27]);
+                    end;
+                }
+                field(Value28; ValueSet_G[28])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 28.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 28");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable28_G;
+                    StyleExpr = Style28_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 28", ValueSet_G[28]);
+                    end;
+                }
+                field(Value29; ValueSet_G[29])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 29.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 29");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable29_G;
+                    StyleExpr = Style29_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 29", ValueSet_G[29]);
+                    end;
+                }
+                field(Value30; ValueSet_G[30])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 30.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 30");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable30_G;
+                    StyleExpr = Style30_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 30", ValueSet_G[30]);
+                    end;
+                }
+                field(Value31; ValueSet_G[31])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 31.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 31");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable31_G;
+                    StyleExpr = Style31_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 31", ValueSet_G[31]);
+                    end;
+                }
+                field(Value32; ValueSet_G[32])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 32.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 32");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable32_G;
+                    StyleExpr = Style32_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 32", ValueSet_G[32]);
+                    end;
+                }
+                field(Value33; ValueSet_G[33])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 33.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 33");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable33_G;
+                    StyleExpr = Style33_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 33", ValueSet_G[33]);
+                    end;
+                }
+                field(Value34; ValueSet_G[34])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 34.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 34");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable34_G;
+                    StyleExpr = Style34_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 34", ValueSet_G[34]);
+                    end;
+                }
+                field(Value35; ValueSet_G[35])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 35.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 35");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable35_G;
+                    StyleExpr = Style35_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 35", ValueSet_G[35]);
+                    end;
+                }
+                field(Value36; ValueSet_G[36])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 36.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 36");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable36_G;
+                    StyleExpr = Style36_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 36", ValueSet_G[36]);
+                    end;
+                }
+                field(Value37; ValueSet_G[37])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 37.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 37");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable37_G;
+                    StyleExpr = Style37_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 37", ValueSet_G[37]);
+                    end;
+                }
+                field(Value38; ValueSet_G[38])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 38.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 38");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable38_G;
+                    StyleExpr = Style38_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 38", ValueSet_G[38]);
+                    end;
+                }
+                field(Value39; ValueSet_G[39])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 39.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 39");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable39_G;
+                    StyleExpr = Style39_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 39", ValueSet_G[39]);
+                    end;
+                }
+                field(Value40; ValueSet_G[40])
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the size 40.';
+                    BlankZero = true;
+                    CaptionClass = GetCaptionClassValue("Item No.", "Variant 40");
+                    DecimalPlaces = 0 : 0;
+                    Editable = Editable40_G;
+                    StyleExpr = Style40_G;
+
+                    trigger OnValidate()
+                    begin
+                        PostValue(Rec, "Variant 40", ValueSet_G[40]);
                     end;
                 }
             }
@@ -459,7 +759,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
 
     var
         OrderSplitMgt_GC: Codeunit "BET FN Purchase Order Spt Mgt";
-        ValueSet_G: array[21] of Decimal;
+        ValueSet_G: array[41] of Decimal;
         HideValue_G: Boolean;
         GeneralStyle_G: Text;
         TotalQuantityOrderSplit_G: Decimal;
@@ -483,6 +783,26 @@ page 5407537 "BET FN Purchase Ord Split Subp"
         Style18_G: Text;
         Style19_G: Text;
         Style20_G: Text;
+        Style21_G: Text;
+        Style22_G: Text;
+        Style23_G: Text;
+        Style24_G: Text;
+        Style25_G: Text;
+        Style26_G: Text;
+        Style27_G: Text;
+        Style28_G: Text;
+        Style29_G: Text;
+        Style30_G: Text;
+        Style31_G: Text;
+        Style32_G: Text;
+        Style33_G: Text;
+        Style34_G: Text;
+        Style35_G: Text;
+        Style36_G: Text;
+        Style37_G: Text;
+        Style38_G: Text;
+        Style39_G: Text;
+        Style40_G: Text;
         Editable1_G: Boolean;
         Editable2_G: Boolean;
         Editable3_G: Boolean;
@@ -503,6 +823,26 @@ page 5407537 "BET FN Purchase Ord Split Subp"
         Editable18_G: Boolean;
         Editable19_G: Boolean;
         Editable20_G: Boolean;
+        Editable21_G: Boolean;
+        Editable22_G: Boolean;
+        Editable23_G: Boolean;
+        Editable24_G: Boolean;
+        Editable25_G: Boolean;
+        Editable26_G: Boolean;
+        Editable27_G: Boolean;
+        Editable28_G: Boolean;
+        Editable29_G: Boolean;
+        Editable30_G: Boolean;
+        Editable31_G: Boolean;
+        Editable32_G: Boolean;
+        Editable33_G: Boolean;
+        Editable34_G: Boolean;
+        Editable35_G: Boolean;
+        Editable36_G: Boolean;
+        Editable37_G: Boolean;
+        Editable38_G: Boolean;
+        Editable39_G: Boolean;
+        Editable40_G: Boolean;
 
     [Scope('OnPrem')]
     procedure PostValue(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]; NewValue_P: Decimal)
@@ -641,6 +981,107 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                         OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 20") and
                         OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 20") and
                         (not Finished);
+
+        Editable21_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 21") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 21") and
+                        (not Finished);
+
+        Editable22_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 22") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 22") and
+                        (not Finished);
+
+        Editable23_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 23") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 23") and
+                        (not Finished);
+
+        Editable24_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 24") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 24") and
+                        (not Finished);
+
+        Editable25_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 25") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 25") and
+                        (not Finished);
+
+        Editable26_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 26") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 26") and
+                        (not Finished);
+
+        Editable27_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 27") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 27") and
+                        (not Finished);
+
+        Editable28_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 28") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 28") and
+                        (not Finished);
+
+        Editable29_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 29") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 29") and
+                        (not Finished);
+
+        Editable30_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 30") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 30") and
+                        (not Finished);
+
+        Editable31_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 31") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 31") and
+                        (not Finished);
+
+        Editable32_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 32") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 32") and
+                        (not Finished);
+
+        Editable33_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 33") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 33") and
+                        (not Finished);
+
+        Editable34_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 34") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 34") and
+                        (not Finished);
+
+        Editable35_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 35") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 35") and
+                        (not Finished);
+
+        Editable36_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 36") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 36") and
+                        (not Finished);
+
+        Editable37_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 37") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 37") and
+                        (not Finished);
+
+        Editable38_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 38") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 38") and
+                        (not Finished);
+
+        Editable39_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 39") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 39") and
+                        (not Finished);
+
+        Editable40_G := ("Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::"Outst. Quantity in Source Purchase Order"]) and
+                        OrderSplitMgt_GC.CheckVariantExists("Item No.", "Variant 40") and
+                        OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.", "Item No.", "Variant 40") and
+                        (not Finished);
+
     end;
 
     [Scope('OnPrem')]
@@ -675,6 +1116,26 @@ page 5407537 "BET FN Purchase Ord Split Subp"
         Style18_G := 'Standard';
         Style19_G := 'Standard';
         Style20_G := 'Standard';
+        Style21_G := 'Standard';
+        Style22_G := 'Standard';
+        Style23_G := 'Standard';
+        Style24_G := 'Standard';
+        Style25_G := 'Standard';
+        Style26_G := 'Standard';
+        Style27_G := 'Standard';
+        Style28_G := 'Standard';
+        Style29_G := 'Standard';
+        Style30_G := 'Standard';
+        Style31_G := 'Standard';
+        Style32_G := 'Standard';
+        Style33_G := 'Standard';
+        Style34_G := 'Standard';
+        Style35_G := 'Standard';
+        Style36_G := 'Standard';
+        Style37_G := 'Standard';
+        Style38_G := 'Standard';
+        Style39_G := 'Standard';
+        Style40_G := 'Standard';
 
         if "Line Type" in ["Line Type"::"Quantity for Split Order", "Line Type"::Separator] then begin
             Style1_G := 'Unfavorable';
@@ -697,6 +1158,26 @@ page 5407537 "BET FN Purchase Ord Split Subp"
             Style18_G := 'Unfavorable';
             Style19_G := 'Unfavorable';
             Style20_G := 'Unfavorable';
+            Style21_G := 'Unfavorable';
+            Style22_G := 'Unfavorable';
+            Style23_G := 'Unfavorable';
+            Style24_G := 'Unfavorable';
+            Style25_G := 'Unfavorable';
+            Style26_G := 'Unfavorable';
+            Style27_G := 'Unfavorable';
+            Style28_G := 'Unfavorable';
+            Style29_G := 'Unfavorable';
+            Style30_G := 'Unfavorable';
+            Style31_G := 'Unfavorable';
+            Style32_G := 'Unfavorable';
+            Style33_G := 'Unfavorable';
+            Style34_G := 'Unfavorable';
+            Style35_G := 'Unfavorable';
+            Style36_G := 'Unfavorable';
+            Style37_G := 'Unfavorable';
+            Style38_G := 'Unfavorable';
+            Style39_G := 'Unfavorable';
+            Style40_G := 'Unfavorable';
         end;
     end;
 

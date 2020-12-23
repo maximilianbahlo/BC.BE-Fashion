@@ -4,17 +4,6 @@
 /// </summary>
 tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activity Header"
 {
-    // Fashion Keys:
-    // key(Key4; "MDE Sorting Sequence")
-    // {
-    // }
-    // key(Key5; "Location Code", "Created Date")
-    // {
-    // }
-    // key(Key6; "Assigned User ID")
-    // {
-    // }
-
     // Fashion WHS
     // Fashion MDE BEDAV FL 09.02.16 Felder 5232654f
     // 
@@ -42,7 +31,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
             DataClassification = CustomerContent;
             Caption = 'Process Type';
-            Description = 'FN WHS';
             OptionCaption = ' ,Stacking,Whse. Replenishment,Transfer,Picking';
             OptionMembers = " ",Stacking,"Whse. Replenishment",Transfer,Pick;
 
@@ -64,21 +52,18 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
             DataClassification = CustomerContent;
             Caption = 'Created Date';
-            Description = 'FN WHS';
             Editable = false;
         }
         field(5232652; "BET FN Created Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Created Time';
-            Description = 'FN WHS';
             Editable = false;
         }
         field(5232653; "BET FN Created By User"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Created by user';
-            Description = 'FN WHS';
             Editable = false;
         }
         field(5232654; "BET FN Transport Medium"; Code[20])
@@ -130,13 +115,11 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Replenishment No.';
-            Description = 'FN WHS';
         }
         field(5232659; "BET FN Whse Rplnsht Frm Zn"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Replenishment from Zone';
-            Description = 'FN WHS';
             TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"));
 
             trigger OnValidate()
@@ -174,7 +157,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
                                                                                   "No." = FIELD("No.")));
             Caption = 'Total Quantity Outstanding';
             DecimalPlaces = 0 : 5;
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -186,7 +168,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
                                                                         "No." = FIELD("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -197,7 +178,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
                                                                                      "No." = FIELD("No.")));
             Caption = 'Total Quantity Outstanding Rep';
             DecimalPlaces = 0 : 5;
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -209,7 +189,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
                                                                            "No." = FIELD("No.")));
             Caption = 'Total Quantity Repl.';
             DecimalPlaces = 0 : 5;
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -222,7 +201,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
                                                                         "Action Type" = CONST(Take)));
             Caption = 'Total Quantity Take';
             DecimalPlaces = 0 : 5;
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -235,7 +213,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
                                                                         "Action Type" = CONST(Place)));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -248,7 +225,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
                                                                                   "Action Type" = CONST(Take)));
             Caption = 'Total Quantity Outstand. Take';
             DecimalPlaces = 0 : 5;
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -261,7 +237,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
                                                                                   "Action Type" = CONST(Place)));
             Caption = 'Total Quantity Outstand. Place';
             DecimalPlaces = 0 : 5;
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -270,7 +245,6 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DataClassification = CustomerContent;
             AccessByPermission = TableData "Warehouse Source Filter" = R;
             Caption = 'Pick to Bin Code';
-            Description = 'FN WHS';
             TableRelation = Bin.Code WHERE("Location Code" = FIELD("Location Code"));
 
             trigger OnValidate()
@@ -287,54 +261,66 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             BlankZero = true;
             CalcFormula = Count("Warehouse Shipment Header" WHERE("BET FN 2MP Whse Activ Doc" = FIELD("No.")));
             Caption = 'No. of 2. Step Whse. Shpt. Doc';
-            Description = 'FN WHS';
             Editable = false;
             FieldClass = FlowField;
         }
         #region [pmde]
-        field(5407530; "Picking Type"; Option)
+        field(5407530; "BET FN Picking Type"; Option)
         {
             Caption = 'Picking Type';
             DataClassification = ToBeClassified;
-            Description = 'beterna SFI 09.04.20 PMDE';
             OptionCaption = 'Single Order,Multi Order,One Order Item';
             OptionMembers = "Single Order","Multi Order","One Item Order";
         }
-        field(5407531; "Whse. Document Type"; Option)
+        field(5407531; "BET FN Whse Document Type"; Option)
         {
             Caption = 'Whse. Document Type';
             DataClassification = ToBeClassified;
-            Description = 'beterna SFI 15.04.20 PMDE';
             Editable = false;
             OptionCaption = ' ,Receipt,Shipment,Internal Put-away,Internal Pick,Production,Movement Worksheet,,Assembly';
             OptionMembers = " ",Receipt,Shipment,"Internal Put-away","Internal Pick",Production,"Movement Worksheet",,Assembly;
         }
-        field(5407532; "Whse. Document No."; Code[20])
+        field(5407532; "BET FN Whse Document No"; Code[20])
         {
             Caption = 'Whse. Document No.';
             DataClassification = ToBeClassified;
-            Description = 'beterna SFI 15.04.20 PMDE';
             Editable = false;
-            TableRelation = IF ("Whse. Document Type" = CONST(Receipt)) "Posted Whse. Receipt Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            TableRelation = IF ("BET FN Whse Document Type" = CONST(Receipt)) "Posted Whse. Receipt Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
-            IF ("Whse. Document Type" = CONST(Shipment)) "Warehouse Shipment Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            IF ("BET FN Whse Document Type" = CONST(Shipment)) "Warehouse Shipment Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
-            IF ("Whse. Document Type" = CONST("Internal Put-away")) "Whse. Internal Put-away Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            IF ("BET FN Whse Document Type" = CONST("Internal Put-away")) "Whse. Internal Put-away Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
-            IF ("Whse. Document Type" = CONST("Internal Pick")) "Whse. Internal Pick Header"."No." WHERE("No." = FIELD("Whse. Document No."))
+            IF ("BET FN Whse Document Type" = CONST("Internal Pick")) "Whse. Internal Pick Header"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
-            IF ("Whse. Document Type" = CONST(Production)) "Production Order"."No." WHERE("No." = FIELD("Whse. Document No."))
+            IF ("BET FN Whse Document Type" = CONST(Production)) "Production Order"."No." WHERE("No." = FIELD("BET FN Whse Document No"))
             ELSE
-            IF ("Whse. Document Type" = CONST(Assembly)) "Assembly Header"."No." WHERE("Document Type" = CONST(Order),
-                                                                                                           "No." = FIELD("Whse. Document No."));
+            IF ("BET FN Whse Document Type" = CONST(Assembly)) "Assembly Header"."No." WHERE("Document Type" = CONST(Order),
+                                                                                                           "No." = FIELD("BET FN Whse Document No"));
         }
-        field(5407533; "Picking Carriage No."; Code[10])
+        field(5407533; "BET FN Picking Carriage No"; Code[10])
         {
             Caption = 'Picking Carriage No.';
             DataClassification = ToBeClassified;
-            Description = 'beterna SFI 21.04.20 PMDE';
             TableRelation = "BET FN Picking Carriage Header"."No.";
         }
         #endregion [pmde]
+    }
+
+    keys
+    {
+        // Fashion Keys:
+        // key(Key4; "MDE Sorting Sequence")
+        // {
+        // }
+        // key(Key5; "Location Code", "Created Date")
+        // {
+        // }
+        // key(Key6; "Assigned User ID")
+        // {
+        // }
+        key(Key1; "BET FN MDE Sorting Sequence")
+        {
+        }
     }
 }

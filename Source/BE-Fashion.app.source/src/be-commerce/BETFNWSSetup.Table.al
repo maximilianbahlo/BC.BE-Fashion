@@ -4,7 +4,7 @@
 /// </summary>
 table 5407541 "BET FN WS Setup"
 {
-    // BE.Commerce
+    // [be-commerce]
     // 
     // beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
 

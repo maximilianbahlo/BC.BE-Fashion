@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407552 "BET FN Order History Export"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
 
     Caption = 'Order History Export';
     Direction = Export;

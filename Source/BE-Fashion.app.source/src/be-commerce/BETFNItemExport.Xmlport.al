@@ -4,12 +4,12 @@
 /// </summary>
 xmlport 5407541 "BET FN Item Export"
 {
-    // BEDAV BE.Commerce CW  22.11.13 Objekt angelegt
+    // BEDAV [be-commerce] CW  22.11.13 Objekt angelegt
     // TODO and Sortierung auf Item SORTING(Field70900) WHERE(Field70900=CONST(Yes))
-    // BEDAV BE.Commerce ROP 15.12.14 CrossSelling auf Farbe, Größe und Variante erweitert
+    // BEDAV [be-commerce] ROP 15.12.14 CrossSelling auf Farbe, Größe und Variante erweitert
     //                               Für Kategorie, dynamic Attribute, AttachmentVariant und FreeTextAttribute das Attribut "MinOccurs" auf Zero
     //                               itemVariant -- Filter erweitert --  "First Released Date"
-    // BEDAV BE.Commerce SF 26.01.15 Washing Labels
+    // BEDAV [be-commerce] SF 26.01.15 Washing Labels
 
     Caption = 'Item Export';
     Direction = Export;

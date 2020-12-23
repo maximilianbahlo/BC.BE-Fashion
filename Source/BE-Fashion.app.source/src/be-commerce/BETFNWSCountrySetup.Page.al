@@ -4,7 +4,7 @@
 /// </summary>
 page 5407596 "BET FN WS Country Setup"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

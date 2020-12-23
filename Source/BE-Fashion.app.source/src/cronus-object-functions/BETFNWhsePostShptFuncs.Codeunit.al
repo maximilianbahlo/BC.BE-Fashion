@@ -156,7 +156,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader_PT."BET FN Last Tracking ID" := WhseShptHeader_PT."BET FN Last Tracking ID";
 
         // [pmde]
-        PostedWhseShipmentHeader_PT."Picking Type" := WhseShptHeader_PT."Picking Type"; //beterna SFI 09.04.20
+        PostedWhseShipmentHeader_PT."BET FN Picking Type" := WhseShptHeader_PT."BET FN Picking Type"; //beterna SFI 09.04.20
     end;
 
     [Scope('OnPrem')]

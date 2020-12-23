@@ -15,7 +15,6 @@ tableextension 5407873 "BET FN Posted Assembly Hdr Ext" extends "Posted Assembly
         {
             DataClassification = CustomerContent;
             Caption = 'Colour';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(5079201; "BET FN Colour Description"; Text[50])
@@ -24,7 +23,6 @@ tableextension 5407873 "BET FN Posted Assembly Hdr Ext" extends "Posted Assembly
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("BET FN Colour")));
             Caption = 'Colour Description';
-            Description = 'FN BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -32,21 +30,18 @@ tableextension 5407873 "BET FN Posted Assembly Hdr Ext" extends "Posted Assembly
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run';
-            Description = 'FN';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(5079203; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            Description = 'FN';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
         }
         field(5079204; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'EAN-Code';
-            Description = 'FN';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
                                             "Colour Code" = FIELD("BET FN Colour"),
                                             "Size Run" = FIELD("BET FN Size Run"),
@@ -57,7 +52,6 @@ tableextension 5407873 "BET FN Posted Assembly Hdr Ext" extends "Posted Assembly
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
-            Description = 'FN';
         }
     }
 

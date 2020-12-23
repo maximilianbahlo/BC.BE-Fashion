@@ -4,7 +4,7 @@
 /// </summary>
 table 5407558 "BET FN WS Daily Sales Price"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
     // BEDAV SF 16.02.16 new field Price Includes VAT
 

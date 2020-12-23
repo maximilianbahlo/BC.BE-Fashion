@@ -5,7 +5,7 @@
 table 5138681 "BET FN Material"
 {
     // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
+    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
     // BEDAV USC 27.05.2014 Feld Picture und Funktion GetAttachment eingebaut
     // BEDAV USC 22.07.15 Description: Text30 => Text50
     // BEDAV USC 14.09.16 Fkt. GetAttachment enfernt, stattdessen ist zentrale Fkt. GetPictureForRecord in CU Fashion Document Mgt. zu verwenden
@@ -90,10 +90,10 @@ table 5138681 "BET FN Material"
         RecRef_LRR: RecordRef;
     begin
         // PDM
-        // Fashion FDOC ...
+        // [fashion-documents] ...
         RecRef_LRR.GetTable(Rec);
         FashionDocumentMgt_LC.RemoveDocumentsforRec(RecRef_LRR, false);
-        // ...Fashion FDOC
+        // ...[fashion-documents]
 
         //BEDAV FD 01.02.17...
         MaterialDescription_LT.Reset();

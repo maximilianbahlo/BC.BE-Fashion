@@ -22,7 +22,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "BET FN Posted Price Mgt";
+            TableRelation = "BET FN Posted Price Mgt Header";
         }
         field(2; "Line No."; Integer)
         {

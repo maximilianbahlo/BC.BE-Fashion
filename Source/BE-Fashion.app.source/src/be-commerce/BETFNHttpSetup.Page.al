@@ -4,7 +4,7 @@
 /// </summary>
 page 5407600 "BET FN Http Setup"
 {
-    // BE.Commerce
+    // [be-commerce]
     // 
     // beterna USC 03.07.17 Paswort-Eingabefeld auf ExtendedDatatype = Masked gestellt (#948)
 

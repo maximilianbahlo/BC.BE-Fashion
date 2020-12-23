@@ -10,7 +10,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     // BEDAV LT 17.04.15 FindWhseShpmtHeader Beachtung Aufträge WA-Datum in Vergangenheit WA´s zusammenfassen
     // BEDAV LT 27.04.15 Kennzeichen ProAuftragEinWA
     // 
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
     // BEDAV LT 29.02.16 PickProposalFromSingleOrder -->wenn ShowWhseShipments_P dann WA´s ohne Rückfrage anzeigen, da sonst Sperren entstehen wenn Confirm nicht bestätigt wird
     // BEDAV SF 15.03.16 Vorauszahlung
     // BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt
@@ -2165,13 +2165,13 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         CreatePickingListForSalesOrderQst: Label 'Would you like to create a picking list for sales order %1?', Comment = '%1';
     begin
-        // Fashion BE.Commerce...
+        // Fashion [be-commerce]...
         if AskConfirm_P then
             if not Confirm(StrSubstNo(CreatePickingListForSalesOrderQst, SalesHeader_PT."No.")) then
                 exit;
 
         PickProposalFromSingleOrder(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P);
-        // ...Fashion BE.Commerce
+        // ...Fashion [be-commerce]
     end;
 
     local procedure ExistsSourceNoInPickingProposal(SourceNo_P: Code[20]; SourceLineNo_P: Integer): Boolean

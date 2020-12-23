@@ -40,7 +40,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the record is a Customer.';
                 }
-                field("Head Establishment"; "BET FN Head Establishment")
+                field("Head Establishment"; "BET FN Head Establishment No")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Head Establishment No.';
@@ -270,7 +270,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
-                    // Fashion FDOC
+                    // [fashion-documents]
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
                 end;

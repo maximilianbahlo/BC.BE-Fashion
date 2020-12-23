@@ -16,8 +16,7 @@ page 5407520 "BET FN Item Search"
     InsertAllowed = false;
     LinksAllowed = false;
     ModifyAllowed = false;
-    PageType = Worksheet;
-    PromotedActionCategories = 'New,Process,Report,Search,Item,Related Infos';
+    PageType = ListPlus;
     SourceTable = "BET FN Item Search";
     UsageCategory = Tasks;
     SourceTableTemporary = true;
@@ -425,7 +424,7 @@ page 5407520 "BET FN Item Search"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the maximum number of search results.';
                     BlankZero = true;
-                    Caption = 'Max. No of Entries';
+                    Caption = 'Max. No. of Search Results';
                 }
                 field("No. Of Items"; NoOfItems_G)
                 {
@@ -462,142 +461,134 @@ page 5407520 "BET FN Item Search"
     {
         area(navigation)
         {
-            group(Item)
+            action(Card)
             {
-                Caption = 'Item';
-                action(Card)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Card';
-                    Tooltip = 'Card';
-                    Image = View;
+                ApplicationArea = All;
+                Caption = 'Item Card';
+                Tooltip = 'Item Card';
+                Image = View;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
 
-                    trigger OnAction()
-                    var
-                        Item_LT: Record Item;
-                        ItemFunctions_LC: Codeunit "BET FN Item Functions";
-                    begin
-                        if Item_LT.Get("Item No.") then
-                            // beterna KWE 22.07.2019 - Aufruf angepasst
-                            ItemFunctions_LC.OpenItemDetailsPage(Item_LT);
-                    end;
-                }
-                action("Items b&y colours and sizes")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Items b&y colours and sizes';
-                    Tooltip = 'Items b&y colours and sizes';
-                    Image = ItemTrackingLines;
-
-                    trigger OnAction()
-                    var
-                        InventoryMatrix_LP: Page "BET FN Inventory Matrix";
-                    begin
-                        Clear(InventoryMatrix_LP);
-                        InventoryMatrix_LP.SetItemNoFilter("Item No.");
-                        InventoryMatrix_LP.SetSkipSales(true);
-                        InventoryMatrix_LP.SetSkipPurchases(true);
-                        InventoryMatrix_LP.SetOnlyItemWithInv(true);
-                        if GetFilter("Colour Filter") <> '' then
-                            InventoryMatrix_LP.SetColourFilter(GetFilter("Colour Filter"));
-                        if GetFilter("Size Run Filter") <> '' then
-                            InventoryMatrix_LP.SetSizeRunFilter(GetFilter("Size Run Filter"));
-                        InventoryMatrix_LP.RunModal();
-                    end;
-                }
-                action(Availabilitymatrix)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Availabilitymatrix';
-                    Tooltip = 'Availabilitymatrix';
-                    Image = CalculateLines;
-
-                    trigger OnAction()
-                    var
-                        AvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
-                    begin
-                        Clear(AvailabilityMatrix_LP);
-                        AvailabilityMatrix_LP.SetItemNoFilter("Item No.");
-                        if GetFilter("Colour Filter") <> '' then
-                            AvailabilityMatrix_LP.SetColourFilter(GetFilter("Colour Filter"));
-                        if GetFilter("Size Run Filter") <> '' then
-                            AvailabilityMatrix_LP.SetSizeRunFilter(GetFilter("Size Run Filter"));
-                        AvailabilityMatrix_LP.Run();
-                    end;
-                }
+                trigger OnAction()
+                var
+                    Item_LT: Record Item;
+                    ItemFunctions_LC: Codeunit "BET FN Item Functions";
+                begin
+                    if Item_LT.Get("Item No.") then
+                        ItemFunctions_LC.OpenItemDetailsPage(Item_LT);
+                end;
             }
-            group("Related Infos")
+            action("Items b&y colours and sizes")
             {
-                Caption = 'Related Infos';
-                action(Customer)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Customer';
-                    Tooltip = 'Customer';
-                    Image = CustomerList;
+                ApplicationArea = All;
+                Caption = 'Items b&y colours and sizes';
+                Tooltip = 'Items b&y colours and sizes';
+                Image = ItemTrackingLines;
 
-                    trigger OnAction()
-                    var
-                        RelatedCustomers_LP: Page "BET FN Related Customers";
-                    begin
-                        RelatedCustomers_LP.CallTempTableCreation(Rec);
-                        RelatedCustomers_LP.RunModal();
-                    end;
-                }
-                action("Sales Orders")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales Orders';
-                    Tooltip = 'Sales Orders';
-                    Image = Documents;
+                trigger OnAction()
+                var
+                    InventoryMatrix_LP: Page "BET FN Inventory Matrix";
+                begin
+                    Clear(InventoryMatrix_LP);
+                    InventoryMatrix_LP.SetItemNoFilter("Item No.");
+                    InventoryMatrix_LP.SetSkipSales(true);
+                    InventoryMatrix_LP.SetSkipPurchases(true);
+                    InventoryMatrix_LP.SetOnlyItemWithInv(true);
+                    if GetFilter("Colour Filter") <> '' then
+                        InventoryMatrix_LP.SetColourFilter(GetFilter("Colour Filter"));
+                    if GetFilter("Size Run Filter") <> '' then
+                        InventoryMatrix_LP.SetSizeRunFilter(GetFilter("Size Run Filter"));
+                    InventoryMatrix_LP.RunModal();
+                end;
+            }
+            action(Availabilitymatrix)
+            {
+                ApplicationArea = All;
+                Caption = 'Item Availability Matrix';
+                Tooltip = 'Item Availability Matrix';
+                Image = CalculateLines;
 
-                    trigger OnAction()
-                    var
-                        RelatedSalesOrders_LP: Page "BET FN Related Sales Orders";
-                    begin
-                        RelatedSalesOrders_LP.CallTempTableCreationFromItem(Rec);
-                        RelatedSalesOrders_LP.RunModal();
-                    end;
-                }
+                trigger OnAction()
+                var
+                    AvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
+                begin
+                    Clear(AvailabilityMatrix_LP);
+                    AvailabilityMatrix_LP.SetItemNoFilter("Item No.");
+                    if GetFilter("Colour Filter") <> '' then
+                        AvailabilityMatrix_LP.SetColourFilter(GetFilter("Colour Filter"));
+                    if GetFilter("Size Run Filter") <> '' then
+                        AvailabilityMatrix_LP.SetSizeRunFilter(GetFilter("Size Run Filter"));
+                    AvailabilityMatrix_LP.Run();
+                end;
+            }
+            action(Customer)
+            {
+                ApplicationArea = All;
+                Caption = 'Customers';
+                Tooltip = 'Customers';
+                Image = CustomerList;
+
+                trigger OnAction()
+                var
+                    RelatedCustomers_LP: Page "BET FN Related Customers";
+                begin
+                    RelatedCustomers_LP.CallTempTableCreation(Rec);
+                    RelatedCustomers_LP.RunModal();
+                end;
+            }
+            action("Sales Orders")
+            {
+                ApplicationArea = All;
+                Caption = 'Sales Orders';
+                Tooltip = 'Sales Orders';
+                Image = Documents;
+
+                trigger OnAction()
+                var
+                    RelatedSalesOrders_LP: Page "BET FN Related Sales Orders";
+                begin
+                    RelatedSalesOrders_LP.CallTempTableCreationFromItem(Rec);
+                    RelatedSalesOrders_LP.RunModal();
+                end;
             }
         }
         area(processing)
         {
-            group(Functions)
+            action(Search)
             {
-                Caption = 'Functions';
-                action(Search)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Search';
-                    Tooltip = 'Search';
-                    Image = Find;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedIsBig = true;
-                    PromotedCategory = Process;
+                ApplicationArea = All;
+                Caption = 'Search';
+                Tooltip = 'Search';
+                Image = Find;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
 
-                    trigger OnAction()
-                    begin
-                        CopyFiltersFromPage();
-                        CallSearch();
-                    end;
-                }
-                action("Clear Filters")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Clear Filters';
-                    Tooltip = 'Clear Filters';
-                    Image = ClearFilter;
-                    Promoted = true;
-                    PromotedIsBig = true;
-                    PromotedCategory = Process;
+                trigger OnAction()
+                begin
+                    CopyFiltersFromPage();
+                    CallSearch();
+                end;
+            }
+            action("Clear Filters")
+            {
+                ApplicationArea = All;
+                Caption = 'Clear Filters';
+                Tooltip = 'Clear Filters';
+                Image = ClearFilter;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedIsBig = true;
+                PromotedCategory = Process;
 
-                    trigger OnAction()
-                    begin
-                        ReleaseFilters();
-                    end;
-                }
+                trigger OnAction()
+                begin
+                    ReleaseFilters();
+                end;
             }
         }
     }
@@ -615,16 +606,16 @@ page 5407520 "BET FN Item Search"
 
     var
         ItemSearch_GT: Record "BET FN Item Search";
-        SearchMgt_GC: Codeunit "BET FN Search Mgt";
-        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
+        BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
+        CalcAvailability_G: Boolean;
+        CalcInventory_G: Boolean;
+        OnlyWithInventory_G: Boolean;
+        RespectTallSmall_G: Boolean;
         ParaTallSmall_G: Code[10];
         MaxNoOfEntries_G: Integer;
         NoOfItems_G: Integer;
-        RespectTallSmall_G: Boolean;
-        CalcInventory_G: Boolean;
-        CalcAvailability_G: Boolean;
-        OnlyWithInventory_G: Boolean;
         ItemSearchLbl: Label 'Item Search';
+        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
 
     local procedure CopyFiltersFromPage()
     begin
@@ -667,10 +658,10 @@ page 5407520 "BET FN Item Search"
 
     local procedure CallSearch()
     begin
-        Clear(SearchMgt_GC);
-        SearchMgt_GC.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
-        SearchMgt_GC.SetOnlyWithInventory(OnlyWithInventory_G);
-        SearchMgt_GC.ItemSearch(Rec);
+        Clear(BETFNItemSearchMgt);
+        BETFNItemSearchMgt.SetSearchOptions(SearchOption_G, ParaTallSmall_G, MaxNoOfEntries_G);
+        BETFNItemSearchMgt.SetOnlyWithInventory(OnlyWithInventory_G);
+        BETFNItemSearchMgt.ItemSearch(Rec);
         NoOfItems_G := Count();
 
         Reset();

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407546 "BET FN WS Item Selection Mgt"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV BC CW 11.05.15 WebshopChannel durchweg auf Code20
 
 

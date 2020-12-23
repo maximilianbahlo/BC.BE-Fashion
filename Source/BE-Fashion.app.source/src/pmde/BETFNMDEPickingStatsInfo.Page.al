@@ -44,7 +44,7 @@ page 5407726 "BET FN MDE Picking Stats Info"
                 Caption = 'Whse. Shipment No.';
                 ToolTip = 'Specifies the current Warehouse Shipment.';
             }
-            field("WarehouseActivityHeader_GT.""Picking Type"""; WarehouseActivityHeader_GT."Picking Type")
+            field("WarehouseActivityHeader_GT.""Picking Type"""; WarehouseActivityHeader_GT."BET FN Picking Type")
             {
                 ApplicationArea = All;
                 Caption = 'Picking Type';

@@ -17,7 +17,6 @@ tableextension 5407867 "BET FN Payment Method Ext" extends "Payment Method"
         {
             DataClassification = CustomerContent;
             Caption = 'COD';
-            Description = 'FN WHS';
 
             trigger OnValidate()
             begin
@@ -25,11 +24,11 @@ tableextension 5407867 "BET FN Payment Method Ext" extends "Payment Method"
                     "BET FN COD Bank Account" := '';
             end;
         }
+        #region [shipping-agent-label]
         field(5079201; "BET FN COD Bank Account"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'COD Bank Account';
-            Description = 'FN SAL, beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Bank Account"."No.";
 
             trigger OnValidate()
@@ -38,5 +37,6 @@ tableextension 5407867 "BET FN Payment Method Ext" extends "Payment Method"
                     "BET FN Is COD" := true;
             end;
         }
+        #endregion [shipping-agent-label]
     }
 }

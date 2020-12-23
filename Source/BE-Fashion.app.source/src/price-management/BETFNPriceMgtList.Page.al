@@ -8,11 +8,11 @@ page 5079251 "BET FN Price Mgt List"
     // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
     ApplicationArea = All;
-    Caption = 'Price Management List';
+    Caption = 'Price Managements';
     CardPageID = "BET FN Price Mgt";
     Editable = false;
     PageType = List;
-    SourceTable = "BET FN Price Mgt";
+    SourceTable = "BET FN Price Mgt Header";
     UsageCategory = Lists;
 
     layout

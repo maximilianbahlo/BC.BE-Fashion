@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407549 "BET FN WS Availability Mgt"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
     // BEDAV BC CW 11.05.15 WebshopChannel durchweg auf Code20
 
 

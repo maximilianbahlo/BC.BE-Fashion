@@ -4,7 +4,7 @@
 /// </summary>
 page 5407598 "BET FN Item Properties Cockpit"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

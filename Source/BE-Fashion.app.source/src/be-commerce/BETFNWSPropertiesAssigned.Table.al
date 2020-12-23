@@ -4,7 +4,7 @@
 /// </summary>
 table 5407557 "BET FN WS Properties Assigned"
 {
-    // BE.Commerce
+    // [be-commerce]
     //   ### Felder 50000..50005 sind ausschließlich für Destination Database::"Gen. Business Posting Group" vorgesehen
     //   ### Felder 50006..50008 sind ausschließlich für Destination Database::"Country" vorgesehen
     // 

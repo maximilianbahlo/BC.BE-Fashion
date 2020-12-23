@@ -25,7 +25,6 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -41,7 +40,6 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("BET FN Colour")));
             Caption = 'Colour Decription';
-            Description = 'FN BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -49,7 +47,6 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run';
-            Description = 'FN';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -63,7 +60,6 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            Description = 'FN';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()
@@ -77,7 +73,6 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
         {
             DataClassification = CustomerContent;
             Caption = 'EAN-Code';
-            Description = 'FN';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
                                             "Colour Code" = FIELD("BET FN Colour"),
                                             "Size Run" = FIELD("BET FN Size Run"),
@@ -109,7 +104,6 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
-            Description = 'FN BEDAV SF 20.03.15';
 
             trigger OnLookup()
             var

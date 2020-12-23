@@ -15,7 +15,6 @@ tableextension 5232674 "BET FN Stockkeeping Unit Ext" extends "Stockkeeping Unit
             CalcFormula = Lookup("Item Variant"."BET FN Size Run" WHERE(Code = FIELD("Variant Code"),
                                                                   "Item No." = FIELD("Item No.")));
             Caption = 'Size Run Code';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -25,7 +24,6 @@ tableextension 5232674 "BET FN Stockkeeping Unit Ext" extends "Stockkeeping Unit
             CalcFormula = Lookup("Item Variant"."BET FN Size" WHERE(Code = FIELD("Variant Code"),
                                                             "Item No." = FIELD("Item No.")));
             Caption = 'Size';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -35,7 +33,6 @@ tableextension 5232674 "BET FN Stockkeeping Unit Ext" extends "Stockkeeping Unit
             CalcFormula = Lookup("Item Variant"."BET FN Colour" WHERE(Code = FIELD("Variant Code"),
                                                               "Item No." = FIELD("Item No.")));
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
             FieldClass = FlowField;
         }

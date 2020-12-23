@@ -103,14 +103,14 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                                 Customer_LT.Get(SalesInvoiceHeader_LT."Bill-to Customer No.");
 
                                 InvoiceListLine_LT."Source Document Type" := InvoiceListLine_LT."Source Document Type"::Invoice;
-                                InvoiceListLine_LT."Head Establishment No." := Customer_LT."BET FN Head Establishment";
+                                InvoiceListLine_LT."Head Establishment No." := Customer_LT."BET FN Head Establishment No";
                             end;
                         CustLedgerEntry_LT."Document Type"::"Credit Memo":
                             begin
                                 Customer_LT.Get(SalesCrMemoHeader_LT."Bill-to Customer No.");
 
                                 InvoiceListLine_LT."Source Document Type" := InvoiceListLine_LT."Source Document Type"::"Credit Memo";
-                                InvoiceListLine_LT."Head Establishment No." := Customer_LT."BET FN Head Establishment";
+                                InvoiceListLine_LT."Head Establishment No." := Customer_LT."BET FN Head Establishment No";
                             end;
                     end;
                     InvoiceListLine_LT."Source Document No." := CustLedgerEntry_LT."Document No.";

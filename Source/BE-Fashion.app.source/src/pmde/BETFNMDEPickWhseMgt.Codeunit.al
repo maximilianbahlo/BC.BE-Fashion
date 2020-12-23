@@ -30,7 +30,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         MDEProcess_PT."Source Document No." := WarehouseActivityHeader_PT."No.";
         MDEProcess_PT."Location Code" := WarehouseActivityHeader_PT."Location Code";
         MDEProcess_PT.Type := MDEProcess_PT.Type::Picking;
-        MDEProcess_PT."Whse. Shipment No." := WarehouseActivityHeader_PT."Whse. Document No.";
+        MDEProcess_PT."Whse. Shipment No." := WarehouseActivityHeader_PT."BET FN Whse Document No";
         FindOpenPackageForWhseShipment(WarehouseDocumentNo_P, PackageHeader_LT);
         MDEProcess_PT."Curr. Package to Pick in" := PackageHeader_LT."No.";
         WriteNextItemToPickOnMDEProcessContainer(MDEProcess_PT);
@@ -398,8 +398,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                         // Paketzeile erstellen (genauer!!)...
                         PackageHeader_LT.Get(MDEProcess_PTT."Curr. Package to Pick in");
                         PackageHeader_LT.TestField("Warehouse Activity No.", WarehouseActivityHeader_PT."No.");
-                        case WarehouseActivityHeader_PT."Picking Type" of
-                            WarehouseActivityHeader_PT."Picking Type"::"One Item Order":
+                        case WarehouseActivityHeader_PT."BET FN Picking Type" of
+                            WarehouseActivityHeader_PT."BET FN Picking Type"::"One Item Order":
                                 begin
                                     //Da in ein Container (=Paket) gescannt wird, muss der Wechsel stattfinden
                                     if PackageHeader_LT."Shipment No." <> WarehouseActivityLine_LT."Whse. Document No." then begin
@@ -601,7 +601,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine_LT.SetRange("Action Type", WarehouseActivityLine_LT."Action Type"::Take);
         WarehouseActivityLine_LT.SetFilter("Bin Code", '<>%1', '');
         if WarehouseActivityLine_LT.FindFirst then begin
-            if WarehouseActivityHeader_LT."Picking Type" = WarehouseActivityHeader_LT."Picking Type"::"Multi Order" then begin
+            if WarehouseActivityHeader_LT."BET FN Picking Type" = WarehouseActivityHeader_LT."BET FN Picking Type"::"Multi Order" then begin
                 WarehouseActivityLine_PTT := WarehouseActivityLine_LT;
                 exit(true);
             end;
@@ -798,10 +798,10 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     var
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
     begin
-        if WarehouseActivityHeader_PT."Picking Carriage No." = '' then
+        if WarehouseActivityHeader_PT."BET FN Picking Carriage No" = '' then
             exit;
 
-        PickingCarriageHeader_LT.Get(WarehouseActivityHeader_PT."Picking Carriage No.");
+        PickingCarriageHeader_LT.Get(WarehouseActivityHeader_PT."BET FN Picking Carriage No");
         PickingCarriageHeader_LT.Status := PickingCarriageHeader_LT.Status::"Picking Complete";
         PickingCarriageHeader_LT.Modify();
     end;
@@ -865,8 +865,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         MDEOneItemWhseActivities_LP: Page "BET FN MDE One Item WhseActivs";
     begin
         WarehouseActivityHeader_LT.Get(WarehouseActivityHeader_LT.Type::Pick, WhseActivityNo_P);
-        case WarehouseActivityHeader_LT."Picking Type" of
-            WarehouseActivityHeader_LT."Picking Type"::"Single Order":
+        case WarehouseActivityHeader_LT."BET FN Picking Type" of
+            WarehouseActivityHeader_LT."BET FN Picking Type"::"Single Order":
                 begin
                     Clear(MDEPickWhseActivity_LP);
                     MDEPickWhseActivity_LP.SetParameters(LocationCode_P, UserID_P, WhseActivityNo_P, true);
@@ -874,14 +874,14 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     MDEPickWhseActivity_LP.RunModal;
                 end;
 
-            WarehouseActivityHeader_LT."Picking Type"::"Multi Order":
+            WarehouseActivityHeader_LT."BET FN Picking Type"::"Multi Order":
                 begin
                     Clear(MDEMultiOrderWhseActivity_LP);
                     MDEMultiOrderWhseActivity_LP.SetParameters(LocationCode_P, UserID_P, WhseActivityNo_P, true);
                     MDEMultiOrderWhseActivity_LP.RunModal;
                 end;
 
-            WarehouseActivityHeader_LT."Picking Type"::"One Item Order":
+            WarehouseActivityHeader_LT."BET FN Picking Type"::"One Item Order":
                 begin
                     Clear(MDEOneItemWhseActivities_LP);
                     MDEOneItemWhseActivities_LP.SetParameters(LocationCode_P, UserID_P, WhseActivityNo_P, true);

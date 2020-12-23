@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407553 "BET FN Location Branch Export"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
 
     Caption = 'Location Branch Export';
     UseDefaultNamespace = true;

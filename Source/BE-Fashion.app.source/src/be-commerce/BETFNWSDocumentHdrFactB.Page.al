@@ -4,7 +4,7 @@
 /// </summary>
 page 5407606 "BET FN WS Document Hdr FactB"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Webshop Document Detail';
     PageType = CardPart;

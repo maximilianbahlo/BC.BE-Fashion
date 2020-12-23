@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407545 "BET FN WS Release Mgt"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 17.04.15 Filter
     // beterna CLI 05.11.2018 #1062 Key CheckPicture
 
@@ -217,9 +217,9 @@ codeunit 5407545 "BET FN WS Release Mgt"
                 WebshopItemSelectionColour_LT.Released := TempColoursAssigned_LTT.NOS;
                 WebshopItemSelectionColour_LT.Modify();
 
-                // BEDAV BE.Commerce 08.01.15  IF (WebshopItemSelectionItem_PT."First Released Date" = 0D) OR (TempColoursAssigned_LTT."NOS Starting Date" < WebshopItemSelectionItem_PT."First Released Date") THEN
+                // BEDAV [be-commerce] 08.01.15  IF (WebshopItemSelectionItem_PT."First Released Date" = 0D) OR (TempColoursAssigned_LTT."NOS Starting Date" < WebshopItemSelectionItem_PT."First Released Date") THEN
                 if (WebshopItemSelectionItem_PT."First Released Date" = 0D) or ((TempColoursAssigned_LTT."NOS Starting Date" < WebshopItemSelectionItem_PT."First Released Date") and (TempColoursAssigned_LTT."NOS Starting Date" <> 0D)) then
-                    // BEDAV BE.Commerce 08.01.
+                    // BEDAV [be-commerce] 08.01.
                     WebshopItemSelectionItem_PT."First Released Date" := TempColoursAssigned_LTT."NOS Starting Date";
                 if TempColoursAssigned_LTT.NOS then
                     WebshopItemSelectionItem_PT.Released := TempColoursAssigned_LTT.NOS;

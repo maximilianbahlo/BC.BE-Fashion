@@ -4,7 +4,7 @@
 /// </summary>
 table 5079327 "BET FN Commission Calcu Hdr"
 {
-    // Fashion PROV
+    // [commission]
     // BEDAV SF 22.04.15 new fields 20..23
     // beterna MTH 07.03.18 div. Optimierungen
     // beterna CLI 11.03.19 Code-Isolierung: Varibale in Trigger "Calculation Period - OnValidate" angepasst (COD41 -> COD5079428)

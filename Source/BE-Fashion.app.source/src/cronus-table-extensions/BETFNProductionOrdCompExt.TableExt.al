@@ -13,11 +13,11 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
 
     fields
     {
+        #region FN PDM
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
-            Description = 'FN PDM';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
 
@@ -36,7 +36,6 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run';
-            Description = 'FN PDM';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -57,7 +56,6 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            Description = 'FN PDM';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()
@@ -71,7 +69,6 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
         {
             DataClassification = CustomerContent;
             Caption = 'Colour';
-            Description = 'FN PDM BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -85,7 +82,6 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            Description = 'FN PDM';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."));
             ValidateTableRelation = false;
 
@@ -103,9 +99,9 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("BET FN Colour")));
             Caption = 'Colour Description';
-            Description = 'FN PDM';
             Editable = false;
             FieldClass = FlowField;
         }
+        #endregion FN PDM
     }
 }

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407561 "BET FN Table Translations Tab"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

@@ -4,7 +4,7 @@
 /// </summary>
 table 5407564 "BET FN WS Shipping Agent ID"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Webshop Shipping Agent ID';
     DataCaptionFields = "Shipping Method ID", "Country/Region Code";

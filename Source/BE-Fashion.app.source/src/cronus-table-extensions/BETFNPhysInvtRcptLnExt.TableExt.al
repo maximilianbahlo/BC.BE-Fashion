@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Record Line"
 {
-    // Fashion BEM,KONSI
+    // Fashion BEM,[consignment]
     // 
     // BEDAV BSF 25.02.2015 - Vendor statt House Colour
     // BEDAV SF 29.03.15 Merge
@@ -29,14 +29,12 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
-            Description = 'FN, beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
-            Description = 'FN';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
 
@@ -61,7 +59,6 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            Description = 'FN';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -89,7 +86,6 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            Description = 'FN';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()
@@ -110,7 +106,6 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -131,7 +126,6 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
-            Description = 'FN BEDAV USC 15.10.15';
             Editable = false;
             TableRelation = "BET FN Statistic Colour";
         }
@@ -139,7 +133,6 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            Description = 'FN';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."));
             ValidateTableRelation = false;
 
@@ -155,45 +148,38 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Created from User';
-            Description = 'FN';
         }
         field(5079222; "BET FN Has Error"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Has Error';
-            Description = 'FN';
             Editable = false;
         }
         field(5079223; "BET FN Error Text"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'Fehlertext';
-            Description = 'FN';
         }
         field(5079224; "BET FN Loc Code Phys Invt File"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
-            Description = 'FN';
             TableRelation = Location;
         }
         field(5079225; "BET FN Quantity Phys Invt File"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Quantity (Phys. Invt. File)';
-            Description = 'FN';
         }
         field(5079226; "BET FN EAN Code Phys Invt File"; Code[30])
         {
             DataClassification = CustomerContent;
             Caption = 'EAN-Code (Phys. Invt. File)';
-            Description = 'FN';
         }
         field(5079227; "BET FN Inventory Zone"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Inventory Zone';
-            Description = 'FN';
         }
         field(5079228; "BET FN Colour Description"; Text[50])
         {
@@ -201,7 +187,6 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD("BET FN Colour")));
             Caption = 'Farbtext';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -209,7 +194,6 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Import Type';
-            Description = 'FN';
             OptionCaption = ' ,Import File,Purch. Receipt,INVRPT';
             OptionMembers = " ","Import File","Purch. Receipt",INVRPT;
         }
@@ -217,69 +201,64 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            Description = 'FN';
         }
         field(5079231; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            Description = 'FN';
         }
         field(5079232; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            Description = 'FN';
         }
         field(5079233; "BET FN Source Line No"; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Line No.';
-            Description = 'FN';
         }
         field(5079234; "BET FN Source Subline No"; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Subline No.';
-            Description = 'FN';
         }
         field(5079235; "BET FN No 2"; Code[20])
         {
 
             CalcFormula = Lookup(Item."No. 2" WHERE("No." = FIELD("Item No.")));
             Caption = 'No. 2';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
+        #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consigment Type';
-            Description = 'FN KONSI BEDAV CZ 12.02.16';
+            Description = 'FN [consignment] BEDAV CZ 12.02.16';
             OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
         }
+        #endregion [consignment]
+        #region FN BEM
         field(5407890; "BET FN Recording Fingerprint"; Code[60])
         {
             DataClassification = CustomerContent;
             Caption = 'Recording Fingerprint';
-            Description = 'FN BEM RB 28.01.2016';
         }
         field(5407891; "BET FN Orig Data PhysInvt File"; Code[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Orig. Data (Phys. Inv. File)';
-            Description = 'BEM RB 28.01.2016';
         }
         field(5407892; "BET FN User Recorded"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Recorded by';
-            Description = 'BEM RB 28.01.2016';
         }
+        #endregion FN BEM
     }
 
 }

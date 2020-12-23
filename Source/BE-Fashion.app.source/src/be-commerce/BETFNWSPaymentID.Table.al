@@ -4,7 +4,7 @@
 /// </summary>
 table 5407565 "BET FN WS Payment ID"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Webshop Payment ID';
     DataCaptionFields = "Payment ID";

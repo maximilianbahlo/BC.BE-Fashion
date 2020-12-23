@@ -6,7 +6,7 @@
 table 5138701 "BET FN Accessory"
 {
     // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
+    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
     // BEDAV USC 22.07.15 Description: Text30 => Text50
     //                    Description 2: Text30 => Text50
     // BEDAV FD 30.05.16 Feldlänge Producer (10 => 20) und "Producer Name" (30 => 50)

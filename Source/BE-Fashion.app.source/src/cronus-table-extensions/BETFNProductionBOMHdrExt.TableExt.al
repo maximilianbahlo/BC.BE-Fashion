@@ -4,17 +4,11 @@
 /// </summary>
 tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM Header"
 {
-    // Fashion Keys:  Is Template
+
     // BEDAV LT 24.03.15 Field Model No. 2
     // BEDAV USC 22.07.15 Model Description: Text30 => Text50
     // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
     // beterna MTH 11.09.18 Einheit muss Basiseinheit des Artikels sein
-
-    // Alte Fashion Keys:
-    // key(Key5; "Is Template")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
 
     fields
     {
@@ -92,7 +86,6 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
         {
 
             Caption = 'Model Colour Filter';
-            Description = 'FN BEDAV USC 20.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("BET FN Model No"));
         }
@@ -139,6 +132,21 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
                         Error(NoIsNotUniqueErr);
                 end;
             end;
+        }
+    }
+
+    keys
+    {
+        // Fashion Keys:  Is Template
+        //
+        // Alte Fashion Keys:
+        // key(Key5; "Is Template")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        key(Key1; "BET FN Is Template")
+        {
+            MaintainSIFTIndex = false;
         }
     }
 }

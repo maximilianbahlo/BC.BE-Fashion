@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407544 "BET FN WS Text Mgt"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV BC CW  11.05.15 WebshopChannel durchweg auf Code20
     // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
     // beterna KWE 11.07.19 - .NET Codeunit entfernt

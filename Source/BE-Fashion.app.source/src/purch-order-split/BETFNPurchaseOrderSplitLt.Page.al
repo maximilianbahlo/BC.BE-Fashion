@@ -8,7 +8,7 @@ page 5407538 "BET FN Purchase Order Split Lt"
 
     ApplicationArea = All;
     UsageCategory = Administration;
-    Caption = 'Order Split List';
+    Caption = 'Purchase Order Splits';
     CardPageID = "BET FN Purchase Order Spt Crd";
     DataCaptionFields = "No.", Description;
     DeleteAllowed = false;
@@ -45,7 +45,7 @@ page 5407538 "BET FN Purchase Order Split Lt"
                 field(Finished; Finished)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the process is finished.';
+                    Tooltip = 'Specifies if a new split purchase order has been created.';
                 }
             }
         }

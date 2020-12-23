@@ -4,7 +4,7 @@
 /// </summary>
 page 5407565 "BET FN Dynamic Attributes"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'Dynamic Attributes';

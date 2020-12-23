@@ -260,7 +260,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = Page "BET FN Label Print Jobs";
-                ToolTip = 'Label Print Jobs.';
+                ToolTip = 'Label Print Jobs';
             }
             action(Advices)
             {

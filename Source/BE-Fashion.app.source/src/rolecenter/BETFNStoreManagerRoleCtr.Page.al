@@ -149,7 +149,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = Page "BET FN Label Print Jobs";
-                ToolTip = 'Label Print Jobs.';
+                ToolTip = 'Label Print Jobs';
             }
             action(Action1119402010)
             {

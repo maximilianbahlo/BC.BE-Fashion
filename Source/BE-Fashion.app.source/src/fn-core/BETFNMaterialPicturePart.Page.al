@@ -4,7 +4,7 @@
 /// </summary>
 page 5079232 "BET FN Material Picture Part"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
+    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
     // BEDAV USC 14.09.16 Vereinheitlichung und Anpassung Bildanzeige an NAV 2017
 
     Caption = 'Picture';

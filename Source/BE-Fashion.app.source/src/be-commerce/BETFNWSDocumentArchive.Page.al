@@ -4,7 +4,7 @@
 /// </summary>
 page 5407587 "BET FN WS Document Archive"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Webshop Document Archive';
     DeleteAllowed = false;

@@ -4,7 +4,7 @@
 /// </summary>
 table 5407574 "BET FN Item Properties Chk Buf"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Item Properties Check Buffer';
 

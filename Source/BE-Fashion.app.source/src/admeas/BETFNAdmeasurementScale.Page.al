@@ -4,7 +4,7 @@
 /// </summary>
 page 5138691 "BET FN Admeasurement Scale"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
+    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
     // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel, Update aus AS
 

@@ -4,7 +4,7 @@
 /// </summary>
 table 5079326 "BET FN Commission"
 {
-    // Fashion PROV
+    // [commission]
 
     Caption = 'Commission';
     LookupPageID = "BET FN Commission List";

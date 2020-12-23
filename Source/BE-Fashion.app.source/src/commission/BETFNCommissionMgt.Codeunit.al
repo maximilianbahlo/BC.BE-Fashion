@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079326 "BET FN Commission Mgt"
 {
-    // Fashion PROV Provisionsabrechnung
+    // [commission] Provisionsabrechnung
     // 
     // BEDAV USC 05.05.14 Division durch 0 abfangen
     // BEDAV MTH 06.06.14 Fkt. CalcCommissionFromCommEntry

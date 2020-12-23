@@ -112,9 +112,9 @@ page 5407527 "BET FN Related Items FactBox"
     [Scope('OnPrem')]
     procedure CallTempTableCreation(var SearchTable_PT: Record "BET FN Customer Search")
     var
-        SearchMgt_LC: Codeunit "BET FN Search Mgt";
+        BETFNCustomerSearchMgt: Codeunit "BET FN Customer Search Mgt.";
     begin
-        SearchMgt_LC.GetCustItems(SearchTable_PT, Rec);
+        BETFNCustomerSearchMgt.GetCustItems(SearchTable_PT, Rec);
         CurrPage.Update(false);
     end;
 }

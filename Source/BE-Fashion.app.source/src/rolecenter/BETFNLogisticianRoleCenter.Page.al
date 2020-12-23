@@ -232,7 +232,7 @@ page 5232603 "BET FN Logistician Role Center"
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 RunObject = Page "BET FN Label Print Jobs";
-                ToolTip = 'Label Print Jobs.';
+                ToolTip = 'Label Print Jobs';
             }
             action("Transfer Orders")
             {

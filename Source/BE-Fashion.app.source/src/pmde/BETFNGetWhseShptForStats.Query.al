@@ -18,7 +18,7 @@ query 5407662 "BET FN Get Whse Shpt For Stats"
             filter(Status; Status)
             {
             }
-            filter(Picking_Type; "Picking Type")
+            filter(Picking_Type; "BET FN Picking Type")
             {
             }
             column(Count_)

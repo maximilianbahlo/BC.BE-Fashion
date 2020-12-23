@@ -7,14 +7,14 @@ table 5232722 "BET FN Fashion Document"
     // FN Keys:
     // beterna CLI 05.11.2018 #1062: Source Field 1,Source Field 2,Source Field 3,Source Field 4,Source Table
     // 
-    // BEDAV DAN 15.04.2014 Neu erstellt für FDOC
+    // BEDAV DAN 15.04.2014 Neu erstellt für [fashion-documents]
     // BEDAV SF 17.04.15 BC
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
     // BEDAV DAN 11.11.16 MediaSet auf Artikel synchronisieren mit ShowOnCard
     // BEDAV USC 29.12.16 Feld "Attachment Type Description" Text30 => Text50 (#785)
     // beterna DAN 18.05.17 #896 Überarbeitung FN-Dokumentverwaltung neue Felder 25,26 für Blättern und Farbbilder des Artikels
     // beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung neue Felder 100,101 für Filterübergabe
-    // beterna OST 12.01.18 BE.Commerce-Umstellung auf Events
+    // beterna OST 12.01.18 [be-commerce]-Umstellung auf Events
     // beterna DAN 29.03.18 Feld 27 Externe Verknüpfunksart
     // beterna CLI 05.11.2018 #1062 Key changed "Show on Card - OnValidate"
 

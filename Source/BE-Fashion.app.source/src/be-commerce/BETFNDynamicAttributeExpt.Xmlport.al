@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407545 "BET FN Dynamic Attribute Expt"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
 
     Caption = 'Dynamic Attribute Export';
     Direction = Export;

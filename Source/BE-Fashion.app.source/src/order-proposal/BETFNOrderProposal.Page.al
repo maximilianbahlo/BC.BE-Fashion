@@ -143,9 +143,9 @@ page 5232713 "BET FN Order Proposal"
                     Importance = Promoted;
                 }
             }
-            group(Bestellung)
+            group("Purchase Order")
             {
-                Caption = 'Order';
+                Caption = 'Purchase Order';
                 field("Replenishment Date"; "Replenishment Date")
                 {
                     ApplicationArea = All;

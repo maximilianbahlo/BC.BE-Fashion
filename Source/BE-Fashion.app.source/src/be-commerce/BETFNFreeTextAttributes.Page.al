@@ -4,7 +4,7 @@
 /// </summary>
 page 5407569 "BET FN Free Text Attributes"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV CLI 18.12.15 Action Export -> XMLport geändert
 
     ApplicationArea = All;

@@ -162,7 +162,7 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header"
-        // Fashion PROV
+        // [commission]
         if ToTemp_P then begin
             TempDocCommissionLine_LTT.Reset();
             TempDocCommissionLine_LTT.DeleteAll();

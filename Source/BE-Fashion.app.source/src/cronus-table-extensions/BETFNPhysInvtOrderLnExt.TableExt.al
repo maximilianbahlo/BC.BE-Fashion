@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Order Line"
 {
-    // Fashion KONSI
+    // Fashion [consignment]
     // 
     // BEDAV FL 26.09.14 DIM vom Lagerort
     // BEDAV FL 26.09.14 Brutto VK-Preis (MW) aus der VK-Preistabelle über die "Lagerort Preisgruppe" am Lagerort
@@ -113,7 +113,6 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -131,7 +130,6 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         {
             DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
-            Description = 'FN BEDAV USC 15.10.15';
             Editable = false;
             TableRelation = "BET FN Statistic Colour";
         }
@@ -189,13 +187,14 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             AutoFormatType = 2;
             Caption = 'Gross Sales Price (LCY)';
         }
+        #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consigment Type';
-            Description = 'FN KONSI BEDAV CZ 12.02.16';
             OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
         }
+        #endregion [consignment]
     }
 }

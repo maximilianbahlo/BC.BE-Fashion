@@ -17,13 +17,11 @@ tableextension 5232691 "BET FN Rmdr Fin Chrg Ent Ext" extends "Reminder/Fin. Cha
         {
             DataClassification = CustomerContent;
             Caption = 'Canceled by';
-            Description = 'FN';
         }
         field(5079202; "BET FN Canceling Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Canceling Date';
-            Description = 'FN';
         }
     }
 }

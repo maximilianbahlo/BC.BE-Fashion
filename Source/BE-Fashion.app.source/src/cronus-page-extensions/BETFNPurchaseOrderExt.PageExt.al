@@ -532,43 +532,14 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         addlast(navigation)
         {
-            group("&Distribute")
+            group("BET FN Distribution2")
             {
-                Caption = '&Distribute';
-                action("BET FN &Distribute By Branch")
-                {
-                    ApplicationArea = All;
-                    Caption = '&Distribute by Branches';
-                    Tooltip = '&Distribute by Branches';
-                    Image = OrderTracking;
-                    Promoted = true;
-                    PromotedCategory = Process;
-
-                    trigger OnAction()
-                    var
-                        DistributionHeader_LT: Record "BET FN Distribution Hdr Purch";
-                        ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
-                        DirectOrderCannotDistributeErr: Label 'Direct order can not distribute %1once more.', Comment = '%1';
-                    begin
-                        if "BET FN Direct Order" then
-                            Error(DirectOrderCannotDistributeErr, "No.");
-
-                        // CurrPage.PurchLines.Page.CreateItem();   // BEDAV MTH 29.06.15 ausk.
-                        Clear(ItemDistributionMgt_LC);
-                        ItemDistributionMgt_LC.CreateDistribHeaderFromPurchOrder(Rec);
-                        Commit();
-
-                        DistributionHeader_LT.Reset();
-                        DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Purchase);
-                        DistributionHeader_LT.SetRange("Source Document No.", "No.");
-                        Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeader_LT)
-                    end;
-                }
+                Caption = '&Distribution';
                 action("BET FN Verteilerposten")
                 {
                     ApplicationArea = All;
-                    Caption = 'Verteilerposten';
-                    Tooltip = 'Verteilerposten';
+                    Caption = 'Distribution Entries';
+                    Tooltip = 'Distribution Entries';
                     Image = Entries;
                     RunObject = Page "BET FN Distribution Entry List";
                     RunPageLink = "Source Type" = CONST(39),
@@ -576,30 +547,12 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                                 "Source No." = FIELD("No.");
                     RunPageView = SORTING("Source No.", "Source Type", "Distribution No.");
                 }
-                action("BET FN Order Split Single Sizes")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Order Split Single Sizes';
-                    Tooltip = 'Order Split Single Sizes';
-                    Image = NewTimesheet;
-                    Promoted = true;
-                    PromotedCategory = Category5;
-                    PromotedIsBig = true;
-
-                    trigger OnAction()
-                    var
-                        OrderSplitMgt_LC: Codeunit "BET FN Purchase Order Spt Mgt";
-                    begin
-                        Clear(OrderSplitMgt_LC);
-                        OrderSplitMgt_LC.CallOrderSplit(Rec);
-                    end;
-                }
                 action("BET FN Order Split List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Order Split List';
-                    Tooltip = 'Order Split List';
-                    Image = Timesheet;
+                    Caption = 'Order Splits';
+                    Tooltip = 'Order Splits';
+                    Image = ShowList;
                     Promoted = true;
                     PromotedCategory = Category5;
                     PromotedIsBig = true;
@@ -609,9 +562,9 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 action("BET FN Splited Purchase Orders")
                 {
                     ApplicationArea = All;
-                    Caption = 'Splited Purchase Orders';
-                    Tooltip = 'Splited Purchase Orders';
-                    Image = CreateLinesFromTimesheet;
+                    Caption = 'Purchase Split Orders';
+                    Tooltip = 'Show the attached purchase split orders for this purchase order.';
+                    Image = ShowList;
                     Promoted = true;
                     PromotedCategory = Category5;
                     PromotedIsBig = true;
@@ -782,6 +735,60 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 begin
                     DocumentPrintFunctions_LC.EmailPurchOrder_FN(Rec);  // beterna CLI 10.05.19
                 end;
+            }
+        }
+
+        addlast(processing)
+        {
+            group("BET FN Distribution")
+            {
+                Caption = '&Distribution';
+                action("BET FN &Distribute By Branch")
+                {
+                    ApplicationArea = All;
+                    Caption = '&Distribute by Branches';
+                    Tooltip = '&Distribute by Branches';
+                    Image = OrderTracking;
+                    Promoted = true;
+                    PromotedCategory = Process;
+
+                    trigger OnAction()
+                    var
+                        DistributionHeader_LT: Record "BET FN Distribution Hdr Purch";
+                        ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
+                        DirectOrderCannotDistributeErr: Label 'Direct order can not distribute %1once more.', Comment = '%1';
+                    begin
+                        if "BET FN Direct Order" then
+                            Error(DirectOrderCannotDistributeErr, "No.");
+
+                        // CurrPage.PurchLines.Page.CreateItem();   // BEDAV MTH 29.06.15 ausk.
+                        Clear(ItemDistributionMgt_LC);
+                        ItemDistributionMgt_LC.CreateDistribHeaderFromPurchOrder(Rec);
+                        Commit();
+
+                        DistributionHeader_LT.Reset();
+                        DistributionHeader_LT.SetRange("Allocation Type", DistributionHeader_LT."Allocation Type"::Purchase);
+                        DistributionHeader_LT.SetRange("Source Document No.", "No.");
+                        Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeader_LT)
+                    end;
+                }
+                action("BET FN Order Split Single Sizes")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create Order Split';
+                    Tooltip = 'Create an order split to transfer remaining quantities of single sizes to a new purchase order.';
+                    Image = Splitlines;
+                    Promoted = true;
+                    PromotedCategory = Category5;
+                    PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        OrderSplitMgt_LC: Codeunit "BET FN Purchase Order Spt Mgt";
+                    begin
+                        OrderSplitMgt_LC.CallOrderSplit(Rec);
+                    end;
+                }
             }
         }
     }

@@ -53,7 +53,7 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                 ApplicationArea = All;
                 Tooltip = 'Specifies if the record is a Customer.';
             }
-            field("Head Establishment"; "BET FN Head Establishment")
+            field("Head Establishment"; "BET FN Head Establishment No")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Head Establishment.';

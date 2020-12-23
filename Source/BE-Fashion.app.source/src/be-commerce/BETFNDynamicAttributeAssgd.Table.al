@@ -4,7 +4,7 @@
 /// </summary>
 table 5407550 "BET FN Dynamic Attribute Assgd"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Dynamic Attribute Assigned';
 

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
 {
-    // Fashion EDI,IC
+    // Fashion [edi],IC
     // Fashion WHS PSB - Warehouse Entries im Stapel buchen
     // 
     // BEDAV LT 26.03.15 InitSourceDocumentHeader Buchungsdatum im Ursprungsbeleg wenn ungleich WE-Buchungsdatum

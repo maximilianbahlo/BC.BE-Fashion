@@ -139,6 +139,7 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
                 ApplicationArea = All;
                 ToolTip = 'Specifies the number of the job ledger entry that the value entry relates to.';
                 Visible = false;
+                Caption = 'Is Innercompany Posting';
             }
         }
     }

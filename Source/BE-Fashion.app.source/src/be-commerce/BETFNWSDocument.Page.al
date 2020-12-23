@@ -4,7 +4,7 @@
 /// </summary>
 page 5407583 "BET FN WS Document"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Webshop Document';
     PageType = Document;

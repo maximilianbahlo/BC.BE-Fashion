@@ -345,33 +345,33 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     begin
         //beterna SFI 15.04.20
         //wenn nur ein Whse Docu dann auf Kopf schreiben, ansonsten leeren und Multiorder
-        if not FirstLine_P and (WarehouseActivityHeader_PT."Whse. Document No." = '') then
+        if not FirstLine_P and (WarehouseActivityHeader_PT."BET FN Whse Document No" = '') then
             exit;
 
         if FirstLine_P then begin
-            if WarehouseActivityHeader_PT."Whse. Document No." = '' then begin
+            if WarehouseActivityHeader_PT."BET FN Whse Document No" = '' then begin
                 WarehouseShipmentHeader_LT.Get(WarehouseActivityLine_PT."Whse. Document No.");
 
-                WarehouseActivityHeader_PT."Whse. Document Type" := WarehouseActivityLine_PT."Whse. Document Type";
-                WarehouseActivityHeader_PT."Whse. Document No." := WarehouseActivityLine_PT."Whse. Document No.";
-                WarehouseActivityHeader_PT."Picking Type" := WarehouseShipmentHeader_LT."Picking Type";
+                WarehouseActivityHeader_PT."BET FN Whse Document Type" := WarehouseActivityLine_PT."Whse. Document Type";
+                WarehouseActivityHeader_PT."BET FN Whse Document No" := WarehouseActivityLine_PT."Whse. Document No.";
+                WarehouseActivityHeader_PT."BET FN Picking Type" := WarehouseShipmentHeader_LT."BET FN Picking Type";
                 HeaderIsChanged_P := true;
             end;
             FirstLine_P := false;
         end;
 
-        if (WarehouseActivityHeader_PT."Whse. Document No." <> WarehouseActivityLine_PT."Whse. Document No.") then begin
+        if (WarehouseActivityHeader_PT."BET FN Whse Document No" <> WarehouseActivityLine_PT."Whse. Document No.") then begin
 
-            WarehouseActivityHeader_PT."Whse. Document Type" := WarehouseActivityHeader_PT."Whse. Document Type"::" ";
-            WarehouseActivityHeader_PT."Whse. Document No." := '';
+            WarehouseActivityHeader_PT."BET FN Whse Document Type" := WarehouseActivityHeader_PT."BET FN Whse Document Type"::" ";
+            WarehouseActivityHeader_PT."BET FN Whse Document No" := '';
 
             //Multi und Ein EinzelAuftrag sollten nicht vermischt werden
             WarehouseActivityLine_PT.TestField("Whse. Document Type", WarehouseActivityLine_PT."Whse. Document Type"::Shipment);
             WarehouseShipmentHeader_LT.Get(WarehouseActivityLine_PT."Whse. Document No.");
 
-            if WarehouseActivityHeader_PT."Picking Type" = WarehouseActivityHeader_PT."Picking Type"::"Single Order" then
-                WarehouseActivityHeader_PT."Picking Type" := WarehouseShipmentHeader_LT."Picking Type";
-            WarehouseActivityHeader_PT.TestField("Picking Type", WarehouseActivityHeader_PT."Picking Type");
+            if WarehouseActivityHeader_PT."BET FN Picking Type" = WarehouseActivityHeader_PT."BET FN Picking Type"::"Single Order" then
+                WarehouseActivityHeader_PT."BET FN Picking Type" := WarehouseShipmentHeader_LT."BET FN Picking Type";
+            WarehouseActivityHeader_PT.TestField("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type");
             HeaderIsChanged_P := true;
 
         end;

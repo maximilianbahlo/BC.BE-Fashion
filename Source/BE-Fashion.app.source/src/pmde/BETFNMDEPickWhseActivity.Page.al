@@ -495,7 +495,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         WarehouseActivityLine_GT.SetRange("Action Type", WarehouseActivityLine_GT."Action Type"::Take);
         WarehouseActivityLine_GT.FindFirst;
 
-        WarehouseActivityHeader_GT.TestField("Whse. Document No.", WarehouseActivityLine_GT."Whse. Document No.");//!für Einzelkommissionierung!!
+        WarehouseActivityHeader_GT.TestField("BET FN Whse Document No", WarehouseActivityLine_GT."Whse. Document No.");//!für Einzelkommissionierung!!
     end;
 
     local procedure ChecksBeforeScanScanAsPackage(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; Value_P: Text; var HasError_P: Boolean): Boolean

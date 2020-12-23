@@ -4,7 +4,7 @@
 /// </summary>
 table 5079214 "BET FN Vendor Colour"
 {
-    // Fashion EDI
+    // Fashion [edi]
     // 
     // BEDAV USC 14.10.15 Redesign im Rahmen des Umbaus des Farbdatenmodells
     // BEDAV USC 07.01.16 Nacharbeiten Farbdatenmodell

@@ -4,9 +4,8 @@
 /// </summary>
 tableextension 5407851 "BET FN Customer Ext" extends Customer
 {
-    // Fashion Key: Head Establishment,Branch No.
-    // 
-    // Fashion EDI, KS, WHS
+
+    // Fashion [edi], [customer-structure], WHS
     // 
     // BEDAV LT 27.04.15 Field 5079460
     // BEDAV SF 14.03.16 Field 5079247..5079252, Feld "Head Establishment" --> Table Relation erweitert
@@ -18,14 +17,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
     //                   Field 5407702 Customer Block Reason Description
     // beterna KWE 16.08.2019 - OnDelete() in COD5407802 ausgelagert
     // beterna CLI 06.09.19 #1342 Funktionsaufruf in Country/Region Code - OnValidate angepasst
-
-    // Alte FN Keys:
-    // key(Key16; "Head Establishment", "Branch No.")
-    // {
-    // }
-    // key(Key17; "Head Establishment", "Organization Unit No.", "Customer Structure Sorting", "Branch No.")
-    // {
-    // }
 
     fields
     {
@@ -58,31 +49,31 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                     Validate("BET FN Transfer Customer", "BET FN Transfer Cust Loc Code" <> '');
             end;
         }
+        #region [customer-structure]
         field(5079247; "BET FN Is Head Establishment"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Is Head Establishment';
-            Description = 'FN KS SF 14.03.16 Struktur';
 
             trigger OnValidate()
             var
                 ShipToAddress_LT: Record "Ship-to Address";
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
-                // Fashion KS BEDAV SF 14.03.16 Struktur
+                // [customer-structure] BEDAV SF 14.03.16 Struktur
                 if "BET FN Is Head Establishment" then
-                    if "BET FN Head Establishment" = '' then
-                        "BET FN Head Establishment" := "No."
+                    if "BET FN Head Establishment No" = '' then
+                        "BET FN Head Establishment No" := "No."
                     else
-                        TestField("BET FN Head Establishment", "No.");
+                        TestField("BET FN Head Establishment No", "No.");
 
                 CustomerStructureMgt_LC.SetCustomerStructureSorting(Rec);
 
-                if ("BET FN Head Establishment" <> "No.")
-                   and (xRec."BET FN Head Establishment" <> Rec."BET FN Head Establishment")
+                if ("BET FN Head Establishment No" <> "No.")
+                   and (xRec."BET FN Head Establishment No" <> Rec."BET FN Head Establishment No")
                 then begin
                     ShipToAddress_LT.Reset();
-                    ShipToAddress_LT.SetRange("Customer No.", "BET FN Head Establishment");
+                    ShipToAddress_LT.SetRange("Customer No.", "BET FN Head Establishment No");
                     ShipToAddress_LT.SetRange("BET FN Distribution Center", true);
                     if not ShipToAddress_LT.IsEmpty() then
                         CustomerStructureMgt_LC.SetDCAddress(Rec);
@@ -93,20 +84,19 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Is Organization Unit';
-            Description = 'FN KS SF 14.03.16 Struktur';
 
             trigger OnValidate()
             var
                 ShipToAddress_LT: Record "Ship-to Address";
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
-                // Fashion KS BEDAV SF 14.03.16 Struktur
+                // [customer-structure] BEDAV SF 14.03.16 Struktur
                 if "BET FN Is Organization Unit" then
                     if "BET FN Organization Unit No" = '' then
                         "BET FN Organization Unit No" := "No."
                     else
                         TestField("BET FN Organization Unit No", "No.");
-                TestField("BET FN Head Establishment");
+                TestField("BET FN Head Establishment No");
 
                 CustomerStructureMgt_LC.SetCustomerStructureSorting(Rec);
 
@@ -125,14 +115,13 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Is Customer';
-            Description = 'FN KS SF 14.03.16 Struktur';
 
             trigger OnValidate()
             var
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
-                // Fashion KS BEDAV SF 14.03.16 Struktur
-                TestField("BET FN Head Establishment");
+                // [customer-structure] BEDAV SF 14.03.16 Struktur
+                TestField("BET FN Head Establishment No");
                 TestField("BET FN Organization Unit No");
 
                 CustomerStructureMgt_LC.SetCustomerStructureSorting(Rec);
@@ -142,21 +131,20 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Organization Unit No.';
-            Description = 'FN KS SF 14.03.16 Struktur';
             TableRelation = Customer."No." WHERE("BET FN Is Organization Unit" = CONST(true));
 
             trigger OnValidate()
             var
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
             begin
-                // Fashion KS BEDAV SF 14.03.16 Struktur
+                // [customer-structure] BEDAV SF 14.03.16 Struktur
                 CustomerStructureMgt_LC.SetDCAddress(Rec);
 
                 // prüfen ob IsKunde gleich gesetzt werden kann
                 if ("BET FN Organization Unit No" <> "No.") and
-                   ("BET FN Head Establishment" <> "No.") and
+                   ("BET FN Head Establishment No" <> "No.") and
                    ("BET FN Organization Unit No" <> '') and
-                   ("BET FN Head Establishment" <> '')
+                   ("BET FN Head Establishment No" <> '')
                 then
                     Validate("BET FN Is Customer", true);
             end;
@@ -165,20 +153,18 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Division No.';
-            Description = 'FN KS SF 14.03.16 Struktur';
         }
         field(5079252; "BET FN Customer Struc Sortg"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Structure Sorting';
-            Description = 'FN KS SF 14.03.16 Struktur';
             InitValue = 90;
         }
+        #endregion [customer-structure]
         field(5079259; "BET FN Type Of Send Cr Memo"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Type of Send Cr.Memo';
-            Description = 'FN SF 24.03.16';
             TableRelation = "BET FN Type Of Send Document" WHERE(Type = CONST("Cr.Memo"));
 
             trigger OnValidate()
@@ -204,7 +190,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Type of Send Invoice';
-            Description = 'FN SF 24.03.16';
             TableRelation = "BET FN Type Of Send Document" WHERE(Type = CONST(Invoice));
 
             trigger OnValidate()
@@ -230,7 +215,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Package List';
-            Description = 'FN WHS FL 30.03.16';
             OptionCaption = ' ,Label,Document,Label and Document';
             OptionMembers = " ",Label,Document,"Label and Document";
         }
@@ -254,10 +238,11 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             OptionCaption = 'Whole Sale,Retail';
             OptionMembers = "Whole Sale",Retail;
         }
-        field(5079366; "BET FN Head Establishment"; Code[20])
+        #region [customer-structure]
+        field(5079366; "BET FN Head Establishment No"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Head Establishment';
+            Caption = 'Head Establishment No.';
             TableRelation = Customer."No." WHERE("BET FN Is Head Establishment" = CONST(true));
 
             trigger OnValidate()
@@ -266,9 +251,9 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
                 CustomerMustNotBeHeadEstablishmentErr: Label 'Customer %1 is head establishment for %2 and must not be get a head establishment.', Comment = '%1, %2';
             begin
-                if "BET FN Head Establishment" <> '' then begin
+                if "BET FN Head Establishment No" <> '' then begin
                     Customer_LT.Reset();
-                    Customer_LT.SetRange("BET FN Head Establishment", "No.");
+                    Customer_LT.SetRange("BET FN Head Establishment No", "No.");
                     if not Customer_LT.IsEmpty() then begin
                         Customer_LT.FindFirst();
                         Error(CustomerMustNotBeHeadEstablishmentErr, "No.", Customer_LT."No.");
@@ -278,12 +263,13 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
                 // KS BEDAV SF 14.03.16 Struktur...
                 CustomerStructureMgt_LC.SetDCAddress(Rec);
 
-                Customer_LT.Get("BET FN Head Establishment");
+                Customer_LT.Get("BET FN Head Establishment No");
                 if Customer_LT."BET FN Is Organization Unit" and (Customer_LT."BET FN Organization Unit No" <> '') then
                     Validate("BET FN Organization Unit No", Customer_LT."BET FN Organization Unit No");
                 // ...KS BEDAV SF 14.03.16 Struktur
             end;
         }
+        #endregion [customer-structure]
         field(5079367; "BET FN Branch No"; Code[10])
         {
             DataClassification = CustomerContent;
@@ -326,7 +312,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         field(5079374; "BET FN No Of Branches"; Integer)
         {
 
-            CalcFormula = Count(Customer WHERE("BET FN Head Establishment" = FIELD("No.")));
+            CalcFormula = Count(Customer WHERE("BET FN Head Establishment No" = FIELD("No.")));
             Caption = 'Nos.of Branches';
             Editable = false;
             FieldClass = FlowField;
@@ -403,8 +389,8 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Collective Delivery';
-            Description = 'FN WHS';
         }
+        #region [edi]
         field(5079459; "BET FN No Of Customer GLN"; Integer)
         {
 
@@ -414,12 +400,13 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Editable = false;
             FieldClass = FlowField;
         }
+        #endregion [edi]
         field(5079460; "BET FN Per Order One Whse Shpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Per Order one Whs.Shipment';
-            Description = 'FN LT 27.04.15';
         }
+        #region [edi]
         field(5407700; "BET FN EDI Partner Code"; Code[10])
         {
             DataClassification = CustomerContent;
@@ -427,21 +414,40 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Description = 'FN EDI';
             TableRelation = "BET FN EDI Partner";
         }
+        #endregion [edi]
+        #region [customer-block]
         field(5407701; "BET FN Customer Block Rsn Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Block Reason Code';
-            Description = 'FN FD 26.01.17';
             TableRelation = "BET FN Customer Block Reason";
         }
         field(5407702; "BET FN Customer Block Rsn Desc"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Customer Block Reason".Description WHERE(Code = FIELD("BET FN Customer Block Rsn Code")));
             Caption = 'Customer Block Reason Description';
-            Description = 'FN FD 26.01.17';
             Editable = false;
             FieldClass = FlowField;
+        }
+        #endregion [customer-block]
+    }
+
+    keys
+    {
+        // Fashion Key: Head Establishment,Branch No.
+        // 
+        // Alte FN Keys:
+        // key(Key16; "Head Establishment", "Branch No.")
+        // {
+        // }
+        // key(Key17; "Head Establishment", "Organization Unit No.", "Customer Structure Sorting", "Branch No.")
+        // {
+        // }
+        key(Key1; "BET FN Head Establishment No", "BET FN Branch No")
+        {
+        }
+        key(Key2; "BET FN Head Establishment No", "BET FN Organization Unit No", "BET FN Customer Struc Sortg", "BET FN Branch No")
+        {
         }
     }
 }

@@ -180,7 +180,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
-                        Caption = 'Itemno.';
+                        Caption = 'Item No.';
                         Editable = false;
                         QuickEntry = false;
                     }
@@ -188,7 +188,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item Description.';
-                        Caption = 'Itemdescription';
+                        Caption = 'Item Description';
                         Editable = false;
                         QuickEntry = false;
                     }

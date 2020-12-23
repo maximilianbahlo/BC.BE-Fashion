@@ -87,7 +87,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         WhseShpmtHeaderFunctions_LC.GetPickingZone_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, 7320, 'OnAfterValidateEvent', 'Picking Type', false, false)]
+    [EventSubscriber(ObjectType::Table, 7320, 'OnAfterValidateEvent', 'BET FN Picking Type', false, false)]
     local procedure OnAfterValidatePickingType(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";

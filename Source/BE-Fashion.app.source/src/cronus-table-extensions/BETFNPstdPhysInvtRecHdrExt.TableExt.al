@@ -30,7 +30,6 @@ tableextension 5407681 "BET FN Pstd PhysInvtRecHdr Ext" extends "Pstd. Phys. Inv
                                                                         "Recording No." = FIELD("Recording No.")));
             Caption = 'Total Qty. Recorded';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -38,72 +37,61 @@ tableextension 5407681 "BET FN Pstd PhysInvtRecHdr Ext" extends "Pstd. Phys. Inv
         {
             DataClassification = CustomerContent;
             Caption = 'Import From File';
-            Description = 'FN';
             Editable = false;
         }
         field(5079203; "BET FN Shelf Bin No"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Shelf/Bin No.';
-            Description = 'FN';
         }
         field(5079204; "BET FN File Name"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'File Name';
-            Description = 'FN';
             Editable = false;
         }
         field(5079205; "BET FN Has Error"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Has Error';
-            Description = 'FN';
             Editable = false;
         }
         field(5079206; "BET FN Error Text"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'Fehlertext';
-            Description = 'FN';
         }
         field(5079207; "BET FN Inventory Zone"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Inventory Zone';
-            Description = 'FN';
         }
         field(5079208; "BET FN Source Type"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            Description = 'FN';
         }
         field(5079209; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            Description = 'FN';
         }
         field(5079210; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            Description = 'FN';
         }
         field(5079211; "BET FN Source Line No"; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Line No.';
-            Description = 'FN';
         }
         field(5079212; "BET FN Source Subline No"; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Subline No.';
-            Description = 'FN';
         }
     }
 

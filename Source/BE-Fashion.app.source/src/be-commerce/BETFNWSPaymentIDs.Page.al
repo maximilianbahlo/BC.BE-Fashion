@@ -4,7 +4,7 @@
 /// </summary>
 page 5407591 "BET FN WS Payment IDs"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'Webshop Payment IDs';

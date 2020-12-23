@@ -1,0 +1,287 @@
+codeunit 92006 "BET FN Library - Purchase"
+{
+    var
+        LibraryRandom: Codeunit "Library - Random";
+        LibraryUtility: Codeunit "Library - Utility";
+        LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
+        LibraryPurchase: Codeunit "Library - Purchase";
+        LibraryERM: Codeunit "Library - ERM";
+
+    trigger OnRun()
+    begin
+    end;
+
+    /// <summary>
+    /// Fashion Purchase Order
+    /// </summary>
+    procedure CreatePurchaseOrder_FN(var PurchaseHeader: Record "Purchase Header"; LocationCode: Code[10]; VendorNo_P: Code[20])
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        OrderType: Record "BET FN Order Type";
+        PurchaseLine: Record "Purchase Line";
+        Counter: Integer;
+    begin
+        IF VendorNo_P = '' THEN
+            VendorNo_P := LibraryPurchase.CreateVendorNo();
+        PurchaseHeader.SetHideValidationDialog(true);
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, VendorNo_P);
+        OrderType.Reset();
+        OrderType.SetRange(Type, OrderType.Type::Purchase);
+        OrderType.SetRange("Check Availability", FALSE);
+        IF NOT OrderType.FindFirst() THEN
+            CreateOrderType_FN(OrderType, TRUE);
+        PurchaseHeader."BET FN Order Type Variable" := OrderType.Code;
+        PurchaseHeader.Validate("Location Code", LocationCode);
+        PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
+        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Shipment No."), DATABASE::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FIELDNO("Vendor Invoice No."), DATABASE::"Purchase Header"));
+        PurchaseHeader.Modify();
+
+        for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
+            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+        end;
+    end;
+
+    /// <summary>
+    /// Fashion purchase return order
+    /// </summary>
+    procedure CreatePurchaseReturnOrder_FN(var PurchaseHeader: Record "Purchase Header"; LocationCode: Code[10]; VendorNo_P: Code[20])
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PurchaseLine: Record "Purchase Line";
+        ReturnReason: Record "Return Reason";
+        Counter: Integer;
+    begin
+        IF VendorNo_P = '' THEN
+            VendorNo_P := LibraryPurchase.CreateVendorNo();
+        PurchaseHeader.SetHideValidationDialog(true);
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::"Return Order", VendorNo_P);
+
+        PurchaseHeader.Validate("Location Code", LocationCode);
+        PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
+        PurchaseHeader.Modify();
+
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        LibraryERM.CreateReturnReasonCode(ReturnReason);
+
+        FOR Counter := 1 TO 1 + LibraryRandom.RandInt(8) DO BEGIN
+            CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+            PurchaseLine.Validate("Return Reason Code", ReturnReason.Code);
+            PurchaseLine.Modify();
+        END;
+    end;
+
+    /// <summary>
+    /// Fashion Purchase Order Line
+    /// </summary>
+    procedure CreatePurchaseLine_FN(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header"; Type: Option; No: Code[20]; VariantCode: Code[10]; Quantity: Decimal; UnitCost: Decimal)
+    begin
+        LibraryPurchase.CreatePurchaseLine(PurchaseLine, PurchaseHeader, Type, No, Quantity);
+        PurchaseLine.Validate("Variant Code", VariantCode);
+        PurchaseLine.Validate("Direct Unit Cost", LibraryRandom.RandDecInRange(1, 50, 2));
+        IF UnitCost <> 0 THEN
+            PurchaseLine.Validate("Unit Cost", UnitCost);
+        PurchaseLine.Modify();
+    end;
+
+    /// <summary>
+    /// Auftragsart erstellen
+    /// </summary>
+    procedure CreateOrderType_FN(var OrderType: Record "BET FN Order Type"; UpdateFashionSetup: Boolean)
+    var
+        FashionSetup: Record "BET FN Fashion Setup";
+    begin
+        OrderType.Init();
+        OrderType.Code := LibraryUtility.GenerateRandomCode(OrderType.FIELDNO(Code), DATABASE::"BET FN Order Type");
+        OrderType.Type := OrderType.Type::Purchase;
+        OrderType.Insert();
+
+        // FN Setup aktualisieren
+        IF UpdateFashionSetup THEN BEGIN
+            FashionSetup.Get();
+            FashionSetup."Purch. Preorder Order Type" := OrderType.Code;
+            FashionSetup."Purch. Reorder Order Type" := OrderType.Code;
+            FashionSetup.Modify();
+        END;
+    end;
+
+    /// <summary>
+    /// Create fashion purchase order with a single item purchase order  line. Item has Adv. Text Mgt lines (textbausteine).
+    /// </summary>
+    procedure CreatePurchaseOrderWithAdvTextItemLine_FN(var PurchaseHeader: Record "Purchase Header"; LocationCode: Code[10]; VendorNo_P: Code[20])
+    var
+        AdvancedTextMgtHeader: Record "BET FN Advanced Text Mgt Hdr";
+        AdvancedTextMgtLine: Record "BET FN Advanced Text Mgt Ln";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PurchaseLine: Record "Purchase Line";
+        Quantity: Decimal;
+        Counter: Integer;
+    begin
+        CreatePurchaseOrder_FN(PurchaseHeader, LocationCode, VendorNo_P);
+
+        // delete existing sales line and create new ones for items with adv texts
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.DeleteAll();
+
+        FOR Counter := 1 TO 1 DO BEGIN
+            LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+            LibraryInventoryFN.CreateAdvTextMgtForItem(Item, AdvancedTextMgtHeader, AdvancedTextMgtLine);
+            Quantity := 1;
+            CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, Quantity, 0);
+        END;
+    end;
+
+    /// <summary>
+    /// Invoice received purchase order
+    /// </summary>
+    procedure InvoicePostedPurchaseOrder_FN(var InvoicePurchaseHeader: Record "Purchase Header"; PostedPurchaseHeader: Record "Purchase Header")
+    var
+        PurchRcptHeader: Record "Purch. Rcpt. Header";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchGetReceipt: Codeunit "Purch.-Get Receipt";
+    begin
+        InvoicePurchaseHeader.SetHideValidationDialog(true);
+        LibraryPurchase.CreatePurchHeader(
+          InvoicePurchaseHeader, InvoicePurchaseHeader."Document Type"::Invoice, PostedPurchaseHeader."Buy-from Vendor No.");
+        InvoicePurchaseHeader.Validate("Vendor Invoice No.", PostedPurchaseHeader."Buy-from Vendor No.");
+        InvoicePurchaseHeader.MODIFY(TRUE);
+
+        PurchGetReceipt.SetPurchHeader(InvoicePurchaseHeader);
+        WITH PurchRcptHeader DO BEGIN
+            SetRange("Order No.", PostedPurchaseHeader."No.");
+            FindSet();
+            REPEAT
+                PurchRcptLine.SetRange("Document No.", "No.");
+                PurchGetReceipt.CreateInvLines(PurchRcptLine);
+            UNTIL Next() = 0;
+        END;
+    end;
+
+    /// <summary>
+    /// Invoice shipped purchase return order
+    /// </summary>
+    procedure InvoicePostedPurchaseReturnOrder_FN(var CrMemoPurchaseHeader: Record "Purchase Header"; PostedPurchaseHeader: Record "Purchase Header")
+    var
+        ReturnShipmentHeader: Record "Return Shipment Header";
+        ReturnShipmentLine: Record "Return Shipment Line";
+        PurchGetReturnShipments: Codeunit "Purch.-Get Return Shipments";
+    begin
+        LibraryPurchase.CreatePurchHeader(
+          CrMemoPurchaseHeader, CrMemoPurchaseHeader."Document Type"::"Credit Memo", PostedPurchaseHeader."Buy-from Vendor No.");
+        CrMemoPurchaseHeader.Validate("Vendor Cr. Memo No.", PostedPurchaseHeader."Buy-from Vendor No.");
+        CrMemoPurchaseHeader.MODIFY(TRUE);
+
+        PurchGetReturnShipments.SetPurchHeader(CrMemoPurchaseHeader);
+        WITH ReturnShipmentHeader DO BEGIN
+            SetRange("Return Order No.", PostedPurchaseHeader."No.");
+            FindSet();
+            REPEAT
+                ReturnShipmentLine.SetRange("Document No.", "No.");
+                PurchGetReturnShipments.CreateInvLines(ReturnShipmentLine);
+            UNTIL Next() = 0;
+        END;
+    end;
+
+    /// <summary>
+    /// WE buchen mit FN Buchungsfunktion
+    /// </summary>
+    procedure ReceiveWarehouseDocument_FN(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
+    var
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        WhsePostReceiptFN: Codeunit "BET FN Warehouse Post Rcpt FN";
+    begin
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("Source No.", DocumentNo);
+        IF LineNo_P > 0 THEN
+            WarehouseReceiptLine.SetRange("Source Line No.", LineNo_P);
+        WarehouseReceiptLine.FindFirst();
+        WhsePostReceiptFN.SetCreateInvoice_FN(CreateInvoice_P);
+        WhsePostReceiptFN.RUN(WarehouseReceiptLine);
+    end;
+
+    /// <summary>
+    /// Get the first purchase line of the purchase order.
+    /// </summary>
+    procedure GetFirstPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; Type: Enum "Purchase Line Type")
+    begin
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.Setrange(Type, Type);
+        PurchaseLine.FindFirst();
+    end;
+
+    #region [order-split] [OSP]
+
+    /// <summary>
+    /// Get the purchase order split line for a purchase line. 
+    /// </summary>
+    procedure GetPurchaseOrderSplitLine(var BETFNPurchaseOrderSplitLn: Record "BET FN Purchase Order Split Ln"; PurchaseLine: Record "Purchase Line"; LineType_P: Option "Quantity in Source Purchase Order","Remaining Quantity in Source Purchase Order","Quantity for Split Order","Separator")
+    begin
+        BETFNPurchaseOrderSplitLn.Reset();
+        BETFNPurchaseOrderSplitLn.SetRange("Source Document No.", PurchaseLine."Document No.");
+        BETFNPurchaseOrderSplitLn.SetRange("Line Type", LineType_P);
+        BETFNPurchaseOrderSplitLn.SetRange("Item No.", PurchaseLine."No.");
+        BETFNPurchaseOrderSplitLn.SetRange(Colour, PurchaseLine."BET FN Colour");
+        BETFNPurchaseOrderSplitLn.SetRange("Size Run", PurchaseLine."BET FN Size Run");
+        BETFNPurchaseOrderSplitLn.FindFirst();
+    end;
+
+    /// <summary>
+    /// Get the latest split order document for a purchase order.
+    /// </summary>
+    procedure GetLatestSplitOrder(var BETFNPurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; PurchaseHeader: Record "Purchase Header"; isFinished: Boolean)
+    begin
+        BETFNPurchaseOrderSptHdr.Reset();
+        BETFNPurchaseOrderSptHdr.SetRange("Source Document No.", PurchaseHeader."No.");
+        BETFNPurchaseOrderSptHdr.SetRange(Finished, isFinished);
+        BETFNPurchaseOrderSptHdr.FindLast();
+    end;
+
+    /// <summary>
+    /// Get the orrigin source purchase line for a splitted purchase line.
+    /// </summary>
+    procedure GetAttachedPurchaseLines(var PurchaseLine: Record "Purchase Line"; PurchaseLine2: Record "Purchase Line")
+    begin
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("BET FN Attached To Order No", PurchaseLine2."Document No.");
+        PurchaseLine.SetRange("BET FN Assigned Order Line No", PurchaseLine2."Line No.");
+        PurchaseLine.FindSet()
+    end;
+
+    #endregion [OSP]
+
+    /// <summary>
+    /// Get purchase comment lines
+    /// </summary>
+    procedure GetPurchCommentLines(var PurchCommentLine: Record "Purch. Comment Line"; DocumentType: Enum "Purchase Comment Document Type"; Number: Code[20]; DocumentLineNo: Integer)
+    var
+        myInt: Integer;
+    begin
+        PurchCommentLine.SetRange("Document Type", DocumentType);
+        PurchCommentLine.SetRange("No.", Number);
+        PurchCommentLine.SetRange("Document Line No.", DocumentLineNo);
+    end;
+
+    /// <summary>
+    /// Add shipping agent and shipping agent service code to a purchase order.
+    /// </summary>
+    procedure AddShippingAgentToPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; var ShippingAgent: Record "Shipping Agent"; var ShippingAgentServices: Record "Shipping Agent Services")
+    var
+        LibraryInventory: Codeunit "Library - Inventory";
+        ShippingTime: DateFormula;
+    begin
+        Evaluate(ShippingTime, '<1d>');
+        LibraryInventory.CreateShippingAgentService(ShippingAgentServices, ShippingAgent.Code, ShippingTime);
+        PurchaseHeader.Validate("BET FN Shipping Agent Code", ShippingAgent.Code);
+        PurchaseHeader.Validate("BET FN Shipping Agt Serv Code", ShippingAgentServices.Code);
+        PurchaseHeader.Modify();
+    end;
+}
+

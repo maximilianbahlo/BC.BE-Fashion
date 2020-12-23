@@ -11,12 +11,12 @@ report 5079252 "BET FN Gross Sales Price Mods"
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/GrossSalesPriceMod.rdlc';
 
-    Caption = 'Gross Saale Price Modifications';
+    Caption = 'Gross Sales Price Modifications';
     PreviewMode = PrintLayout;
 
     dataset
     {
-        dataitem("Price Management"; "BET FN Price Mgt")
+        dataitem("Price Management"; "BET FN Price Mgt Header")
         {
             DataItemTableView = SORTING("No.");
             RequestFilterFields = "No.", Status;

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407586 "BET FN WS Documents Archive"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'Webshop Documents Archive';

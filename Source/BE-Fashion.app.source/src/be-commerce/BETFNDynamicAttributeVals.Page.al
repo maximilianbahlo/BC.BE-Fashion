@@ -4,7 +4,7 @@
 /// </summary>
 page 5407566 "BET FN Dynamic Attribute Vals"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

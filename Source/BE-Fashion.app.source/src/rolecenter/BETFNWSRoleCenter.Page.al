@@ -4,7 +4,7 @@
 /// </summary>
 page 5407556 "BET FN WS Role Center"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" eingefügt
 
     Caption = 'Webshop Role Center';

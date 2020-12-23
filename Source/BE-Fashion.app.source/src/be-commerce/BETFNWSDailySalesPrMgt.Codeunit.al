@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407548 "BET FN WS Daily Sales Pr Mgt"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
     // BEDAV SF 16.02.16 inkl. mwst
 
 

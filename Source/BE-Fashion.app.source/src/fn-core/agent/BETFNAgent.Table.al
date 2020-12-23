@@ -4,7 +4,7 @@
 /// </summary>
 table 5079239 "BET FN Agent"
 {
-    // Fashion PROV
+    // [commission]
     // beterna MTH 07.03.18 Felder 13..14
 
     Caption = 'Agent';
@@ -85,13 +85,13 @@ table 5079239 "BET FN Agent"
         {
             DataClassification = CustomerContent;
             Caption = 'Personal Accounting';
-            Description = 'Fashion PROV';
+            Description = '[commission]';
         }
         field(12; "Regard Cash Discount"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Regard Cash Discount';
-            Description = 'Fashion PROV';
+            Description = '[commission]';
         }
         field(13; "No Commission"; Boolean)
         {

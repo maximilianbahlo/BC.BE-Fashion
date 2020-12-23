@@ -4,29 +4,6 @@
 /// </summary>
 tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipment Header"
 {
-    // Fashion Keys:
-    // key(Key3; "Destination Type", "Destination No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key4; "Allocation Document No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key5; "Shipping Agent Code")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key6; "Source Type", "Source Subtype", "Source No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key7; "MDE Sorting Sequence")
-    // {
-    // }
-    // key(Key8; "Shipment Date", "Document Status")
-    // {
-    // }
 
     // Fashion FK,MDE,SAL,WHS
     // 
@@ -67,41 +44,35 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Allocation Document No.';
-            Description = 'FN';
             Editable = false;
         }
         field(5079201; "BET FN Charge Forward"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Charge forward';
-            Description = 'FN WHS';
         }
         field(5079211; "BET FN Source Type"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            Description = 'FN';
             Editable = false;
         }
         field(5079212; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            Description = 'FN';
             Editable = false;
         }
         field(5079213; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            Description = 'FN';
             Editable = false;
         }
         field(5079215; "BET FN Source Document"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Document';
-            Description = 'FN';
             Editable = false;
             OptionCaption = ',Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer';
             OptionMembers = ,"Sales Order",,,"Sales Return Order","Purchase Order",,,"Purchase Return Order",,"Outbound Transfer";
@@ -110,14 +81,12 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Destination Type';
-            Description = 'FN';
             Editable = false;
         }
         field(5079217; "BET FN Destination No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Destination No.';
-            Description = 'FN';
             Editable = false;
             TableRelation = IF ("BET FN Destination Type" = CONST(Customer)) Customer."No."
             ELSE
@@ -127,20 +96,16 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         }
         field(5079218; "BET FN Customer Name"; Text[100])
         {
-
             CalcFormula = Lookup(Customer.Name WHERE("No." = FIELD("BET FN Destination No")));
             Caption = 'Customer Name';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079219; "BET FN Total Quantity Outstd"; Decimal)
         {
-
             CalcFormula = Sum("Warehouse Shipment Line"."Qty. Outstanding" WHERE("No." = FIELD("No.")));
             Caption = 'Total Quantity Outstanding';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -151,29 +116,24 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             CalcFormula = Sum("Warehouse Shipment Line".Quantity WHERE("No." = FIELD("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079223; "BET FN Total Quantity To Ship"; Decimal)
         {
-
             BlankZero = true;
             CalcFormula = Sum("Warehouse Shipment Line"."Qty. to Ship" WHERE("No." = FIELD("No.")));
             Caption = 'Total Qty. To Ship';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079224; "BET FN Total Quantity Shipped"; Decimal)
         {
-
             BlankZero = true;
             CalcFormula = Sum("Warehouse Shipment Line"."Qty. Shipped" WHERE("No." = FIELD("No.")));
             Caption = 'Total Qty. Shipped';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -181,56 +141,45 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Payment Terms Code';
-            Description = 'FN';
             TableRelation = "Payment Terms";
         }
         field(5079226; "BET FN Payment Method Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Payment Method Code';
-            Description = 'FN';
             TableRelation = "Payment Method";
         }
         field(5079227; "BET FN Currency Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Currency Code';
-            Description = 'FN';
             TableRelation = Currency;
         }
         field(5079228; "BET FN Total Amount"; Decimal)
         {
-
             CalcFormula = Sum("Warehouse Shipment Line"."BET FN Amount" WHERE("No." = FIELD("No.")));
             Caption = 'Total Amount';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079229; "BET FN Total Amount LCY"; Decimal)
         {
-
             CalcFormula = Sum("Warehouse Shipment Line"."BET FN Amount LCY" WHERE("No." = FIELD("No.")));
             Caption = 'Total Amount (LCY)';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079230; "BET FN Total Amount Qty To Shp"; Decimal)
         {
-
             CalcFormula = Sum("Warehouse Shipment Line"."BET FN Amount Quantity To Ship" WHERE("No." = FIELD("No.")));
             Caption = 'Total Amount Qty. To Ship';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079231; "BET FN Tot Amt LCY Qty To Shp"; Decimal)
         {
-
             CalcFormula = Sum("Warehouse Shipment Line"."BET FN Amount LCY Qty To Shp" WHERE("No." = FIELD("No.")));
             Caption = 'Total Amount (LCY) Qty.To Ship';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -238,27 +187,22 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Pickinglist Printed';
-            Description = 'FN';
         }
         field(5079233; "BET FN First Print D Pickg Lt"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'First Printdate Pickinglist';
-            Description = 'FN';
         }
         field(5079234; "BET FN No Printed"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'No. Printed';
-            Description = 'FN';
         }
         field(5079235; "BET FN Comment Customer"; Boolean)
         {
-
             CalcFormula = Exist("Comment Line" WHERE("Table Name" = CONST(Customer),
                                                       "No." = FIELD("BET FN Destination No")));
             Caption = 'Comment Customer';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -266,7 +210,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            Description = 'FN';
             TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("BET FN Destination No"));
         }
         field(5079237; "BET FN Credit Limit Excdg Pctg"; Decimal)
@@ -274,56 +217,46 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Credit Limit Exceeding %';
-            Description = 'FN';
             Editable = false;
         }
         field(5079238; "BET FN Due Balance"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Due Balance';
-            Description = 'FN';
             Editable = false;
         }
         field(5079239; "BET FN Blocked"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Blocked';
-            Description = 'FN';
             Editable = false;
         }
         field(5079300; "BET FN Prepayment Necessary"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Prepayment Necessary';
-            Description = 'FN BEDAV SF 15.03.16';
         }
         field(5079301; "BET FN Prepayment Invoice Pstd"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Prepayment Invoice Posted';
-            Description = 'FN BEDAV SF 15.03.16';
         }
         field(5079302; "BET FN Prepayment Cr Memo Pstd"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Prepayment Cr. Memo Posted';
-            Description = 'FN BEDAV SF 15.03.16';
         }
         field(5079303; "BET FN Prepayment Invoice No"; Code[20])
         {
-
             CalcFormula = Lookup("Sales Invoice Header"."No." WHERE("BET FN Prepmt For Whse Shpt" = FIELD("No.")));
             Caption = 'Prepayment Posted Invoice No.';
-            Description = 'FN BEDAV SF 15.03.16';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079304; "BET FN Prepayment Cr Memo No"; Code[20])
         {
-
             CalcFormula = Lookup("Sales Cr.Memo Header"."No." WHERE("BET FN Prepmt For Whse Shpt" = FIELD("No.")));
             Caption = 'Prepayment Posted Cr. Memo No.';
-            Description = 'FN BEDAV SF 15.03.16';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -331,7 +264,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Advance Prepayments';
-            Description = 'FN BEDAV SF 15.03.16';
 
             trigger OnValidate()
             var
@@ -361,31 +293,26 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Advance Prepayments from';
-            Description = 'FN BEDAV SF 15.03.16';
         }
         field(5079307; "BET FN Advance Prepayments At"; DateTime)
         {
             DataClassification = CustomerContent;
             Caption = 'Advance Prepayments at';
-            Description = 'FN BEDAV SF 15.03.16';
         }
         field(5079389; "BET FN Collective Delivery"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Collective Delivery';
-            Description = 'FN WHS';
         }
         field(5079390; "BET FN Shipment Consoldt No"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship. Consolidation No.';
-            Description = 'FN WHS';
         }
         field(5232650; "BET FN Zone For Picking"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Zone for Picking';
-            Description = 'FN WHS';
             TableRelation = Zone.Code WHERE("Location Code" = FIELD("Location Code"),
                                              "BET FN Picking Zone" = CONST(true));
 
@@ -398,18 +325,18 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
                 // ...Fashion WHS
             end;
         }
+        #region [shipping-agent-label]
         field(5232720; "BET FN Last Tracking ID"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Last Tracking ID';
-            Description = 'FN SAL';
         }
+        #endregion [shipping-agent-label]
         field(5407507; "BET FN Quantity In Package"; Decimal)
         {
 
             CalcFormula = Sum("BET FN Package Line".Quantity WHERE("Shipment No." = FIELD("No.")));
             Caption = 'Quantity in Package';
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -417,43 +344,36 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Name';
-            Description = 'FN';
         }
         field(5407509; "BET FN Ship To Name 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Name 2';
-            Description = 'FN';
         }
         field(5407510; "BET FN Ship To Address"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Address';
-            Description = 'FN';
         }
         field(5407511; "BET FN Ship To Address 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Address 2';
-            Description = 'FN';
         }
         field(5407512; "BET FN Ship To City"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to City';
-            Description = 'FN';
         }
         field(5407513; "BET FN Ship To Contact"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Contact';
-            Description = 'FN';
         }
         field(5407514; "BET FN Ship To Posting Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Post Code';
-            Description = 'FN';
             TableRelation = "Post Code";
             //This property is currently not supported
             //TestTableRelation = false;
@@ -463,20 +383,17 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to County';
-            Description = 'FN';
         }
         field(5407516; "BET FN Ship To Cntry Rgn Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Country/Region Code';
-            Description = 'FN';
             TableRelation = "Country/Region";
         }
         field(5407517; "BET FN Per Order One Whse Shpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Per Order one Whs.Shipment';
-            Description = 'FN BEDAV LT 27.04.15';
         }
         field(5407518; "BET FN MDE Sorting Sequence"; Integer)
         {
@@ -532,7 +449,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         }
         field(5407522; "BET FN Scan Started"; Boolean)
         {
-
             CalcFormula = Exist("BET FN Package Line" WHERE("Shipment No." = FIELD("No.")));
             Caption = 'Scan Started';
             Description = 'FN MDE BEDAV FL 11.03.16';
@@ -583,27 +499,65 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Block Reason Code';
-            Description = 'FN BEDAV FD 26.01.17';
             TableRelation = "BET FN Customer Block Reason";
         }
         field(5407529; "BET FN Customer Block Rsn Desc"; Text[50])
         {
-
             CalcFormula = Lookup("BET FN Customer Block Reason".Description WHERE(Code = FIELD("BET FN Customer Block Rsn Code")));
             Caption = 'Customer Block Reason Description';
-            Description = 'FN BEDAV FD 26.01.17';
             Editable = false;
             FieldClass = FlowField;
         }
         #region [pmde]
-        field(5407530; "Picking Type"; Option)
+        field(5407530; "BET FN Picking Type"; Option)
         {
             Caption = 'Picking Type';
             DataClassification = ToBeClassified;
-            Description = 'beterna SFI 09.04.20 PMDE';
             OptionCaption = 'Single Order,Multi Order,One Item Order';
             OptionMembers = "Single Order","Multi Order","One Item Order";
         }
         #endregion [pmde]
+    }
+
+    keys
+    {
+        // Fashion Keys:
+        // key(Key3; "Destination Type", "Destination No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key4; "Allocation Document No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key5; "Shipping Agent Code")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key6; "Source Type", "Source Subtype", "Source No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key7; "MDE Sorting Sequence")
+        // {
+        // }
+        // key(Key8; "Shipment Date", "Document Status")
+        // {
+        // }
+        key(Key1; "BET FN Destination Type", "BET FN Destination No")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key2; "BET FN Allocation Document No")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key3; "BET FN Source Type", "BET FN Source Subtype", "BET FN Source No")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key4; "BET FN MDE Sorting Sequence")
+        {
+        }
     }
 }

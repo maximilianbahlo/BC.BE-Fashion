@@ -66,7 +66,7 @@ table 5407651 "BET FN Purchase Order Split Ln"
         field(10; "Lead Time Calculation"; DateFormula)
         {
             DataClassification = CustomerContent;
-            Caption = 'Transport Time';
+            Caption = 'Lead Time Calculation';
 
             trigger OnValidate()
             begin
@@ -77,7 +77,7 @@ table 5407651 "BET FN Purchase Order Split Ln"
         {
 
             CalcFormula = Lookup(Item.Description WHERE("No." = FIELD("Item No.")));
-            Caption = 'Item Descritption';
+            Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -87,7 +87,6 @@ table 5407651 "BET FN Purchase Order Split Ln"
             CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = FIELD("Item No."),
                                                                                 "Colour Code" = FIELD(Colour)));
             Caption = 'Colour Description';
-            Description = 'BEDAV USC 20.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -210,6 +209,106 @@ table 5407651 "BET FN Purchase Order Split Ln"
         {
             DataClassification = CustomerContent;
             Caption = 'Variant 20';
+        }
+        field(121; "Variant 21"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 21';
+        }
+        field(122; "Variant 22"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 22';
+        }
+        field(123; "Variant 23"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 23';
+        }
+        field(124; "Variant 24"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 24';
+        }
+        field(125; "Variant 25"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 25';
+        }
+        field(126; "Variant 26"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 26';
+        }
+        field(127; "Variant 27"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 27';
+        }
+        field(128; "Variant 28"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 28';
+        }
+        field(129; "Variant 29"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 29';
+        }
+        field(130; "Variant 30"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 30';
+        }
+        field(131; "Variant 31"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 31';
+        }
+        field(132; "Variant 32"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 32';
+        }
+        field(133; "Variant 33"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 33';
+        }
+        field(134; "Variant 34"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 34';
+        }
+        field(135; "Variant 35"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 35';
+        }
+        field(136; "Variant 36"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 36';
+        }
+        field(137; "Variant 37"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 37';
+        }
+        field(138; "Variant 38"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 38';
+        }
+        field(139; "Variant 39"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 39';
+        }
+        field(140; "Variant 40"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Variant 40';
         }
     }
 

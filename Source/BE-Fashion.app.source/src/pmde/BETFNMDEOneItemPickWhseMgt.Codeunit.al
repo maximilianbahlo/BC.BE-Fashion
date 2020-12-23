@@ -105,11 +105,11 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
                           (NoOfSumQuantity_L <= 1);
 
         if IsOneItemOrder_L then begin
-            if WarehouseShipmentHeader_PT."Picking Type" <> WarehouseShipmentHeader_PT."Picking Type"::"One Item Order" then begin
+            if WarehouseShipmentHeader_PT."BET FN Picking Type" <> WarehouseShipmentHeader_PT."BET FN Picking Type"::"One Item Order" then begin
                 //prüfung ob  Kom existiert, sollte nicht Fehlschlagen da ein WA nicht zurück gesetzt werden kann, wenn Komm Zeilen existieren
                 //Und bei WA erstellen existieren auch keine Komm Zeilen
                 //nur wichtig, wenn das Kennzeichen manuell umgestellt wird
-                WarehouseShipmentHeader_PT.Validate("Picking Type", WarehouseShipmentHeader_PT."Picking Type"::"One Item Order");
+                WarehouseShipmentHeader_PT.Validate("BET FN Picking Type", WarehouseShipmentHeader_PT."BET FN Picking Type"::"One Item Order");
                 WarehouseShipmentHeader_PT.Modify();
             end;
         end;

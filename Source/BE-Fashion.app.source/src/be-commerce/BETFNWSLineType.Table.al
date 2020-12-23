@@ -4,7 +4,7 @@
 /// </summary>
 table 5407559 "BET FN WS Line Type"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Webshop Line Type';
     DrillDownPageID = "BET FN WS Line Types";

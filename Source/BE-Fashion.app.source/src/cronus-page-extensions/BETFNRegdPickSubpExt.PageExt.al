@@ -21,10 +21,10 @@ pageextension 5079255 "BET FN Regd Pick Subp Ext" extends "Registered Pick Subfo
             field("Whse. Document Line No."; "Whse. Document Line No.")
             {
             }
-            field("Picking Carriage No."; "Picking Carriage No.")
+            field("Picking Carriage No."; "BET FN Picking Carriage No")
             {
             }
-            field("Picking Container No."; "Picking Container No.")
+            field("Picking Container No."; "BET FN Picking Container No")
             {
             }
             #endregion [pmde]

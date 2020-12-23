@@ -4,7 +4,7 @@
 /// </summary>
 page 5407584 "BET FN WS Document Lines Subp"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
 
     AutoSplitKey = true;
     Caption = 'Webshop Document Lines Sub';

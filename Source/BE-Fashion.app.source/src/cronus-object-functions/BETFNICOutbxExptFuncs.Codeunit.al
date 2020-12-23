@@ -17,7 +17,7 @@ codeunit 5079452 "BET FN IC Outbx Expt Funcs"
         ICOutboxExport_LC: Codeunit "IC Outbox Export";
     begin
         // beterna CLI 13.05.19
-        // Fashion IC
+        // [intercompany]
         ICOutboxExport_LC.SendToInternalPartner(ICOutboxTransaction_PT);
     end;
 }

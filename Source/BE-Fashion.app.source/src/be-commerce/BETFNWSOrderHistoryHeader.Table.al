@@ -4,7 +4,7 @@
 /// </summary>
 table 5407566 "BET FN WS Order History Header"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Webshop Order History Header';
     DrillDownPageID = "BET FN WS Order Histories";

@@ -4,7 +4,7 @@
 /// </summary>
 table 5407545 "BET FN Item Event Journal"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Store Event Journal';
     DataCaptionFields = "Event No.", "Item No.", "Source Type", "Source Code";

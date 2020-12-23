@@ -4,7 +4,7 @@
 /// </summary>
 table 5407542 "BET FN WS Cue"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 17.04.15 new fields 2007..2010
     // BEDAV SF 16.02.16 new fields 2011
 

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407542 "BET FN WS Interface"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV BC CW 11.05.15 WebshopChannel ducrchweg auf Code20
 
     SingleInstance = true;
@@ -69,7 +69,7 @@ codeunit 5407542 "BET FN WS Interface"
         WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
         WebshopItemSelection_LT.SetRange("Webshop Item", true);
         WebshopItemSelection_LT.SetFilter("Changed for Webshop at", '>=%1', ChangedSince_P);
-        ItemListExport_PX.SetWebshopChannel(WebshopChannel_P);  // BEDAV BE.Commerce CW 08.01.15
+        ItemListExport_PX.SetWebshopChannel(WebshopChannel_P);  // BEDAV [be-commerce] CW 08.01.15
         ItemListExport_PX.SetTableView(WebshopItemSelection_LT);
     end;
 

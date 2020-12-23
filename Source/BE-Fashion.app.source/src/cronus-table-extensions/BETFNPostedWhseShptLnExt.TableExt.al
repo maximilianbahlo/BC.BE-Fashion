@@ -4,20 +4,10 @@
 /// </summary>
 tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Shipment Line"
 {
-    // Fashion Keys:  Item No.
     // 
     // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
     // beterna CLI 09.12.2018 - Feld 5079225Product Group Code im zuge Upgrade auf BC130 gelöscht
-
-    // Alte Fashion Keys:
-    // key(Key4; "Source Type", "Source Subtype", "Source No.", "Source Line No.")
-    // {
-    //     SumIndexFields = Quantity, Amount, "Amount (LCY)";
-    // }
-    // key(Key5; "Item No.")
-    // {
-    // }
 
     fields
     {
@@ -25,7 +15,6 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
         {
             DataClassification = CustomerContent;
             Caption = 'Allocation Document No.';
-            Description = 'FN';
         }
         field(5079202; "BET FN Sales Order Outstd Qty"; Decimal)
         {
@@ -35,7 +24,6 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
                                                                          "Line No." = FIELD("Source Line No.")));
             Caption = 'Sales Order Outst. Qty.';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -43,28 +31,24 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            Description = 'FN';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            Description = 'FN';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            Description = 'FN';
             TableRelation = "BET FN EAN".Code WHERE("Item No." = FIELD("Item No."),
                                             "Colour Code" = FIELD("BET FN Colour"),
                                             "Size Run" = FIELD("BET FN Size Run"),
@@ -74,14 +58,12 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
         {
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
-            Description = 'FN, beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(5079226; "BET FN Header Status"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Header Status';
-            Description = 'FN';
             Editable = false;
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
@@ -90,14 +72,12 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
-            Description = 'FN BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
         }
         field(5079228; "BET FN Size Sequence"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Size Sequence';
-            Description = 'FN';
             Editable = false;
         }
         field(5079230; "BET FN Unit Price"; Decimal)
@@ -106,7 +86,6 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Price';
-            Description = 'FN';
             Editable = false;
         }
         field(5079231; "BET FN Line Discount Pctg"; Decimal)
@@ -115,7 +94,6 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             BlankZero = true;
             Caption = 'Line Discount %';
             DecimalPlaces = 0 : 5;
-            Description = 'FN';
             Editable = false;
             MaxValue = 100;
             MinValue = 0;
@@ -126,7 +104,6 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Amount';
-            Description = 'FN';
             Editable = false;
         }
         field(5079233; "BET FN Amount LCY"; Decimal)
@@ -135,14 +112,12 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Amount (LCY)';
-            Description = 'FN';
             Editable = false;
         }
         field(5079234; "BET FN Currency Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Currency Code';
-            Description = 'FN';
             Editable = false;
             TableRelation = Currency;
         }
@@ -150,25 +125,22 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
         {
             DataClassification = CustomerContent;
             Caption = 'Latest Shipment Date';
-            Description = 'FN';
         }
         field(5407507; "BET FN Item No 2"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
-            Description = 'FN';
 
             trigger OnLookup()
             var
                 Item_LT: Record Item;
             begin
-                //BEDAV EB LT 27.02.14...
                 Item_LT.Reset();
                 Item_LT.Get("Item No.");
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then;
-                //...BEDAV EB LT 27.02.14
             end;
         }
+        #region FN Scan
         field(5407508; "BET FN Quantity For Manual Pkg"; Decimal)
         {
             DataClassification = CustomerContent;
@@ -178,5 +150,19 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             Description = 'FN Scan';
             MinValue = 0;
         }
+        #endregion FN Scan
+    }
+
+    keys
+    {
+        // Fashion Keys:  Item No.
+        // Alte Fashion Keys:
+        // key(Key4; "Source Type", "Source Subtype", "Source No.", "Source Line No.")
+        // {
+        //     SumIndexFields = Quantity, Amount, "Amount (LCY)";
+        // }
+        // key(Key5; "Item No.")
+        // {
+        // }
     }
 }

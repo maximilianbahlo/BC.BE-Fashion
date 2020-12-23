@@ -4,7 +4,7 @@
 /// </summary>
 page 5407576 "BET FN WS Vendor Colours"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     ApplicationArea = All;

@@ -4,7 +4,7 @@
 /// </summary>
 tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
 {
-    // Fashion KS
+    // [customer-structure]
     // 
     // BEDAV SF 16.02.16 Vorm löschen prüfen, ob in Verwendung
     // BEDAV SF 14.03.16 new field 5079200 .. 5079202 Struktur
@@ -14,11 +14,11 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
 
     fields
     {
+        #region [customer-structure]
         field(5079200; "BET FN Distribution Center"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Distribution Center';
-            Description = 'FN KS BEDAV SF 14.03.16';
 
             trigger OnValidate()
             var
@@ -33,7 +33,7 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
                 if "BET FN Distribution Center" then begin
                     //2. Ebene
                     DestinationCustomer_LT.Reset();
-                    DestinationCustomer_LT.SetRange("BET FN Head Establishment", "Customer No.");
+                    DestinationCustomer_LT.SetRange("BET FN Head Establishment No", "Customer No.");
                     if DestinationCustomer_LT.FindSet() then
                         repeat
                             if DestinationCustomer_LT."No." <> "Customer No." then
@@ -56,16 +56,16 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Ship-to-Addr. Cust. No.';
-            Description = 'FN KS BEDAV SF 14.03.16';
             TableRelation = "Ship-to Address"."Customer No.";
         }
         field(5079202; "BET FN Source Ship To Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Source Ship-to Code';
-            Description = 'FN KS BEDAV SF 14.03.16';
             TableRelation = "Ship-to Address".Code WHERE("Customer No." = FIELD("Customer No."));
         }
+        #endregion [customer-structure]
+        #region [edi]
         field(5079441; "BET FN No Of GLN"; Integer)
         {
 
@@ -76,5 +76,6 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
             Editable = false;
             FieldClass = FlowField;
         }
+        #endregion [edi]
     }
 }

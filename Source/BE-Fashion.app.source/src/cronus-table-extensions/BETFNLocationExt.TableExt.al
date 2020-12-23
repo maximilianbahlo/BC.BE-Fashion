@@ -4,10 +4,8 @@
 /// </summary>
 tableextension 5407866 "BET FN Location Ext" extends Location
 {
-    // Fashion Keys: Ranking,Sequence
-    //               Sequence
-    //               Ranking,Sequence for distribution
-    // Fashion BE.Commerce (BC)
+
+    // Fashion [be-commerce] (BC)
     // Fashion NOS - Feld 5079377 Name, Caption und CalcFormula geändert
     // Fashion WHS - Multipicking 2 Step Felder 5232695ff
     // 
@@ -27,7 +25,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
     // beterna USC 21.06.17 Prüfung Einstandspreis Umlagerung in Fkt. CheckValueEntryWithoutCostAmount (#922)
     // beterna USC 29.06.17 Feld 5079405 No Check Unit Cost necessary: Caption, CONFIRM und Textvariable korrigiert (#932)
     // FN beterna THK 07.07.17 - Feld 5232704
-    // beterna OST 12.01.18 BE.Commerce-Umstellung auf Events
+    // beterna OST 12.01.18 [be-commerce]-Umstellung auf Events
     // beterna USC 28.02.2018 - #1074 Code10 => Code20 bei Item Category Filter
     // beterna MTH 31.05.18 Anp. Feld "Advice Default Target Location"
     // beterna SFI 08.06.18 Ticket 1118 new field 5232705 Lagerortgruppenfilter Einstandspreis
@@ -37,23 +35,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
     //                          "CheckValueEntryWithoutCostAmount" in COD5138712 ausgelagert
     // beterna KWE 16.08.2019 - OnDelete() in COD5407827 ausgelagert
     //                        - Use Cross-Docking - OnValidate() & Directed Put-away and Pick - OnValidate() FN-Code entfernt
-
-    // Alte FN Keys
-    // key(Key4; Ranking, Sequence)
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key5; Sequence)
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key6; Ranking, "Sequence for distribution")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key7; "Attached to Company")
-    // {
-    // }
 
     fields
     {
@@ -85,19 +66,19 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
+        #region [nos]
         field(5079242; "BET FN Replenishment From Loc"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Replenishment from Location';
-            Description = 'FN NOS';
             TableRelation = Location;
         }
         field(5079243; "BET FN Sequence For Distrn"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Sequence for distribution';
-            Description = 'FN NOS';
         }
+        #endregion [nos]
         field(5079244; "BET FN Ranking Base"; Integer)
         {
             DataClassification = CustomerContent;
@@ -185,18 +166,18 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Direct Shipment';
         }
+        #region [nos]
         field(5079350; "BET FN Allocated Transtloc"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Allocated Transitlocation';
-            Description = 'FN NOS';
             TableRelation = Location;
         }
+        #endregion [nos]
         field(5079351; "BET FN Location Price Group"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Location Price Group';
-            Description = 'FN FL 26.09.14 - Table Filter beachten';
             TableRelation = "Customer Price Group".Code WHERE("BET FN Currency Code" = FILTER(= ''),
                                                                "Price Includes VAT" = CONST(true));
         }
@@ -232,7 +213,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
 
             Caption = 'Colour Filter';
-            Description = 'FN USC 14.10.15 Code10 => Code35';
             FieldClass = FlowFilter;
             TableRelation = "BET FN Colour";
         }
@@ -260,7 +240,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
 
             Caption = 'Item Category Filter';
-            Description = 'FN, USC 28.02.18 Code10 => Code20';
             FieldClass = FlowFilter;
             TableRelation = "Item Category";
         }
@@ -274,6 +253,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Check Printjob Exists Whs.Shp.';
         }
+        #region [advice]
         field(5079398; "BET FN Advice Def Target Loc"; Code[10])
         {
             DataClassification = CustomerContent;
@@ -312,6 +292,8 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Advice Location';
         }
+        #endregion [advice]
+        #region [edi]
         field(5079401; "BET FN No Of GLN"; Integer)
         {
 
@@ -321,11 +303,11 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Editable = false;
             FieldClass = FlowField;
         }
+        #endregion [edi]
         field(5079402; "BET FN Attached To Company"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Attached to Company';
-            Description = 'FN BSF 09.07.2015';
             TableRelation = Company;
 
             trigger OnValidate()
@@ -374,17 +356,14 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'No Check Unit Cost necessary';
-            Description = 'FN FL 19.04.16';
 
             trigger OnValidate()
             var
                 PostWithoutUnitCostQst: Label 'Post any Pos. Adjustment without Unit Cost for Location %1. Continue?', Comment = '%1';
             begin
-                // Fashion BEDAV FL 20.04.16 ...
                 if "BET FN No Check Unit Cost Nec" and (CurrFieldNo = FieldNo("BET FN No Check Unit Cost Nec")) then
                     if not Confirm(PostWithoutUnitCostQst, false, Code) then
                         Validate("BET FN No Check Unit Cost Nec", false);
-                // ...Fashion BEDAV FL 20.04.16
             end;
         }
         field(5138632; "BET FN Global Dim 1 Code"; Code[20])
@@ -392,7 +371,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             CaptionClass = '1,1,1';
             Caption = 'Global Dimension 1 Code';
-            Description = 'FN THK 27.03.14; USC 04.04.16 Code10 => Code20';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(1));
 
             trigger OnValidate()
@@ -407,7 +385,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             CaptionClass = '1,1,2';
             Caption = 'Global Dimension 2 Code';
-            Description = 'FN THK 27.03.14; USC 04.04.16 Code10 => Code20';
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
 
             trigger OnValidate()
@@ -421,133 +398,113 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Description';
-            Description = 'FN LT 04.05.15';
         }
         field(5138635; "BET FN Allow SalesInv ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Sales Inv. with ItemShip';
-            Description = 'FN FL 23.02.16';
         }
         field(5138636; "BET FN Allow SalesCrM ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Sales CrM. with ItemShip';
-            Description = 'FN FL 23.02.16';
         }
         field(5138637; "BET FN Allow PurchInv ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Purch Inv. with ItemShip';
-            Description = 'FN FL 23.02.16';
         }
         field(5138638; "BET FN Allow PurchCrM ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Purch CrM. with ItemShip';
-            Description = 'FN FL 23.02.16';
         }
         field(5232650; "BET FN Purchase Ret Bin Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Return Bin Code';
-            Description = 'FN WHS';
             TableRelation = Bin.Code WHERE("Location Code" = FIELD(Code));
         }
         field(5232651; "BET FN Sales Return Bin Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Return Bin Code';
-            Description = 'FN WHS';
             TableRelation = Bin.Code WHERE("Location Code" = FIELD(Code));
         }
         field(5232684; "BET FN Avail Loc Gr Pos Trans"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Loc. Group Pos.Transf.';
-            Description = 'FN BEDAV SF 14.06.16';
             TableRelation = "BET FN Location Group";
         }
         field(5232685; "BET FN Avail Loc Gr Neg Trans"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Loc. Group Neg.Transf.';
-            Description = 'FN BEDAV SF 14.06.16';
             TableRelation = "BET FN Location Group";
         }
         field(5232686; "BET FN Avail Loc Gr Prod Model"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Loc. Group Prod.Model';
-            Description = 'FN BEDAV SF 19.05.16';
             TableRelation = "BET FN Location Group";
         }
         field(5232687; "BET FN Avail LocGr Prod Ingred"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Loc. Group Prod.Ingred.';
-            Description = 'FN BEDAV SF 19.05.16';
             TableRelation = "BET FN Location Group";
         }
         field(5232688; "BET FN Available Loc Gr Mdl"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Loc. Group Ass. Model';
-            Description = 'FN BEDAV SF 09.05.16';
             TableRelation = "BET FN Location Group";
         }
         field(5232689; "BET FN Avail Loc Gr Ingred"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Loc. Group Ass. Ingredient';
-            Description = 'FN BEDAV SF 09.05.16';
             TableRelation = "BET FN Location Group";
         }
         field(5232690; "BET FN Available Loc Gr Purch"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Loc. Group Purchase';
-            Description = 'FN WHS';
             TableRelation = "BET FN Location Group";
         }
         field(5232691; "BET FN Available Loc Gr Sales"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Loc. Group Sales';
-            Description = 'FN WHS';
             TableRelation = "BET FN Location Group";
         }
         field(5232692; "BET FN Available Loc Gr Invt"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Loc. Group Inventory';
-            Description = 'FN WHS';
             TableRelation = "BET FN Location Group";
         }
         field(5232693; "BET FN Available Invt Zn Gr"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Inventory Zone Group';
-            Description = 'FN WHS';
             TableRelation = "BET FN Zone Group";
         }
         field(5232694; "BET FN Allocation Zone Group"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Allocation Zone Group';
-            Description = 'FN WHS';
             TableRelation = "BET FN Zone Group";
         }
+        #region FN WHS Multipicking 2 Step
         field(5232695; "BET FN 2MP Allowed"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = '2 Step Multipicking allowed';
-            Description = 'FN WHS Multipicking 2 Step';
 
             trigger OnValidate()
             begin
-                // Fashion WHS...
-                // BEDAV FL 07.04.16...
                 if not "BET FN 2MP Allowed" then begin
                     "BET FN 2MP Sales Ord Max Lns" := 0;
                     "BET FN 2MP Sales Ord Max Qty" := 0;
@@ -555,56 +512,48 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                     "BET FN 2MP Max No Of Sales Ord" := 0;
                     "BET FN 2MP Pick From Zone" := '';
                 end;
-                // ...BEDAV FL 07.04.16
-                //  ...Fashion WHS
             end;
         }
         field(5232696; "BET FN 2MP Sales Ord Max Lns"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. S. O. max. Lines';
-            Description = 'FN WHS Multipicking 2 Step';
             MinValue = 0;
         }
         field(5232697; "BET FN 2MP Sales Ord Max Qty"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. S. O. max. Qty';
-            Description = 'FN WHS Multipicking 2 Step';
             MinValue = 0;
         }
         field(5232698; "BET FN 2MP Sales Ord Max SKU"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. S. O. max. SKU Q';
-            Description = 'FN WHS Multipicking 2 Step';
             MinValue = 0;
         }
         field(5232699; "BET FN 2MP Max No Of Sales Ord"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. max. No. of S. O';
-            Description = 'FN WHS Multipicking 2 Step';
             MinValue = 0;
         }
         field(5232700; "BET FN 2MP Pick From Zone"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = '2 St. Multip. Pick from Zone';
-            Description = 'FN WHS Multipicking 2 Step';
             TableRelation = Zone.Code WHERE("Location Code" = FIELD(Code));
         }
+        #endregion FN WHS Multipicking 2 Step
         field(5232701; "BET FN Trans With Inv Cr Memo"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer with Invoice/Credit Memo';
-            Description = 'FN BEDAV TJ 08.02.17';
         }
         field(5232702; "BET FN Buying From Vendor No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
-            Description = 'FN BEDAV TJ 08.02.17';
             TableRelation = Vendor WHERE(Blocked = CONST(" "));
 
             trigger OnValidate()
@@ -619,7 +568,6 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Sell-to Customer No.';
-            Description = 'FN BEDAV TJ 08.02.17';
             TableRelation = Customer;
 
             trigger OnValidate()
@@ -634,32 +582,61 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Avail. Loc. Group Sales Order';
-            Description = 'FN beterna THK 07.07.17';
             TableRelation = "BET FN Location Group";
         }
         field(5232705; "BET FN Loc Gr Fltr Ut Cst Calc"; Code[10])
         {
-
             Caption = 'Loc.Group Filter Unit Cost Calculate';
             DataClassification = CustomerContent;
-            Description = 'FN beterna SFI 08.06.18';
             TableRelation = "BET FN Location Group";
         }
         field(5232706; "BET FN Area"; Code[10])
         {
-
             Caption = 'Area';
             DataClassification = CustomerContent;
-            Description = 'FN beterna FD 05.09.18';
         }
         field(5232707; "BET FN Area Name"; Text[30])
         {
 
             CalcFormula = Lookup(Area.Text WHERE(Code = FIELD("BET FN Area")));
             Caption = 'Area Name';
-            Description = 'FN beterna FD 05.09.18';
             Editable = false;
             FieldClass = FlowField;
+        }
+    }
+
+    keys
+    {
+        // Fashion Keys: Ranking,Sequence
+        //               Sequence
+        //               Ranking,Sequence for distribution
+        //
+        // Alte FN Keys
+        // key(Key4; Ranking, Sequence)
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key5; Sequence)
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key6; Ranking, "Sequence for distribution")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key7; "Attached to Company")
+        // {
+        // }
+        key(Key1; "BET FN Ranking", "BET FN Sequence")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key2; "BET FN Ranking", "BET FN Sequence For Distrn")
+        {
+            MaintainSIFTIndex = false;
+        }
+        key(Key3; "BET FN Attached to Company")
+        {
         }
     }
 }

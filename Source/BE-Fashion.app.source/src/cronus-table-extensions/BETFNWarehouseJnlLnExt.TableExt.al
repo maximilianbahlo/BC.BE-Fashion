@@ -35,14 +35,12 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
-            Description = 'FN WHS';
             TableRelation = Item."Vendor Item No.";
         }
         field(5232651; "BET FN EAN"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'EAN';
-            Description = 'FN WHS';
 
             trigger OnValidate()
             var
@@ -65,21 +63,18 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
         {
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
-            Description = 'FN WHS, beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(5232653; "BET FN Item Ledger Entry No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry No.';
-            Description = 'FN WHS';
             TableRelation = "Item Ledger Entry";
         }
         field(5232654; "BET FN Item No 2"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
-            Description = 'FN WHS';
 
             trigger OnLookup()
             var
@@ -116,7 +111,6 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run';
-            Description = 'FN WHS';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -132,7 +126,6 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
         {
             DataClassification = CustomerContent;
             Caption = 'Size';
-            Description = 'FN WHS';
             TableRelation = "BET FN Sizes Assigned".Size WHERE("Size Run" = FIELD("BET FN Size Run"));
 
             trigger OnValidate()
@@ -148,7 +141,6 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
         {
             DataClassification = CustomerContent;
             Caption = 'Colour';
-            Description = 'FN WHS BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
 
             trigger OnValidate()
@@ -164,13 +156,21 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
         {
             DataClassification = CustomerContent;
             Caption = 'From Item Journal Line';
-            Description = 'FN WHS';
         }
         field(5232671; "BET FN Container No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Container No.';
-            Description = 'FN WHS BEDAV FL 18.02.16';
         }
+    }
+
+    keys
+    {
+        // Fashion Key:
+        // key(Key2; "Item No.", "Location Code", "Entry Type", "From Bin Type Code", "Variant Code", "Unit of Measure Code")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Qty. (Absolute, Base)", "Qty. (Absolute)";
+        // }
     }
 }

@@ -4,7 +4,7 @@
 /// </summary>
 page 5407581 "BET FN WS Line Types"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     PageType = List;

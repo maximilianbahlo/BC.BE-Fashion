@@ -4,7 +4,7 @@
 /// </summary>
 table 5407560 "BET FN WS Document Header"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 16.02.16 new fields 1428, 428
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 

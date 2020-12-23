@@ -4,7 +4,7 @@
 /// </summary>
 page 5407602 "BET FN Http Request Event Jnl"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

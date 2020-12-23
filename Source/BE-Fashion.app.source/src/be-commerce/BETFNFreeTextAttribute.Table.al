@@ -4,7 +4,7 @@
 /// </summary>
 table 5407552 "BET FN Free Text Attribute"
 {
-    // BE.Commerce
+    // [be-commerce]
     // BEDAV SF 16.02.16 FF angepasst Description --> Fieldno
 
     Caption = 'Free Text Attribute';

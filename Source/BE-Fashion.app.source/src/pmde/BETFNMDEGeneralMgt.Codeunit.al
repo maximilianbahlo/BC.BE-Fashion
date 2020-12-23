@@ -339,11 +339,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
                     WarehouseActivityHeader_PT.SetRange(Type, WarehouseActivityHeader_PT.Type::Pick);
                     case PickingType_P of
                         PickingType_P::"Multi Order":
-                            WarehouseActivityHeader_PT.SetRange("Picking Type", WarehouseActivityHeader_PT."Picking Type"::"Multi Order");
+                            WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"Multi Order");
                         PickingType_P::"Single Order":
-                            WarehouseActivityHeader_PT.SetRange("Picking Type", WarehouseActivityHeader_PT."Picking Type"::"Single Order");
+                            WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"Single Order");
                         PickingType_P::"One Item Order":
-                            WarehouseActivityHeader_PT.SetRange("Picking Type", WarehouseActivityHeader_PT."Picking Type"::"One Item Order");
+                            WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"One Item Order");
                     end;
                     if not (PAGE.RunModal(PAGE::"BET FN MDE Warehouse Activ Lt", WarehouseActivityHeader_PT) = ACTION::LookupOK) then begin
                         Clear(WarehouseActivityHeader_PT);
@@ -362,11 +362,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
             WarehouseActivityHeader_PT.SetRange(Type, WarehouseActivityHeader_PT.Type::Pick);
             case PickingType_P of
                 PickingType_P::"Multi Order":
-                    WarehouseActivityHeader_PT.SetRange("Picking Type", WarehouseActivityHeader_PT."Picking Type"::"Multi Order");
+                    WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"Multi Order");
                 PickingType_P::"Single Order":
-                    WarehouseActivityHeader_PT.SetRange("Picking Type", WarehouseActivityHeader_PT."Picking Type"::"Single Order");
+                    WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"Single Order");
                 PickingType_P::"One Item Order":
-                    WarehouseActivityHeader_PT.SetRange("Picking Type", WarehouseActivityHeader_PT."Picking Type"::"One Item Order");
+                    WarehouseActivityHeader_PT.SetRange("BET FN Picking Type", WarehouseActivityHeader_PT."BET FN Picking Type"::"One Item Order");
             end;
             // beterna SFI 06.05.20...
             //Temp. Whs Activ Sammeln, bei maximaler Anzahl aufhören
@@ -429,11 +429,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
         WarehouseActivityHeader_LT.SetRange(Type, WarehouseActivityHeader_LT.Type::Pick);
         case PickingType_P of
             PickingType_P::"Multi Order":
-                WarehouseActivityHeader_LT.SetRange("Picking Type", WarehouseActivityHeader_LT."Picking Type"::"Multi Order");
+                WarehouseActivityHeader_LT.SetRange("BET FN Picking Type", WarehouseActivityHeader_LT."BET FN Picking Type"::"Multi Order");
             PickingType_P::"Single Order":
-                WarehouseActivityHeader_LT.SetRange("Picking Type", WarehouseActivityHeader_LT."Picking Type"::"Single Order");
+                WarehouseActivityHeader_LT.SetRange("BET FN Picking Type", WarehouseActivityHeader_LT."BET FN Picking Type"::"Single Order");
             PickingType_P::"One Item Order":
-                WarehouseActivityHeader_LT.SetRange("Picking Type", WarehouseActivityHeader_LT."Picking Type"::"One Item Order");
+                WarehouseActivityHeader_LT.SetRange("BET FN Picking Type", WarehouseActivityHeader_LT."BET FN Picking Type"::"One Item Order");
         end;
         // beterna SFI 06.05.20...
         //Temp. Whs Activ Sammeln, bei maximaler Anzahl aufhören

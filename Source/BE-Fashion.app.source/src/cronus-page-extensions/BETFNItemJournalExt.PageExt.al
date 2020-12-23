@@ -201,14 +201,14 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
-                        Caption = 'Itemno.';
+                        Caption = 'Item No.';
                         Editable = false;
                     }
                     field(LastScanItemDescription_G; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item Description.';
-                        Caption = 'Itemdescription';
+                        Caption = 'Item Description';
                         Editable = false;
                     }
                     field("LastScanColour_G + '  ' + LastScanColourText_G"; LastScanColour_G + '  ' + LastScanColourText_G)

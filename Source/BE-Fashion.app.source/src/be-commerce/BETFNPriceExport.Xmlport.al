@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407547 "BET FN Price Export"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
     // BEDAV SF 16.02.16 price includes vat
 
     Caption = 'Price Export';

@@ -4,21 +4,13 @@
 /// </summary>
 tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
 {
-    // Fashion Key:
-    // key(Key3; "EDI Unit of Measure Code")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-
-    // Fashion Keys:  EDI Unit of Measure Code
-
     fields
     {
+        #region [edi]
         field(5079440; "BET FN EDI Unit Of Meas Code"; Text[3])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Unit of Measure Code';
-            Description = 'FN EDI';
 
             trigger OnValidate()
             var
@@ -33,6 +25,21 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
                         Error(IsAlreadyInUseErr, FieldCaption("BET FN EDI Unit Of Meas Code"), "BET FN EDI Unit Of Meas Code", TableCaption(), UnitOfMeasure_LT.Code);
                 end;
             end;
+        }
+        #endregion [edi]
+    }
+    keys
+    {
+        // Fashion Keys:  EDI Unit of Measure Code
+        //
+        // Fashion Key:
+        // key(Key3; "EDI Unit of Measure Code")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        key(Key3; "BET FN EDI Unit Of Meas Code")
+        {
+            MaintainSIFTIndex = false;
         }
     }
 }

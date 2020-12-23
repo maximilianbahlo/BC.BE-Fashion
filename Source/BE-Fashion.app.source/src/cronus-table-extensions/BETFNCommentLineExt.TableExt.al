@@ -43,7 +43,6 @@ tableextension 5407684 "BET FN Comment Line Ext" extends "Comment Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Picking Document';
-            Description = 'FN WHS';
         }
     }
 }

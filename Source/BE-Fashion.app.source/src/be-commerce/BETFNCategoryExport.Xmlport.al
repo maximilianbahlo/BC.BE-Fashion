@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407544 "BET FN Category Export"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
 
     Caption = 'Category Export';
     Direction = Export;

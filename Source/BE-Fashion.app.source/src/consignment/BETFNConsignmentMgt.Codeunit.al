@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407705 "BET FN Consignment Mgt"
 {
-    // !!!!! KOMPLETE CODEUNIT IST KONSI !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    // !!!!! KOMPLETE CODEUNIT IST [consignment] !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     // beterna CLI 17.10.2018 - #1223 Fkt. CheckVendorConsignmentVendor -> hartes GET auf KReditor entfernt
     // beterna SKe 08.04.2019 - SetProcessedOnEDIExportEntry() (EPIC #12679).
     // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
@@ -343,7 +343,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             exit;
 
         SetConsignmentValues(PhysInventoryOrderLine_PT."Item No.", PhysInventoryOrderLine_PT."Variant Code", PhysInventoryOrderLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
-        // Inventur für KONSI Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
+        // Inventur für [consignment] Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
         if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
             Error(ItemWithConsignmentTypeNotAvailableErr, PhysInventoryOrderLine_PT."Item No.", Format(RetailConsignmentType_L));
 
@@ -375,7 +375,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
 
         SetConsignmentValues(PhysInvtRecordingLine_PT."Item No.", PhysInvtRecordingLine_PT."Variant Code", PhysInvtRecordingLine_PT."Location Code", RetailConsignmentType_L, GenProdPostingGroup_L, InventoryPostingGroup_L);
-        // Inventur für KONSI Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
+        // Inventur für [consignment] Artikel vom Typ "Konsignation OHNE Bestand" darf nicht einen Inventurauftrag überführt werden!!!
         if RetailConsignmentType_L = RetailConsignmentType_L::"Consignment (No Inventory)" then
             Error(CouldNotUseItemWithConsignmentTypeErr, PhysInvtRecordingLine_PT."Item No.", Format(RetailConsignmentType_L));
 
@@ -630,7 +630,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         ConsignmentWithoutRelationToPostedDocumentErr: Label 'In Line %1 is a conisgnment item wihtout relation to a posted document. %2 - %3 - %4', Comment = '%1 %2 %3 %4';
     begin
-        // In EK-RG / EK-GS Beleg darf es keine Zeilen mit KONSI Artikeln geben, welche nicht über "Lieferzeilen holen" "Rücklieferzeilen holen" übernommen wurden
+        // In EK-RG / EK-GS Beleg darf es keine Zeilen mit [consignment] Artikeln geben, welche nicht über "Lieferzeilen holen" "Rücklieferzeilen holen" übernommen wurden
         if not (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) then
             exit;
 
@@ -686,7 +686,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
                 // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
 
-                // Weitere Postenarten wie Verbrauch, Produktion,... wird nicht geprüft, da zu erwarten ist, dass es diese Postenart nicht für Retail KONSI Artikel gibt...
+                // Weitere Postenarten wie Verbrauch, Produktion,... wird nicht geprüft, da zu erwarten ist, dass es diese Postenart nicht für Retail [consignment] Artikel gibt...
                 end;
             // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
             // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
@@ -703,7 +703,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
                 // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
                 // Posten vom Typ Zugang darf es geben, da Abverkäufe und ggf. Abgänge per SLSRPT gemeldet werden und die EK-Rechnung immer inkl. Lieferung gebucht wird...
-                // Weitere Postenarten wie Verbrauch, Produktion,... wird nicht geprüft, da zu erwarten ist, dass es diese Postenart nicht für Retail KONSI Artikel gibt...
+                // Weitere Postenarten wie Verbrauch, Produktion,... wird nicht geprüft, da zu erwarten ist, dass es diese Postenart nicht für Retail [consignment] Artikel gibt...
                 // Artikelpostenart = Einkaufs & Verkauf muss erlaubt sein.
                 // Für einen Verkauf als Bestandszugang aus POS (Kundenretoure) wird im Prozess anschließend eine abzuarbeitende Postentabelle geschrieben, aus welcher per Scheduler EK-Bestellungen mengenneutral ( + / - Menge) gebucht werden
                 end;

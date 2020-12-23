@@ -9,17 +9,17 @@ pageextension 5079256 "BET FN Warehouse Picks Ext" extends "Warehouse Picks"
         addafter("No.")
         {
             #region [pmde]
-            field("Picking Type"; "Picking Type")
+            field("Picking Type"; "BET FN Picking Type")
             {
                 Editable = false;
             }
-            field("Whse. Document Type"; "Whse. Document Type")
+            field("Whse. Document Type"; "BET FN Whse Document Type")
             {
             }
-            field("Whse. Document No."; "Whse. Document No.")
+            field("Whse. Document No."; "BET FN Whse Document No")
             {
             }
-            field("Picking Carriage No."; "Picking Carriage No.")
+            field("Picking Carriage No."; "BET FN Picking Carriage No")
             {
                 Editable = false;
             }

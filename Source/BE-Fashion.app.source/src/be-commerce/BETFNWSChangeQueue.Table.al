@@ -4,7 +4,7 @@
 /// </summary>
 table 5407556 "BET FN WS Change Queue"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     Caption = 'Webshop Change Queue';
     DrillDownPageID = "BET FN WS Change Queue";

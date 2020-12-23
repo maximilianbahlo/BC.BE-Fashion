@@ -4,7 +4,7 @@
 /// </summary>
 page 5407579 "BET FN WS Properties Selctns"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     UsageCategory = Administration;

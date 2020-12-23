@@ -16,7 +16,7 @@ table 5079279 "BET FN Price Mgt Location"
             DataClassification = CustomerContent;
             Caption = 'Document No.';
             Description = 'BEDAV USC 18.12.14 Code10 => Code20';
-            TableRelation = "BET FN Posted Price Mgt";
+            TableRelation = "BET FN Posted Price Mgt Header";
         }
         field(2; "Location Code"; Code[10])
         {

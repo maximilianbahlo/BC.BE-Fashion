@@ -4,7 +4,7 @@
 /// </summary>
 page 5407588 "BET FN WS Doc Lns Arch Subp"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     AutoSplitKey = true;
     Caption = 'Webshop Document Lines Arch. S';

@@ -373,14 +373,14 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the Item No.';
-                        Caption = 'Itemno.';
+                        Caption = 'Item No.';
                         Editable = false;
                     }
                     field(LastScanItemDescription_G; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the item description of the scanned item.';
-                        Caption = 'Itemdescription';
+                        Caption = 'Item Description';
                         Editable = false;
                     }
                     field("LastScanColour_G + '  ' + LastScanColourText_G"; LastScanColour_G + '  ' + LastScanColourText_G)
@@ -475,10 +475,10 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecordRef_LRR: RecordRef;
                 begin
-                    // Fashion FDOC ...
+                    // [fashion-documents] ...
                     RecordRef_LRR.GetTable(Rec);
                     FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
-                    // ...Fashion FDOC
+                    // ...[fashion-documents]
                 end;
             }
         }

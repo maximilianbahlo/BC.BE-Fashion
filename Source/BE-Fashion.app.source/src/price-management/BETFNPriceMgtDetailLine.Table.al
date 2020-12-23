@@ -20,7 +20,7 @@ table 5079253 "BET FN Price Mgt Detail Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Document No.';
-            TableRelation = "BET FN Price Mgt";
+            TableRelation = "BET FN Price Mgt Header";
         }
         field(2; "Line No."; Integer)
         {
@@ -282,7 +282,7 @@ table 5079253 "BET FN Price Mgt Detail Line"
 
     trigger OnDelete()
     var
-        PriceManagment_LT: Record "BET FN Price Mgt";
+        PriceManagment_LT: Record "BET FN Price Mgt Header";
         EntriesCannotBeDeletedErr: Label 'The price management detail line %1 cannot be deleted. The status of the document %2 is %3.', Comment = '%1 %2 %3';
     begin
         PriceManagment_LT.Get("Document No.");

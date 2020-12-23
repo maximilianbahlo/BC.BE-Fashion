@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5138662 "BET FN Warehouse Post Shpt FN"
 {
-    // Fashion BC,EDI,FK,IC
+    // [be-commerce],[edi],FK,IC
     // Fashion WHS PSB - Warehouse Entries im Stapel buchen
     // 
     // BEDAV FL 13.05.14 Fkt. PreparePosting inkl Einbindung in den Buchungsprozess

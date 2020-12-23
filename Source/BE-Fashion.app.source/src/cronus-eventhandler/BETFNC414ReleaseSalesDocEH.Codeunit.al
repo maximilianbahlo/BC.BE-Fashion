@@ -38,6 +38,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+        BETFNPrepaymentFashionMgt: Codeunit "BET FN Prepayment Fashion Mgt";
     begin
         if not PreviewMode then begin
             // [commission] Provisionszeilen erstellen.
@@ -52,6 +53,10 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
 
         // [cronus-object-functions] IC Source Company füllen.
         ReleaseSalesDocumentFcts_LC.SetICSourceCompanyInSalesDoc(SalesHeader);
+
+        // [prepayment] Create warehouse request.
+        if not PreviewMode then
+            BETFNPrepaymentFashionMgt.CreateWhseRequestForPendingPrepayment(SalesHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", 'OnAfterReopenSalesDoc', '', false, false)]

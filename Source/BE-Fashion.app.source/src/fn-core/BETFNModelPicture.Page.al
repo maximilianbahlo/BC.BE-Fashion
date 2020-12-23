@@ -4,7 +4,7 @@
 /// </summary>
 page 5232576 "BET FN Model Picture"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für FDOC
+    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
     // BEDAV DAN 08.11.16 Vereinheitlichung Funktionen für NAV 2017
     // beterna FD 21.06.17  - ShowCaption von PreviewPicture auf No gestellt
 

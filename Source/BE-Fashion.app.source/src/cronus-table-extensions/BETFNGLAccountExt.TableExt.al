@@ -10,7 +10,6 @@ tableextension 5407854 "BET FN GL Account Ext" extends "G/L Account"
         {
             DataClassification = CustomerContent;
             Caption = 'Create Cr. Memo';
-            Description = 'FN';
         }
     }
 

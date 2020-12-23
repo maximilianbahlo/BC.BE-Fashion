@@ -412,8 +412,8 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     begin
         FromExternal_G := FromExternal_P;
         WarehouseActivityHeader_GT.Get(WarehouseActivityHeader_GT.Type::Pick, WhseActivityNo_P);
-        if WarehouseActivityHeader_GT."Picking Carriage No." <> '' then
-            PickingCarriageHeader_GT.Get(WarehouseActivityHeader_GT."Picking Carriage No.");
+        if WarehouseActivityHeader_GT."BET FN Picking Carriage No" <> '' then
+            PickingCarriageHeader_GT.Get(WarehouseActivityHeader_GT."BET FN Picking Carriage No");
         //Notwendig? MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT,MDEProcess_GTT,WarehouseActivityHeader_GT."No.",2);
         MDEOneItemPickWhseMgt_GC.InitMDEProcessFromOneItemPicking(MDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT);
         UpdateQuantities;

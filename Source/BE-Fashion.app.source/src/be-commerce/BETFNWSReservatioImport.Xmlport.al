@@ -4,7 +4,7 @@
 /// </summary>
 xmlport 5407558 "BET FN WS Reservatio Import"
 {
-    // Fashion BE.Commerce
+    // Fashion [be-commerce]
 
     Caption = 'Webshop Reservation Import';
     Encoding = UTF8;

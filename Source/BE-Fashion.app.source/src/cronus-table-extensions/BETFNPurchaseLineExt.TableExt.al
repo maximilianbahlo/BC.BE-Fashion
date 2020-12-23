@@ -4,176 +4,8 @@
 /// </summary>
 tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 {
-    // alte FN-Keys:
-    // key(Key1; "Document Type", "Document No.", "Line No.")
-    // {
-    // }
-    // key(Key2; "Document No.", "Line No.", "Document Type")
-    // {
-    //     Clustered = true;
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key3; "Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date")
-    // {
-    //     SQLIndex = "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date", "Document Type", Type;
-    //     SumIndexFields = "Outstanding Qty. (Base)";
-    // }
-    // key(Key4; "Document Type", "Pay-to Vendor No.", "Currency Code", "Document No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Outstanding Amount", "Amt. Rcd. Not Invoiced", "Outstanding Amount (LCY)", "Amt. Rcd. Not Invoiced (LCY)";
-    // }
-    // key(Key5; "Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Location Code", "Expected Receipt Date")
-    // {
-    //     Enabled = false;
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    //     SQLIndex = "Pay-to Vendor No.", "Currency Code", "Document Type";
-    //     SumIndexFields = "Outstanding Qty. (Base)";
-    // }
-    // key(Key6; "Document Type", "Pay-to Vendor No.", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Currency Code", "Document No.")
-    // {
-    //     Enabled = false;
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    //     SumIndexFields = "Outstanding Amount", "Amt. Rcd. Not Invoiced", "Outstanding Amount (LCY)", "Amt. Rcd. Not Invoiced (LCY)";
-    // }
-    // key(Key7; "Document Type", "Blanket Order No.", "Blanket Order Line No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Blanket Order No.", "Blanket Order Line No.", "Document Type";
-    // }
-    // key(Key8; "Document Type", Type, "Prod. Order No.", "Prod. Order Line No.", "Routing No.", "Operation No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Prod. Order No.", "Prod. Order Line No.", "Routing No.", "Operation No.", "Document Type", Type;
-    // }
-    // key(Key9; "Document Type", "Document No.", "Location Code")
-    // {
-    //     Enabled = false;
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Document No.", "Location Code", "Document Type";
-    //     SumIndexFields = Amount, "Amount Including VAT";
-    // }
-    // key(Key10; "Document Type", "Receipt No.", "Receipt Line No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    // }
-    // key(Key11; Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Document Type", "Expected Receipt Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    // }
-    // key(Key12; "Document Type", "Buy-from Vendor No.", Type, "Expected Receipt Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Buy-from Vendor No.", Type, "Expected Receipt Date", "Document Type";
-    // }
-    // key(Key13; "Document Type", "Job No.", "Job Task No.", "Document No.")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Job No.", "Job Task No.", "Document Type";
-    //     SumIndexFields = "Outstanding Amt. Ex. VAT (LCY)", "A. Rcd. Not Inv. Ex. VAT (LCY)";
-    // }
-    // key(Key19; "Document Type", "Document No.", Type, "No.", "Size Run", Size, Colour, "Lot Code", "Location Code", "Expected Receipt Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    //     SumIndexFields = Quantity, "Outstanding Quantity", "Lot Quantity (Base)", "Lot Quantity";
-    // }
-    // key(Key20; "Document Type", "Document No.", Type, "No.", "Location Code", Colour, "Size Run", "Direct Unit Cost", Size)
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    // }
-    // key(Key21; "Document Type", "Document No.", Type, "No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size)
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Document No.", "No.", Colour, "Size Run", Type, "Expected Receipt Date", "Location Code", Size, "Document Type";
-    //     SumIndexFields = Quantity, "Outstanding Quantity";
-    // }
-    // key(Key22; "Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type)
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key23; "Document Type", Type, "No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size)
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    // }
-    // key(Key24; "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Document Type", Type, Colour, Size, "Size Run")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    //     SumIndexFields = "Outstanding Qty. (Base)", "Net Outstanding Amount (LCY)", "Outst. Gross Sales Amt. (LCY)";
-    // }
-    // key(Key25; "Receipt No.", "Receipt Line No.", "Document Type")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Outstanding Qty. (Base)";
-    // }
-    // key(Key26; "Document Type", Type, "Buy-from Vendor No.", "No.", "Variant Code", "Location Code", "Item Category Code", "Expected Receipt Date", "Size Run", Size, Colour, "Purchaser Code", "Due Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    // }
-    // key(Key27; "Document Type", Type, "Expected Receipt Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-    // key(Key28; "EAN-Code", "Quantity Received", "Outstanding Quantity")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Outstanding Quantity";
-    // }
-    // key(Key29; "Document No.", "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    //     SumIndexFields = Quantity;
-    // }
-    // key(Key30; "No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = "Outstanding Quantity";
-    // }
-    // key(Key31; "Document No.", Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %", "Lot Code")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SumIndexFields = Quantity, "Outstanding Quantity";
-    // }
-    // key(Key32; "Document No.", Status, "Document Type", Type, "No.", Colour, "Size Run", Size, "Outstanding Quantity")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     MaintainSQLIndex = false;
-    //     SumIndexFields = "Outstanding Quantity";
-    // }
-    // key(Key33; "Document Type", "Order Season", Type, Status, "Main Waregroup", Brand, "Expected Receipt Date")
-    // {
-    //     MaintainSIFTIndex = false;
-    //     SQLIndex = "Order Season", Type, Status, "Main Waregroup", Brand, "Expected Receipt Date", "Document Type";
-    //     SumIndexFields = "Outstanding Qty. (Base)", "Net Outstanding Amount (LCY)", "Outst. Gross Sales Amt. (LCY)";
-    // }
-
-    // Fashion Keys:  Document Type,Job No.,Job Task No.
-    //                Document Type,Document No.,Type,No.,Size Run,Size,Colour,Lot Code,Location Code,Expected Receipt Date
-    //                Document Type,Document No.,Type,No.,Location Code,Colour,Size Run,Direct Unit Cost,Size  => Terminaufteilung
-    //                Document Type,Document No.,Type,No.,Colour,Size Run,Expected Receipt Date,Location Code,Size  => Terminaufteilung;
-    //                Buy-from Vendor No.,Vendor Item No.,Location Code,Document Type,Type  => Bestellzeil in WE holen
-    //                Document Type,Type,No.,Colour,Size Run,Expected Receipt Date,Location Code,Size  => WE-Matrixerfassung
-    //                No.,Variant Code,Location Code,Expected Receipt Date,Document Type,Type,Colour,Size,Size Run  => Matrix
-    //                Receipt No.,Receipt Line No.,Document Type  => Kommissionsrechnung
-    //                Document Type,Type,Buy-from Vendor No.,No.,Variant Code,Location Code,Item Category Code,Expected Receipt Date,Size Run,Size,Colour,Purchaser Code,Due Date
-    //                Document Type,Type,Expected Receipt Date  => Auskunft erwarteter WE
-    //                EAN-Code,Quantity Received,Outstanding Quantity  => EDI
-    //                Document No.,No.,Variant Code,Location Code,Expected Receipt Date,Direct Unit Cost,Line Discount %  => Matrix
-    //                No.,Variant Code,Document Type,Type,Location Code,Expected Receipt Date
-    //                Document No.,Type,No.,Variant Code,Location Code,Expected Receipt Date,Direct Unit Cost,Line Discount %,Lot Code
-    //                Document No.,Status,Document Type,Type,No.,Colour,Size Run,Size,Outstanding Quantity  => Wareneingangsmatrix
-    //                Document Type,Order Season,Type,Status,Main Waregroup,Brand,Expected Receipt Date  => Planung
     // 
-    // Fashion EDI,IC,KBS,KONSI,PROV,TB
+    // Fashion [edi],[intercompany],KBS,[consignment],[commission],TB
     // 
     // BEDAV USC 05.02.14 TableData Purch. Rcpt. Line=rm
     // BEDAV FL 26.09.14 Brutto VK-Preis (MW) aus der VK-Preistabelle über die "Lagerort Preisgruppe" am Lagerort
@@ -374,7 +206,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
-            Description = 'FN BEDAV USC 15.10.15';
             TableRelation = "BET FN Statistic Colour";
 
             trigger OnValidate()
@@ -398,7 +229,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            Description = 'FN BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = IF ("No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("No."))
             ELSE
             IF ("No." = FILTER('')) "BET FN Colour".Code;
@@ -474,7 +304,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
-            Description = 'FN BEDAV USC 01.06.16 Text30 => Text50';
             Editable = true;
 
             trigger OnValidate()
@@ -706,7 +535,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Order No.';
-            Description = 'FN BEDAV SF 26.07.16 20 -->35';
         }
         field(5079270; "BET FN Order Type Variable"; Code[10])
         {
@@ -873,28 +701,27 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Fashion Dimension 10 Code';
             TableRelation = "BET FN Fashion Dimension 10";
         }
+        #region [commission]
         field(5079361; "BET FN Agent No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Agent No.';
-            Description = 'FN PROV';
             TableRelation = "BET FN Agent";
 
             trigger OnValidate()
             var
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
             begin
-                // Fashion PROV ...
+                // [commission] ...
                 Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CreatePurchaseCommissionLines(Rec);
-                // ... Fashion PROV
+                // ... [commission]
             end;
         }
         field(5079362; "BET FN Commission Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Commission Code';
-            Description = 'FN PROV';
             TableRelation = "BET FN Commission";
 
             trigger OnValidate()
@@ -902,7 +729,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
             begin
                 Clear(CommissionMgt_LC);
-                CommissionMgt_LC.UpdatePurchaseCommissionLines(FieldCaption("BET FN Commission Code"), Rec);  // Fashion PROV
+                CommissionMgt_LC.UpdatePurchaseCommissionLines(FieldCaption("BET FN Commission Code"), Rec);  // [commission]
             end;
         }
         field(5079363; "BET FN No Of Commission Lines"; Integer)
@@ -914,10 +741,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                                                                   "Document No." = FIELD("Document No."),
                                                                   "Document Line No." = FIELD("Line No.")));
             Caption = 'No. of Commission Lines';
-            Description = 'FN PROV';
             Editable = false;
             FieldClass = FlowField;
         }
+        #endregion [commission]
         field(5079366; "BET FN Order Type Fix"; Option)
         {
             DataClassification = CustomerContent;
@@ -994,7 +821,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
-            Description = 'FN, beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(5079380; "BET FN Purchase Matrix"; Boolean)
@@ -1147,21 +973,18 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Whs. Receipt No.';
-            Description = 'FN für Lieferung';
             Enabled = false;
         }
         field(5079394; "BET FN Posted Whse Rcpt Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Whs. Receipt Line No.';
-            Description = 'FN für Lieferung';
             Enabled = false;
         }
         field(5079395; "BET FN Vendor Colour Code"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
-            Description = 'FN USC 15.10.15';
             Editable = true;
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
             //This property is currently not supported
@@ -1181,7 +1004,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
-            Description = 'FN USC 15.10.15';
 
             trigger OnValidate()
             var
@@ -1211,11 +1033,11 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 end;
             end;
         }
+        #region [intercompany]
         field(5232600; "BET FN Intercompany Dest Co"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination Company';
-            Description = 'FN IC';
             Editable = false;
             TableRelation = Company;
         }
@@ -1223,48 +1045,45 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination Subtype';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232602; "BET FN Intercompany Dest No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination No.';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232603; "BET FN Intercompany Dest Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination Line No.';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232606; "BET FN Posted Sales Doc No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Sales Doc. No.';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232607; "BET FN Posted Sales Doc Ln No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Sales Doc. Line No.';
-            Description = 'FN IC';
             Editable = false;
         }
+        #endregion [intercompany]
+        #region [innercompany-posting]
         field(5232608; "BET FN Is Innercompany Posting"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Is Innercompany Posting';
-            Description = 'FN BEDAV TJ 08.02.17';
         }
+        #endregion [innercompany-posting]
+        #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consigment Type';
-            Description = 'FN KONSI CZ 12.02.16';
             OptionCaption = ' ,Consignment (Inventory),Consignment (No Inventory)';
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
         }
@@ -1272,37 +1091,31 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            Description = 'FN CZ 24.02.16';
         }
         field(5407702; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            Description = 'FN CZ 24.02.16';
         }
         field(5407703; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            Description = 'FN CZ 24.02.16';
         }
         field(5407704; "BET FN Source Line No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Line No.';
-            Description = 'FN CZ 24.02.16';
         }
         field(5407705; "BET FN Source Entry No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Entry No.';
-            Description = 'FN CZ 24.02.16';
         }
         field(5407710; "BET FN Freight Charge Line"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Freight Charge Line';
-            Description = 'FN CZ 24.02.16';
         }
         field(5407711; "BET FN IN INVOICE Quantity"; Decimal)
         {
@@ -1310,7 +1123,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             BlankZero = true;
             Caption = 'IN INVOICE Qty.';
             DecimalPlaces = 0 : 5;
-            Description = 'FN EDI CZ 08.03.16';
         }
         field(5407712; "BET FN Diff Qty IN INVOIC"; Decimal)
         {
@@ -1318,7 +1130,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             BlankZero = true;
             Caption = 'Difference Qty. IN INVOICE';
             DecimalPlaces = 0 : 5;
-            Description = 'FN EDI CZ 08.03.16';
         }
         field(5407713; "BET FN IN INVOICE Dir Ut Cst"; Decimal)
         {
@@ -1327,7 +1138,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'IN INVOICE Direct Unit Cost';
-            Description = 'FN EDI CZ 08.03.16';
         }
         field(5407714; "BET FN IN INVOICE Amount"; Decimal)
         {
@@ -1336,7 +1146,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'IN INVOICE Amount';
-            Description = 'FN EDI CZ 08.03.16';
         }
         field(5407715; "BET FN Diff Amt IN INVOIC"; Decimal)
         {
@@ -1344,7 +1153,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             BlankZero = true;
             Caption = 'Difference Amount IN INVOICE';
             DecimalPlaces = 2 : 5;
-            Description = 'FN EDI CZ 08.03.16';
         }
         field(5407716; "BET FN IN INVOIC Line DiscPctg"; Decimal)
         {
@@ -1352,7 +1160,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             BlankZero = true;
             Caption = 'IN INVOICE Line Discount %';
             DecimalPlaces = 0 : 5;
-            Description = 'FN EDI CZ 08.03.16';
             MaxValue = 100;
             MinValue = 0;
 
@@ -1373,12 +1180,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 UpdateUnitCost();
             end;
         }
+        #endregion [consignment]
+        #region FN KBS
         field(5407830; "BET FN Component Providing D"; Date)
         {
 
             Caption = 'Component Providing Date';
             DataClassification = CustomerContent;
-            Description = 'FN KBS beterna MTH 25.07.18';
 
             trigger OnValidate()
             var
@@ -1401,7 +1209,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             BlankZero = true;
             Caption = 'Component Price (LCY)';
             DecimalPlaces = 0 : 5;
-            Description = 'FN KBS beterna MTH 25.07.18';
             Editable = false;
 
             trigger OnValidate()
@@ -1420,20 +1227,185 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             Caption = 'Comp. Document No.';
             DataClassification = CustomerContent;
-            Description = 'FN KBS beterna MTH 25.07.18';
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
         field(5407833; "BET FN Component Prov Line No"; Integer)
         {
-
             Caption = 'Purch. Comp. Document Line No.';
             DataClassification = CustomerContent;
-            Description = 'FN KBS beterna MTH 25.07.18';
         }
+        #endregion FN KBS
     }
 
     keys
     {
+        // Fashion Keys:  Document Type,Job No.,Job Task No.
+        //                Document Type,Document No.,Type,No.,Size Run,Size,Colour,Lot Code,Location Code,Expected Receipt Date
+        //                Document Type,Document No.,Type,No.,Location Code,Colour,Size Run,Direct Unit Cost,Size  => Terminaufteilung
+        //                Document Type,Document No.,Type,No.,Colour,Size Run,Expected Receipt Date,Location Code,Size  => Terminaufteilung;
+        //                Buy-from Vendor No.,Vendor Item No.,Location Code,Document Type,Type  => Bestellzeil in WE holen
+        //                Document Type,Type,No.,Colour,Size Run,Expected Receipt Date,Location Code,Size  => WE-Matrixerfassung
+        //                No.,Variant Code,Location Code,Expected Receipt Date,Document Type,Type,Colour,Size,Size Run  => Matrix
+        //                Receipt No.,Receipt Line No.,Document Type  => Kommissionsrechnung
+        //                Document Type,Type,Buy-from Vendor No.,No.,Variant Code,Location Code,Item Category Code,Expected Receipt Date,Size Run,Size,Colour,Purchaser Code,Due Date
+        //                Document Type,Type,Expected Receipt Date  => Auskunft erwarteter WE
+        //                EAN-Code,Quantity Received,Outstanding Quantity  => EDI
+        //                Document No.,No.,Variant Code,Location Code,Expected Receipt Date,Direct Unit Cost,Line Discount %  => Matrix
+        //                No.,Variant Code,Document Type,Type,Location Code,Expected Receipt Date
+        //                Document No.,Type,No.,Variant Code,Location Code,Expected Receipt Date,Direct Unit Cost,Line Discount %,Lot Code
+        //                Document No.,Status,Document Type,Type,No.,Colour,Size Run,Size,Outstanding Quantity  => Wareneingangsmatrix
+        //                Document Type,Order Season,Type,Status,Main Waregroup,Brand,Expected Receipt Date  => Planung
+        // alte FN-Keys:
+        // key(Key1; "Document Type", "Document No.", "Line No.")
+        // {
+        // }
+        // key(Key2; "Document No.", "Line No.", "Document Type")
+        // {
+        //     Clustered = true;
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key3; "Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date")
+        // {
+        //     SQLIndex = "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date", "Document Type", Type;
+        //     SumIndexFields = "Outstanding Qty. (Base)";
+        // }
+        // key(Key4; "Document Type", "Pay-to Vendor No.", "Currency Code", "Document No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Outstanding Amount", "Amt. Rcd. Not Invoiced", "Outstanding Amount (LCY)", "Amt. Rcd. Not Invoiced (LCY)";
+        // }
+        // key(Key5; "Document Type", Type, "No.", "Variant Code", "Drop Shipment", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Location Code", "Expected Receipt Date")
+        // {
+        //     Enabled = false;
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        //     SQLIndex = "Pay-to Vendor No.", "Currency Code", "Document Type";
+        //     SumIndexFields = "Outstanding Qty. (Base)";
+        // }
+        // key(Key6; "Document Type", "Pay-to Vendor No.", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code", "Currency Code", "Document No.")
+        // {
+        //     Enabled = false;
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        //     SumIndexFields = "Outstanding Amount", "Amt. Rcd. Not Invoiced", "Outstanding Amount (LCY)", "Amt. Rcd. Not Invoiced (LCY)";
+        // }
+        // key(Key7; "Document Type", "Blanket Order No.", "Blanket Order Line No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Blanket Order No.", "Blanket Order Line No.", "Document Type";
+        // }
+        // key(Key8; "Document Type", Type, "Prod. Order No.", "Prod. Order Line No.", "Routing No.", "Operation No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Prod. Order No.", "Prod. Order Line No.", "Routing No.", "Operation No.", "Document Type", Type;
+        // }
+        // key(Key9; "Document Type", "Document No.", "Location Code")
+        // {
+        //     Enabled = false;
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Document No.", "Location Code", "Document Type";
+        //     SumIndexFields = Amount, "Amount Including VAT";
+        // }
+        // key(Key10; "Document Type", "Receipt No.", "Receipt Line No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        // }
+        // key(Key11; Type, "No.", "Variant Code", "Drop Shipment", "Location Code", "Document Type", "Expected Receipt Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        // }
+        // key(Key12; "Document Type", "Buy-from Vendor No.", Type, "Expected Receipt Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Buy-from Vendor No.", Type, "Expected Receipt Date", "Document Type";
+        // }
+        // key(Key13; "Document Type", "Job No.", "Job Task No.", "Document No.")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Job No.", "Job Task No.", "Document Type";
+        //     SumIndexFields = "Outstanding Amt. Ex. VAT (LCY)", "A. Rcd. Not Inv. Ex. VAT (LCY)";
+        // }
+        // key(Key19; "Document Type", "Document No.", Type, "No.", "Size Run", Size, Colour, "Lot Code", "Location Code", "Expected Receipt Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        //     SumIndexFields = Quantity, "Outstanding Quantity", "Lot Quantity (Base)", "Lot Quantity";
+        // }
+        // key(Key20; "Document Type", "Document No.", Type, "No.", "Location Code", Colour, "Size Run", "Direct Unit Cost", Size)
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        // }
+        // key(Key21; "Document Type", "Document No.", Type, "No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size)
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Document No.", "No.", Colour, "Size Run", Type, "Expected Receipt Date", "Location Code", Size, "Document Type";
+        //     SumIndexFields = Quantity, "Outstanding Quantity";
+        // }
+        // key(Key22; "Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type)
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key23; "Document Type", Type, "No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size)
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        // }
+        // key(Key24; "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Document Type", Type, Colour, Size, "Size Run")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        //     SumIndexFields = "Outstanding Qty. (Base)", "Net Outstanding Amount (LCY)", "Outst. Gross Sales Amt. (LCY)";
+        // }
+        // key(Key25; "Receipt No.", "Receipt Line No.", "Document Type")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Outstanding Qty. (Base)";
+        // }
+        // key(Key26; "Document Type", Type, "Buy-from Vendor No.", "No.", "Variant Code", "Location Code", "Item Category Code", "Expected Receipt Date", "Size Run", Size, Colour, "Purchaser Code", "Due Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        // }
+        // key(Key27; "Document Type", Type, "Expected Receipt Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        // key(Key28; "EAN-Code", "Quantity Received", "Outstanding Quantity")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Outstanding Quantity";
+        // }
+        // key(Key29; "Document No.", "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        //     SumIndexFields = Quantity;
+        // }
+        // key(Key30; "No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = "Outstanding Quantity";
+        // }
+        // key(Key31; "Document No.", Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %", "Lot Code")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SumIndexFields = Quantity, "Outstanding Quantity";
+        // }
+        // key(Key32; "Document No.", Status, "Document Type", Type, "No.", Colour, "Size Run", Size, "Outstanding Quantity")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     MaintainSQLIndex = false;
+        //     SumIndexFields = "Outstanding Quantity";
+        // }
+        // key(Key33; "Document Type", "Order Season", Type, Status, "Main Waregroup", Brand, "Expected Receipt Date")
+        // {
+        //     MaintainSIFTIndex = false;
+        //     SQLIndex = "Order Season", Type, Status, "Main Waregroup", Brand, "Expected Receipt Date", "Document Type";
+        //     SumIndexFields = "Outstanding Qty. (Base)", "Net Outstanding Amount (LCY)", "Outst. Gross Sales Amt. (LCY)";
+        // }
         key(Key1; "BET FN Colour", "BET FN Size Run", "BET FN Size", "BET FN EAN Code")
         {
         }

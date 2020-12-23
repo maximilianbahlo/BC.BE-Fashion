@@ -13,7 +13,7 @@ query 5407664 "BET FN GetWhseQtyActivsForStat"
             filter(Filter_Location_Code; "Location Code")
             {
             }
-            filter(Picking_Type; "Picking Type")
+            filter(Picking_Type; "BET FN Picking Type")
             {
             }
             filter(Assigned_User_ID; "Assigned User ID")

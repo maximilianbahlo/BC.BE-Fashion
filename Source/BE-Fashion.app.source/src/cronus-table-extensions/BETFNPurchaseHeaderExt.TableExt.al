@@ -4,29 +4,8 @@
 /// </summary>
 tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 {
-    // Fashion Keys:
-    // key(Key10; "Document Type", "Expected Receipt Date")
-    // {
-    // }
-    // key(Key11; "Attached to Order")
-    // {
-    // }
-    // key(Key12; "Replenishment No.", "Buy-from Vendor No.", "Location Code", "Document Type")
-    // {
-    // }
-    // key(Key13; "Order Proposal No.")
-    // {
-    // }
-    // key(Key14; "Source No.", "Source Type", "Source Subtype")
-    // {
-    //     MaintainSIFTIndex = false;
-    // }
-
-    // Fashion Keys:     Document Type,Expected Receipt Date
-    //                   Attached to Order
-    //                   Replenishment No.,Buy-from Vendor No.,Location Code,Document Type  => FN NOS
     // 
-    // Fashion DISTR,EDI,IC,KBS,NOS,OV,PK,PROV,SM,WHS
+    // Fashion DISTR,[edi],[intercompany],KBS,[nos],OV,PK,[commission],SM,WHS
     // 
     // BEDAV USC 29.04.15 DIM vom Lagerort
     // BEDAV USC "Total Discount %" Editable => NO
@@ -326,17 +305,16 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                 UpdatePurchLines(FieldCaption("BET FN Order Type Variable"), CurrFieldNo <> 0);
             end;
         }
+        #region [commission]
         field(5079360; "BET FN Created From Commission"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Created from Commission';
-            Description = 'FN PROV';
         }
         field(5079361; "BET FN Agent No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Agent No.';
-            Description = 'FN PROV';
             TableRelation = "BET FN Agent";
 
             trigger OnValidate()
@@ -345,6 +323,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                 UpdatePurchLines(FieldCaption("BET FN Agent No"), CurrFieldNo <> 0);
             end;
         }
+        #endregion [commission]
         field(5079366; "BET FN Order Type Fix"; Option)
         {
             DataClassification = CustomerContent;
@@ -357,27 +336,26 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
                 UpdatePurchLines(FieldCaption("BET FN Order Type Fix"), CurrFieldNo <> 0);
             end;
         }
+        #region [nos]
         field(5079367; "BET FN Replenishment No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Replenishment No.';
-            Description = 'FN NOS';
             Editable = false;
         }
         field(5079368; "BET FN No Of Order"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'No. of Order';
-            Description = 'FN NOS';
             Editable = false;
         }
         field(5079369; "BET FN NOS Order"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'NOS Order';
-            Description = 'FN NOS';
             Editable = false;
         }
+        #endregion [nos]
         field(5079382; "BET FN Purchase Type"; Option)
         {
             DataClassification = CustomerContent;
@@ -395,18 +373,18 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Vendor Labelling';
         }
+        #region [edi]
         field(5079445; "BET FN EDI Order No Vendor"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Order No. Vendor';
-            Description = 'FN EDI';
         }
         field(5079446; "BET FN EDI Number Order Vfyn"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Number Order Verification';
-            Description = 'FN EDI';
         }
+        #endregion [edi]
         field(5079447; "BET FN Total Quantity Items"; Decimal)
         {
 
@@ -514,7 +492,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Date (ETD)';
-            Description = 'FN PK';
 
             trigger OnValidate()
             begin
@@ -527,7 +504,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 
             CalcFormula = Lookup("Payment Terms".Description WHERE(Code = FIELD("Payment Terms Code")));
             Caption = 'Payment Terms Description';
-            Description = 'FN USC 30.07.14';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -551,28 +527,25 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
-            Description = 'FN SM FD 17.12.15';
             Editable = false;
         }
         field(5079494; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
-            Description = 'FN SM FD 17.12.15';
             Editable = false;
         }
         field(5079495; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
-            Description = 'FN SM FD 17.12.15';
             Editable = false;
         }
+        #region [intercompany]
         field(5232600; "BET FN Intercompany Dest Co"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination Company';
-            Description = 'FN IC';
             Editable = false;
             TableRelation = Company;
         }
@@ -580,56 +553,50 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination Subtype';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232602; "BET FN Intercompany Dest No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'IC Destination No.';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232603; "BET FN Crtd Frm ICInbx Transac"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Created from IC Inbox Trans.';
-            Description = 'FN IC';
             Editable = false;
         }
         field(5232604; "BET FN Intercompany Transac No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'IC Transaction No.';
-            Description = 'FN IC';
             Editable = false;
         }
+        #endregion [intercompany]
         field(5232605; "BET FN Transfer Order No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer Order No.';
-            Description = 'FN BEDAV TJ 13.02.17';
             TableRelation = "Transfer Header";
         }
         field(5232650; "BET FN No FN Whse Post Code 80"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'DontPostFashWhsePostingInC80';
-            Description = 'FN WHS, NUR INTERN temp. füllen, analog Ship, Invoice Felder';
         }
         field(5232711; "BET FN Order Proposal No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Order Proposal No.';
-            Description = 'FN OV';
             Editable = false;
             TableRelation = "BET FN Order Proposal Header"."No.";
         }
+        #region [edi]
         field(5407701; "BET FN EDI Currency Factor"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Currency Factor';
-            Description = 'FN EDI CZ 12.02.16';
             MinValue = 0;
         }
         field(5407702; "BET FN Check Total Document"; Decimal)
@@ -638,7 +605,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             Caption = 'Check Total (Document)';
-            Description = 'FN EDI CZ 24.02.16';
 
             trigger OnValidate()
             begin
@@ -649,25 +615,21 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Invoice Amount Difference';
-            Description = 'FN EDI CZ 24.02.16';
         }
         field(5407704; "BET FN Released User"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Released User';
-            Description = 'FN EDI CZ 24.02.16, USC 29.12.16 Code20=>Code50';
         }
         field(5407705; "BET FN Released Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Released Date';
-            Description = 'FN EDI CZ 24.02.16';
         }
         field(5407706; "BET FN Released Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Released Time';
-            Description = 'FN EDI CZ 24.02.16';
         }
         field(5407707; "BET FN Freight Charge"; Decimal)
         {
@@ -675,7 +637,6 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             BlankZero = true;
             Caption = 'Freight Charge (Document Currency)';
             DecimalPlaces = 2 : 2;
-            Description = 'FN EDI CZ 24.02.16';
             MinValue = 0;
 
             trigger OnValidate()
@@ -691,35 +652,32 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Freight Charge Code';
-            Description = 'FN EDI CZ 24.02.16';
             TableRelation = "Item Charge";
         }
         field(5407709; "BET FN OUT SLSRPT No Consgt"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'OUT SLSRPT No. Consigment';
-            Description = 'FN EDI CZ 08.03.16';
         }
+        #endregion [edi]
         field(5407710; "BET FN Agency No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Agency No.';
-            Description = 'FN FD 09.03.17';
             TableRelation = "BET FN Agencies Assigned"."Agency No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
         }
         field(5407719; "BET FN Factory No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Factory No.';
-            Description = 'FN FD 09.03.17';
             TableRelation = "BET FN Factories Assigned"."Factory No." WHERE("Vendor No." = FIELD("Buy-from Vendor No."));
         }
+        #region FN KBS
         field(5407830; "BET FN Component Providing D"; Date)
         {
 
             Caption = 'Component Providing Date';
             DataClassification = CustomerContent;
-            Description = 'FN KBS beterna MTH 25.07.18';
 
             trigger OnValidate()
             begin
@@ -731,18 +689,18 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 
             Caption = 'Purch. Comp. Document No.';
             DataClassification = CustomerContent;
-            Description = 'FN KBS beterna MTH 25.07.18';
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
+        #endregion FN KBS
+        #region [edi]
         field(5407833; "BET FN Send As EDI"; Boolean)
         {
 
             Caption = 'Send as EDI';
             DataClassification = CustomerContent;
-            Description = 'FN EDI beterna SKe 05.07.2019';
             InitValue = true;
         }
-        // #region purchase_header_extended
+        #endregion [edi]
         field(5407711; "BET FN Agency Name"; Text[100])
         {
             DataClassification = CustomerContent;
@@ -812,6 +770,43 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Factory Name';
         }
-        // #endregion
+    }
+
+    keys
+    {
+
+        // Fashion Keys:     Document Type,Expected Receipt Date
+        //                   Attached to Order
+        //                   Replenishment No.,Buy-from Vendor No.,Location Code,Document Type  => FN NOS
+        // Fashion Keys:
+        // key(Key10; "Document Type", "Expected Receipt Date")
+        // {
+        // }
+        // key(Key11; "Attached to Order")
+        // {
+        // }
+        // key(Key12; "Replenishment No.", "Buy-from Vendor No.", "Location Code", "Document Type")
+        // {
+        // }
+        // key(Key13; "Order Proposal No.")
+        // {
+        // }
+        // key(Key14; "Source No.", "Source Type", "Source Subtype")
+        // {
+        //     MaintainSIFTIndex = false;
+        // }
+        key(Key1; "BET FN Attached to Order")
+        {
+        }
+        key(Key2; "BET FN Replenishment No")
+        {
+        }
+        key(Key3; "BET FN Order Proposal No")
+        {
+        }
+        key(Key4; "BET FN Source No", "BET FN Source Type", "BET FN Source Subtype")
+        {
+            MaintainSIFTIndex = false;
+        }
     }
 }

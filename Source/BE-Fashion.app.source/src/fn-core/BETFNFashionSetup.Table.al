@@ -8,7 +8,7 @@
 /// </summary>
 table 5079200 "BET FN Fashion Setup"
 {
-    // Fashion DISTR, EMail, INV, NOS, OV, PK, PROV, SM, WHS
+    // Fashion DISTR, [e-mail], INV, [nos], OV, PK, [commission], SM, WHS
     // 
     // BEDAV USC 25.10.12 Feld 87 "Non Def. Doc. Dim from System" entfernt
     // BEDAV USC 29.01.13 Feld 5079401 "Posted Retail Price Reductions" angelegt

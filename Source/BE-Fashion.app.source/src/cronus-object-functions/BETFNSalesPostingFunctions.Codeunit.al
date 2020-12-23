@@ -484,7 +484,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         //  IF ("Shipment No." = '') AND
         //      ("Shipment Line No." = 0) AND
         //      (SalesLine_PT."Return Receipt No." = '') AND
-        //      (SalesLine_PT.Type = SalesLine_PT.Type::Item) AND  // Fashion IC (wg. Sachkontenrechnung)
+        //      (SalesLine_PT.Type = SalesLine_PT.Type::Item) AND  // [intercompany] (wg. Sachkontenrechnung)
         //      (SalesLine_PT."Qty. to Invoice" <> 0)  // BEDAV USC 22.07.15
         //  then begin
         //    IF SalesShptLine_LT.Get("Shipment No.","Shipment Line No.") then begin
@@ -496,7 +496,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesInvLine_PT."BET FN Currency Code" := SalesInvHeader_PT."Currency Code";
         // BEDAV USC 29.12.16 (#801)...
         // Lieferungsnr. füllen wenn Artikel in Rechnung eingetragen u. nicht Lief.zeilen holen...
-        // Fashion IC (wg. Sachkontenrechnung) // BEDAV USC 22.07.15
+        // [intercompany] (wg. Sachkontenrechnung) // BEDAV USC 22.07.15
         if (SalesInvLine_PT."Shipment No." = '') and
             (SalesInvLine_PT."Shipment Line No." = 0) and
             (SalesLine_PT."Return Receipt No." = '') and
@@ -519,7 +519,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         if (SalesCrMemoLine_PT."Return Receipt No." = '') and
               (SalesCrMemoLine_PT."Return Receipt Line No." = 0) and
               (SalesLine_PT."Shipment No." = '') and
-              (SalesLine_PT.Type = SalesLine_PT.Type::Item)  // Fashion IC (wg. Sachkontenrechnung)
+              (SalesLine_PT.Type = SalesLine_PT.Type::Item)  // [intercompany] (wg. Sachkontenrechnung)
             then
             if ReturnRcptLine_LT.Get(SalesLine_PT."Return Receipt No.", SalesLine_PT."Return Receipt Line No.") then begin
                 SalesCrMemoLine_PT."Return Receipt No." := ReturnRcptLine_LT."Document No.";

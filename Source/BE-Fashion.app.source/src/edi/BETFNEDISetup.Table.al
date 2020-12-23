@@ -569,14 +569,14 @@ table 5079440 "BET FN EDI Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Return Reason Code';
-            Description = 'KONSI BEDAV CZ 23.02.16';
+            Description = '[consignment] BEDAV CZ 23.02.16';
             TableRelation = "Return Reason";
         }
         field(172; "Def. Order Type Purch. Diff"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Order Type Purch. Diff';
-            Description = 'KONSI BEDAV CZ 23.02.16';
+            Description = '[consignment] BEDAV CZ 23.02.16';
             TableRelation = "BET FN Order Type".Code WHERE(Type = CONST(Purchase));
         }
         field(173; "OUT SLSRPT Immediately Export"; Boolean)

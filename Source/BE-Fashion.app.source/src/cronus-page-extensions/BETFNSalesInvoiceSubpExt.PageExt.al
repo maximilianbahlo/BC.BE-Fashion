@@ -71,13 +71,13 @@ pageextension 5407899 "BET FN Sales Invoice Subp Ext" extends "Sales Invoice Sub
     // begin
     //     InsertExtendedText(false);
 
-    //     // Fashion PROV ...
+    //     // [commission] ...
     //     if "Agent No." <> '' then begin
     //         CurrPage.SaveRecord();
     //         Clear(CommissionMgt_LC);
     //         CommissionMgt_LC.CreateSalesCommissionLines(Rec);
     //     end;
-    //     // ... Fashion PROV
+    //     // ... [commission]
 
     //     if (Type = Type::"Charge (Item)") and ("No." <> xRec."No.") and (xRec."No." <> '') then
     //         CurrPage.SaveRecord();

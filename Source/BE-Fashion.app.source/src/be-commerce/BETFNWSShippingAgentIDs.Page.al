@@ -4,7 +4,7 @@
 /// </summary>
 page 5407590 "BET FN WS Shipping Agent IDs"
 {
-    // BE.Commerce
+    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'Webshop Shipping Agent IDs';

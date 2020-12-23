@@ -14,7 +14,7 @@ page 5079252 "BET FN Price Mgt"
     UsageCategory = Administration;
     Caption = 'Price Management';
     PageType = Document;
-    SourceTable = "BET FN Price Mgt";
+    SourceTable = "BET FN Price Mgt Header";
     SourceTableView = SORTING("No.");
 
     layout
@@ -211,7 +211,7 @@ page 5079252 "BET FN Price Mgt"
 
                     trigger OnAction()
                     var
-                        PriceManagement_LT: Record "BET FN Price Mgt";
+                        PriceManagement_LT: Record "BET FN Price Mgt Header";
                     begin
                         PriceManagement_LT.SetRange("No.", "No.");
                         Report.RunModal(Report::"BET FN Gross Sales Price Mods", true, false, PriceManagement_LT);
@@ -221,7 +221,6 @@ page 5079252 "BET FN Price Mgt"
                 {
                     ApplicationArea = All;
                     Caption = 'Create Label Print Jobs';
-                    Description = 'FN,LPJ';
                     Image = PrintForm;
                     ToolTip = 'One label print job per label type of the used items in the price management will be created.';
 
@@ -283,7 +282,7 @@ page 5079252 "BET FN Price Mgt"
     }
 
     var
-        PriceManagement_GT: Record "BET FN Price Mgt";
+        PriceManagement_GT: Record "BET FN Price Mgt Header";
         PriceManagementMgt_GC: Codeunit "BET FN Price Mgt";
         PostPriceManagment_GC: Codeunit "BET FN Posting Price Mgt";
         Barcode_G: Code[30];
