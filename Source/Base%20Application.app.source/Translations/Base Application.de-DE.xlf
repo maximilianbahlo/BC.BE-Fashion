@@ -8661,8 +8661,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Bank Account Statement - NamedType Text000</note>
         </trans-unit>
         <trans-unit id="Table 3772828942 - NamedType 1826216540" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>One or more bank account ledger entries in bank account %1 have been reconciled for bank account statement %2, which contain information about the bank statement. These bank ledger entries will not be modified if you delete bank account statement %2.\\Do you want to continue?</source>
-          <target state="translated">Mindestens ein Bankkontoposten im Bankkonto %1 wurde mit dem Bankkontoauszug %2 abgestimmt, der Informationen über den Bankauszug enthält. Diese Bankposten werden nicht geändert, wenn Sie den Bankkontoauszug %2 löschen.\\Möchten Sie fortfahren?</target>
+          <source>When you use action Delete the bank statement will be deleted, but the bank ledger entries will stay Closed. You will not be able to redo the bank reconciliation for these ledger entries.\\We suggest you use the Undo action instead.\\Do you want to continue with Delete?</source>
+          <target state="translated">Wenn Sie Aktion „Löschen“ verwenden, wird der Bankauszug gelöscht. Die Bankposten bleiben jedoch geschlossen. Sie können die Bankabstimmung für diese Posten nicht wiederholen.\\Sie sollten stattdessen die Aktion „Rückgängig machen“ verwenden.\\Möchten Sie den Löschvorgang fortsetzen?</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Bank Account Statement - NamedType HasBankEntriesQst</note>
         </trans-unit>
@@ -8719,6 +8719,24 @@
           <target state="translated">Zeigen Sie detaillierte Informationen über den in der Buch.-Blattzeile verarbeiteten Datensatz an, oder ändern Sie sie.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement - Action &amp;Card - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3772828942 - Action 1929393835 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source>
+          <target state="translated">Funktionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3772828942 - Action 2049212732 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Undo</source>
+          <target state="translated">Rückgängig machen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement - Action Undo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3772828942 - Action 2049212732 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reverse this bank statement and automatically create a new bank reconciliation with the same information so you can correct it before posting. This bank statement will be deleted.</source>
+          <target state="translated">Stornieren Sie diesen Bankauszug und erstellen Sie automatisch eine neue Bankabstimmung mit denselben Informationen, damit diese vor der Buchung korrigiert werden können. Dieser Bankauszug wird gelöscht.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement - Action Undo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 3772828942 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bank Account Statement</source>
@@ -9223,6 +9241,18 @@
           <target state="translated">Übertragen Sie die Zeilen aus dem aktuellen Fenster in das Fibu Buch.-Blatt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation - Action Transfer to General Journal - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3012722930 - Action 714201918 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Statement No.</source>
+          <target state="translated">Auszugsnr. ändern</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation - Action ChangeStatementNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3012722930 - Action 714201918 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change the statement number of the bank account reconciliation. Typically, this is used when you have created a new reconciliation to correct a mistake, and you want to use the same statement number.</source>
+          <target state="translated">Ändert die Auszugsnummer der Bankkontoabstimmung. Dies wird normalerweise verwendet, wenn Sie eine neue Abstimmung erstellt haben, um einen Fehler zu korrigieren, und die gleiche Auszugsnummer verwenden möchten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation - Action ChangeStatementNo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3012722930 - Action 2333909252 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ba&amp;nk</source>
@@ -18661,6 +18691,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Company Information - Field GLN - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3469146285 - Field 3217411102 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EORI Number</source>
+          <target state="translated">EORI-Nummer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Company Information - Field EORI Number - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3469146285 - Field 3838013656 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use GLN in Electronic Documents</source>
           <target state="translated">GLN in elektronischen Belegen verwenden</target>
@@ -18918,6 +18954,12 @@
           <target state="translated">Gibt an, ob die GLN in elektronischen Belegen als Parteiidentifikationsnummer verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Company Information - Control Use GLN in Electronic Document - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3469146285 - Control 3217411102 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Economic Operators Registration and Identification number that is used when you exchange information with the customs authorities due to trade into or out of the European Union.</source>
+          <target state="translated">Gibt die Economic Operators’ Registration and Identification-Nummer an, die verwendet wird, wenn Sie Informationen mit den Zollbehörden austauschen, die aus dem Handel in oder aus der Europäischen Union hervorgehen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Company Information - Control EORI Number - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3469146285 - Control 917838971 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the company's industrial classification code.</source>
@@ -21003,7 +21045,7 @@
         </trans-unit>
         <trans-unit id="Page 2623818989 - Action 658091744 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Areas</source>
-          <target state="translated">Bundesländer</target>
+          <target state="translated">Bereiche</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Config. Questionnaire - Action Areas - Property Caption</note>
         </trans-unit>
@@ -32585,6 +32627,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CRM Integration Record - Field Option Mapping Failure - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 349669673 - Field 3887771825 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Statistics Uploaded</source>
+          <target state="translated">Hochgeladene Statistik</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CRM Integration Record - Field Statistics Uploaded - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 349669673 - NamedType 1401058103" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>The integration record for entity %1 was not found.</source>
           <target state="translated">Der Integrationsdatensatz für die Entität %1 wurde nicht gefunden.</target>
@@ -39038,6 +39086,12 @@
           <target state="translated">Link-Aktualisierung für letzten Debitorenkontakt</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CRM Synch Status - Field Last Cust Contact Link Update - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3630511129 - Field 332896514 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Statistics Synchronization Time</source>
+          <target state="translated">Synchronisierungszeit der Debitorenstatistik</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CRM Synch Status - Field Cust. Statistics Synch. Time - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2692717012 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>CDS Systemuser</source>
@@ -63370,6 +63424,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Journal Line - Field Balance Account Id - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1806786327 - Field 1970323803 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Id</source>
+          <target state="translated">Kreditoren-ID</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Journal Line - Field Vendor Id - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1806786327 - NamedType 2476940767" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 or %2 must be a G/L Account or Bank Account.</source>
           <target state="translated">%1 oder %2 muss ein Sachkonto oder Bankkonto sein.</target>
@@ -65008,8 +65068,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Enum G/L Account Category - EnumValue Liabilities - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 2630697255 - EnumValue 477609335 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Total</source>
-          <target state="translated">Gesamt</target>
+          <source>Equity</source>
+          <target state="translated">Eigenkapital</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum G/L Account Category - EnumValue Equity - Property Caption</note>
         </trans-unit>
@@ -76526,6 +76586,12 @@
           <target state="translated">Liefermethodencode</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Intrastat Jnl. Line - Field Shpt. Method Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311266198 - Field 1624434300 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Partner VAT ID</source>
+          <target state="translated">MwSt.-IdNr. des Partners</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Intrastat Jnl. Line - Field Partner VAT ID - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1326167264 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Intrastat Jnl. Template</source>
@@ -96909,16 +96975,19 @@
         </trans-unit>
         <trans-unit id="Page 2786015285 - Control 2906998308 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Authentication Type</source>
+          <target state="translated">Authentifizierungstyp</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Marketing Setup - Control Authentication Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2786015285 - Control 2906998308 - Property 62802879" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>OAuth2,Basic</source>
+          <target state="translated">OAuth2,Basis</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Marketing Setup - Control Authentication Type - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Page 2786015285 - Control 2906998308 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the authentication type will be used to connect to Exchange.</source>
+          <target state="translated">Gibt den Authentifizierungstyp an, der für die Verbindung mit Exchange verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2">Exchange is a name of a Microsoft Service and should not be translated.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Marketing Setup - Control Authentication Type - Property ToolTip</note>
         </trans-unit>
@@ -203914,12 +203983,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Application Area Mgmt. - NamedType ValuesNotAllowedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3664353308 - NamedType 29290026" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Invoicing application area must be the only enabled area.</source>
-          <target state="translated">Der Invoicing-Anwendungsbereich darf als einziger Bereich aktiviert sein.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Application Area Mgmt. - NamedType InvoicingExpTierErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 3664353308 - NamedType 1268051390" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>You cannot upgrade to the Premium experience because you do not have a Premium license assigned to you. Your administrator must assign the license to you in Office 365 and then synchronize the license information in Business Central from the Users page.</source>
           <target state="translated">Ein Upgrade auf die Premium-Umgebung ist nicht möglich, da Ihnen keine Premium-Lizenz zugewiesen ist. Ihr Administrator muss Ihnen die Lizenz in Office 365 zuweisen und anschließend die Lizenzinformationen in Business Central auf der Seite „Benutzer“ synchronisieren.</target>
@@ -204759,6 +204822,12 @@
           <target state="translated">Dieses Unternehmen ist bereits eingerichtet. Zum Ändern der Einstellungen wechseln Sie in die Seite „Firmendaten“.\\Jetzt wechseln?</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Assisted Setup Subscribers - NamedType CompanyAlreadySetUpQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1030719364 - NamedType 2415596909" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>One or more email accounts are already set up. To change settings for email, go to the Email Accounts page.\\Go there now?</source>
+          <target state="translated">Mindestens ein E-Mail-Konto ist bereits eingerichtet. Wechseln Sie zur Seite „E-Mail-Konten“, um die E-Mail-Einstellungen zu ändern. \ \ Jetzt dorthin wechseln?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Assisted Setup Subscribers - NamedType EmailAlreadySetUpQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1030719364 - NamedType 187646327" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Update users from Office</source>
@@ -207513,6 +207582,30 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Change Average Cost Setting - NamedType Text002</note>
         </trans-unit>
+        <trans-unit id="Page 3663963844 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Statement No.</source>
+          <target state="translated">Auszugsnr. ändern</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Change Bank Rec. Statement No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3663963844 - Control 2561089262 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Statement No.</source>
+          <target state="translated">Neue Auszugsnummer</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Change Bank Rec. Statement No. - Control NewStatementNumber - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3663963844 - Control 2561089262 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the new number of the bank account statement.</source>
+          <target state="translated">Gibt die neue Nummer des Bankkontoauszugs an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Change Bank Rec. Statement No. - Control NewStatementNumber - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3663963844 - NamedType 3323228506" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A bank account reconciliation with statement number %1 already exists.</source>
+          <target state="translated">Es ist bereits eine Bankkontoabstimmung mit Auszugsnummer %1 vorhanden.</target>
+          <note from="Developer" annotates="general" priority="2">%1 - statement number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Change Bank Rec. Statement No. - NamedType StatementAlreadyExistsErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3143340665 - NamedType 2476940767" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>If you change the %1, the program must update table %2.</source>
           <target state="translated">Wenn %1 geändert wird, muss das Programm die Tabelle %2 aktualisieren.</target>
@@ -207904,7 +207997,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1713074113 - NamedType 3110885488" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Operation no. %1 uses %2 no. %3 that no longer exists.</source>
-          <target state="translated">Arbeitsgang Nr. %1 verwendet %2 Nr. %3, die nicht mehr vorhanden sind.</target>
+          <target state="translated">Arbeitsgang Nr. %1 verwendet %2 Nr. %3, die nicht mehr vorhanden ist.</target>
           <note from="Developer" annotates="general" priority="2">%1 - Routing Line Operation No.; %2 - Work Center or Machine Center table caption; %3 - Work or Machine Center No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Check Routing Lines - NamedType WorkMachineCenterNotExistErr</note>
         </trans-unit>
@@ -212376,6 +212469,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CRM Statistics Job - NamedType InvoiceStatusUpdatedMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1489833042 - NamedType 3569394489" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>AL CRM Integration</source>
+          <target state="translated">AL CRM-Integration</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CRM Statistics Job - NamedType TelemetryCategoryTok</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3462696469 - NamedType 499782730" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>The currency with the ISO code '%1' cannot be found. Therefore, the exchange rate between '%2' and '%3' cannot be calculated.</source>
           <target state="translated">Die Währung mit dem ISO-Code „%1“ kann nicht gefunden werden. Daher kann der Wechselkurs zwischen „%2“ und „%3“ nicht berechnet werden.</target>
@@ -212666,7 +212765,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 2545145466 - NamedType 1608716249" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Request parameters for the Standard Statement report have not been set up.</source>
-          <target state="translated">Die Anforderungsparameter für den Bericht "Standardauszug" wurden nicht eingerichtet.</target>
+          <target state="translated">Die Anforderungsparameter für den Bericht „Standardauszug“ wurden nicht eingerichtet.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Customer Statement via Queue - NamedType RequestParametersHasNotBeenSetErr</note>
         </trans-unit>
@@ -213480,23 +213579,11 @@
           <note from="Developer" annotates="general" priority="2">%1 = Document Type in plural form</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Document-Mailing - NamedType PdfFileNamePluralMsg</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2407514341 - NamedType 3713313035" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Invoice from %1</source>
-          <target state="translated">Rechnung von %1</target>
-          <note from="Developer" annotates="general" priority="2">%1 = name of the company</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Document-Mailing - NamedType InvoiceEmailSubjectTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2407514341 - NamedType 3673445089" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Test invoice from %1</source>
           <target state="translated">Testrechnung von %1</target>
           <note from="Developer" annotates="general" priority="2">%1 = name of the company</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Document-Mailing - NamedType TestInvoiceEmailSubjectTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2407514341 - NamedType 526309502" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Estimate from %1</source>
-          <target state="translated">Schätzung von %1</target>
-          <note from="Developer" annotates="general" priority="2">%1 = name of the company</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Document-Mailing - NamedType QuoteEmailSubjectTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2407514341 - NamedType 76061626" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>&lt;Customer&gt;</source>
@@ -217407,12 +217494,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mail - NamedType EmailForbiddenTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1525452343 - NamedType 680936337" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The email could not be sent. Please try again later.</source>
-          <target state="translated">Die E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mail - NamedType EmailFailedTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2609749050 - NamedType 1783850299" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must specify a document id to get the attachments.</source>
           <target state="translated">Sie müssen eine Beleg-ID angeben, um die Anhänge abzurufen.</target>
@@ -218997,7 +219078,7 @@
         </trans-unit>
         <trans-unit id="Page 1218688898 - NamedType 2569756675" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Inviting the external accountant failed while doing the %1.\\You can invite accountant manually instead. For more information, see this Help article:\https://go.microsoft.com/fwlink/?linkid=2114063</source>
-          <target state="translated">Das einladen des externen Buchhalters ist bei %1 fehlgeschlagen.\\Sie können stattdessen einen Buchhalter manuell einladen. Weitere Informationen finden Sie in diesem Hilfeartikel:\https://go.microsoft.com/fwlink/?linkid=2114063</target>
+          <target state="translated">Das Einladen des externen Buchhalters ist bei %1 fehlgeschlagen.\\Sie können stattdessen einen Buchhalter manuell einladen. Weitere Informationen finden Sie in diesem Hilfeartikel:\https://go.microsoft.com/fwlink/?linkid=2114063</target>
           <note from="Developer" annotates="general" priority="2">%1=part of the invite process, e.g. invite, profile update, license assignment.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Invite External Accountant - NamedType InvitationErrorTxt</note>
         </trans-unit>
@@ -219868,6 +219949,12 @@
           <target state="translated">Für Artikelnr. '%1' ist kein Ersatzartikel vorhanden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Subst. - NamedType Text002</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1601024453 - NamedType 4059596643" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Posting Setup does not exist. "VAT Bus. Posting Group" = %1, "VAT Prod. Posting Group" = %2.</source>
+          <target state="translated">Die MwSt.-Buchungseinrichtung ist nicht vorhanden. „MwSt.-Geschäftsbuchungsgruppe“ = %1, „MwSt.-Produktbuchungsgruppe“ = %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 - vat bus. posting group code; %2 - vat prod. posting group code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Templ. Mgt. - NamedType VATPostingSetupErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3486072304 - NamedType 732759939" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Counting records...</source>
@@ -220800,12 +220887,6 @@
           <target state="translated">Sie können die E-Mail nicht senden.\Überprüfen Sie die E-Mail-Einstellungen.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mail Management - NamedType CannotSendMailThenDownloadErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1316318774 - NamedType 2674728202" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Microsoft Outlook is not available.\\Do you want to continue to edit the email?</source>
-          <target state="translated">Microsoft Outlook ist nicht verfügbar.\\Möchten Sie mit dem Bearbeiten der E-Mail fortfahren?</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mail Management - NamedType OutlookNotAvailableContinueEditQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1316318774 - NamedType 866243685" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>No email account defined for the scenario '%1'. Please, register an account on the 'Email Accounts' page and assign scenario '%1' to it on the 'Email Scenario Setup' page. Mark one of the accounts as the default account to use it for all scenarios that are not explicitly defined.</source>
@@ -226801,6 +226882,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = Document No.; %2 = Document Type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purchase Batch Post Mgt. - NamedType ApprovalWorkflowErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 970254297 - NamedType 51909613" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing: @1@@@@@@@</source>
+          <target state="translated">Wird verarbeitet: @1@@@@@@@</target>
+          <note from="Developer" annotates="general" priority="2">1 - overall progress</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purchase Batch Post Mgt. - NamedType ProcessBarMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2557077212 - NamedType 2476940767" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must specify %1 or %2.</source>
           <target state="translated">Sie müssen %1 oder %2 angeben.</target>
@@ -227502,6 +227589,36 @@
           <target state="translated">Die Einkaufsgutschrift kann nicht gebucht werden, da ihre ID, %1, bereits einem Datensatz zugeordnet ist. Aktualisieren Sie die Nummernserie, und versuchen Sie es erneut.</target>
           <note from="Developer" annotates="general" priority="2">%1 = Posting No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch.-Post - NamedType PurchCrMemoHeaderConflictErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2152980700 - NamedType 1842777541" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 purchase documents out of %2 have errors during posting.</source>
+          <target state="translated">%1 Einkaufsbelege von %2 weisen Fehler beim Buchen auf.</target>
+          <note from="Developer" annotates="general" priority="2">%1 - number of documents with errors, %2 - total number of documents</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch Post Batch via Job Queue - NamedType UnpostedDocumentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2152980700 - NamedType 2623710590" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 purchase documents out of %2 have errors during printing.</source>
+          <target state="translated">%1 Einkaufsbelege von %2 weisen Fehler beim Drucken auf.</target>
+          <note from="Developer" annotates="general" priority="2">%1 - number of documents with errors, %2 - total number of documents</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch Post Batch via Job Queue - NamedType UnprintedDocumentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2152980700 - NamedType 1570802178" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post purchase documents batch.</source>
+          <target state="translated">Stapelbuchung von Einkaufsbelegen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch Post Batch via Job Queue - NamedType PostingDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2152980700 - NamedType 3231731016" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post and print purchase documents batch.</source>
+          <target state="translated">Bucht und druckt Einkaufsbelege im Stapel.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch Post Batch via Job Queue - NamedType PostAndPrintDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2152980700 - NamedType 1150362601" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print Purchase %1 No. %2</source>
+          <target state="translated">Einkauf %1 Nr. %2 drucken</target>
+          <note from="Developer" annotates="general" priority="2">%1 - document type, %2 - document no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch Post Batch via Job Queue - NamedType PrintingDescriptionTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 331287697 - NamedType 2476940767" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to post the prepayments for %1 %2?</source>
@@ -228999,6 +229116,12 @@
           <note from="Developer" annotates="general" priority="2">%1 = Document No.; %2 = Document Type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Batch Post Mgt. - NamedType ApprovalWorkflowErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3339882704 - NamedType 51909613" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing: @1@@@@@@@</source>
+          <target state="translated">Wird verarbeitet: @1@@@@@@@</target>
+          <note from="Developer" annotates="general" priority="2">1 - overall progress</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Batch Post Mgt. - NamedType ProcessBarMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3798783829 - NamedType 378529864" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Sales (LCY)</source>
           <target state="translated">Gesamtverkauf (MW)</target>
@@ -229520,6 +229643,36 @@
           <target state="translated">Es gibt nichts zu buchen.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales-Post and Send - NamedType NothingToPostErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2443388072 - NamedType 1842777541" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 sales documents out of %2 have errors during posting.</source>
+          <target state="translated">%1 Verkaufsbelege von %2 weisen Fehler beim Buchen auf.</target>
+          <note from="Developer" annotates="general" priority="2">%1 - number of documents with errors, %2 - total number of documents</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType UnpostedDocumentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2443388072 - NamedType 2623710590" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 sales documents out of %2 have errors during printing.</source>
+          <target state="translated">%1 Verkaufsbelege von %2 weisen Fehler beim Drucken auf.</target>
+          <note from="Developer" annotates="general" priority="2">%1 - number of documents with errors, %2 - total number of documents</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType UnprintedDocumentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2443388072 - NamedType 1570802178" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post sales documents batch.</source>
+          <target state="translated">Stapelbuchung von Verkaufsbelegen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType PostingDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2443388072 - NamedType 3231731016" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post and print sales documents batch.</source>
+          <target state="translated">Bucht und druckt Verkaufsbelege im Stapel.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType PostAndPrintDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2443388072 - NamedType 1150362601" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print Sales %1 No. %2</source>
+          <target state="translated">Verkauf %1 Nr. %2 drucken</target>
+          <note from="Developer" annotates="general" priority="2">%1 - document type, %2 - document no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType PrintingDescriptionTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3629790854 - NamedType 4111449620" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to post and send the %1?</source>
@@ -231063,6 +231216,7 @@
         </trans-unit>
         <trans-unit id="Page 1715107460 - Control 1970998423 - Property 1968111052" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>This guide will help you to setup Email Logging with OAuth2 authentication flow to connect to Exchange.</source>
+          <target state="translated">Diese Anleitung hilft Ihnen bei der Einrichtung der E-Mail-Protokollierung mit einem OAuth2-Authentifizierungsflow zum Herstellen einer Verbindung mit Exchange.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Setup Email Logging - Control OAuth2 - Property InstructionalText</note>
         </trans-unit>
@@ -231864,7 +232018,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1293578477 - NamedType 3793406962" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check your smtp Send As permissions.</source>
-          <target state="translated">Prüfen Sie Ihre SMTP-„Send As“-Berechtigungen.</target>
+          <target state="translated">Prüfen Sie Ihre SMTP-„Senden als“-Berechtigungen.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit SMTP Mail - NamedType EmailFailedCheckSendAsMsg</note>
         </trans-unit>
@@ -231876,7 +232030,7 @@
         </trans-unit>
         <trans-unit id="Codeunit 1293578477 - NamedType 2721328811" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Unable to connect to SMTP server. Authentication email from: %1, smtp server: %2, server port: %3, error code: %4</source>
-          <target state="translated">Es kann keine Verbindung mit dem SMTP-Server hergestellt werden. Authentifizierungs-E-Mail von: %1, SMTP-Server: %2, Server-Port: %3, Fehlercode: %4</target>
+          <target state="translated">Es kann keine Verbindung mit dem SMTP-Server hergestellt werden. Authentifizierungs-E-Mail von: %1, SMTP-Server: %2, Serverport: %3, Fehlercode: %4</target>
           <note from="Developer" annotates="general" priority="2">%1=the from address, %2=the smtp server, %3=the server port, %4=error code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit SMTP Mail - NamedType SmtpAuthenticateTelemetryErrorMsg</note>
         </trans-unit>
@@ -231888,13 +232042,13 @@
         </trans-unit>
         <trans-unit id="Codeunit 1293578477 - NamedType 249710029" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Connected to SMTP server. Smtp server: %1, server port: %2</source>
-          <target state="translated">Mit SMTP-Server verbunden. SMTP-Server: %1, Server Port: %2</target>
+          <target state="translated">Mit SMTP-Server verbunden. SMTP-Server: %1, Serverport: %2</target>
           <note from="Developer" annotates="general" priority="2">%1=the smtp server, %2=the server port</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit SMTP Mail - NamedType SmtpConnectedTelemetryMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 1293578477 - NamedType 652104627" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Authenticated to SMTP server.  Authentication email from: %1, smtp server: %2, server port: %3</source>
-          <target state="translated">Bei SMTP-Server authentifiziert. Authentifizierungs-E-Mail von: %1, SMTP-Server: %2, Server-Port: %3</target>
+          <target state="translated">Bei SMTP-Server authentifiziert. Authentifizierungs-E-Mail von: %1, SMTP-Server: %2, Serverport: %3</target>
           <note from="Developer" annotates="general" priority="2">%1=the from address, %2=the smtp server, %3=the server port</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit SMTP Mail - NamedType SmtpAuthenticateTelemetryMsg</note>
         </trans-unit>
@@ -232539,6 +232693,12 @@
           <target state="translated">Das Feld "%1" der Tabelle "%2" ist veraltet und kann nicht verwendet werden.</target>
           <note from="Developer" annotates="general" priority="2">%1 - field name, %2 - table name</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Type Helper - NamedType ObsoleteFieldErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1878192957 - NamedType 1029867367" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to reverse this bank statement and automatically create a new bank reconciliation with the same information?</source>
+          <target state="translated">Möchten Sie diesen Bankauszug stornieren und automatisch eine neue Bankabstimmung mit denselben Informationen erstellen?</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Undo Bank Statement (Yes/No</note>
         </trans-unit>
         <trans-unit id="Codeunit 2488355333 - NamedType 3114637384" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>You cannot undo line %1 because there is not sufficient content in the receiving bins.</source>
@@ -247434,7 +247594,7 @@
         </trans-unit>
         <trans-unit id="Page 3513039640 - Action 658091744 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Areas</source>
-          <target state="translated">Bundesländer</target>
+          <target state="translated">Bereiche</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Administrator Role Center - Action Areas - Property Caption</note>
         </trans-unit>
@@ -251038,11 +251198,29 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action IntegrateAPIs - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 639522025 - Action 604197387 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fix Sales and Purchase API Records</source>
+          <target state="translated">Verkaufs- und Einkaufs-API-Datensätze reparieren</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action FixSalesAndPurchaseApiRecords - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 639522025 - Action 604197387 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update records that are used by the salesInvoices, salesOrders, salesCreditMemos, and purchaseInvoices APIs.</source>
+          <target state="translated">Aktualisiert Datensätze, die von den salesInvoices, salesOrders, salesCreditMemos und purchaseInvoices-APIs verwendet werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action FixSalesAndPurchaseApiRecords - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 639522025 - NamedType 2865681469" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>This action will populate the integration tables for all APIs and may take several minutes to complete. Do you want to continue?</source>
           <target state="translated">Mit dieser Aktion werden die Integrationstabellen für alle APIs gefüllt. Dieser Vorgang kann einige Minuten dauern. Möchten Sie fortfahren?</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - NamedType ConfirmApiSetupQst</note>
+        </trans-unit>
+        <trans-unit id="Page 639522025 - NamedType 1303235271" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All records have been sucessfully updated.</source>
+          <target state="translated">Alle Datensätze wurden erfolgreich aktualisiert.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - NamedType AllRecordsHaveBeenUpdatedMsg</note>
         </trans-unit>
         <trans-unit id="Page 2868863176 - Control 2485815935 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the activity time.</source>
@@ -264288,6 +264466,24 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement List - Control Statement Ending Balance - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3301827404 - Action 1929393835 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source>
+          <target state="translated">Funktionen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement List - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3301827404 - Action 2049212732 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Undo</source>
+          <target state="translated">Rückgängig machen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement List - Action Undo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3301827404 - Action 2049212732 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reverse this bank statement and automatically create a new bank reconciliation with the same information so you can correct it before posting. This bank statement will be deleted.</source>
+          <target state="translated">Stornieren Sie diesen Bankauszug und erstellen Sie automatisch eine neue Bankabstimmung mit denselben Informationen, damit diese vor der Buchung korrigiert werden können. Dieser Bankauszug wird gelöscht.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement List - Action Undo - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1896130342 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bank Account Statistics</source>
           <target state="translated">Bankkontostatistik</target>
@@ -264688,6 +264884,18 @@
           <target state="translated">Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf die entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation List - Action PostAndPrint - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3675160336 - Action 714201918 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Statement No.</source>
+          <target state="translated">Auszugsnr. ändern</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation List - Action ChangeStatementNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3675160336 - Action 714201918 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change the statement number of the bank account reconciliation. Typically, this is used when you have created a new reconciliation to correct a mistake, and you want to use the same statement number.</source>
+          <target state="translated">Ändert die Auszugsnummer der Bankkontoabstimmung. Dies wird normalerweise verwendet, wenn Sie eine neue Abstimmung erstellt haben, um einen Fehler zu korrigieren, und die gleiche Auszugsnummer verwenden möchten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation List - Action ChangeStatementNo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1086595497 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bank Clearing Standards</source>
@@ -294004,7 +294212,7 @@
         </trans-unit>
         <trans-unit id="Page 671910174 - Control 411531942 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the base unit of measurement of the component.</source>
-          <target state="translated">Gibt die Basismaßeinheit der Komponente an.</target>
+          <target state="translated">Gibt die Basiseinheit der Komponente an.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Component - Item FactBox - Control Base Unit of Measure - Property ToolTip</note>
         </trans-unit>
@@ -310916,9 +311124,33 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - Action ProcesseInNAV - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2219553960 - Action 1904219732 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hide Coupled Quotes</source>
+          <target state="translated">Gekoppelte Angebote verbergen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - Action ShowOnlyUncoupled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2219553960 - Action 1904219732 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do not show coupled quotes.</source>
+          <target state="translated">Gekoppelte Angebote werden nicht angezeigt.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - Action ShowOnlyUncoupled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2219553960 - Action 580853590 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Coupled Quotes</source>
+          <target state="translated">Gekoppelte Angebote anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - Action ShowAll - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2219553960 - Action 580853590 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show coupled quotes.</source>
+          <target state="translated">Gekoppelte Angebote anzeigen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - Action ShowAll - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2219553960 - NamedType 349556811" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The current record has already been processed in BC.</source>
-          <target state="translated">Der aktuelle Datensatz wurde bereits in BC verarbeitet.</target>
+          <source>The current record has already been processed in Business Central.</source>
+          <target state="translated">Der aktuelle Datensatz wurde bereits in Business Central verarbeitet.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - NamedType AlreadyProcessedErr</note>
         </trans-unit>
@@ -330555,6 +330787,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Email Dialog - Control MessageContents - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3999168608 - Control 1777433595 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Email Dialog - Control MessageContents - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3999168608 - Control 2297243455 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Message</source>
           <target state="translated">Nachricht</target>
@@ -342145,7 +342382,7 @@
         </trans-unit>
         <trans-unit id="Page 4105562392 - Action 658091744 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Areas</source>
-          <target state="translated">Bundesländer</target>
+          <target state="translated">Bereiche</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Finance Manager Role Center - Action Areas - Property Caption</note>
         </trans-unit>
@@ -352367,7 +352604,7 @@
         </trans-unit>
         <trans-unit id="Page 47214799 - Control 4187992892 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the cost of one unit of the selected product.</source>
-          <target state="translated">Gibt die Kosten einer Einheit der ausgewählten Anlage an.</target>
+          <target state="translated">Gibt die Kosten einer Einheit des ausgewählten Produkts an.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Get Price Line - Control Direct Unit Cost - Property ToolTip</note>
         </trans-unit>
@@ -364605,6 +364842,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Integration Synch. Error List - Action DataIntegrationSynchronizeNow - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1935226207 - Action 852585317 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Error Call Stack</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Integration Synch. Error List - Action DataIntegrationExceptionDetails - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1935226207 - Action 852585317 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the call stack for the error.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Integration Synch. Error List - Action DataIntegrationExceptionDetails - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1935226207 - Action 3570890871 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Coupling</source>
           <target state="translated">Kopplung</target>
@@ -366692,6 +366939,18 @@
           <target state="translated">Gibt die Liefermethode des Artikels an.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Intrastat Journal - Control Shpt. Method Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2600738069 - Control 1212385681 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies a code for the country/region where the item was produced or processed.</source>
+          <target state="translated">Gibt einen Code des Landes/der Region an, in dem/der der Artikel hergestellt oder verarbeitet wurde.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Intrastat Journal - Control Country/Region of Origin Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2600738069 - Control 1624434300 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the counter party's VAT number.</source>
+          <target state="translated">Gibt die MwSt.-Nummer der Gegenpartei an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Intrastat Journal - Control Partner VAT ID - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2600738069 - Control 3698871364 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Statistical Value</source>
@@ -459003,7 +459262,7 @@
         </trans-unit>
         <trans-unit id="Page 2341972053 - Control 381961415 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the unit cost of the resource.</source>
-          <target state="translated">Gibt den Einstandspreis des Produkts an.</target>
+          <target state="translated">Gibt den Einstandspreis der Ressource an.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Price List Line Review - Control Unit Cost - Property ToolTip</note>
         </trans-unit>
@@ -464737,8 +464996,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Pstd. Sales Cr. Memo - Update - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3611927432 - Control 4200184881 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of the record.</source>
-          <target state="translated">Gibt die Nummer des Datensatzes an.</target>
+          <source>Specifies the posted credit memo number. You cannot change the number because the document has already been posted.</source>
+          <target state="translated">Gibt die gebuchte Gutschriftnummer an. Sie können die Nummer nicht ändern, da der Beleg bereits gebucht wurde.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Pstd. Sales Cr. Memo - Update - Control No. - Property ToolTip</note>
         </trans-unit>
@@ -464755,8 +465014,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Pstd. Sales Cr. Memo - Update - Control Sell-to Customer Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3611927432 - Control 3710982960 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the posting date for the entry.</source>
-          <target state="translated">Gibt das Buchungsdatum des Postens an.</target>
+          <source>Specifies the date when the credit memo was posted.</source>
+          <target state="translated">Gibt das Datum an, an dem die Gutschrift gebucht wurde.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Pstd. Sales Cr. Memo - Update - Control Posting Date - Property ToolTip</note>
         </trans-unit>
@@ -466626,6 +466885,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Purchase Credit Memo - Control Payment Method Code - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 4042331808 - Control 1908046867 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reason code, a supplementary source code that enables you to trace the document.</source>
+          <target state="translated">Gibt den Ursachencode an. Mit diesem zusätzlichen Herkunftscode können Sie den Beleg nachverfolgen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Purchase Credit Memo - Control Reason Code - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 4042331808 - Control 1577567912 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.</source>
           <target state="translated">Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster „Finanzbuchhaltung Einrichtung“ eingerichtet haben).</target>
@@ -468425,6 +468690,12 @@
           <target state="translated">Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Purchase Invoice - Control Payment Method Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2437096118 - Control 1908046867 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reason code, a supplementary source code that enables you to trace the document.</source>
+          <target state="translated">Gibt den Ursachencode an. Mit diesem zusätzlichen Herkunftscode können Sie den Beleg nachverfolgen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Purchase Invoice - Control Reason Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2437096118 - Control 1577567912 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.</source>
@@ -477470,7 +477741,7 @@
         </trans-unit>
         <trans-unit id="Page 4154795139 - Control 381961415 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the unit cost of the resource.</source>
-          <target state="translated">Gibt den Einstandspreis des Produkts an.</target>
+          <target state="translated">Gibt den Einstandspreis der Ressource an.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Purchase Price List Lines - Control Unit Cost - Property ToolTip</note>
         </trans-unit>
@@ -488231,6 +488502,18 @@
           <target state="translated">Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Purch Return Order Arc Subform - Control Line Discount % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1571747310 - Control 860837355 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the quantity of items that remains to be shipped.</source>
+          <target state="translated">Gibt die Menge der Artikel an, die noch ausgeliefert werden müssen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Purch Return Order Arc Subform - Control Return Qty. to Ship - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1571747310 - Control 4156722757 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies how many units of the item on the line have been posted as shipped.</source>
+          <target state="translated">Gibt an, wie viele Einheiten des Artikels in der Zeile bereits als geliefert gebucht wurden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Purch Return Order Arc Subform - Control Return Qty. Shipped - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1571747310 - Control 1206454073 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the discount amount that is granted for the item on the line.</source>
@@ -512435,6 +512718,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Sales Credit Memo - Control Payment Method Code - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1708100201 - Control 1908046867 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reason code, a supplementary source code that enables you to trace the document.</source>
+          <target state="translated">Gibt den Ursachencode an. Mit diesem zusätzlichen Herkunftscode können Sie den Beleg nachverfolgen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sales Credit Memo - Control Reason Code - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1708100201 - Control 1577567912 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.</source>
           <target state="translated">Gibt den Code für Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster „Finanzbuchhaltung Einrichtung“ eingerichtet haben).</target>
@@ -515764,6 +516053,12 @@
           <target state="translated">Gibt an, wie die Zahlung erfolgen soll, z. B. per Überweisung, Bargeld oder Scheck.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Sales Invoice - Control Payment Method Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4034894651 - Control 1908046867 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reason code, a supplementary source code that enables you to trace the document.</source>
+          <target state="translated">Gibt den Ursachencode an. Mit diesem zusätzlichen Herkunftscode können Sie den Beleg nachverfolgen.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sales Invoice - Control Reason Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4034894651 - Control 3348534314 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the transaction is related to trade with a third party within the EU.</source>
@@ -576409,6 +576704,12 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Transfer Order - NamedType LineDimensionsCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Report 66664215 - NamedType 1176892668" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Order No.</source>
+          <target state="translated">Umlagerungsauftragsnr.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Transfer Order - NamedType TransferOrderNoCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Page 3061233890 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer Orders</source>
           <target state="translated">Umlagerungsaufträge</target>
@@ -579247,11 +579548,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control User Security ID - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1681603727 - Control 129688762 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User Name</source>
+          <target state="translated">Benutzername</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control User Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1681603727 - Control 129688762 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the user's name. If the user is required to present credentials when starting the client, this is the name that the user must present.</source>
           <target state="translated">Gibt den Namen des Benutzers an. Falls der Benutzer Anmeldeinformationen angeben muss, wenn der Client gestartet wird, ist dies der Name, den der Benutzer angeben muss.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control User Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1681603727 - Control 2981864456 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Full Name</source>
+          <target state="translated">Vollständiger Name</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control Full Name - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1681603727 - Control 2981864456 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the full name of the user.</source>
@@ -579259,11 +579572,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control Full Name - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1681603727 - Control 3673444989 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>License Type</source>
+          <target state="translated">Lizenztyp</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control License Type - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1681603727 - Control 3673444989 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the type of license that applies to the user.</source>
           <target state="translated">Gibt die Art der Lizenz an, die für den Benutzer gilt.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control License Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1681603727 - Control 269761521 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>State</source>
+          <target state="translated">Bundesland</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control State - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1681603727 - Control 269761521 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the user's login is enabled.</source>
@@ -579271,11 +579596,23 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control State - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1681603727 - Control 3142631117 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Expiry Date</source>
+          <target state="translated">Ablaufdatum</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control Expiry Date - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1681603727 - Control 3142631117 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies a date past which the user will no longer be authorized to log on to the Windows client.</source>
           <target state="translated">Gibt ein Datum an, nach dem der Benutzer nicht mehr autorisiert ist, sich am Windows-Client anzumelden.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control Expiry Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1681603727 - Control 2632886192 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact Email</source>
+          <target state="translated">Kontakt-E-Mail</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control Contact Email - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1681603727 - Control 2632886192 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the user's email address.</source>
@@ -579288,6 +579625,12 @@
           <target state="translated">Windows-Authentifizierung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control Windows Authentication - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1681603727 - Control 3885318848 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Windows Security ID</source>
+          <target state="translated">Windows-Sicherheitskennung</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control Windows Security ID - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1681603727 - Control 3885318848 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Windows Security ID of the user. This is only relevant for Windows authentication.</source>
@@ -579402,6 +579745,12 @@
           <target state="translated">Office 365-Authentifizierung</target>
           <note from="Developer" annotates="general" priority="2">{Locked="Office 365"}</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control Office 365 Authentication - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1681603727 - Control 89296664 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Authentication Email</source>
+          <target state="translated">Authentifizierungs-E-Mail</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page User Card - Control Authentication Email - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1681603727 - Control 89296664 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Microsoft account that this user signs into Office 365 or SharePoint Online with.</source>
@@ -610804,10 +611153,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Monitor Field Setup Wizard - Control That's it! - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3180287518 - Control 354638351 - Property 1968111052" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>To start monitoring the selected fields for changes, choose Finish. You will need to restart Business Central.</source>
-          <target state="translated">Wählen Sie „Fertigstellen“ aus, um die Änderungsüberwachung der ausgewählten Felder zu starten. Sie müssen Business Central neu starten.</target>
+          <source>For notifications, you must specify the fields for which to send them. Turn on the View Monitored Fields toggle, and then choose Finish to open the Monitored Fields Worksheet page. Choose Notify for each field.</source>
+          <target state="translated">Für Benachrichtigungen müssen Sie die Felder angeben, für die sie gesendet werden sollen. Aktivieren Sie „Überwachte Felder anzeigen“, und wählen Sie „Fertigstellen“ aus, um das Arbeitsblatt „Überwachte Felder“ zu öffnen. Klicken Sie für jedes Feld auf „Benachrichtigen“.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Monitor Field Setup Wizard - Control Click Finish - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 3180287518 - Control 2749763283 - Property 1968111052" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If you just want to start monitoring fields, choose Finish. You will need to restart Business Central.</source>
+          <target state="translated">Wenn Sie nur die Felderüberwachung starten möchten, wählen Sie „Fertigstellen“ aus. Sie müssen Business Central neu starten.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Monitor Field Setup Wizard - Control Moniotr Notificaiton - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 3180287518 - Control 3710386463 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>View Monitored Fields</source>
@@ -612491,7 +612846,7 @@
         </trans-unit>
         <trans-unit id="Page 2537267313 - Action 2299538185 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change the user interface for this profile to fit the unique needs of the role (opens in a new tab). The changes that you make only apply to users that are assigned this profile.</source>
-          <target state="translated">Ändern Sie die Benutzeroberfläche für dieses Profil, sodass es den speziellen Anforderungen der Rolle entspricht (wird in einer neuen Registerkarte geöffnet). Die Änderungen, die Sie vornehmen, gelten nur für Benutzer, denen dieses Profil zugeordnet ist.</target>
+          <target state="translated">Ändern Sie die Benutzeroberfläche für dieses Profil, sodass es den speziellen Anforderungen der Rolle entspricht (wird auf einer neuen Registerkarte geöffnet). Die Änderungen, die Sie vornehmen, gelten nur für Benutzer, denen dieses Profil zugeordnet ist.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Profile Card - Action CustomizeRoleAction - Property ToolTip</note>
         </trans-unit>
@@ -613294,7 +613649,7 @@
         </trans-unit>
         <trans-unit id="Page 954750243 - Action 2299538185 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Change the user interface for this profile to fit the unique needs of the role (opens in a new tab). The changes that you make only apply to users that are assigned this profile.</source>
-          <target state="translated">Ändern Sie die Benutzeroberfläche für dieses Profil, sodass es den speziellen Anforderungen der Rolle entspricht (wird in einer neuen Registerkarte geöffnet). Die Änderungen, die Sie vornehmen, gelten nur für Benutzer, denen dieses Profil zugeordnet ist.</target>
+          <target state="translated">Ändern Sie die Benutzeroberfläche für dieses Profil, sodass es den speziellen Anforderungen der Rolle entspricht (wird auf einer neuen Registerkarte geöffnet). Die Änderungen, die Sie vornehmen, gelten nur für Benutzer, denen dieses Profil zugeordnet ist.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Profile List - Action CustomizeRoleAction - Property ToolTip</note>
         </trans-unit>
@@ -638023,7 +638378,7 @@
         </trans-unit>
         <trans-unit id="Report 581103292 - NamedType 1210317888" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order</source>
-          <target state="translated">Auftrag</target>
+          <target state="translated">Bestellung</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Deferral Summary - Purchasing - NamedType OrderLbl</note>
         </trans-unit>
@@ -685672,7 +686027,7 @@
         </trans-unit>
         <trans-unit id="Enum 519265968 - EnumValue 1510562767 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Usage</source>
-          <target state="translated">Verwendung</target>
+          <target state="translated">Verbrauch</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Job Journal Line Entry Type - EnumValue Usage - Property Caption</note>
         </trans-unit>
@@ -690117,7 +690472,7 @@
         </trans-unit>
         <trans-unit id="Page 3469146285 - Control 1551200516 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the authorized number from Intrastat (XML).</source>
-          <target state="translated">Gibt die autorisierte Nummer für Intrastat (XML) an.</target>
+          <target state="translated">Gibt die autorisierte Nummer aus Intrastat (XML) an.</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Company Information - Control Company No. - Property ToolTip</note>
         </trans-unit>
@@ -697080,12 +697435,6 @@
           <target state="translated">Sitz des Empfängers</target>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Finance Manager Role Center - Action Place of Receivers - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 2600738069 - Control 1212385681 - Property 1295455071" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies a code for the country/region where the item was produced or processed.</source>
-          <target state="translated">Gibt einen Code des Landes/der Region an, in dem/der der Artikel hergestellt oder verarbeitet wurde.</target>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Intrastat Journal - Control Country/Region of Origin Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2600738069 - Action 4125097576 - Property 2879900210" maxwidth="0" size-unit="char" translate="yes" xml:space="preserve">
           <source>Card</source>

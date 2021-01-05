@@ -50,6 +50,7 @@ codeunit 104000 "Upgrade - BaseApp"
         UpgradePurchaseRcptLineOverReceiptCode();
         UpgradeContactMobilePhoneNo();
         UpgradePostCodeServiceKey();
+        UpgradeIntrastatJnlLine();
     end;
 
     local procedure SetReviewRequiredOnBankPmtApplRules()
@@ -297,6 +298,7 @@ codeunit 104000 "Upgrade - BaseApp"
         UpgradeDefaultDimensions();
         UpgradeDimensionValues();
         UpgradeGLAccountAPIType();
+        UpgradeInvoicesCreatedFromOrders();
     end;
 
     local procedure CreateTimeSheetDetailsIds()
@@ -348,6 +350,24 @@ codeunit 104000 "Upgrade - BaseApp"
             UNTIL SalesInvoiceEntityAggregate.NEXT = 0;
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.GetNewSalesInvoiceEntityAggregateUpgradeTag());
+    end;
+
+    local procedure UpgradeInvoicesCreatedFromOrders()
+    var
+        SalesInvoiceAggregator: Codeunit "Sales Invoice Aggregator";
+        PurchInvAggregator: Codeunit "Purch. Inv. Aggregator";
+        GraphMgtSalesOrderBuffer: Codeunit "Graph Mgt - Sales Order Buffer";
+        UpgradeTagDefinitions: Codeunit "Upgrade Tag Definitions";
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        if not (UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.GetFixAPISalesInvoicesCreatedFromOrders())) then
+            SalesInvoiceAggregator.FixInvoicesCreatedFromOrders();
+
+        if not (UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.GetFixAPIPurchaseInvoicesCreatedFromOrders())) then
+            PurchInvAggregator.FixInvoicesCreatedFromOrders();
+
+        if not UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.GetDeleteSalesOrdersOrphanedRecords()) then
+            GraphMgtSalesOrderBuffer.DeleteOrphanedRecords();
     end;
 
     local procedure UpgradePurchInvEntityAggregate()
@@ -1584,6 +1604,26 @@ codeunit 104000 "Upgrade - BaseApp"
         PostCodeServiceConfig.SaveServiceKey(IsolatedStorageValue);
 
         UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.GetPostCodeServiceKeyUpgradeTag());
+    end;
+
+    local procedure UpgradeIntrastatJnlLine()
+    var
+        IntrastatJnlLine: Record "Intrastat Jnl. Line";
+        UpgradeTagDefinitions: Codeunit "Upgrade Tag Definitions";
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+      if UpgradeTag.HasUpgradeTag(UpgradeTagDefinitions.GetIntrastatJnlLinePartnerIDUpgradeTag) THEN
+        exit;
+
+      IntrastatJnlLine.SetRange(Type,IntrastatJnlLine.Type::Shipment);
+      if IntrastatJnlLine.FindSet() then
+        repeat
+          IntrastatJnlLine."Country/Region of Origin Code" := IntrastatJnlLine.GetCountryOfOriginCode();
+          IntrastatJnlLine."Partner VAT ID" := IntrastatJnlLine.GetPartnerID();
+          IntrastatJnlLine.Modify();
+        until IntrastatJnlLine.Next() = 0;
+
+      UpgradeTag.SetUpgradeTag(UpgradeTagDefinitions.GetIntrastatJnlLinePartnerIDUpgradeTag);
     end;
 }
 

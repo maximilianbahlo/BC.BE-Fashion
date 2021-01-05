@@ -1,8 +1,42 @@
 [
     {
+        "Id":  "63ca2fa4-4f03-4f2b-a480-172fef340d3f",
+        "Name":  "System Application",
+        "Version":  "17.2.19367.19735",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "AppFile":  "C:\\Applications\\System Application\\Source\\Microsoft_System Application.app",
+        "SourceDir": "",
+		"NavAppSyncMode": "Add"
+    },    
+    {
+        "Id":  "437dbf0e-84ff-417a-965d-ed2bb9650972",
+        "Name":  "Base Application",
+        "Version":  "17.2.19367.19735",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "AppFile":  "",
+        "SourceDir": "C:\\Source\\Base%20Application.app.source",
+		"NavAppSyncMode": "Add",
+		"CopyDotnetPackages": 1
+    },    
+    {
+        "Id":  "c1335042-3002-4257-bf8a-75c898ccb1b8",
+        "Name":  "Application",
+        "Version":  "17.2.19367.19735",
+        "Publisher":  "Microsoft",
+        "ExtensionType":  "ModernDev",
+        "Scope":  "Global",
+        "AppFile":  "C:\\Applications\\Application\\Source\\Microsoft_Application.app",
+        "SourceDir": "",
+		"NavAppSyncMode": "Add"
+    },
+    {
         "Id":  "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
         "Name":  "BE-Fashion",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "BE-terna GmbH",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -15,7 +49,7 @@
     {
         "Id":  "e7320ebb-08b3-4406-b1ec-b4927d3e280b",
         "Name":  "Any",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -26,7 +60,7 @@
     {
         "Id":  "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
         "Name":  "Library Assert",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -37,7 +71,7 @@
     {
         "Id":  "23de40a6-dfe8-4f80-80db-d70f83ce8caf",
         "Name":  "Test Runner",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -48,7 +82,7 @@
     {
         "Id":  "9856ae4f-d1a7-46ef-89bb-6ef056398228",
         "Name":  "System Application Test Library",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -59,7 +93,7 @@
 	{
         "Id":  "5095f467-0a01-4b99-99d1-9ff1237d286f",
         "Name":  "Library Variable Storage",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -70,7 +104,7 @@
     {
         "Id":  "5d86850b-0d76-4eca-bd7b-951ad998e997",
         "Name":  "Tests-TestLibraries",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -81,7 +115,7 @@
     {
         "Id":  "1fb2e583-f2c3-4484-a8d4-387e3adce46d",
         "Name":  "Tests-Bank",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -92,7 +126,7 @@
     {
         "Id":  "69837cc7-28e9-4db0-9a0f-6616f259c91a",
         "Name":  "Tests-Cash Flow",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -103,7 +137,7 @@
     {
         "Id":  "16419195-5f01-494f-9b02-34363dade478",
         "Name":  "Tests-Cost Accounting",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -114,7 +148,7 @@
     {
         "Id":  "155bc500-e420-4113-803e-7aa8e8eea112",
         "Name":  "Tests-CRM integration",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -125,7 +159,7 @@
     {
         "Id":  "85125fdc-eb14-4f16-8c5d-6e4589aceb1d",
         "Name":  "Tests-Data Exchange",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -136,7 +170,7 @@
     {
         "Id":  "6d9b6d22-97e0-4774-982a-2097fd660f97",
         "Name":  "Tests-Dimension",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -147,7 +181,7 @@
     {
         "Id":  "fa3e2564-a39e-417f-9be6-c0dbe3d94069",
         "Name":  "Tests-ERM",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -158,7 +192,7 @@
     {
         "Id":  "c81764a5-be79-4d50-ba3e-4ade02073780",
         "Name":  "Tests-Fixed Asset",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -169,7 +203,7 @@
     {
         "Id":  "790cf8ce-f921-42a8-8c34-a0af2ddf6265",
         "Name":  "Tests-General Journal",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -180,7 +214,7 @@
     {
         "Id":  "474a0e0a-d177-4c70-aae0-4ff674a04e74",
         "Name":  "Tests-Graph",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -191,7 +225,7 @@
     {
         "Id":  "2b634ad5-63df-4a3c-9e35-e347f646e940",
         "Name":  "Tests-Integration",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -202,7 +236,7 @@
     {
         "Id":  "cc2187fe-1b59-4f29-8a75-76d76c88c6dc",
         "Name":  "Tests-Invoicing",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -213,7 +247,7 @@
     {
         "Id":  "9bf23d52-8194-4857-8896-5e48b24493f6",
         "Name":  "Tests-Job",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -224,7 +258,7 @@
     {
         "Id":  "bd6c6741-7734-4109-bf2d-db58545d482c",
         "Name":  "Tests-Local",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -235,7 +269,7 @@
     {
         "Id":  "4564dd2f-e8b2-41ff-9905-9d7a950475a5",
         "Name":  "Tests-Misc",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -246,7 +280,7 @@
     {
         "Id":  "d94a0cee-f211-4941-b609-7c984f85ad03",
         "Name":  "Tests-Permissions",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -257,7 +291,7 @@
     {
         "Id":  "e94328f1-bf57-43d3-a862-93d54f83a9d7",
         "Name":  "Tests-Physical Inventory",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -268,7 +302,7 @@
     {
         "Id":  "fdddc5f1-3294-485f-aed1-0b798b6edd69",
         "Name":  "Tests-Prepayment",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -279,7 +313,7 @@
     {
         "Id":  "7fe10be7-575f-4cce-957b-bcd0df8f9bd7",
         "Name":  "Tests-Rapid Start",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -290,7 +324,7 @@
     {
         "Id":  "79447c3f-14b4-4c10-8779-03911f30ab26",
         "Name":  "Tests-Report",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -301,7 +335,7 @@
     {
         "Id":  "0243a4ea-21b3-4fa8-ad70-9915a4400be0",
         "Name":  "Tests-Resource",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -312,7 +346,7 @@
     {
         "Id":  "ab333b30-f600-4d0e-a519-73684ff42504",
         "Name":  "Tests-Reverse",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -323,7 +357,7 @@
     {
         "Id":  "6f0b528b-a4de-4ccd-a948-d1350e228e4a",
         "Name":  "Tests-SCM",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -334,7 +368,7 @@
     {
         "Id":  "5b061701-dae6-48cc-bc16-8c4761a2baf5",
         "Name":  "Tests-SINGLESERVER",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -345,7 +379,7 @@
     {
         "Id":  "c9bea3a6-a9af-499f-b78a-130a42eceedd",
         "Name":  "Tests-SMB",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -356,7 +390,7 @@
     {
         "Id":  "c49d9d39-1c94-46d2-8bf7-3cce15ba54dc",
         "Name":  "Tests-SMTP",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -367,7 +401,7 @@
     {
         "Id":  "d0e99b97-089b-449f-a0f5-a2ab994dbfd7",
         "Name":  "Tests-Upgrade",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -378,7 +412,7 @@
     {
         "Id":  "9cc7e87b-8ba9-4c23-82d4-8af3e919c84b",
         "Name":  "Tests-User",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -389,7 +423,7 @@
     {
         "Id":  "0f0955b8-92e2-4ce2-a580-3c4583dde9ae",
         "Name":  "Tests-VAT",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -400,7 +434,7 @@
     {
         "Id":  "c4795dd0-aee3-47cc-b020-2ee93a47d4c4",
         "Name":  "Tests-Workflow",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "Microsoft",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -411,7 +445,7 @@
     {
         "Id":  "776916b8-9ccb-4b66-9272-c0542e6290de",
         "Name":  "BE-Fashion Tests",
-        "Version":  "17.1.18256.18792",
+        "Version":  "17.2.19367.19735",
         "Publisher":  "BE-terna GmbH",
         "ExtensionType":  "ModernDev",
         "Scope":  "Tenant",
@@ -424,7 +458,7 @@
     {
         "Id": "16319982-4995-4fb1-8fb2-2b1e13773e3b",
         "Name": "AMC Banking 365 Fundamentals",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -435,7 +469,7 @@
     {
         "Id": "c512d720-63b9-4b26-b062-a0c09b4ed322",
         "Name": "Company Hub",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -446,7 +480,7 @@
     {
         "Id": "b0c41a2d-9ebe-4773-a22f-86bd69e75949",
         "Name": "ELSTER VAT Localization for Germany",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -457,7 +491,7 @@
     {
         "Id": "2a89f298-7ffd-44a5-a7ce-e08dac98abce",
         "Name": "Essential Business Headlines",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -468,7 +502,7 @@
     {
         "Id": "3d5b2137-efeb-4014-8489-41d37f8fd4c3",
         "Name": "Late Payment Prediction",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -479,7 +513,7 @@
     {
         "Id": "d09fa965-9a2a-424d-b704-69f3b54ed0ce",
         "Name": "PayPal Payments Standard",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -490,7 +524,7 @@
     {
         "Id": "c526b3e9-b8ca-4683-81ba-fcd5f6b1472a",
         "Name": "Sales and Inventory Forecast",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -501,7 +535,7 @@
     {
         "Id": "8c972578-fe72-4aa5-ae51-cc5575fef2ea",
         "Name": "Send To Email Printer",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -512,7 +546,7 @@
     {
         "Id": "bae453ed-0fd8-4416-afdc-4b09db6c12c3",
         "Name": "WorldPay Payments Standard",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Tenant",
@@ -523,7 +557,7 @@
     {
         "Id": "10cb69d9-bc8a-4d27-970a-9e110e9db2a5",
         "Name": "_Exclude_APIV2_",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
@@ -534,7 +568,7 @@
     {
         "Id": "8b3609cf-3947-44c3-9f20-ce6edc6da33f",
         "Name": "_Exclude_ClientAddIns_",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
@@ -545,7 +579,7 @@
     {
         "Id": "8afe7b40-8c87-4beb-ada0-451d1761bf95",
         "Name": "_Exclude_APIV1_",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",
@@ -556,7 +590,7 @@
     {
         "Id": "75f1590f-55c5-4501-ae63-bada5534e852",
         "Name": "Business Central Performance Toolkit",
-        "Version": "17.1.18256.18792",
+        "Version": "17.2.19367.19735",
         "Publisher": "Microsoft",
         "ExtensionType": "ModernDev",
         "Scope": "Global",

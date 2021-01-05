@@ -28719,8 +28719,8 @@ End Function
         <Field Name="SalesCrMemoLineMatrixEntry_Size">
           <DataField>SalesCrMemoLineMatrixEntry_Size</DataField>
         </Field>
-        <Field Name="SalesCrMemoLineMatrixEntry_CrossReferenceNo">
-          <DataField>SalesCrMemoLineMatrixEntry_CrossReferenceNo</DataField>
+        <Field Name="SalesCrMemoLineMatrixEntry_ItemReferenceNo">
+          <DataField>SalesCrMemoLineMatrixEntry_ItemReferenceNo</DataField>
         </Field>
         <Field Name="VATAmtLineVATBase">
           <DataField>VATAmtLineVATBase</DataField>

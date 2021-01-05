@@ -7219,7 +7219,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Bank Account Statement - NamedType Text000</note>
         </trans-unit>
         <trans-unit id="Table 3772828942 - NamedType 1826216540" size-unit="char" translate="yes" xml:space="preserve">
-          <source>One or more bank account ledger entries in bank account %1 have been reconciled for bank account statement %2, which contain information about the bank statement. These bank ledger entries will not be modified if you delete bank account statement %2.\\Do you want to continue?</source>
+          <source>When you use action Delete the bank statement will be deleted, but the bank ledger entries will stay Closed. You will not be able to redo the bank reconciliation for these ledger entries.\\We suggest you use the Undo action instead.\\Do you want to continue with Delete?</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Bank Account Statement - NamedType HasBankEntriesQst</note>
         </trans-unit>
@@ -7267,6 +7267,21 @@
           <source>View or change detailed information about the record that is being processed on the journal line.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement - Action &amp;Card - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3772828942 - Action 1929393835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3772828942 - Action 2049212732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Undo</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement - Action Undo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3772828942 - Action 2049212732 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reverse this bank statement and automatically create a new bank reconciliation with the same information so you can correct it before posting. This bank statement will be deleted.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement - Action Undo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Report 3772828942 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bank Account Statement</source>
@@ -7687,6 +7702,16 @@
           <source>Transfer the lines from the current window to the general journal.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation - Action Transfer to General Journal - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3012722930 - Action 714201918 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Statement No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation - Action ChangeStatementNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3012722930 - Action 714201918 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change the statement number of the bank account reconciliation. Typically, this is used when you have created a new reconciliation to correct a mistake, and you want to use the same statement number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation - Action ChangeStatementNo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3012722930 - Action 2333909252 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ba&amp;nk</source>
@@ -15693,6 +15718,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Company Information - Field GLN - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3469146285 - Field 3217411102 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EORI Number</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Company Information - Field EORI Number - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3469146285 - Field 3838013656 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use GLN in Electronic Documents</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -16042,6 +16072,11 @@
           <source>Specifies whether the GLN is used in electronic documents as a party identification number.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Company Information - Control Use GLN in Electronic Document - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3469146285 - Control 3217411102 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Economic Operators Registration and Identification number that is used when you exchange information with the customs authorities due to trade into or out of the European Union.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Company Information - Control EORI Number - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3469146285 - Control 917838971 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the company's industrial classification code.</source>
@@ -28273,6 +28308,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CRM Integration Record - Field Option Mapping Failure - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 349669673 - Field 3887771825 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Statistics Uploaded</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CRM Integration Record - Field Statistics Uploaded - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 349669673 - NamedType 1401058103" size-unit="char" translate="yes" xml:space="preserve">
           <source>The integration record for entity %1 was not found.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -34612,6 +34652,11 @@
           <source>Last Customer Contact Link Update</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table CRM Synch Status - Field Last Cust Contact Link Update - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3630511129 - Field 332896514 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Statistics Synchronization Time</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table CRM Synch Status - Field Cust. Statistics Synch. Time - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2692717012 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>CDS Systemuser</source>
@@ -56383,6 +56428,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Journal Line - Field Balance Account Id - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1806786327 - Field 1970323803 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor Id</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Gen. Journal Line - Field Vendor Id - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1806786327 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 or %2 must be a G/L Account or Bank Account.</source>
           <note from="Developer" annotates="general" priority="2">%1=Account Type,%2=Balance Account Type</note>
@@ -67357,6 +67407,11 @@
           <source>Shpt. Method Code</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Intrastat Jnl. Line - Field Shpt. Method Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 311266198 - Field 1624434300 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Partner VAT ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Intrastat Jnl. Line - Field Partner VAT ID - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1326167264 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Intrastat Jnl. Template</source>
@@ -90637,6 +90692,16 @@
           <source>Data encryption is not activated. It is recommended that you encrypt data. \Do you want to open the Data Encryption Management window?</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page OCR Service Setup - NamedType EncryptionIsNotActivatedQst</note>
+        </trans-unit>
+        <trans-unit id="Table 2483944641 - Field 415504711 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Id</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table OData Initialized Status - Field Id - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2483944641 - Field 2502849402 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Initialized version</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table OData Initialized Status - Field Initialized version - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2917505853 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Office Add-in</source>
@@ -175788,11 +175853,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Application Area Mgmt. - NamedType ValuesNotAllowedErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 3664353308 - NamedType 29290026" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The Invoicing application area must be the only enabled area.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Application Area Mgmt. - NamedType InvoicingExpTierErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 3664353308 - NamedType 1268051390" size-unit="char" translate="yes" xml:space="preserve">
           <source>You cannot upgrade to the Premium experience because you do not have a Premium license assigned to you. Your administrator must assign the license to you in Office 365 and then synchronize the license information in Business Central from the Users page.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -178792,6 +178852,26 @@
           <source>Valuation Date #2######</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Change Average Cost Setting - NamedType Text002</note>
+        </trans-unit>
+        <trans-unit id="Page 3663963844 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Statement No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Change Bank Rec. Statement No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3663963844 - Control 2561089262 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Statement No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Change Bank Rec. Statement No. - Control NewStatementNumber - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3663963844 - Control 2561089262 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the new number of the bank account statement.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Change Bank Rec. Statement No. - Control NewStatementNumber - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3663963844 - NamedType 3323228506" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A bank account reconciliation with statement number %1 already exists.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - statement number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Change Bank Rec. Statement No. - NamedType StatementAlreadyExistsErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3143340665 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
           <source>If you change the %1, the program must update table %2.</source>
@@ -182883,6 +182963,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit CRM Statistics Job - NamedType InvoiceStatusUpdatedMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1489833042 - NamedType 3569394489" size-unit="char" translate="yes" xml:space="preserve">
+          <source>AL CRM Integration</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit CRM Statistics Job - NamedType TelemetryCategoryTok</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3462696469 - NamedType 499782730" size-unit="char" translate="yes" xml:space="preserve">
           <source>The currency with the ISO code '%1' cannot be found. Therefore, the exchange rate between '%2' and '%3' cannot be calculated.</source>
           <note from="Developer" annotates="general" priority="2">%1,%2,%3=the ISO code of a currency (example: DKK);</note>
@@ -183828,20 +183913,10 @@
           <note from="Developer" annotates="general" priority="2">%1 = Document Type in plural form</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Document-Mailing - NamedType PdfFileNamePluralMsg</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2407514341 - NamedType 3713313035" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Invoice from %1</source>
-          <note from="Developer" annotates="general" priority="2">%1 = name of the company</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Document-Mailing - NamedType InvoiceEmailSubjectTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2407514341 - NamedType 3673445089" size-unit="char" translate="yes" xml:space="preserve">
           <source>Test invoice from %1</source>
           <note from="Developer" annotates="general" priority="2">%1 = name of the company</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Document-Mailing - NamedType TestInvoiceEmailSubjectTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2407514341 - NamedType 526309502" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Estimate from %1</source>
-          <note from="Developer" annotates="general" priority="2">%1 = name of the company</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Document-Mailing - NamedType QuoteEmailSubjectTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2407514341 - NamedType 76061626" size-unit="char" translate="yes" xml:space="preserve">
           <source>&lt;Customer&gt;</source>
@@ -187108,11 +187183,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mail - NamedType EmailForbiddenTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1525452343 - NamedType 680936337" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The email could not be sent. Please try again later.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Graph Mail - NamedType EmailFailedTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2609749050 - NamedType 1783850299" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must specify a document id to get the attachments.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -189248,6 +189318,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Subst. - NamedType Text002</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1601024453 - NamedType 4059596643" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT Posting Setup does not exist. "VAT Bus. Posting Group" = %1, "VAT Prod. Posting Group" = %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - vat bus. posting group code; %2 - vat prod. posting group code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Item Templ. Mgt. - NamedType VATPostingSetupErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3486072304 - NamedType 732759939" size-unit="char" translate="yes" xml:space="preserve">
           <source>Counting records...</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -190027,11 +190102,6 @@
           <source>You cannot send the email.\Verify that the email settings are correct.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mail Management - NamedType CannotSendMailThenDownloadErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1316318774 - NamedType 2674728202" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Microsoft Outlook is not available.\\Do you want to continue to edit the email?</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Mail Management - NamedType OutlookNotAvailableContinueEditQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1316318774 - NamedType 866243685" size-unit="char" translate="yes" xml:space="preserve">
           <source>No email account defined for the scenario '%1'. Please, register an account on the 'Email Accounts' page and assign scenario '%1' to it on the 'Email Scenario Setup' page. Mark one of the accounts as the default account to use it for all scenarios that are not explicitly defined.</source>
@@ -194623,6 +194693,16 @@
           <note from="Developer" annotates="general" priority="2">%1 - VAT Calculation Type field value</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Price Calculation Buffer Mgt. - NamedType PricesInclVATErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2588518312 - NamedType 3391594855" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The selected price line is not valid on the document date %1.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - a date value</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Price Calculation Buffer Mgt. - NamedType GetPriceOutOfDateErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2588518312 - NamedType 4131811316" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 in the selected price line must be %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - a field caption, %2 - a value of the field</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Price Calculation Buffer Mgt. - NamedType GetPriceFieldMismatchErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4179493512 - NamedType 4146982523" size-unit="char" translate="yes" xml:space="preserve">
           <source>Method %1 does not have active implementations for %2 price type.</source>
           <note from="Developer" annotates="general" priority="2">%1 - method name, %2 - price type name</note>
@@ -195027,6 +195107,11 @@
           <source>Cannot post purchase document no. %1 of type %2 due to the approval workflow.</source>
           <note from="Developer" annotates="general" priority="2">%1 = Document No.; %2 = Document Type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purchase Batch Post Mgt. - NamedType ApprovalWorkflowErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 970254297 - NamedType 51909613" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing: @1@@@@@@@</source>
+          <note from="Developer" annotates="general" priority="2">1 - overall progress</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purchase Batch Post Mgt. - NamedType ProcessBarMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 2557077212 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
           <source>You must specify %1 or %2.</source>
@@ -195612,6 +195697,31 @@
           <source>Cannot post the purchase credit memo because its ID, %1, is already assigned to a record. Update the number series and try again.</source>
           <note from="Developer" annotates="general" priority="2">%1 = Posting No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch.-Post - NamedType PurchCrMemoHeaderConflictErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2152980700 - NamedType 1842777541" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 purchase documents out of %2 have errors during posting.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - number of documents with errors, %2 - total number of documents</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch Post Batch via Job Queue - NamedType UnpostedDocumentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2152980700 - NamedType 2623710590" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 purchase documents out of %2 have errors during printing.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - number of documents with errors, %2 - total number of documents</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch Post Batch via Job Queue - NamedType UnprintedDocumentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2152980700 - NamedType 1570802178" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post purchase documents batch.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch Post Batch via Job Queue - NamedType PostingDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2152980700 - NamedType 3231731016" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post and print purchase documents batch.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch Post Batch via Job Queue - NamedType PostAndPrintDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2152980700 - NamedType 1150362601" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print Purchase %1 No. %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 - document type, %2 - document no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Purch Post Batch via Job Queue - NamedType PrintingDescriptionTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 331287697 - NamedType 2476940767" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to post the prepayments for %1 %2?</source>
@@ -196863,6 +196973,11 @@
           <note from="Developer" annotates="general" priority="2">%1 = Document No.; %2 = Document Type</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Batch Post Mgt. - NamedType ApprovalWorkflowErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3339882704 - NamedType 51909613" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Processing: @1@@@@@@@</source>
+          <note from="Developer" annotates="general" priority="2">1 - overall progress</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Batch Post Mgt. - NamedType ProcessBarMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3798783829 - NamedType 378529864" size-unit="char" translate="yes" xml:space="preserve">
           <source>Total Sales (LCY)</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -197297,6 +197412,31 @@
           <source>There is nothing to post.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales-Post and Send - NamedType NothingToPostErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2443388072 - NamedType 1842777541" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 sales documents out of %2 have errors during posting.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - number of documents with errors, %2 - total number of documents</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType UnpostedDocumentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2443388072 - NamedType 2623710590" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 sales documents out of %2 have errors during printing.</source>
+          <note from="Developer" annotates="general" priority="2">%1 - number of documents with errors, %2 - total number of documents</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType UnprintedDocumentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2443388072 - NamedType 1570802178" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post sales documents batch.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType PostingDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2443388072 - NamedType 3231731016" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Post and print sales documents batch.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType PostAndPrintDescriptionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2443388072 - NamedType 1150362601" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Print Sales %1 No. %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 - document type, %2 - document no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Sales Post Batch via Job Queue - NamedType PrintingDescriptionTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3629790854 - NamedType 4111449620" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to post and send the %1?</source>
@@ -199817,6 +199957,11 @@
           <source>The field %1 of %2 table is obsolete and cannot be used.</source>
           <note from="Developer" annotates="general" priority="2">%1 - field name, %2 - table name</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Type Helper - NamedType ObsoleteFieldErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1878192957 - NamedType 1029867367" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do you want to reverse this bank statement and automatically create a new bank reconciliation with the same information?</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Undo Bank Statement (Yes/No) - NamedType UndoBankStatementQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 2488355333 - NamedType 3114637384" size-unit="char" translate="yes" xml:space="preserve">
           <source>You cannot undo line %1 because there is not sufficient content in the receiving bins.</source>
@@ -215408,10 +215553,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action IntegrateAPIs - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 639522025 - Action 604197387 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fix Sales and Purchase API Records</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action FixSalesAndPurchaseApiRecords - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 639522025 - Action 604197387 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update records that are used by the salesInvoices, salesOrders, salesCreditMemos, and purchaseInvoices APIs.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - Action FixSalesAndPurchaseApiRecords - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 639522025 - NamedType 2865681469" size-unit="char" translate="yes" xml:space="preserve">
           <source>This action will populate the integration tables for all APIs and may take several minutes to complete. Do you want to continue?</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - NamedType ConfirmApiSetupQst</note>
+        </trans-unit>
+        <trans-unit id="Page 639522025 - NamedType 1303235271" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All records have been sucessfully updated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page API Setup - NamedType AllRecordsHaveBeenUpdatedMsg</note>
         </trans-unit>
         <trans-unit id="Page 2868863176 - Control 2485815935 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the activity time.</source>
@@ -226463,6 +226623,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement List - Control Statement Ending Balance - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3301827404 - Action 1929393835 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Functions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement List - Action Functions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3301827404 - Action 2049212732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Undo</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement List - Action Undo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3301827404 - Action 2049212732 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Reverse this bank statement and automatically create a new bank reconciliation with the same information so you can correct it before posting. This bank statement will be deleted.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Account Statement List - Action Undo - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1896130342 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bank Account Statistics</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -226797,6 +226972,16 @@
           <source>Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation List - Action PostAndPrint - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3675160336 - Action 714201918 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Statement No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation List - Action ChangeStatementNo - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3675160336 - Action 714201918 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change the statement number of the bank account reconciliation. Typically, this is used when you have created a new reconciliation to correct a mistake, and you want to use the same statement number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Bank Acc. Reconciliation List - Action ChangeStatementNo - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1086595497 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bank Clearing Standards</source>
@@ -265513,8 +265698,28 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - Action ProcesseInNAV - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2219553960 - Action 1904219732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Hide Coupled Quotes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - Action ShowOnlyUncoupled - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2219553960 - Action 1904219732 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Do not show coupled quotes.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - Action ShowOnlyUncoupled - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2219553960 - Action 580853590 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Coupled Quotes</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - Action ShowAll - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2219553960 - Action 580853590 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show coupled quotes.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - Action ShowAll - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 2219553960 - NamedType 349556811" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The current record has already been processed in BC.</source>
+          <source>The current record has already been processed in Business Central.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page CRM Sales Quote List - NamedType AlreadyProcessedErr</note>
         </trans-unit>
@@ -282832,6 +283037,11 @@
           <source>Message Content</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Email Dialog - Control MessageContents - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3999168608 - Control 1777433595 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source> </source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Email Dialog - Control MessageContents - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3999168608 - Control 2297243455 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Message</source>
@@ -311333,6 +311543,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Integration Synch. Error List - Action DataIntegrationSynchronizeNow - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1935226207 - Action 852585317 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Show Error Call Stack</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Integration Synch. Error List - Action DataIntegrationExceptionDetails - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1935226207 - Action 852585317 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows the call stack for the error.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Integration Synch. Error List - Action DataIntegrationExceptionDetails - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1935226207 - Action 3570890871 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Coupling</source>
           <note from="Developer" annotates="general" priority="2">Coupling is a noun</note>
@@ -313082,6 +313302,11 @@
           <source>Specifies the item's shipment method.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Intrastat Journal - Control Shpt. Method Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2600738069 - Control 1624434300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the counter party's VAT number.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Intrastat Journal - Control Partner VAT ID - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2600738069 - Control 3698871364 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Statistical Value</source>
@@ -395424,7 +395649,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Pstd. Sales Cr. Memo - Update - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3611927432 - Control 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number of the record.</source>
+          <source>Specifies the posted credit memo number. You cannot change the number because the document has already been posted.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Pstd. Sales Cr. Memo - Update - Control No. - Property ToolTip</note>
         </trans-unit>
@@ -395439,7 +395664,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Pstd. Sales Cr. Memo - Update - Control Sell-to Customer Name - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3611927432 - Control 3710982960 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the posting date for the entry.</source>
+          <source>Specifies the date when the credit memo was posted.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Pstd. Sales Cr. Memo - Update - Control Posting Date - Property ToolTip</note>
         </trans-unit>
@@ -396998,6 +397223,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Purchase Credit Memo - Control Payment Method Code - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 4042331808 - Control 1908046867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reason code, a supplementary source code that enables you to trace the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Purchase Credit Memo - Control Reason Code - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 4042331808 - Control 1577567912 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -398497,6 +398727,11 @@
           <source>Specifies how to make payment, such as with bank transfer, cash, or check.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Purchase Invoice - Control Payment Method Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2437096118 - Control 1908046867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reason code, a supplementary source code that enables you to trace the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Purchase Invoice - Control Reason Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2437096118 - Control 1577567912 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.</source>
@@ -415107,6 +415342,16 @@
           <source>Specifies the discount percentage that is granted for the item on the line.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Purch Return Order Arc Subform - Control Line Discount % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1571747310 - Control 860837355 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the quantity of items that remains to be shipped.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Purch Return Order Arc Subform - Control Return Qty. to Ship - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1571747310 - Control 4156722757 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies how many units of the item on the line have been posted as shipped.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Purch Return Order Arc Subform - Control Return Qty. Shipped - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1571747310 - Control 1206454073 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the discount amount that is granted for the item on the line.</source>
@@ -435403,6 +435648,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Sales Credit Memo - Control Payment Method Code - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1708100201 - Control 1908046867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reason code, a supplementary source code that enables you to trace the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sales Credit Memo - Control Reason Code - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 1708100201 - Control 1577567912 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -438177,6 +438427,11 @@
           <source>Specifies how to make payment, such as with bank transfer, cash, or check.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Sales Invoice - Control Payment Method Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4034894651 - Control 1908046867 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reason code, a supplementary source code that enables you to trace the document.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sales Invoice - Control Reason Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 4034894651 - Control 3348534314 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if the transaction is related to trade with a third party within the EU.</source>
@@ -449012,6 +449267,11 @@
           <source>Set up different discounts for items that you sell to the customer. An item discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Sales Pr. &amp; Line Disc. Part - Action Set Special Discounts - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2502332124 - NamedType 808455765" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Showing the first %1 prices and discounts. To view all prices and discounts, choose Refresh Data.</source>
+          <note from="Developer" annotates="general" priority="2">%1=a number, e.g. 50</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Sales Pr. &amp; Line Disc. Part - NamedType MaxRowsLoadedMsg</note>
         </trans-unit>
         <trans-unit id="Page 280137910 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales Quote</source>
@@ -488773,6 +489033,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Transfer Order - NamedType LineDimensionsCaptionLbl</note>
         </trans-unit>
+        <trans-unit id="Report 66664215 - NamedType 1176892668" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Order No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Report Transfer Order - NamedType TransferOrderNoCaptionLbl</note>
+        </trans-unit>
         <trans-unit id="Page 3061233890 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Transfer Orders</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -517444,9 +517709,14 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Monitor Field Setup Wizard - Control That's it! - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3180287518 - Control 354638351 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
-          <source>To start monitoring the selected fields for changes, choose Finish. You will need to restart Business Central.</source>
+          <source>For notifications, you must specify the fields for which to send them. Turn on the View Monitored Fields toggle, and then choose Finish to open the Monitored Fields Worksheet page. Choose Notify for each field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Monitor Field Setup Wizard - Control Click Finish - Property InstructionalText</note>
+        </trans-unit>
+        <trans-unit id="Page 3180287518 - Control 2749763283 - Property 1968111052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If you just want to start monitoring fields, choose Finish. You will need to restart Business Central.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Monitor Field Setup Wizard - Control Moniotr Notificaiton - Property InstructionalText</note>
         </trans-unit>
         <trans-unit id="Page 3180287518 - Control 3710386463 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>View Monitored Fields</source>
@@ -585088,6 +585358,21 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Job Planning Line Type - EnumValue Text - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 3243582953 - EnumValue 1091549343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All Jobs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Job Price Source Type - EnumValue All Jobs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3243582953 - EnumValue 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Job Price Source Type - EnumValue Job - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3243582953 - EnumValue 2014770230 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Task</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Job Price Source Type - EnumValue Job Task - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 3318218501 - EnumValue 4106336951 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Planning</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -585418,15 +585703,140 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Price Asset Type - EnumValue   - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 3543273655 - EnumValue 3276313895 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Asset Type - EnumValue Item - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3543273655 - EnumValue 3615053921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Item Discount Group</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Asset Type - EnumValue Item Discount Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3543273655 - EnumValue 348912950 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Asset Type - EnumValue Resource - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3543273655 - EnumValue 4267907655 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Resource Group</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Asset Type - EnumValue Resource Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3543273655 - EnumValue 2136625594 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service Cost</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Asset Type - EnumValue Service Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3543273655 - EnumValue 4274826855 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>G/L Account</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Asset Type - EnumValue G/L Account - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 685620016 - EnumValue 3575219864 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Not Defined</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Calculation Handler - EnumValue Not Defined - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3428108069 - EnumValue 1759022317 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Lowest Price</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Calculation Method - EnumValue Lowest Price - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 2228987793 - EnumValue 3703598467 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>(All)</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Group - EnumValue All - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 2228987793 - EnumValue 1994964448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Group - EnumValue Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2228987793 - EnumValue 1936001480 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Group - EnumValue Vendor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2228987793 - EnumValue 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Group - EnumValue Job - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 4044826764 - EnumValue 3703598467 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>(All)</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue All - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 2572667290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All Customers</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue All Customers - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 1994964448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 2725149570 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Price Group</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue Customer Price Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 273731812 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Disc. Group</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue Customer Disc. Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 4269609330 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All Vendors</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue All Vendors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 1936001480 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue Vendor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 1091549343 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All Jobs</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue All Jobs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue Job - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 2014770230 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job Task</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue Job Task - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 2611991338 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Campaign</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue Campaign - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 4044826764 - EnumValue 3993128796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Source Type - EnumValue Contact - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 293221883 - EnumValue 253238575 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Draft</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Status - EnumValue Draft - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 293221883 - EnumValue 1090351696 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Active</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Status - EnumValue Active - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 293221883 - EnumValue 525852245 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inactive</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Price Status - EnumValue Inactive - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 730569223 - EnumValue 2846663002 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Any</source>
@@ -585747,6 +586157,26 @@
           <source>Charge (Item)</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Purchase Line Type - EnumValue Charge (Item) - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2510906701 - EnumValue 4269609330 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All Vendors</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Purchase Price Source Type - EnumValue All Vendors - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2510906701 - EnumValue 1936001480 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Purchase Price Source Type - EnumValue Vendor - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2510906701 - EnumValue 2611991338 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Campaign</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Purchase Price Source Type - EnumValue Campaign - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 2510906701 - EnumValue 3993128796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Purchase Price Source Type - EnumValue Contact - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 107153136 - EnumValue 1371923692 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source> </source>
@@ -586922,6 +587352,36 @@
           <source>Pick Instruction</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Sales Order Print Option - EnumValue Pick Instruction - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3228065620 - EnumValue 2572667290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All Customers</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Sales Price Source Type - EnumValue All Customers - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3228065620 - EnumValue 1994964448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Sales Price Source Type - EnumValue Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3228065620 - EnumValue 2725149570 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Price Group</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Sales Price Source Type - EnumValue Customer Price Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3228065620 - EnumValue 273731812 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer Disc. Group</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Sales Price Source Type - EnumValue Customer Disc. Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3228065620 - EnumValue 2611991338 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Campaign</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Sales Price Source Type - EnumValue Campaign - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3228065620 - EnumValue 3993128796 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Contact</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Sales Price Source Type - EnumValue Contact - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3570782335 - EnumValue 1994964448 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer</source>

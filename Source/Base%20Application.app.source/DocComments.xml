@@ -4,7 +4,7 @@
         <id>437dbf0e-84ff-417a-965d-ed2bb9650972</id>
         <name>Base Application</name>
         <publisher>Microsoft</publisher>
-        <version>17.1.18256.18474</version>
+        <version>17.2.19367.19735</version>
     </application>
     <members>
         <member name="M:.Price Asset.GetNo(Price Asset@)">
@@ -364,6 +364,26 @@
             <param name="FileName">The file path where the output is to be stored. This parameter will contain the printer name if the print action is chosen.</param>
             <param name="printDocumentStream">Output stream that will contain printed documents for cloud printers</param>
             <param name="IsHandled">Will be set to true if the procedure call handled the merge.</param>
+        </member>
+        <member name="M:Codeunit::SelectionFilterManagement.GetSelectionFilter(RecordRef@,Integer):Text">
+            <summary>
+            Get a filter for the selected field from a provided record. Ranges will be used inside the filter were possible.
+            </summary>
+            <param name="TempRecRef">Record used to determine the field filter.</param>
+            <param name="SelectionFieldID">The field for which the filter will be constructed.</param>
+            <returns>The filter for the provided field ID. For example, '1..3|6'.</returns>
+            <remarks>This method queries the database intensively, can cause perfomance issues and even cause database server exceptions. Consider using <seealso cref="GetSimpleSelectionFilter"/>.</remarks>
+        </member>
+        <member name="M:Codeunit::SelectionFilterManagement.GetSelectionFilter(RecordRef@,Integer,Boolean):Text">
+            <summary>
+            Get a filter for the selected field from a provided record. Ranges will be used inside the filter were possible.
+            The values in the selected field must be unique and sorted in ascending order.
+            </summary>
+            <param name="SourceRecRef">Record used to determine the field filter.</param>
+            <param name="SelectionFieldID">The field for which the filter will be constructed.</param>
+            <param name="ComputeRangesUsingRecords">Specify if the computations should be performed on records, or in-memory structures.
+            If the parameter is false, the database load is greatly reduced, but the memory footprint is bigger</param>
+            <returns>The filter for the provided field ID. For example, '1..3|6'.</returns>
         </member>
         <member name="M:Codeunit::SMTP Mail.Initialize">
             <summary>

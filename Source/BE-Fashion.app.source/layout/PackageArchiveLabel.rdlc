@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
@@ -11,114 +11,6 @@
       <rd:DataSourceID>9877c241-413f-4119-b7fd-d2827bb41fce</rd:DataSourceID>
     </DataSource>
   </DataSources>
-  <DataSets>
-    <DataSet Name="DataSet_Result">
-      <Query>
-        <DataSourceName>DataSource</DataSourceName>
-        <CommandText />
-      </Query>
-      <Fields>
-        <Field Name="Customer_GT_Name">
-          <DataField>Customer_GT_Name</DataField>
-        </Field>
-        <Field Name="WhseShipmentHeader_GT__Shipment_Date_">
-          <DataField>WhseShipmentHeader_GT__Shipment_Date_</DataField>
-        </Field>
-        <Field Name="BarcodePackageNo_G">
-          <DataField>BarcodePackageNo_G</DataField>
-        </Field>
-        <Field Name="Package_Header__Package_Header___No__">
-          <DataField>Package_Header__Package_Header___No__</DataField>
-        </Field>
-        <Field Name="WhsNo_G">
-          <DataField>WhsNo_G</DataField>
-        </Field>
-        <Field Name="Package_Header__Package_Header___Shipment_No__">
-          <DataField>Package_Header__Package_Header___Shipment_No__</DataField>
-        </Field>
-        <Field Name="ShipToAddr_1_">
-          <DataField>ShipToAddr_1_</DataField>
-        </Field>
-        <Field Name="ShipToAddr_2_">
-          <DataField>ShipToAddr_2_</DataField>
-        </Field>
-        <Field Name="ShipToAddr_3_">
-          <DataField>ShipToAddr_3_</DataField>
-        </Field>
-        <Field Name="ShipToAddr_4_">
-          <DataField>ShipToAddr_4_</DataField>
-        </Field>
-        <Field Name="ShipToAddr_5_">
-          <DataField>ShipToAddr_5_</DataField>
-        </Field>
-        <Field Name="CustomerNo_G">
-          <DataField>CustomerNo_G</DataField>
-        </Field>
-        <Field Name="CompanyAddr_G_1_">
-          <DataField>CompanyAddr_G_1_</DataField>
-        </Field>
-        <Field Name="CompanyAddr_G_2_">
-          <DataField>CompanyAddr_G_2_</DataField>
-        </Field>
-        <Field Name="CompanyAddr_G_4_">
-          <DataField>CompanyAddr_G_4_</DataField>
-        </Field>
-        <Field Name="CompanyAddr_G_5_">
-          <DataField>CompanyAddr_G_5_</DataField>
-        </Field>
-        <Field Name="CompanyAddr_G_6_">
-          <DataField>CompanyAddr_G_6_</DataField>
-        </Field>
-        <Field Name="CompTextArr_G_1_">
-          <DataField>CompTextArr_G_1_</DataField>
-        </Field>
-        <Field Name="CompTextArr_G_2_">
-          <DataField>CompTextArr_G_2_</DataField>
-        </Field>
-        <Field Name="ShipToAddr_6_">
-          <DataField>ShipToAddr_6_</DataField>
-        </Field>
-        <Field Name="CustomerTextArr_G_1_">
-          <DataField>CustomerTextArr_G_1_</DataField>
-        </Field>
-        <Field Name="CustomerTextArr_G_2_">
-          <DataField>CustomerTextArr_G_2_</DataField>
-        </Field>
-        <Field Name="PackageNoText_G">
-          <DataField>PackageNoText_G</DataField>
-        </Field>
-        <Field Name="Kunde_Caption">
-          <DataField>Kunde_Caption</DataField>
-        </Field>
-        <Field Name="Lieferdatum_Caption">
-          <DataField>Lieferdatum_Caption</DataField>
-        </Field>
-        <Field Name="Paketnr__Caption">
-          <DataField>Paketnr__Caption</DataField>
-        </Field>
-        <Field Name="WA_Nr_Caption">
-          <DataField>WA_Nr_Caption</DataField>
-        </Field>
-        <Field Name="Lieferung_an_Caption">
-          <DataField>Lieferung_an_Caption</DataField>
-        </Field>
-        <Field Name="Absender_Caption">
-          <DataField>Absender_Caption</DataField>
-        </Field>
-        <Field Name="WarehouseShipmentBarcodeTempBlob_PackageHeader">
-          <DataField>WarehouseShipmentBarcodeTempBlob_PackageHeader</DataField>
-        </Field>
-        <Field Name="PackageNoBarcodeTempBlob_PackageHeader">
-          <DataField>PackageNoBarcodeTempBlob_PackageHeader</DataField>
-        </Field>
-      </Fields>
-      <rd:DataSetInfo>
-        <rd:DataSetName>DataSet</rd:DataSetName>
-        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
-        <rd:TableName>Result</rd:TableName>
-      </rd:DataSetInfo>
-    </DataSet>
-  </DataSets>
   <ReportSections>
     <ReportSection>
       <Body>
@@ -1216,4 +1108,101 @@ End Function
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>d697472e-f9ce-4d43-974e-4279ab40aee9</rd:ReportID>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Fields>
+        <Field Name="Customer_GT_Name">
+          <DataField>Customer_GT_Name</DataField>
+        </Field>
+        <Field Name="WhseShipmentHeader_GT__Shipment_Date_">
+          <DataField>WhseShipmentHeader_GT__Shipment_Date_</DataField>
+        </Field>
+        <Field Name="Package_Header__Package_Header___No__">
+          <DataField>Package_Header__Package_Header___No__</DataField>
+        </Field>
+        <Field Name="Package_Header__Package_Header___Shipment_No__">
+          <DataField>Package_Header__Package_Header___Shipment_No__</DataField>
+        </Field>
+        <Field Name="ShipToAddr_1_">
+          <DataField>ShipToAddr_1_</DataField>
+        </Field>
+        <Field Name="ShipToAddr_2_">
+          <DataField>ShipToAddr_2_</DataField>
+        </Field>
+        <Field Name="ShipToAddr_3_">
+          <DataField>ShipToAddr_3_</DataField>
+        </Field>
+        <Field Name="ShipToAddr_4_">
+          <DataField>ShipToAddr_4_</DataField>
+        </Field>
+        <Field Name="ShipToAddr_5_">
+          <DataField>ShipToAddr_5_</DataField>
+        </Field>
+        <Field Name="CustomerNo_G">
+          <DataField>CustomerNo_G</DataField>
+        </Field>
+        <Field Name="CompanyAddr_G_1_">
+          <DataField>CompanyAddr_G_1_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_G_2_">
+          <DataField>CompanyAddr_G_2_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_G_4_">
+          <DataField>CompanyAddr_G_4_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_G_5_">
+          <DataField>CompanyAddr_G_5_</DataField>
+        </Field>
+        <Field Name="CompanyAddr_G_6_">
+          <DataField>CompanyAddr_G_6_</DataField>
+        </Field>
+        <Field Name="CompTextArr_G_1_">
+          <DataField>CompTextArr_G_1_</DataField>
+        </Field>
+        <Field Name="CompTextArr_G_2_">
+          <DataField>CompTextArr_G_2_</DataField>
+        </Field>
+        <Field Name="ShipToAddr_6_">
+          <DataField>ShipToAddr_6_</DataField>
+        </Field>
+        <Field Name="CustomerTextArr_G_1_">
+          <DataField>CustomerTextArr_G_1_</DataField>
+        </Field>
+        <Field Name="CustomerTextArr_G_2_">
+          <DataField>CustomerTextArr_G_2_</DataField>
+        </Field>
+        <Field Name="PackageNoText_G">
+          <DataField>PackageNoText_G</DataField>
+        </Field>
+        <Field Name="Kunde_Caption">
+          <DataField>Kunde_Caption</DataField>
+        </Field>
+        <Field Name="Lieferdatum_Caption">
+          <DataField>Lieferdatum_Caption</DataField>
+        </Field>
+        <Field Name="Paketnr__Caption">
+          <DataField>Paketnr__Caption</DataField>
+        </Field>
+        <Field Name="WA_Nr_Caption">
+          <DataField>WA_Nr_Caption</DataField>
+        </Field>
+        <Field Name="Lieferung_an_Caption">
+          <DataField>Lieferung_an_Caption</DataField>
+        </Field>
+        <Field Name="Absender_Caption">
+          <DataField>Absender_Caption</DataField>
+        </Field>
+        <Field Name="WarehouseShipmentBarcodeTempBlob_PackageHeader">
+          <DataField>WarehouseShipmentBarcodeTempBlob_PackageHeader</DataField>
+        </Field>
+        <Field Name="PackageNoBarcodeTempBlob_PackageHeader">
+          <DataField>PackageNoBarcodeTempBlob_PackageHeader</DataField>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
 </Report>
