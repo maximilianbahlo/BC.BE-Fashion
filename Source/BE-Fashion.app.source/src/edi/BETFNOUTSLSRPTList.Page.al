@@ -5,7 +5,7 @@
 page 5079426 "BET FN OUT SLSRPT List"
 {
     ApplicationArea = All;
-    Caption = 'OUT SLSRPT List';
+    Caption = 'OUT SLSRPTs';
     CardPageID = "BET FN OUT SLSRPT";
     DeleteAllowed = false;
     Editable = false;

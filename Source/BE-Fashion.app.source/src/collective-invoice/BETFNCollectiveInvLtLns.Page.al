@@ -7,7 +7,7 @@ page 5407842 "BET FN Collective Inv Lt Lns"
     // beterna MTH 08.10.2018 Objekt erstellt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Collective Invoice List Lines';
     PageType = List;
     SourceTable = "BET FN Collective Inv Lt Ln";

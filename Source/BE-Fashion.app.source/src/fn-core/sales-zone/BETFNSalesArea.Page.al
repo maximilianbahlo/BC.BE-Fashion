@@ -5,7 +5,7 @@
 page 5079389 "BET FN Sales Area"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Sales Area';
     PageType = List;
     SourceTable = "BET FN Sales Area";

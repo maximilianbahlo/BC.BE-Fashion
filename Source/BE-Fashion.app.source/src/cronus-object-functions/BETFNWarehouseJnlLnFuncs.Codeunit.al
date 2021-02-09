@@ -167,19 +167,21 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 
     end;
 
-    procedure OnAfterValidateItemNo_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var xWarehouseJournalLine_PT: Record "Warehouse Journal Line"; CurrFieldNo_P: Integer)
-    var
-        Item_LT: Record Item;
+    procedure FillFNFieldsOnWhseJnlLineFromItem(var WarehouseJournalLine: Record "Warehouse Journal Line"; var xWarehouseJournalLine: Record "Warehouse Journal Line"; CurrFieldNo: Integer; Item: Record Item)
     begin
-        // beterna KWE 28.01.2020
-        // Übernommen aus TAB7311 "Warehouse Journal Line" - Item No. - OnValidate().
-        if WarehouseJournalLine_PT."Item No." <> '' then begin
-            Item_LT.Get(WarehouseJournalLine_PT."Item No.");
-            WarehouseJournalLine_PT."BET FN Item Category Code" := Item_LT."Item Category Code";
-            WarehouseJournalLine_PT."BET FN Item No 2" := Item_LT."No. 2";
+        if WarehouseJournalLine."Item No." <> '' then begin
+            WarehouseJournalLine."BET FN Item Category Code" := Item."Item Category Code";
+            WarehouseJournalLine."BET FN Item No 2" := Item."No. 2";
         end else begin
-            WarehouseJournalLine_PT."BET FN Item Category Code" := '';
-            WarehouseJournalLine_PT."BET FN Item No 2" := '';
+            WarehouseJournalLine."BET FN Item Category Code" := '';
+            WarehouseJournalLine."BET FN Item No 2" := '';
+        end;
+    end;
+
+    procedure GetItem(var Item: Record Item; var WarehouseJournalLine: Record "Warehouse Journal Line"; var xWarehouseJournalLine: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
+    begin
+        if (WarehouseJournalLine."Item No." <> '') then begin
+            Item.Get(WarehouseJournalLine."Item No.");
         end;
     end;
 }

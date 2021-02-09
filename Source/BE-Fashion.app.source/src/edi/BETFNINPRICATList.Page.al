@@ -7,7 +7,7 @@ page 5079452 "BET FN IN PRICAT List"
     // beterna BL 10.05.2017 : Page nicht editierbar
 
     ApplicationArea = All;
-    Caption = 'IN PRICAT List';
+    Caption = 'IN PRICATs';
     CardPageID = "BET FN IN PRICAT";
     Editable = false;
     InsertAllowed = false;

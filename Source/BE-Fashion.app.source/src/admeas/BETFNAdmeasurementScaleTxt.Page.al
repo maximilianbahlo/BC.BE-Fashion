@@ -9,7 +9,7 @@ page 5138693 "BET FN Admeasurement Scale Txt"
     //                      - Texteditor
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Admeasurement Scale Text';
     PageType = List;

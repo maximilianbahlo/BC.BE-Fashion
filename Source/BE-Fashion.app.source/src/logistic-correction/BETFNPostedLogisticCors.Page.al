@@ -13,7 +13,7 @@ page 5407660 "BET FN Posted Logistic Cors"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Posted Logistic Cor Hdr";
-    UsageCategory = Lists;
+    UsageCategory = History;
 
     layout
     {

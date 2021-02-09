@@ -5,7 +5,7 @@
 page 5079250 "BET FN Item Category Vendor"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Item Category Vendor';
     DataCaptionFields = "Item Category Code";
     PageType = List;

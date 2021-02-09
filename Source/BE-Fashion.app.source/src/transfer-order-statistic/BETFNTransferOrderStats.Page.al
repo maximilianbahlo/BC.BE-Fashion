@@ -7,7 +7,7 @@ page 5407540 "BET FN Transfer Order Stats"
     // BEDAV OL FL 10.11.14 Objekt NEU
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Transfer Order Statistik';
     DeleteAllowed = false;
     InsertAllowed = false;

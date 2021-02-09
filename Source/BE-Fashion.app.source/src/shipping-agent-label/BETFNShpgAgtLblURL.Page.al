@@ -1,12 +1,12 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 page 5079434 "BET FN Shpg Agt Lbl URL"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'Shipment Agent Label URL´s';
+    UsageCategory = Lists;
+    Caption = 'Shipping Agent Label URL';
     PageType = List;
     SourceTable = "BET FN Shpg Agt Lbl URL";
 
@@ -16,21 +16,16 @@ page 5079434 "BET FN Shpg Agt Lbl URL"
         {
             repeater(Group)
             {
-                field("Code"; Code)
+                field("Code"; Rec.Code)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Code.';
                 }
-                field(URL; URL)
+                field(URL; Rec.URL)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the URL.';
                     ExtendedDatatype = URL;
-
-                    trigger OnAssistEdit()
-                    begin
-                        ShipAgLabelMgt_GC.FolderSelection(URL, MaxStrLen(URL));
-                    end;
                 }
             }
         }
@@ -39,8 +34,5 @@ page 5079434 "BET FN Shpg Agt Lbl URL"
     actions
     {
     }
-
-    var
-        ShipAgLabelMgt_GC: Codeunit "BET FN Shpg Agt Lbl Mgt";
 }
 

@@ -10,6 +10,7 @@ page 5407692 "BET FN MDE Warehouse Statistic"
     Editable = false;
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Warehouse Shipment';
+    UsageCategory = None;
 
     layout
     {

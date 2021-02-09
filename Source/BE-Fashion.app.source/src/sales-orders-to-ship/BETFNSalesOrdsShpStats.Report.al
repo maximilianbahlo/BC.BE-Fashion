@@ -5,7 +5,7 @@
 report 5079412 "BET FN Sales Ords Shp Stats"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesOrdersToShipStatistic.rdlc';
     Caption = 'Sales Orders To Ship Statistic';

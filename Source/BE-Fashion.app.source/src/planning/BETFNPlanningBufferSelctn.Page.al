@@ -5,7 +5,7 @@
 page 5138651 "BET FN Planning Buffer Selctn"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Planning Buffer Selection';
     DeleteAllowed = false;
     Editable = false;

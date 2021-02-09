@@ -15,7 +15,7 @@ report 5079405 "BET FN Purchase Invoice FN"
     // FN DP 17.12.15 Layoutanpassungen
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseInvoiceFN.rdlc';
 

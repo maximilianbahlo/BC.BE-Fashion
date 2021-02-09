@@ -5,7 +5,7 @@
 page 5407599 "BET FN Channel Props Selctns"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Webshop Properties Selections';
 
     layout

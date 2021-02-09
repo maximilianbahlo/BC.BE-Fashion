@@ -464,7 +464,6 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine."BET FN FDim8" := Item."BET FN FDim8";
         ItemJournalLine."BET FN FDim9" := Item."BET FN FDim9";
         ItemJournalLine."BET FN FDim10" := Item."BET FN FDim10";
-
     end;
 
     [Scope('OnPrem')]

@@ -1,8 +1,11 @@
+/// <summary>
+/// Example page how to use the SignatureField controladdin.
+/// Modules: [controladdin]
+/// </summary>
 page 5079400 "BET FN SignatureField Demo"
 {
     PageType = Document;
-    ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
 
     layout
     {

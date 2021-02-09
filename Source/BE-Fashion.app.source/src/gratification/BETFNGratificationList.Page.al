@@ -7,7 +7,7 @@ page 5079247 "BET FN Gratification List"
     // BEDAV THK 23.04.14 - komplett überarbeitet
 
     ApplicationArea = All;
-    Caption = 'Gratification List';
+    Caption = 'Gratifications';
     CardPageID = "BET FN Gratification Document";
     DataCaptionFields = "No.", Description;
     ModifyAllowed = false;

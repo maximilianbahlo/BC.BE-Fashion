@@ -9,7 +9,7 @@ page 5079491 "BET FN IN INVOIC List"
     // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
-    Caption = 'IN INVOIC List';
+    Caption = 'IN INVOICs';
     CardPageID = "BET FN IN INVOIC";
     DeleteAllowed = false;
     Editable = false;

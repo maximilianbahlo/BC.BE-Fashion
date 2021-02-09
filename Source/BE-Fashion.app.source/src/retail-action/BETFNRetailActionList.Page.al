@@ -5,7 +5,7 @@
 page 5079289 "BET FN Retail Action List"
 {
     ApplicationArea = All;
-    Caption = 'Retail Action List';
+    Caption = 'Retail Actions';
     CardPageID = "BET FN Retail Action";
     Editable = false;
     PageType = List;

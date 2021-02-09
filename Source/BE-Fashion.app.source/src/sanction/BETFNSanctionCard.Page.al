@@ -5,7 +5,7 @@
 page 5407665 "BET FN Sanction Card"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Sanction Card';
     PageType = Document;
     SourceTable = "BET FN Sanction Header";

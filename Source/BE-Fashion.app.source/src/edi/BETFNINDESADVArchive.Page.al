@@ -7,8 +7,6 @@ page 5079431 "BET FN IN DESADV Archive"
     // BEDAV BL 27.05.2016 : Aktion "öffne geb. Belege" angepasst
     // BEDAV BL 02.02.2017 : Layout
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'IN DESADV Archive';
     DeleteAllowed = false;
     Editable = false;
@@ -16,6 +14,7 @@ page 5079431 "BET FN IN DESADV Archive"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN IN DESADV Header Arch";
+    UsageCategory = None;
 
     layout
     {

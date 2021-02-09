@@ -5,7 +5,7 @@
 page 5232550 "BET FN Package"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Package';
     PageType = ListPlus;
     SourceTable = "BET FN Package Header";

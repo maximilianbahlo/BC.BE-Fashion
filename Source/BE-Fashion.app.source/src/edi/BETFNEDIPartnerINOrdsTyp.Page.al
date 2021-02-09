@@ -7,7 +7,7 @@ page 5407783 "BET FN EDI Partner IN Ords Typ"
     // BEDAV BL 05.04.2016 : erstellt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'EDI Partner assigned Order Types IN ORDERS';
     DelayedInsert = true;
     PageType = List;

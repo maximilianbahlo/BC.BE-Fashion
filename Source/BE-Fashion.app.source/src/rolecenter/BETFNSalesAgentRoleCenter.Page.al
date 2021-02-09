@@ -277,15 +277,15 @@ page 5232601 "BET FN Sales Agent Role Center"
             action("Commission Calculation List")
             {
                 ApplicationArea = All;
-                Caption = 'Commission Calculation List';
-                Tooltip = 'Commission Calculation List';
+                Caption = 'Commission Calculations';
+                Tooltip = 'Commission Calculations';
                 RunObject = Page "BET FN Commission Calcu Lt";
             }
             action("Correction Document List")
             {
                 ApplicationArea = All;
-                Caption = 'Correction Document List';
-                Tooltip = 'Correction Document List';
+                Caption = 'Correction Documents';
+                Tooltip = 'Correction Documents';
                 RunObject = Page "BET FN Order Correction List";
             }
             action("Label Print Jobs")
@@ -305,8 +305,8 @@ page 5232601 "BET FN Sales Agent Role Center"
             action("Warehouse Shipment List")
             {
                 ApplicationArea = All;
-                Caption = 'Warehouse Shipment List';
-                Tooltip = 'Warehouse Shipment List';
+                Caption = 'Warehouse Shipments';
+                Tooltip = 'Warehouse Shipments';
                 RunObject = Page "Warehouse Shipment List";
             }
             action("Quality Checks")

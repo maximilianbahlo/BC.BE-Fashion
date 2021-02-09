@@ -5,7 +5,7 @@
 report 5407617 "BET FN Order Analysis"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/OrderAnalysis.rdlc';
     Caption = 'Orders by Vendors';

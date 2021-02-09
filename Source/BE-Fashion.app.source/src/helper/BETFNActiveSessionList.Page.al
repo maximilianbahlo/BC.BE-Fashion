@@ -5,8 +5,8 @@
 page 5407613 "BET FN Active Session List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'Session List';
+    UsageCategory = Lists;
+    Caption = 'Active Sessions';
     DeleteAllowed = false;
     InsertAllowed = false;
     LinksAllowed = false;
@@ -129,8 +129,8 @@ page 5407613 "BET FN Active Session List"
     trigger OnOpenPage()
     begin
         FilterGroup(2);
-        //SETFILTER("Server Instance ID",'=%1',SERVICEINSTANCEID);
-        //SETFILTER("Session ID",'<>%1',SESSIONID);
+        //SetFilter("Server Instance ID",'=%1',SERVICEINSTANCEID);
+        //SetFilter("Session ID",'<>%1',SESSIONID);
         FilterGroup(0);
 
         FullSQLTracingStarted_G := Debugger.EnableSqlTrace(0);

@@ -6,7 +6,7 @@
 page 5407794 "BET FN Admeas Prod Rcdg Lt"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Admeas. Prod. Recording List';
     CardPageID = "BET FN Admeasurement Prod Rcdg";
     Editable = false;

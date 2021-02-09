@@ -1303,7 +1303,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         SalesLine_LT."Document No." := SalesHeader_PT."No.";
         SalesLine_LT."Line No." := NextLineNo_P;
         NextLineNo_P := NextLineNo_P + 10000;
-        SalesLine_LT.Insert(true);
+
         SalesLine_LT.SetHideValidationDialog(true);
 
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
@@ -1323,7 +1323,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         else
             SalesLine_LT.InitQtyToShip();
 
-        SalesLine_LT.Modify();
+        SalesLine_LT.Insert(true);
     end;
 
     [Scope('OnPrem')]

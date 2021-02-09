@@ -5,7 +5,7 @@
 page 5407754 "BET FN EDI Error Codes"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'EDI Error Codes';
     PageType = List;
     SourceTable = "BET FN EDI Error Codes";

@@ -4,11 +4,10 @@
 /// </summary>
 page 5232538 "BET FN Purchase Ord Stats Fltr"
 {
-    ApplicationArea = All;
     Caption = 'Purchase Order Statistic Filt.';
     PageType = Card;
     SourceTable = "BET FN Purchase Order Stats";
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
 
     layout
     {

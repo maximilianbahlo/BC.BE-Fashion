@@ -385,11 +385,6 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Editable = false;
             FieldClass = FlowField;
         }
-        field(5079389; "BET FN Collective Delivery"; Boolean)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Collective Delivery';
-        }
         #region [edi]
         field(5079459; "BET FN No Of Customer GLN"; Integer)
         {

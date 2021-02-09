@@ -448,7 +448,7 @@ page 5079391 "BET FN Purchase Ord Selctn Lt"
                     var
                         WorkflowsEntriesBuffer: Record "Workflows Entries Buffer";
                     begin
-                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId, DATABASE::"Purchase Header", "Document Type".AsInteger(), "No.");
+                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId, Database::"Purchase Header", "Document Type".AsInteger(), "No.");
                     end;
                 }
                 action("Co&mments")

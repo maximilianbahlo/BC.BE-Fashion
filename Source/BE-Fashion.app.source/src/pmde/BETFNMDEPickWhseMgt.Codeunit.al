@@ -25,7 +25,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         PackageHeader_LT: Record "BET FN Package Header";
     begin
         //Steuerung TEMP extern
-        MDEProcess_PT."Source Table" := DATABASE::"Warehouse Activity Header";
+        MDEProcess_PT."Source Table" := Database::"Warehouse Activity Header";
         MDEProcess_PT."Source Document Type" := WarehouseActivityHeader_PT.Type;
         MDEProcess_PT."Source Document No." := WarehouseActivityHeader_PT."No.";
         MDEProcess_PT."Location Code" := WarehouseActivityHeader_PT."Location Code";
@@ -54,7 +54,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine_LTT: Record "Warehouse Activity Line" temporary;
     begin
         //Artikel/Stellplatzinformation der aktuellen Lageraktivitätszeile auf MDE Container
-        if MDEProcess_PTT."Source Table" <> DATABASE::"Warehouse Activity Header" then
+        if MDEProcess_PTT."Source Table" <> Database::"Warehouse Activity Header" then
             exit;
 
         ClearNextForPickFieldsOnMDEProcessContainer(MDEProcess_PTT);
@@ -472,11 +472,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         Item_LT.Get(ItemVariant_LT."Item No.");
         MDEGeneralMgt_LC.GetBarcodeFromItemVariant(ItemVariant_LT, Barcode_L, BarcodeType_L);
         MDEProcess_PTT."Next EAN For Pick" := Barcode_L;
-        MDEProcess_PTT."Next Item Descr. For Pick" := Item_LT.Description
+        MDEProcess_PTT."Next Item Descr. For Pick" := CopyStr(Item_LT.Description
                                                     + ' ' + ItemVariant_LT."BET FN Colour"
                                                     + ' ' + ItemVariant_LT."BET FN Colour Description"
                                                     + ' ' + ItemVariant_LT."BET FN Size Run"
-                                                    + ' ' + ItemVariant_LT."BET FN Size";
+                                                    + ' ' + ItemVariant_LT."BET FN Size", 1, MaxStrLen(MDEProcess_PTT."Next Item Descr. For Pick"));
         MDEProcess_PTT."Next Bin Code For Pick" := WarehouseActivityLine_PTT."Bin Code";
         if Bin_LT.Get(MDEProcess_PTT."Location Code", MDEProcess_PTT."Next Bin Code For Pick") then;
         if Bin_LT.Description <> '' then
@@ -581,7 +581,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if not (MDEProcess_PTT.Type in [MDEProcess_PTT.Type::Picking, MDEProcess_PTT.Type::"Multi Picking", MDEProcess_PTT.Type::"One Item Picking"]) then
             exit(false);
 
-        if MDEProcess_PTT."Source Table" <> DATABASE::"Warehouse Activity Header" then
+        if MDEProcess_PTT."Source Table" <> Database::"Warehouse Activity Header" then
             exit(false);
 
         WarehouseActivityHeader_LT.Get(MDEProcess_PTT."Source Document Type", MDEProcess_PTT."Source Document No.");
@@ -926,7 +926,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             else
                 WarehouseActivityLine_LT.SetRange("Bin Code", '');
         WarehouseActivityLine_LT.SetFilter("Qty. Outstanding", '<>%1', 0);
-        PAGE.RunModal(PAGE::"BET FN MDE Whse Pick per Bin", WarehouseActivityLine_LT);
+        Page.RunModal(Page::"BET FN MDE Whse Pick per Bin", WarehouseActivityLine_LT);
     end;
 
     local procedure GetContainerPicture(var MDEProcess_PTT: Record "BET FN MDE Process" temporary)

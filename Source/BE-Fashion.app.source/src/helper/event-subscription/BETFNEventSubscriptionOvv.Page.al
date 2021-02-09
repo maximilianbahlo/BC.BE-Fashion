@@ -7,7 +7,7 @@ page 5079203 "BET FN Event Subscription Ovv"
     // beterna ZN SKe 29.03.2017 erstellt für DEV.
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Event Subscription Overview';
     Editable = false;
     PageType = Worksheet;

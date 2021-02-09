@@ -4,11 +4,11 @@
 /// </summary>
 page 5079359 "BET FN Stocktaking Depr Crd"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'Stocktaking  Depreciation Card';
+
+    Caption = 'Stocktaking Depreciation Card';
     PageType = Card;
     SourceTable = "BET FN Stocktaking Depr";
+    UsageCategory = None;
 
     layout
     {

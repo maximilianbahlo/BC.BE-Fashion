@@ -7,7 +7,7 @@ page 5079480 "BET FN IN ORDRSP List"
     // BEDAV BL 02.02.2017 : Layout
 
     ApplicationArea = All;
-    Caption = 'IN ORDRSP List';
+    Caption = 'IN ORDRSPs';
     CardPageID = "BET FN IN ORDRSP";
     DeleteAllowed = false;
     Editable = false;

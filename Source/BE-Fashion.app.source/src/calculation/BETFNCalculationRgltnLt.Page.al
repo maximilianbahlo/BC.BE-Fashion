@@ -5,7 +5,7 @@
 page 5079396 "BET FN Calculation Rgltn Lt"
 {
     ApplicationArea = All;
-    Caption = 'Calculation Regulation List';
+    Caption = 'Calculation Regulations';
     CardPageID = "BET FN Calculation Regulation";
     Editable = false;
     PageType = List;

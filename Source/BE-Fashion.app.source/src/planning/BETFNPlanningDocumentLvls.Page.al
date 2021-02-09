@@ -5,7 +5,7 @@
 page 5138644 "BET FN Planning Document Lvls"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Planning Document Levels';
     DataCaptionExpression = "Planning Document No.";
     DeleteAllowed = false;

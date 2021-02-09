@@ -8,7 +8,7 @@ page 5407670 "BET FN Sanction Task"
     Caption = 'Sanction Task';
     PageType = List;
     SourceTable = "BET FN Sanction Task";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

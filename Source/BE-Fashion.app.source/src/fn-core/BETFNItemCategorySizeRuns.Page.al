@@ -5,7 +5,7 @@
 page 5079210 "BET FN Item Category Size Runs"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Item Category Size Runs';
     DataCaptionFields = "Item Category Code", "Size Run";
     PageType = List;

@@ -5,7 +5,7 @@
 report 5407616 "BET FN Chief Executive Info"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ChiefExecutiveInfo.rdlc';
     Caption = 'Chief Executive Info';

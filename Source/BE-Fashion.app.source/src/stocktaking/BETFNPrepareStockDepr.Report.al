@@ -5,7 +5,7 @@
 report 5079350 "BET FN Prepare Stock Depr"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Prepare Stockt. Depreciation';
     ProcessingOnly = true;
 

@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-object-functions]
-/// Modules: 
+/// Modules: [advice]
 /// </summary>
 codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
 {
@@ -16,6 +16,7 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
     procedure GetSingleInboundDoc_FN(var WhseReceiptHeader_PT: Record "Warehouse Receipt Header"; var IsHandled_P: Boolean)
     var
         WhseRqst_LT: Record "Warehouse Request";
+        GetSourceAdvices_LR: Report "BET FN Get Source Advices";
         GetSourceDocuments_LR: Report "Get Source Documents";
         SourceDocSelection_LP: Page "Source Documents";
     begin
@@ -68,11 +69,21 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
             exit;
         SourceDocSelection_LP.GetResult(WhseRqst_LT);
 
-        GetSourceDocuments_LR.SetSuppressCommit(true);
-        GetSourceDocuments_LR.SetOneCreatedReceiptHeader(WhseReceiptHeader_PT);
-        GetSourceDocuments_LR.UseRequestPage(false);
-        GetSourceDocuments_LR.SetTableView(WhseRqst_LT);
-        GetSourceDocuments_LR.RunModal();
+        WhseRqst_LT.FindFirst();
+        if WhseRqst_LT."Source Document" = WhseRqst_LT."Source Document"::Advice then begin
+            // [advice] warehouse request from advice
+            GetSourceAdvices_LR.UseRequestPage(false);
+            GetSourceAdvices_LR.SetOneCreatedReceiptHeader(WhseReceiptHeader_PT);
+            GetSourceAdvices_LR.SetTableView(WhseRqst_LT);
+            GetSourceAdvices_LR.SetHideDialog(true);
+            GetSourceAdvices_LR.RunModal();
+        end else begin
+            GetSourceDocuments_LR.SetSuppressCommit(true);
+            GetSourceDocuments_LR.SetOneCreatedReceiptHeader(WhseReceiptHeader_PT);
+            GetSourceDocuments_LR.UseRequestPage(false);
+            GetSourceDocuments_LR.SetTableView(WhseRqst_LT);
+            GetSourceDocuments_LR.RunModal();
+        end;
 
         // beterna CLI 30.01.19...
         WhseReceiptHeader_PT.LockTable();

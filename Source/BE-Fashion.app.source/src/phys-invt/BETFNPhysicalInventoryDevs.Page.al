@@ -7,7 +7,7 @@ page 5407534 "BET FN Physical Inventory Devs"
     // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Temp. Phys. Inventory Deviances';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -561,10 +561,10 @@ page 5407534 "BET FN Physical Inventory Devs"
             SetRange(Level, LevelFilter_G);
             if DifferenceValue_G <> '' then
                 SetFilter("Purchase Amount", DifferenceValue_G);
-            // SETFILTER("Purchase Amount",'>%1|<%2',ABS(DifferenceValue_G),-ABS(DifferenceValue_G));
+            // SetFilter("Purchase Amount",'>%1|<%2',ABS(DifferenceValue_G),-ABS(DifferenceValue_G));
             if DifferenceQuantity_G <> '' then
                 SetFilter(Deviance, DifferenceQuantity_G);
-            // SETFILTER(Deviance,'>%1|<%2',ABS(DifferenceQuantity_G),-ABS(DifferenceQuantity_G));
+            // SetFilter(Deviance,'>%1|<%2',ABS(DifferenceQuantity_G),-ABS(DifferenceQuantity_G));
         end else begin
             SetRange(Level);
             SetRange("Purchase Amount");

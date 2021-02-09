@@ -4,14 +4,14 @@
 /// </summary>
 page 5407770 "BET FN EDI Export"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'EDI Export';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Document;
     PopulateAllFields = true;
     SourceTable = "BET FN EDI Export Header";
+    UsageCategory = None;
 
     layout
     {

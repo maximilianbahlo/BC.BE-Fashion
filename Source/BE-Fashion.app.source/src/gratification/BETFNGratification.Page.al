@@ -7,7 +7,7 @@ page 5079246 "BET FN Gratification"
     // BEDAV THK 23.04.14 - komplett überarbeitet
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Gratification';
     PageType = List;

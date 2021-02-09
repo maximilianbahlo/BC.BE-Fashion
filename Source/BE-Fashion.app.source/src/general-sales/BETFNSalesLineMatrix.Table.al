@@ -1677,7 +1677,6 @@ table 5079331 "BET FN Sales Line Matrix"
                 NewSalesLine_LT."Document No." := MatrixLine_PT."Document No.";
                 NewSalesLine_LT."Line No." := EntryNo_L;
                 NewSalesLine_LT.SuspendStatusCheck(true);
-                NewSalesLine_LT.Insert(true);
 
                 NewSalesLine_LT.Validate(Type, NewSalesLine_LT.Type::Item);
                 NewSalesLine_LT.Validate("No.", SizeLine_PT."Item No.");
@@ -1690,7 +1689,7 @@ table 5079331 "BET FN Sales Line Matrix"
                 NewSalesLine_LT.Validate(Quantity, Quant_P);
                 NewSalesLine_LT.Validate("Unit Cost (LCY)", DirectCost_P);
                 NewSalesLine_LT.Validate("Unit Price", VKPrice_P);
-                NewSalesLine_LT.Modify();
+                NewSalesLine_LT.Insert(true);
             end;
     end;
 

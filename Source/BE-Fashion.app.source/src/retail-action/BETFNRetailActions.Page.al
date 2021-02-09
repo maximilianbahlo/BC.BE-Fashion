@@ -5,7 +5,7 @@
 page 5079259 "BET FN Retail Actions"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Retail Actions';
     Editable = false;
     PageType = List;

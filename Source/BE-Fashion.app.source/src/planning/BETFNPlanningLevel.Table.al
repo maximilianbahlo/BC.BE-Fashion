@@ -31,7 +31,7 @@ table 5138641 "BET FN Planning Level"
         {
             DataClassification = CustomerContent;
             Caption = 'Index Table No.';
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
 
             trigger OnValidate()
             var

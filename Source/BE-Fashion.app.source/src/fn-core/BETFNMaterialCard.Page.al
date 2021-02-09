@@ -7,7 +7,7 @@ page 5079342 "BET FN Material Card"
     // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Material Card';
     PageType = ListPlus;
     SourceTable = "BET FN Material";

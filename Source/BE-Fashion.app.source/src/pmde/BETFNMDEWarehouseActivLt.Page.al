@@ -4,10 +4,11 @@
 /// </summary>
 page 5407718 "BET FN MDE Warehouse Activ Lt"
 {
-    Caption = 'Warehouse Activity List';
+    Caption = 'Warehouse Activities';
     Editable = false;
     PageType = List;
     SourceTable = "Warehouse Activity Header";
+    UsageCategory = None;
 
     layout
     {
@@ -75,17 +76,17 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
                     begin
                         case Type of
                             Type::"Put-away":
-                                PAGE.Run(PAGE::"Warehouse Put-away", Rec);
+                                Page.Run(Page::"Warehouse Put-away", Rec);
                             Type::Pick:
-                                PAGE.Run(PAGE::"Warehouse Pick", Rec);
+                                Page.Run(Page::"Warehouse Pick", Rec);
                             Type::Movement:
-                                PAGE.Run(PAGE::"Warehouse Movement", Rec);
+                                Page.Run(Page::"Warehouse Movement", Rec);
                             Type::"Invt. Put-away":
-                                PAGE.Run(PAGE::"Inventory Put-away", Rec);
+                                Page.Run(Page::"Inventory Put-away", Rec);
                             Type::"Invt. Pick":
-                                PAGE.Run(PAGE::"Inventory Pick", Rec);
+                                Page.Run(Page::"Inventory Pick", Rec);
                             Type::"Invt. Movement":
-                                PAGE.Run(PAGE::"Inventory Movement", Rec);
+                                Page.Run(Page::"Inventory Movement", Rec);
                         end;
                     end;
                 }

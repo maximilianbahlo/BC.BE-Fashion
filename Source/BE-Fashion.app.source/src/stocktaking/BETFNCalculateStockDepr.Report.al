@@ -5,7 +5,7 @@
 report 5079351 "BET FN Calculate Stock Depr"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Calculate Stockt. Depreciation';
     ProcessingOnly = true;
 

@@ -5,7 +5,7 @@
 page 5079420 "BET FN Fashion Items By Vendor"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Fashion Items by Vendor';
     CardPageID = "Item Card";
     DataCaptionFields = "Vendor No.", "No.";

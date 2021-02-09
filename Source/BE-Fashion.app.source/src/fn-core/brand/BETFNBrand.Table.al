@@ -1,6 +1,6 @@
 /// <summary>
 /// [brand]
-/// Modules: 
+/// Modules: [be-commerce]
 /// </summary>
 table 5079226 "BET FN Brand"
 {
@@ -34,6 +34,13 @@ table 5079226 "BET FN Brand"
             DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by Picture2 (MediaSet)';
+        }
+        field(5; Picture2; MediaSet)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Picture';
         }
     }
 
@@ -47,6 +54,9 @@ table 5079226 "BET FN Brand"
 
     fieldgroups
     {
+        fieldgroup(Brick; Code, Description, Picture2)
+        {
+        }
     }
 
     trigger OnDelete()
@@ -68,6 +78,25 @@ table 5079226 "BET FN Brand"
         RenameNotAllowedErr: Label 'Rename is not allowed.';
     begin
         Error(RenameNotAllowedErr);
+    end;
+
+    trigger OnModify()
+    begin
+        // [be-commerce] Create webshop change queue entry if brand is modified
+        CreateWebshopChangeQueue();
+    end;
+
+    /// <summary>
+    /// Create webshop change queue entry if brand is modified
+    /// </summary>
+    local procedure CreateWebshopChangeQueue()
+    var
+        BETFNBrand: Record "BET FN Brand";
+        BETFNWSMgt_LC: Codeunit "BET FN WS Mgt";
+    begin
+        // xRec = Rec, wenn modify(true) aus code und nicht aus page ausgeführt wird
+        BETFNBrand.Get(xRec.Code);
+        BETFNWSMgt_LC.CallUpdateBrandFromBrand(BETFNBrand, Rec, '');
     end;
 }
 

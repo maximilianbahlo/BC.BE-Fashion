@@ -17,26 +17,26 @@ table 5407680 "BET FN Scan Check Source Table"
             BlankZero = true;
             Caption = 'Source Table No.';
             NotBlank = true;
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
 
             trigger OnValidate()
             begin
                 case "Source Table No." of
-                    DATABASE::"Warehouse Receipt Header":
+                    Database::"Warehouse Receipt Header":
                         begin
                             Validate("Info Field No. 1", 5079312);
                             Validate("Info Field No. 2", 5079313);
                             Validate("Info Field No. 3", 5079314);
                             Validate("Info Field No. 4", 13);
                         end;
-                    DATABASE::"Transfer Header":
+                    Database::"Transfer Header":
                         begin
                             Validate("Info Field No. 1", 11);
                             Validate("Info Field No. 2", 12);
                             Validate("Info Field No. 3", 33);
                             Validate("Info Field No. 4", 0);
                         end;
-                    DATABASE::"Transfer Receipt Header":
+                    Database::"Transfer Receipt Header":
                         begin
                             Validate("Info Field No. 1", 2);
                             Validate("Info Field No. 2", 3);

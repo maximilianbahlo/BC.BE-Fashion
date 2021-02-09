@@ -5,7 +5,7 @@
 page 5232647 "BET FN Process Chain"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Process Chain';
     DataCaptionExpression = ProcessChainLbl;
     DeleteAllowed = false;

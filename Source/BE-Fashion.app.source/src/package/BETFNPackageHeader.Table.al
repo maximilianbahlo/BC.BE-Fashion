@@ -620,11 +620,11 @@ table 5079415 "BET FN Package Header"
             ShippingAgent_LT."BET FN Interface Type"::"DPD Cloud",
           ShippingAgent_LT."BET FN Interface Type"::"DHL Intraship",
           ShippingAgent_LT."BET FN Interface Type"::UPS,
-          ShippingAgent_LT."BET FN Interface Type"::"DHL Versenden",
+          ShippingAgent_LT."BET FN Interface Type"::"DHL Shipping",
           ShippingAgent_LT."BET FN Interface Type"::GLS,
-          ShippingAgent_LT."BET FN Interface Type"::"Post CH":         // beterna YB 04.09.17
+          ShippingAgent_LT."BET FN Interface Type"::"Swiss Post":         // beterna YB 04.09.17
                 ShipAgLabelMgt_LC.CreateShipment_Package(PackageHeader_PT, true);
-            ShippingAgent_LT."BET FN Interface Type"::" ":
+            ShippingAgent_LT."BET FN Interface Type"::Default:
                 PrintDefaultLabel(PackageHeader_PT, CheckPackageHeader_P);
         end;
         // ...Fashion FL 29.03.16

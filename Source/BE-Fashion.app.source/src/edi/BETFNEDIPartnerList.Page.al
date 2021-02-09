@@ -8,8 +8,8 @@ page 5407750 "BET FN EDI Partner List"
     // BEDAV BL 05.04.2016 : Aktion "Auftragsarten (IN ORDERS)"
 
     ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'EDI Partner List';
+    UsageCategory = Lists;
+    Caption = 'EDI Partners';
     CardPageID = "BET FN EDI Partner Card";
     Editable = false;
     PageType = List;

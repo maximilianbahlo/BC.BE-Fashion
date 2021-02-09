@@ -4,12 +4,12 @@
 /// </summary>
 page 5407765 "BET FN Export Schedule Card"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Export Schedule Card';
     DelayedInsert = true;
     PageType = Card;
     SourceTable = "BET FN Export Schedule";
+    UsageCategory = None;
 
     layout
     {

@@ -5,7 +5,7 @@
 page 5079227 "BET FN Brands Assigned"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Brands Assigned';
     DataCaptionFields = "Vendor No.", "Brand Code";
     PageType = List;

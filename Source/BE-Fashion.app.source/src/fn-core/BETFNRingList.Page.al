@@ -5,7 +5,7 @@
 page 5079238 "BET FN Ring List"
 {
     ApplicationArea = All;
-    Caption = 'Ring List';
+    Caption = 'Rings';
     PageType = List;
     SourceTable = "BET FN Ring";
     UsageCategory = Lists;

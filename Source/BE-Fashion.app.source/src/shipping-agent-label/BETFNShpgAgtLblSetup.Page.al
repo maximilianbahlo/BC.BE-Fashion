@@ -1,15 +1,16 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 page 5232727 "BET FN Shpg Agt Lbl Setup"
 {
     // beterna YB 28.08.17 neue Felder ID 600-691 für Post CH angelegt
 
+    ApplicationArea = All;
     Caption = 'Shipping Agent Label Setup';
     DeleteAllowed = false;
     InsertAllowed = false;
-    PageType = Card;
+    PageType = List;
     SourceTable = "BET FN Shipping Agt Lbl Setup";
     UsageCategory = Administration;
 
@@ -20,47 +21,47 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
             group(General)
             {
                 Caption = 'General';
-                field("Print Type PDF"; "Print Type PDF")
+                field("Print Type PDF"; Rec."Print Type PDF")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Print Type PDF.';
                 }
-                field("Ghost Script Path"; "Ghost Script Path")
+                field("Ghost Script Path"; Rec."Ghostscript Path")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ghost Script Path.';
+                    Tooltip = 'Specifies the Ghostscript Path.';
 
                     trigger OnAssistEdit()
                     begin
-                        SalMgt_GC.UrlDirectFolderSelection("Ghost Script Path", 'GHOST');
+                        SalMgt_GC.UrlDirectFolderSelection(Rec."Ghostscript Path", 'GHOST');
                     end;
                 }
-                field("Sumatra PDF Path"; "Sumatra PDF Path")
+                field("Sumatra PDF Path"; Rec."Sumatra PDF Path")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Sumatra PDF Path.';
                 }
-                field("Goods Description"; "Goods Description")
+                field("Goods Description"; Rec."Goods Description")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Goods Description.';
                 }
-                field("Mail for Test Mode"; "Mail for Test Mode")
+                field("Mail for Test Mode"; Rec."Mail for Test Mode")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Mail for Test Mode.';
                 }
-                field("Mail for undeliverable E-Mail"; "Mail for undeliverable E-Mail")
+                field("Mail for undeliverable Email"; Rec."Mail for undeliverable Email")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Mail for undeliverable E-Mail.';
+                    Tooltip = 'Specifies the Mail for undeliverable Email.';
                 }
-                field("Mail Notif. from Name"; "Mail Notif. from Name")
+                field("Mail Notif. from Name"; Rec."Mail Notif. from Name")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Mail Notif. from Name.';
                 }
-                field("Default Phone No."; "Default Phone No.")
+                field("Default Phone No."; Rec."Default Phone No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Default Phone No.';
@@ -69,47 +70,47 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
             group("Internal Process")
             {
                 Caption = 'Internal Process';
-                field("Create FN Document"; "Create FN Document")
+                field("Create FN Document"; Rec."Create FN Document")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Fashion Document will be created.';
                 }
-                field("Attachment Type for Label"; "Attachment Type for Label")
+                field("Attachment Type for Label"; Rec."Attachment Type for Label")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Attachment Type for Labels.';
                 }
-                field("Attachment Type Return Label"; "Attachment Type Return Label")
+                field("Attachment Type Return Label"; Rec."Attachment Type Return Label")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Attachment Type for Return Labels.';
                 }
-                field("Attachment Type for Exp. Doc."; "Attachment Type for Exp. Doc.")
+                field("Attachment Type for Exp. Doc."; Rec."Attachment Type for Exp. Doc.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Attachment Type for Export Documents.';
                 }
-                field("Create Link"; "Create Link")
+                field("Create Link"; Rec."Create Link")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if a link will be created.';
                 }
-                field("Create Event Jnl. Entries"; "Create Event Jnl. Entries")
+                field("Create Event Jnl. Entries"; Rec."Create Event Jnl. Entries")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if EDI Event Journal Entries will be created.';
                 }
-                field("Archive Request Files"; "Archive Request Files")
+                field("Archive Request Files"; Rec."Archive Request Files")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if Request Files will be archived.';
                 }
-                field("Archive Reponse Files"; "Archive Reponse Files")
+                field("Archive Reponse Files"; Rec."Archive Reponse Files")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the responded files will be archived.';
                 }
-                field("Archive Reponse only Errors"; "Archive Reponse only Errors")
+                field("Archive Reponse only Errors"; Rec."Archive Reponse only Errors")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if only responses with errors will be archived.';
@@ -121,122 +122,122 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 group(Productive)
                 {
                     Caption = 'Productive';
-                    field("DHL Application ID Vers."; "DHL Application ID Vers.")
+                    field("DHL Shipping Application ID"; Rec."DHL Shipping Application ID")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Application ID Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Application ID.';
                     }
-                    field("DHL Application Token Vers."; "DHL Application Token Vers.")
+                    field("DHL Shipping Application Token"; Rec."DHL Shipping Application Token")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Application Token Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Application Token.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DHL Url Vers. SOAP"; "DHL Url Vers. SOAP")
+                    field("DHL Shipping Url SOAP"; Rec."DHL Shipping Url SOAP")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Url Vers. SOAP.';
+                        Tooltip = 'Specifies the DHL Shipping Url SOAP.';
                     }
-                    field("DHL Url Vers. REST"; "DHL Url Vers. REST")
+                    field("DHL Shipping Url REST"; Rec."DHL Shipping Url REST")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Url Vers. REST.';
+                        Tooltip = 'Specifies the DHL Shipping Url REST.';
                     }
-                    field("DHL Label File Type Vers."; "DHL Label File Type Vers.")
+                    field("DHL Shipping Label File Type"; Rec."DHL Shipping Label File Type")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Label File Type Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Label File Type.';
                     }
-                    field("DHL Archive Request Vers."; "DHL Archive Request Vers.")
+                    field("DHL Shipping Archive Request"; Rec."DHL Shipping Archive Request")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Archive Request Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Archive Request.';
 
                         trigger OnAssistEdit()
                         begin
-                            SalMgt_GC.UrlDirectFolderSelection("DHL Archive Request Vers.", 'DHLV_ARCH_REQ');
+                            SalMgt_GC.UrlDirectFolderSelection(Rec."DHL Shipping Archive Request", 'DHLV_ARCH_REQ');
                         end;
                     }
-                    field("DHL Archive Response Vers."; "DHL Archive Response Vers.")
+                    field("DHL Shipping Archive Response"; Rec."DHL Shipping Archive Response")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Archive Response Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Archive Response.';
 
                         trigger OnAssistEdit()
                         begin
-                            SalMgt_GC.UrlDirectFolderSelection("DHL Archive Response Vers.", 'DHLV_ARCH_RSP');
+                            SalMgt_GC.UrlDirectFolderSelection(Rec."DHL Shipping Archive Response", 'DHLV_ARCH_RSP');
                         end;
                     }
-                    field("DHL Cis User Vers."; "DHL Cis User Vers.")
+                    field("DHL Shipping Cis User"; Rec."DHL Shipping Cis User")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Cis User Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Cis User.';
                     }
-                    field("DHL Cis Signature Vers."; "DHL Cis Signature Vers.")
+                    field("DHL Shipping Cis Signature"; Rec."DHL Shipping Cis Signature")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Cis Signature Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Cis Signature.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DHL Cis EKP Vers."; "DHL Cis EKP Vers.")
+                    field("DHL Shipping Cis EKP"; Rec."DHL Shipping Cis EKP")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Cis EKP Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Cis EKP.';
                     }
-                    field("DHL Label Report No. Vers."; "DHL Label Report No. Vers.")
+                    field("DHL Shipping Label Report No."; Rec."DHL Shipping Label Report No.")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Label Report No. Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Label Report No.';
                     }
-                    field("DHL def. Pack. Weight Vers."; "DHL def. Pack. Weight Vers.")
+                    field("DHL Shipping Def. Pack. Weight"; Rec."DHL Shipping Def. Pack. Weight")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL def. Pack. Weight Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Def. Pack. Weight.';
                     }
                 }
                 group(Test)
                 {
                     Caption = 'Test';
-                    field("DHL Test Mode Vers."; "DHL Test Mode Vers.")
+                    field("DHL Shipping Test Mode"; Rec."DHL Shipping Test Mode")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Mode Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Test Mode.';
                     }
-                    field("DHL Developer ID Vers."; "DHL Developer ID Vers.")
+                    field("DHL Shipping Developer ID"; Rec."DHL Shipping Developer ID")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Developer ID Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Developer ID.';
                     }
-                    field("DHL Dev. Password Vers."; "DHL Dev. Password Vers.")
+                    field("DHL Shipping Dev. Password"; Rec."DHL Shipping Dev. Password")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Dev. Password Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Dev. Password.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DHL Test Cis User Vers."; "DHL Test Cis User Vers.")
+                    field("DHL Shipping Test Cis User"; Rec."DHL Shipping Test Cis User")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Cis User Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Test Cis User.';
                     }
-                    field("DHL Test Cis Signature Vers."; "DHL Test Cis Signature Vers.")
+                    field("DHL Shpg. Test Cis Signature"; Rec."DHL Shpg. Test Cis Signature")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Cis Signature Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Test Cis Signature.';
                     }
-                    field("DHL Test Cis EKP Vers."; "DHL Test Cis EKP Vers.")
+                    field("DHL Shipping Test Cis EKP"; Rec."DHL Shipping Test Cis EKP")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Cis EKP Vers.';
+                        Tooltip = 'Specifies the DHL Shipping Test Cis EKP.';
                     }
-                    field("DHL Test Url Vers. SOAP"; "DHL Test Url Vers. SOAP")
+                    field("DHL Shipping Test Url SOAP"; Rec."DHL Shipping Test Url SOAP")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Url Vers. SOAP.';
+                        Tooltip = 'Specifies the DHL Shipping Test Url SOAP.';
                     }
-                    field("DHL Test Url Vers. REST"; "DHL Test Url Vers. REST")
+                    field("DHL Shipping Test Url REST"; Rec."DHL Shipping Test Url REST")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Url Vers. REST.';
+                        Tooltip = 'Specifies the DHL Shipping Test Url REST.';
                     }
                 }
             }
@@ -246,111 +247,101 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 group(Control5079300)
                 {
                     Caption = 'Productive';
-                    field("DHL Username Express"; "DHL Username Express")
+                    field("DHL Express Username"; Rec."DHL Express Username")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Username Express.';
+                        Tooltip = 'Specifies the DHL Express Username.';
                     }
-                    field("DHL Password Express"; "DHL Password Express")
+                    field("DHL Express Password"; Rec."DHL Express Password")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Password Express.';
+                        Tooltip = 'Specifies the DHL Express Password.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DHL Account Express"; "DHL Account Express")
+                    field("DHL Express Account"; Rec."DHL Express Account")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Account Express.';
+                        Tooltip = 'Specifies the DHL Express Account.';
                     }
-                    field("DHL Url Express"; "DHL Url Express")
+                    field("DHL Express Url"; Rec."DHL Express Url")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Url Express.';
+                        Tooltip = 'Specifies the DHL Express Url.';
                     }
-                    field("DHL Label File Type Express"; "DHL Label File Type Express")
+                    field("DHL Express Label File Type"; Rec."DHL Express Label File Type")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Label File Type Express.';
+                        Tooltip = 'Specifies the DHL Express Label File Type.';
                     }
-                    field("DHL Archive Request Express"; "DHL Archive Request Express")
+                    field("DHL Express Archive Request"; Rec."DHL Express Archive Request")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Archive Request Express.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("DHL Archive Request Express", 'DHLE_ARCH_REQ');
-                        end;
+                        Tooltip = 'Specifies the DHL Express Archive Request.';
                     }
-                    field("DHL Archive Response Express"; "DHL Archive Response Express")
+                    field("DHL Express Archive Response"; Rec."DHL Express Archive Response")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Archive Response Express.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("DHL Archive Response Express", 'DHLE_ARCH_RSP');
-                        end;
+                        Tooltip = 'Specifies the DHL Express Archive Response.';
                     }
-                    field("DHL Label Report No. Express"; "DHL Label Report No. Express")
+                    field("DHL Express Label Report No."; Rec."DHL Express Label Report No.")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Label Report No. Express.';
+                        Tooltip = 'Specifies the DHL Express Label Report No.';
                     }
-                    field("DHL def. Pack. Weight Express"; "DHL def. Pack. Weight Express")
+                    field("DHL Express def. Pack. Weight"; Rec."DHL Express def. Pack. Weight")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL def. Pack. Weight Express.';
+                        Tooltip = 'Specifies the DHL Express Def. Pack. Weight.';
                     }
-                    field("DHL Def. Pack. Length"; "DHL Def. Pack. Length")
+                    field("DHL Express Def. Pack. Length"; Rec."DHL Express Def. Pack. Length")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Def. Pack. Length.';
+                        Tooltip = 'Specifies the DHL Express Def. Pack. Length.';
                     }
-                    field("DHL Def. Pack. Width"; "DHL Def. Pack. Width")
+                    field("DHL Express Def. Pack. Width"; Rec."DHL Express Def. Pack. Width")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Def. Pack. Width.';
+                        Tooltip = 'Specifies the DHL Express Def. Pack. Width.';
                     }
-                    field("DHL Def. Pack. Height"; "DHL Def. Pack. Height")
+                    field("DHL Express Def. Pack. Height"; Rec."DHL Express Def. Pack. Height")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Def. Pack. Height.';
+                        Tooltip = 'Specifies the DHL Express Def. Pack. Height.';
                     }
-                    field("DHL Def. Pickup Time Express"; "DHL Def. Pickup Time Express")
+                    field("DHL Express Def. Pickup Time"; Rec."DHL Express Def. Pickup Time")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Def. Pickup Time Express.';
+                        Tooltip = 'Specifies the DHL Express Def. Pickup Time.';
                     }
                 }
                 group(Control5079290)
                 {
                     Caption = 'Test';
-                    field("DHL Test Mode Express"; "DHL Test Mode Express")
+                    field("DHL Express Test Mode"; Rec."DHL Express Test Mode")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Mode Express.';
+                        Tooltip = 'Specifies the DHL Express Test Mode.';
                     }
-                    field("DHL Test Username Express"; "DHL Test Username Express")
+                    field("DHL Express Test Username"; Rec."DHL Express Test Username")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Username Express.';
+                        Tooltip = 'Specifies the DHL Express Test Username.';
                     }
-                    field("DHL Test Password Express"; "DHL Test Password Express")
+                    field("DHL Express Test Password"; Rec."DHL Express Test Password")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Password Express.';
+                        Tooltip = 'Specifies the DHL Express Test Password.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DHL Test Account Express"; "DHL Test Account Express")
+                    field("DHL Express Test Account"; Rec."DHL Express Test Account")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Account Express.';
+                        Tooltip = 'Specifies the DHL Express Test Account.';
                     }
-                    field("DHL Test Url Express"; "DHL Test Url Express")
+                    field("DHL Express Test Url"; Rec."DHL Express Test Url")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Url Express.';
+                        Tooltip = 'Specifies the DHL Express Test Url.';
                     }
                 }
             }
@@ -360,122 +351,112 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 group(Control63042)
                 {
                     Caption = 'Productive';
-                    field("DHL Application ID Intras."; "DHL Application ID Intras.")
+                    field("DHL Intraship Application ID"; Rec."DHL Intraship Application ID")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Application ID Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Application ID.';
                     }
-                    field("DHL Application Token Intras."; "DHL Application Token Intras.")
+                    field("DHL Intras. Application Token"; Rec."DHL Intras. Application Token")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Application Token Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Application Token.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DHL Url Intras."; "DHL Url Intras.")
+                    field("DHL Intraship Url"; Rec."DHL Intraship Url")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Url Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Url.';
                     }
-                    field("DHL Label File Type Intras."; "DHL Label File Type Intras.")
+                    field("DHL Intraship Label File Type"; Rec."DHL Intraship Label File Type")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Label File Type Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Label File Type.';
                     }
-                    field("DHL Archive Request Intras."; "DHL Archive Request Intras.")
+                    field("DHL Intraship Archive Request"; Rec."DHL Intraship Archive Request")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Archive Request Intras.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("DHL Archive Request Intras.", 'DHL_ARCH_REQ');
-                        end;
+                        Tooltip = 'Specifies the DHL Intraship Archive Request.';
                     }
-                    field("DHL Archive Response Intras."; "DHL Archive Response Intras.")
+                    field("DHL Intraship Archive Response"; Rec."DHL Intraship Archive Response")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Archive Response Intras.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("DHL Archive Response Intras.", 'DHL_ARCH_RSP');
-                        end;
+                        Tooltip = 'Specifies the DHL Intraship Archive Response.';
                     }
-                    field("DHL Cis User Intras."; "DHL Cis User Intras.")
+                    field("DHL Intraship Cis User"; Rec."DHL Intraship Cis User")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Cis User Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Cis User.';
                     }
-                    field("DHL Cis Signature Intras."; "DHL Cis Signature Intras.")
+                    field("DHL Intraship Cis Signature"; Rec."DHL Intraship Cis Signature")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Cis Signature Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Cis Signature.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DHL Cis EKP Intras."; "DHL Cis EKP Intras.")
+                    field("DHL Intraship Cis EKP"; Rec."DHL Intraship Cis EKP")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Cis EKP Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Cis EKP.';
                     }
-                    field("DHL Cis Partner ID Intras."; "DHL Cis Partner ID Intras.")
+                    field("DHL Intraship Cis Partner ID"; Rec."DHL Intraship Cis Partner ID")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Cis Partner ID Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Cis Partner ID.';
                     }
-                    field("DHL Label Report No. Intras."; "DHL Label Report No. Intras.")
+                    field("DHL Intraship Label Report No."; Rec."DHL Intraship Label Report No.")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Label Report No. Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Label Report No.';
                     }
-                    field("DHL def. Pack. Weight Intras."; "DHL def. Pack. Weight Intras.")
+                    field("DHL Intras. Def. Pack. Weight"; Rec."DHL Intras. Def. Pack. Weight")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL def. Pack. Weight Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Def. Pack. Weight.';
                     }
                 }
                 group(Control63013)
                 {
                     Caption = 'Test';
-                    field("DHL Test Mode Intras."; "DHL Test Mode Intras.")
+                    field("DHL Intraship Test Mode"; Rec."DHL Intraship Test Mode")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Mode Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Test Mode.';
                     }
-                    field("DHL Developer ID Intras."; "DHL Developer ID Intras.")
+                    field("DHL Intraship Developer ID"; Rec."DHL Intraship Developer ID")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Developer ID Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Developer ID.';
                     }
-                    field("DHL Dev. Password Intras."; "DHL Dev. Password Intras.")
+                    field("DHL Intraship Dev. Password"; Rec."DHL Intraship Dev. Password")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Dev. Password Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Dev. Password.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DHL Test Cis User Intras."; "DHL Test Cis User Intras.")
+                    field("DHL Intraship Test Cis User"; Rec."DHL Intraship Test Cis User")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Cis User Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Test Cis User.';
                     }
-                    field("DHL Test Cis Signature Intras."; "DHL Test Cis Signature Intras.")
+                    field("DHL Intras. Test Cis Signature"; Rec."DHL Intras. Test Cis Signature")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Cis Signature Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Test Cis Signature.';
                     }
-                    field("DHL Test Cis EKP Intras."; "DHL Test Cis EKP Intras.")
+                    field("DHL Intraship Test Cis EKP"; Rec."DHL Intraship Test Cis EKP")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Cis EKP Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Test Cis EKP.';
                     }
-                    field("DHL Test Cis Partner ID Intras"; "DHL Test Cis Partner ID Intras")
+                    field("DHL Intra. Test Cis Partner ID"; Rec."DHL Intra. Test Cis Partner ID")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Cis Partner ID Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Test Cis Partner ID.';
                     }
-                    field("DHL Test Url Intras."; "DHL Test Url Intras.")
+                    field("DHL Intraship Test Url"; Rec."DHL Intraship Test Url")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DHL Test Url Intras.';
+                        Tooltip = 'Specifies the DHL Intraship Test Url';
                     }
                 }
             }
@@ -485,74 +466,64 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 group(Control63046)
                 {
                     Caption = 'Productive';
-                    field("UPS User ID"; "UPS User ID")
+                    field("UPS User ID"; Rec."UPS User ID")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS User ID.';
                     }
-                    field("UPS Password"; "UPS Password")
+                    field("UPS Password"; Rec."UPS Password")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Password.';
                         ExtendedDatatype = Masked;
                     }
-                    field("UPS Shipper No."; "UPS Shipper No.")
+                    field("UPS Shipper No."; Rec."UPS Shipper No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Shipper No.';
                     }
-                    field("UPS Access License No."; "UPS Access License No.")
+                    field("UPS Access License No."; Rec."UPS Access License No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Access License No.';
                         ExtendedDatatype = Masked;
                     }
-                    field("UPS Url"; "UPS Url")
+                    field("UPS Url"; Rec."UPS Url")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Url.';
                     }
-                    field("UPS Label File Type"; "UPS Label File Type")
+                    field("UPS Label File Type"; Rec."UPS Label File Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Label File Type.';
                     }
-                    field("UPS Archive Request"; "UPS Archive Request")
+                    field("UPS Archive Request"; Rec."UPS Archive Request")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Archive Request.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("UPS Archive Request", 'UPS_ARCH_REQ');
-                        end;
                     }
-                    field("UPS Archive Response"; "UPS Archive Response")
+                    field("UPS Archive Response"; Rec."UPS Archive Response")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Archive Response.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("UPS Archive Response", 'UPS_ARCH_RSP');
-                        end;
                     }
-                    field("UPS Label Report No."; "UPS Label Report No.")
+                    field("UPS Label Report No."; Rec."UPS Label Report No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Label Report No.';
                     }
-                    field("UPS def. Pack. Weight"; "UPS def. Pack. Weight")
+                    field("UPS def. Pack. Weight"; Rec."UPS def. Pack. Weight")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS def. Pack. Weight.';
                     }
-                    field("UPS negotiated Rates"; "UPS negotiated Rates")
+                    field("UPS negotiated Rates"; Rec."UPS negotiated Rates")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS negotiated Rates.';
                     }
-                    field("UPS own Auth. Count"; "UPS own Auth. Count")
+                    field("UPS own Auth. Count"; Rec."UPS own Auth. Count")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS own Auth. Count.';
@@ -561,34 +532,34 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 group(Control63047)
                 {
                     Caption = 'Test';
-                    field("UPS Test Mode"; "UPS Test Mode")
+                    field("UPS Test Mode"; Rec."UPS Test Mode")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Test Mode.';
                     }
-                    field("UPS Test User ID"; "UPS Test User ID")
+                    field("UPS Test User ID"; Rec."UPS Test User ID")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Test User ID.';
                     }
-                    field("UPS Test Password"; "UPS Test Password")
+                    field("UPS Test Password"; Rec."UPS Test Password")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Test Password.';
                         ExtendedDatatype = Masked;
                     }
-                    field("UPS Test Shipper No."; "UPS Test Shipper No.")
+                    field("UPS Test Shipper No."; Rec."UPS Test Shipper No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Test Shipper No.';
                     }
-                    field("UPS Test Access License No."; "UPS Test Access License No.")
+                    field("UPS Test Access License No."; Rec."UPS Test Access License No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Test Access License No.';
                         ExtendedDatatype = Masked;
                     }
-                    field("UPS Test Url"; "UPS Test Url")
+                    field("UPS Test Url"; Rec."UPS Test Url")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the UPS Test Url.';
@@ -601,64 +572,54 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 group(Control63051)
                 {
                     Caption = 'Productive';
-                    field("DPD Cloud Partner Name"; "DPD Cloud Partner Name")
+                    field("DPD Cloud Partner Name"; Rec."DPD Cloud Partner Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Partner Name.';
                     }
-                    field("DPD Cloud Partner Token"; "DPD Cloud Partner Token")
+                    field("DPD Cloud Partner Token"; Rec."DPD Cloud Partner Token")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Partner Token.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DPD Cloud Cloud User ID"; "DPD Cloud Cloud User ID")
+                    field("DPD Cloud Cloud User ID"; Rec."DPD Cloud Cloud User ID")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Cloud User ID.';
                     }
-                    field("DPD Cloud Token"; "DPD Cloud Token")
+                    field("DPD Cloud Token"; Rec."DPD Cloud Token")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Token.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DPD Cloud Url"; "DPD Cloud Url")
+                    field("DPD Cloud Url"; Rec."DPD Cloud Url")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Url.';
                     }
-                    field("DPD Cloud Archive Request"; "DPD Cloud Archive Request")
+                    field("DPD Cloud Archive Request"; Rec."DPD Cloud Archive Request")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Archive Request.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("DPD Cloud Archive Request", 'DPD_CLOUD_ARCH_REQ');
-                        end;
                     }
-                    field("DPD Cloud Archive Response"; "DPD Cloud Archive Response")
+                    field("DPD Cloud Archive Response"; Rec."DPD Cloud Archive Response")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Archive Response.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("DPD Cloud Archive Response", 'DPD_CLOUD_ARCH_RSP');
-                        end;
                     }
-                    field("DPD Cloud Label Report No."; "DPD Cloud Label Report No.")
+                    field("DPD Cloud Label Report No."; Rec."DPD Cloud Label Report No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Label Report No.';
                     }
-                    field("DPD Cloud def. Pack. Weight"; "DPD Cloud def. Pack. Weight")
+                    field("DPD Cloud def. Pack. Weight"; Rec."DPD Cloud def. Pack. Weight")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud def. Pack. Weight.';
                     }
-                    field("DPD Cloud Label File Type"; "DPD Cloud Label File Type")
+                    field("DPD Cloud Label File Type"; Rec."DPD Cloud Label File Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Label File Type.';
@@ -667,34 +628,34 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 group(Control63052)
                 {
                     Caption = 'Test';
-                    field("DPD Cloud Test Mode"; "DPD Cloud Test Mode")
+                    field("DPD Cloud Test Mode"; Rec."DPD Cloud Test Mode")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Test Mode.';
                     }
-                    field("DPD Cloud Test Partner Name"; "DPD Cloud Test Partner Name")
+                    field("DPD Cloud Test Partner Name"; Rec."DPD Cloud Test Partner Name")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Test Partner Name.';
                     }
-                    field("DPD Cloud Test Partner Token"; "DPD Cloud Test Partner Token")
+                    field("DPD Cloud Test Partner Token"; Rec."DPD Cloud Test Partner Token")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Test Partner Token.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DPD Cloud Test Cloud User ID"; "DPD Cloud Test Cloud User ID")
+                    field("DPD Cloud Test Cloud User ID"; Rec."DPD Cloud Test Cloud User ID")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Test Cloud User ID.';
                     }
-                    field("DPD Cloud Test Cloud Token"; "DPD Cloud Test Cloud Token")
+                    field("DPD Cloud Test Cloud Token"; Rec."DPD Cloud Test Cloud Token")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Test Cloud Token.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DPD Cloud Test Url"; "DPD Cloud Test Url")
+                    field("DPD Cloud Test Url"; Rec."DPD Cloud Test Url")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Cloud Test Url.';
@@ -707,97 +668,87 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 group(Control5079207)
                 {
                     Caption = 'Productive';
-                    field("DPD Core Cust. No."; "DPD Core Cust. No.")
+                    field("DPD Core Cust. No."; Rec."DPD Core Cust. No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Cust. No.';
                     }
-                    field("DPD Core Delis. ID"; "DPD Core Delis. ID")
+                    field("DPD Core Delis. ID"; Rec."DPD Core Delis. ID")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Delis. ID.';
                     }
-                    field("DPD Core Password"; "DPD Core Password")
+                    field("DPD Core Password"; Rec."DPD Core Password")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Password.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DPD Core Token"; "DPD Core Token")
+                    field("DPD Core Token"; Rec."DPD Core Token")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Token.';
                         Editable = false;
                         ExtendedDatatype = Masked;
                     }
-                    field("DPD Core Token Date"; "DPD Core Token Date")
+                    field("DPD Core Token Date"; Rec."DPD Core Token Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Token Date.';
                         Editable = false;
                     }
-                    field("DPD Core Sending Depot"; "DPD Core Sending Depot")
+                    field("DPD Core Sending Depot"; Rec."DPD Core Sending Depot")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Sending Depot.';
                         Editable = false;
                     }
-                    field("DPD Core Url"; "DPD Core Url")
+                    field("DPD Core Url"; Rec."DPD Core Url")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Url.';
                     }
-                    field("DPD Core own Lbl. Nos."; "DPD Core own Lbl. Nos.")
+                    field("DPD Core own Lbl. Nos."; Rec."DPD Core own Lbl. Nos.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core own Lbl. number-series.';
                     }
-                    field("DPD Core Parcel Label Nos."; "DPD Core Parcel Label Nos.")
+                    field("DPD Core Parcel Label Nos."; Rec."DPD Core Parcel Label Nos.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Parcel Label number-series.';
                     }
-                    field("DPD Core Archive Request"; "DPD Core Archive Request")
+                    field("DPD Core Archive Request"; Rec."DPD Core Archive Request")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Archive Request.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("DPD Core Archive Request", 'DPD_CORE_ARCH_REQ');
-                        end;
                     }
-                    field("DPD Core Archive Response"; "DPD Core Archive Response")
+                    field("DPD Core Archive Response"; Rec."DPD Core Archive Response")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Archive Response.';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("DPD Core Archive Response", 'DPD_CORE_ARCH_RSP');
-                        end;
                     }
-                    field("DPD Core Label Report No."; "DPD Core Label Report No.")
+                    field("DPD Core Label Report No."; Rec."DPD Core Label Report No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Label Report No.';
                     }
-                    field("DPD Core def. Pack. Weight"; "DPD Core def. Pack. Weight")
+                    field("DPD Core def. Pack. Weight"; Rec."DPD Core def. Pack. Weight")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core def. Pack. Weight.';
                     }
-                    field("DPD Core Label File Type"; "DPD Core Label File Type")
+                    field("DPD Core Label File Type"; Rec."DPD Core Label File Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Label File Type.';
                     }
-                    field("DPD Core Label Size"; "DPD Core Label Size")
+                    field("DPD Core Label Size"; Rec."DPD Core Label Size")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Label Size.';
                     }
-                    field("DPD Core 2D Barcode"; "DPD Core 2D Barcode")
+                    field("DPD Core 2D Barcode"; Rec."DPD Core 2D Barcode")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core 2D Barcode.';
@@ -806,57 +757,57 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 group(Control5079208)
                 {
                     Caption = 'Test';
-                    field("DPD Core Test Mode"; "DPD Core Test Mode")
+                    field("DPD Core Test Mode"; Rec."DPD Core Test Mode")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Test Mode.';
                     }
-                    field("DPD Core Test Cust. No."; "DPD Core Test Cust. No.")
+                    field("DPD Core Test Cust. No."; Rec."DPD Core Test Cust. No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Test Cust. No.';
                     }
-                    field("DPD Core Test Delis. ID"; "DPD Core Test Delis. ID")
+                    field("DPD Core Test Delis. ID"; Rec."DPD Core Test Delis. ID")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Test Delis. ID.';
                     }
-                    field("DPD Core Test Password"; "DPD Core Test Password")
+                    field("DPD Core Test Password"; Rec."DPD Core Test Password")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Test Password.';
                         ExtendedDatatype = Masked;
                     }
-                    field("DPD Core Test Token"; "DPD Core Test Token")
+                    field("DPD Core Test Token"; Rec."DPD Core Test Token")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Test Token.';
                         Editable = false;
                         ExtendedDatatype = Masked;
                     }
-                    field("DPD Core Test Token Date"; "DPD Core Test Token Date")
+                    field("DPD Core Test Token Date"; Rec."DPD Core Test Token Date")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Test Token Date.';
                         Editable = false;
                     }
-                    field("DPD Core Test Sending Depot"; "DPD Core Test Sending Depot")
+                    field("DPD Core Test Sending Depot"; Rec."DPD Core Test Sending Depot")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Test Sending Depot.';
                         Editable = false;
                     }
-                    field("DPD Core Test Url"; "DPD Core Test Url")
+                    field("DPD Core Test Url"; Rec."DPD Core Test Url")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Test Url.';
                     }
-                    field("DPD Core Test own Lbl. Nos."; "DPD Core Test own Lbl. Nos.")
+                    field("DPD Core Test own Lbl. Nos."; Rec."DPD Core Test own Lbl. Nos.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Test own Lbl. number-series.';
                     }
-                    field("DPD Core Test Parcel Lbl. Nos."; "DPD Core Test Parcel Lbl. Nos.")
+                    field("DPD Core Test Parcel Lbl. Nos."; Rec."DPD Core Test Parcel Lbl. Nos.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the DPD Core Test Parcel Lbl. number-series.';
@@ -869,81 +820,71 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
                 group(Control5079288)
                 {
                     Caption = 'Productive';
-                    field("PCH Webservice User"; "PCH Webservice User")
+                    field("PCH Webservice User"; Rec."PCH Webservice User")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Webservice User.';
                     }
-                    field("PCH Webservice Password"; "PCH Webservice Password")
+                    field("PCH Webservice Password"; Rec."PCH Webservice Password")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Webservice Password.';
                         ExtendedDatatype = Masked;
                     }
-                    field("PCH Webservice License"; "PCH Webservice License")
+                    field("PCH Webservice License"; Rec."PCH Webservice License")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Webservice License.';
                     }
-                    field("PCH Url"; "PCH Url")
+                    field("PCH Url"; Rec."PCH Url")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Url.';
                     }
-                    field("PCH Archive Request"; "PCH Archive Request")
+                    field("PCH Archive Request"; Rec."PCH Archive Request")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Archive Request.';
                         Caption = 'PCH Archive Request';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("DHL Archive Request Vers.", 'DHLV_ARCH_REQ');
-                        end;
                     }
-                    field("PCH Archive Response"; "PCH Archive Response")
+                    field("PCH Archive Response"; Rec."PCH Archive Response")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Archive Response.';
                         Caption = 'PCH Archive Response';
-
-                        trigger OnAssistEdit()
-                        begin
-                            SalMgt_GC.UrlDirectFolderSelection("DHL Archive Response Vers.", 'DHLV_ARCH_RSP');
-                        end;
                     }
-                    field("PCH Label File Type"; "PCH Label File Type")
+                    field("PCH Label File Type"; Rec."PCH Label File Type")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Label File Type.';
                     }
-                    field("PCH Label Size"; "PCH Label Size")
+                    field("PCH Label Size"; Rec."PCH Label Size")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Label Size.';
                         ExtendedDatatype = Masked;
                     }
-                    field("PCH Label Layout"; "PCH Label Layout")
+                    field("PCH Label Layout"; Rec."PCH Label Layout")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Label Layout.';
                         ExtendedDatatype = Masked;
                     }
-                    field("PCH Label Report No."; "PCH Label Report No.")
+                    field("PCH Label Report No."; Rec."PCH Label Report No.")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Label Report No.';
                     }
-                    field("PCH def. Pack. Weight"; "PCH def. Pack. Weight")
+                    field("PCH Def. Pack. Weight"; Rec."PCH Def. Pack. Weight")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the PCH def. Pack. Weight.';
+                        Tooltip = 'Specifies the PCH Def. Pack. Weight.';
                     }
                 }
                 group(Control5079276)
                 {
                     Caption = 'Test';
-                    field("PCH Test Mode"; "PCH Test Mode")
+                    field("PCH Test Mode"; Rec."PCH Test Mode")
                     {
                         ApplicationArea = All;
                         Tooltip = 'Specifies the PCH Test Mode.';
@@ -1019,11 +960,11 @@ page 5232727 "BET FN Shpg Agt Lbl Setup"
     var
         SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
     begin
-        Reset();
-        if not Get() then begin
-            Init();
+        Rec.Reset();
+        if not Rec.Get() then begin
+            Rec.Init();
             SalMgt_LC.InitSetup(Rec);
-            Insert();
+            Rec.Insert();
         end;
     end;
 

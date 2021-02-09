@@ -233,8 +233,8 @@ page 5232605 "BET FN Controlling Role Center"
                 action("User Personalization")
                 {
                     ApplicationArea = All;
-                    Caption = 'User Personalization';
-                    Tooltip = 'User Personalization';
+                    Caption = 'User Personalizations';
+                    Tooltip = 'User Personalizations';
                     RunObject = Page "User Personalization List";
                 }
             }

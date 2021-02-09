@@ -5,7 +5,7 @@
 page 5138662 "BET FN Dependency Mtx Tmplts"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Dependency Matrix Templates';
     CardPageID = "BET FN Dependency Matrix Tmplt";
     DeleteAllowed = false;

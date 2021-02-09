@@ -100,28 +100,27 @@ codeunit 5407609 "BET FN OLAP Mgt"
     procedure GetDatabaseServerName() DatabaseServerName: Text[1024]
     var
         ActiveSession: Record "Active Session";
-        ServerFile: DotNet File;
-        XMLDoc: DotNet XmlDocument;
-        XMLNode: DotNet XmlNode;
+        XmlDocument_L: XmlDocument;
+        XmlNode_L: XmlNode;
         DatabaseServer: Text[1024];
         DatabaseInstance: Text[1023];
     begin
         ActiveSession.SetRange("Session ID", SessionId());
         ActiveSession.FindFirst();
 
-        XMLDoc := XMLDoc.XmlDocument();
-        if ServerFile.Exists(ApplicationPath() + 'Instances\' + ActiveSession."Server Instance Name" + '\CustomSettings.config') then
-            XMLDoc.Load(ApplicationPath() + 'Instances\' + ActiveSession."Server Instance Name" + '\CustomSettings.config')
+        XmlDocument_L := XmlDocument.Create();
+        if Exists(ApplicationPath() + 'Instances\' + ActiveSession."Server Instance Name" + '\CustomSettings.config') then
+            XmlDocument.ReadFrom(ApplicationPath() + 'Instances\' + ActiveSession."Server Instance Name" + '\CustomSettings.config', XmlDocument_L)
         else
-            XMLDoc.Load(ApplicationPath() + 'CustomSettings.config');
+            XmlDocument.ReadFrom(ApplicationPath() + 'CustomSettings.config', XmlDocument_L);
 
-        XMLNode := XMLDoc.SelectSingleNode('//appSettings/add[@key=''DatabaseServer'']');
-        DatabaseServer := XMLNode.Attributes().Item(1).InnerText();
+        XmlDocument_L.SelectSingleNode('//appSettings/add[@key=''DatabaseServer'']', XmlNode_L);
+        DatabaseServer := XmlNode_L.AsXmlAttribute().Value();
 
-        XMLNode := XMLDoc.SelectSingleNode('//appSettings/add[@key=''DatabaseInstance'']');
-        DatabaseInstance := XMLNode.Attributes().Item(1).InnerText();
+        XmlDocument_L.SelectSingleNode('//appSettings/add[@key=''DatabaseInstance'']', XmlNode_L);
+        DatabaseInstance := XmlNode_L.AsXmlAttribute().Value();
 
-        Clear(XMLDoc);
+        Clear(XmlDocument_L);
 
         if DatabaseInstance = '' then
             DatabaseServerName := DatabaseServer
@@ -141,7 +140,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
             RecID_R := OLAPResultsAnalysisMonth_LT."Rec ID" + 1;
     end;
 
-    [Scope('OnPrem')]
     procedure GetNextRequestID() RequestID_R: Integer
     var
         OLAPParameterAnalysisMonth_LT: Record "BET FN Param Brf Info By Mth";
@@ -153,7 +151,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
             RequestID_R := OLAPParameterAnalysisMonth_LT."Request ID" + 1;
     end;
 
-    [Scope('OnPrem')]
     procedure SetInitDate(var StartDate_P: Date; var EndDate_P: Date)
     begin
         Clear(StartDate_P);
@@ -162,7 +159,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         EndDate_P := CalcDate('<-1D>', WorkDate());
     end;
 
-    [Scope('OnPrem')]
     procedure CheckEndDate(StartDate_P: Date; EndDate_P: Date)
     var
         StartDateMustBeBeforeEndDateErr: Label 'The start date has to be before the end date';
@@ -171,7 +167,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
             Error(StartDateMustBeBeforeEndDateErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckStartDate(StartDate_P: Date)
     var
         StartDateMustNotBeEmptyErr: Label 'Das Startdatum darf nicht leer sein';
@@ -180,7 +175,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
             Error(StartDateMustNotBeEmptyErr);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckAgentFilter(AgentFilterText_P: Text)
     var
         Agent_LT: Record "BET FN Agent";
@@ -193,7 +187,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBrandFilter(BrandFilterText_P: Text)
     var
         Brand_LT: Record "BET FN Brand";
@@ -206,7 +199,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckCustomerFilter(CustomerFilterText_P: Text)
     var
         Customer_LT: Record Customer;
@@ -219,7 +211,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckDivisionFilter(DivisionFilterText_P: Text)
     var
         Division_LT: Record "BET FN Division";
@@ -232,7 +223,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckItemFilter(ItemFilterText_P: Text)
     var
         Item_LT: Record Item;
@@ -245,7 +235,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckItemCategoryFilter(ItemCategoryFilterText_P: Text)
     var
         ItemCategory_LT: Record "Item Category";
@@ -258,7 +247,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckLocationFilter(LocationFilterText_P: Text)
     var
         Location_LT: Record Location;
@@ -271,7 +259,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckMainWaregroupFilter(MainwaregroupFilterText_P: Text)
     var
         MainWaregroup_LT: Record "BET FN Main Waregroup";
@@ -284,7 +271,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckOrderTypeFilter(OrderTypeFilterText_P: Text)
     var
         OrderType_LT: Record "BET FN Order Type";
@@ -297,7 +283,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckSeasonFilter(SeasonFilterText_P: Text)
     var
         Season_LT: Record "BET FN Season";
@@ -310,7 +295,6 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckVendorFilter(VendorFilterText_P: Text)
     var
         Vendor_LT: Record Vendor;

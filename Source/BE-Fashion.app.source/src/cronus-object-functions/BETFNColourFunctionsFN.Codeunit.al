@@ -12,7 +12,6 @@ codeunit 5407590 "BET FN Colour Functions FN"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure RgbFromNavColorValue(NavColor_P: Integer; var Red_P: Integer; var Green_P: Integer; var Blue_P: Integer)
     begin
         Red_P := 0;
@@ -30,7 +29,6 @@ codeunit 5407590 "BET FN Colour Functions FN"
             Red_P := NavColor_P;
     end;
 
-    [Scope('OnPrem')]
     procedure RgbToNavColorValue(Red_P: Integer; Green_P: Integer; Blue_P: Integer): Integer
     begin
         exit(Red_P + Green_P * 256 + Blue_P * 256 * 256);

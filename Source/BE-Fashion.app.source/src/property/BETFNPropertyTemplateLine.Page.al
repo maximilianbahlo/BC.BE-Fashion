@@ -5,7 +5,7 @@
 page 5138715 "BET FN Property Template Line"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Property Template Line';
     PageType = List;

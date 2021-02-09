@@ -5,12 +5,12 @@
 page 5138712 "BET FN Material List"
 {
     ApplicationArea = All;
-    Caption = 'Material List';
+    Caption = 'Materials';
     CardPageID = "BET FN Material Card";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Material";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

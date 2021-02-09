@@ -5,7 +5,7 @@
 page 5138686 "BET FN Model Procedure Line"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Model Procedure Line';
     DataCaptionFields = "Item No.";

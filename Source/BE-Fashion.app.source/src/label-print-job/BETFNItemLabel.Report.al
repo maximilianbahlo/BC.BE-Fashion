@@ -5,7 +5,7 @@
 report 5079340 "BET FN Item Label"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ItemLabel.rdlc';
     Caption = 'Item Label';
@@ -50,7 +50,7 @@ report 5079340 "BET FN Item Label"
                 column(CompanyPicture_; CompanyInformation_GT.Picture)
                 {
                 }
-                column(BrandPicture_; Brand_GT.Picture)
+                column(BrandPicture_; Brand_GT.Picture2)
                 {
                 }
 
@@ -94,8 +94,6 @@ report 5079340 "BET FN Item Label"
             begin
                 Item_LT.Get("Label Print Job Line"."Item No.");
                 Clear(Brand_GT);
-                if Brand_GT.Get(Item_LT."BET FN Brand") then
-                    Brand_GT.CalcFields(Picture);
 
                 Clear(UnitPrice_G);
                 Clear(LabelPriceLCY_G);

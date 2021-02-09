@@ -7,7 +7,7 @@ page 5407860 "BET FN Branch Retail Actions"
     // beterna FD 05.09.2018 Objekt angelegt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Branch Retail Actions';
     Editable = false;
     PageType = List;

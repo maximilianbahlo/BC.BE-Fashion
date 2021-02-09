@@ -4,10 +4,9 @@
 /// </summary>
 page 5079337 "BET FN Purchase Photo"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Purchase Photo';
     PageType = Card;
+    UsageCategory = None;
 
     layout
     {

@@ -8,7 +8,7 @@ page 5079206 "BET FN Assigned Size Runs"
     // beterna ROP 11.06.18 #1141, Anp.OnAfterGetRecord
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Assigned Size Runs';
     DataCaptionFields = "Item No.", "Size Run";
     PageType = List;

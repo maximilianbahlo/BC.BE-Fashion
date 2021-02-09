@@ -5,7 +5,7 @@
 page 5407524 "BET FN Related Customers"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Related Customers';
     DeleteAllowed = false;
     Editable = false;

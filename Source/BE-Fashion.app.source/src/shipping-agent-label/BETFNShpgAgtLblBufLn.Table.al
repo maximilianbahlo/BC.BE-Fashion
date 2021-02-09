@@ -1,10 +1,11 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 table 5232729 "BET FN Shpg Agt Lbl Buf Ln"
 {
-    Caption = 'Ship. Ag. Label Buffer Line';
+    Caption = 'Shipping Agent Label Buffer Line';
+    TableType = Temporary;
 
     fields
     {
@@ -25,7 +26,6 @@ table 5232729 "BET FN Shpg Agt Lbl Buf Ln"
         }
         field(500; "Source Document"; Option)
         {
-
             Caption = 'Source Document';
             DataClassification = CustomerContent;
             OptionCaption = ' ,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order,,,,,Advice,Package,Pack. Archive,Whse. Shipment,Whse. Receipt,Pst. Whse. Shipment,Pst. Whse. Receipt';
@@ -33,7 +33,6 @@ table 5232729 "BET FN Shpg Agt Lbl Buf Ln"
         }
         field(510; "Source No."; Code[20])
         {
-
             Caption = 'Source No.';
             DataClassification = CustomerContent;
             TableRelation = IF ("Source Document" = CONST("Sales Order")) "Sales Header"."No." WHERE("Document Type" = CONST(Order),
@@ -107,14 +106,12 @@ table 5232729 "BET FN Shpg Agt Lbl Buf Ln"
         }
         field(2020; "Request - Shipment Number"; Text[30])
         {
-
             Caption = 'Request - Shipment Number';
             DataClassification = CustomerContent;
             Description = 'Rückgabe';
         }
         field(2021; "Request - Tracking-ID"; Text[30])
         {
-
             Caption = 'Request - Tracking-ID';
             DataClassification = CustomerContent;
             Description = 'Rückgabe';

@@ -5,7 +5,7 @@
 page 5232657 "BET FN Zone Assigned"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Zone Assigned';
     PageType = List;
     PopulateAllFields = true;

@@ -11,7 +11,7 @@ page 5407569 "BET FN Free Text Attributes"
     Caption = 'Free Text Attributes';
     PageType = List;
     SourceTable = "BET FN Free Text Attribute";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

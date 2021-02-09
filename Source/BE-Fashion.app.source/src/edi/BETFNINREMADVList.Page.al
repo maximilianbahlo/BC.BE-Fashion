@@ -8,7 +8,7 @@ page 5232594 "BET FN IN REMADV List"
     // BEDAV USC 27.05.13 in NAV 2013 eingebaut und im Nummernereich verschoben
 
     ApplicationArea = All;
-    Caption = 'IN REMADV List';
+    Caption = 'IN REMADVs';
     CardPageID = "BET FN IN REMADV";
     DeleteAllowed = false;
     Editable = false;

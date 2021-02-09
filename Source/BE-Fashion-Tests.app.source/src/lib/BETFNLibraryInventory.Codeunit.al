@@ -754,5 +754,46 @@ codeunit 92001 "BET FN Library - Inventory"
             GeneralPostingSetup.Insert(true);
         end;
     end;
+
+    /// <summary>
+    /// Create zone group.
+    /// </summary>
+    procedure CreateZoneGroup(var BETFNZoneGroup: Record "BET FN Zone Group")
+    begin
+        BETFNZoneGroup.Init();
+        BETFNZoneGroup.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNZoneGroup.FIELDNO(Code), DATABASE::"BET FN Zone Group"));
+        BETFNZoneGroup.Description := CopyStr(LibraryRandom.RandText(MAXSTRLEN(BETFNZoneGroup.Description)), 1, MaxStrLen(BETFNZoneGroup.Description));
+        BETFNZoneGroup.Insert();
+    end;
+
+    /// <summary>
+    /// Create a assigned zone to a zone group.
+    /// </summary>
+    /// <param name="BETFNZoneAssigned"></param>
+    /// <param name="ZoneGroup"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="ZoneCode"></param>
+    procedure CreateAssignedZone(var BETFNZoneAssigned: Record "BET FN Zone Assigned"; ZoneGroup: Code[10]; LocationCode: Code[10]; ZoneCode: Code[10])
+    begin
+        BETFNZoneAssigned.Init();
+        BETFNZoneAssigned."Zone Group" := ZoneGroup;
+        BETFNZoneAssigned."Location Code" := LocationCode;
+        BETFNZoneAssigned."Zone Code" := ZoneCode;
+        BETFNZoneAssigned.Insert();
+    end;
+
+    /// <summary>
+    /// Find a bin content for bin and item
+    /// </summary>
+    /// <param name="BinContent"></param>
+    /// <param name="Bin"></param>
+    /// <param name="ItemNo"></param>
+    procedure FindBinContent(var BinContent: Record "Bin Content"; Bin: Record Bin; ItemNo: Code[20])
+    begin
+        BinContent.SetRange("Location Code", Bin."Location Code");
+        BinContent.SetRange("Zone Code", Bin."Zone Code");
+        BinContent.SetRange("Bin Code", Bin.Code);
+        BinContent.SetRange("Item No.", ItemNo);
+    end;
 }
 

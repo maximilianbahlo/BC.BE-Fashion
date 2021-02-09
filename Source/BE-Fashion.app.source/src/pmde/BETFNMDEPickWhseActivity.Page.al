@@ -15,6 +15,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     ModifyAllowed = false;
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Information';
+    UsageCategory = None;
 
     layout
     {

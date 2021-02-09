@@ -7,7 +7,7 @@ page 5407793 "BET FN Factories Assigned"
     // beterna FD 09.03.17  - #867 New object
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Factories Assigned';
     PageType = List;
     SourceTable = "BET FN Factories Assigned";

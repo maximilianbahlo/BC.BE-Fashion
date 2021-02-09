@@ -5,7 +5,7 @@
 report 5079352 "BET FN Stocktaking By Valn"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/StocktakingbyValuation.rdlc';
     Caption = 'Stocktaking by Valuation';

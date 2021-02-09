@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for codeunit 7301 "Whse. Jnl.-Register Line".
-/// Modules: [cronus-object-functions]
+/// Modules: [cronus-object-functions] [be-commerce]
 /// </summary>
 codeunit 5407752 "BET FN C7301WhseJnlRegLnEH"
 {
@@ -32,6 +32,15 @@ codeunit 5407752 "BET FN C7301WhseJnlRegLnEH"
     begin
         // [cronus-object-functions] FN Bin Update per FN Postenausgleich.
         WarehouseEntryFunctions_LC.UpdateBinIsEmpty(WarehouseEntry, Bin, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", 'OnAfterCode', '', false, false)]
+    local procedure OnAfterCode(var WarehouseJournalLine: Record "Warehouse Journal Line"; var WhseEntryNo: Integer)
+    var
+        BETFNWSMgt: Codeunit "BET FN WS Mgt";
+    begin
+        // [be-commerce] ping availability changes to webshop
+        BETFNWSMgt.SetUpdateStockFromInternalWhseMovement(WarehouseJournalLine);
     end;
 }
 

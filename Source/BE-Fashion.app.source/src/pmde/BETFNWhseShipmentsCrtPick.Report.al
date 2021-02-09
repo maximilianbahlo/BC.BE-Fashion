@@ -8,6 +8,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
 
     Caption = 'Whse.-Shipment - Create Pick';
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset
     {
@@ -51,7 +52,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                               "Warehouse Shipment Header"."Shipping Agent Service Code", "Warehouse Shipment Header"."Shipment Method Code");
                             if not "Assemble to Order" then begin
                                 CreatePick.SetTempWhseItemTrkgLine(
-                                  "No.", DATABASE::"Warehouse Shipment Line",
+                                  "No.", Database::"Warehouse Shipment Line",
                                   '', 0, "Line No.", "Location Code");
                                 CreatePick.CreateTempLine(
                                   "Location Code", "Item No.", "Variant Code", "Unit of Measure Code",
@@ -112,7 +113,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                             WhseEmployee.SetRange("Location Code", Location.Code);
                             LookupWhseEmployee.LookupMode(true);
                             LookupWhseEmployee.SetTableView(WhseEmployee);
-                            if LookupWhseEmployee.RunModal = ACTION::LookupOK then begin
+                            if LookupWhseEmployee.RunModal = Action::LookupOK then begin
                                 LookupWhseEmployee.GetRecord(WhseEmployee);
                                 AssignedID := WhseEmployee."User ID";
                             end;

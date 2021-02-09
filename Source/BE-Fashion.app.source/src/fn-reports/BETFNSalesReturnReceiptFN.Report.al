@@ -10,7 +10,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
     // beterna ROP 14.06.18 #1141, Anp. Return Receipt Header - OnAfterGetRecord()
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesReturnReceiptFN.rdlc';
 

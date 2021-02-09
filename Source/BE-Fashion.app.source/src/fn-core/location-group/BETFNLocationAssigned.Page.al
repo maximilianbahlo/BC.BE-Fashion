@@ -5,7 +5,7 @@
 page 5232554 "BET FN Location Assigned"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Location Assigned';
     PageType = List;
     SourceTable = "BET FN Location Assigned";

@@ -6,13 +6,12 @@ page 5232570 "BET FN Posted Order Correction"
 {
     // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Posted Order Correction';
     DeleteAllowed = true;
     Editable = false;
     PageType = Document;
     SourceTable = "BET FN Posting Order Cor Hdr";
+    UsageCategory = None;
 
     layout
     {

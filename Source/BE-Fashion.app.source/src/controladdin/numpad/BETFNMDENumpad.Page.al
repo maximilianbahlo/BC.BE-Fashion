@@ -1,13 +1,15 @@
 /// <summary>
-/// [pmde]
-/// Modules:
+/// Example page how to use the Numpad controladdin.
+/// Modules: [pmde] [controladdin]
 /// </summary>
 page 5407675 "BET FN MDE Numpad"
 {
+
     Caption = 'MDE Numpad';
     PageType = Document;
     SourceTable = "Integer";
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {
@@ -15,6 +17,7 @@ page 5407675 "BET FN MDE Numpad"
         {
             usercontrol(Numpad; "BET FN Numpad")
             {
+                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -30,34 +33,33 @@ page 5407675 "BET FN MDE Numpad"
     }
 
     actions
-    {
-    }
+    { }
 
     var
-        InitValue_G: Text;
-        Value_G: Text;
-        RecordQtyLbl: Label 'Input quantity';
+        Value: Decimal;
 
     local procedure InitializeNumpad()
     begin
         CurrPage.Numpad.Create();
         CurrPage.Numpad.Value(0);
-        // CurrPage.Numpad.Initialize('value:' + InitValue_G + ',' + 'keypress:true');
     end;
 
-    local procedure ValidateNumpad(Value: Decimal)
+    local procedure ValidateNumpad(NewValue: Decimal)
     begin
-        // if (Value_P <> '') then begin
-        //     Value_G := Value_P;
-        // end;
+        Value := NewValue;
     end;
 
-
-    procedure SetInitValue(InitValue_P: Decimal)
+    /// <summary>
+    /// Sets the initial value of the numpad.
+    /// </summary>
+    /// <param name="InitValue">The initial value of the numpad.</param>
+    procedure SetInitValue(InitValue: Decimal)
+    var
+        RecordQtyLbl: Label 'Input quantity';
     begin
-        InitValue_G := Format(InitValue_P);
-        Value_G := InitValue_G;
-        CurrPage.Caption := RecordQtyLbl;
+        CurrPage.Caption(RecordQtyLbl);
+        Value := InitValue;
+        CurrPage.Numpad.Value(InitValue);
 
         //Ein Datensatz wg. Lookup
         Rec.Init();
@@ -65,15 +67,13 @@ page 5407675 "BET FN MDE Numpad"
         Rec.Insert();
     end;
 
-
+    /// <summary>
+    /// Gets the current value of the numpad.
+    /// </summary>
+    /// <returns>The current value of the numpad.</returns>
     procedure GetValue(): Decimal
-    var
-        ValueDec_L: Decimal;
     begin
-        if Evaluate(ValueDec_L, Value_G) then
-            exit(ValueDec_L)
-        else
-            exit(0);
+        exit(Value);
     end;
 }
 

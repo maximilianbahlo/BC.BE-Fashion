@@ -9,7 +9,7 @@ page 5407786 "BET FN IN ORDERS Archive List"
     // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
-    Caption = 'IN ORDERS List';
+    Caption = 'IN ORDERs';
     CardPageID = "BET FN IN ORDERS Archive";
     DeleteAllowed = false;
     Editable = false;

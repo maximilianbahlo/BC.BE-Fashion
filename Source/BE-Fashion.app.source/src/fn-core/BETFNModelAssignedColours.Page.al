@@ -8,7 +8,7 @@ page 5232578 "BET FN Model Assigned Colours"
     // beterna KWE 26.04.19 - Code-Isolierung: RGB Value OnAssistEdit() entfernt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Assigned Colours';
     CardPageID = "BET FN Model Assigned Colours";
     DataCaptionFields = "Item No.", "Colour Code";

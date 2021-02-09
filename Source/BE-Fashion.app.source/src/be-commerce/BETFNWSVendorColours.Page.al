@@ -8,7 +8,7 @@ page 5407576 "BET FN WS Vendor Colours"
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Webshop Vendor Colours';
     PageType = List;
     SourceTable = "BET FN Vendor Colour";

@@ -4,551 +4,521 @@
 /// </summary>
 page 5407600 "BET FN Http Setup"
 {
-    // [be-commerce]
-    // 
     // beterna USC 03.07.17 Paswort-Eingabefeld auf ExtendedDatatype = Masked gestellt (#948)
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     Caption = 'HTTP Setup';
     DeleteAllowed = true;
     InsertAllowed = true;
     PageType = Card;
-    SourceTable = "BET FN Http Setup";
+    SourceTable = "BET FN HTTP Setup";
 
     layout
     {
         area(content)
         {
-            group(Allgemein)
+            group(General)
             {
-                field("Code"; Code)
+                field("Webshop Channel Code"; "Webshop Channel Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    Tooltip = 'Specifies the webshop channel code.';
                 }
-                field("Webchannel Description"; "Webchannel Description")
+                field("Webshop Channel Description"; "Webshop Channel Description")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Webchannel Description.';
+                    Tooltip = 'Specifies the description of the webshop channel.';
                 }
-                field("Max No.of http request channel"; "Max No.of http request channel")
+                group("Endpoint")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Max No.of http request channel.';
+                    Caption = 'Endpoint';
+                    field("HTTP Request Url"; "HTTP Request URL")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the URL that is called via http request.';
+                    }
+                    field("Successful Endpoint Response"; "Successful Endpoint Response")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the response of the endpoint that identifies a successful http request.';
+                    }
+                    field("Timeout"; "Timeout")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Sets the duration in milliseconds to wait before the request times out.';
+                    }
                 }
-                field("HTTP-Request Url"; "HTTP-Request Url")
+                group("Change Queue Processing")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the HTTP-Request Url.';
+                    Caption = 'Change Queue Processing';
+                    field("Send HTTP Requests"; "Send HTTP Requests")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if http requests are active.';
+                    }
+                    field("COMMIT Before Sending"; "COMMIT Before Sending")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if a commit will be executed before and after each http request.';
+                    }
+                    field("Max No. of HTTP Requests"; "Max No. of HTTP Requests")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the maximum number of changes that will be processed. Changes for another channel are then processed preferentially.';
+                    }
+                    field("Sleep Time between requests"; "Sleep Time between Requests")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the sleep time in milliseconds between requests.';
+                    }
                 }
-                field("HTTP-Request User"; "HTTP-Request User")
+                group("Authorization")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the HTTP-Request User.';
-                }
-                field("HTTP-Request Password"; "HTTP-Request Password")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the HTTP-Request Password.';
-                    ExtendedDatatype = Masked;
-                }
-                field("HTTP-Request BasicAuth"; "HTTP-Request BasicAuth")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the HTTP-Request BasicAuth.';
-                }
-                field("Send HTTP-Requests"; "Send HTTP-Requests")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Send HTTP-Requests.';
-                }
-                field("COMMIT Befor Send"; "COMMIT Befor Send")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the COMMIT Befor Send.';
-                }
-                field("Sleep Time between requests"; "Sleep Time between requests")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sleep Time between requests.';
-                }
-                field("Send Request by EasyLog Import"; "Send Request by EasyLog Import")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Send Request by EasyLog Import.';
+                    Caption = 'Authorization';
+                    field("HTTP Request BasicAuth"; "Basic Auth")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies if basic authorization is used for the http request.';
+                    }
+                    field("HTTP Request User"; "HTTP Request User")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the user that is used for the http request (BasicAuth).';
+                    }
+                    field("HTTP Request Password"; "HTTP Request Password")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Specifies the password that is used for the http request (BasicAuth).';
+                        ExtendedDatatype = Masked;
+                    }
+                    field("Default Windows Auth"; "Default Windows Auth")
+                    {
+                        ApplicationArea = All;
+                        Tooltip = 'Sets the HttpClient credentials to use the default network credentials for Windows authentication.';
+                    }
                 }
             }
-            group(Request)
+            group(Item)
             {
-                Caption = 'Request';
-                //The GridLayout property is only supported on controls of type Grid
-                //GridLayout = Columns;
-                grid(Control5079275)
+                Caption = 'Item';
+                field("Activate Item Request"; "Activate Item Request")
                 {
-                    GridLayout = Rows;
-                    ShowCaption = false;
-                    group(Artikel)
-                    {
-                        Caption = 'Artikel';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Item Request"; "Activate Item Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Item Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Item Command"; "Update Item Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Item Command.';
-                            ShowCaption = false;
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
 
-                            trigger OnValidate()
-                            begin
-                                CurrPage.Update();
-                            end;
-                        }
-                        field("Update Item Command LU"; "Update Item Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Item Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group(Bestand)
-                    {
-                        Caption = 'Bestand';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Stock Request"; "Activate Stock Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Stock Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Stock Command"; "Update Stock Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Stock Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Stock Command LU"; "Update Stock Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Stock Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group("Bestand Dokumente")
-                    {
-                        Caption = 'Bestand Dokumente';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Stock Doc. Request"; "Activate Stock Doc. Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Stock Doc. Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Stock Doc. Command"; "Update Stock Doc. Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Stock Doc. Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Stock Doc. Command LU"; "Update Stock Doc. Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Stock Doc. Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group(Preise)
-                    {
-                        Caption = 'Preise';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Price Request"; "Activate Price Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Price Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Price Command"; "Update Price Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Price Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Price Command LU"; "Update Price Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Price Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group(Attribute)
-                    {
-                        Caption = 'Attribute';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Dyn.Attribute Request"; "Activate Dyn.Attribute Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Dyn.Attribute Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Dyn.Attribute Command"; "Update Dyn.Attribute Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Dyn.Attribute Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update DynAttribute Command LU"; "Update DynAttribute Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update DynAttribute Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group(Freitext)
-                    {
-                        Caption = 'Freitext';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Freetext Attr.Request"; "Activate Freetext Attr.Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Freetext Attr.Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Freetext Attr. Command"; "Update Freetext Attr. Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Freetext Attr. Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update FreetextAttr.Command LU"; "Update FreetextAttr.Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update FreetextAttr.Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group(Marken)
-                    {
-                        Caption = 'Marken';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Brand Request"; "Activate Brand Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Brand Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Brand Command"; "Update Brand Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Brand Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Brand Command LU"; "Update Brand Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Brand Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group(Storekategorie)
-                    {
-                        Caption = 'Storekategorie';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate StoreCategory Request"; "Activate StoreCategory Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate StoreCategory Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Store Category Command"; "Update Store Category Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Store Category Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Store Cat. Command LU"; "Update Store Cat. Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Store Cat. Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group(Kontakt)
-                    {
-                        Caption = 'Kontakt';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Contact Request"; "Activate Contact Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Contact Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Contact Command"; "Update Contact Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Contact Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Contact Command LU"; "Update Contact Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Contact Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group(Location)
-                    {
-                        Caption = 'Location';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Location Request"; "Activate Location Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Location Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Location Command"; "Update Location Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Location Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Location Command LU"; "Update Location Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Location Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group("Webshop Doc. Processed")
-                    {
-                        Caption = 'Webshop Doc. Processed';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Web Doc Process Req."; "Activate Web Doc Process Req.")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Web Doc Process Req.';
-                            ShowCaption = false;
-                        }
-                        field("Update Web Doc Process Command"; "Update Web Doc Process Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Web Doc Process Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Web Doc Process Com. LU"; "Update Web Doc Process Com. LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Web Doc Process Com. LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group("Auftrag Storno")
-                    {
-                        Caption = 'Auftrag Storno';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Sales Cancel Request"; "Activate Sales Cancel Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Sales Cancel Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Sale Cancel Command"; "Update Sale Cancel Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Sale Cancel Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Sale Cancel Command LU"; "Update Sale Cancel Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Sale Cancel Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group("Auftrag Storno Reset")
-                    {
-                        Caption = 'Auftrag Storno Reset';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate SaleCancReset Request"; "Activate SaleCancReset Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate SaleCancReset Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Sale Cancel Res.Command"; "Update Sale Cancel Res.Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Sale Cancel Res.Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Sale Canc.ResCommand LU"; "Update Sale Canc.ResCommand LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Sale Canc.ResCommand LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group("Auftrag Lieferung")
-                    {
-                        Caption = 'Auftrag Lieferung';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Sale Shipped Request"; "Activate Sale Shipped Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Sale Shipped Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Sale Shipped Command"; "Update Sale Shipped Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Sale Shipped Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Sale Shipped Command LU"; "Update Sale Shipped Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Sale Shipped Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group("Auftrag Rechnung")
-                    {
-                        Caption = 'Auftrag Rechnung';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Sale Invoiced Request"; "Activate Sale Invoiced Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Sale Invoiced Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Sale Invoiced Command"; "Update Sale Invoiced Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Sale Invoiced Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update SaleInvoiced Command LU"; "Update SaleInvoiced Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update SaleInvoiced Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group("Auftrag Retoure")
-                    {
-                        Caption = 'Auftrag Retoure';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Sale Return Request"; "Activate Sale Return Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Sale Return Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Sale Return Command"; "Update Sale Return Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Sale Return Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Sale Return Command LU"; "Update Sale Return Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Sale Return Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group("Auftrag Gutschrift")
-                    {
-                        Caption = 'Auftrag Gutschrift';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Credit Memo Request"; "Activate Credit Memo Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Credit Memo Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update CreditMemo Post Command"; "Update CreditMemo Post Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update CreditMemo Post Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Cred.MemoPostCommand LU"; "Update Cred.MemoPostCommand LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Cred.MemoPostCommand LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group(Gutscheine)
-                    {
-                        Caption = 'Gutscheine';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Voucher Request"; "Activate Voucher Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Voucher Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Voucher Command"; "Update Voucher Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Voucher Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Voucher Command LU"; "Update Voucher Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Voucher Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
-                    group(Rabatt)
-                    {
-                        Caption = 'Rabatt';
-                        //The GridLayout property is only supported on controls of type Grid
-                        //GridLayout = Columns;
-                        field("Activate Disc.Reason Request"; "Activate Disc.Reason Request")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Activate Disc.Reason Request.';
-                            ShowCaption = false;
-                        }
-                        field("Update Discount Reason Command"; "Update Discount Reason Command")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Discount Reason Command.';
-                            ShowCaption = false;
-                        }
-                        field("Update Disc. Reason Command LU"; "Update Disc. Reason Command LU")
-                        {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Update Disc. Reason Command LU.';
-                            ShowCaption = false;
-                        }
-                    }
+                }
+                field("Update Item Command"; "Update Item Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                    end;
+                }
+                field("Update Item Command LU"; "Update Item Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group(Inventory)
+            {
+                Caption = 'Inventory';
+                field("Activate Stock Request"; "Activate Stock Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Stock Command"; "Update Stock Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Stock Command LU"; "Update Stock Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Inventory Documents")
+            {
+                Caption = 'Inventory Documents';
+                field("Activate Stock Doc. Request"; "Activate Stock Doc. Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Stock Doc. Command"; "Update Stock Doc. Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Stock Doc. Command LU"; "Update Stock Doc. Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Sales Prices")
+            {
+                Caption = 'Sales Prices';
+                field("Activate Price Request"; "Activate Price Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Price Command"; "Update Price Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Price Command LU"; "Update Price Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Dynamic Attributes")
+            {
+                Caption = 'Dynamic Attributes';
+                field("Activate Dyn.Attribute Request"; "Activate Dyn.Attribute Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Dyn.Attribute Command"; "Update Dyn.Attribute Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update DynAttribute Command LU"; "Update DynAttribute Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Free Text")
+            {
+                Caption = 'Free Texts';
+                field("Activate Freetext Attr.Request"; "Activate Freetext Attr.Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Freetext Attr. Command"; "Update Freetext Attr. Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update FreetextAttr.Command LU"; "Update FreetextAttr.Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group(Brands)
+            {
+                Caption = 'Brands';
+                field("Activate Brand Request"; "Activate Brand Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Brand Command"; "Update Brand Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Brand Command LU"; "Update Brand Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Shop Categories")
+            {
+                Caption = 'Shop Categories';
+                field("Activate StoreCategory Request"; "Activate ShopCategory Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Store Category Command"; "Update Shop Category Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Store Cat. Command LU"; "Update Shop Cat. Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group(Contacts)
+            {
+                Caption = 'Contacts';
+                field("Activate Contact Request"; "Activate Contact Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Contact Command"; "Update Contact Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Contact Command LU"; "Update Contact Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group(Locations)
+            {
+                Caption = 'Locations';
+                field("Activate Location Request"; "Activate Location Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Location Command"; "Update Location Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Location Command LU"; "Update Location Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Webshop Documents")
+            {
+                Caption = 'Webshop Documents';
+                field("Activate Web Doc Process Req."; "Activate Web Doc Process Req.")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Web Doc Process Command"; "Update Web Doc Process Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Web Doc Process Com. LU"; "Update Web Doc Process Com. LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Sales Order Cancellations")
+            {
+                Caption = 'Sales Order Cancellations';
+                field("Activate Sales Cancel Request"; "Activate Sales Cancel Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Sale Cancel Command"; "Update Sale Cancel Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Sale Cancel Command LU"; "Update Sale Cancel Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Sales Order Cancellation Resets")
+            {
+                Caption = 'Sales Order Cancellation Resets';
+                field("Activate SaleCancReset Request"; "Activate SaleCancReset Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Sale Cancel Res.Command"; "Update Sale Cancel Res.Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Sale Canc.ResCommand LU"; "Update Sale Canc.ResCommand LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Sales Shipments")
+            {
+                Caption = 'Sales Shipments';
+                field("Activate Sale Shipped Request"; "Activate Sale Shipped Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Sale Shipped Command"; "Update Sale Shipped Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Sale Shipped Command LU"; "Update Sale Shipped Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Sales Invoices")
+            {
+                Caption = 'Sales Invoices';
+                field("Activate Sale Invoiced Request"; "Activate Sale Invoiced Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Sale Invoiced Command"; "Update Sale Invoiced Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update SaleInvoiced Command LU"; "Update SaleInvoiced Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Sales Return Orders")
+            {
+                Caption = 'Sales Return Orders';
+                field("Activate Sale Return Request"; "Activate Sale Return Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Sale Return Command"; "Update Sale Return Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Sale Return Command LU"; "Update Sale Return Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group("Sales Credit Memos")
+            {
+                Caption = 'Sales Credit Memos';
+                field("Activate Credit Memo Request"; "Activate Credit Memo Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update CreditMemo Post Command"; "Update CreditMemo Post Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Cred.MemoPostCommand LU"; "Update Cred.MemoPostCommand LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+            }
+            group(Vouchers)
+            {
+                Caption = 'Vouchers';
+                field("Activate Voucher Request"; "Activate Voucher Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Voucher Command"; "Update Voucher Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Voucher Command LU"; "Update Voucher Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the Update Voucher Command LU.';
+
+                }
+            }
+            group(Discounts)
+            {
+                Caption = 'Discounts';
+                field("Activate Disc.Reason Request"; "Activate Disc.Reason Request")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if http requests will be send for changes.';
+
+                }
+                field("Update Discount Reason Command"; "Update Discount Reason Command")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
+                }
+                field("Update Disc. Reason Command LU"; "Update Disc. Reason Command LU")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the http request command that will be used.';
+
                 }
             }
         }

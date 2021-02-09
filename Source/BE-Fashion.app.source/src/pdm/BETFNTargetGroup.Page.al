@@ -8,7 +8,7 @@ page 5138727 "BET FN Target Group"
     Caption = 'Target Group';
     PageType = List;
     SourceTable = "BET FN Target Group";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

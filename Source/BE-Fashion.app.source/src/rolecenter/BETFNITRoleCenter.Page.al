@@ -208,8 +208,8 @@ page 5407550 "BET FN IT Role Center"
                 action("User Personalization")
                 {
                     ApplicationArea = All;
-                    Caption = 'User Personalization';
-                    Tooltip = 'User Personalization';
+                    Caption = 'User Personalizations';
+                    Tooltip = 'User Personalizations';
                     RunObject = Page "User Personalization List";
                 }
                 action("Warehouse Employee")
@@ -324,15 +324,15 @@ page 5407550 "BET FN IT Role Center"
                 action("Purchase Invoice List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchase Invoice List';
-                    Tooltip = 'Purchase Invoice List';
+                    Caption = 'Purchase Invoices';
+                    Tooltip = 'Purchase Invoices';
                     RunObject = Page "Purchase Invoices";
                 }
                 action("Purchase Return Order List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchase Return Order List';
-                    Tooltip = 'Purchase Return Order List';
+                    Caption = 'Purchase Return Orders';
+                    Tooltip = 'Purchase Return Orders';
                     RunObject = Page "Purchase Return Orders";
                 }
                 action(Customers)
@@ -345,15 +345,15 @@ page 5407550 "BET FN IT Role Center"
                 action("Sales Invoice List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sales Invoice List';
-                    Tooltip = 'Sales Invoice List';
+                    Caption = 'Sales Invoices';
+                    Tooltip = 'Sales Invoices';
                     RunObject = Page "Sales Invoice List";
                 }
                 action("Sales Return Order List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sales Return Order List';
-                    Tooltip = 'Sales Return Order List';
+                    Caption = 'Sales Return Orders';
+                    Tooltip = 'Sales Return Orders';
                     RunObject = Page "Sales Return Orders";
                 }
                 action("Handled IC Inbox Transactions")
@@ -385,8 +385,8 @@ page 5407550 "BET FN IT Role Center"
                 action(Action5079276)
                 {
                     ApplicationArea = All;
-                    Caption = 'User Personalization';
-                    Tooltip = 'User Personalization';
+                    Caption = 'User Personalizations';
+                    Tooltip = 'User Personalizations';
                     RunObject = Page "User Personalization List";
                 }
                 action(Action5079275)

@@ -8,6 +8,7 @@ page 5407721 "BET FN MDE Bin Information"
     Editable = false;
     SourceTable = Bin;
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {

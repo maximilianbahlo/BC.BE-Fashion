@@ -10,7 +10,7 @@ page 5079205 "BET FN Size Run List"
     // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
-    Caption = 'Size Runs List';
+    Caption = 'Size Runs';
     CardPageID = "BET FN Size Run Card";
     PageType = List;
     SourceTable = "BET FN Size Runs Total";

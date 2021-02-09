@@ -7,9 +7,10 @@ page 5232665 "BET FN RECADV Diff IN Qty Typ"
     // BEDAV USC 20.03.15 aus Pohland übernommen
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     PageType = List;
     SourceTable = "BET FN RECADV Diff IN Qty Typ";
+    Caption = 'RECADV Differences in Quantites Types';
 
     layout
     {

@@ -5,7 +5,7 @@
 page 5407615 "BET FN OLAP Setup List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'OLAP Setup List';
     CardPageID = "BET FN WS Activities";
     Editable = false;

@@ -7,7 +7,7 @@ page 5407798 "BET FN File Transfers"
     // beterna StK 13.10.17 - Erstellt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'File Transfers';
     CardPageID = "BET FN File Transfer";
     PageType = List;

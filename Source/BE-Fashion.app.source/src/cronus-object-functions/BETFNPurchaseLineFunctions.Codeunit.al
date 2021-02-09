@@ -808,113 +808,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure ResetQuantityInInvoice(PurchaseLine_PT: Record "Purchase Line")
-    var
-        PurchaseReceiptLine_LT: Record "Purch. Rcpt. Line";
-    begin
-        // beterna SKe 01.10.2019
-        // Reset "Quantity in Invoice" on purchase receipt line
-        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Receipt No." <> '') and (PurchaseLine_PT."Receipt Line No." <> 0) then begin
-            PurchaseReceiptLine_LT.LockTable();
-            if PurchaseReceiptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.") then begin
-                PurchaseReceiptLine_LT.Validate("BET FN Quantity In Invoice", PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - PurchaseLine_PT.Quantity);
-                // beterna CLI 19.02.19...
-                // statt:
-                // IF PurchaseReceiptLine_LT."Quantity in Invoice" < 0 then begin
-                //   PurchaseReceiptLine_LT.Validate("Quantity in Invoice",0);
-                // end;
-                IF ((PurchaseReceiptLine_LT.Quantity > 0) AND (PurchaseReceiptLine_LT."BET FN Quantity In Invoice" < 0)) OR
-                    ((PurchaseReceiptLine_LT.Quantity < 0) AND (PurchaseReceiptLine_LT."BET FN Quantity In Invoice" > 0)) THEN
-                    PurchaseReceiptLine_LT.Validate("BET FN Quantity In Invoice", 0);
-                // ..beterna CLI 19.02.19
-                PurchaseReceiptLine_LT.Modify();
-            end;
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure UpdateQuantityInInvoice(PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
-    var
-        PurchaseReceiptLine_LT: Record "Purch. Rcpt. Line";
-        MustBePositiveErr: Label 'must be positive.';
-        MustBeNegativeErr: Label 'must be negative.';
-        CannotChargeMoreErr: Label 'You can''t charge more than %1 units.', Comment = '%1';
-        CannotChargeLessErr: Label 'You can''t charge less than %1 units.', Comment = '%1';
-    begin
-        // beterna SKe 01.10.2019
-        // Update "Quantity in Invoice" on purchase receipt line
-        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Receipt No." <> '') and (PurchaseLine_PT."Receipt Line No." <> 0) and
-             PurchaseReceiptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.")
-            then begin
-            if PurchaseReceiptLine_LT.Quantity < 0 then begin
-                if PurchaseLine_PT.Quantity > 0 then
-                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBeNegativeErr);
-                if (PurchaseReceiptLine_LT.Quantity + Abs(PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) > 0 then
-                    Error(CannotChargeLessErr,
-                      PurchaseReceiptLine_LT.Quantity + Abs(PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity));
-            end else begin
-                if PurchaseLine_PT.Quantity < 0 then
-                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBePositiveErr);
-                if (PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) < 0 then
-                    Error(CannotChargeMoreErr,
-                      PurchaseReceiptLine_LT.Quantity - (PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity));
-            end;
-            PurchaseReceiptLine_LT.Validate("BET FN Quantity In Invoice", PurchaseReceiptLine_LT."BET FN Quantity In Invoice" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity);
-            PurchaseReceiptLine_LT.Modify();
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure ResetQuantityInCrMemo(PurchaseLine_PT: Record "Purchase Line")
-    var
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
-    begin
-        // beterna SKe 01.10.2019
-        // Reset "Quantity in Cr. Memo" on return shipment line
-        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::"Credit Memo") and (PurchaseLine_PT."Return Shipment No." <> '') and (PurchaseLine_PT."Return Shipment Line No." <> 0) then begin
-            ReturnShipmentLine_LT.LockTable();
-            if ReturnShipmentLine_LT.Get(PurchaseLine_PT."Return Shipment No.", PurchaseLine_PT."Return Shipment Line No.") then begin
-                ReturnShipmentLine_LT.Validate("BET FN Quantity In Cr Memo", ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - PurchaseLine_PT.Quantity);
-                if ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" < 0 then
-                    ReturnShipmentLine_LT.Validate("BET FN Quantity In Cr Memo", 0);
-                ReturnShipmentLine_LT.Modify();
-            end;
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure UpdateQuantityInCrMemo(PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
-    var
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
-        MustBePositiveErr: Label 'must be positive.';
-        MustBeNegativeErr: Label 'must be negative.';
-        YouCannotChargeMoreThanErr: Label 'You can''t charge more than %1 units.', Comment = '%1';
-        YouCannotChargeLessThanErr: Label 'You can''t charge less than %1 units.', Comment = '%1';
-    begin
-        // beterna SKe 01.10.2019
-        // Update "Quantity in Cr. Memo" on return shipment line
-        if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::"Credit Memo") and (PurchaseLine_PT."Return Shipment No." <> '') and (PurchaseLine_PT."Return Shipment Line No." <> 0) and
-             ReturnShipmentLine_LT.Get(PurchaseLine_PT."Return Shipment No.", PurchaseLine_PT."Return Shipment Line No.")
-            then begin
-            if ReturnShipmentLine_LT.Quantity < 0 then begin
-                if PurchaseLine_PT.Quantity > 0 then
-                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBeNegativeErr);
-                if (ReturnShipmentLine_LT.Quantity + Abs(ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) > 0 then
-                    Error(YouCannotChargeLessThanErr,
-                      ReturnShipmentLine_LT.Quantity + Abs(ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity));
-            end else begin
-                if PurchaseLine_PT.Quantity < 0 then
-                    PurchaseLine_PT.FieldError(PurchaseLine_PT.Quantity, MustBePositiveErr);
-                if (ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity)) < 0 then
-                    Error(YouCannotChargeMoreThanErr,
-                      ReturnShipmentLine_LT.Quantity - (ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity));
-            end;
-            ReturnShipmentLine_LT.Validate("BET FN Quantity In Cr Memo", ReturnShipmentLine_LT."BET FN Quantity In Cr Memo" - xPurchaseLine_PT.Quantity + PurchaseLine_PT.Quantity);
-            ReturnShipmentLine_LT.Modify();
-        end;
-    end;
-
-    [Scope('OnPrem')]
     procedure SetQtyToOneForGLAccAndRessource(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     begin
         // beterna SKe 01.10.2019
@@ -1190,7 +1083,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                         if Variant_LT.FindFirst() then
                             OrderLine_PT."Variant Code" := Variant_LT.Code
                         else begin
-                            Vendor_LT.GET(OrderLine_PT."Buy-from Vendor No.");
+                            Vendor_LT.Get(OrderLine_PT."Buy-from Vendor No.");
                             if not Vendor_LT."BET FN Purch Only Allowd Vrnts" then
                                 OrderLine_PT."Variant Code" := FashionCreateNewVariants_LC.CreateNewVariant(OrderLine_PT."No.", OrderLine_PT."BET FN Colour", OrderLine_PT."BET FN Size Run", OrderLine_PT."BET FN Size");
                         end;

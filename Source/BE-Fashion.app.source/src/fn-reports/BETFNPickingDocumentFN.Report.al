@@ -16,7 +16,7 @@ report 5079409 "BET FN Picking Document FN"
     // beterna CLI 05.03.19 Code-Isolierung: Variable FormatAddress_LC in Trigger "Warehouse Shipment Header - OnAfterGetRecord" angepasst (COD365 -> COD5079419)
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PickingDocumentFN.rdlc';
 

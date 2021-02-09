@@ -737,11 +737,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     Error('Noch nicht umgesetzt!');
                     //      Location_LT.TESTFIELD("Removal Bin Code");
                     //      IF MDEProcess_PTT."Is Cancel" THEN BEGIN
-                    //        FromBin_LT.GET(Location_LT.Code,Location_LT."Removal Bin Code");
-                    //        ToBin_LT.GET(Location_LT.Code,MDEProcess_PTT."Bin Code");
+                    //        FromBin_LT.Get(Location_LT.Code,Location_LT."Removal Bin Code");
+                    //        ToBin_LT.Get(Location_LT.Code,MDEProcess_PTT."Bin Code");
                     //      END ELSE BEGIN
-                    //        FromBin_LT.GET(Location_LT.Code,MDEProcess_PTT."Bin Code");
-                    //        ToBin_LT.GET(Location_LT.Code,Location_LT."Removal Bin Code");
+                    //        FromBin_LT.Get(Location_LT.Code,MDEProcess_PTT."Bin Code");
+                    //        ToBin_LT.Get(Location_LT.Code,Location_LT."Removal Bin Code");
                     //      END;
                 end;
             else
@@ -819,7 +819,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         // Paketzeile erstellen
         //Wird in FillQuantityToHandle gemacht, da dort genau klar ist, für welchen WA gepackt wird (Bei Ein Artikel Aufträgen mit einer Wanne Wichtig!!!)
-        // PackageHeader_LT.GET(MDEProcess_PTT."Curr. Package to Pick in");
+        // PackageHeader_LT.Get(MDEProcess_PTT."Curr. Package to Pick in");
         // GeneralScanMgt_LC.ScannEANToPackage(PackageHeader_LT,MDEProcess_PTT.Barcode,MDEProcess_PTT.Quantity);
 
         //Registrieren
@@ -874,7 +874,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         Error('Aktuell nicht entwickelt');
         // MDEGeneralMgt_LC.CheckMDEProcessForCancel(MDEProcess_PTT);
         //
-        // WarehouseActivityHeader_LT.GET(MDEProcess_PTT."Source Document Type",MDEProcess_PTT."Source Document No.");
+        // WarehouseActivityHeader_LT.Get(MDEProcess_PTT."Source Document Type",MDEProcess_PTT."Source Document No.");
         // IF WarehouseActivityHeader_LT."Location Code" <> MDEProcess_PTT."Location Code" THEN
         //  ERROR(Text01_L,WarehouseActivityHeader_LT."No.",WarehouseActivityHeader_LT."Location Code");
         //
@@ -883,7 +883,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         //
         // //Kommissionierbeleg neue Zeile
         // MDEGeneralMgt_LC.GetItemVariantFromBarcode(MDEProcess_PTT.Barcode,ItemVariant_LT);
-        // //EAN_LT.GET(MDEProcess_PTT.Barcode);
+        // //EAN_LT.Get(MDEProcess_PTT.Barcode);
         // GetShipmentLineForStornoScan(MDEProcess_PTT,WarehouseShipmentLine_LT);  //WA Zeile aus Reg. Beleg finden für Variante/Stellplatz
         //
         // CreatePick_Line(WarehouseActivityHeader_LT,WarehouseShipmentLine_LT,ItemVariant_LT,MDEProcess_PTT.Quantity,MDEProcess_PTT."Location Code"); //neue Kommi.zeile erstellen
@@ -903,9 +903,9 @@ codeunit 5407671 "BET FN MDE Post Documents"
     begin
         //Stellplatzumlagerung bei Storno Scan
         Error('Aktuell nicht Entwickelt');
-        // Location_LT.GET(MDEProcess_PTT."Location Code");
+        // Location_LT.Get(MDEProcess_PTT."Location Code");
         // Location_LT.TESTFIELD("Shipment Bin Code");
-        // TargetBinForPicking_LT.GET(Location_LT.Code,Location_LT."Shipment Bin Code");
+        // TargetBinForPicking_LT.Get(Location_LT.Code,Location_LT."Shipment Bin Code");
         //
         // WarehouseJournalLine_LT.Init();
         // MDELogisticMgt_LC.FillWarehouseJournalLineFromMDEProcess(WarehouseJournalLine_LT,MDEProcess_PTT,TargetBinForPicking_LT.Code,MDEProcess_PTT."Bin Code");
@@ -925,15 +925,15 @@ codeunit 5407671 "BET FN MDE Post Documents"
         //Warenausgangszeile aus reg. Beleg für Storno ermitteln #PIII
         Error('Aktuell nicht Entwickelt');
         // SkipLoop_L := FALSE;
-        // MDEProcess_PTT.TESTFIELD("Source Table", DATABASE::"Warehouse Activity Header");
+        // MDEProcess_PTT.TESTFIELD("Source Table", Database::"Warehouse Activity Header");
         //
         // MDELogisticMgt_LC.GetItemVariantFromBarcode(MDEProcess_PTT.Barcode,ItemVariant_LT); //beterna DS MG 12.04.18  #HFMG120418_1
-        // //statt:EAN_LT.GET(MDEProcess_PTT.Barcode);
+        // //statt:EAN_LT.Get(MDEProcess_PTT.Barcode);
         //
         // RegisteredWhseActivityHdr_LT.Reset();
         // RegisteredWhseActivityHdr_LT.SETCURRENTKEY("Whse. Activity No.");
         // RegisteredWhseActivityHdr_LT.SETRANGE("Whse. Activity No.",MDEProcess_PTT."Source Document No.");
-        // RegisteredWhseActivityHdr_LT.FINDLAST;
+        // RegisteredWhseActivityHdr_LT.FindLast();
         //
         // RegisteredWhseActivityLine_LT.Reset();
         // RegisteredWhseActivityLine_LT.SETCURRENTKEY("Whse. Document Type","Item No.","Variant Code","Bin Code");
@@ -941,12 +941,12 @@ codeunit 5407671 "BET FN MDE Post Documents"
         // RegisteredWhseActivityLine_LT.SETRANGE("Item No.",ItemVariant_LT."Item No.");
         // RegisteredWhseActivityLine_LT.SETRANGE("Variant Code",ItemVariant_LT.Code);
         // RegisteredWhseActivityLine_LT.SETRANGE("Bin Code",MDEProcess_PTT."Bin Code");
-        // RegisteredWhseActivityLine_LT.SETFILTER(Quantity,'>=%1',MDEProcess_PTT.Quantity);
-        // RegisteredWhseActivityLine_LT.FINDSET(TRUE,FALSE);
+        // RegisteredWhseActivityLine_LT.SetFilter(Quantity,'>=%1',MDEProcess_PTT.Quantity);
+        // RegisteredWhseActivityLine_LT.FindSet(TRUE,FALSE);
         //
         // REPEAT
         //  IF (RegisteredWhseActivityLine_LT.Quantity - RegisteredWhseActivityLine_LT."Canceled Quantity") >= MDEProcess_PTT.Quantity THEN BEGIN
-        //    WarehouseShipmentLine_PT.GET(RegisteredWhseActivityLine_LT."Whse. Document No.",RegisteredWhseActivityLine_LT."Whse. Document Line No.");
+        //    WarehouseShipmentLine_PT.Get(RegisteredWhseActivityLine_LT."Whse. Document No.",RegisteredWhseActivityLine_LT."Whse. Document Line No.");
         //    RegisteredWhseActivityLine_LT."Canceled Quantity" += MDEProcess_PTT.Quantity;
         //    RegisteredWhseActivityLine_LT.Canceled := TRUE;
         //    RegisteredWhseActivityLine_LT.Modify();

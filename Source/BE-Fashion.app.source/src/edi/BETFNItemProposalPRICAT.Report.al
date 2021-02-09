@@ -10,7 +10,7 @@ report 5079468 "BET FN Item Proposal PRICAT"
     // hier werden die Angebotszeilen erstellt - die Preise zu definieren ist individuell anzupassen
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Item Proposal PRICAT';
     ProcessingOnly = true;
 
@@ -136,15 +136,15 @@ report 5079468 "BET FN Item Proposal PRICAT"
         SalesLine_GT."Document Type" := SalesHeader_GT."Document Type";
         SalesLine_GT."Document No." := SalesHeader_GT."No.";
         SalesLine_GT."Line No." := NextLinoNo_G;
-        SalesLine_GT.Insert(true);
         NextLinoNo_G := NextLinoNo_G + 10000;
+
         SalesLine_GT.Type := SalesLine_GT.Type::Item;
         SalesLine_GT.Validate("No.", ItemVariant_PT."Item No.");
         SalesLine_GT.Validate("Variant Code", ItemVariant_PT.Code);
         SalesLine_GT.Validate(Quantity, 1);
         // EVP einfügen
 
-        SalesLine_GT.Modify();
+        SalesLine_GT.Insert(true);
     end;
 }
 

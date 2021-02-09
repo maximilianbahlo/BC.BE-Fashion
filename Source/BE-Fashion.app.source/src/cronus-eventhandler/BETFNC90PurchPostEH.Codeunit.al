@@ -88,9 +88,13 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     local procedure OnBeforeReturnShptLineInsert_FN(var ReturnShptLine: Record "Return Shipment Line"; var ReturnShptHeader: Record "Return Shipment Header"; var PurchLine: Record "Purchase Line")
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         // [cronus-object-functions] FN-Felder füllen in Return Shipment Line InsertReturnShipmentLine().
         PurchPostFunctions_LC.FillFNFieldsInInsertReturnShipmentLine(ReturnShptLine, ReturnShptHeader);
+
+        // [invoiced-qty] Bei direkter Fakturierung & Lieferung einer EK-Reklamation auch Quantity in Cr. Memo füllen.
+        BETFNInvoicedQtyMgt.SetQtyInCrMemoFieldsForShipAndInvoice(ReturnShptLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforeReturnShptHeaderInsert', '', false, false)]
@@ -107,12 +111,16 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     var
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         // [cronus-object-functions] FN Felder füllen in Purchase Receipt Line (InsertReceiptLine).
         PurchPostFunctions_LC.FillFNFieldsInInsertReceiptLine(PurchRcptLine, PurchRcptHeader, PurchLine, PostedWhseRcptLine);
 
         // [consignment] EDI Export Posten als verarbeitet markieren bei Buchung der EK-Lieferung.
         ConsignmentMgt_LC.SetProcessedOnEDIExportEntry(PurchRcptLine);
+
+        // [invoiced-qty] Bei direkter Fakturierung & Lieferung einer EK-Reklamation auch Quantity in Invoice füllen.
+        BETFNInvoicedQtyMgt.SetQtyInInvoiceForReceiveAndInvoice(PurchRcptLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePostLines', '', false, false)]

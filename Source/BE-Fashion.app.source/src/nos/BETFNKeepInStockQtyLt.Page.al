@@ -7,7 +7,7 @@ page 5079366 "BET FN Keep In Stock Qty Lt"
     // Fashion NOS
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Keep in Stock Quantity List';
     DataCaptionFields = "Item No.";
     DeleteAllowed = true;

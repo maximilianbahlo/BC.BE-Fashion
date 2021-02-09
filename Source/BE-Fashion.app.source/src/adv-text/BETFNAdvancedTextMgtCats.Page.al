@@ -6,7 +6,7 @@
 page 5232641 "BET FN Advanced Text Mgt Cats"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Text Management Categories';
     PageType = List;
     SourceTable = "BET FN Advanced Text Mgt Cat";

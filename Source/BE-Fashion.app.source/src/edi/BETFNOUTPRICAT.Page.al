@@ -4,8 +4,7 @@
 /// </summary>
 page 5079453 "BET FN OUT PRICAT"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'OUT PRICAT';
     DeleteAllowed = false;
     Editable = false;
@@ -13,6 +12,7 @@ page 5079453 "BET FN OUT PRICAT"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN OUT PRICAT Header";
+    UsageCategory = None;
 
     layout
     {

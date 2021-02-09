@@ -5,7 +5,7 @@
 page 5407837 "BET FN Component Providing Lns"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Component Providing Lines';
     DeleteAllowed = false;
     Editable = false;

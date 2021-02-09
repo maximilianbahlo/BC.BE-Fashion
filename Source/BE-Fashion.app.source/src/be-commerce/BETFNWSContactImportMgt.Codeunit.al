@@ -88,6 +88,7 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
             Contact_LT.Surname := WebshopContact_PT.contactSurname;
             Contact_LT."Salutation Code" := WebshopContact_PT."Saluation Code";
             Contact_LT."Company Name" := WebshopContact_PT.companyName;
+            Contact_LT."BET FN Webshop Contact" := true;
             Contact_LT.Modify();
 
             if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
@@ -225,7 +226,7 @@ codeunit 5407553 "BET FN WS Contact Import Mgt"
         //...BEDAV SF 27.04.15
 
         // Prüfung ob Update auf Debitor erlaubt ist und ob überhaupt was geändert wurde
-        if not WebshopChannel_LT."Allow Create/Update Contact" then begin
+        if not WebshopChannel_LT."Allow Contact Modification" then begin
             WriteError(WebshopContact_PT, ChangingValuesNotAllowedErr, false);
             exit(false);
         end;

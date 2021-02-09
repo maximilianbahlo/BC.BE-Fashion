@@ -13,8 +13,8 @@ table 5407543 "BET FN WS Channel"
     // BEDAV SF 01.03.16 new field 36
 
     Caption = 'Webshop Channel';
-    DrillDownPageID = "BET FN WS Channel";
-    LookupPageID = "BET FN WS Channel";
+    DrillDownPageID = "BET FN WS Channels";
+    LookupPageID = "BET FN WS Channels";
 
     fields
     {
@@ -66,10 +66,10 @@ table 5407543 "BET FN WS Channel"
             Caption = 'Sales Location Code Webshop';
             TableRelation = Location;
         }
-        field(16; "Allow Create/Update Contact"; Boolean)
+        field(16; "Allow Contact Modification"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Allow Create/Update Contact';
+            Caption = 'Allow Contact Modification';
         }
         field(17; "No. of ass. Country PostGroups"; Integer)
         {
@@ -133,10 +133,10 @@ table 5407543 "BET FN WS Channel"
             DataClassification = CustomerContent;
             Caption = 'Release Warehouse Shipment';
         }
-        field(25; "Check Availability by Import"; Boolean)
+        field(25; "Check Availability On Import"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Check Availability by Import';
+            Caption = 'Check Availability On Import';
         }
         field(26; "Use Origin Document No."; Boolean)
         {
@@ -177,12 +177,6 @@ table 5407543 "BET FN WS Channel"
             DataClassification = CustomerContent;
             Caption = 'Export deactivate';
             Description = 'BEDAV SF 27.04.15';
-        }
-        field(33; "Successful Response"; Text[10])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Successful Response';
-            Description = 'BEDAV SF 28.07.15';
         }
         field(34; "Start Small Check Lines"; Boolean)
         {

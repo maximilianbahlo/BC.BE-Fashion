@@ -236,8 +236,8 @@ page 5232558 "BET FN Advice Lines Subpage"
                 action("Purchase Order List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchase Order List';
-                    Tooltip = 'Purchase Order List';
+                    Caption = 'Purchase Orders';
+                    Tooltip = 'Purchase Orders';
                     Image = Purchasing;
                     RunObject = Page "Purchase Lines";
                     RunPageLink = "Document Type" = CONST(Order),

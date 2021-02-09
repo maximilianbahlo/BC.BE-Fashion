@@ -5,7 +5,7 @@
 page 5138632 "BET FN Fashion Statistic Entrs"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Fashion Statistic Entries';
     DeleteAllowed = false;
     Editable = false;

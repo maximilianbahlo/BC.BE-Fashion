@@ -19,7 +19,6 @@ codeunit 5407541 "BET FN WS Mgt"
 
     trigger OnRun()
     begin
-        CreateRequestForInternalSalesOrder();
     end;
 
     [Scope('OnPrem')]
@@ -36,6 +35,10 @@ codeunit 5407541 "BET FN WS Mgt"
     begin
         if not NewItem_PT."BET FN WS Item" then
             exit;
+
+        // xRec = Rec, wenn modify(true) aus code und nicht aus page ausgeführt wird
+        OldItem_PT.get(OldItem_PT."No.");
+
         // Ergänzung der Felder, bei denen der UpdateItem Request ausgelöst werden soll
         if (NewItem_PT."No. 2" <> OldItem_PT."No. 2")
            or (NewItem_PT.Description <> OldItem_PT.Description)
@@ -79,6 +82,9 @@ codeunit 5407541 "BET FN WS Mgt"
     [Scope('OnPrem')]
     procedure CallUpdateLocationFromLocation(NewLocation_PT: Record Location; OldLocation_PT: Record Location; WebshopChannel_P: Code[20])
     begin
+        // xRec = Rec, wenn modify(true) aus code und nicht aus page ausgeführt wird
+        OldLocation_PT.get(OldLocation_PT.Code);
+
         // Ergänzung der Felder, bei denen der UpdateLocation Request ausgelöst werden soll
         if (NewLocation_PT.Name <> OldLocation_PT.Name)
            or (NewLocation_PT."Name 2" <> OldLocation_PT."Name 2")
@@ -124,6 +130,36 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
+    procedure CallUpdateBrandFromBrand(xBrand: Record "BET FN Brand"; Brand: Record "BET FN Brand"; WebshopChannel_P: Code[20])
+    var
+        BETFNWSChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
+    begin
+        if (xBrand.Description <> Brand.Description) or
+        (xBrand."Own Brand" <> Brand."Own Brand") then
+            SetUpdateBrand(Brand, WebshopChannel_P)
+    end;
+
+    procedure CallUpdateContactFromContact(xContact: Record "Contact"; Contact: Record "Contact"; WebshopChannel_P: Code[20])
+    var
+        BETFNWSChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
+    begin
+        if not Contact."BET FN Webshop Contact" then
+            exit;
+
+        // xRec = Rec, wenn modify(true) aus code und nicht aus page ausgeführt wird
+        xContact.Get(xContact."No.");
+
+        if (xContact.Name <> Contact.Name) or
+         (xContact."Name 2" <> Contact."Name 2") or
+         (xContact.Address <> Contact.Address) or
+         (xContact."Address 2" <> Contact."Address 2") or
+         (xContact.City <> Contact.City) or
+         (xContact."Post Code" <> Contact."Post Code") or
+         (xContact."VAT Registration No." <> Contact."VAT Registration No.") or
+         (xContact."Phone No." <> Contact."Phone No.") then
+            SetUpdateContact(Contact, WebshopChannel_P)
+    end;
+
     [Scope('OnPrem')]
     procedure SetUpdateItem(ItemNo_P: Code[20]; WebshopChannel_P: Code[20])
     var
@@ -140,7 +176,8 @@ codeunit 5407541 "BET FN WS Mgt"
 
         // Queue für einzelne Kanäle nur informieren, wenn kein Kanal mit kommt, werden alle Kanäle informiert!
         WebshopChannel_LT.Reset();
-        WebshopChannel_LT.SetFilter(Code, WebshopChannel_P);
+        if WebshopChannel_P <> '' then
+            WebshopChannel_LT.SetFilter(Code, WebshopChannel_P);
         WebshopChannel_LT.FindSet();
         repeat
             // Nur wenn dem Channel auch eine Variante freigegeben wurde mitteilen, sonst kennt der Shop den Artikel nicht!
@@ -153,7 +190,7 @@ codeunit 5407541 "BET FN WS Mgt"
             if not WebshopItemSelection_LT.IsEmpty() then
                 WebshopChangeMgt_LC.CreateQueue_UpdateItem(Item_LT, WebshopChannel_LT.Code);
 
-
+            WebshopItemSelectionItem_LT.LockTable();
             if WebshopItemSelectionItem_LT.Get(WebshopChannel_LT.Code, Database::Item, Item_LT."No.", '', '') then begin
                 WebshopItemSelectionItem_LT."Sent to Webshop" := false;
                 WebshopItemSelectionItem_LT."Changed for Webshop at" := CurrentDateTime();
@@ -163,41 +200,133 @@ codeunit 5407541 "BET FN WS Mgt"
         until WebshopChannel_LT.Next() = 0;
     end;
 
-    [Scope('OnPrem')]
-    procedure SetUpdateStock(ItemLedgerEntry_PT: Record "Item Ledger Entry")
+    procedure SetUpdateStock(ItemLedgerEntry_PT: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
     var
-        Item_LT: Record Item;
-        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
         WebshopChannel_LT: Record "BET FN WS Channel";
         WebshopItemSelectionItem_LT: Record "BET FN WS Item Selection";
         WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
     begin
-        Item_LT.Get(ItemLedgerEntry_PT."Item No.");
-        if not Item_LT."BET FN WS Item" then
+        if not ItemJournalLine."BET FN WS Item" then
             exit;
 
         WebshopChannel_LT.Reset();
         WebshopChannel_LT.FindSet();
         repeat
-            if ISWebshopChannelLocationRelevant(ItemLedgerEntry_PT."Location Code", WebshopChannel_LT.Code) then begin
-                // Nur wenn dem Channel auch eine Variante freigegeben wurde mitteilen, sonst kennt der Shop den Artikel nicht!
-                WebshopItemSelection_LT.Reset();
-                WebshopItemSelection_LT.SetCurrentKey("Item No.", "Variant Code", "Webshop Channel Code");
-                WebshopItemSelection_LT.SetRange("Item No.", ItemLedgerEntry_PT."Item No.");
-                WebshopItemSelection_LT.SetRange("Variant Code", ItemLedgerEntry_PT."Variant Code");
-                WebshopItemSelection_LT.SetRange("Webshop Channel Code", WebshopChannel_LT.Code);
-                WebshopItemSelection_LT.SetRange("Source Type", Database::"Item Variant");
-                WebshopItemSelection_LT.SetFilter("First Released Date", '<>%1', 0D);
-                if not WebshopItemSelection_LT.IsEmpty() then
+            if ISWebshopChannelLocationRelevant(ItemLedgerEntry_PT."Location Code", WebshopChannel_LT) then begin
+                if not WebshopitemSelectionExists(ItemLedgerEntry_PT."Item No.", ItemLedgerEntry_PT."Variant Code", WebshopChannel_LT.Code, Database::"Item Variant", 0D) then begin
                     WebshopChangeMgt_LC.CreateQueue_UpdateStock(ItemLedgerEntry_PT, WebshopChannel_LT.Code);
 
-                if WebshopItemSelectionItem_LT.Get(WebshopChannel_LT.Code, Database::Item, Item_LT."No.", '', '') then begin
-                    WebshopItemSelectionItem_LT."Inventory Sent to Webshop" := false;
-                    WebshopItemSelectionItem_LT."Last Stock Change at" := CurrentDateTime();
-                    WebshopItemSelectionItem_LT.Modify();
+                    UpdateWebshopItemSelection(Database::Item, WebshopChannel_LT.Code, ItemLedgerEntry_PT."Item No.");
                 end;
             end;
         until WebshopChannel_LT.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Update webshop item stock when item is moved from or to a zone that is within the availability group.
+    /// </summary>
+    procedure SetUpdateStockFromInternalWhseMovement(WarehouseJournalLine: Record "Warehouse Journal Line")
+    var
+        BETFNWSChannel: Record "BET FN WS Channel";
+        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
+        BETFNZoneAssigned: Record "BET FN Zone Assigned";
+        BETFNZoneAssigned2: Record "BET FN Zone Assigned";
+        BETFNZoneGroup: Record "BET FN Zone Group";
+        Location: Record Location;
+        WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
+    begin
+        // Wenn whse jnl line aus ILE-Buchung (WA, WE, Umlagerung, ...) entsteht, wird dort schon ein webshop change queue entry erstellt.
+        if WarehouseJournalLine."Source Type" <> 0 then
+            exit;
+
+        if (WarehouseJournalLine."From Zone Code" = '') or (WarehouseJournalLine."To Zone Code" = '') then
+            exit;
+
+        if not WarehouseJournalLine."BET FN WS Item" then
+            exit;
+
+        // Prüfen ob Verfügbarkeit zonenabhängig ist
+        Location.Get(WarehouseJournalLine."Location Code");
+        if Location."BET FN Available Invt Zn Gr" = '' then
+            exit;
+
+        BETFNWSChannel.Reset();
+        BETFNWSChannel.FindSet();
+        repeat
+            if ISWebshopChannelLocationRelevant(WarehouseJournalLine."Location Code", BETFNWSChannel) then begin
+                // Wenn Herkunfts- o. Zielzone nicht der Zonengruppe Verfügbarkeit ist, ändert sich durch Buchung die Verfügbarkeit
+                BETFNZoneAssigned.Reset();
+                BETFNZoneAssigned.SetRange("Location Code", WarehouseJournalLine."Location Code");
+                BETFNZoneAssigned.SetRange("Zone Group", Location."BET FN Available Invt Zn Gr");
+                BETFNZoneAssigned.SetRange("Zone Code", WarehouseJournalLine."From Zone Code");
+
+                BETFNZoneAssigned2.Reset();
+                BETFNZoneAssigned2.SetRange("Location Code", WarehouseJournalLine."Location Code");
+                BETFNZoneAssigned2.SetRange("Zone Group", Location."BET FN Available Invt Zn Gr");
+                BETFNZoneAssigned2.SetRange("Zone Code", WarehouseJournalLine."To Zone Code");
+                if BETFNZoneAssigned.IsEmpty() or BETFNZoneAssigned2.IsEmpty() then begin
+                    // Nur wenn dem Channel auch eine Variante freigegeben wurde mitteilen, sonst kennt der Shop den Artikel nicht!
+                    if not WebshopitemSelectionExists(WarehouseJournalLine."Item No.", WarehouseJournalLine."Variant Code", BETFNWSChannel.Code, Database::"Item Variant", 0D) then begin
+                        WebshopChangeMgt_LC.CreateQueue_UpdateStockFromInternalWhseMovement(WarehouseJournalLine, BETFNWSChannel.Code);
+
+                        UpdateWebshopItemSelection(Database::Item, BETFNWSChannel.Code, WarehouseJournalLine."Item No.");
+                    end;
+                end;
+            end;
+        until BETFNWSChannel.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Returns if a webshop item selection exists for the specified parameters.
+    /// </summary>
+    /// <param name="ItemNo"></param>
+    /// <param name="VariantCode"></param>
+    /// <param name="WebshopChannelCode"></param>
+    /// <param name="SourceType"></param>
+    /// <param name="FirstReleasedDate"></param>
+    /// <returns></returns>
+    procedure WebshopitemSelectionExists(ItemNo: Code[20]; VariantCode: Code[10]; WebshopChannelCode: Code[20]; SourceType: Integer; FirstReleasedDate: Date): Boolean
+    var
+        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
+    begin
+        WebshopItemSelection_LT.Reset();
+        WebshopItemSelection_LT.SetCurrentKey("Item No.", "Variant Code", "Webshop Channel Code");
+        WebshopItemSelection_LT.SetRange("Item No.", ItemNo);
+        WebshopItemSelection_LT.SetRange("Variant Code", VariantCode);
+        WebshopItemSelection_LT.SetRange("Webshop Channel Code", WebshopChannelCode);
+        WebshopItemSelection_LT.SetRange("Source Type", SourceType);
+        WebshopItemSelection_LT.SetFilter("First Released Date", '<>%1', FirstReleasedDate);
+        exit(WebshopItemSelection_LT.IsEmpty());
+    end;
+
+    /// <summary>
+    /// Update the inventory info on item websop selection.
+    /// </summary>
+    /// <param name="SourceType"></param>
+    /// <param name="WebshopChannelCode"></param>
+    /// <param name="ItemNo"></param>
+    local procedure UpdateWebshopItemSelection(SourceType: Integer; WebshopChannelCode: Code[20]; ItemNo: Code[20])
+    var
+        WebshopItemSelectionItem_LT: Record "BET FN WS Item Selection";
+        ModifyItemSelection: Boolean;
+        RoundedTimeStamp: DateTime;
+    begin
+        RoundedTimeStamp := RoundDateTime(CurrentDateTime(), 60000 * 5); // round to 5 minutes for performance reasons
+        WebshopItemSelectionItem_LT.LockTable();
+        if WebshopItemSelectionItem_LT.Get(WebshopChannelCode, SourceType, ItemNo, '', '') then begin
+            if WebshopItemSelectionItem_LT."Inventory Sent to Webshop" = true then begin
+                WebshopItemSelectionItem_LT."Inventory Sent to Webshop" := false;
+                ModifyItemSelection := true;
+            end;
+
+            if WebshopItemSelectionItem_LT."Last Stock Change at" <> RoundedTimeStamp then begin
+                WebshopItemSelectionItem_LT."Last Stock Change at" := RoundedTimeStamp;
+                ModifyItemSelection := true;
+            end;
+
+            if ModifyItemSelection then
+                WebshopItemSelectionItem_LT.Modify();
+        end;
     end;
 
     [Scope('OnPrem')]
@@ -214,7 +343,8 @@ codeunit 5407541 "BET FN WS Mgt"
             exit;
 
         WebshopChannel_LT.Reset();
-        WebshopChannel_LT.SetFilter(Code, WebshopChannel_P);
+        if WebshopChannel_P <> '' then
+            WebshopChannel_LT.SetRange(Code, WebshopChannel_P);
         WebshopChannel_LT.FindSet();
         repeat
             // Nur wenn dem Channel auch eine Variante freigegeben wurde mitteilen, sonst kennt der Shop den Artikel nicht!
@@ -227,6 +357,7 @@ codeunit 5407541 "BET FN WS Mgt"
             if not WebshopItemSelection_LT.IsEmpty() then
                 WebshopChangeMgt_LC.CreateQueue_UpdateSalesPrice(WebshopChannel_P, Item_LT);
 
+            WebshopItemSelectionItem_LT.LockTable();
             if WebshopItemSelectionItem_LT.Get(WebshopChannel_LT.Code, Database::Item, Item_LT."No.", '', '') then begin
                 WebshopItemSelectionItem_LT."Sales Prices Sent to Webshop" := false;
                 WebshopItemSelectionItem_LT."Last Sales Price Change at" := CurrentDateTime();
@@ -308,7 +439,8 @@ codeunit 5407541 "BET FN WS Mgt"
 
         // alle relevanten Shops informieren!
         WebshopChannel_LT.Reset();
-        WebshopChannel_LT.SetFilter(Code, WebshopChannel_P);
+        if WebshopChannel_P <> '' then
+            WebshopChannel_LT.SetRange(Code, WebshopChannel_P);
         if not WebshopChannel_LT.FindSet() then
             exit;
 
@@ -326,6 +458,38 @@ codeunit 5407541 "BET FN WS Mgt"
             Clear(Locationassigned_LT);
             if Locationassigned_LT.Get(WebshopChannel_LT."Loc. Group Branch Inventory", Location_LT.Code) then
                 WebshopChangeMgt_LC.CreateQueue_UpdateLocation(WebshopChannel_LT.Code, Location_LT);
+        until WebshopChannel_LT.Next() = 0;
+    end;
+
+    local procedure SetUpdateBrand(Brand: Record "BET FN Brand"; WebshopChannel_P: Code[20])
+    var
+        WebshopChannel_LT: Record "BET FN WS Channel";
+        WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
+    begin
+        WebshopChannel_LT.Reset();
+        if WebshopChannel_P <> '' then
+            WebshopChannel_LT.SetRange(Code, WebshopChannel_P);
+        if not WebshopChannel_LT.FindSet() then
+            exit;
+
+        repeat
+            WebshopChangeMgt_LC.CreateQueue_UpdateBrand(WebshopChannel_LT.Code, Brand);
+        until WebshopChannel_LT.Next() = 0;
+    end;
+
+    local procedure SetUpdateContact(Contact: Record Contact; WebshopChannel_P: Code[20])
+    var
+        WebshopChannel_LT: Record "BET FN WS Channel";
+        WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
+    begin
+        WebshopChannel_LT.Reset();
+        if WebshopChannel_P <> '' then
+            WebshopChannel_LT.SetRange(Code, WebshopChannel_P);
+        if not WebshopChannel_LT.FindSet() then
+            exit;
+
+        repeat
+            WebshopChangeMgt_LC.CreateQueue_UpdateContact(WebshopChannel_LT.Code, Contact);
         until WebshopChannel_LT.Next() = 0;
     end;
 
@@ -532,7 +696,7 @@ codeunit 5407541 "BET FN WS Mgt"
         FreeTextAttributeAssigned_LT: Record "BET FN Free Text Attr Assgd";
         CrossSellingItem_LT: Record "BET FN Cross Selling Item";
         TableTranslation_LT: Record "BET FN Table Translation";
-        WebshopItemList_LP: Page "BET FN WS Item List";
+        WebshopItemList_LP: Page "BET FN WS Items";
         CopyPropertiesQst: Label 'Do you want to copy the properties for the select items (%1) ?\Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by User.';
     begin
@@ -1106,10 +1270,10 @@ codeunit 5407541 "BET FN WS Mgt"
     var
         ToWebshopChannel_LT: Record "BET FN WS Channel";
         WebshopPropertiesAssigned_LT: Record "BET FN WS Properties Assigned";
-        WebshopChannel_LP: Page "BET FN WS Channel";
+        WebshopChannel_LP: Page "BET FN WS Channels";
         ChannelPropertiesSelections_LP: Page "BET FN Channel Props Selctns";
         CopyProperties_L: array[15] of Boolean;
-        CopyPropertiesQst: Label 'Do you want to copy the properties for the select Channels (%1) ?\Continue.', Comment = '%1';
+        CopyPropertiesQst: Label 'Do you want to copy the properties from channel %2 to the selected channels (%1) ?\', Comment = '%1 %2';
         CancelledByUserErr: Label 'Cancelled by User.';
         SuccessfullyCopiedMsg: Label 'Successfully copied.';
     begin
@@ -1126,7 +1290,7 @@ codeunit 5407541 "BET FN WS Mgt"
             WebshopChannel_LP.LookupMode(true);
             if WebshopChannel_LP.RunModal() = Action::LookupOK then begin
                 WebshopChannel_LP.SetSelectionFilter(ToWebshopChannel_LT);
-                if not Confirm(CopyPropertiesQst, true, ToWebshopChannel_LT.Count()) then
+                if not Confirm(CopyPropertiesQst, true, ToWebshopChannel_LT.Count(), WebshopChannel_PT.Code) then
                     Error(CancelledByUserErr);
 
                 // Über alle markierten Channels
@@ -2099,7 +2263,7 @@ codeunit 5407541 "BET FN WS Mgt"
     var
         SourceWebshopChannel_LT: Record "BET FN WS Channel";
         DestinationWebshopChannel_LT: Record "BET FN WS Channel";
-        WebshopChannel_LP: Page "BET FN WS Channel";
+        WebshopChannel_LP: Page "BET FN WS Channels";
         WebshopPropertiesSelections_LP: Page "BET FN WS Properties Selctns";
         CopyProperties_L: array[15] of Boolean;
         CopyPropertiesQst: Label 'Do you want to copy for marked Items (%1) from Source Webshop Channel %1 the properties for the select webshop channels (%3) ?\Continue.', Comment = '%1 %2 %3';
@@ -2238,11 +2402,9 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
-    procedure ISWebshopChannelLocationRelevant(LocationCode_P: Code[10]; WebshopChannel_P: Code[20]): Boolean
+    procedure IsWebshopChannelLocationRelevant(LocationCode_P: Code[10]; WebshopChannel: Record "BET FN WS Channel"): Boolean
     var
         Location_LT: Record Location;
-        WebshopChannel_LT: Record "BET FN WS Channel";
         Locationassigned_LT: Record "BET FN Location Assigned";
     begin
         //BEDAV SF 17.04.15
@@ -2252,31 +2414,29 @@ codeunit 5407541 "BET FN WS Mgt"
         end;
 
         // alle relevanten Shops informieren!
-        WebshopChannel_LT.Reset();
-        WebshopChannel_LT.SetFilter(Code, WebshopChannel_P);
-        if not WebshopChannel_LT.FindSet() then
+        WebshopChannel.Reset();
+        if not WebshopChannel.FindSet() then
             exit(false);
 
         repeat
             // Auftragslagerort
-            if WebshopChannel_LT."Sales Location Code Webshop" = Location_LT.Code then
+            if WebshopChannel."Sales Location Code Webshop" = Location_LT.Code then
                 exit(true);
 
             // Webshopverfügbarkeiten
             Clear(Locationassigned_LT);
-            if Locationassigned_LT.Get(WebshopChannel_LT."Location Group Webshop", Location_LT.Code) then
+            if Locationassigned_LT.Get(WebshopChannel."Location Group Webshop", Location_LT.Code) then
                 exit(true);
 
             // Webshopfilialen
             Clear(Locationassigned_LT);
-            if Locationassigned_LT.Get(WebshopChannel_LT."Loc. Group Branch Inventory", Location_LT.Code) then
+            if Locationassigned_LT.Get(WebshopChannel."Loc. Group Branch Inventory", Location_LT.Code) then
                 exit(true);
-        until WebshopChannel_LT.Next() = 0;
+        until WebshopChannel.Next() = 0;
 
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure CheckWebshopChannelExport(WebshopChannel_P: Code[20]): Boolean
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
@@ -2418,37 +2578,29 @@ codeunit 5407541 "BET FN WS Mgt"
         // ...BEDAV BC SF 17.04.15
     end;
 
-    local procedure CreateRequestForInternalSalesOrder()
-    var
-        SalesHeader_LT: Record "Sales Header";
-        TempBlob_LC: Codeunit "Temp Blob";
-        DotNet_XmlDocument_LC: Codeunit DotNet_XmlDocument;
-        SOAPWebServiceRequestMgt_LC: Codeunit "SOAP Web Service Request Mgt.";
-        ExportSalesOrdersTEST_LX: XMLport "BET FN Export Sales Orders Tst";
-        WriteStream_LOS: OutStream;
-        ReadStream_LRS: InStream;
+    /// <summary>
+    /// Sets the webshop item flag on the item jnl line.
+    /// </summary>
+    /// <param name="ItemJournalLine"></param>
+    /// <param name="Item"></param>
+    procedure SetWebshopItemFlagOnItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; Item: Record Item);
     begin
-        TempBlob_LC.CreateOutStream(WriteStream_LOS);
+        ItemJournalLine."BET FN WS Item" := Item."BET FN WS Item"
+    end;
 
-        SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, '1369');
-        SalesHeader_LT.SetRecFilter();
-
-        ExportSalesOrdersTEST_LX.SetTableView(SalesHeader_LT);
-        ExportSalesOrdersTEST_LX.SetDestination(WriteStream_LOS);
-        ExportSalesOrdersTEST_LX.Export();
-
-        TempBlob_LC.CreateInStream(ReadStream_LRS);
-
-        DotNet_XmlDocument_LC.InitXmlDocument();
-        DotNet_XmlDocument_LC.Load(ReadStream_LRS);
-
-        Clear(SOAPWebServiceRequestMgt_LC);
-        SOAPWebServiceRequestMgt_LC.SetGlobals(ReadStream_LRS,
-                                               'http://nb-fischer.local.bedav.com:9082/2016_ru6_fn2016/WS/Fashion AG 2015 - Entw/Codeunit/BEConnect',
-                                               'BEDAV\Fischer', 'XXX');
-        SOAPWebServiceRequestMgt_LC.SendRequestToWebService();
-
-        Message('Fertig');
+    /// <summary>
+    /// Sets the webshop item flag on the whse jnl line.
+    /// </summary>
+    /// <param name="WarehouseJournalLine"></param>
+    /// <param name="xWarehouseJournalLine"></param>
+    /// <param name="CurrFieldNo"></param>
+    procedure SetWebshopItemFlagOnWhseJnlLine(var WarehouseJournalLine: Record "Warehouse Journal Line"; var xWarehouseJournalLine: Record "Warehouse Journal Line"; CurrFieldNo: Integer; Item: Record Item);
+    begin
+        if WarehouseJournalLine."Item No." <> '' then begin
+            WarehouseJournalLine."BET FN WS item" := Item."BET FN WS item";
+        end else begin
+            WarehouseJournalLine."BET FN WS item" := false;
+        end;
     end;
 }
 

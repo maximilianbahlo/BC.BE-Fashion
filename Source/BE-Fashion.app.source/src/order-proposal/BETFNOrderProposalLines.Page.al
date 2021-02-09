@@ -7,7 +7,7 @@ page 5232711 "BET FN Order Proposal Lines"
     // beterna MTH 25.07.18 KBS
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Order Proposal Lines';
     DeleteAllowed = false;
     Editable = false;

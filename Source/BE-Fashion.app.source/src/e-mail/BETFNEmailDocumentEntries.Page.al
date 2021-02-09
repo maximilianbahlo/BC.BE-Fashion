@@ -5,7 +5,7 @@
 page 5232566 "BET FN Email Document Entries"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'E - Mail Document Entries';
     PageType = List;
     SourceTable = "BET FN Email Document Entry";

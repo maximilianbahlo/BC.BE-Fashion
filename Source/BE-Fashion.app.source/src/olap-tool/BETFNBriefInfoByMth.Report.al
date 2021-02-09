@@ -10,7 +10,7 @@ report 5407609 "BET FN Brief Info By Mth"
     // FN CLI 20.01.16 Ausführungsmodus geändert
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/BriefInfobyMonth.rdlc';
 

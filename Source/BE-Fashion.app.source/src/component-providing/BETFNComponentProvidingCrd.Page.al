@@ -6,11 +6,10 @@ page 5407834 "BET FN Component Providing Crd"
 {
     // beterna MTH 25.07.18 KBS
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Component Providing Card';
     PageType = Card;
     SourceTable = "BET FN Component Providing Hdr";
+    UsageCategory = None;
 
     layout
     {

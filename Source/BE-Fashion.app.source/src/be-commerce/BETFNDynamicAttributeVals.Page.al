@@ -7,7 +7,7 @@ page 5407566 "BET FN Dynamic Attribute Vals"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Dynamic Attribute Values';
     PageType = List;
     SourceTable = "BET FN Dynamic Attribute Value";

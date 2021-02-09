@@ -8,8 +8,8 @@ page 5079204 "BET FN Size List"
     // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'Size List';
+    UsageCategory = Lists;
+    Caption = 'Sizes';
     DataCaptionFields = "Code";
     PageType = List;
     SourceTable = "BET FN Sizes Total";

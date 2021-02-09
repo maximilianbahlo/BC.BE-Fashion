@@ -198,22 +198,22 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 action("EAN List")
                 {
                     ApplicationArea = All;
-                    Caption = 'EAN List';
-                    Tooltip = 'EAN List';
+                    Caption = 'EANs';
+                    Tooltip = 'EANs';
                     RunObject = Page "BET FN EAN List";
                 }
                 action(Division)
                 {
                     ApplicationArea = All;
-                    Caption = 'Division';
-                    Tooltip = 'Division';
+                    Caption = 'Divisions';
+                    Tooltip = 'Divisions';
                     RunObject = Page "BET FN Division";
                 }
                 action("Main Waregroup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Main Waregroup';
-                    Tooltip = 'Main Waregroup';
+                    Caption = 'Main Waregroups';
+                    Tooltip = 'Main Waregroups';
                     RunObject = Page "BET FN Main Waregroup";
                 }
                 action("Item Categories")
@@ -226,22 +226,22 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 action("Brands List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Brands List';
-                    Tooltip = 'Brands List';
+                    Caption = 'Brands';
+                    Tooltip = 'Brands';
                     RunObject = Page "BET FN Brands List";
                 }
                 action("Size Runs List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Size Runs List';
-                    Tooltip = 'Size Runs List';
+                    Caption = 'Size Runs';
+                    Tooltip = 'Size Runs';
                     RunObject = Page "BET FN Size Run List";
                 }
                 action("Size List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Size List';
-                    Tooltip = 'Size List';
+                    Caption = 'Sizes';
+                    Tooltip = 'Sizes';
                     RunObject = Page "BET FN Size List";
                 }
                 action(Colours)

@@ -5,8 +5,8 @@
 page 5079463 "BET FN OUT ORDERS List"
 {
     ApplicationArea = All;
-    Caption = 'OUT ORDERS List';
-    CardPageID = "BET FN OUT ORDERS ";
+    Caption = 'OUT ORDERs';
+    CardPageID = "BET FN OUT ORDER";
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;

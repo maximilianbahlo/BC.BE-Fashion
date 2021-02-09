@@ -8,7 +8,7 @@ page 5079254 "BET FN Price Mgt Dtl Lns"
     // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Price Management Detail Lines';
     Editable = false;
     PageType = List;

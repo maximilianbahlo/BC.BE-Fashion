@@ -5,7 +5,7 @@
 page 5079288 "BET FN Stock Shlf Prot Ent"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Stockt. Shelf Protocol Entry';
     Editable = false;
     PageType = List;

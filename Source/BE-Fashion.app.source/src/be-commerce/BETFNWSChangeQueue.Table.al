@@ -4,11 +4,11 @@
 /// </summary>
 table 5407556 "BET FN WS Change Queue"
 {
-    // [be-commerce]
 
     Caption = 'Webshop Change Queue';
     DrillDownPageID = "BET FN WS Change Queue";
     LookupPageID = "BET FN WS Change Queue";
+    DataPerCompany = true;
 
     fields
     {
@@ -17,12 +17,13 @@ table 5407556 "BET FN WS Change Queue"
             DataClassification = CustomerContent;
             Caption = 'Entry No.';
             Editable = false;
+            AutoIncrement = true;
         }
         field(2; "Table ID"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Table ID';
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
         }
         field(3; "Code"; Code[20])
         {
@@ -39,17 +40,10 @@ table 5407556 "BET FN WS Change Queue"
             DataClassification = CustomerContent;
             Caption = 'Code 3';
         }
-        field(6; Date; Date)
+        field(7; Processed; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Request Date';
-            Editable = false;
-        }
-        field(7; Time; Time)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Request Time';
-            Editable = false;
+            Caption = 'Processed';
         }
         field(8; Skip; Boolean)
         {
@@ -70,23 +64,24 @@ table 5407556 "BET FN WS Change Queue"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(1000; "Sent Count"; Integer)
+        field(1000; "No. of HTTP Requests"; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = 'Sent Count';
+            Caption = 'No. of HTTP Requests';
             Editable = false;
+            InitValue = 0;
         }
-        field(1001; "Last Date Sent"; Date)
+        field(1001; "Last Send Date"; Date)
         {
             DataClassification = CustomerContent;
-            Caption = 'Last Date Sent';
+            Caption = 'Last Send Date';
             Editable = false;
         }
-        field(1002; "Last Time Sent"; Time)
+        field(1002; "Last Send Time"; Time)
         {
             DataClassification = CustomerContent;
-            Caption = 'Last Time Sent';
+            Caption = 'Last Send Time';
         }
         field(1003; Name; Text[50])
         {
@@ -100,17 +95,17 @@ table 5407556 "BET FN WS Change Queue"
         {
             DataClassification = CustomerContent;
             Caption = 'Request';
-            TableRelation = "BET FN Http Request Command".Request;
+            TableRelation = "BET FN HTTP Request Command".Request;
         }
-        field(1005; Response; BLOB)
+        field(1005; "Latest Endpoint Response"; Text[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'Response';
+            Caption = 'Latest Response';
         }
-        field(1006; "Date Time"; DateTime)
+        field(1007; "Latest Request Successful"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Date Time';
+            Caption = 'Latest Request Successful';
         }
     }
 
@@ -121,11 +116,11 @@ table 5407556 "BET FN WS Change Queue"
             Clustered = true;
             MaintainSIFTIndex = false;
         }
-        key(Key2; "Table ID", "Code", "Code 2", "Code 3", Skip, "Sent Count")
+        key(Key2; "Table ID", "Code", "Code 2", "Code 3", Skip, "No. of HTTP Requests")
         {
             MaintainSIFTIndex = false;
         }
-        key(Key3; "Sent Count", Skip)
+        key(Key3; "No. of HTTP Requests", Skip)
         {
         }
     }
@@ -133,44 +128,5 @@ table 5407556 "BET FN WS Change Queue"
     fieldgroups
     {
     }
-
-    trigger OnInsert()
-    var
-        WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        DateTime_L: DateTime;
-    begin
-        TestField("Entry No.", 0);
-
-        if "Table ID" <> 0 then
-            TestField(Code);
-
-        WebshopChangeQueue_LT.Reset();
-        WebshopChangeQueue_LT.LockTable();
-
-        if WebshopChangeQueue_LT.FindLast() then
-            "Entry No." := WebshopChangeQueue_LT."Entry No." + 1
-        else
-            "Entry No." := 1;
-
-        WebshopChangeQueue_LT.Reset();
-        WebshopChangeQueue_LT.SetCurrentKey("Table ID", Code, "Code 2", "Code 3", Skip, "Sent Count");
-        WebshopChangeQueue_LT.SetRange("Table ID", "Table ID");
-        WebshopChangeQueue_LT.SetRange(Code, Code);
-        WebshopChangeQueue_LT.SetRange("Code 2", "Code 2");
-        WebshopChangeQueue_LT.SetRange("Code 3", "Code 3");
-        WebshopChangeQueue_LT.SetRange("Webshop Channel Code", "Webshop Channel Code");
-        WebshopChangeQueue_LT.SetRange(Skip, false);
-        WebshopChangeQueue_LT.SetRange("Sent Count", 0);
-        if WebshopChangeQueue_LT.FindSet(true, false) then begin
-            WebshopChangeQueue_LT.Skip := true;
-            WebshopChangeQueue_LT.Modify();
-        end;
-
-        DateTime_L := CurrentDateTime();
-        Date := DT2Date(DateTime_L);
-        Time := DT2Time(DateTime_L);
-        "Date Time" := CurrentDateTime();
-        "Sent Count" := 0;
-    end;
 }
 

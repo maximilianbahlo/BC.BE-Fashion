@@ -8,7 +8,7 @@ page 5079221 "BET FN EAN List"
     // BEDADV YB 23.02.17 - Fashion Cloud
 
     ApplicationArea = All;
-    Caption = 'EAN List';
+    Caption = 'EANs';
     CardPageID = "BET FN EAN Card";
     Editable = false;
     PageType = List;

@@ -5,7 +5,7 @@
 page 5232629 "BET FN Posted Advice Lines"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = History;
     Caption = 'Posted Advice Lines';
     Editable = false;
     PageType = List;

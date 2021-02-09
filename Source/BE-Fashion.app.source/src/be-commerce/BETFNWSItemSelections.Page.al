@@ -9,7 +9,7 @@ page 5407572 "BET FN WS Item Selections"
     // beterna CLI 09.07.2019 #1316 Variable ItemNoFilter_L erweitert (Code 10 > Code20)
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Webshop Item Selections';
     PageType = List;
     SourceTable = "BET FN WS Item Selection";

@@ -17,44 +17,39 @@ codeunit 5407597 "BET FN Ftp Web Request Helper"
         ProcessingWindowMsg: Label 'Please wait while the server is processing your request.\This may take several minutes.';
 
     [TryFunction]
-    procedure IsValidUri(Url: Text)
-    var
-        ResultUri: DotNet Uri;
-        Uri: DotNet Uri;
-        UriKind: DotNet UriKind;
-    begin
-        if not Uri.IsWellFormedUriString(Url, UriKind.Absolute) then
-            if not Uri.TryCreate(Url, UriKind.Absolute, ResultUri) then
-                Error(InvalidUriErr);
-    end;
-
-    [TryFunction]
     procedure IsValidUriWithoutProtocol(Url: Text)
+    var
+        Uri: Codeunit Uri;
     begin
-        if not IsValidUri(Url) then
-            if not IsValidUri('http://' + Url) then
+        if not Uri.IsValidUri(Url) then
+            if not Uri.IsValidUri('http://' + Url) then
                 Error(InvalidUriErr);
     end;
 
     [TryFunction]
     procedure IsSecureHttpUrl(Url: Text)
     var
-        Uri: DotNet Uri;
+        Uri: Codeunit Uri;
     begin
-        IsValidUri(Url);
-        Uri := Uri.Uri(Url);
-        if Uri.Scheme() <> 'https' then
+        if not Uri.IsValidUri(Url) then
+            Error(InvalidUriErr);
+
+        Uri.Init(Url);
+
+        if Uri.GetScheme() <> 'https' then
             Error(NonSecureUriErr);
     end;
 
     [TryFunction]
     procedure IsHttpUrl(Url: Text)
     var
-        Uri: DotNet Uri;
+        Uri: Codeunit Uri;
     begin
-        IsValidUri(Url);
-        Uri := Uri.Uri(Url);
-        if (Uri.Scheme() <> 'http') and (Uri.Scheme() <> 'https') then
+        if not Uri.IsValidUri(Url) then
+            Error(InvalidUriErr);
+
+        Uri.Init(Url);
+        if (Uri.GetScheme() <> 'http') and (Uri.GetScheme() <> 'https') then
             Error(InvalidUriErr);
     end;
 
@@ -127,9 +122,12 @@ codeunit 5407597 "BET FN Ftp Web Request Helper"
     [Scope('OnPrem')]
     procedure GetHostNameFromUrl(Url: Text): Text
     var
+        Uri2: Codeunit Uri;
         Uri: DotNet Uri;
     begin
-        IsValidUri(Url);
+        if not Uri2.IsValidUri(Url) then
+            Error(InvalidUriErr);
+
         Uri := Uri.Uri(Url);
         exit(Uri.Host());
     end;

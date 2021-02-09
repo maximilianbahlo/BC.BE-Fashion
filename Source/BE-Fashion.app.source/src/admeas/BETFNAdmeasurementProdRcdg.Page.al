@@ -4,13 +4,13 @@
 /// </summary>
 page 5407795 "BET FN Admeasurement Prod Rcdg"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Admeas. Prod. Recording';
     InsertAllowed = false;
     PageType = Document;
     RefreshOnActivate = true;
     SourceTable = "BET FN Admeas Prod Rcdg Hdr";
+    UsageCategory = None;
 
     layout
     {

@@ -4,7 +4,6 @@
 /// </summary>
 page 5407573 "BET FN WS Change Queue"
 {
-    // [be-commerce]
 
     ApplicationArea = All;
     Caption = 'Webshop Change Queue';
@@ -14,7 +13,7 @@ page 5407573 "BET FN WS Change Queue"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN WS Change Queue";
-    UsageCategory = History;
+    UsageCategory = Lists;
 
     layout
     {
@@ -27,26 +26,32 @@ page 5407573 "BET FN WS Change Queue"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Entry No.';
                 }
-                field("Date Time"; "Date Time")
+                field(Processed; Processed)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Date Time.';
+                    Tooltip = 'Specifies if the entry is processed.';
+                }
+                field(Skip; Skip)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the entry will be skipped.';
+                }
+                field("Latest Request Successful"; "Latest Request Successful")
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies if the latest request was successful.';
+                }
+                field(SystemCreatedAt; SystemCreatedAt)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the creation date.';
                     Editable = false;
-                }
-                field(Date; Date)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date.';
-                }
-                field(Time; Time)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Time.';
                 }
                 field("Table ID"; "Table ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Table ID.';
+                    Visible = false;
                 }
                 field(Name; Name)
                 {
@@ -78,30 +83,25 @@ page 5407573 "BET FN WS Change Queue"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Webshop Channel Code.';
                 }
-                field("Sent Count"; "Sent Count")
+                field("Sent Count"; "No. of HTTP Requests")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the number of times the entry was send.';
                 }
-                field("Last Date Sent"; "Last Date Sent")
+                field("Last Send Date"; "Last Send Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Date the entry was Sent.';
                 }
-                field("Last Time Sent"; "Last Time Sent")
+                field("Last Send Time"; "Last Send Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Last Time the entry was sent.';
                 }
-                field(Skip; Skip)
+                field("Latest Endpoint Response"; "Latest Endpoint Response")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if entry will be skipped.';
-                }
-                field(Response; Response)
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Response.';
+                    Tooltip = 'Specifies the latest response.';
                 }
             }
         }
@@ -132,21 +132,21 @@ page 5407573 "BET FN WS Change Queue"
                 trigger OnAction()
                 var
                     WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
-                    SendRequestAgainQst: Label 'Request is already sent. Send again?';
+                    SendRequestAgainQst: Label 'The request has already been sent. Send again?';
                 begin
-                    if ("Sent Count" > 0) then
+                    if Processed then
                         if not Confirm(SendRequestAgainQst) then
                             exit;
 
                     Clear(WebshopChangeMgt_LC);
-                    WebshopChangeMgt_LC.Process(Rec);
+                    WebshopChangeMgt_LC.Process(Rec, true);
                 end;
             }
             action("Send marked Requests")
             {
                 ApplicationArea = All;
-                Caption = 'Send marked Requests';
-                Tooltip = 'Send marked Requests';
+                Caption = 'Send Requests (Selection)';
+                Tooltip = 'Send Requests (Selection)';
                 Image = SendElectronicDocument;
 
                 trigger OnAction()
@@ -158,67 +158,74 @@ page 5407573 "BET FN WS Change Queue"
                     if Confirm(SendMarkedRequestsQst, false) then begin
                         WebshopChangeQueue_LT.Reset();
                         CurrPage.SetSelectionFilter(WebshopChangeQueue_LT);
-                        WebshopChangeQueue_LT.SetRange("Sent Count", 0);
+                        WebshopChangeQueue_LT.SetRange("No. of HTTP Requests", 0);
                         if WebshopChangeQueue_LT.FindSet() then
                             repeat
                                 Clear(WebshopChangeMgt_LC);
-                                WebshopChangeMgt_LC.Process(WebshopChangeQueue_LT);
+                                WebshopChangeMgt_LC.Process(WebshopChangeQueue_LT, false);
                             until WebshopChangeQueue_LT.Next() = 0;
                     end;
                 end;
             }
-            separator(Action5079217)
-            {
-            }
-            action("Alle Senden")
+            action("Send all")
             {
                 ApplicationArea = All;
-                Caption = 'Alle Senden';
-                Tooltip = 'Alle Senden';
+                Caption = 'Send all unsent Requests';
+                Tooltip = 'Send all unsent Requests';
                 Image = SendElectronicDocument;
 
                 trigger OnAction()
                 var
                     WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
                 begin
-                    WebshopChangeMgt_LC.HandleWebshopChangeQueue(true, '');
+                    WebshopChangeMgt_LC.Run();
                 end;
             }
-            action("Ignore Request")
+            action("Skip Request")
             {
                 ApplicationArea = All;
-                Caption = 'Ignore Request';
-                Tooltip = 'Ignore Request';
+                Caption = 'Skip Request';
+                Tooltip = 'Skip Request';
                 Image = CancelledEntries;
 
                 trigger OnAction()
                 var
                     WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
-                    IgnoreRequestQst: Label 'Request allready sent, ignore anyway?';
+                    IgnoreRequestQst: Label 'The request has already been sent. Skip anyway?';
                 begin
-                    if ("Sent Count" > 0) then
+                    if ("No. of HTTP Requests" > 0) then
                         if not Confirm(IgnoreRequestQst) then
                             exit;
-                    Clear(WebshopChangeMgt_LC);
+                    Rec.LockTable();
                     WebshopChangeMgt_LC.SetSkipSignAtChangeQueue(Rec, true);
                 end;
             }
-        }
-        area(navigation)
-        {
-            action("Show Response")
+            action("Reset Skip Request")
             {
                 ApplicationArea = All;
-                Caption = 'Show Response';
-                Tooltip = 'Show Response';
-                Image = ShowWarning;
+                Caption = 'Reset Skip Request';
+                Tooltip = 'Reset Skip Request';
+                Image = ResetStatus;
 
                 trigger OnAction()
                 var
                     WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
                 begin
-                    WebshopChangeMgt_LC.ShowHTTPResponse(Rec);
+                    Rec.LockTable();
+                    WebshopChangeMgt_LC.SetSkipSignAtChangeQueue(Rec, false);
                 end;
+            }
+        }
+        area(navigation)
+        {
+            action("HTTP Request Entries")
+            {
+                ApplicationArea = All;
+                Caption = 'HTTP Request Entries';
+                Tooltip = 'HTTP Request Entries';
+                RunObject = Page "BET FN HTTP Request Entries";
+                RunPageLink = "WS Change Queue Entry No." = FIELD("Entry No.");
+                Image = LinkWeb;
             }
         }
     }

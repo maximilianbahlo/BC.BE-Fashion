@@ -5,7 +5,7 @@
 report 5079300 "BET FN Set Item Filter"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Set Item Filter';
     ProcessingOnly = true;
 

@@ -13,7 +13,7 @@ report 5407830 "BET FN Collective Invoice List"
     // beterna CLI 02.10.19 OPP-Modul entfernt, globela Vraibale (CustOPPAssSortCode_G) eingefügt, DataSet angepasst
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CollectiveInvoiceList.rdlc';
 

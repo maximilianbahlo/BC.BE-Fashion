@@ -4,13 +4,13 @@
 /// </summary>
 page 5138634 "BET FN OTB Statistic"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'OTB Statistic';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "Purchase Header";
+    UsageCategory = None;
 
     layout
     {
@@ -462,7 +462,7 @@ page 5138634 "BET FN OTB Statistic"
                 //### BEDAV ASH 160127 : deaktiviert
                 /*
                 //### die aktuelle Order muß aus dem Ist-Limit noch rausgerechnet werden:
-                IF PlanStat_LT.GETFILTER(DateFilter) <> '' then begin
+                IF PlanStat_LT.GetFilter(DateFilter) <> '' then begin
                     OTBStatLine_GTT."Limit Act. Purchase" := OTBStatLine_GTT."Limit Act. Purchase" - OTBStatLine_GTT."This Order Purchase";
                     OTBStatLine_GTT."Limit Act. Quantity" := OTBStatLine_GTT."Limit Act. Quantity" - OTBStatLine_GTT."This Order Quantity";
                     OTBStatLine_GTT."Limit Act. Sale" := OTBStatLine_GTT."Limit Act. Sale" - OTBStatLine_GTT."This Order Sale";

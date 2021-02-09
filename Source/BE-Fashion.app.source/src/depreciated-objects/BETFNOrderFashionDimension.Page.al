@@ -4,11 +4,11 @@
 /// </summary>
 page 5079360 "BET FN Order Fashion Dimension"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Order Fashion Dim.';
     PageType = Card;
     SourceTable = "Purchase Line";
+    UsageCategory = None;
 
     layout
     {

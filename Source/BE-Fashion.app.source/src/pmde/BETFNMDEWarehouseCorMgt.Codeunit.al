@@ -60,7 +60,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
             Message(NoLocationsMsg, UserId);
             exit(false);
         end;
-        if PAGE.RunModal(PAGE::"Location List", Location_LT) = ACTION::LookupOK then begin
+        if Page.RunModal(Page::"Location List", Location_LT) = Action::LookupOK then begin
             MDEProcess_PT."Location Code" := Location_LT.Code;
             MDEProcess_PT.Modify();
             exit(true);
@@ -74,7 +74,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         ReasonCode_LT: Record "Reason Code";
     begin
         ReasonCode_LT.Reset();
-        if PAGE.RunModal(PAGE::"Reason Codes", ReasonCode_LT) = ACTION::LookupOK then begin
+        if Page.RunModal(Page::"Reason Codes", ReasonCode_LT) = Action::LookupOK then begin
             MDEProcess_PT."Reason Code" := ReasonCode_LT.Code;
             MDEProcess_PT.Modify();
         end;
@@ -182,7 +182,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess2_PT.SetCurrentKey("Item No.", "Variant Code", "Lot No.", "Serial No.");  // Sortierung
         if MDEProcess2_PT.FindSet then begin
             Clear(NextLineNo_L);
-            LogisticCorrectionMgt_LC.CreateLogisticCorrectionHeader(LogisticCorrectionHeader_LT, MDEProcess_PT."Location Code", EntryType_L, WorkDate, MDEProcess_PT."Reason Code", '', DATABASE::"BET FN MDE Process", 0, '');
+            LogisticCorrectionMgt_LC.CreateLogisticCorrectionHeader(LogisticCorrectionHeader_LT, MDEProcess_PT."Location Code", EntryType_L, WorkDate, MDEProcess_PT."Reason Code", '', Database::"BET FN MDE Process", 0, '');
             repeat
                 LogisticCorrectionLine_LT.Reset();
                 LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_LT."No.");
@@ -194,7 +194,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
                 if not LogisticCorrectionLine_LT.FindFirst then begin
                     LogisticCorrectionLine_LT.Reset();
                     LogisticCorrectionMgt_LC.CreateLogisticCorrectionLine(LogisticCorrectionHeader_LT, LogisticCorrectionLine_LT, NextLineNo_L, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code", EntryType_L,
-                                                                          MDEProcess_PT."Reason Code", '', MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", MDEProcess2_PT.Quantity, DATABASE::"BET FN MDE Process", 0, '', 0);
+                                                                          MDEProcess_PT."Reason Code", '', MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", MDEProcess2_PT.Quantity, Database::"BET FN MDE Process", 0, '', 0);
                 end else begin
                     LogisticCorrectionLine_LT.Validate(Quantity, LogisticCorrectionLine_LT.Quantity + MDEProcess2_PT.Quantity);
                     LogisticCorrectionLine_LT.Modify();

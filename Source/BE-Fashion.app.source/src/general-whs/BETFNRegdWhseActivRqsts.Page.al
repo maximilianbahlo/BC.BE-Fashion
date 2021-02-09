@@ -5,7 +5,7 @@
 page 5407737 "BET FN Regd Whse Activ Rqsts"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Regist. Whse.Activity Requests';
     DeleteAllowed = false;
     Editable = false;

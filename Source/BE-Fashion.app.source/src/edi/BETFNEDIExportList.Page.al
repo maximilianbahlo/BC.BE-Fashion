@@ -5,7 +5,7 @@
 page 5407769 "BET FN EDI Export List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'EDI Export List';
     CardPageID = "BET FN EDI Export";
     Editable = false;

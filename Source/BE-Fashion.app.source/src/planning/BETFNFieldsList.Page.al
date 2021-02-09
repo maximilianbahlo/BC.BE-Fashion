@@ -5,7 +5,7 @@
 page 5138667 "BET FN Fields List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Fields List';
     DeleteAllowed = false;
     Editable = false;

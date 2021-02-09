@@ -527,31 +527,34 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             end;
     end;
 
-    procedure SetShippedNotInvoicedOnSalesShptHeader(SalesInvHdrNo_P: Code[20])
+    procedure SetShippedNotInvoicedOnSalesShptHeader(SalesShptHdrNo_P: Code[20]; SalesInvHdrNo_P: Code[20])
     var
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
         TempSalesShipmentHeader_LTT: Record "Sales Shipment Header" temporary;
     begin
         // beterna SKe 07.05.2019
         // "Shipped Not Invoiced" auf Verkaufslieferung setzen
-        if SalesInvHdrNo_P <> '' then
-            SalesInvoiceHeader_LT.Get(SalesInvHdrNo_P)
-        else
+        if SalesInvHdrNo_P = '' then
             exit;
 
-        SalesInvoiceLine_LT.Reset();
-        SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_LT."No.");
-        SalesInvoiceLine_LT.SetFilter("Shipment No.", '<>%1', '');
-        if SalesInvoiceLine_LT.FindSet() then begin
-            repeat
-                if not TempSalesShipmentHeader_LTT.Get(SalesInvoiceLine_LT."Shipment No.") then begin
-                    TempSalesShipmentHeader_LTT.Init();
-                    TempSalesShipmentHeader_LTT."No." := SalesInvoiceLine_LT."Shipment No.";
-                    TempSalesShipmentHeader_LTT.Insert();
-                end;
-            until SalesInvoiceLine_LT.Next() = 0;
-            ModifySalesShpmtHeaders_FN(TempSalesShipmentHeader_LTT);
+        if (SalesShptHdrNo_P <> '') and (SalesInvHdrNo_P <> '') then begin
+            // Direkte Buchung eines VK-Auftrags mit Liefern & Fakturieren
+            SetShippedNotInvoicedOnSalesShpmtHeader(SalesShptHdrNo_P, false);
+        end else begin
+            // Buchung VK-Rechnung mit "Lieferzeilen holen" -> Shipment No ist in VK-Rechnungszeilen gefüllt
+            SalesInvoiceLine_LT.Reset();
+            SalesInvoiceLine_LT.SetRange("Document No.", SalesInvHdrNo_P);
+            SalesInvoiceLine_LT.SetFilter("Shipment No.", '<>%1', '');
+            if SalesInvoiceLine_LT.FindSet() then begin
+                repeat
+                    if not TempSalesShipmentHeader_LTT.Get(SalesInvoiceLine_LT."Shipment No.") then begin
+                        TempSalesShipmentHeader_LTT.Init();
+                        TempSalesShipmentHeader_LTT."No." := SalesInvoiceLine_LT."Shipment No.";
+                        TempSalesShipmentHeader_LTT.Insert();
+                    end;
+                until SalesInvoiceLine_LT.Next() = 0;
+                ModifySalesShpmtHeaders_FN(TempSalesShipmentHeader_LTT);
+            end;
         end;
     end;
 
@@ -561,7 +564,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesShptHeader_LT: Record "Sales Shipment Header";
     begin
         // beterna SKe 07.05.2019
-        // "Shipped Not Invoiced" auf Verkaufslieferung setzen
+        // "Shipped Not Invoiced" auf Verkaufslieferungen setzen
         SalesShipmentHeader_PTT.Reset();
         if SalesShipmentHeader_PTT.FindSet() then
             repeat
@@ -569,14 +572,28 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                 SalesShptLine_LT.SetRange("Document No.", SalesShipmentHeader_PTT."No.");
                 SalesShptLine_LT.SetFilter("Qty. Shipped Not Invoiced", '<>%1', 0);
                 if SalesShptLine_LT.IsEmpty() then begin
-                    SalesShptHeader_LT.Get(SalesShipmentHeader_PTT."No.");
-                    if SalesShptHeader_LT."BET FN Shipped Not Invoiced" then begin
-                        SalesShptHeader_LT.LockTable();
-                        SalesShptHeader_LT."BET FN Shipped Not Invoiced" := false;
-                        SalesShptHeader_LT.Modify();
-                    end;
+                    SetShippedNotInvoicedOnSalesShpmtHeader(SalesShipmentHeader_PTT."No.", false)
                 end;
             until SalesShipmentHeader_PTT.Next() = 0;
     end;
+
+    /// <summary>
+    /// Sets "Shipped Not Invoiced" on a Sales Shipment Header.
+    /// </summary>
+    /// <param name="SalesShptHdrNo_P"></param>
+    procedure SetShippedNotInvoicedOnSalesShpmtHeader(SalesShptHdrNo: Code[20]; ShippedNotInvoiced: Boolean)
+    var
+        SalesShptLine_LT: Record "Sales Shipment Line";
+        SalesShptHeader_LT: Record "Sales Shipment Header";
+    begin
+        // "Shipped Not Invoiced" auf Verkaufslieferung setzen
+        SalesShptHeader_LT.LockTable();
+        SalesShptHeader_LT.Get(SalesShptHdrNo);
+        if SalesShptHeader_LT."BET FN Shipped Not Invoiced" <> ShippedNotInvoiced then begin
+            SalesShptHeader_LT."BET FN Shipped Not Invoiced" := ShippedNotInvoiced;
+            SalesShptHeader_LT.Modify();
+        end;
+    end;
+
 }
 

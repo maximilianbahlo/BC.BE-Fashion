@@ -11,7 +11,7 @@ page 5079239 "BET FN Agent List"
     // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter_FN" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
-    Caption = 'Agent List';
+    Caption = 'Agents';
     PageType = List;
     SourceTable = "BET FN Agent";
     UsageCategory = Lists;

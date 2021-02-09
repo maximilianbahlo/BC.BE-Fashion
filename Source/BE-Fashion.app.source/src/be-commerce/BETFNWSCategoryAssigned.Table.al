@@ -303,7 +303,7 @@ table 5407547 "BET FN WS Category Assigned"
     var
         Item_LT: Record Item;
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
-        WebshopItemList_LP: Page "BET FN WS Item List";
+        WebshopItemList_LP: Page "BET FN WS Items";
         CopyPropertiesQst: Label 'Do you want to copy the properties (%2)  for the select items (%1)?\Continue.', Comment = '%1, %2';
         CancelledByUserErr: Label 'Canceled by User.';
         SuccessfullyCopiedMsg: Label 'Successful copied.';

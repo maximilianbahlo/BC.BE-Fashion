@@ -5,7 +5,7 @@
 page 5407807 "BET FN Restacking Statistics"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Restacking Statistics';
     Editable = false;
 

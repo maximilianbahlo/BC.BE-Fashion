@@ -5,7 +5,7 @@
 page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Scanpage WS Statistic Details';
     Editable = false;
     PageType = Worksheet;

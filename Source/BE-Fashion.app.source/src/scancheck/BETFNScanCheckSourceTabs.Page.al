@@ -11,6 +11,7 @@ page 5407684 "BET FN Scan Check Source Tabs"
     Caption = 'Scan Check Source Tables';
     PageType = List;
     SourceTable = "BET FN Scan Check Source Table";
+    UsageCategory = None;
 
     layout
     {

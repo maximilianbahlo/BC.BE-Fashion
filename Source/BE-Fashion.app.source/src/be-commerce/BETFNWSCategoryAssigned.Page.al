@@ -4,10 +4,9 @@
 /// </summary>
 page 5407603 "BET FN WS Category Assigned"
 {
-    // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Webshop Category Assigned';
     Editable = false;
     PageType = List;

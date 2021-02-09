@@ -5,7 +5,7 @@
 page 5079275 "BET FN Redistribution From To"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Redistribution from to';
     DataCaptionFields = "Document No.";
     Editable = false;

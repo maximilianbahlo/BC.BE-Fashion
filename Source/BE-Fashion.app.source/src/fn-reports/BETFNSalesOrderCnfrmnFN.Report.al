@@ -32,7 +32,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
     // beterna CLI 05.11.2018 #1087 PrintSize
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesOrderConfirmationFN.rdlc';
 

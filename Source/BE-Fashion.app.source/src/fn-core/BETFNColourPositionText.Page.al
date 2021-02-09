@@ -5,7 +5,7 @@
 page 5138681 "BET FN Colour Position Text"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Colour Position Text';
     MultipleNewLines = true;

@@ -7,7 +7,7 @@ page 5407605 "BET FN WS Availabilities"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Webshop Availabilities';
     Editable = false;
     PageType = List;

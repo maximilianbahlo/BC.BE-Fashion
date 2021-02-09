@@ -151,11 +151,6 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Location Description of the Transfer Customer.';
             }
-            field("Collective Delivery"; "BET FN Collective Delivery")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies if Collective Delivery is used.';
-            }
             field("Type of Send Invoice"; "BET FN Type Of Send Invoice")
             {
                 ApplicationArea = All;

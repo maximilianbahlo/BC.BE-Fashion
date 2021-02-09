@@ -7,7 +7,7 @@ page 5407598 "BET FN Item Properties Cockpit"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Item Properties Cockpit';
     DelayedInsert = false;
     DeleteAllowed = false;

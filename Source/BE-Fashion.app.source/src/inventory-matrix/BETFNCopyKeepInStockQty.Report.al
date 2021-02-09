@@ -5,7 +5,7 @@
 report 5079389 "BET FN Copy Keep In Stock Qty"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Copy Keep in Stock Quantity';
     ProcessingOnly = true;
 

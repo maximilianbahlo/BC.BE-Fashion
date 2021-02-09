@@ -1,6 +1,6 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 table 5232727 "BET FN Shipping Agt Lbl Setup"
 {
@@ -18,23 +18,21 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
-        field(10; "Print Type PDF"; Option)
+        field(10; "Print Type PDF"; Enum "BET FN Shipping Agent Label Print Type PDF")
         {
             DataClassification = CustomerContent;
             Caption = 'Print Type PDF';
-            OptionCaption = 'Windows Def. Prog.,Acrobat,Ghost Script,Sumatra PDF';
-            OptionMembers = "Windows Def. Prog.",Acrobat,"Ghost Script","Sumatra PDF";
         }
-        field(11; "Ghost Script Path"; Code[20])
+        field(11; "Ghostscript Path"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Ghost Script Path';
+            Caption = 'Ghostscript Path';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(12; "Sumatra PDF Path"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Sumatra PDF Pfad';
+            Caption = 'Sumatra PDF Path';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(20; "Create Event Jnl. Entries"; Boolean)
@@ -52,160 +50,138 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
             DataClassification = CustomerContent;
             Caption = 'Mail for Test Mode';
         }
-        field(31; "Mail for undeliverable E-Mail"; Text[80])
+        field(31; "Mail for undeliverable Email"; Text[80])
         {
             DataClassification = CustomerContent;
-            Caption = 'Mail for undeliverable E-Mail';
+            Caption = 'Mail for undeliverable Email';
         }
         field(32; "Mail Notif. from Name"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'Mail Notif. from Name';
+            Caption = 'Mail Notification from Name';
         }
-        field(40; "Interface Type"; Option)
+        field(40; "Interface Type"; Enum "BET FN Shipping Agent")
         {
             DataClassification = CustomerContent;
             Caption = 'Interface Type';
-            Description = 'Mögliche Schnittstellenarten';
-            OptionCaption = ' ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden,Post CH,DHL Express';
-            OptionMembers = " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express";
         }
         field(50; "Default Phone No."; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Default Phone No.';
         }
-        field(100; "DHL Archive Request Intras."; Code[20])
+        #region DHL Intraship
+        field(100; "DHL Intraship Archive Request"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Archive Request Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Archive Request';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(101; "DHL Archive Response Intras."; Code[20])
+        field(101; "DHL Intraship Archive Response"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Archive Response Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Archive Response';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(110; "DHL Application ID Intras."; Text[30])
+        field(110; "DHL Intraship Application ID"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Application ID Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Application ID';
         }
-        field(111; "DHL Application Token Intras."; Text[30])
+        field(111; "DHL Intras. Application Token"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Application Token Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Application Token';
         }
-        field(120; "DHL Url Intras."; Code[20])
+        field(120; "DHL Intraship Url"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Url Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Url';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(130; "DHL Test Url Intras."; Code[20])
+        field(130; "DHL Intraship Test Url"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Url Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Test Url';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(140; "DHL Test Mode Intras."; Boolean)
+        field(140; "DHL Intraship Test Mode"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Mode Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Test Mode';
         }
-        field(150; "DHL Developer ID Intras."; Text[30])
+        field(150; "DHL Intraship Developer ID"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Developer ID Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Developer ID';
         }
-        field(160; "DHL Dev. Password Intras."; Text[30])
+        field(160; "DHL Intraship Dev. Password"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Developer Password Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Developer Password';
         }
-        field(170; "DHL Cis User Intras."; Text[30])
+        field(170; "DHL Intraship Cis User"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Cis User Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Cis User';
         }
-        field(171; "DHL Cis Signature Intras."; Text[30])
+        field(171; "DHL Intraship Cis Signature"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Cis Signature Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Cis Signature';
         }
-        field(172; "DHL Cis EKP Intras."; Text[30])
+        field(172; "DHL Intraship Cis EKP"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Cis EKP Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Cis EKP';
         }
-        field(173; "DHL Cis Partner ID Intras."; Text[10])
+        field(173; "DHL Intraship Cis Partner ID"; Text[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Cis Partner ID Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Cis Partner ID';
         }
-        field(175; "DHL Test Cis User Intras."; Text[30])
+        field(175; "DHL Intraship Test Cis User"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Cis User Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Test Cis User';
         }
-        field(176; "DHL Test Cis Signature Intras."; Text[30])
+        field(176; "DHL Intras. Test Cis Signature"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Cis Signature Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Test Cis Signature';
         }
-        field(177; "DHL Test Cis EKP Intras."; Text[30])
+        field(177; "DHL Intraship Test Cis EKP"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Cis EKP Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Test Cis EKP';
         }
-        field(178; "DHL Test Cis Partner ID Intras"; Text[10])
+        field(178; "DHL Intra. Test Cis Partner ID"; Text[10])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Cis Partner ID Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Test Cis Partner ID';
         }
-        field(180; "DHL Label Report No. Intras."; Integer)
+        field(180; "DHL Intraship Label Report No."; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = 'DHL Label Report No. Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Label Report No.';
             MinValue = 0;
-            TableRelation = Object.ID WHERE(Type = CONST(Report));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
             ValidateTableRelation = false;
         }
-        field(190; "DHL def. Pack. Weight Intras."; Decimal)
+        field(190; "DHL Intras. Def. Pack. Weight"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL default Package Weight KG Intraship';
-            Description = 'DHL Intraship';
+            Caption = 'DHL Intraship Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(191; "DHL Label File Type Intras."; Option)
+        field(191; "DHL Intraship Label File Type"; Enum "BET FN Shipping Agent Label File Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Label File Type Intraship';
-            Description = 'DHL Intraship';
-            OptionCaption = 'PDF,GIF,JPG,PNG,ZPL';
-            OptionMembers = PDF,GIF,JPG,PNG,ZPL;
+            Caption = 'DHL Intraship Label File Type';
         }
+        #endregion
+        #region UPS
         field(200; "UPS Archive Request"; Code[20])
         {
             DataClassification = CustomerContent;
@@ -217,377 +193,318 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Archive Response';
-            Description = 'UPS';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(210; "UPS Access License No."; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Access License Number productive';
-            Description = 'UPS';
         }
         field(211; "UPS Test Access License No."; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Test Access License No.';
-            Description = 'UPS';
         }
         field(220; "UPS Url"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Url';
-            Description = 'UPS';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(230; "UPS Test Url"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Test Url';
-            Description = 'UPS';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(240; "UPS Test Mode"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Test Mode';
-            Description = 'UPS';
         }
         field(250; "UPS User ID"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS User ID';
-            Description = 'UPS';
         }
         field(251; "UPS Shipper No."; Code[6])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Shipper Number';
-            Description = 'UPS';
         }
         field(260; "UPS Password"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Password';
-            Description = 'UPS';
         }
         field(270; "UPS Test User ID"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Test User ID';
-            Description = 'UPS';
         }
         field(271; "UPS Test Password"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Test Password';
-            Description = 'UPS';
         }
         field(272; "UPS Test Shipper No."; Code[6])
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Test Shipper Number';
-            Description = 'UPS';
         }
         field(280; "UPS Label Report No."; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'UPS Label Report No.';
-            Description = 'UPS';
             MinValue = 0;
-            TableRelation = Object.ID WHERE(Type = CONST(Report));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
             ValidateTableRelation = false;
         }
-        field(291; "UPS def. Pack. Weight"; Decimal)
+        field(291; "UPS Def. Pack. Weight"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'UPS default Package Weight KG';
-            Description = 'UPS';
+            Caption = 'UPS Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(292; "UPS Label File Type"; Option)
+        field(292; "UPS Label File Type"; Enum "BET FN Shipping Agent Label File Type")
         {
             DataClassification = CustomerContent;
             Caption = 'UPS Label File Type';
-            Description = 'UPS';
-            OptionCaption = 'PDF,GIF,JPG,PNG,ZPL';
-            OptionMembers = PDF,GIF,JPG,PNG,ZPL;
         }
         field(295; "UPS negotiated Rates"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'UPS negotiated Rates';
-            Description = 'UPS';
+            Caption = 'UPS Negotiated Rates';
         }
+        #endregion
+        #region DPD Cloud
         field(300; "DPD Cloud Archive Request"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Archive Request';
-            Description = 'DPD Cloud';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(301; "DPD Cloud Archive Response"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Archive Response';
-            Description = 'DPD Cloud';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(310; "DPD Cloud Partner Name"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Partner Name';
-            Description = 'DPD Cloud';
         }
         field(311; "DPD Cloud Partner Token"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Partner Token';
-            Description = 'DPD Cloud';
         }
         field(312; "DPD Cloud Cloud User ID"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Cloud User ID';
-            Description = 'DPD Cloud';
         }
         field(313; "DPD Cloud Token"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Cloud Token';
-            Description = 'DPD Cloud';
         }
         field(320; "DPD Cloud Url"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Url';
-            Description = 'DPD Cloud';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(330; "DPD Cloud Test Url"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Test Url';
-            Description = 'DPD Cloud';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(340; "DPD Cloud Test Mode"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Test Mode';
-            Description = 'DPD Cloud';
         }
         field(350; "DPD Cloud Test Partner Name"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Test Partner Name';
-            Description = 'DPD Cloud';
         }
         field(351; "DPD Cloud Test Partner Token"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Test Partner Token';
-            Description = 'DPD Cloud';
         }
         field(352; "DPD Cloud Test Cloud User ID"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Test Cloud User ID';
-            Description = 'DPD Cloud';
         }
         field(353; "DPD Cloud Test Cloud Token"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Test Cloud Token';
-            Description = 'DPD Cloud';
         }
         field(380; "DPD Cloud Label Report No."; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'DPD Cloud Label Report No.';
-            Description = 'DPD Cloud';
             MinValue = 0;
-            TableRelation = Object.ID WHERE(Type = CONST(Report));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
             ValidateTableRelation = false;
         }
-        field(391; "DPD Cloud def. Pack. Weight"; Decimal)
+        field(391; "DPD Cloud Def. Pack. Weight"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'DPD Cloud default Package Weight KG';
-            Description = 'DPD Cloud';
+            Caption = 'DPD Cloud Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(392; "DPD Cloud Label File Type"; Option)
+        field(392; "DPD Cloud Label File Type"; Enum "BET FN Shipping Agent Label File Type")
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Cloud Label File Type';
-            Description = 'DPD Cloud';
-            OptionCaption = 'PDF,GIF,JPG,PNG,ZPL';
-            OptionMembers = PDF,GIF,JPG,PNG,ZPL;
         }
+        #endregion
+        #region DPD Core
         field(400; "DPD Core Archive Request"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Archive Request';
-            Description = 'DPD Core';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(401; "DPD Core Archive Response"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Archive Response';
-            Description = 'DPD Core';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(410; "DPD Core Delis. ID"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Delis. ID';
-            Description = 'DPD Core';
         }
         field(411; "DPD Core Password"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Password';
-            Description = 'DPD Core';
         }
         field(412; "DPD Core Token Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Token Date';
-            Description = 'DPD Core';
         }
         field(413; "DPD Core Token"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Token';
-            Description = 'DPD Core';
         }
         field(414; "DPD Core Cust. No."; Text[17])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Customer No.';
-            Description = 'DPD Core';
         }
         field(415; "DPD Core Parcel Label Nos."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Parcel Label Nos.';
-            Description = 'DPD Core';
             TableRelation = "No. Series";
         }
         field(416; "DPD Core own Lbl. Nos."; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'DPD Core own Label Nos.';
-            Description = 'DPD Core';
+            Caption = 'DPD Core Own Label Nos.';
         }
         field(420; "DPD Core Url"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Url';
-            Description = 'DPD Core';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(425; "DPD Core Sending Depot"; Code[4])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Sending Depot';
-            Description = 'DPD Core';
         }
         field(430; "DPD Core Test Url"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Test Url';
-            Description = 'DPD Core';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(440; "DPD Core Test Mode"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Test Mode';
-            Description = 'DPD Core';
         }
         field(450; "DPD Core Test Delis. ID"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Test Delis. ID';
-            Description = 'DPD Core';
         }
         field(451; "DPD Core Test Password"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Test Password';
-            Description = 'DPD Core';
         }
         field(452; "DPD Core Test Token Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Test Token Date';
-            Description = 'DPD Core';
         }
         field(453; "DPD Core Test Token"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Test Token';
-            Description = 'DPD Core';
         }
         field(454; "DPD Core Test Cust. No."; Text[17])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Test Customer No.';
-            Description = 'DPD Core';
         }
         field(456; "DPD Core Test Parcel Lbl. Nos."; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Test Parcel Label Nos.';
-            Description = 'DPD Core';
             TableRelation = "No. Series";
         }
         field(457; "DPD Core Test own Lbl. Nos."; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'DPD Core Test own Label Nos.';
-            Description = 'DPD Core';
+            Caption = 'DPD Core Test Own Label Nos.';
         }
         field(460; "DPD Core Test Sending Depot"; Code[4])
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Test Sending Depot';
-            Description = 'DPD Core';
         }
         field(480; "DPD Core Label Report No."; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'DPD Core Label Report No.';
-            Description = 'DPD Core';
             MinValue = 0;
-            TableRelation = Object.ID WHERE(Type = CONST(Report));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
             ValidateTableRelation = false;
         }
-        field(491; "DPD Core def. Pack. Weight"; Decimal)
+        field(491; "DPD Core Def. Pack. Weight"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'DPD Core default Package Weight KG';
-            Description = 'DPD Core';
+            Caption = 'DPD Core Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(492; "DPD Core Label File Type"; Option)
+        field(492; "DPD Core Label File Type"; Enum "BET FN Shipping Agent Label File Type")
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Label File Type';
-            Description = 'DPD Core';
-            OptionCaption = 'PDF,GIF,JPG,PNG,ZPL';
-            OptionMembers = PDF,GIF,JPG,PNG,ZPL;
         }
         field(493; "DPD Core Label Size"; Option)
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core Label Size';
-            Description = 'DPD Core';
             OptionCaption = 'A4,A6,A7';
             OptionMembers = A4,A6,A7;
         }
@@ -595,420 +512,342 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'DPD Core 2D Barcode';
-            Description = 'DPD Core';
         }
-        field(500; "DHL Archive Request Vers."; Code[20])
+        #endregion
+        #region DHL Versenden
+        field(500; "DHL Shipping Archive Request"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Archive Request Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Archive Request';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(501; "DHL Archive Response Vers."; Code[20])
+        field(501; "DHL Shipping Archive Response"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Archive Response Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Archive Response';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(510; "DHL Application ID Vers."; Text[30])
+        field(510; "DHL Shipping Application ID"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Application ID Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Application ID';
         }
-        field(511; "DHL Application Token Vers."; Text[30])
+        field(511; "DHL Shipping Application Token"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Application Token Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Application Token';
         }
-        field(520; "DHL Url Vers. SOAP"; Code[20])
+        field(520; "DHL Shipping Url SOAP"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Url Versenden SOAP';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Url SOAP';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(521; "DHL Url Vers. REST"; Code[20])
+        field(521; "DHL Shipping Url REST"; Code[20])
         {
-
-            Caption = 'DHL Url Versenden REST';
+            Caption = 'DHL Shipping Url REST';
             DataClassification = CustomerContent;
-            Description = 'DHL Versenden';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(530; "DHL Test Url Vers. SOAP"; Code[20])
+        field(530; "DHL Shipping Test Url SOAP"; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Url Versenden SOAP';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Test Url SOAP';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(531; "DHL Test Url Vers. REST"; Code[20])
+        field(531; "DHL Shipping Test Url REST"; Code[20])
         {
-
-            Caption = 'DHL Test Url Versenden REST';
+            Caption = 'DHL Shipping Test Url REST';
             DataClassification = CustomerContent;
-            Description = 'DHL Versenden';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(540; "DHL Test Mode Vers."; Boolean)
+        field(540; "DHL Shipping Test Mode"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Mode Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Test Mode';
         }
-        field(550; "DHL Developer ID Vers."; Text[30])
+        field(550; "DHL Shipping Developer ID"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Developer ID Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Developer ID';
         }
-        field(560; "DHL Dev. Password Vers."; Text[30])
+        field(560; "DHL Shipping Dev. Password"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Developer Password Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Developer Password';
         }
-        field(570; "DHL Cis User Vers."; Text[30])
+        field(570; "DHL Shipping Cis User"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Cis User Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Cis User';
         }
-        field(571; "DHL Cis Signature Vers."; Text[30])
+        field(571; "DHL Shipping Cis Signature"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Cis Signature Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Cis Signature';
         }
-        field(572; "DHL Cis EKP Vers."; Text[30])
+        field(572; "DHL Shipping Cis EKP"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Cis EKP Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Cis EKP';
         }
-        field(575; "DHL Test Cis User Vers."; Text[30])
+        field(575; "DHL Shipping Test Cis User"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Cis User Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Test Cis User';
         }
-        field(576; "DHL Test Cis Signature Vers."; Text[30])
+        field(576; "DHL Shpg. Test Cis Signature"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Cis Signature Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Test Cis Signature';
         }
-        field(577; "DHL Test Cis EKP Vers."; Text[30])
+        field(577; "DHL Shipping Test Cis EKP"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Test Cis EKP Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Test Cis EKP';
         }
-        field(580; "DHL Label Report No. Vers."; Integer)
+        field(580; "DHL Shipping Label Report No."; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = 'DHL Label Report No. Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Label Report No.';
             MinValue = 0;
-            TableRelation = Object.ID WHERE(Type = CONST(Report));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
             ValidateTableRelation = false;
         }
-        field(590; "DHL def. Pack. Weight Vers."; Decimal)
+        field(590; "DHL Shipping Def. Pack. Weight"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL default Package Weight KG Versenden';
-            Description = 'DHL Versenden';
+            Caption = 'DHL Shipping Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(591; "DHL Label File Type Vers."; Option)
+        field(591; "DHL Shipping Label File Type"; Enum "BET FN Shipping Agent Label File Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'DHL Label File Type Versenden';
-            Description = 'DHL Versenden';
-            OptionCaption = 'PDF,GIF,JPG,PNG,ZPL';
-            OptionMembers = PDF,GIF,JPG,PNG,ZPL;
+            Caption = 'DHL Shipping Label File Type';
         }
+        #endregion
+        #region PCH
         field(600; "PCH Archive Request"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'PCH Archive Request';
-            Description = 'PCH';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(601; "PCH Archive Response"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'PCH Archive Response';
-            Description = 'PCH';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(610; "PCH Webservice Password"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'PCH Webservice Password';
-            Description = 'PCH';
         }
         field(611; "PCH Webservice User"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'PCH Webservice User ';
-            Description = 'PCH';
+            Caption = 'PCH Webservice User';
         }
         field(612; "PCH Webservice License"; Text[30])
         {
             DataClassification = CustomerContent;
-            Caption = 'PCH Webservice Lizenz';
-            Description = 'PCH';
+            Caption = 'PCH Webservice Licence';
         }
         field(620; "PCH Url"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'PCH Url';
-            Description = 'PCH';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
         field(640; "PCH Test Mode"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'PCH Test Mode';
-            Description = 'PCH';
         }
         field(680; "PCH Label Report No."; Integer)
         {
             DataClassification = CustomerContent;
             BlankZero = true;
-            Caption = 'PCH Label Report No. ';
-            Description = 'PCH';
+            Caption = 'PCH Label Report No.';
             MinValue = 0;
-            TableRelation = Object.ID WHERE(Type = CONST(Report));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
             ValidateTableRelation = false;
         }
-        field(690; "PCH def. Pack. Weight"; Decimal)
+        field(690; "PCH Def. Pack. Weight"; Decimal)
         {
             DataClassification = CustomerContent;
-            Caption = 'PCH default Package Weight KG ';
-            Description = 'PCH';
+            Caption = 'PCH Default Package Weight (kg)';
             MinValue = 0;
         }
-        field(691; "PCH Label File Type"; Option)
+        field(691; "PCH Label File Type"; Enum "BET FN Shipping Agent Label File Type")
         {
             DataClassification = CustomerContent;
-            Caption = 'PCH Label File Type ';
-            Description = 'PCH';
-            OptionCaption = 'PDF,GIF,JPG,PNG,ZPL2';
-            OptionMembers = PDF,GIF,JPG,PNG,ZPL2;
+            Caption = 'PCH Label File Type';
         }
-        field(692; "PCH Label Size"; Option)
+        field(692; "PCH Label Size"; Enum "BET FN Shipping Agent Label PCH Label Size")
         {
             DataClassification = CustomerContent;
-            Caption = '<PCH Label Größe>';
-            OptionCaption = '200,300,600';
-            OptionMembers = "200","300","600";
+            Caption = 'PCH Label Size';
         }
-        field(693; "PCH Label Layout"; Option)
+        field(693; "PCH Label Layout"; Enum "BET FN Shipping Agent Label PCH Label Layout")
         {
             DataClassification = CustomerContent;
-            Description = 'PCH';
-            OptionCaption = 'A5,A6,A7';
-            OptionMembers = A5,A6,A7;
+            Caption = 'PC Label Layout';
         }
-        field(700; "DHL Archive Request Express"; Code[20])
+        #endregion
+        #region DHL Express
+        field(700; "DHL Express Archive Request"; Code[20])
         {
-
-            Caption = 'DHL Archive Request Express';
+            Caption = 'DHL Express Archive Request';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(701; "DHL Archive Response Express"; Code[20])
+        field(701; "DHL Express Archive Response"; Code[20])
         {
-
-            Caption = 'DHL Archive Response Express';
+            Caption = 'DHL Express Archive Response';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(710; "DHL Username Express"; Text[30])
+        field(710; "DHL Express Username"; Text[30])
         {
-
-            Caption = 'DHL Username Express';
+            Caption = 'DHL Express Username';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
         }
-        field(711; "DHL Password Express"; Text[30])
+        field(711; "DHL Express Password"; Text[30])
         {
-
-            Caption = 'DHL Password Express';
+            Caption = 'DHL Express Password';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
         }
-        field(712; "DHL Account Express"; Text[30])
+        field(712; "DHL Express Account"; Text[30])
         {
-
-            Caption = 'DHL Account Express';
+            Caption = 'DHL Express Account';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
         }
-        field(720; "DHL Url Express"; Code[20])
+        field(720; "DHL Express Url"; Code[20])
         {
-
-            Caption = 'DHL Url Express';
+            Caption = 'DHL Express Url';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(730; "DHL Test Url Express"; Code[20])
+        field(730; "DHL Express Test Url"; Code[20])
         {
-
-            Caption = 'DHL Test Url Express';
+            Caption = 'DHL Express Test Url';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
             TableRelation = "BET FN Shpg Agt Lbl URL".Code;
         }
-        field(740; "DHL Test Mode Express"; Boolean)
+        field(740; "DHL Express Test Mode"; Boolean)
         {
-
-            Caption = 'DHL Test Mode Express';
+            Caption = 'DHL Express Test Mode';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
         }
-        field(750; "DHL Test Username Express"; Text[30])
+        field(750; "DHL Express Test Username"; Text[30])
         {
-
-            Caption = 'DHL Test Username Express';
+            Caption = 'DHL Express Test Username';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
         }
-        field(760; "DHL Test Password Express"; Text[30])
+        field(760; "DHL Express Test Password"; Text[30])
         {
-
-            Caption = 'DHL Test Password Express';
+            Caption = 'DHL Express Test Password';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
         }
-        field(761; "DHL Test Account Express"; Text[30])
+        field(761; "DHL Express Test Account"; Text[30])
         {
-
-            Caption = 'DHL Test Account Express';
+            Caption = 'DHL Express Test Account';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
         }
-        field(770; "DHL Def. Pickup Time Express"; Time)
+        field(770; "DHL Express Def. Pickup Time"; Time)
         {
-
-            Caption = 'Default Pickup Time';
+            Caption = 'DHL Express Default Pickup Time';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
         }
-        field(771; "DHL Def. Pack. Length"; Decimal)
+        field(771; "DHL Express Def. Pack. Length"; Decimal)
         {
-
             BlankZero = true;
-            Caption = 'DHL Def. Pack. Length (cm)';
+            Caption = 'DHL Express Def. Pack. Length (cm)';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
             InitValue = 0.5;
             MaxValue = 120;
             MinValue = 0.5;
         }
-        field(772; "DHL Def. Pack. Width"; Decimal)
+        field(772; "DHL Express Def. Pack. Width"; Decimal)
         {
-
             BlankZero = true;
-            Caption = 'DHL Def. Pack. Width (cm)';
+            Caption = 'DHL Express Def. Pack. Width (cm)';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
             InitValue = 0.5;
             MaxValue = 100;
             MinValue = 0.5;
         }
-        field(773; "DHL Def. Pack. Height"; Decimal)
+        field(773; "DHL Express Def. Pack. Height"; Decimal)
         {
-
             BlankZero = true;
-            Caption = 'DHL Def. Pack. Height (cm)';
+            Caption = 'DHL Express Def. Pack. Height (cm)';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
             InitValue = 0.5;
             MaxValue = 160;
             MinValue = 0.5;
         }
-        field(780; "DHL Label Report No. Express"; Integer)
+        field(780; "DHL Express Label Report No."; Integer)
         {
-
             BlankZero = true;
-            Caption = 'DHL Label Report No. Express';
+            Caption = 'DHL Express Label Report No.';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
             MinValue = 0;
-            TableRelation = Object.ID WHERE(Type = CONST(Report));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Report));
             ValidateTableRelation = false;
         }
-        field(790; "DHL def. Pack. Weight Express"; Decimal)
+        field(790; "DHL Express Def. Pack. Weight"; Decimal)
         {
-
-            Caption = 'DHL default Package Weight KG Express';
+            Caption = 'DHL Express Default Package Weight (kg)';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
             MinValue = 0;
         }
-        field(791; "DHL Label File Type Express"; Option)
+        field(791; "DHL Express Label File Type"; Enum "BET FN Shipping Agent Label File Type")
         {
-
             Caption = 'DHL Label File Type Express';
             DataClassification = CustomerContent;
-            Description = 'DHL Express';
-            OptionCaption = 'PDF,GIF,JPG,PNG,ZPL';
-            OptionMembers = PDF,GIF,JPG,PNG,ZPL;
         }
+        #endregion
+        #region Internal
         field(1000; "Attachment Type for Label"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Attachment Type for Label';
-            Description = 'Internal';
             TableRelation = "BET FN Attachment Type".Code;
         }
         field(1001; "Create FN Document"; Boolean)
         {
             DataClassification = CustomerContent;
-            Caption = 'Create FN Dokument';
-            Description = 'Internal';
+            Caption = 'Create Fashion Document';
         }
         field(1002; "Create Link"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Create Link';
-            Description = 'Internal';
         }
         field(1003; "Attachment Type for Exp. Doc."; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Attachment Type for Export Documents';
-            Description = 'Internal';
             TableRelation = "BET FN Attachment Type".Code;
         }
         field(1004; "Attachment Type Return Label"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Attachment Type for Return Label';
-            Description = 'Internal';
             TableRelation = "BET FN Attachment Type".Code;
         }
         field(1010; "Archive Request Files"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Archive Request Files';
-            Description = 'Internal';
         }
         field(1020; "Archive Reponse Files"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Archive Reponse Files';
-            Description = 'Internal';
 
             trigger OnValidate()
             begin
@@ -1020,7 +859,6 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Archive Reponse only Errors';
-            Description = 'Internal';
 
             trigger OnValidate()
             begin
@@ -1028,9 +866,9 @@ table 5232727 "BET FN Shipping Agt Lbl Setup"
                     "Archive Reponse Files" := true;
             end;
         }
-        field(66000; "UPS own Auth. Count"; Integer)
+        #endregion
+        field(5079200; "UPS own Auth. Count"; Integer)
         {
-
             CalcFormula = Count("BET FN Shipping Agt Own Authn" WHERE("Interface Type" = CONST(UPS)));
             Caption = 'UPS own Auth. Count';
             Editable = false;

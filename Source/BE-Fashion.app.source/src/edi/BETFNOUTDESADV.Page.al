@@ -4,8 +4,7 @@
 /// </summary>
 page 5079496 "BET FN OUT DESADV"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'OUT DESADV';
     DeleteAllowed = false;
     Editable = false;
@@ -13,6 +12,7 @@ page 5079496 "BET FN OUT DESADV"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN OUT DESADV Header";
+    UsageCategory = None;
 
     layout
     {

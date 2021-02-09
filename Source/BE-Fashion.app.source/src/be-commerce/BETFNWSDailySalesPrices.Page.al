@@ -7,7 +7,7 @@ page 5407580 "BET FN WS Daily Sales Prices"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Webshop Daily Sales Prices';
     PageType = List;
     SourceTable = "BET FN WS Daily Sales Price";

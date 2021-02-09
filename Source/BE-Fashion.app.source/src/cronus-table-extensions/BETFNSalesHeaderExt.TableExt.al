@@ -386,9 +386,31 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             TableRelation = "BET FN Agent";
 
             trigger OnValidate()
+            var
+                RecreateProvLinesMsg: Label 'If you change %1, the existing commission lines will be deleted and new commission lines based on the new information on the header will be created.\\Do you want to continue?', Comment = '%1: FieldCaption';
+                BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
+                UpdateSalesLines: Boolean;
             begin
-                TestStatusOpen();
-                UpdateSalesLines(FieldCaption("BET FN Agent No"), false);
+                Rec.TestField(Status, Rec.Status::Open);
+
+                if (Rec."BET FN Agent No" <> xRec."BET FN Agent No") and
+                  (Rec."BET FN Agent No" <> '')
+                then begin
+                    BETFNDocumentCommissionLn.Reset();
+                    BETFNDocumentCommissionLn.SetRange("Document Type", Rec."Document Type");
+                    BETFNDocumentCommissionLn.SetRange("Document No.", Rec."No.");
+                    if BETFNDocumentCommissionLn.IsEmpty then begin
+                        UpdateSalesLines := true
+                    end else begin
+                        if GetHideValidationDialog then
+                            UpdateSalesLines := true
+                        else
+                            UpdateSalesLines := DIALOG.Confirm(RecreateProvLinesMsg, false, Rec.FieldCaption("BET FN Agent No"));
+                    end;
+                end;
+
+                if UpdateSalesLines then
+                    UpdateSalesLines(FieldCaption("BET FN Agent No"), false);
             end;
         }
         field(5079362; "BET FN Option Order"; Boolean)

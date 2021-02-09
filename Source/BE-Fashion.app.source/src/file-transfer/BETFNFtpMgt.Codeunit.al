@@ -342,7 +342,6 @@ codeunit 5407595 "BET FN Ftp Mgt"
         exit(FileTxt);
     end;
 
-    [Scope('OnPrem')]
     procedure GetMD5Checksum(var InStream_P: InStream): Text
     var
         CryptographyManagement_LC: Codeunit "Cryptography Management";

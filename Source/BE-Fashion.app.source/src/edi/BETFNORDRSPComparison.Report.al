@@ -5,7 +5,7 @@
 report 5079453 "BET FN ORDRSP Comparison"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ORDRSPComparison.rdlc';
     Caption = 'ORDRSP Comparison';

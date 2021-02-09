@@ -10,7 +10,7 @@ page 5232589 "BET FN Stock Value Entries"
     // BEDAV SF 22.04.15 Felder ein/ausblenden
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Stock Value Entries';
     DataCaptionExpression = GetCaption();
     Editable = false;

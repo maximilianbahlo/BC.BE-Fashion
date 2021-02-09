@@ -13,6 +13,7 @@ page 5407685 "BET FN Scan Check Brick"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN Scan Check Line";
+    UsageCategory = None;
 
     layout
     {
@@ -58,7 +59,7 @@ page 5407685 "BET FN Scan Check Brick"
                                 Rec := ScanCheckLine_LT;
                             /*
                             SETRANGE("Line No.",Line_L);
-                            IF FINDLAST THEN;
+                            IF FindLast() THEN;
                             SETRANGE("Line No.");
                             */
                         end;

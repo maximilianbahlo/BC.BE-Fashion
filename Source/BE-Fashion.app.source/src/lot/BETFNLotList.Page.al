@@ -7,8 +7,8 @@ page 5079213 "BET FN Lot List"
     // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
 
     ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'Lot List';
+    UsageCategory = Lists;
+    Caption = 'Lots';
     CardPageID = "BET FN Lot Card";
     DataCaptionFields = "Item No.", "Lot Code";
     Editable = false;

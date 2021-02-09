@@ -21,7 +21,6 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         Description_G: Text[30];
         DestinationNotFoundErr: Label 'Destination not found.';
 
-    [Scope('OnPrem')]
     procedure RecordIntoItemJournalLine(ItemJournalLine_PT: Record "Item Journal Line"; Barcode_P: Code[18]; Multiplicator_P: Decimal)
     var
         ItemJournalLine_LT: Record "Item Journal Line";
@@ -261,7 +260,6 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         StocktShelfProtEntry_LT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckBarcode(Barcode_P: Code[18]; var BarcodeType_P: Option Default,"Single Ident","Group Ident",EAN): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -317,7 +315,6 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         exit(false);
     end;
 
-    [Scope('OnPrem')]
     procedure SetReturnValues(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; Description_P: Text[30])
     begin
         // BEDAV USC 03.11.15 ColourCode_P Code10=>Code35

@@ -4,13 +4,13 @@
 /// </summary>
 page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Warehouse Receipt Line Matrix';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "Warehouse Receipt Line";
+    UsageCategory = None;
 
     layout
     {

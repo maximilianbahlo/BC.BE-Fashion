@@ -5,10 +5,10 @@
 page 5232567 "BET FN Package Archive"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Package Archive';
     Editable = false;
-    PageType = ListPlus;
+    PageType = List;
     SourceTable = "BET FN Package Header Archive";
 
     layout

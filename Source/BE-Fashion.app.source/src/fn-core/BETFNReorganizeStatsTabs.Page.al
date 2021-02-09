@@ -11,13 +11,12 @@ page 5079335 "BET FN Reorganize Stats Tabs"
     //                     - Variablen "ProductGroup_GT", "ProdGroupCreate_G", "ProdGroupDel_G" gelöscht
     //                     - Fkt. "ProdGroupCreateGOnPush" gelöscht
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Reorganize statistic tables';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "BET FN Fashion Setup";
+    UsageCategory = None;
 
     layout
     {

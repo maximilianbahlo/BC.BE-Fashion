@@ -7,7 +7,7 @@ page 5232702 "BET FN Gratification Entries"
     // BEDAV THK 23.04.14 - komplett überarbeitet
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Gratification Entries';
     DataCaptionFields = "Document No.";
     Editable = false;

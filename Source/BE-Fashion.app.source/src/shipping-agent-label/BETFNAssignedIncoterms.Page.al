@@ -1,13 +1,11 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 page 5232695 "BET FN Assigned Incoterms"
 {
-    // beterna bsf 29.10.2018 Objekte erstellt
-
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Assigned Incoterms';
     PageType = List;
     SourceTable = "BET FN Assigned Incoterm";
@@ -18,17 +16,17 @@ page 5232695 "BET FN Assigned Incoterms"
         {
             repeater(Group)
             {
-                field("Ship. Method Code"; "Ship. Method Code")
+                field("Ship. Method Code"; Rec."Ship. Method Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ship. Method Code.';
                 }
-                field(Incoterm; Incoterm)
+                field(Incoterm; Rec.Incoterm)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Incoterm.';
                 }
-                field(Description; Description)
+                field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Description.';

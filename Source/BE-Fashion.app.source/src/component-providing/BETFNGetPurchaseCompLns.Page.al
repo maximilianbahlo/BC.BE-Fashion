@@ -7,7 +7,7 @@ page 5407832 "BET FN Get Purchase Comp Lns"
     // beterna MTH 25.07.18 KBS
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Get Purchase Component Lines';
     Editable = false;
     PageType = List;

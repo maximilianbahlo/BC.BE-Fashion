@@ -4,8 +4,7 @@
 /// </summary>
 page 5079475 "BET FN OUT INVRPT"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'OUT INVRPT';
     DeleteAllowed = false;
     Editable = false;
@@ -13,6 +12,7 @@ page 5079475 "BET FN OUT INVRPT"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN OUT INVRPT Header";
+    UsageCategory = None;
 
     layout
     {

@@ -6,8 +6,6 @@ page 5138640 "BET FN Planning Document"
 {
     // BEDAV ASH 141104 : Funktion zum Aktualisieren der Beschreibungsfelder im Beleg
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Planning Document';
     DataCaptionFields = Description;
     PageType = Card;

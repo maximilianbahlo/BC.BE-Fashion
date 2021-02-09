@@ -7,8 +7,6 @@ page 5079467 "BET FN IN SLSRPT"
     // BEDAV BL 01.02.2017 : Page Layout angeglichen
     // beterna BL 30.07.2018 : Layout
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'IN SLSRPT';
     DeleteAllowed = false;
     Editable = false;
@@ -16,6 +14,7 @@ page 5079467 "BET FN IN SLSRPT"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN IN SLSRPT Header";
+    UsageCategory = None;
 
     layout
     {

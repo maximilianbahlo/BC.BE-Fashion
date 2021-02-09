@@ -33,7 +33,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         WebshopMgt_LC.CreateHistoricalDocuments(SalesHeader, SalesInvHdrNo, RetRcpHdrNo, SalesCrMemoHdrNo);
 
         // [cronus-object-functions] "Shipped Not Invoiced" auf Verkaufslieferung setzen.
-        SalesPostFunctions_LC.SetShippedNotInvoicedOnSalesShptHeader(SalesInvHdrNo);
+        SalesPostFunctions_LC.SetShippedNotInvoicedOnSalesShptHeader(SalesShptHdrNo, SalesInvHdrNo);
 
         // [transfer-customer] Innercompanybelege für Umlagerungsdebitoren buchen.
         TransferCustomerMgt_LC.PostInnerCompanyDocuments(SalesHeader);
@@ -146,18 +146,27 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     local procedure OnBeforeReturnRcptLineInsert_FN(var ReturnRcptLine: Record "Return Receipt Line"; ReturnRcptHeader: Record "Return Receipt Header"; SalesLine: Record "Sales Line"; CommitIsSuppressed: Boolean)
     var
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         // [cronus-object-functions] FN-Felder füllen auf Return Receipt Line.
         SalesPostFunctions_LC.FillFNFieldsInInsertReturnReceiptLine_FN(ReturnRcptLine, ReturnRcptHeader, SalesLine);
+
+        // [invoiced-qty] Bei direkter Fakturierung & Lieferung einer VK-Reklamation auch Quantity in Invoice füllen.
+        BETFNInvoicedQtyMgt.SetQtyInCrMemoFieldsForShipAndInvoice(ReturnRcptLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeSalesShptLineInsert', '', false, false)]
     local procedure OnBeforeSalesShptLineInsert_FN(var SalesShptLine: Record "Sales Shipment Line"; SalesShptHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; CommitIsSuppressed: Boolean; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line")
     var
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
+        BETFNSalesShipmentLnFuncs: Codeunit "BET FN Sales Shipment Ln Funcs";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         // [cronus-object-functions] FN-Felder füllen auf Sales Shipment Line.
         SalesPostFunctions_LC.FillFNFieldsInInsertShipmentLine_FN(SalesShptLine, SalesShptHeader, SalesLine, PostedWhseShipmentLine);
+
+        // [invoiced-qty] Bei direkter Fakturierung & Liefrung eines VK-Auftrages auch Quantity in Invoice füllen.
+        BETFNInvoicedQtyMgt.SetQtyInInvoiceFieldsForShipAndInvoice(SalesShptLine);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeTempPrepmtSalesLineInsert', '', false, false)]
@@ -332,5 +341,6 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         // [transfer-customer] Buchung für Umlagerungsdebitor deaktivieren.
         TransferCustomerMgt_LC.DisableForTransferCustomer(SalesHeader, IsHandled);
     end;
+
 }
 

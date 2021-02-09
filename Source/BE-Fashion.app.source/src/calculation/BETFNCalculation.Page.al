@@ -7,13 +7,12 @@ page 5138673 "BET FN Calculation"
     // BEDAV THK 09.05.16 - Global Var. VendorName_G: Length 30 -> leer
     // BEDAV SF 18.07.16 #852 VK PReis angelegen
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Calculation';
     PageType = Document;
     PopulateAllFields = true;
     SourceTable = "BET FN Calculation Header";
     SourceTableView = SORTING("Item No.", Season);
+    UsageCategory = None;
 
     layout
     {

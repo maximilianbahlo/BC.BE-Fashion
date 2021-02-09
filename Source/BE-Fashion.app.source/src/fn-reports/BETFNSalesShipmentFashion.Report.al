@@ -19,7 +19,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
     // beterna LS 25.06.2018 : Matrixdruck bei "ShowInternalInfo" deaktivieren
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesShipmentFN.rdlc';
 

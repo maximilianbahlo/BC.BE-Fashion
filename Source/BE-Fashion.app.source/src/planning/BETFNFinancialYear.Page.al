@@ -5,7 +5,7 @@
 page 5138648 "BET FN Financial Year"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Financial Year';
     PageType = List;
     SourceTable = "BET FN Financial Year";

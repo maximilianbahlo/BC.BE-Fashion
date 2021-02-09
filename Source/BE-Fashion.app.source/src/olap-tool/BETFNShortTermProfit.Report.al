@@ -9,7 +9,7 @@ report 5407613 "BET FN Short Term Profit"
     // FN CLI 20.01.16 Ausführungsmodus geändert
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ShortTermProfit.rdlc';
 

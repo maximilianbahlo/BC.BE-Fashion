@@ -11,6 +11,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     PromotedActionCategories = 'New,Process,Report,Location';
     SourceTable = "BET FN MDE Process";
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {
@@ -207,11 +208,11 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         // if MDEProcess_GTT."Location Code" <> '' then begin
         //     ScanState_G := ScanState_G::Bin;
         //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + Text001_L + ',colour:normal');
-        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'keypressevent:true,title:' + Text002_L + ',scanactive:false');
+        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'keypressevent:true,title:' + Text002_L + ',scanactive:false,focus:true');
         // end else begin
         //     ScanState_G := ScanState_G::Location;
         //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PushButton), Format(NodeID_G::GuidingButtonID), '', 'value:' + Text005_L + ',colour:normal');
-        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'keypressevent:true,title:' + Text004_L + ',scanactive:false');
+        //     CurrPage.Xpansion.AddElement(Format(XpansionElements_G::PutBox), Format(NodeID_G::PutBoxID), '', 'keypressevent:true,title:' + Text004_L + ',scanactive:false,focus:true');
         // end;
 
         // CurrPage.Xpansion.AddElement(Format(XpansionElements_G::ToggleSwitch), Format(NodeID_G::ToggleSwitchID), '', 'value:' + Text003_L + ',active:false');

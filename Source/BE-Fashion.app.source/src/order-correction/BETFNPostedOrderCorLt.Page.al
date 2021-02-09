@@ -5,12 +5,12 @@
 page 5232572 "BET FN Posted Order Cor Lt"
 {
     ApplicationArea = All;
-    Caption = 'Posted Order Correction List';
+    Caption = 'Posted Order Corrections';
     CardPageID = "BET FN Posted Order Correction";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Posting Order Cor Hdr";
-    UsageCategory = Lists;
+    UsageCategory = History;
 
     layout
     {

@@ -9,7 +9,7 @@ page 5138706 "BET FN Property Text Header"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Property Text Header";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

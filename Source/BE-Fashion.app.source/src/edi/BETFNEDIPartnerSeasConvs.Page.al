@@ -8,7 +8,7 @@ page 5407774 "BET FN EDI Partner Seas Convs"
     // BEDAV BL 05.04.2016 : Color Cylce entfernt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'EDI Partner Season Conversions';
     DelayedInsert = true;
     PageType = List;

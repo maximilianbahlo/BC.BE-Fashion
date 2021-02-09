@@ -5,7 +5,7 @@
 report 5079202 "BET FN Add Seq To Item Vrnt"
 {
     Caption = 'ReportName';
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     ApplicationArea = All;
     ProcessingOnly = true;
 

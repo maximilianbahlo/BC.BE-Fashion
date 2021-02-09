@@ -211,7 +211,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         InventoryBuffer_LTT.Reset();
         if InventoryBuffer_LTT.FindSet then begin
             repeat
-                CreateAndRegPhysInvtMDE(InventoryBuffer_LTT, WorkDate, InventoryBuffer_LTT.Quantity, Quantity_L, '', DATABASE::"BET FN MDE Process", MDEProcess_PT.Type, '', 0, true);
+                CreateAndRegPhysInvtMDE(InventoryBuffer_LTT, WorkDate, InventoryBuffer_LTT.Quantity, Quantity_L, '', Database::"BET FN MDE Process", MDEProcess_PT.Type, '', 0, true);
             until InventoryBuffer_LTT.Next() = 0;
         end;
 
@@ -243,7 +243,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     procedure SetParametersBeforeRegister(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var HideDialog_P: Boolean)
     begin
         if (WarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Phys. Inventory") and WarehouseJournalLine_PT."Phys. Inventory" and
-           (WarehouseJournalLine_PT."Source Type" = DATABASE::"BET FN MDE Process")
+           (WarehouseJournalLine_PT."Source Type" = Database::"BET FN MDE Process")
         then begin
             HideDialog_P := true;
         end;
@@ -282,7 +282,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             Message(NoLocationFoundMsg, UserId);
             exit;
         end;
-        if PAGE.RunModal(PAGE::"Location List", Location_LT) = ACTION::LookupOK then begin
+        if Page.RunModal(Page::"Location List", Location_LT) = Action::LookupOK then begin
             MDEProcess_PT."Location Code" := Location_LT.Code;
             MDEProcess_PT.Modify();
         end;
@@ -293,7 +293,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     begin
         MDEProcess_PT.Reset();
         MDEProcess_PT.SetCurrentKey("Item No.", Colour, "Size Run", Size, "Lot No.", "Serial No.");
-        PAGE.Run(PAGE::"BET FN MDE Scans", MDEProcess_PT);
+        Page.Run(Page::"BET FN MDE Scans", MDEProcess_PT);
     end;
 
 
@@ -304,7 +304,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordLine_LT.Reset();
         PhysInvtRecordLine_LT.SetRange("Order No.", MDEProcess_PT."Phys. Inventory Order No.");
         PhysInvtRecordLine_LT.SetRange("Recording No.", MDEProcess_PT."Phys. Inventory Recording No.");
-        PAGE.Run(PAGE::"BET FN MDE Phys Invt Rcdgs", PhysInvtRecordLine_LT);
+        Page.Run(Page::"BET FN MDE Phys Invt Rcdgs", PhysInvtRecordLine_LT);
     end;
 
 
@@ -350,7 +350,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtOrderHeader_LT.Reset();
         PhysInvtOrderHeader_LT.SetRange("Location Code", MDEProcess_PT."Location Code");
         PhysInvtOrderHeader_LT.SetRange(Status, PhysInvtOrderHeader_LT.Status::Open);
-        if PAGE.RunModal(PAGE::"Physical Inventory Orders", PhysInvtOrderHeader_LT) = ACTION::LookupOK then begin
+        if Page.RunModal(Page::"Physical Inventory Orders", PhysInvtOrderHeader_LT) = Action::LookupOK then begin
             MDEProcess_PT."Phys. Inventory Order No." := PhysInvtOrderHeader_LT."No.";
             MDEProcess_PT."Phys. Inventory Recording No." := 0;
             ResetMDEProcess(MDEProcess_PT);
@@ -368,7 +368,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordHeader_LT.Reset();
         PhysInvtRecordHeader_LT.SetRange("Order No.", MDEProcess_PT."Phys. Inventory Order No.");
         PhysInvtRecordHeader_LT.SetRange(Status, PhysInvtRecordHeader_LT.Status::Open);
-        if PAGE.RunModal(PAGE::"Phys. Inventory Recording List", PhysInvtRecordHeader_LT) = ACTION::LookupOK then begin
+        if Page.RunModal(Page::"Phys. Inventory Recording List", PhysInvtRecordHeader_LT) = Action::LookupOK then begin
             MDEProcess_PT."Phys. Inventory Recording No." := PhysInvtRecordHeader_LT."Recording No.";
             ResetMDEProcess(MDEProcess_PT);
             MDEProcess_PT.Modify();
@@ -574,7 +574,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseJournalLine_LT.Validate("Source Code", SourceCodeSetup_LT."Whse. Phys. Invt. Journal");
         WarehouseJournalLine_LT.Validate("Unit of Measure Code", Item_LT."Base Unit of Measure");
         WarehouseJournalLine_LT."Phys. Inventory" := true;
-        WarehouseJournalLine_LT."Source Type" := DATABASE::"BET FN MDE Process";
+        WarehouseJournalLine_LT."Source Type" := Database::"BET FN MDE Process";
         WarehouseJournalLine_LT."Source Subtype" := MDEProcess_LT.Type::"Phys. Inventory";
         WarehouseJournalLine_LT."Source No." := '';
         WarehouseJournalLine_LT."Source Line No." := 0;

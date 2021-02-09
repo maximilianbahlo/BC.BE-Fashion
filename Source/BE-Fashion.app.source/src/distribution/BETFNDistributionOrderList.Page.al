@@ -5,8 +5,8 @@
 page 5079291 "BET FN Distribution Order List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'Distribution Order List';
+    UsageCategory = Lists;
+    Caption = 'Distribution Orders';
     CardPageID = "BET FN Distribution Order";
     Editable = false;
     PageType = List;

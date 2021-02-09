@@ -9,6 +9,7 @@ page 5407693 "BET FN MDE Warehouse Stats Dtl"
     Editable = false;
     PageType = Document;
     SourceTable = "Warehouse Shipment Line";
+    UsageCategory = None;
 
     layout
     {

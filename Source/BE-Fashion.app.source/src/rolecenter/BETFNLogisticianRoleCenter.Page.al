@@ -195,8 +195,8 @@ page 5232603 "BET FN Logistician Role Center"
             action("Receipt Book List")
             {
                 ApplicationArea = All;
-                Caption = 'Receipt Book List';
-                Tooltip = 'Receipt Book List';
+                Caption = 'Receipt Books';
+                Tooltip = 'Receipt Books';
                 RunObject = Page "BET FN Receipt Book List";
             }
             action("Warehouse Receipts")
@@ -280,15 +280,15 @@ page 5232603 "BET FN Logistician Role Center"
                 action("Phys. Inventory Order List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Phys. Inventory Order List';
-                    Tooltip = 'Phys. Inventory Order List';
+                    Caption = 'Phys. Inventory Orders';
+                    Tooltip = 'Phys. Inventory Orders';
                     RunObject = Page "Physical Inventory Orders";
                 }
                 action("Phys. Inventory Recording List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Phys. Inventory Recording List';
-                    Tooltip = 'Phys. Inventory Recording List';
+                    Caption = 'Phys. Inventory Recordings';
+                    Tooltip = 'Phys. Inventory Recordings';
                     RunObject = Page "Phys. Inventory Recording List";
                 }
                 action("Posted Phys. Inventory Management")
@@ -301,15 +301,15 @@ page 5232603 "BET FN Logistician Role Center"
                 action("Posted Phys. Invt. Order List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Phys. Invt. Order List';
-                    Tooltip = 'Posted Phys. Invt. Order List';
+                    Caption = 'Posted Phys. Invt. Orders';
+                    Tooltip = 'Posted Phys. Invt. Orders';
                     RunObject = Page "Posted Phys. Invt. Order List";
                 }
                 action("Posted Phys. Inventory Recording List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Phys. Inventory Recording List';
-                    Tooltip = 'Posted Phys. Inventory Recording List';
+                    Caption = 'Posted Phys. Inventory Recordings';
+                    Tooltip = 'Posted Phys. Inventory Recordings';
                     RunObject = Page "Posted Phys. Invt. Rec. List";
                 }
             }
@@ -335,8 +335,8 @@ page 5232603 "BET FN Logistician Role Center"
                 action("Posted Whse. Shipment List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Whse. Shipment List';
-                    Tooltip = 'Posted Whse. Shipment List';
+                    Caption = 'Posted Whse. Shipments';
+                    Tooltip = 'Posted Whse. Shipments';
                     RunObject = Page "Posted Whse. Shipment List";
                 }
                 action("Posted Purchase Receipts")
@@ -377,8 +377,8 @@ page 5232603 "BET FN Logistician Role Center"
                 action("Freight Documents Archive")
                 {
                     ApplicationArea = All;
-                    Caption = 'Freight Documents Archive';
-                    Tooltip = 'Freight Documents Archive';
+                    Caption = 'Freight Documents Archives';
+                    Tooltip = 'Freight Documents Archives';
                     RunObject = Page "BET FN Freight Document Archs";
                 }
             }

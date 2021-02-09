@@ -14,7 +14,7 @@ report 5079414 "BET FN Package Content List"
     // beterna OW 01.07.20 #993 Barcodes: Font durch Bild ersetzt, Package Header - OnAfterGetRecord() angepasst
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PackageContentlist.rdlc';
 

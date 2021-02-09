@@ -8,6 +8,7 @@ page 5407678 "BET FN MDE Free Put Away"
 
     Caption = 'MDE Free Put-away';
     PageType = Document;
+    UsageCategory = None;
 
     layout
     {

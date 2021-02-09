@@ -183,7 +183,7 @@ table 5407677 "BET FN MDE Process"
             Caption = 'Next EAN For Pick';
             DataClassification = ToBeClassified;
         }
-        field(304; "Next Item Descr. For Pick"; Text[50])
+        field(304; "Next Item Descr. For Pick"; Text[100])
         {
             Caption = 'Nächste Next Item Description For Pick';
             DataClassification = ToBeClassified;
@@ -259,7 +259,7 @@ table 5407677 "BET FN MDE Process"
             Caption = 'Last Item Variant Scanned';
             DataClassification = ToBeClassified;
         }
-        field(402; "Last Item Description Scanned"; Text[50])
+        field(402; "Last Item Description Scanned"; Text[100])
         {
             Caption = 'Last Item Description Scanned';
             DataClassification = ToBeClassified;

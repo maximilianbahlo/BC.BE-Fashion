@@ -8,7 +8,7 @@ page 5138711 "BET FN Property Groups"
     Caption = 'Property Groups';
     PageType = List;
     SourceTable = "BET FN Property Groups";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

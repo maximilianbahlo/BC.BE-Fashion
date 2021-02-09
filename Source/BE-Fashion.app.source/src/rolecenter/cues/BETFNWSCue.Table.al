@@ -30,7 +30,7 @@ table 5407542 "BET FN WS Cue"
         {
 
             CalcFormula = Count("BET FN WS Change Queue" WHERE(Skip = CONST(false),
-                                                              "Sent Count" = CONST(0)));
+                                                              "No. of HTTP Requests" = CONST(0)));
             Caption = 'No. of open Webshop Changes';
             Editable = false;
             FieldClass = FlowField;

@@ -8,7 +8,7 @@ page 5407859 "BET FN Campaign Location Sched"
     // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "FilterString_G" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Campaign Location Schedule';
     DelayedInsert = true;
     PageType = List;

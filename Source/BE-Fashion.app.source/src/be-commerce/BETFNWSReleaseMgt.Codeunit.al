@@ -40,7 +40,7 @@ codeunit 5407545 "BET FN WS Release Mgt"
     end;
 
     [Scope('OnPrem')]
-    procedure CheckSingleItem(Item_PT: Record Item; SingleCall_P: Boolean)
+    procedure CheckSingleItem(Item_PT: Record Item; ShowDialog: Boolean)
     var
         WebshopItemSelection_LT: Record "BET FN WS Item Selection";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -49,7 +49,7 @@ codeunit 5407545 "BET FN WS Release Mgt"
         CancelledByUserErr: Label 'Cancelled by User.';
         ReleaseProcessedMsg: Label 'Release is processed.';
     begin
-        if SingleCall_P then
+        if ShowDialog then
             if not Confirm(StartReleaseOfItemQst, false, Item_PT."No.") then
                 Error(CancelledByUserErr);
 
@@ -59,23 +59,23 @@ codeunit 5407545 "BET FN WS Release Mgt"
         WebshopItemSelection_LT.SetRange("Webshop Item", true);
         if WebshopItemSelection_LT.FindSet() then begin
 
-            if SingleCall_P then
+            if ShowDialog then
                 DialogMgt_LC.OpenDialog(WebshopItemSelection_LT.Count(), CheckItemsLbl);
 
             repeat
-                if SingleCall_P then
+                if ShowDialog then
                     DialogMgt_LC.UpdateDialog(0);
 
-                CheckItemPerWebshopChannel(WebshopItemSelection_LT, SingleCall_P);
+                CheckItemPerWebshopChannel(WebshopItemSelection_LT, ShowDialog);
 
             until WebshopItemSelection_LT.Next() = 0;
 
-            if SingleCall_P then
+            if ShowDialog then
                 DialogMgt_LC.CloseDialog();
 
         end;
 
-        if SingleCall_P then
+        if ShowDialog then
             Message(ReleaseProcessedMsg);
     end;
 
@@ -118,7 +118,7 @@ codeunit 5407545 "BET FN WS Release Mgt"
         CheckSeason(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         // Prüfung der Beschreibung
-        // CheckDescription(WebshopItemSelectionItem_PT,WebshopItemSelectionVariant_LT,ErrorExist_L,TempItemError_LTT,TempItemVariantError_LTT);
+        CheckDescription(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);
 
         // Prüfung Default Store Category
         CheckAssignedWebshopCategory(WebshopItemSelectionItem_PT, WebshopItemSelectionVariant_LT, ErrorExist_L, TempItemError_LTT, TempItemVariantError_LTT);

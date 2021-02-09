@@ -7,7 +7,7 @@ page 5232684 "BET FN In Season Loc Ctrlg Mtx"
     // beterna BB GVO 15.11.17 - Feld "Location Name" hinzugefügt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'In-Season Controlling Branches';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -5,7 +5,7 @@
 page 5079269 "BET FN Warehouse Add Cst"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Whse. Additional Costs';
     PageType = List;

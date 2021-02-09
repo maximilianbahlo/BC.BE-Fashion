@@ -5,7 +5,7 @@
 page 5407699 "BET FN Posted Whse Add Cst"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = History;
     AutoSplitKey = true;
     Caption = 'Posted Whse. Additional Costs';
     DeleteAllowed = false;

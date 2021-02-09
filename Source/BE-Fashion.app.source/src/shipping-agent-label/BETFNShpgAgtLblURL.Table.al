@@ -1,10 +1,10 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 table 5079266 "BET FN Shpg Agt Lbl URL"
 {
-    Caption = 'Shipment Agent Label URL';
+    Caption = 'Shipping Agent Label URL';
     DrillDownPageID = "BET FN Shpg Agt Lbl URL";
     LookupPageID = "BET FN Shpg Agt Lbl URL";
 

@@ -5,7 +5,7 @@
 report 5079271 "BET FN Redistribution Document"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/RedistributionDocument.rdlc';
     Caption = 'Redistribution Document';

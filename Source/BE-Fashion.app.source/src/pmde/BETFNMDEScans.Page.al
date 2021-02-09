@@ -8,6 +8,7 @@ page 5407706 "BET FN MDE Scans"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN MDE Process";
+    UsageCategory = None;
 
     layout
     {

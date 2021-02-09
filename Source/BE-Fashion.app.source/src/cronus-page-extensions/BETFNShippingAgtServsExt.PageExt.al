@@ -145,14 +145,14 @@ pageextension 5079214 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent Se
                 ShippingAgent_LT.Code := GetFilter("Shipping Agent Code");
         end;
         ShowDhlIntra_G := ShippingAgent_LT."BET FN Interface Type" = ShippingAgent_LT."BET FN Interface Type"::"DHL Intraship";
-        ShowDhlVers_G := ShippingAgent_LT."BET FN Interface Type" = ShippingAgent_LT."BET FN Interface Type"::"DHL Versenden";
+        ShowDhlVers_G := ShippingAgent_LT."BET FN Interface Type" = ShippingAgent_LT."BET FN Interface Type"::"DHL Shipping";
         ShowDhlBoth_G := ShowDhlVers_G or ShowDhlIntra_G;
 
         ShowUps_G := ShippingAgent_LT."BET FN Interface Type" = ShippingAgent_LT."BET FN Interface Type"::UPS;
         ShowDpd_G := ShippingAgent_LT."BET FN Interface Type" in
-          [ShippingAgent_LT."BET FN Interface Type"::"DPD Cloud", ShippingAgent_LT."BET FN Interface Type"::"Core DPD"];
+          [ShippingAgent_LT."BET FN Interface Type"::"DPD Cloud", ShippingAgent_LT."BET FN Interface Type"::"DPD Core"];
 
-        ShowPCH_G := ShippingAgent_LT."BET FN Interface Type" = ShippingAgent_LT."BET FN Interface Type"::"Post CH";
+        ShowPCH_G := ShippingAgent_LT."BET FN Interface Type" = ShippingAgent_LT."BET FN Interface Type"::"Swiss Post";
 
         ShowInsuranceAmt_G := ShowDhlVers_G;
     end;

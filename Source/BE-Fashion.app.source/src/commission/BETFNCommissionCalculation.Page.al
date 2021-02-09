@@ -4,12 +4,12 @@
 /// </summary>
 page 5079328 "BET FN Commission Calculation"
 {
-    ApplicationArea = All;
+
     Caption = 'Commission Calculation';
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Status';
     SourceTable = "BET FN Commission Calcu Hdr";
-    UsageCategory = Lists;
+    UsageCategory = None;
 
     layout
     {

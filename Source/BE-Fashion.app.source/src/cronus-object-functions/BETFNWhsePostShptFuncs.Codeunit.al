@@ -174,21 +174,21 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         //    CreateInvoiceFromPstdWhseSh_FN(PostedWhseShpmtHeader_LT);
         //  END
 
-        // FN IC
+        // [intercompany]
         if WarehouseShipmentHeader_PT."BET FN Source Type" = Database::"Sales Line" then  // BEDAV CLI 05.10.15 Ticket #544
             ICPostingMgt_LC.CallCreateSalesShpmtTrans(WarehouseShipmentHeader_PT."Shipping No.", false);
 
-        // Webshop Historie
+        // [be-commerce] Webshop Historie
         if WarehouseShipmentHeader_PT."Last Shipping No." <> '' then
             PostedWhseShpmtHeader_LT.Get(WarehouseShipmentHeader_PT."Last Shipping No.")
         else
             PostedWhseShpmtHeader_LT.Get(WarehouseShipmentHeader_PT."Shipping No.");
         WebshopMgt_LC.InsertHistoricalWhseShipmentHeader(PostedWhseShpmtHeader_LT);
 
-        // Pakete archivieren
+        // [package] Pakete archivieren
         ArchivePackages(WarehouseShipmentHeader_PT);
 
-        // EDI Exportposten erstellen
+        // [edi] EDI Exportposten erstellen
         CheckDESADV_FN(PostedWhseShpmtHeader_LT);
     end;
 

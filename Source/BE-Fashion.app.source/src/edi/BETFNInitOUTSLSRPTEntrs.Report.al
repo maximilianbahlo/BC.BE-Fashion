@@ -4,10 +4,10 @@
 /// </summary>
 report 5079440 "BET FN Init OUT SLSRPT Entrs"
 {
-    // Initialisiert nachtrõglich OUT SLSRPT Posten fü³r einen Lieferanten
+    // Initialisiert nachträglich OUT SLSRPT Posten für einen Lieferanten
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Intialize OUT SLSRPT Entries';
     ProcessingOnly = true;
     UseRequestPage = false;

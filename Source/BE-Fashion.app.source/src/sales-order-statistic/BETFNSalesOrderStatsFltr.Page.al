@@ -255,7 +255,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                                 CancelReasonFilter_G := CancelReasonFilter_G + '|' + CancelReason_LT.Code;
 
                         // beterna CLI 06.09.19... #1338
-                        // SETFILTER("Order Type (var.) Filter",CancelReasonFilter_G);
+                        // SetFilter("Order Type (var.) Filter",CancelReasonFilter_G);
                         SetFilter("Cancel Reason Filter", CancelReasonFilter_G);
                         // ...beterna CLI 06.09.19
                     end;

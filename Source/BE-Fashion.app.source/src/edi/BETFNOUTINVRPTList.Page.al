@@ -5,7 +5,7 @@
 page 5079477 "BET FN OUT INVRPT List"
 {
     ApplicationArea = All;
-    Caption = 'OUT INVRPT List';
+    Caption = 'OUT INVRPTs';
     CardPageID = "BET FN OUT INVRPT";
     DeleteAllowed = false;
     Editable = false;

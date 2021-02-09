@@ -165,7 +165,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     NextLineNo_L := GetLastLabelPrintJobLineNo(LabelPrintJobHeader_LT);
 
                 Quantity_L := WarehouseReceiptLine_LT."Qty. Outstanding";
-                if (WarehouseReceiptLine_LT."Source Document" in [WarehouseReceiptLine_LT."Source Document"::"Purchase Order"]) or (WarehouseReceiptLine_LT."BET FN Source Document Fashion" in [WarehouseReceiptLine_LT."BET FN Source Document Fashion"::"Advice"]) then begin
+                if (WarehouseReceiptLine_LT."Source Document" in [WarehouseReceiptLine_LT."Source Document"::"Purchase Order", WarehouseReceiptLine_LT."Source Document"::Advice]) then begin
                     PurchaseLine_LT.Get(PurchaseLine_LT."Document Type"::Order, WarehouseReceiptLine_LT."BET FN Order No", WarehouseReceiptLine_LT."BET FN Order Line No");
                     UnitPrice_L := PurchaseLine_LT."BET FN Gross Sales Price LCY";
                     LabelPrice_L := PurchaseLine_LT."BET FN Label Price LCY";
@@ -264,7 +264,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     NextLineNo_L := GetLastLabelPrintJobLineNo(LabelPrintJobHeader_LT);
 
                 Quantity_L := PostedWhseReceiptLine_LT.Quantity;
-                if (PostedWhseReceiptLine_LT."Source Document" in [PostedWhseReceiptLine_LT."Source Document"::"Purchase Order"]) or (PostedWhseReceiptLine_LT."BET FN Source Document Fashion" in [PostedWhseReceiptLine_LT."BET FN Source Document Fashion"::Advice]) then begin
+                if (PostedWhseReceiptLine_LT."Source Document" in [PostedWhseReceiptLine_LT."Source Document"::"Purchase Order", PostedWhseReceiptLine_LT."Source Document"::"Advice"]) then begin
                     PurchaseLine_LT.Get(PurchaseLine_LT."Document Type"::Order, PostedWhseReceiptLine_LT."BET FN Order No", PostedWhseReceiptLine_LT."BET FN Order Line No");
                     UnitPrice_L := PurchaseLine_LT."BET FN Gross Sales Price LCY";
                     LabelPrice_L := PurchaseLine_LT."BET FN Label Price LCY";
@@ -1128,18 +1128,20 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     var
         NextLineNo_L: Integer;
     begin
-        NextLineNo_L := GetLastLabelPrintJobTrackingLineNo(LabelPrintJobLine_PT);
-        LabelPrintJobTrackingLine_PT.Init();
-        LabelPrintJobTrackingLine_PT."Document No." := LabelPrintJobLine_PT."Document No.";
-        LabelPrintJobTrackingLine_PT."Document Line No." := LabelPrintJobLine_PT."Line No.";
-        NextLineNo_L += 10000;
-        LabelPrintJobTrackingLine_PT."Line No." := NextLineNo_L;
-        LabelPrintJobTrackingLine_PT.SetTrackingInfoFromLabelPrintJobLine(LabelPrintJobTrackingLine_PT, LabelPrintJobLine_PT);
-        LabelPrintJobTrackingLine_PT."Serial No." := SerialNo_P;
-        LabelPrintJobTrackingLine_PT."Lot No." := LotNo_P;
-        LabelPrintJobTrackingLine_PT.Quantity := Quantity_P;
-        OnCreateLabelPrintJobTrackingLine(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, LabelPrintJobTrackingLine_PT);
-        LabelPrintJobTrackingLine_PT.Insert();
+        if (LotNo_P <> '') OR (SerialNo_P <> '') then begin
+            NextLineNo_L := GetLastLabelPrintJobTrackingLineNo(LabelPrintJobLine_PT);
+            LabelPrintJobTrackingLine_PT.Init();
+            LabelPrintJobTrackingLine_PT."Document No." := LabelPrintJobLine_PT."Document No.";
+            LabelPrintJobTrackingLine_PT."Document Line No." := LabelPrintJobLine_PT."Line No.";
+            NextLineNo_L += 10000;
+            LabelPrintJobTrackingLine_PT."Line No." := NextLineNo_L;
+            LabelPrintJobTrackingLine_PT.SetTrackingInfoFromLabelPrintJobLine(LabelPrintJobTrackingLine_PT, LabelPrintJobLine_PT);
+            LabelPrintJobTrackingLine_PT."Serial No." := SerialNo_P;
+            LabelPrintJobTrackingLine_PT."Lot No." := LotNo_P;
+            LabelPrintJobTrackingLine_PT.Quantity := Quantity_P;
+            OnCreateLabelPrintJobTrackingLine(LabelPrintJobHeader_PT, LabelPrintJobLine_PT, LabelPrintJobTrackingLine_PT);
+            LabelPrintJobTrackingLine_PT.Insert();
+        end;
     end;
 
 

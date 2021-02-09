@@ -331,7 +331,6 @@ codeunit 5079459 "BET FN EDI Mgt"
             exit(Currency_LT.Code);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateEventJournalEntry(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; Import_P: Boolean)
     begin
         EDIEventJournal_PT.Init();

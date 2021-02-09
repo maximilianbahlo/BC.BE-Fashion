@@ -7,7 +7,7 @@ report 5407621 "BET FN Net Sales Daily Analy "
     // Fashion CLI 23.02.16 Objekt angelegt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/NetSalesDailyAnalysis.rdlc';
 

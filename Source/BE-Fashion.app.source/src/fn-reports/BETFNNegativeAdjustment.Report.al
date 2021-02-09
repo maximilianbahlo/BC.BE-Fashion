@@ -5,7 +5,7 @@
 report 5079383 "BET FN Negative Adjustment"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/NegativeAdjmt.rdlc';
     Caption = 'Neg. Adjmt. List';

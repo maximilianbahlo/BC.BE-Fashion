@@ -1,11 +1,10 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 codeunit 5232556 "BET FN Shpg Agt Servs Funcs"
 {
-    // beterna KWE 20.08.2019 - angelegt
-
+    Access = Internal;
 
     trigger OnRun()
     begin

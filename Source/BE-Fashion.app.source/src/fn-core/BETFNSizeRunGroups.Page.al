@@ -5,7 +5,7 @@
 page 5079372 "BET FN Size Run Groups"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Size Run Groups';
     PageType = List;
     SourceTable = "BET FN Size Run Group";

@@ -8,7 +8,7 @@ page 5079226 "BET FN Brands List"
     // beterna CLI 05.03.19 Code-Isolierung: Variable SelectionFilterManagement_LC in Fkt. "GetSelectionFilter" geändert (COD46 -> COD5079425)
 
     ApplicationArea = All;
-    Caption = 'Brands List';
+    Caption = 'Brands';
     DataCaptionFields = "Code";
     PageType = List;
     SourceTable = "BET FN Brand";
@@ -26,16 +26,16 @@ page 5079226 "BET FN Brands List"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Code.';
                 }
-                field("Own Brand"; "Own Brand")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies if the brand is a home brand.';
-                }
-                field(Picture; Picture)
+                field(Picture2; Picture2)
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the Picture.';
+                }
+                field("Own Brand"; "Own Brand")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies if the brand is a home brand.';
                 }
                 field(Description; Description)
                 {
@@ -67,70 +67,74 @@ page 5079226 "BET FN Brands List"
 
     actions
     {
-        area(navigation)
+        area(processing)
         {
-            group("&Brands")
+            action("Upload Picture")
             {
-                Caption = '&Brands';
-                action("&Vendors")
-                {
-                    ApplicationArea = All;
-                    Caption = '&Vendors';
-                    Image = Vendor;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    RunObject = Page "BET FN Brands Assigned";
-                    RunPageLink = "Brand Code" = FIELD(Code);
-                    RunPageView = SORTING("Brand Code");
-                    ToolTip = '&Vendors';
-                }
-                action("&Picture")
-                {
-                    ApplicationArea = All;
-                    Caption = '&Picture';
-                    Image = Picture;
-                    Promoted = true;
-                    PromotedCategory = Process;
-                    RunObject = Page "BET FN Brand Picture Part";
-                    RunPageLink = Code = FIELD(Code);
-                    ToolTip = '&Picture';
-                    Visible = true;
-                }
+                ApplicationArea = All;
+                Caption = 'Upload Picture';
+                Ellipsis = true;
+                Image = Import;
+                ToolTip = 'Upload a picture.';
+
+                trigger OnAction()
+                var
+                    BETFNMediaMgt: Codeunit "BET FN Media Mgt";
+                begin
+                    BETFNMediaMgt.UploadBrandPicture(Rec);
+                    CurrPage.Update();
+                end;
+            }
+            action("Download Picture")
+            {
+                ApplicationArea = All;
+                Caption = 'Download Picture';
+                Image = ExportAttachment;
+                ToolTip = 'Download Picture';
+                trigger OnAction()
+                var
+                    BETFNMediaMgt: Codeunit "BET FN Media Mgt";
+                begin
+                    BETFNMediaMgt.DownloadBrandPictures(Rec);
+                end;
             }
         }
-    }
+        area(navigation)
+        {
+            action("&Vendors")
+            {
+                ApplicationArea = All;
+                Caption = '&Vendors';
+                Image = Vendor;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                RunObject = Page "BET FN Brands Assigned";
+                RunPageLink = "Brand Code" = FIELD(Code);
+                RunPageView = SORTING("Brand Code");
+                ToolTip = '&Vendors';
+            }
 
-    trigger OnAfterGetRecord()
-    var
-        Brand_LT: Record "BET FN Brand";
-    begin
-        if Brand_LT.Get(Code) then
-            CalcFields(Picture);
-    end;
+        }
+    }
 
     trigger OnOpenPage()
     begin
         CurrPage.Editable(not CurrPage.LookupMode());
     end;
 
-    [Scope('OnPrem')]
     procedure GetSelectionFilter(): Text
     var
         Brand_LT: Record "BET FN Brand";
         SelectionFilterManagement_LC: Codeunit "BET FN Selctn Fltr Mgt Funcs";
     begin
-        // BEDAV USC 22.07.14..
         CurrPage.SetSelectionFilter(Brand_LT);
         exit(SelectionFilterManagement_LC.GetSelectionFilterForBrand_FN(Brand_LT));
-        // ..BEDAV USC 22.07.14
     end;
 
-    [Scope('OnPrem')]
     procedure SetSelection(var Brand_PT: Record "BET FN Brand")
     begin
-        // BEDAV USC 22.07.14
         CurrPage.SetSelectionFilter(Brand_PT);
     end;
 }

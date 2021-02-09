@@ -5,7 +5,7 @@
 page 5232624 "BET FN Price Mgt Entries"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Price Management Entries';
     Editable = false;
     PageType = List;

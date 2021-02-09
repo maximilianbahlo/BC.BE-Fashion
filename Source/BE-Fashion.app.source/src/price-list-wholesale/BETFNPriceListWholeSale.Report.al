@@ -7,7 +7,7 @@ report 5079393 "BET FN Price List Whole Sale"
     // beterna CLI 09.12.2018 Element "PrListLine__Product_Group_Code_" gelöscht, Layout angepasst
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PriceListWholeSale.rdlc';
 

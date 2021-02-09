@@ -7,7 +7,7 @@ page 5407585 "BET FN WS Document Lines"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Webshop Document Lines';
     PageType = List;
     SourceTable = "BET FN WS Document Line";

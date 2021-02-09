@@ -5,7 +5,7 @@
 page 5138657 "BET FN Planning Levels List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Planning Levels List';
     DeleteAllowed = false;
     Editable = false;

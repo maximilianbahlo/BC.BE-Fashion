@@ -4,8 +4,7 @@
 /// </summary>
 page 5407661 "BET FN Posted Logistic Cor"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Posted Logistic Correction';
     DeleteAllowed = false;
     Editable = false;
@@ -13,6 +12,7 @@ page 5407661 "BET FN Posted Logistic Cor"
     ModifyAllowed = false;
     PageType = Card;
     SourceTable = "BET FN Posted Logistic Cor Hdr";
+    UsageCategory = None;
 
     layout
     {

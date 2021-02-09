@@ -8,8 +8,6 @@ page 5079472 "BET FN IN INVRPT"
     // BEDAV BL 01.02.2017 : Layout angleichen
     // beterna BL 30.07.2018 : Layout
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'IN INVRPT';
     DelayedInsert = true;
     DeleteAllowed = false;
@@ -18,6 +16,7 @@ page 5079472 "BET FN IN INVRPT"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN IN INVRPT Header";
+    UsageCategory = None;
 
     layout
     {

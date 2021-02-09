@@ -5,7 +5,7 @@
 report 5079392 "BET FN Price Lt Crts Sales Pr"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Price List creates Sales Price';
     ProcessingOnly = true;
 

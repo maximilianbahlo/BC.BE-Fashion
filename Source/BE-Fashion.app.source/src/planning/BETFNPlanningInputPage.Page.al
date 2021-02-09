@@ -5,7 +5,7 @@
 page 5138661 "BET FN Planning Input Page"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Planning Input Page';
 
     layout

@@ -8,7 +8,7 @@ page 5407510 "BET FN Scanpage Return Scng"
     // beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Tasks;
     Caption = 'Scanpage Retoure Scanning';
     DeleteAllowed = false;
     InsertAllowed = false;

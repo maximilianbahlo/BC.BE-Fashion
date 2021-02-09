@@ -4,11 +4,11 @@
 /// </summary>
 page 5079374 "BET FN NOS Proposal"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'NOS Proposal';
     PageType = Document;
     SourceTable = "BET FN NOS Proposal Header";
+    UsageCategory = None;
 
     layout
     {

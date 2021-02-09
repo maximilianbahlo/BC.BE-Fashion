@@ -5,7 +5,7 @@
 page 5079320 "BET FN Label Print Jobs"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Label Print Jobs';
     CardPageID = "BET FN Label Print Job";
     Editable = false;

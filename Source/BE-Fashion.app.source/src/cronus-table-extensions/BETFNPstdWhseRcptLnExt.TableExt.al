@@ -226,23 +226,6 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             OptionMembers = " ","Consignment (Inventory)","Consignment (No Inventory)";
         }
         #endregion [consignment]
-        #region advice
-        field(5232602; "BET FN Posted Source Doc FN"; Option)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Posted Source Document FN';
-            OptionCaption = ' ,Posted Advice';
-            OptionMembers = " ","Posted Advice";
-        }
-        field(5232603; "BET FN Source Document Fashion"; Option)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source Document FN';
-            Editable = false;
-            OptionCaption = ',Advice';
-            OptionMembers = ,Advice;
-        }
-        #endregion advice
     }
 
     trigger OnBeforeDelete()

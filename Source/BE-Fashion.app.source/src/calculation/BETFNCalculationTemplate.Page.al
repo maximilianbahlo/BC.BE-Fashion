@@ -5,7 +5,7 @@
 page 5138722 "BET FN Calculation Template"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Calculation Template';
     PageType = ListPlus;
     SourceTable = "BET FN Calculation Tmplt Hdr";

@@ -9,7 +9,7 @@ page 5138717 "BET FN Sample Type"
     Caption = 'Sample Type';
     PageType = List;
     SourceTable = "BET FN Sample Type";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

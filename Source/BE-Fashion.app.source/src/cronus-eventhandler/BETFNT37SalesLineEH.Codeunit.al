@@ -36,17 +36,18 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     var
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         if not Rec.IsTemporary() then
             if RunTrigger then begin
                 // [cronus-object-functions] Set block order quantity if sales order is a block order.
                 SalesLineFunctions_LC.SetBlockOrderQuantity(Rec);
 
-                // [cronus-object-functions] Reset "Quantity in Cr. Memo" on return receipt line.
-                SalesLineFunctions_LC.ResetQuantityInCrMemo(Rec);
+                // [invoiced-qty] Reset "Quantity in Cr. Memo" on return receipt line.
+                BETFNInvoicedQtyMgt.ResetQuantityInCrMemo(Rec);
 
-                // [cronus-object-functions] Reset "Quantity in Invoice" on sales shipment line.
-                SalesLineFunctions_LC.ResetQuantityInInvoice(Rec);
+                // [invoiced-qty] Reset "Quantity in Invoice" on sales shipment line.
+                BETFNInvoicedQtyMgt.ResetQuantityInInvoice(Rec);
 
                 // [intercompany] Check if action is allowed for linked IC document.
                 ICPostingMgt_LC.SalesLineCheckChange(Rec, 0);
@@ -88,13 +89,23 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
         WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
         WebshopAvailabilityMgt_LC: Codeunit "BET FN WS Availability Mgt";
+        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
+        // [cronus-object-functions]  Set "Amount (LCY)" to zero if amount/quantity is zero.
+        SalesLineFunctions_LC.ResetAmountLCY(Rec);
         if not Rec.IsTemporary() then begin
-            // [cronus-object-functions] Update "Quantity in Invoice" on sales shipment.
-            SalesLineFunctions_LC.UpdateQuantityInInvoice(Rec, xRec);
+            // [intercompany] Check if action is allowed for linked IC document
+            ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
 
-            // [cronus-object-functions] Update "Quantity in Cr. Memo" on return receipt.
-            SalesLineFunctions_LC.UpdateQuantityInCrMemo(Rec, xRec);
+            // [cronus-object-functions]  Check item availability.
+            SalesLineFunctions_LC.CheckAvailabilityInSalesOrderLine_FN(Rec, CurrFieldNo);
+
+            // [invoiced-qty] Update "Quantity in Invoice" on sales shipment.
+            BETFNInvoicedQtyMgt.UpdateQuantityInInvoice(Rec, xRec);
+
+            // [invoiced-qty] Update "Quantity in Cr. Memo" on return receipt.
+            BETFNInvoicedQtyMgt.UpdateQuantityInCrMemo(Rec, xRec);
 
             // [freight-costs] Prüfung Frachtkostenmenge (Menge in Rechnung ändern).
             WhseFreightCostMgt_LC.UpdateQtyInInvInPostedWhseAdditionalCostsChange(Rec, xRec);
@@ -190,23 +201,6 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Quantity', false, false)]
-    local procedure OnAfterValidateQuantity_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
-    var
-        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
-        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
-    begin
-        if not Rec.IsTemporary() then begin
-            // [intercompany] Check if action is allowed for linked IC document
-            ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
-
-            // [cronus-object-functions]  Check item availability.
-            SalesLineFunctions_LC.CheckAvailabilityInSalesOrderLine_FN(Rec, CurrFieldNo);
-        end;
-
-        // [cronus-object-functions]  Set "Amount (LCY)" to zero if amount/quantity is zero.
-        SalesLineFunctions_LC.ResetAmountLCY(Rec);
-    end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]
     local procedure OnAfterValidateVariant_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)

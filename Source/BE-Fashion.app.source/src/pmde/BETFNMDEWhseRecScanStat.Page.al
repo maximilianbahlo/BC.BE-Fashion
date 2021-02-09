@@ -11,6 +11,7 @@ page 5407686 "BET FN MDE Whse Rec Scan Stat"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Scan Check Line";
+    UsageCategory = None;
 
     layout
     {

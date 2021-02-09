@@ -5,6 +5,7 @@ codeunit 92006 "BET FN Library - Purchase"
         LibraryUtility: Codeunit "Library - Utility";
         LibraryInventoryFN: Codeunit "BET FN Library - Inventory";
         LibraryPurchase: Codeunit "Library - Purchase";
+        LibraryWarehouse: COdeunit "Library - Warehouse";
         LibraryERM: Codeunit "Library - ERM";
 
     trigger OnRun()
@@ -283,5 +284,179 @@ codeunit 92006 "BET FN Library - Purchase"
         PurchaseHeader.Validate("BET FN Shipping Agt Serv Code", ShippingAgentServices.Code);
         PurchaseHeader.Modify();
     end;
-}
 
+    /// <summary>
+    /// Create Warehouse Receipt From Purch Order
+    /// </summary>
+    /// <param name="WhseReceiptHeader"></param>
+    /// <param name="PurchaseHeader"></param>
+    procedure CreateWarehouseReceiptFromPurchOrder(var WhseReceiptHeader: Record "Warehouse Receipt Header"; var PurchaseHeader: Record "Purchase Header");
+    VAR
+        WwarehouseReceiptLine: Record "Warehouse Receipt Line";
+    BEGIN
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
+
+        WwarehouseReceiptLine.SetRange("Source Document", WwarehouseReceiptLine."Source Document"::"Purchase Order");
+        WwarehouseReceiptLine.SetRange("Source No.", PurchaseHeader."No.");
+        WwarehouseReceiptLine.FindFirst();
+
+        WhseReceiptHeader.Get(WwarehouseReceiptLine."No.");
+        WhseReceiptHeader."Vendor Shipment No." := 'BETFN';
+        WhseReceiptHeader.Modify();
+    END;
+
+    /// <summary>
+    /// Register Warehouse Activity
+    /// </summary>
+    /// <param name="ActivityType"></param>
+    /// <param name="SourceDocument"></param>
+    /// <param name="WhseDocType"></param>
+    /// <param name="SourceNo"></param>
+    /// <param name="WhseDocNo"></param>
+    /// <param name="TakeBinCode"></param>
+    /// <param name="PlaceBinCode"></param>
+    /// <param name="QtyToHandle"></param>
+    procedure RegisterWhseActivity(ActivityType: Option ,"Put-away",Pick,Movement,"Invt. Put-away","Invt. Pick"; SourceType: Integer; SourceDocument: Enum "Warehouse Activity Source Document"; SourceNo: Code[20]; QtyToHandle: Decimal; TakeBinCode: Code[10]; PlaceBinCode: Code[10])
+    var
+        WhseActivityLine: Record "Warehouse Activity Line";
+        WhseActivityHeader: Record "Warehouse Activity Header";
+    begin
+        Clear(WhseActivityLine);
+        WhseActivityLine.Reset();
+        WhseActivityLine.SetRange("Source Type", SourceType);
+        WhseActivityLine.SetRange("Source Document", SourceDocument);
+        WhseActivityLine.SetRange("Source No.", SourceNo);
+        WhseActivityLine.FindSet();
+        repeat
+            if QtyToHandle <> 0 then
+                WhseActivityLine.Validate("Qty. to Handle", QtyToHandle);
+            if (WhseActivityLine."Action Type" = WhseActivityLine."Action Type"::Take) and (TakeBinCode <> '') then begin
+                WhseActivityLine."Bin Code" := TakeBinCode;
+            end else
+                if (WhseActivityLine."Action Type" = WhseActivityLine."Action Type"::Place) and (PlaceBinCode <> '') then
+                    WhseActivityLine."Bin Code" := PlaceBinCode;
+
+            WhseActivityLine.Modify();
+        until WhseActivityLine.Next = 0;
+
+        Clear(WhseActivityHeader);
+        WhseActivityHeader.SetRange(Type, ActivityType);
+        WhseActivityHeader.SetRange("No.", WhseActivityLine."No.");
+        WhseActivityHeader.FindFirst;
+        if (ActivityType = ActivityType::"Put-away") or (ActivityType = ActivityType::Pick) then begin
+            LibraryWarehouse.RegisterWhseActivity(WhseActivityHeader);
+        end else
+            LibraryWarehouse.PostInventoryActivity(WhseActivityHeader, false);
+    end;
+
+    /// <summary>
+    /// Create Movement Warehouse Journal Line
+    /// </summary>
+    /// <param name="WarehouseJournalLine"></param>
+    /// <param name="FromBin"></param>
+    /// <param name="ToBin"></param>
+    /// <param name="ItemNo"></param>
+    /// <param name="Quantity"></param>
+    /// <param name="LotNo"></param>
+    procedure CreateMovementWarehouseJournalLine(var WarehouseJournalLine: Record "Warehouse Journal Line"; FromBin: Record Bin; ToBin: Record Bin; ItemNo: Code[20]; Quantity: Decimal; LotNo: Code[20])
+    begin
+        CreateWhseJournalLine(
+          WarehouseJournalLine, WarehouseJournalLine."Entry Type"::Movement,
+          ItemNo, Quantity, FromBin."Location Code", FromBin."Zone Code", FromBin.Code);
+
+        WarehouseJournalLine.Validate("From Zone Code", FromBin."Zone Code");
+        WarehouseJournalLine.Validate("From Bin Code", FromBin.Code);
+
+        WarehouseJournalLine.Validate("To Zone Code", ToBin."Zone Code");
+        WarehouseJournalLine.Validate("To Bin Code", ToBin.Code);
+        WarehouseJournalLine.Modify(true);
+    end;
+
+    /// <summary>
+    /// Create Whse Journal Line
+    /// </summary>
+    /// <param name="WarehouseJournalLine"></param>
+    /// <param name="EntryType"></param>
+    /// <param name="ItemNo"></param>
+    /// <param name="Quantity"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="ZoneCode"></param>
+    /// <param name="BinCode"></param>
+    procedure CreateWhseJournalLine(var WarehouseJournalLine: Record "Warehouse Journal Line"; EntryType: Option; ItemNo: Code[20]; Quantity: Decimal; LocationCode: Code[10]; ZoneCode: Code[10]; BinCode: Code[20])
+    var
+        WarehouseJournalTemplate: Record "Warehouse Journal Template";
+        WarehouseJournalBatch: Record "Warehouse Journal Batch";
+    begin
+        LibraryWarehouse.SelectWhseJournalTemplateName(WarehouseJournalTemplate, WarehouseJournalTemplate.Type::Item);
+        LibraryWarehouse.SelectWhseJournalBatchName(
+          WarehouseJournalBatch, WarehouseJournalTemplate.Type, WarehouseJournalTemplate.Name, LocationCode);
+        LibraryWarehouse.CreateWhseJournalLine(
+          WarehouseJournalLine, WarehouseJournalTemplate.Name, WarehouseJournalBatch.Name, LocationCode, ZoneCode, BinCode,
+          EntryType, ItemNo, Quantity);
+    end;
+
+    /// <summary>
+    /// Create fashion purchase invoice.
+    /// </summary>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="VendorNo"></param>
+    procedure CreatePurchaseInvoice(var PurchaseHeader: Record "Purchase Header"; LocationCode: Code[10]; VendorNo: Code[20])
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PurchaseLine: Record "Purchase Line";
+        Counter: Integer;
+    begin
+        if VendorNo = '' then
+            VendorNo := LibraryPurchase.CreateVendorNo();
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Invoice, VendorNo);
+
+        PurchaseHeader.Validate("Location Code", LocationCode);
+        PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
+        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Shipment No."), DATABASE::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Invoice No."), DATABASE::"Purchase Header"));
+        PurchaseHeader.Modify();
+
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+
+        for Counter := 1 to 1 + LibraryRandom.RandInt(8) do
+            CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+    end;
+
+    /// <summary>
+    /// Fashion Purchase Credit Memo
+    /// </summary>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="VendorNo"></param>
+    procedure CreatePurchaseCreditMemo(var PurchaseHeader: Record "Purchase Header"; LocationCode: Code[10]; VendorNo: Code[20])
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PurchaseLine: Record "Purchase Line";
+        ReturnReason: Record "Return Reason";
+        Counter: Integer;
+    begin
+        if VendorNo = '' then
+            VendorNo := LibraryPurchase.CreateVendorNo();
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::"Credit Memo", VendorNo);
+
+        PurchaseHeader.Validate("Location Code", LocationCode);
+        PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
+        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Shipment No."), DATABASE::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Invoice No."), DATABASE::"Purchase Header"));
+        PurchaseHeader.Modify();
+
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        LibraryERM.CreateReturnReasonCode(ReturnReason);
+
+        for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
+            CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+            PurchaseLine.Validate("Return Reason Code", ReturnReason.Code);
+            PurchaseLine.Modify();
+        end;
+    end;
+
+}

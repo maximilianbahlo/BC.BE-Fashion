@@ -7,6 +7,7 @@ page 5407707 "BET FN MDE Phys Invt Activ"
     Caption = 'Phys. Inventory';
     DataCaptionExpression = Text001_G;
     Editable = false;
+    UsageCategory = None;
 
     layout
     {

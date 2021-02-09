@@ -12,7 +12,7 @@ report 5079398 "BET FN Transfer Shipment FN"
     // beterna ROP 14.06.18 #1141, Anp. Transfer Shipment Header - OnAfterGetRecord()
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferShipmentFN.rdlc';
 

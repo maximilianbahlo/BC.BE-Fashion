@@ -2,7 +2,7 @@
 /// [be-commerce]
 /// Modules: 
 /// </summary>
-table 5407571 "BET FN Http Request Command"
+table 5407571 "BET FN HTTP Request Command"
 {
     // [be-commerce]
 

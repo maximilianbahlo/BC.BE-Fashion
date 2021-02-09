@@ -5,7 +5,7 @@
 report 5079386 "BET FN Create Stock Shlfs"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Create Stocktaking Shelfs';
     ProcessingOnly = true;
 
@@ -75,7 +75,6 @@ report 5079386 "BET FN Create Stock Shlfs"
         QuanAreas_G: Integer;
         i_G: Integer;
 
-    [Scope('OnPrem')]
     procedure GetStockTaking(StockTakingArea_P: Code[10])
     begin
         StockTakingArea_G := StockTakingArea_P;

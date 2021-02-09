@@ -5,7 +5,7 @@
 page 5138649 "BET FN Planning Type"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Planning Type';
     PageType = List;
     SourceTable = "BET FN Planning Type";

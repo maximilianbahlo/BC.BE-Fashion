@@ -9,6 +9,7 @@ page 5407687 "BET FN MDE Bin Contents"
     Editable = false;
     PageType = List;
     SourceTable = "Bin Content";
+    UsageCategory = None;
 
     layout
     {

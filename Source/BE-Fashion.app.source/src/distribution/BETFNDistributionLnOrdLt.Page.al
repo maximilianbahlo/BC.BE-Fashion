@@ -5,7 +5,7 @@
 page 5079292 "BET FN Distribution Ln Ord Lt"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Distribution Line Order List';
     PageType = List;
     SourceTable = "BET FN Distribution Line Sale";

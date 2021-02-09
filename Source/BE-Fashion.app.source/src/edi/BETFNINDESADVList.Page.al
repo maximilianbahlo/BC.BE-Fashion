@@ -8,7 +8,7 @@ page 5079495 "BET FN IN DESADV List"
     // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
-    Caption = 'IN DESADV List';
+    Caption = 'IN DESADVs';
     CardPageID = "BET FN IN DESADV";
     DeleteAllowed = false;
     Editable = false;

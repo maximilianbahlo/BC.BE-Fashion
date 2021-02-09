@@ -7,10 +7,9 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
     // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (ColourCode_G Code10 => Code35)
     // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Phys. Inv. Recording Barcode';
     PageType = Card;
+    UsageCategory = None;
 
     layout
     {

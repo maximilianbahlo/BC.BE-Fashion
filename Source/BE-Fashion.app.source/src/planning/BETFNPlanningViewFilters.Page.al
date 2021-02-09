@@ -4,14 +4,14 @@
 /// </summary>
 page 5138650 "BET FN Planning View Filters"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Planning View Filters';
     DataCaptionExpression = '';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "BET FN Planning View";
+    UsageCategory = None;
 
     layout
     {

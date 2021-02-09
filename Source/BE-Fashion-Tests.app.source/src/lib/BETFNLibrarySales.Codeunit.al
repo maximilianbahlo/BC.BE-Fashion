@@ -233,15 +233,30 @@ codeunit 92000 "BET FN Library - Sales"
     /// </summary>
     /// <param name="Agent"></param>
     procedure CreateAgent(var Agent: Record "BET FN Agent")
+    var
+        BETFNCommission: Record "BET FN Commission";
     begin
         Agent.Init();
         Agent.Code := LibraryUtility.GenerateRandomCode(Agent.FIELDNO(Code), DATABASE::"BET FN Agent");
-        Agent."Commission %" := 1; // 1%
-        // Agent."Commission Code"
+        Agent.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(Agent.Description)), 1, MaxStrLen(Agent.Description));
+        Agent."Commission %" := LibraryRandom.RandInt(99); // 1% - 99%
+        Agent."Commission Code" := BETFNCommission.Code;
         // Agent."Accounting Type"
         // Agent."Assigned No."
         // Agent."G/L Account Commission"
         Agent.Insert();
+    end;
+
+    /// <summary>
+    /// Create commission
+    /// </summary>
+    /// <param name="BETFNCommission"></param>
+    procedure CreateCommission(var BETFNCommission: Record "BET FN Commission")
+    begin
+        BETFNCommission.Init();
+        BETFNCommission.Code := LibraryUtility.GenerateRandomCode(BETFNCommission.FIELDNO(Code), DATABASE::"BET FN Commission");
+        BETFNCommission.Description := CopyStr(LibraryRandom.RandText(MAXSTRLEN(BETFNCommission.Description)), 1, MaxStrLen(BETFNCommission.Description));
+        BETFNCommission.Insert();
     end;
 
     /// <summary>
@@ -606,6 +621,99 @@ codeunit 92000 "BET FN Library - Sales"
         PurchaseHeader.Modify(true);
 
         LibraryPurchase.GetDropShipment(PurchaseHeader);
+    end;
+
+    /// <summary>
+    /// Menge zu liefern füllen - FN initialisiert diese im Gegensatz zu CRONUS mit 0
+    /// </summary>
+    /// <param name="DocumentNo"></param>
+    /// <param name="LineNo_P"></param>
+    procedure FillQtyToShipInWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer)
+    var
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+    begin
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
+        IF LineNo_P > 0 THEN
+            WarehouseShipmentLine.SetRange("Source Line No.", LineNo_P);
+        WarehouseShipmentLine.FindSet();
+        REPEAT
+            WarehouseShipmentLine.Validate("Qty. to Ship", WarehouseShipmentLine.Quantity);
+            WarehouseShipmentLine.Modify();
+        UNTIL WarehouseShipmentLine.Next() = 0;
+    end;
+
+    /// <summary>
+    /// Create Fashion Sales Credit Memo.
+    /// </summary>
+    /// <param name="SalesHeader_PT"></param>
+    /// <param name="LocationCode_P"></param>
+    /// <param name="CustomerCode_P"></param>
+    procedure CreateSalesCreditMemo(var SalesHeader_PT: Record "Sales Header"; LocationCode_P: Code[10]; CustomerCode_P: Code[20])
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        SalesLine: Record "Sales Line";
+        ReturnReason: Record "Return Reason";
+        FashionSetup: Record "BET FN Fashion Setup";
+        Counter: Integer;
+    begin
+        if CustomerCode_P = '' then
+            CustomerCode_P := LibrarySales.CreateCustomerNo();
+
+        LibrarySales.CreateSalesHeader(SalesHeader_PT, SalesHeader_PT."Document Type"::"Credit Memo", CustomerCode_P);
+        SalesHeader_PT.Validate("Location Code", LocationCode_P);
+
+        // Use retail customer price group
+        if SalesHeader_PT."Customer Price Group" = '' then begin
+            FashionSetup.Get();
+            SalesHeader_PT.Validate("Customer Price Group", FashionSetup."Retail Price Group");
+        end;
+
+        SalesHeader_PT.Modify();
+
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+        LibraryERM.CreateReturnReasonCode(ReturnReason);
+
+        for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
+            CreateSalesLine_FN(SalesLine, SalesHeader_PT, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+            SalesLine.Validate("Return Reason Code", ReturnReason.Code);
+            SalesLine.Modify();
+        end;
+    end;
+
+    /// <summary>
+    /// Create Fashion Sales Invoice.
+    /// </summary>
+    /// <param name="SalesHeader_PT"></param>
+    /// <param name="LocationCode_P"></param>
+    /// <param name="CustomerCode_P"></param>
+    procedure CreateSalesInvoice(var SalesHeader_PT: Record "Sales Header"; LocationCode_P: Code[10]; CustomerCode_P: Code[20])
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        SalesLine: Record "Sales Line";
+        FashionSetup: Record "BET FN Fashion Setup";
+        Counter: Integer;
+    begin
+        if CustomerCode_P = '' then
+            CustomerCode_P := LibrarySales.CreateCustomerNo();
+
+        LibrarySales.CreateSalesHeader(SalesHeader_PT, SalesHeader_PT."Document Type"::Invoice, CustomerCode_P);
+        SalesHeader_PT.Validate("Location Code", LocationCode_P);
+
+        // Use retail customer price group
+        if SalesHeader_PT."Customer Price Group" = '' then begin
+            FashionSetup.Get();
+            SalesHeader_PT.Validate("Customer Price Group", FashionSetup."Retail Price Group");
+        end;
+
+        SalesHeader_PT.Modify();
+
+        LibraryInventoryFN.CreateItemWithVariant(Item, ItemVariant);
+
+        for Counter := 1 to 1 + LibraryRandom.RandInt(8) do
+            CreateSalesLine_FN(SalesLine, SalesHeader_PT, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
     end;
 }
 

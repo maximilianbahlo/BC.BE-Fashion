@@ -1,3 +1,7 @@
+/// <summary>
+/// Creates a field for drawing a signature via gestures.
+/// Modules: [controladdin]
+/// </summary>
 controladdin "BET FN SignatureField"
 {
     RequestedHeight = 300;

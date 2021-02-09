@@ -13,6 +13,7 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     PromotedActionCategories = 'New,Process,Report,Location';
     SourceTable = "BET FN MDE Process";
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {

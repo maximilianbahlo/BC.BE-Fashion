@@ -5,7 +5,7 @@
 page 5079299 "BET FN Transport Medium"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Transport Medium';
     PageType = List;
     SourceTable = "BET FN Transport Medium";

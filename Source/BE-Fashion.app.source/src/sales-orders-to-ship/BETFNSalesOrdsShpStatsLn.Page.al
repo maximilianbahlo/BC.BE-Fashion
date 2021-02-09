@@ -5,7 +5,7 @@
 page 5232548 "BET FN Sales Ords Shp Stats Ln"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Sales Orders To Ship';
     DeleteAllowed = false;
     InsertAllowed = false;

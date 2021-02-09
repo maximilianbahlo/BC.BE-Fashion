@@ -5,6 +5,7 @@
 page 5407714 "BET FN Scnp Repack One ItemOrd"
 {
     Caption = 'Scan Page Repack One Item Order';
+    UsageCategory = None;
 
     layout
     {
@@ -77,7 +78,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
                 //     trigger AddInReady()
                 //     begin
-                //         CurrPage.FocusHandler.SelectControl(PAGE::"Scan Page Repack One ItemOrder", 5079235);
+                //         CurrPage.FocusHandler.SelectControl(Page::"Scan Page Repack One ItemOrder", 5079235);
                 //     end;
 
                 //     trigger Pong()
@@ -128,14 +129,14 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         ApplicationArea = All;
                         Caption = 'Customer No.';
                         Editable = false;
-                        ToolTip = 'DEU=Gibt den Debitorennamen der aktuellen Lieferung an.;ENU=Specifies Customer Name of the current Whse. Shipment.';
+                        ToolTip = 'Specifies Customer Name of the current Whse. Shipment.';
                     }
                     field("Customer_GT.Name"; Customer_GT.Name)
                     {
                         ApplicationArea = All;
                         Caption = 'Customer Name';
                         Editable = false;
-                        ToolTip = 'DEU=Gibt den Debitorennamen der aktuellen Lieferung an.;ENU=Specifies Customer Name of the current Whse. Shipment.';
+                        ToolTip = 'Specifies Customer Name of the current Whse. Shipment.';
                     }
                     field(QtyTotalToPack_G; QtyTotalToPack_G)
                     {
@@ -146,7 +147,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         Editable = false;
                         Style = Unfavorable;
                         StyleExpr = TRUE;
-                        ToolTip = 'DEU=Gibt die Gesamtmenge noch zu packen an.;ENU=Specifies total quantity to pick.';
+                        ToolTip = 'Specifies total quantity to pick.';
                     }
                 }
                 group("Ship-to Address")
@@ -361,7 +362,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     local procedure InitPackageFilter()
     begin
-        CurrPage.PackageLines.PAGE.SetPackageNoFilter('XXXyy');
+        CurrPage.PackageLines.Page.SetPackageNoFilter('XXXyy');
     end;
 
 
@@ -422,7 +423,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     exit;
                 end;
 
-                CurrPage.PackageLines.PAGE.SetPackageNoFilter(PackageHeader_GT."No.");
+                CurrPage.PackageLines.Page.SetPackageNoFilter(PackageHeader_GT."No.");
                 ClearValues(9); // --> nur Input
                 Hint_G := StrSubstNo(ScannedContainerLbl, PickingCarriageLine_GT.Barcode);
                 exit;
@@ -586,7 +587,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 exit;
             end;
             if PackageHeader_LT.Count > 1 then begin
-                if PAGE.RunModal(0, PackageHeader_LT) <> ACTION::LookupOK then begin
+                if Page.RunModal(0, PackageHeader_LT) <> Action::LookupOK then begin
                     SetError(SkipChoosePackageErr);
                     ClearValues(1);
                     exit;
@@ -813,10 +814,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         Customer_GT.ChangeCompany(CustFromCompany_L);
         if not Customer_GT.Get(CustNo_L) then begin
             Clear(Customer_GT);
-            CurrPage.CustShipCommentsFactBox.PAGE.SetCustomerFilter('');
+            CurrPage.CustShipCommentsFactBox.Page.SetCustomerFilter('');
             ShowCustShipComments_G := false;
         end else begin
-            CurrPage.CustShipCommentsFactBox.PAGE.SetCustomerFilter(Customer_GT."No.");
+            CurrPage.CustShipCommentsFactBox.Page.SetCustomerFilter(Customer_GT."No.");
 
             CommentLine_LT.Reset();
             CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Customer);

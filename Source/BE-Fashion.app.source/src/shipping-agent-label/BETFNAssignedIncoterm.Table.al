@@ -1,18 +1,15 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 table 5232666 "BET FN Assigned Incoterm"
 {
-    // beterna bsf 25.10.2018 - Objekt angelegt
-
     Caption = 'Assigned International Commercial Term';
 
     fields
     {
         field(10; "Ship. Method Code"; Code[10])
         {
-
             Caption = 'Shipment Method Code';
             DataClassification = CustomerContent;
             NotBlank = true;
@@ -20,7 +17,6 @@ table 5232666 "BET FN Assigned Incoterm"
         }
         field(20; Incoterm; Code[3])
         {
-
             Caption = 'Incoterm';
             DataClassification = CustomerContent;
             NotBlank = true;
@@ -62,7 +58,6 @@ table 5232666 "BET FN Assigned Incoterm"
         }
         field(30; Description; Text[100])
         {
-
             Caption = 'Description';
             DataClassification = CustomerContent;
         }

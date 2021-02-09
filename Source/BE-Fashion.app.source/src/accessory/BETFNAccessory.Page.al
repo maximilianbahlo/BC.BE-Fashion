@@ -11,7 +11,7 @@ page 5138719 "BET FN Accessory"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Accessory";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

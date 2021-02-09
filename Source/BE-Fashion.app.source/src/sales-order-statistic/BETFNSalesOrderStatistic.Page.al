@@ -5,7 +5,7 @@
 page 5232541 "BET FN Sales Order Statistic"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Order Statistic';
     Editable = false;
     PageType = Worksheet;

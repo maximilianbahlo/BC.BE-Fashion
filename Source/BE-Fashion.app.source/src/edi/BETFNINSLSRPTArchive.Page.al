@@ -9,8 +9,6 @@ page 5407777 "BET FN IN SLSRPT Archive"
     // BEDAV BL 02.02.2017 : Navigate Aktionen eingefügt, Seite nicht editierbar
     // beterna BL 30.07.2018 : Layout
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'IN SLSRPT Archive';
     DeleteAllowed = false;
     Editable = false;
@@ -18,6 +16,7 @@ page 5407777 "BET FN IN SLSRPT Archive"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN IN SLSRPT Header Arch";
+    UsageCategory = None;
 
     layout
     {

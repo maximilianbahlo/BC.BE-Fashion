@@ -5,7 +5,7 @@
 page 5232658 "BET FN Item Journal Bat Invt"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Item Journal Batches';
     DataCaptionExpression = DataCaption();
     PageType = List;

@@ -11,6 +11,7 @@ page 5407727 "BET FN MDE Whse Activitiy Lns"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "Warehouse Activity Line";
+    UsageCategory = None;
 
     layout
     {

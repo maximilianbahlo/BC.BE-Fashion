@@ -5,7 +5,7 @@
 page 5407805 "BET FN Inventory Rstkg Lns"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Inventory Restacking Lines';
     Editable = false;
     PageType = List;

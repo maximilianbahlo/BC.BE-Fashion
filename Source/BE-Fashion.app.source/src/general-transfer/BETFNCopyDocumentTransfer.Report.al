@@ -7,7 +7,7 @@ report 5079234 "BET FN Copy Document Transfer"
     // beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "OnPreReport" angepasst
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Copy Document Transfer';
     ProcessingOnly = true;
 

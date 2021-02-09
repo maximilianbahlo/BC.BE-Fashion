@@ -15,7 +15,7 @@ table 5079368 "BET FN Fashion Default Dim"
             DataClassification = CustomerContent;
             Caption = 'Table ID';
             NotBlank = true;
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
         }
         field(2; "No."; Code[20])
         {

@@ -11,7 +11,7 @@ page 5138697 "BET FN Admeasurement Col Tmplt"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN Admeasurement Col Tmplt";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

@@ -2082,7 +2082,7 @@ page 5138653 "BET FN Planning View"
         SetMarginEditable(true);
 
         FilterGroup := 2;
-        //EVALUATE(DocNo_L, GETFILTER("Planning Document No."));
+        //EVALUATE(DocNo_L, GetFilter("Planning Document No."));
         PlanDoc_LT.Get(GetFilter("Planning Document No."));
         FilterGroup := 0;
         //PlanDoc_LT.Get(DocNo_L);
@@ -2161,7 +2161,7 @@ page 5138653 "BET FN Planning View"
         SetMarginEditable(true);
 
         FilterGroup := 2;
-        //EVALUATE(DocNo_L, GETFILTER("Planning Document No."));
+        //EVALUATE(DocNo_L, GetFilter("Planning Document No."));
         PlanDoc_LT.Get(GetFilter("Planning Document No."));
         FilterGroup := 0;
         //PlanDoc_LT.Get(DocNo_L);

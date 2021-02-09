@@ -5,7 +5,7 @@
 page 5079358 "BET FN Stock Item Cat Seas"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Stocktaking % Item Cat/Season';
     DataCaptionFields = "No.";
     PageType = List;

@@ -7,7 +7,7 @@ page 5079290 "BET FN Replenishment List"
     // Fashion NOS
 
     ApplicationArea = All;
-    Caption = 'Replenishment List';
+    Caption = 'Replenishments';
     CardPageID = "BET FN Replenishment";
     Editable = false;
     PageType = List;

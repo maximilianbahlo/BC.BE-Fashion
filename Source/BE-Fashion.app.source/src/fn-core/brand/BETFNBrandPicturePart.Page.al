@@ -17,7 +17,7 @@ page 5232614 "BET FN Brand Picture Part"
     {
         area(content)
         {
-            field(Picture; Picture)
+            field(Picture2; Picture2)
             {
                 ApplicationArea = All;
                 ShowCaption = false;
@@ -27,6 +27,40 @@ page 5232614 "BET FN Brand Picture Part"
 
     actions
     {
+        area(Processing)
+        {
+            action("Upload Picture")
+            {
+                ApplicationArea = All;
+                Caption = 'Upload Picture';
+                Ellipsis = true;
+                Image = Import;
+                ToolTip = 'Upload a picture.';
+
+                trigger OnAction()
+                var
+                    BETFNMediaMgt: Codeunit "BET FN Media Mgt";
+                begin
+                    BETFNMediaMgt.UploadBrandPicture(Rec);
+                    CurrPage.Update();
+                end;
+            }
+            action("Download Picture")
+            {
+                ApplicationArea = All;
+                Caption = 'Download Picture';
+                Image = ExportAttachment;
+                ToolTip = 'Download Picture';
+                trigger OnAction()
+                var
+                    BETFNMediaMgt: Codeunit "BET FN Media Mgt";
+                begin
+                    BETFNMediaMgt.DownloadBrandPictures(Rec);
+                end;
+            }
+        }
     }
+
+
 }
 

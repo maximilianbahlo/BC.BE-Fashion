@@ -227,8 +227,8 @@ page 5232615 "BET FN EDI Role Center"
                 action("Warehouse Shipment List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Warehouse Shipment List';
-                    Tooltip = 'Warehouse Shipment List';
+                    Caption = 'Warehouse Shipments';
+                    Tooltip = 'Warehouse Shipments';
                     RunObject = Page "Warehouse Shipment List";
                 }
             }
@@ -260,15 +260,15 @@ page 5232615 "BET FN EDI Role Center"
                 action("Item List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Item List';
-                    Tooltip = 'Item List';
+                    Caption = 'Items';
+                    Tooltip = 'Items';
                     RunObject = Page "Item List";
                 }
                 action("EAN List")
                 {
                     ApplicationArea = All;
-                    Caption = 'EAN List';
-                    Tooltip = 'EAN List';
+                    Caption = 'EANs';
+                    Tooltip = 'EANs';
                     RunObject = Page "BET FN EAN List";
                 }
             }

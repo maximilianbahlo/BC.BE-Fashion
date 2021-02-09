@@ -8,8 +8,6 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
     // BEDAV SF 14.03.16 Archiv mit berücksichtigen
     // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Sales per Webshop Channel an Period';
     DataCaptionExpression = SalesPerLocAndPeriodLbl;
     DeleteAllowed = false;
@@ -20,6 +18,7 @@ page 5407655 "BET FN Sales Per Chnl And Prd"
     SaveValues = true;
     ShowFilter = true;
     SourceTable = "BET FN WS Channel";
+    UsageCategory = None;
 
     layout
     {

@@ -4,12 +4,12 @@
 /// </summary>
 page 5079285 "BET FN Stocktaking Shelf Prot"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Stockt. Shelf Protocol';
     DataCaptionFields = "No.", Description;
     PageType = Document;
     SourceTable = "BET FN Stock Shlf Prot Hdr";
+    UsageCategory = None;
 
     layout
     {
@@ -108,10 +108,12 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                     PromotedCategory = Process;
 
                     trigger OnAction()
+                    var
+                        CreateStocktakingAreas_LR: Report "BET FN Create Stock Shlfs";
                     begin
-                        Clear(CreateStocktakingAreas_GR);
-                        CreateStocktakingAreas_GR.GetStockTaking("No.");
-                        CreateStocktakingAreas_GR.RunModal();
+                        Clear(CreateStocktakingAreas_LR);
+                        CreateStocktakingAreas_LR.GetStockTaking("No.");
+                        CreateStocktakingAreas_LR.RunModal();
                     end;
                 }
                 separator(Action1117300027)
@@ -199,8 +201,5 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
             }
         }
     }
-
-    var
-        CreateStocktakingAreas_GR: Report "BET FN Create Stock Shlfs";
 }
 

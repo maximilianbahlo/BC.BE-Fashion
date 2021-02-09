@@ -1,6 +1,6 @@
 /// <summary>
-/// [cronus-table-extensions]
-/// Modules: 
+/// 
+/// Modules: [cronus-table-extensions]
 /// </summary>
 tableextension 5232679 "BET FN Shipping Agent Ext" extends "Shipping Agent"
 {
@@ -22,12 +22,10 @@ tableextension 5232679 "BET FN Shipping Agent Ext" extends "Shipping Agent"
             TableRelation = Resource;
         }
         #region [shipping-agent-label]
-        field(5079207; "BET FN Interface Type"; Option)
+        field(5079207; "BET FN Interface Type"; Enum "BET FN Shipping Agent")
         {
             DataClassification = CustomerContent;
             Caption = 'Interface Type';
-            OptionCaption = ' ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD,DHL Versenden,Post CH,DHL Express';
-            OptionMembers = " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express";
         }
         #endregion [shipping-agent-label]
     }

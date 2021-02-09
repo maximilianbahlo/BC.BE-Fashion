@@ -7,7 +7,7 @@ page 5407579 "BET FN WS Properties Selctns"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Webshop Properties Selections';
 
     layout

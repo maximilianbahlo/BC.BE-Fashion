@@ -5,8 +5,8 @@
 page 5232553 "BET FN Package Line List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'Package Line List';
+    UsageCategory = Lists;
+    Caption = 'Package Lines';
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Package Line";

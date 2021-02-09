@@ -5,7 +5,7 @@
 page 5079273 "BET FN Redistribution Variant"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Redistribution Variant';
     DataCaptionFields = "Document No.", "Item No.";
     Editable = false;

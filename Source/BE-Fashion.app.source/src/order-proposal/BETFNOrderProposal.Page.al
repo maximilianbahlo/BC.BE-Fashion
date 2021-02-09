@@ -6,11 +6,10 @@ page 5232713 "BET FN Order Proposal"
 {
     // beterna MTH 25.07.18 KBS
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Order Proposal';
     PageType = Document;
     SourceTable = "BET FN Order Proposal Header";
+    UsageCategory = None;
 
     layout
     {

@@ -228,7 +228,7 @@ codeunit 92003 "BET FN Sales Documents"
         PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
         // Post warehouse document as ship.
-        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
 
         // [THEN] Verify posted quantity in shipment document. Compare posted whse shipment line and sales line.
@@ -280,7 +280,7 @@ codeunit 92003 "BET FN Sales Documents"
         PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
         // Post warehouse document as ship.
-        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, TRUE);
 
         // [THEN] Verify "Quantity Posted" in shipment document.
@@ -301,7 +301,7 @@ codeunit 92003 "BET FN Sales Documents"
                 SalesShipmentLine.TABLECAPTION));
             // [THEN] Check sales invoice line exists.
             SalesLine2.Reset();
-            SalesLine2.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentLine."No."); // ToDo wird nicht gefŽ‰llt in FN
+            SalesLine2.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentLine."No."); // ToDo wird nicht gefüllt in FN
             SalesLine2.SetRange("BET FN Posted Whse Shpt Ln No", PostedWhseShipmentLine."Line No.");
             SalesLine2.FindFirst();
             // [THEN] Compare "qty. in invoice" and shipped qty.
@@ -527,7 +527,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // Post Warehouse Document as Ship.
-        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
 
         // [THEN] Verify Sales Shipment Line Count with Sales Line Count.
@@ -790,7 +790,7 @@ codeunit 92003 "BET FN Sales Documents"
         NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), FALSE);
 
         // [WHEN] WA freigeben/buchen
-        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         ASSERTERROR LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, FALSE);
 
         // [THEN] Fehlermeldung verhindert Freigabe
@@ -1014,13 +1014,18 @@ codeunit 92003 "BET FN Sales Documents"
         REPEAT
             SalesLine.TESTFIELD("BET FN Agent No", SalesHeader."BET FN Agent No");
 
-            // check existance (on sales line insert)
+            // check existence (on sales line insert)
             DocumentCommissionLine.Reset();
             DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
             DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
             DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
             DocumentCommissionLine.FindFirst();
             DocumentCommissionLine.TESTFIELD("Agent No.", SalesLine."BET FN Agent No");
+            DocumentCommissionLine.TestField("Commission Code", Agent."Commission Code");
+            DocumentCommissionLine.TestField("Commission %", Agent."Commission %");
+            DocumentCommissionLine.TestField("Original Commission Code", DocumentCommissionLine."Commission Code");
+            DocumentCommissionLine.TestField("Original Commission %", DocumentCommissionLine."Commission %");
+            DocumentCommissionLine.TestField("Main Agent", true);
 
             // check calculation (on release)
             DocumentCommissionLine.TESTFIELD(Amount, SalesLine.Amount);
@@ -1176,6 +1181,68 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandlerTrue')]
+    procedure SalesOrderChangeAgent()
+    var
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        BETFNAgent: Record "BET FN Agent";
+        BETFNAgent2: Record "BET FN Agent";
+        BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
+        NoOfSalesLines: Decimal;
+        NoOfDocComLines: Decimal;
+    begin
+        // [FEATURE] [Sales] [Commission]
+        // [SCENARIO] Create fashion sales order with commission lines. Change agent and check if prov lines for new agent have been created.
+
+        Initialize();
+
+        // [GIVEN] Create sales order with agent.
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateAgent(BETFNAgent);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        SalesHeader.Validate("BET FN Agent No", BETFNAgent.Code);
+        SalesHeader.Modify();
+
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibrarySales.ReopenSalesDocument(SalesHeader);
+
+        // [WHEN] Change agent
+        LibrarySalesFN.CreateAgent(BETFNAgent2);
+        SalesHeader.Validate("BET FN Agent No", BETFNAgent2.Code);
+        SalesHeader.Modify();
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
+        NoOfSalesLines := SalesLine.Count();
+        repeat
+            BETFNDocumentCommissionLn.Reset();
+            BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+            BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+            BETFNDocumentCommissionLn.SetRange("Document Line No.", SalesLine."Line No.");
+            BETFNDocumentCommissionLn.FindFirst();
+            BETFNDocumentCommissionLn.TestField("Agent No.", SalesLine."BET FN Agent No");
+            BETFNDocumentCommissionLn.TestField("Commission Code", BETFNAgent2."Commission Code");
+            BETFNDocumentCommissionLn.TestField("Commission %", BETFNAgent2."Commission %");
+            BETFNDocumentCommissionLn.TestField("Original Commission Code", BETFNDocumentCommissionLn."Commission Code");
+            BETFNDocumentCommissionLn.TestField("Original Commission %", BETFNDocumentCommissionLn."Commission %");
+            BETFNDocumentCommissionLn.TestField("Main Agent", true);
+        until SalesLine.Next() = 0;
+
+        BETFNDocumentCommissionLn.Reset();
+        BETFNDocumentCommissionLn.SetRange("Document Type", SalesHeader."Document Type");
+        BETFNDocumentCommissionLn.SetRange("Document No.", SalesHeader."No.");
+        NoOfDocComLines := BETFNDocumentCommissionLn.Count;
+        Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
+
+        // Tear Down: Cleanup of Setup Done.
+        LibrarySales.SetStockoutWarning(true);
+    end;
+
+    [Test]
     procedure SalesOrderCreationWithCommissionAndLineUpdates()
     var
         SalesHeader: Record "Sales Header";
@@ -1217,8 +1284,83 @@ codeunit 92003 "BET FN Sales Documents"
         DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
         DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
         DocumentCommissionLine.FindFirst();
-        Assert.AreEqual(Agent."Commission %", DocumentCommissionLine."Commission %", 'Commission % not identical');
-        Assert.AreEqual(SalesLine."BET FN Agent No", DocumentCommissionLine."Agent No.", 'Agent No. not identical');
+        DocumentCommissionLine.TestField("Agent No.", SalesLine."BET FN Agent No");
+        DocumentCommissionLine.TestField("Commission Code", Agent."Commission Code");
+        DocumentCommissionLine.TestField("Commission %", Agent."Commission %");
+        DocumentCommissionLine.TestField("Original Commission Code", DocumentCommissionLine."Commission Code");
+        DocumentCommissionLine.TestField("Original Commission %", DocumentCommissionLine."Commission %");
+        DocumentCommissionLine.TestField("Main Agent", true);
+    end;
+
+    [Test]
+    procedure SalesOrderCreationWithCommissionAndUpdateCommissionCode()
+    var
+        Agent: Record "BET FN Agent";
+        BETFNCommission: Record "BET FN Commission";
+        DocumentCommissionLine: Record "BET FN Document Commission Ln";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        NoOfDocComLines: Decimal;
+        NoOfSalesLines: Decimal;
+    begin
+        // [FEATURE] [Sales] [Commission]
+        // [SCENARIO] Create fashion sales order with agent and commission lines. Update commission code and check if prov lines have been updated.
+
+        Initialize();
+
+        // [GIVEN] Create sales order with commission lines.
+        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
+        LibrarySalesFN.CreateAgent(Agent);
+        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
+        SalesHeader.Validate("BET FN Agent No", Agent.Code);
+        SalesHeader.Modify();
+
+        // [WHEN] Release sales order
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibrarySales.ReopenSalesDocument(SalesHeader);
+
+        // [WHEN] change commission code.
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
+        REPEAT
+            Clear(BETFNCommission);
+            LibrarySalesFN.CreateCommission(BETFNCommission);
+            SalesLine.validate("BET FN Commission Code", BETFNCommission.Code);
+            SalesLine.Modify(true);
+        UNTIL SalesLine.Next() = 0;
+
+        // [THEN] commission line must be updated with new commission code.
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.FindSet();
+        REPEAT
+            SalesLine.TESTFIELD("BET FN Agent No", SalesHeader."BET FN Agent No");
+
+            // check existence (on sales line insert)
+            DocumentCommissionLine.Reset();
+            DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
+            DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
+            DocumentCommissionLine.SetRange("Document Line No.", SalesLine."Line No.");
+            DocumentCommissionLine.FindFirst();
+            DocumentCommissionLine.TESTFIELD("Agent No.", SalesLine."BET FN Agent No");
+            DocumentCommissionLine.TestField("Commission Code", SalesLine."BET FN Commission Code");
+            DocumentCommissionLine.TestField("Commission %", 0);
+            DocumentCommissionLine.TestField("Manual Commission", true);
+        UNTIL SalesLine.Next() = 0;
+
+        DocumentCommissionLine.Reset();
+        DocumentCommissionLine.SetRange("Document Type", SalesHeader."Document Type");
+        DocumentCommissionLine.SetRange("Document No.", SalesHeader."No.");
+        NoOfDocComLines := DocumentCommissionLine.Count;
+        NoOfSalesLines := SalesLine.Count;
+        Assert.AreEqual(NoOfSalesLines, NoOfDocComLines, 'no. of commission lines not identical');
+
+        // Tear Down: Cleanup of Setup Done.
+        LibrarySales.SetStockoutWarning(TRUE);
     end;
 
     [Test]
@@ -1363,306 +1505,6 @@ codeunit 92003 "BET FN Sales Documents"
         UNTIL SalesLine.Next() = 0;
     end;
 
-    [Test]
-    procedure SetSalesShipmentQtyInInvoice()
-    var
-        Location: Record Location;
-        SalesHeader: Record "Sales Header";
-        SalesHeader2: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        SalesShpmtLine: Record "Sales Shipment Line";
-        SalesGetShipment: Codeunit "Sales-Get Shipment";
-        PostedSaleShipmentNo: Code[20];
-    begin
-        // beterna SKe 09.09.2019
-        // [FEATURE] [Sales] [Invoice]
-        // [SCENARIO] Create sales invoice for sales shipment and check "BET FN Quantity In Invoice".
-
-        // [GIVEN] Setup FN demonstration data.
-        Initialize();
-
-        // [GIVEN] Create sales order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
-
-        // [WHEN] Create sales invoice and add all shipment lines.
-        SalesHeader2.SetHideValidationDialog(true);
-        LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
-        SalesGetShipment.SetSalesHeader(SalesHeader2);
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Document No.", PostedSaleShipmentNo);
-        IF NOT SalesShpmtLine.ISEMPTY THEN
-            SalesGetShipment.CreateInvLines(SalesShpmtLine);
-
-        // [THEN] Sales shipment line is complete in invoice.
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.FindSet();
-        REPEAT
-            SalesShpmtLine.Reset();
-            SalesShpmtLine.SetRange("Order No.", SalesLine."Document No.");
-            SalesShpmtLine.SetRange("Order Line No.", SalesLine."Line No.");
-            SalesShpmtLine.FindFirst();
-            SalesShpmtLine.TESTFIELD("BET FN Complete In Invoice", TRUE);
-            SalesShpmtLine.TESTFIELD("BET FN Quantity In Invoice", SalesLine.Quantity);
-        UNTIL SalesLine.Next() = 0;
-    end;
-
-    [Test]
-    procedure UpdateSalesShipmentQtyInInvoice()
-    var
-        Location: Record Location;
-        SalesHeader: Record "Sales Header";
-        SalesHeader2: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        SalesShpmtLine: Record "Sales Shipment Line";
-        SalesGetShipment: Codeunit "Sales-Get Shipment";
-        PostedSaleShipmentNo: Code[20];
-    begin
-        // beterna SKe 09.09.2019
-        // [FEATURE] [Sales] [Invoice]
-        // [SCENARIO] Create sales invoice for sales shipment. Delete sales line and check "BET FN Quantity In Invoice" on sales shipment line.
-
-        // [GIVEN] Setup FN demonstration data.
-        Initialize();
-
-        // [GIVEN] Create sales order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
-
-        // [GIVEN] Create sales invoice and add all shipment lines.
-        SalesHeader2.SetHideValidationDialog(true);
-        LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
-        SalesGetShipment.SetSalesHeader(SalesHeader2);
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Document No.", PostedSaleShipmentNo);
-        SalesGetShipment.CreateInvLines(SalesShpmtLine);
-
-        // [WHEN] Delete first sales line (invoice).
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
-        SalesShpmtLine.SetRange("Order Line No.", 10000);
-        SalesShpmtLine.FindFirst();
-
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader2."No.");
-        SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
-        SalesLine.SetRange("Shipment No.", SalesShpmtLine."Document No.");
-        SalesLine.SetRange("Shipment Line No.", SalesShpmtLine."Line No.");
-        SalesLine.FindFirst();
-        SalesLine.DELETE(TRUE);
-
-        // [THEN] Sales shipment line is not "complete in invoice" and "quantity in invoice" is zero.
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
-        SalesShpmtLine.SetRange("Order Line No.", 10000);
-        SalesShpmtLine.FindFirst();
-        SalesShpmtLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
-        SalesShpmtLine.TESTFIELD("BET FN Quantity In Invoice", 0);
-    end;
-
-    [Test]
-    procedure UpdateSalesInvoiceQtyAndCheckSalesShipQtyInInvoice()
-    var
-        Location: Record Location;
-        SalesHeader: Record "Sales Header";
-        SalesHeader2: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        SalesShpmtLine: Record "Sales Shipment Line";
-        SalesGetShipment: Codeunit "Sales-Get Shipment";
-        PostedSaleShipmentNo: Code[20];
-    begin
-        // beterna SKe 11.09.2019
-        // [FEATURE] [Sales] [Invoice]
-        // [SCENARIO] Create sales invoice for sales shipment. Update qty in sales line and check "BET FN Quantity In Invoice" on sales shipment line.
-
-        // [GIVEN] Setup FN demonstration data.
-        Initialize();
-
-        // [GIVEN] Create sales order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE);
-        LibrarySalesFN.CreateSalesOrder_FN(SalesHeader, Location.Code, FALSE, '');
-        PostedSaleShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE);
-
-        // [GIVEN] Create sales invoice and add all shipment lines.
-        SalesHeader2.SetHideValidationDialog(true);
-        LibrarySales.CreateSalesHeader(SalesHeader2, SalesHeader2."Document Type"::Invoice, SalesHeader."Sell-to Customer No.");
-        SalesGetShipment.SetSalesHeader(SalesHeader2);
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Document No.", PostedSaleShipmentNo);
-        SalesGetShipment.CreateInvLines(SalesShpmtLine);
-
-        // [WHEN] Update quantity in sales line (invoice).
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
-        SalesShpmtLine.SetRange("Order Line No.", 10000);
-        SalesShpmtLine.FindFirst();
-
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader2."No.");
-        SalesLine.SetRange("Document Type", SalesHeader2."Document Type");
-        SalesLine.SetRange("Shipment No.", SalesShpmtLine."Document No.");
-        SalesLine.SetRange("Shipment Line No.", SalesShpmtLine."Line No.");
-        SalesLine.FindFirst();
-        SalesLine.Validate(Quantity, SalesLine.Quantity - 1);
-        SalesLine.MODIFY(TRUE);
-
-        // [THEN] Sales shipment line quantity is updated.
-        SalesShpmtLine.Reset();
-        SalesShpmtLine.SetRange("Order No.", SalesHeader."No.");
-        SalesShpmtLine.SetRange("Order Line No.", 10000);
-        SalesShpmtLine.FindFirst();
-        SalesShpmtLine.TESTFIELD("BET FN Complete In Invoice", FALSE);
-        SalesShpmtLine.TESTFIELD("BET FN Quantity In Invoice", SalesLine.Quantity);
-    end;
-
-    [Test]
-    procedure SetReturnReceiptLineQtyInCrMemo()
-    var
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        Location: Record Location;
-        ReturnReceiptLine: Record "Return Receipt Line";
-    begin
-        // beterna SKe 09.09.2019
-        // [FEATURE] [Return] [Credit Memo]
-        // [SCENARIO] Create sales credit memo for return receipt and check "BET FN Quantity In Cr Memo".
-
-        // [GIVEN] Setup FN demonstration data.
-        Initialize();
-
-        // [GIVEN] Create Sales Return Order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
-        LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE); // Ship, Invoice
-
-        // [WHEN] Create sales cr. memo and add all return receipt lines.
-
-        // FN erstellt credit memo automatisch. #ToDo refactoring + angleichen an Standard (CreateSalesCrMemo_FN)
-        // LibrarySales.CreateSalesHeader(SalesHeader2,SalesHeader2."Document Type"::"Credit Memo",SalesHeader."Sell-to Customer No.");
-        // SalesGetReturnReceipts.SetSalesHeader(SalesHeader2);
-        // ReturnReceiptLine.Reset();
-        // ReturnReceiptLine.SetRange("Return Order No.",SalesHeader."No.");
-        // SalesGetReturnReceipts.CreateInvLines(ReturnReceiptLine);
-
-        // [THEN] Return receipt line is complete in sales cr. memo.
-        SalesLine.Reset();
-        SalesLine.SetRange("Document No.", SalesHeader."No.");
-        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
-        SalesLine.FindSet();
-        REPEAT
-            ReturnReceiptLine.Reset();
-            ReturnReceiptLine.SetRange("Return Order No.", SalesLine."Document No.");
-            ReturnReceiptLine.SetRange("Return Order Line No.", SalesLine."Line No.");
-            ReturnReceiptLine.FindFirst();
-            ReturnReceiptLine.TESTFIELD("BET FN Complete In Cr Memo", TRUE);
-            ReturnReceiptLine.TESTFIELD("BET FN Quantity In Cr Memo", SalesLine.Quantity);
-        UNTIL SalesLine.Next() = 0;
-    end;
-
-    [Test]
-    procedure UpdateReturnReceiptLineQtyInCrMemo()
-    var
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        Location: Record Location;
-        ReturnReceiptLine: Record "Return Receipt Line";
-    begin
-        // beterna SKe 10.09.2019
-        // [FEATURE] [Return] [Credit Memo]
-        // [SCENARIO] Create sales credit memo for return receipt. Delete sales line and check "BET FN Quantity In Cr Memo" on return receipt line.
-
-        // [GIVEN] Setup FN demonstration data.
-        Initialize();
-
-        // [GIVEN] Create Sales Return Order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
-        LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE); // Ship, Invoice
-
-        // [WHEN] Create sales cr. memo and add all return receipt lines.
-
-        // FN erstellt credit memo automatisch. #ToDo refactoring + angleichen an Standard (CreateSalesCrMemo_FN)
-        // LibrarySales.CreateSalesHeader(SalesHeader2,SalesHeader2."Document Type"::"Credit Memo",SalesHeader."Sell-to Customer No.");
-        // SalesGetReturnReceipts.SetSalesHeader(SalesHeader2);
-        // ReturnReceiptLine.Reset();
-        // ReturnReceiptLine.SetRange("Return Order No.",SalesHeader."No.");
-        // SalesGetReturnReceipts.CreateInvLines(ReturnReceiptLine);
-
-        // [WHEN] Delete first cr. memo line (invoice).
-        ReturnReceiptLine.Reset();
-        ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
-        ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
-        ReturnReceiptLine.FindFirst();
-
-        SalesLine.Reset();
-        SalesLine.SetRange("Return Receipt No.", ReturnReceiptLine."Document No.");
-        SalesLine.SetRange("Return Receipt Line No.", ReturnReceiptLine."Line No.");
-        SalesLine.FindFirst();
-        SalesLine.DELETE(TRUE);
-
-        // [THEN] Return receipt line is not "complete in cr. memo" and "quantity in cr. memo" is zero.
-        ReturnReceiptLine.Reset();
-        ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
-        ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
-        ReturnReceiptLine.FindFirst();
-        ReturnReceiptLine.TESTFIELD("BET FN Complete In Cr Memo", FALSE);
-        ReturnReceiptLine.TESTFIELD("BET FN Quantity In Cr Memo", 0);
-    end;
-
-    [Test]
-    procedure UpdateSalesCrMemoQtyAndCheckReturnReceiptLineQtyInCrMemo()
-    var
-        SalesHeader: Record "Sales Header";
-        SalesLine: Record "Sales Line";
-        Location: Record Location;
-        ReturnReceiptLine: Record "Return Receipt Line";
-    begin
-        // beterna SKe 10.09.2019
-        // [FEATURE] [Return] [Credit Memo]
-        // [SCENARIO] Create sales credit memo for return receipt. Delete sales line and check "BET FN Quantity In Cr Memo" on return receipt line.
-
-        // [GIVEN] Setup FN demonstration data.
-        Initialize();
-
-        // [GIVEN] Create Sales Return Order and ship.
-        LibraryWarehouse.CreateLocationWMS(Location, FALSE, FALSE, FALSE, FALSE, FALSE); // Simple Location w/o Shipment/Receive
-        LibrarySalesFN.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
-        LibrarySales.PostSalesDocument(SalesHeader, TRUE, FALSE); // Ship, Invoice
-
-        // [WHEN] Create sales cr. memo and add all return receipt lines.
-
-        // FN erstellt credit memo automatisch. #ToDo refactoring + angleichen an Standard (CreateSalesCrMemo_FN)
-        // LibrarySales.CreateSalesHeader(SalesHeader2,SalesHeader2."Document Type"::"Credit Memo",SalesHeader."Sell-to Customer No.");
-        // SalesGetReturnReceipts.SetSalesHeader(SalesHeader2);
-        // ReturnReceiptLine.Reset();
-        // ReturnReceiptLine.SetRange("Return Order No.",SalesHeader."No.");
-        // SalesGetReturnReceipts.CreateInvLines(ReturnReceiptLine);
-
-        // [WHEN] Update qty in first cr. memo line (invoice).
-        ReturnReceiptLine.Reset();
-        ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
-        ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
-        ReturnReceiptLine.FindFirst();
-
-        SalesLine.Reset();
-        SalesLine.SetRange("Return Receipt No.", ReturnReceiptLine."Document No.");
-        SalesLine.SetRange("Return Receipt Line No.", ReturnReceiptLine."Line No.");
-        SalesLine.FindFirst();
-        SalesLine.Validate(Quantity, SalesLine.Quantity - 1);
-        SalesLine.MODIFY(TRUE);
-
-        // [THEN] Return receipt line "quantity in cr. memo" is updated to sales line quantity.
-        ReturnReceiptLine.Reset();
-        ReturnReceiptLine.SetRange("Return Order No.", SalesHeader."No.");
-        ReturnReceiptLine.SetRange("Return Order Line No.", 10000);
-        ReturnReceiptLine.FindFirst();
-        ReturnReceiptLine.TESTFIELD("BET FN Complete In Cr Memo", FALSE);
-        ReturnReceiptLine.TESTFIELD("BET FN Quantity In Cr Memo", SalesLine.Quantity);
-    end;
 
     [Test]
     procedure CheckGrossSalesPrice()
@@ -2292,7 +2134,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
         // [WHEN] Post warehouse shipment
-        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] FN fields on posted warehouse shipment lines must be filled
@@ -2342,7 +2184,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
         WarehouseShipmentHeader.FindLast();
 
-        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] FN fields on posted warehouse shipment header must be filled
@@ -2412,7 +2254,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [WHEN] Post Sales Order with Warehouse Shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Check warehouse entries
@@ -2465,7 +2307,7 @@ codeunit 92003 "BET FN Sales Documents"
         // [WHEN] Post Sales Order with Warehouse Shipment.
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        LibrarySalesFN.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
         LibrarySalesFN.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Check Warehouse Entries
@@ -2496,7 +2338,7 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmChangedSalesLineHandler,SalesListPageHandler')]
+    [HandlerFunctions('ConfirmHandlerTrue,SalesListPageHandler')]
     procedure DropShipmentWithShipToCodeAndPurchOrderPost()
     var
         SalesHeader: Record "Sales Header";
@@ -2584,26 +2426,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     #region helpers
-
-    /// <summary>
-    /// // Menge zu liefern füllen - FN initialisiert diese im Gegensatz zu CRONUS mit 0
-    /// </summary>
-    /// <param name="DocumentNo"></param>
-    /// <param name="LineNo_P"></param>
-    local procedure FillQtyToShipInWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer)
-    var
-        WarehouseShipmentLine: Record "Warehouse Shipment Line";
-    begin
-        WarehouseShipmentLine.Reset();
-        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
-        IF LineNo_P > 0 THEN
-            WarehouseShipmentLine.SetRange("Source Line No.", LineNo_P);
-        WarehouseShipmentLine.FindSet();
-        REPEAT
-            WarehouseShipmentLine.Validate("Qty. to Ship", WarehouseShipmentLine.Quantity);
-            WarehouseShipmentLine.Modify();
-        UNTIL WarehouseShipmentLine.Next() = 0;
-    end;
 
     local procedure ReleaseWarehouseDocument(DocumentNo: Code[20]): Code[20]
     var
@@ -2750,11 +2572,10 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     /// <summary>
-    /// Handles confirm: "Confirm If you change %1, the existing sales lines will be deleted and new sales lines based on the new information 
-    /// on the header will be created.\\Do you want to continue?"
+    /// Returns true for confirm
     /// </summary>
     [ConfirmHandler]
-    procedure ConfirmChangedSalesLineHandler(Question: Text; var Reply: Boolean)
+    procedure ConfirmHandlerTrue(Question: Text; var Reply: Boolean)
     begin
         Reply := true;
     end;

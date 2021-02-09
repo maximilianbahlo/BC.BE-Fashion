@@ -10,7 +10,7 @@ report 5407611 "BET FN Sales Analysis Dynamic"
     // FN CLI 26.01.16 Detailfilter geändert
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesAnalysisDynamic.rdlc';
 

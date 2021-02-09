@@ -7,7 +7,7 @@ page 5232559 "BET FN Advice List"
     // BEDAV LT 14.08.15 Menge/Restmenge
 
     ApplicationArea = All;
-    Caption = 'Advice List';
+    Caption = 'Advices';
     CardPageID = "BET FN Advice";
     Editable = false;
     PageType = List;

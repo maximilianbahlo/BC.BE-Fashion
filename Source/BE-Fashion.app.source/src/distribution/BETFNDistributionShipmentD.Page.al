@@ -7,7 +7,7 @@ page 5079295 "BET FN Distribution Shipment D"
     // BEDAV DAN #790 12.12.2016 Optimierung Modul
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Distribution Shipment Date';
     PageType = Worksheet;
     PopulateAllFields = true;

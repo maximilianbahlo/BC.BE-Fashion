@@ -5,7 +5,7 @@
 page 5138666 "BET FN Planning Entry Analysis"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Planning Entry Analysis';
     DeleteAllowed = false;
     InsertAllowed = false;

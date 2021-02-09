@@ -6,14 +6,13 @@ page 5407593 "BET FN WS Order History"
 {
     // [be-commerce]
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Webshop Order History';
     DataCaptionFields = "Entry No.", "Sales Order No.", "Created at";
     Editable = false;
     PageType = Card;
     RefreshOnActivate = true;
     SourceTable = "BET FN WS Order History Header";
+    UsageCategory = None;
 
     layout
     {

@@ -1,6 +1,6 @@
 /// <summary>
 /// [depreciated-objects]
-/// Modules: 
+/// Modules: [be-commerce]
 /// </summary>
 codeunit 5079440 "BET FN Item Journal Post Ln FN"
 {
@@ -171,6 +171,9 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
             WhseJournalLine_LT."BET FN Colour" := ItemJnlLine_PT."BET FN Colour";
             WhseJournalLine_LT."BET FN Item Category Code" := ItemJnlLine_PT."Item Category Code";
             WhseJournalLine_LT."BET FN Item No 2" := ItemJnlLine_PT."BET FN Item No 2";
+
+            // [be-commerce]
+            WhseJournalLine_LT."BET FN WS item" := ItemJnlLine_PT."BET FN WS item";
 
             FillWhseJnlLineBuffer(WhseJournalLine_LT, TempWhseJournalLine_GTT);
         end;

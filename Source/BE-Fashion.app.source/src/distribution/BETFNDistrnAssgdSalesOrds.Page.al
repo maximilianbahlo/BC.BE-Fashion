@@ -6,8 +6,6 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
 {
     // beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Distrib. Assigned Sales Orders';
     DataCaptionFields = "No.", "Sell-to Customer No.";
     Editable = false;
@@ -15,6 +13,7 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
     RefreshOnActivate = true;
     SourceTable = "Sales Header";
     SourceTableView = WHERE("Document Type" = FILTER(Order));
+    UsageCategory = None;
 
     layout
     {

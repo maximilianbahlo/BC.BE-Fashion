@@ -43,7 +43,7 @@ table 5079336 "BET FN Document Commission Ln"
         field(5; "Agent No."; Code[20])
         {
             DataClassification = CustomerContent;
-            Caption = 'Vertreternr.';
+            Caption = 'Agent No.';
             NotBlank = true;
             TableRelation = "BET FN Agent";
         }
@@ -51,7 +51,7 @@ table 5079336 "BET FN Document Commission Ln"
         {
 
             CalcFormula = Lookup("BET FN Agent".Description WHERE(Code = FIELD("Agent No.")));
-            Caption = 'Vertretername';
+            Caption = 'Agent Name';
             Editable = false;
             FieldClass = FlowField;
         }

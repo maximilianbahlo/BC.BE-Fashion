@@ -7,12 +7,11 @@ page 5407558 "BET FN WS Item Card"
     // [be-commerce]
     // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Webshop Item Card';
     PageType = Card;
     RefreshOnActivate = true;
     SourceTable = Item;
+    UsageCategory = None;
 
     layout
     {
@@ -191,9 +190,9 @@ page 5407558 "BET FN WS Item Card"
                     }
                 }
             }
-            group("Description (Foreign Language)")
+            group("Description (Additional Language)")
             {
-                Caption = 'Description (Foreign Language)';
+                Caption = 'Description (Additional Language)';
                 group(Control5079219)
                 {
                     ShowCaption = false;
@@ -269,7 +268,7 @@ page 5407558 "BET FN WS Item Card"
                     field("DescriptionBLOB2_G[8]"; DescriptionBLOB2_G[8])
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the DescriptionBLOB2_G[8].';
+                        Tooltip = 'Specifies the Description.';
                         Caption = 'Long Description';
                         Editable = false;
 
@@ -307,10 +306,10 @@ page 5407558 "BET FN WS Item Card"
                 Caption = 'Cross Selling';
                 SubPageLink = "Item No." = FIELD("No.");
             }
-            part("Colours Assogned"; "BET FN WS Colours Assgd Subp")
+            part("Colours Assigned"; "BET FN WS Colours Assgd Subp")
             {
                 ApplicationArea = All;
-                Caption = 'Colours Assogned';
+                Caption = 'Colours Assigned';
                 SubPageLink = "Item No." = FIELD("No.");
                 SubPageView = SORTING("Item No.", "Colour Code");
             }
@@ -395,11 +394,11 @@ page 5407558 "BET FN WS Item Card"
                 {
                     Caption = 'E&ntries';
                     Image = Entries;
-                    action("Fehlerbericht Variantenfreigabe")
+                    action("Item Events with Error")
                     {
                         ApplicationArea = All;
-                        Caption = 'Fehlerbericht Variantenfreigabe';
-                        Tooltip = 'Fehlerbericht Variantenfreigabe';
+                        Caption = 'Error Report';
+                        Tooltip = 'Show all errors that occured during the release process.';
                         Image = EntriesList;
                         Promoted = true;
                         PromotedCategory = Process;
@@ -414,9 +413,6 @@ page 5407558 "BET FN WS Item Card"
                         Caption = 'Ledger E&ntries';
                         Tooltip = 'Ledger E&ntries';
                         Image = ItemLedger;
-                        Promoted = false;
-                        //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedCategory = Process;
                         RunObject = Page "Item Ledger Entries";
                         RunPageLink = "Item No." = FIELD("No.");
                         RunPageView = SORTING("Item No.");
@@ -636,37 +632,10 @@ page 5407558 "BET FN WS Item Card"
                         end;
                     }
                 }
-                action("Changes not sent")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Changes not sent';
-                    Tooltip = 'Changes not sent';
-                    Image = Start;
-                    RunObject = Page "BET FN WS Change Queue";
-                    RunPageLink = "Table ID" = FILTER(27 | 70917),
-                                  Code = FIELD("No."),
-                                  Skip = CONST(false),
-                                  "Sent Count" = CONST(0);
-                    RunPageView = SORTING("Sent Count", Skip);
-                }
-                action("Changes sent")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Changes sent';
-                    Tooltip = 'Changes sent';
-                    Image = Start;
-
-                    trigger OnAction()
-                    var
-                        WebshopChangeMgt_LC: Codeunit "BET FN WS Change Mgt";
-                    begin
-                        WebshopChangeMgt_LC.ShowRequestsSentFromItem("No.");
-                    end;
-                }
             }
-            group("Fashion Details")
+            group("Item Assigned")
             {
-                Caption = 'Fashion Details';
+                Caption = 'Item';
                 Image = ViewDetails;
                 action("Webshop Item Selection")
                 {
@@ -1384,8 +1353,8 @@ page 5407558 "BET FN WS Item Card"
                 action(Availability)
                 {
                     ApplicationArea = All;
-                    Caption = 'Availability';
-                    Tooltip = 'Availability';
+                    Caption = 'WS Availability';
+                    Tooltip = 'WS Availability';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN WS Availabilities";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1393,11 +1362,35 @@ page 5407558 "BET FN WS Item Card"
                 action(Price)
                 {
                     ApplicationArea = All;
-                    Caption = 'Price';
-                    Tooltip = 'Price';
+                    Tooltip = 'WS Sales Prices';
                     Image = SalesPrices;
                     RunObject = Page "BET FN WS Daily Sales Prices";
                     RunPageLink = "Item No." = FIELD("No.");
+                }
+                action("Change Queue unsent")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Change Queue unsent';
+                    Tooltip = 'Change Queue unsent';
+                    Image = Start;
+                    RunObject = Page "BET FN WS Change Queue";
+                    RunPageLink = "Table ID" = FILTER(27 | 70917),
+                                  Code = FIELD("No."),
+                                  Skip = CONST(false),
+                                  "No. of HTTP Requests" = CONST(0);
+                }
+                action("Change Queue sent")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Change Queue sent';
+                    Tooltip = 'Change Queue sent';
+                    Image = Start;
+                    Promoted = true;
+                    RunObject = Page "BET FN WS Change Queue";
+                    RunPageLink = "Table ID" = FILTER(27 | 70917),
+                                  Code = FIELD("No."),
+                                  Skip = CONST(false),
+                                  "No. of HTTP Requests" = Filter('>0');
                 }
             }
         }
@@ -1407,11 +1400,11 @@ page 5407558 "BET FN WS Item Card"
             {
                 Caption = 'F&unctions';
                 Image = "Action";
-                action("Starte Freigabe für Webshop")
+                action("Release")
                 {
                     ApplicationArea = All;
-                    Caption = 'Starte Freigabe für Webshop';
-                    Tooltip = 'Starte Freigabe für Webshop';
+                    Caption = 'Release';
+                    Tooltip = 'Start releasing the item for the webshop';
                     Image = Start;
                     Promoted = true;
                     PromotedCategory = Process;
@@ -1428,11 +1421,9 @@ page 5407558 "BET FN WS Item Card"
                 action("Copy Webshop Properties to Item Selection")
                 {
                     ApplicationArea = All;
-                    Caption = 'Copy Webshop Properties to Item Selection';
+                    Caption = 'Copy Webshop Properties';
                     Tooltip = 'Copy Webshop Properties to Item Selection';
                     Image = Copy;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -1510,8 +1501,6 @@ page 5407558 "BET FN WS Item Card"
                     Caption = 'Create &Variants';
                     Tooltip = 'Create Item Variants';
                     Image = ItemVariant;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
@@ -1530,19 +1519,17 @@ page 5407558 "BET FN WS Item Card"
                         end;
                     end;
                 }
-                action("Create &EAN Numbers")
+                action("Create &EAN-Codes")
                 {
                     ApplicationArea = All;
-                    Caption = 'Create &EAN Numbers';
-                    Tooltip = 'Create EAN Numbers';
+                    Caption = 'Create EAN-Codes';
+                    Tooltip = 'Create EAN-Codes';
                     Image = BarCode;
-                    Promoted = true;
-                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
                         ItemFunctions_LC: Codeunit "BET FN Item Functions";
-                        CreateEanCardQst: Label 'Create EAN Card now?';
+                        CreateEanCardQst: Label 'Create EAN-Codes now?';
                     begin
                         if not Confirm(CreateEanCardQst, false) then
                             exit;
@@ -1582,14 +1569,91 @@ page 5407558 "BET FN WS Item Card"
                     end;
                 }
             }
+            group("XML Exports")
+            {
+                action(Item)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Item';
+                    Tooltip = 'Item';
+                    Image = XMLFile;
+
+                    trigger OnAction()
+                    var
+                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
+                        ItemExport_LX: XMLport "BET FN Item Export";
+                    begin
+                        Clear(WebshopItemSelection_LT);
+                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
+                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        ItemExport_LX.SetTableView(WebshopItemSelection_LT);
+                        ItemExport_LX.Run();
+                    end;
+                }
+                action("Items")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Items';
+                    Tooltip = 'Items';
+                    Image = XMLFile;
+
+                    trigger OnAction()
+                    var
+                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
+                        ItemListExport_LX: XMLport "BET FN Item List Export";
+                    begin
+                        Clear(WebshopItemSelection_LT);
+                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
+                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        ItemListExport_LX.SetTableView(WebshopItemSelection_LT);
+                        ItemListExport_LX.Run();
+                    end;
+                }
+                action("Export Inventory")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Inventory';
+                    Tooltip = 'Inventory';
+                    Image = XMLFile;
+
+                    trigger OnAction()
+                    var
+                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
+                        InventoryExport_LX: XMLport "BET FN Inventory Export";
+                    begin
+                        Clear(WebshopItemSelection_LT);
+                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
+                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        InventoryExport_LX.SetTableView(WebshopItemSelection_LT);
+                        InventoryExport_LX.Run();
+                    end;
+                }
+                action("Export Sales Prices")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sales Prices';
+                    Tooltip = 'Sales Prices';
+                    Image = XMLFile;
+
+                    trigger OnAction()
+                    var
+                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
+                        PriceExport_LX: XMLport "BET FN Price Export";
+                    begin
+                        Clear(WebshopItemSelection_LT);
+                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
+                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        PriceExport_LX.SetTableView(WebshopItemSelection_LT);
+                        PriceExport_LX.Run();
+                    end;
+                }
+            }
             action("Requisition Worksheet")
             {
                 ApplicationArea = All;
                 Caption = 'Requisition Worksheet';
                 Tooltip = 'Requisition Worksheet';
                 Image = Worksheet;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Req. Worksheet";
                 Visible = false;
             }
@@ -1599,8 +1663,6 @@ page 5407558 "BET FN WS Item Card"
                 Caption = 'Item Journal';
                 Tooltip = 'Item Journal';
                 Image = Journals;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Item Journal";
             }
             action("Item Reclassification Journal")
@@ -1609,9 +1671,6 @@ page 5407558 "BET FN WS Item Card"
                 Caption = 'Item Reclassification Journal';
                 Tooltip = 'Item Reclassification Journal';
                 Image = Journals;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
                 RunObject = Page "Item Reclass. Journal";
             }
             action("Item Tracing")
@@ -1620,8 +1679,6 @@ page 5407558 "BET FN WS Item Card"
                 Caption = 'Item Tracing';
                 Tooltip = 'Item Tracing';
                 Image = ItemTracing;
-                Promoted = true;
-                PromotedCategory = Process;
                 RunObject = Page "Item Tracing";
                 Visible = false;
             }
@@ -1711,6 +1768,7 @@ page 5407558 "BET FN WS Item Card"
         CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
         SkilledResourceList_GP: Page "Skilled Resource List";
         [InDataSet]
+
         DampenerPeriodEnable_G: Boolean;
         [InDataSet]
         DampenerQtyEnable_G: Boolean;

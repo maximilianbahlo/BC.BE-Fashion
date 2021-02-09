@@ -4,13 +4,12 @@
 /// </summary>
 page 5407519 "BET FN Warehouse Shpt Add Info"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Whs. Shipment Ad Inform. ';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "Warehouse Shipment Header";
+    UsageCategory = None;
 
     layout
     {

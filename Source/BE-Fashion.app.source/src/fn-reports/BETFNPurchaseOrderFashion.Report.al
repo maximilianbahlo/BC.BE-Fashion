@@ -18,7 +18,7 @@ report 5079320 "BET FN Purchase Order Fashion"
     // beterna CLI 05.11.2018 #1087 PrintSize
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseOrderFN.rdlc';
 
@@ -526,12 +526,12 @@ report 5079320 "BET FN Purchase Order Fashion"
                         OutStream_L: OutStream;
                     begin
                         if Number = 1 then
-                            TempPurchLine.Find('-')
+                            TempPurchLine2.Find('-')
                         else
-                            TempPurchLine.Next();
-                        "Purchase Line" := TempPurchLine;
+                            TempPurchLine2.Next();
+                        "Purchase Line" := TempPurchLine2;
 
-                        if (TempPurchLine.Type = TempPurchLine.Type::"G/L Account") and (not ShowInternalInfo) then
+                        if (TempPurchLine2.Type = TempPurchLine2.Type::"G/L Account") and (not ShowInternalInfo) then
                             "Purchase Line"."No." := '';
 
                         if "Purchase Header"."Prices Including VAT" or
@@ -612,17 +612,17 @@ report 5079320 "BET FN Purchase Order Fashion"
                             CurrReport.Break();
                         // ... FN TB 27.05.14
 
-                        MoreLines := TempPurchLine.Find('+');
-                        while MoreLines and (TempPurchLine.Description = '') and (TempPurchLine."Description 2" = '') and
-                              (TempPurchLine."No." = '') and (TempPurchLine.Quantity = 0) and
-                              (TempPurchLine.Amount = 0)
+                        MoreLines := TempPurchLine2.Find('+');
+                        while MoreLines and (TempPurchLine2.Description = '') and (TempPurchLine2."Description 2" = '') and
+                              (TempPurchLine2."No." = '') and (TempPurchLine2.Quantity = 0) and
+                              (TempPurchLine2.Amount = 0)
                         do
-                            MoreLines := TempPurchLine.Next(-1) <> 0;
+                            MoreLines := TempPurchLine2.Next(-1) <> 0;
                         if not MoreLines then
                             CurrReport.Break();
 
-                        TempPurchLine.SetRange("Line No.", 0, TempPurchLine."Line No.");
-                        SetRange(Number, 1, TempPurchLine.Count());
+                        TempPurchLine2.SetRange("Line No.", 0, TempPurchLine2."Line No.");
+                        SetRange(Number, 1, TempPurchLine2.Count());
                     end;
                 }
                 dataitem("Print Matrix Loop"; "Integer")
@@ -1208,7 +1208,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                                 if not ShowInternalInfo then
                                     CurrReport.Break();
 
-                                DimSetEntry2.SetRange("Dimension Set ID", TempPurchLine."Dimension Set ID");
+                                DimSetEntry2.SetRange("Dimension Set ID", TempPurchLine2."Dimension Set ID");
                             end;
                         }
                         dataitem("Purchase Comment Line 3"; "Purch. Comment Line")
@@ -1224,7 +1224,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                             trigger OnAfterGetRecord()
                             begin
                                 if FirstComment_G then begin
-                                    SizeFromComment_G := TempPurchLine."BET FN Size";
+                                    SizeFromComment_G := TempPurchLine2."BET FN Size";
                                     FirstComment_G := false;
                                 end else
                                     Clear(SizeFromComment_G);
@@ -1232,9 +1232,9 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                             trigger OnPreDataItem()
                             begin
-                                SetRange("Document Type", TempPurchLine."Document Type");
-                                SetRange("No.", TempPurchLine."Document No.");
-                                SetRange("Document Line No.", TempPurchLine."Line No.");
+                                SetRange("Document Type", TempPurchLine2."Document Type");
+                                SetRange("No.", TempPurchLine2."Document No.");
+                                SetRange("Document Line No.", TempPurchLine2."Line No.");
 
                                 FirstComment_G := true;
                             end;
@@ -1250,13 +1250,13 @@ report 5079320 "BET FN Purchase Order Fashion"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            TempPurchLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempPurchLine2.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
-                            if not SizesAssigned_LT.Get(TempPurchLine."BET FN Size Run", TempPurchLine."BET FN Size") then
+                            if not SizesAssigned_LT.Get(TempPurchLine2."BET FN Size Run", TempPurchLine2."BET FN Size") then
                                 Clear(SizesAssigned_LT);
                             if SizesAssigned_LT."Print Size" <> '' then
-                                TempPurchLine."BET FN Size" := SizesAssigned_LT."Print Size";
+                                TempPurchLine2."BET FN Size" := SizesAssigned_LT."Print Size";
                             // ... FN TB 27.05.14
                         end;
 
@@ -1274,13 +1274,13 @@ report 5079320 "BET FN Purchase Order Fashion"
                     dataitem("Print Matrix Reference Loop"; "Integer")
                     {
                         DataItemTableView = SORTING(Number);
-                        column(PurchaseLineMatrixEntry_Size; TempPurchLine."BET FN Size")
+                        column(PurchaseLineMatrixEntry_Size; TempPurchLine2."BET FN Size")
                         {
                         }
-                        column(PurchaseLineMatrixEntry_ItemReferenceNo_Caption; TempPurchLine.FieldCaption("Item Reference No."))
+                        column(PurchaseLineMatrixEntry_ItemReferenceNo_Caption; TempPurchLine2.FieldCaption("Item Reference No."))
                         {
                         }
-                        column(PurchaseLineMatrixEntry_ItemReferenceNo; TempPurchLine."Item Reference No.")
+                        column(PurchaseLineMatrixEntry_ItemReferenceNo; TempPurchLine2."Item Reference No.")
                         {
                         }
 
@@ -1294,16 +1294,16 @@ report 5079320 "BET FN Purchase Order Fashion"
                             else
                                 TempPrintMatrixContainerEntry_GTT.Next();
 
-                            TempPurchLine.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
+                            TempPurchLine2.Get(TempPrintMatrixContainerEntry_GTT."Document Type",
                               TempPrintMatrixContainerEntry_GTT."Document No.", TempPrintMatrixContainerEntry_GTT."Document Line No.");
 
-                            if TempPurchLine."Item Reference No." = '' then
+                            if TempPurchLine2."Item Reference No." = '' then
                                 CurrReport.Skip();
 
-                            if not SizesAssigned_LT.Get(TempPurchLine."BET FN Size Run", TempPurchLine."BET FN Size") then
+                            if not SizesAssigned_LT.Get(TempPurchLine2."BET FN Size Run", TempPurchLine2."BET FN Size") then
                                 Clear(SizesAssigned_LT);
                             if SizesAssigned_LT."Print Size" <> '' then
-                                TempPurchLine."BET FN Size" := SizesAssigned_LT."Print Size";
+                                TempPurchLine2."BET FN Size" := SizesAssigned_LT."Print Size";
                             // ... FN TB 20.05.14
                         end;
 
@@ -1994,13 +1994,13 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                 // FN TB 26.05.14 ...
                 // aus OnAfterGetRecord von CopyLoop verschoben ...
-                Clear(TempPurchLine);
+                Clear(TempPurchLine2);
                 Clear(PurchPost);
-                TempPurchLine.DeleteAll();
+                TempPurchLine2.DeleteAll();
                 TempVATAmountLine.DeleteAll();
-                PurchPost.GetPurchLines("Purchase Header", TempPurchLine, 0);
-                TempPurchLine.CalcVATAmountLines(0, "Purchase Header", TempPurchLine, TempVATAmountLine);
-                TempPurchLine.UpdateVATOnLines(0, "Purchase Header", TempPurchLine, TempVATAmountLine);
+                PurchPost.GetPurchLines("Purchase Header", TempPurchLine2, 0);
+                TempPurchLine2.CalcVATAmountLines(0, "Purchase Header", TempPurchLine2, TempVATAmountLine);
+                TempPurchLine2.UpdateVATOnLines(0, "Purchase Header", TempPurchLine2, TempVATAmountLine);
                 VATAmount := TempVATAmountLine.GetTotalVATAmount();
                 VATBaseAmount := TempVATAmountLine.GetTotalVATBase();
                 VATDiscountAmount :=
@@ -2223,7 +2223,7 @@ report 5079320 "BET FN Purchase Order Fashion"
         TempVATAmountLine: Record "VAT Amount Line" temporary;
         TempPrepmtVATAmountLine: Record "VAT Amount Line" temporary;
         TempPrePmtVATAmountLineDeduct: Record "VAT Amount Line" temporary;
-        TempPurchLine: Record "Purchase Line" temporary;
+        TempPurchLine2: Record "Purchase Line" temporary;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
         PrepmtDimSetEntry: Record "Dimension Set Entry";

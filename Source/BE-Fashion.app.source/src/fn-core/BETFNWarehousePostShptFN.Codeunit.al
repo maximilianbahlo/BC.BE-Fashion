@@ -1240,7 +1240,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt FN"
         Item_LT.Get(PostedWhseShptLine."Item No.");
         WhseJnlLine."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
         WhseJnlLine."BET FN Item No 2" := Item_LT."No. 2";
-
     end;
 
     procedure SetDeleteWhseShptLine(WhseShptLine_PT: Record "Warehouse Shipment Line"; var DeleteWhseShptLine_P: Boolean)

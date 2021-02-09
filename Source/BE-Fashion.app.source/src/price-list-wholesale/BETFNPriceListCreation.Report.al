@@ -5,7 +5,7 @@
 report 5079391 "BET FN Price List Creation"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Create Price List';
     ProcessingOnly = true;
 

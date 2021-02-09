@@ -9,7 +9,7 @@ page 5138641 "BET FN Planning Export Fld Ref"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN Planning Export Fld Ref";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

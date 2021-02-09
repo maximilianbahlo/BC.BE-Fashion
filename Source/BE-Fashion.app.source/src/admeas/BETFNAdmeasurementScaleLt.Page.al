@@ -8,7 +8,7 @@ page 5138700 "BET FN Admeasurement Scale Lt"
     // beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Admeasurement Scale List';
     CardPageID = "BET FN Admeasurement Scale";
     Editable = false;

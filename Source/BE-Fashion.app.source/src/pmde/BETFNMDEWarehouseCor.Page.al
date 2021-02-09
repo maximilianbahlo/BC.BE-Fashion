@@ -13,6 +13,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
     PromotedActionCategories = 'New,Process,Report,Location';
     SourceTable = "BET FN MDE Process";
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {

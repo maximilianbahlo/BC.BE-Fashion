@@ -8,7 +8,7 @@ page 5232582 "BET FN Purchase Order Lines"
     // BEDAV FD 29.04.16  PrevColour_G Code20 -> Code35
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Purchase Order Lines';
     Editable = false;
     PageType = List;

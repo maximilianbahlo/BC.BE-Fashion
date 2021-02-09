@@ -7,7 +7,7 @@ page 5407610 "BET FN WS Contacts Archive"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = History;
     Caption = 'Webshop Contacts Archive';
     CardPageID = "BET FN WS Contact Archive";
     PageType = List;

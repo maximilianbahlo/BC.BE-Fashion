@@ -13,7 +13,7 @@ report 5079397 "BET FN Transfer Order Fashion"
     // beterna ROP 14.06.18 #1141, Anp. Transfer Header - OnAfterGetRecord()
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferOrderFN.rdlc';
 

@@ -5,7 +5,7 @@
 table 5407858 "BET FN Barcode Helper"
 {
     // beterna KWE 06.08.18 - angelegt
-
+    TableType = Temporary;
 
     fields
     {

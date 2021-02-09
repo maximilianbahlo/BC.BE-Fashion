@@ -5,7 +5,7 @@
 page 5407757 "BET FN EDI Error Codes  Arch"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'EDI Error Codes Assgined Archive';
     DeleteAllowed = false;
     InsertAllowed = false;

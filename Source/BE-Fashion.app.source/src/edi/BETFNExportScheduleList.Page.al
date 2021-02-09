@@ -7,11 +7,11 @@ page 5407764 "BET FN Export Schedule List"
     // BEDAV AS FD 18.07.16 - Editierbarkeit in Übersicht OnAfterGetCurrRecord!
 
     ApplicationArea = All;
-    Caption = 'Export Schedule List';
+    Caption = 'Export Schedules';
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Export Schedule";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

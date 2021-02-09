@@ -451,8 +451,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("EAN List")
                 {
                     ApplicationArea = All;
-                    Caption = 'EAN List';
-                    Tooltip = 'EAN List';
+                    Caption = 'EANs';
+                    Tooltip = 'EANs';
                     RunObject = Page "BET FN EAN List";
                 }
                 action("Ident Numbers")
@@ -479,8 +479,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Stockkeeping Unit List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Stockkeeping Unit List';
-                    Tooltip = 'Stockkeeping Unit List';
+                    Caption = 'Stockkeeping Units';
+                    Tooltip = 'Stockkeeping Units';
                     RunObject = Page "Stockkeeping Unit List";
                 }
             }
@@ -491,15 +491,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action(Division)
                 {
                     ApplicationArea = All;
-                    Caption = 'Division';
-                    Tooltip = 'Division';
+                    Caption = 'Divisions';
+                    Tooltip = 'Divisions';
                     RunObject = Page "BET FN Division";
                 }
                 action("Main Waregroup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Main Waregroup';
-                    Tooltip = 'Main Waregroup';
+                    Caption = 'Main Waregroups';
+                    Tooltip = 'Main Waregroups';
                     RunObject = Page "BET FN Main Waregroup";
                 }
                 action("Item Categories")
@@ -512,15 +512,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Brands List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Brands List';
-                    Tooltip = 'Brands List';
+                    Caption = 'Brands';
+                    Tooltip = 'Brands';
                     RunObject = Page "BET FN Brands List";
                 }
                 action("Size Runs List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Size Runs List';
-                    Tooltip = 'Size Runs List';
+                    Caption = 'Size Runs';
+                    Tooltip = 'Size Runs';
                     RunObject = Page "BET FN Size Run List";
                 }
                 action("Country Size Translation")
@@ -601,8 +601,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Location List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Location List';
-                    Tooltip = 'Location List';
+                    Caption = 'Locations';
+                    Tooltip = 'Locations';
                     RunObject = Page "Location List";
                 }
                 action("Sales Zone")
@@ -670,22 +670,22 @@ page 5232620 "BET FN Fashion Role Center"
                 action(Collection)
                 {
                     ApplicationArea = All;
-                    Caption = 'Collection';
-                    Tooltip = 'Collection';
+                    Caption = 'Collections';
+                    Tooltip = 'Collections';
                     RunObject = Page "BET FN Collections List";
                 }
                 action("Models List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Models List';
-                    Tooltip = 'Models List';
+                    Caption = 'Models';
+                    Tooltip = 'Models';
                     RunObject = Page "BET FN Model List";
                 }
                 action("Calculations List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Calculations List';
-                    Tooltip = 'Calculations List';
+                    Caption = 'Calculations';
+                    Tooltip = 'Calculations';
                     RunObject = Page "BET FN Calculation List";
                 }
                 action(Action1117300035)
@@ -705,8 +705,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Routing List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Routing List';
-                    Tooltip = 'Routing List';
+                    Caption = 'Routings';
+                    Tooltip = 'Routings';
                     RunObject = Page "Routing List";
                 }
                 action(Employees)
@@ -802,8 +802,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action(Material)
                 {
                     ApplicationArea = All;
-                    Caption = 'Material';
-                    Tooltip = 'Material';
+                    Caption = 'Materials';
+                    Tooltip = 'Materials';
                     RunObject = Page "BET FN Material List";
                 }
                 action("Accessory Classes")
@@ -905,15 +905,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Collections List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Collections List';
-                    Tooltip = 'Collections List';
+                    Caption = 'Collections';
+                    Tooltip = 'Collections';
                     RunObject = Page "BET FN Collections List";
                 }
                 action("Retail Campaign")
                 {
                     ApplicationArea = All;
-                    Caption = 'Retail Campaign';
-                    Tooltip = 'Retail Campaign';
+                    Caption = 'Retail Campaigns';
+                    Tooltip = 'Retail Campaigns';
                     RunObject = Page "BET FN Retail Action List";
                 }
                 action("Order Proposals")
@@ -980,15 +980,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Shipment Method")
                 {
                     ApplicationArea = All;
-                    Caption = 'Shipment Method';
-                    Tooltip = 'Shipment Method';
+                    Caption = 'Shipment Methods';
+                    Tooltip = 'Shipment Methods';
                     RunObject = Page "Shipment Methods";
                 }
                 action("Transport Method")
                 {
                     ApplicationArea = All;
-                    Caption = 'Transport Method';
-                    Tooltip = 'Transport Method';
+                    Caption = 'Transport Methods';
+                    Tooltip = 'Transport Methods';
                     RunObject = Page "Transport Methods";
                 }
                 action("Shipping Agents")
@@ -1008,8 +1008,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Sanction Template List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sanction Template List';
-                    Tooltip = 'Sanction Template List';
+                    Caption = 'Sanction Templates';
+                    Tooltip = 'Sanction Templates';
                     RunObject = Page "BET FN Sanction Template List";
                 }
                 action("Sanction Tasks")
@@ -1048,8 +1048,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("<Page Advice List>")
                 {
                     ApplicationArea = All;
-                    Caption = 'Advice List';
-                    Tooltip = 'Advice List';
+                    Caption = 'Advices';
+                    Tooltip = 'Advices';
                     RunObject = Page "BET FN Advice List";
                 }
                 action(Action1117300065)
@@ -1062,15 +1062,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Receipt Book List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Receipt Book List';
-                    Tooltip = 'Receipt Book List';
+                    Caption = 'Receipt Books';
+                    Tooltip = 'Receipt Books';
                     RunObject = Page "BET FN Receipt Book List";
                 }
                 action("Sanction List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sanction List';
-                    Tooltip = 'Sanction List';
+                    Caption = 'Sanctions';
+                    Tooltip = 'Sanctions';
                     RunObject = Page "BET FN Sanction List";
                 }
             }
@@ -1081,8 +1081,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("<Page Posted Advice List>")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Advice List';
-                    Tooltip = 'Posted Advice List';
+                    Caption = 'Posted Advices';
+                    Tooltip = 'Posted Advices';
                     RunObject = Page "BET FN Posted Advice List";
                 }
                 action("Posted Purchase Receipts")
@@ -1194,22 +1194,22 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Correction Document List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Correction Document List';
-                    Tooltip = 'Correction Document List';
+                    Caption = 'Correction Documents';
+                    Tooltip = 'Correction Documents';
                     RunObject = Page "BET FN Order Correction List";
                 }
                 action("Warehouse Shipment List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Warehouse Shipment List';
-                    Tooltip = 'Warehouse Shipment List';
+                    Caption = 'Warehouse Shipments';
+                    Tooltip = 'Warehouse Shipments';
                     RunObject = Page "Warehouse Shipment List";
                 }
                 action("Collective Invoice Lists")
                 {
                     ApplicationArea = All;
-                    Caption = 'Collective Invoice Lists';
-                    Tooltip = 'Collective Invoice Lists';
+                    Caption = 'Collective Invoices';
+                    Tooltip = 'Collective Invoices';
                     RunObject = Page "BET FN Collective Inv Lt Lt";
                 }
             }
@@ -1299,8 +1299,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action(Versandeinheiten)
                 {
                     ApplicationArea = All;
-                    Caption = 'Versandeinheiten';
-                    Tooltip = 'Versandeinheiten';
+                    Caption = 'Shipping Units"';
+                    Tooltip = 'Shipping Units"';
                     RunObject = Page "BET FN Shipping Units";
                 }
                 action("Shipping Costs")
@@ -1367,8 +1367,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Posted Order Correction List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Order Correction List';
-                    Tooltip = 'Posted Order Correction List';
+                    Caption = 'Posted Order Corrections';
+                    Tooltip = 'Posted Order Corrections';
                     RunObject = Page "BET FN Posted Order Cor Lt";
                 }
                 action("Posted Warehouse Shipments")
@@ -1428,8 +1428,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Opportunity List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Opportunity List';
-                    Tooltip = 'Opportunity List';
+                    Caption = 'Opportunities';
+                    Tooltip = 'Opportunities';
                     RunObject = Page "Opportunity List";
                 }
                 action(Segments)
@@ -1490,22 +1490,22 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Item Distribution List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Item Distribution List';
-                    Tooltip = 'Item Distribution List';
+                    Caption = 'Item Distributions';
+                    Tooltip = 'Item Distributions';
                     RunObject = Page "BET FN Item Distribution List";
                 }
                 action("Redistribution List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Redistribution List';
-                    Tooltip = 'Redistribution List';
+                    Caption = 'Redistributions';
+                    Tooltip = 'Redistributions';
                     RunObject = Page "BET FN Redistribution List";
                 }
                 action("NOS Proposal List")
                 {
                     ApplicationArea = All;
-                    Caption = 'NOS Proposal List';
-                    Tooltip = 'NOS Proposal List';
+                    Caption = 'NOS Proposals';
+                    Tooltip = 'NOS Proposals';
                     RunObject = Page "BET FN NOS Proposal List";
                 }
                 action("Keep on Stock Quantity")
@@ -1532,8 +1532,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("NOS Replenishment")
                 {
                     ApplicationArea = All;
-                    Caption = 'NOS Replenishment';
-                    Tooltip = 'NOS Replenishment';
+                    Caption = 'NOS Replenishments';
+                    Tooltip = 'NOS Replenishments';
                     RunObject = Page "BET FN Replenishment List";
                 }
                 action("Item Journals")
@@ -1546,15 +1546,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Price Management")
                 {
                     ApplicationArea = All;
-                    Caption = 'Price Management';
-                    Tooltip = 'Price Management';
+                    Caption = 'Price Managements';
+                    Tooltip = 'Price Managements';
                     RunObject = Page "BET FN Price Mgt List";
                 }
                 action("Posted Price Management")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Price Management';
-                    Tooltip = 'Posted Price Management';
+                    Caption = 'Posted Price Managements';
+                    Tooltip = 'Posted Price Managements';
                     RunObject = Page "BET FN Posted Price Mgt Lt";
                 }
             }
@@ -1572,8 +1572,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action(Advice)
                 {
                     ApplicationArea = All;
-                    Caption = 'Advice';
-                    Tooltip = 'Advice';
+                    Caption = 'Advices';
+                    Tooltip = 'Advices';
                     RunObject = Page "BET FN Advice List";
                 }
                 action("Picking Proposals")
@@ -1586,15 +1586,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action(Action1119402021)
                 {
                     ApplicationArea = All;
-                    Caption = 'Warehouse Shipment List';
-                    Tooltip = 'Warehouse Shipment List';
+                    Caption = 'Warehouse Shipments';
+                    Tooltip = 'Warehouse Shipments';
                     RunObject = Page "Warehouse Shipment List";
                 }
                 action("Package List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Package List';
-                    Tooltip = 'Package List';
+                    Caption = 'Packages';
+                    Tooltip = 'Packages';
                     RunObject = Page "BET FN Package List";
                 }
                 action("Transfer Orders")
@@ -1645,36 +1645,36 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Phys. Inventory Order List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Phys. Inventory Order List';
-                    Tooltip = 'Phys. Inventory Order List';
+                    Caption = 'Phys. Inventory Orders';
+                    Tooltip = 'Phys. Inventory Orders';
                     RunObject = Page "Physical Inventory Orders";
                 }
                 action("Phys. Inventory Recording List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Phys. Inventory Recording List';
-                    Tooltip = 'Phys. Inventory Recording List';
+                    Caption = 'Phys. Inventory Recordings';
+                    Tooltip = 'Phys. Inventory Recordings';
                     RunObject = Page "Phys. Inventory Recording List";
                 }
                 action("Posted Phys. Inventory Management")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Phys. Inventory Management';
-                    Tooltip = 'Posted Phys. Inventory Management';
+                    Caption = 'Posted Phys. Inventory Managements';
+                    Tooltip = 'Posted Phys. Inventory Managements';
                     RunObject = Page "BET FN Physical Invt D Arch";
                 }
                 action("Posted Phys. Invt. Order List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Phys. Invt. Order List';
-                    Tooltip = 'Posted Phys. Invt. Order List';
+                    Caption = 'Posted Phys. Invt. Orders';
+                    Tooltip = 'Posted Phys. Invt. Orders';
                     RunObject = Page "Posted Phys. Invt. Order List";
                 }
                 action("Posted Phys. Inventory Recording List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Posted Phys. Inventory Recording List';
-                    Tooltip = 'Posted Phys. Inventory Recording List';
+                    Caption = 'Posted Phys. Inventory Recordings';
+                    Tooltip = 'Posted Phys. Inventory Recordings';
                     RunObject = Page "Posted Phys. Invt. Rec. List";
                 }
             }
@@ -1693,50 +1693,50 @@ page 5232620 "BET FN Fashion Role Center"
                 action("IN PRICAT List")
                 {
                     ApplicationArea = All;
-                    Caption = 'IN PRICAT List';
-                    Tooltip = 'IN PRICAT List';
+                    Caption = 'IN PRICATs';
+                    Tooltip = 'IN PRICATs';
                     RunObject = Page "BET FN IN PRICAT List";
                 }
                 action("IN ORDRSP List")
                 {
                     ApplicationArea = All;
-                    Caption = 'IN ORDRSP List';
-                    Tooltip = 'IN ORDRSP List';
+                    Caption = 'IN ORDRSPs';
+                    Tooltip = 'IN ORDRSPs';
                     RunObject = Page "BET FN IN ORDRSP List";
                 }
                 action("IN DESADV List")
                 {
                     ApplicationArea = All;
-                    Caption = 'IN DESADV List';
-                    Tooltip = 'IN DESADV List';
+                    Caption = 'IN DESADVs';
+                    Tooltip = 'IN DESADVs';
                     RunObject = Page "BET FN IN DESADV List";
                 }
                 action("IN INVOIC List")
                 {
                     ApplicationArea = All;
-                    Caption = 'IN INVOIC List';
-                    Tooltip = 'IN INVOIC List';
+                    Caption = 'IN INVOICs';
+                    Tooltip = 'IN INVOICs';
                     RunObject = Page "BET FN IN INVOIC List";
                 }
                 action("OUT ORDERS List")
                 {
                     ApplicationArea = All;
-                    Caption = 'OUT ORDERS List';
-                    Tooltip = 'OUT ORDERS List';
+                    Caption = 'OUT ORDERs';
+                    Tooltip = 'OUT ORDERs';
                     RunObject = Page "BET FN OUT ORDERS List";
                 }
                 action("OUT INVRPT List")
                 {
                     ApplicationArea = All;
-                    Caption = 'OUT INVRPT List';
-                    Tooltip = 'OUT INVRPT List';
+                    Caption = 'OUT INVRPTs';
+                    Tooltip = 'OUT INVRPTs';
                     RunObject = Page "BET FN OUT INVRPT List";
                 }
                 action("OUT SLSRPT List")
                 {
                     ApplicationArea = All;
-                    Caption = 'OUT SLSRPT List';
-                    Tooltip = 'OUT SLSRPT List';
+                    Caption = 'OUT SLSRPTs';
+                    Tooltip = 'OUT SLSRPTs';
                     RunObject = Page "BET FN OUT SLSRPT List";
                 }
             }
@@ -1755,50 +1755,50 @@ page 5232620 "BET FN Fashion Role Center"
                 action("IN ORDERS")
                 {
                     ApplicationArea = All;
-                    Caption = 'IN ORDERS';
-                    Tooltip = 'IN ORDERS';
+                    Caption = 'IN ORDERs';
+                    Tooltip = 'IN ORDERs';
                     RunObject = Page "BET FN IN ORDERS List";
                 }
                 action("IN INVRPT")
                 {
                     ApplicationArea = All;
-                    Caption = 'IN INVRPT';
-                    Tooltip = 'IN INVRPT';
+                    Caption = 'IN INVRPTs';
+                    Tooltip = 'IN INVRPTs';
                     RunObject = Page "BET FN IN INVRPT List";
                 }
                 action("IN SLSRPT")
                 {
                     ApplicationArea = All;
-                    Caption = 'IN SLSRPT';
-                    Tooltip = 'IN SLSRPT';
+                    Caption = 'IN SLSRPTs';
+                    Tooltip = 'IN SLSRPTs';
                     RunObject = Page "BET FN IN SLSRPT List";
                 }
                 action("OUT PRICAT")
                 {
                     ApplicationArea = All;
-                    Caption = 'OUT PRICAT';
-                    Tooltip = 'OUT PRICAT';
+                    Caption = 'OUT PRICATs';
+                    Tooltip = 'OUT PRICATs';
                     RunObject = Page "BET FN OUT PRICAT List";
                 }
                 action("OUT ORDRSP")
                 {
                     ApplicationArea = All;
-                    Caption = 'OUT ORDRSP';
-                    Tooltip = 'OUT ORDRSP';
+                    Caption = 'OUT ORDRSPs';
+                    Tooltip = 'OUT ORDRSPs';
                     RunObject = Page "BET FN OUT ORDRSP List";
                 }
                 action("OUT DESADV")
                 {
                     ApplicationArea = All;
-                    Caption = 'OUT DESADV';
-                    Tooltip = 'OUT DESADV';
+                    Caption = 'OUT DESADVs';
+                    Tooltip = 'OUT DESADVs';
                     RunObject = Page "BET FN OUT DESADV List";
                 }
                 action("OUT INVOIC")
                 {
                     ApplicationArea = All;
-                    Caption = 'OUT INVOIC';
-                    Tooltip = 'OUT INVOIC';
+                    Caption = 'OUT INVOICs';
+                    Tooltip = 'OUT INVOICs';
                     RunObject = Page "BET FN OUT INVOIC List";
                 }
             }
@@ -1860,15 +1860,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action(Customer)
                 {
                     ApplicationArea = All;
-                    Caption = 'Customer';
-                    Tooltip = 'Customer';
+                    Caption = 'Customers';
+                    Tooltip = 'Customers';
                     RunObject = Page "Customer List";
                 }
                 action(Vendor)
                 {
                     ApplicationArea = All;
-                    Caption = 'Vendor';
-                    Tooltip = 'Vendor';
+                    Caption = 'Vendors';
+                    Tooltip = 'Vendors';
                     RunObject = Page "Vendor List";
                 }
             }
@@ -2008,8 +2008,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("IC Partner")
                 {
                     ApplicationArea = All;
-                    Caption = 'IC Partner';
-                    Tooltip = 'IC Partner';
+                    Caption = 'IC Partners';
+                    Tooltip = 'IC Partners';
                     RunObject = Page "IC Partner List";
                 }
                 action("IC Chart of Accounts")
@@ -2045,15 +2045,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Purchase Invoice List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchase Invoice List';
-                    Tooltip = 'Purchase Invoice List';
+                    Caption = 'Purchase Invoices';
+                    Tooltip = 'Purchase Invoices';
                     RunObject = Page "Purchase Invoices";
                 }
                 action("Purchase Return Order List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Purchase Return Order List';
-                    Tooltip = 'Purchase Return Order List';
+                    Caption = 'Purchase Return Orders';
+                    Tooltip = 'Purchase Return Orders';
                     RunObject = Page "Purchase Return Orders";
                 }
                 action(Action1117300210)
@@ -2066,15 +2066,15 @@ page 5232620 "BET FN Fashion Role Center"
                 action("Sales Invoice List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sales Invoice List';
-                    Tooltip = 'Sales Invoice List';
+                    Caption = 'Sales Invoices';
+                    Tooltip = 'Sales Invoices';
                     RunObject = Page "Sales Invoice List";
                 }
                 action("Sales Return Order List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Sales Return Order List';
-                    Tooltip = 'Sales Return Order List';
+                    Caption = 'Sales Return Orders';
+                    Tooltip = 'Sales Return Orders';
                     RunObject = Page "Sales Return Orders";
                 }
                 action("Handled IC Inbox Transactions")
@@ -2197,8 +2197,8 @@ page 5232620 "BET FN Fashion Role Center"
                 action("User Personalization")
                 {
                     ApplicationArea = All;
-                    Caption = 'User Personalization';
-                    Tooltip = 'User Personalization';
+                    Caption = 'User Personalizations';
+                    Tooltip = 'User Personalizations';
                     RunObject = Page "User Personalization List";
                 }
                 action(Profiles)

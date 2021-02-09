@@ -5,7 +5,7 @@
 page 5079318 "BET FN Bundle List"
 {
     ApplicationArea = All;
-    Caption = 'Bundle List';
+    Caption = 'Bundles';
     CardPageID = "BET FN Bundle Card";
     Editable = false;
     PageType = List;

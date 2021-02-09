@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [be-commerce]
 /// </summary>
 tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal Line"
 {
@@ -162,6 +162,14 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             DataClassification = CustomerContent;
             Caption = 'Container No.';
         }
+        #region [be-commerce]
+        field(5232672; "BET FN WS item"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Webshop Item';
+            Editable = false;
+        }
+        #endregion [be-commerce]
     }
 
     keys

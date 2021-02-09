@@ -5,7 +5,7 @@
 page 5232656 "BET FN Zone Group"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Zone Group';
     PageType = List;
     SourceTable = "BET FN Zone Group";

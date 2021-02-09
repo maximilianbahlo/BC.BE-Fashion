@@ -53,21 +53,6 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
     end;
 
     [Scope('OnPrem')]
-    procedure SetQtyInInvoiceFields(var SalesShipmentLine_PT: Record "Sales Shipment Line"; SalesLine_PT: Record "Sales Line")
-    begin
-        // beterna KWE 05.08.2019
-        // Bei direkter Rechnungsbuchung ohne Lieferbezug auch Quantity in Invoice füllen
-        // Übernommen aus TAB111 InitFromSalesLine() BEDAV SF 26.07.16
-        case SalesLine_PT."Document Type" of
-            SalesLine_PT."Document Type"::Invoice:
-                begin
-                    SalesShipmentLine_PT."BET FN Quantity In Invoice" := SalesShipmentLine_PT."Quantity Invoiced";
-                    SalesShipmentLine_PT."BET FN Complete In Invoice" := SalesShipmentLine_PT."BET FN Quantity In Invoice" = SalesShipmentLine_PT.Quantity;
-                end;
-        end;
-    end;
-
-    [Scope('OnPrem')]
     procedure FillFNFieldsInSalesLineFromSalesShipmentLine(SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesLine_PT: Record "Sales Line"; SalesOrderLine_PT: Record "Sales Line")
     var
         SalesInvHeader: Record "Sales Header";
@@ -213,25 +198,5 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
 
     end;
 
-    [Scope('OnPrem')]
-    procedure SetQuantityOnSalesLine(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
-    begin
-        // beterna SKe 03.01.2020
-        // Only add quantity to invoice that is not already in another invoice
-        IsHandled := true;
-        if (Abs(SalesShipmentLine.Quantity) - Abs(SalesShipmentLine."BET FN Quantity In Invoice")) > 0 then
-            SalesLine.Validate(Quantity, SalesShipmentLine.Quantity - SalesShipmentLine."BET FN Quantity In Invoice");
-    end;
-
-    [Scope('OnPrem')]
-    procedure CheckIfInsertSalesLine(var SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
-    begin
-        // beterna SKe 03.01.2020
-        // Only add sales line if rem. quantity to invoice is enough        
-        if (Abs(SalesShipmentLine.Quantity) - Abs(SalesShipmentLine."BET FN Quantity In Invoice")) > 0 then
-            IsHandled := false
-        else
-            IsHandled := true; // skip line
-    end;
 }
 

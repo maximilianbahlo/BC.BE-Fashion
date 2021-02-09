@@ -6,13 +6,12 @@ page 5079279 "BET FN ID Crd Stats"
 {
     // FN CLI 16.12.15 Länge Variable LocationName_G geändert 30 -> 50
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Ident Card Statistic';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "BET FN Identification Card";
+    UsageCategory = None;
 
     layout
     {

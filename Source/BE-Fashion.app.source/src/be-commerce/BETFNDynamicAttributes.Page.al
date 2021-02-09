@@ -10,7 +10,7 @@ page 5407565 "BET FN Dynamic Attributes"
     Caption = 'Dynamic Attributes';
     PageType = List;
     SourceTable = "BET FN Dynamic Attribute";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

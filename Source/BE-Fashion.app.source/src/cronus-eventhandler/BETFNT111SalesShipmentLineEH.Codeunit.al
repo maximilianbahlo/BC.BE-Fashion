@@ -8,22 +8,23 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
     local procedure OnBeforeInsertInvLineFromShptLine_FN(var SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         SalesShipmentLineFunctions_LC: Codeunit "BET FN Sales Shipment Ln Funcs";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         // [cronus-object-functions] Fill FN fields.
         if not SalesShptLine.IsTemporary() then
             SalesShipmentLineFunctions_LC.FillFNFieldsInSalesLineFromSalesShipmentLine(SalesShptLine, SalesLine, SalesOrderLine);
 
-        // [cronus-object-functions] Only add sales line if rem. quantity to invoice is enough.
-        SalesShipmentLineFunctions_LC.CheckIfInsertSalesLine(SalesShptLine, SalesLine, IsHandled);
+        // [invoiced-qty] Only add sales line if rem. quantity to invoice is enough.
+        BETFNInvoicedQtyMgt.CheckIfInsertSalesLine(SalesShptLine, SalesLine, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnAfterInitFromSalesLine', '', false, false)]
     local procedure OnAfterInitFromSalesLine(SalesShptHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; var SalesShptLine: Record "Sales Shipment Line")
     var
-        SalesShipmentLineFunctions_LC: Codeunit "BET FN Sales Shipment Ln Funcs";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
-        // [cronus-object-functions] Set "Quantity in Invoice".
-        SalesShipmentLineFunctions_LC.SetQtyInInvoiceFields(SalesShptLine, SalesLine);
+        // [invoiced-qty] Set "Quantity in Invoice".
+        BETFNInvoicedQtyMgt.SetQtyInInvoiceFields(SalesShptLine, SalesLine);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnAfterInsertInvLineFromShptLine', '', false, false)]
@@ -65,10 +66,10 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", 'OnInsertInvLineFromShptLineOnBeforeValidateQuantity', '', false, false)]
     local procedure OnInsertInvLineFromShptLineOnBeforeValidateQuantity_FN(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
-        SalesShipmentLineFunctions_LC: Codeunit "BET FN Sales Shipment Ln Funcs";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
-        // [cronus-object-functions] Only add sales line if rem. quantity to invoice is enough.
-        SalesShipmentLineFunctions_LC.SetQuantityOnSalesLine(SalesShipmentLine, SalesLine, IsHandled);
+        // [invoiced-qty] Only add sales line if rem. quantity to invoice is enough.
+        BETFNInvoicedQtyMgt.SetQuantityOnSalesLine(SalesShipmentLine, SalesLine, IsHandled);
     end;
 }
 

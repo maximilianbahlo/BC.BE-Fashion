@@ -220,28 +220,6 @@ dotnet
         }
     }
 
-    assembly("System.Xml")
-    {
-        Version = '4.0.0.0';
-        Culture = 'neutral';
-        PublicKeyToken = 'b77a5c561934e089';
-
-        type("System.Xml.XmlDocument"; "XmlDocument")
-        {
-        }
-
-        type("System.Xml.XmlNode"; "XmlNode")
-        {
-        }
-
-        type("System.Xml.XmlNodeList"; "XmlNodeList")
-        {
-        }
-        type(System.Xml.XmlNameTable; XmlNameTable)
-        {
-        }
-    }
-
     assembly("System.Data")
     {
         Version = '4.0.0.0';

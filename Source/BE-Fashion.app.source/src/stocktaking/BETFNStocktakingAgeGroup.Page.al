@@ -8,7 +8,7 @@ page 5079346 "BET FN Stocktaking Age Group"
     Caption = 'Stocktaking Age Group';
     PageType = List;
     SourceTable = "BET FN Stock Depr Age Group";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

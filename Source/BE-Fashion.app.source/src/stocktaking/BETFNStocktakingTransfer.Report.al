@@ -5,7 +5,7 @@
 report 5079354 "BET FN Stocktaking Transfer"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Stocktaking Transfer';
     ProcessingOnly = true;
 
@@ -75,7 +75,6 @@ report 5079354 "BET FN Stocktaking Transfer"
         JournalBatchName_G: Code[10];
         ProtocolNo_G: Code[20];
 
-    [Scope('OnPrem')]
     procedure TransferProtocolIntoJournal()
     var
         ItemJournalLine_LT: Record "Item Journal Line";
@@ -131,7 +130,6 @@ report 5079354 "BET FN Stocktaking Transfer"
         StocktShelfProtocolHeader_LT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure ValidateJournalBatchName()
     begin
         ItemJournalBatch_GT.Reset();
@@ -140,7 +138,6 @@ report 5079354 "BET FN Stocktaking Transfer"
         ItemJournalBatch_GT.FindFirst();
     end;
 
-    [Scope('OnPrem')]
     procedure SetReportParameters(ProtocolNo_P: Code[20])
     begin
         ProtocolNo_G := ProtocolNo_P;

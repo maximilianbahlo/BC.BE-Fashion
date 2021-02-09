@@ -1,6 +1,6 @@
 /// <summary>
 /// [fashion-documents]
-/// Modules: 
+/// Modules: [shipping-label]
 /// </summary>
 table 5232722 "BET FN Fashion Document"
 {
@@ -28,22 +28,15 @@ table 5232722 "BET FN Fashion Document"
             Caption = 'No.';
             NotBlank = true;
         }
-        field(2; Attachment; BLOB)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Attachment';
-        }
         field(3; Description; Text[150])
         {
             DataClassification = CustomerContent;
             Caption = 'Description';
         }
-        field(4; "Storage Type"; Option)
+        field(4; "Storage Type"; Enum "BET FN Fashion Doc. Storage Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Storage Type';
-            OptionCaption = 'Embedded,External';
-            OptionMembers = Embedded,External;
         }
         field(5; "Storage Pointer"; Text[250])
         {
@@ -53,14 +46,16 @@ table 5232722 "BET FN Fashion Document"
             trigger OnValidate()
             var
                 FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                StorageTypeErr: Label 'The storage type of this attachment type cannot be embedded.';
+                StorageTypeEmptyErr: Label 'The attachment type cannot be empty.';
             begin
-                "Last Date Modified" := Today();
-                "Last Time Modified" := Time();
-                "Last User Modified" := UserId();
-
                 // if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then begin
                 //FashionDocumentMgt_LC.CheckURL("Storage Pointer");
                 // end;
+                if Rec."Attachment Type" = '' then
+                    Error(StorageTypeEmptyErr);
+                if Rec."Storage Type" = Rec."Storage Type"::Embedded then
+                    Error(StorageTypeErr);
             end;
         }
         field(6; "File Name"; Text[150])
@@ -83,7 +78,8 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
             Caption = 'Source Table';
             Editable = false;
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            //TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = const(Table));
         }
         field(11; "Source Field 1"; Text[30])
         {
@@ -210,7 +206,24 @@ table 5232722 "BET FN Fashion Document"
             var
                 FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
                 FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+                FileuploadSupportBlobOnlyErr: Label 'The storage type of this attachment type is defined as embedded. It cannot be used because a storage pointer exists.';
+                EmbeddedFileExistsErr: Label 'The storage type of this attachment type is defined as external. It cannot be used because an embedded file exists.';
             begin
+                if (xRec."Attachment Type" <> Rec."Attachment Type") and ("Attachment Type" <> '') then begin
+                    BETFNFashionDocTypAssgd.Get(Rec."Source Table", Rec."Attachment Type");
+
+                    // embedded cannot be used with a storage pointer
+                    if (Rec."Storage Pointer" <> '') and (BETFNFashionDocTypAssgd."Storage Type" = BETFNFashionDocTypAssgd."Storage Type"::Embedded) then
+                        Error(FileuploadSupportBlobOnlyErr);
+
+                    // external cannot be used with a mediaset
+                    if (Rec.Media.Count > 0) and (BETFNFashionDocTypAssgd."Storage Type" <> BETFNFashionDocTypAssgd."Storage Type"::Embedded) then
+                        Error(EmbeddedFileExistsErr);
+
+                    Rec."Storage Type" := BETFNFashionDocTypAssgd."Storage Type";
+                end;
+
                 "Use for Factbox Scrolling" := false;
                 if FashionDocumentMgt_LC.IsPicture(Rec) then
                     if FashionDocTypesAssigned_LT.Get("Source Table", "Attachment Type") then
@@ -222,7 +235,6 @@ table 5232722 "BET FN Fashion Document"
 
             CalcFormula = Lookup("BET FN Attachment Type".Description WHERE(Code = FIELD("Attachment Type")));
             Caption = 'Attachment Type Description';
-            Description = 'BEDAV USC 29.12.16 Text30=>Text50';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -231,24 +243,6 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
             Caption = 'Picture';
             SubType = Bitmap;
-        }
-        field(22; "Last Date Modified"; Date)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Last Date Modified';
-            Editable = false;
-        }
-        field(23; "Last Time Modified"; Time)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Last Time Modified';
-            Editable = false;
-        }
-        field(24; "Last User Modified"; Code[50])
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Last User Modified';
-            Editable = false;
         }
         field(25; "Show in Colours Assigned"; Boolean)
         {
@@ -316,12 +310,13 @@ table 5232722 "BET FN Fashion Document"
             DataClassification = CustomerContent;
             Caption = 'Media';
         }
+        #region [shipping-label]
         field(5032700; "Tracking-ID"; Text[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Tracking-ID';
-            Description = 'SAL';
         }
+        #endregion [shipping-label]
     }
 
     keys
@@ -362,20 +357,12 @@ table 5232722 "BET FN Fashion Document"
             else
                 "Entry No." := 1;
         end;
-
-        "Last Date Modified" := Today();
-        "Last Time Modified" := Time();
-        "Last User Modified" := UserId();
     end;
 
     trigger OnModify()
     var
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
     begin
-        "Last Date Modified" := Today();
-        "Last Time Modified" := Time();
-        "Last User Modified" := UserId();
-
         if (xRec."Storage Pointer" <> Rec."Storage Pointer") and ("Storage Pointer" <> '') then
             FashionDocumentMgt_LC.GetImageFromURLForFashionDocument(Rec);
     end;

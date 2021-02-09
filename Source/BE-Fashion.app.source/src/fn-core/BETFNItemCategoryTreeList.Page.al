@@ -11,7 +11,7 @@ page 5079242 "BET FN Item Category Tree List"
     //   - Darstellung erfolgt nur über eine globale Variable Description_G
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Goods Hierarchy';
     DeleteAllowed = false;
     InsertAllowed = false;

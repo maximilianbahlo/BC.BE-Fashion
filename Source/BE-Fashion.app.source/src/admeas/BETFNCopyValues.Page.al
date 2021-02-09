@@ -5,10 +5,10 @@
 //#pragma implicitwith disable
 page 5138704 "BET FN Copy Values"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Coyp Values';
     PageType = Card;
+    UsageCategory = None;
 
     layout
     {

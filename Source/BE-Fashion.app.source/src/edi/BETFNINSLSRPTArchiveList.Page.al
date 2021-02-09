@@ -8,7 +8,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
     // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
-    Caption = 'IN SLSRPT Archive List';
+    Caption = 'IN SLSRPT Archives';
     CardPageID = "BET FN IN SLSRPT Archive";
     DeleteAllowed = false;
     Editable = false;

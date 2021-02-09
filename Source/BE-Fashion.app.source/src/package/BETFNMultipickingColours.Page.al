@@ -11,7 +11,7 @@ page 5407731 "BET FN Multipicking Colours"
     DataCaptionFields = "Code";
     PageType = List;
     SourceTable = "BET FN Multipicking Colour";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

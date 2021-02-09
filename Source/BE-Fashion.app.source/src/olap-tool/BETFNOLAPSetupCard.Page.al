@@ -4,11 +4,11 @@
 /// </summary>
 page 5407614 "BET FN OLAP Setup Card"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'OLAP Einrichtung Karte';
+
+    Caption = 'OLAP Setup Card';
     PageType = Card;
     SourceTable = "BET FN OLAP Setup";
+    UsageCategory = None;
 
     layout
     {

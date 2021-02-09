@@ -6,13 +6,12 @@ page 5232671 "BET FN Quality Check"
 {
     // beterna FD 09.03.17  - #867 Agenturverwaltung
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Quality Check';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Document;
     SourceTable = "BET FN Quality Check Header";
+    UsageCategory = None;
 
     layout
     {

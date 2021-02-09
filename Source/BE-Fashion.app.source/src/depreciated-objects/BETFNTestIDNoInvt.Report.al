@@ -5,7 +5,7 @@
 report 5079378 "BET FN Test ID No Invt"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TestIdentNoInventory.rdlc';
     Caption = 'Test Inventory Singel Identno.';

@@ -1,7 +1,56 @@
 /**
- * The global calendar variable
+ * Adds a new event to the calendar.
+ * 
+ * https://fullcalendar.io/docs/Calendar-addEvent
+ * @param {Object} eventObject The event to add to the calendar.
  */
-let calendar = null;
+function AddEvent(eventObject) {
+    calendar.addEvent(eventObject);
+}
+
+/**
+ * Adds new events to the calendar.
+ * 
+ * https://fullcalendar.io/docs/Calendar-addEvent
+ * @param {array} eventArray The events to add to the calendar.
+ */
+function AddEvents(eventArray) {
+    for (let i = 0; i < eventArray.length; i++) {
+        calendar.addEvent(eventArray[i]);
+    }
+}
+
+/**
+ * Allows programmatic rendering of a new resource on the calendar after the initial set of resources has already been displayed.
+ * 
+ * https://fullcalendar.io/docs/addResource
+ * @param {object} resourceObject The resource to add to the calendar.
+ */
+function AddResource(resourceObject) {
+    calendar.AddResource(resourceObject);
+}
+
+/**
+ * Allows programmatic rendering of a new resource on the calendar after the initial set of resources has already been displayed.
+ * 
+ * https://fullcalendar.io/docs/addResource
+ * @param {array} resourceArray The resources to add to the calendar.
+ */
+function AddResources(resourceArray) {
+    for (let i = 0; i < resourceArray.length; i++) {
+        calendar.addResource(resourceArray[i]);
+    }
+}
+
+/**
+ * Determines how an event’s duration should be mutated when it is dragged from a timed section to an all-day section and vice versa.
+ * 
+ * https://fullcalendar.io/docs/allDayMaintainDuration
+ * @param {boolean} value 
+ */
+function AllDayMaintainDuration(value) {
+    calendar.setOption("allDayMaintainDuration", value);
+}
 
 /**
  * Sets the width-to-height aspect ratio of the calendar.
@@ -17,7 +66,7 @@ function AspectRatio(ratio) {
  * Emphasizes certain time slots on the calendar. By default, Monday-Friday, 9am-5pm.
  * 
  * https://fullcalendar.io/docs/businessHours
- * @param {boolean | object | array} value 
+ * @param {boolean | object | number[]} value The time slots to emphasize on the calendar.
  */
 function BusinessHours(value) {
     calendar.setOption("businessHours", value);
@@ -60,7 +109,7 @@ function Create() {
     let controlAddIn = document.getElementById("controlAddIn");
     controlAddIn.classList.add(
         "fontstack-normal",
-        "small-font-size"
+        "small-font-size",
     );
     controlAddIn.innerHTML = "";
 
@@ -69,8 +118,7 @@ function Create() {
     controlAddIn.appendChild(calendarEl);
 
     calendar = new FullCalendar.Calendar(calendarEl, {
-        aspectRatio: 1.9,
-        contentHeight: 480,
+        contentHeight: 530,
         dateClick: function(info) {
             console.log("dateClick", info);
             Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnDateClick", [info]);
@@ -112,6 +160,14 @@ function Create() {
             console.log("eventLeave", info);
             Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnEventLeave", [info]);
         },
+        eventMouseEnter: function(info) {
+            console.log("eventMouseEnter", info);
+            Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnEventMouseEnter", [info]);
+        },
+        eventMouseLeave: function(info) {
+            console.log("eventMouseLeave", info);
+            Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnEventMouseLeave", [info]);
+        },
         eventReceive: function(info) {
             console.log("eventReceive", info);
             Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnEventReceive", [info]);
@@ -149,7 +205,7 @@ function Create() {
         initialView: "dayGridMonth",
         locale: "de",
         navLinks: true,
-        schedulerLicenseKey: 'CC-Attribution-NonCommercial-NoDerivatives', // switch for production
+        schedulerLicenseKey: '0004669178-fcs-1611742981',
         windowResize: function(info) {
             console.log('The calendar has adjusted to a window resize. Current view: ' + info.view.type);
             Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnWindowResize", [info]);
@@ -189,6 +245,26 @@ function DayHeaders(show) {
 }
 
 /**
+ * The max number of stacked event levels within a given day. This includes the +more link if present. The rest will show up in a popover.
+ * 
+ * https://fullcalendar.io/docs/dayMaxEventRows
+ * @param {boolean | number} value 
+ */
+function DayMaxEventRows(value) {
+    calendar.setOption("dayMaxEventRows", value);
+}
+
+/**
+ * The max number of events within a given day, not counting the +more link. The rest will show up in a popover.
+ * 
+ * https://fullcalendar.io/docs/dayMaxEvents
+ * @param {boolean | number} value 
+ */
+function DayMaxEvents(value) {
+    calendar.setOption("dayMaxEvents", value);
+}
+
+/**
  * If specified, when the calendar gets narrow enough where day cells can no longer meet their dayMinWidth, horizontal scrollbars will appear.
  * 
  * https://fullcalendar.io/docs/dayMinWidth
@@ -196,6 +272,16 @@ function DayHeaders(show) {
  */
 function DayMinWidth(minWidth) {
     calendar.setOption("dayMinWidth", minWidth);
+}
+
+/**
+ * Determines the date format of title of the popover created by the moreLinkClick option.
+ * 
+ * https://fullcalendar.io/docs/dayPopoverFormat
+ * @param {object} format The date format of title of the popover created by the moreLinkClick option.
+ */
+function DayPopoverFormat(format) {
+    calendar.setOption("dayPopoverFormat", format);
 }
 
 /**
@@ -259,6 +345,129 @@ function Direction(direction) {
 }
 
 /**
+ * Whether or not to display an event’s end time.
+ * 
+ * https://fullcalendar.io/docs/displayEventEnd
+ * @param {boolean} value 
+ */
+function DisplayEventEnd(value) {
+    calendar.setOption("displayEventEnd", value);
+}
+
+/**
+ * Whether or not to display the text for an event’s date/time.
+ * 
+ * https://fullcalendar.io/docs/displayEventTime
+ * @param {boolean} value 
+ */
+function DisplayEventTime(value) {
+    calendar.setOption("displayEventTime", value);
+}
+
+/**
+ * Time it takes for an event to revert to its original position after an unsuccessful drag.
+ * 
+ * https://fullcalendar.io/docs/dragRevertDuration
+ * @param {number} duration Time to revert in ms.
+ */
+function DragRevertDuration(duration) {
+    calendar.setOption("dragRevertDuration", duration);
+}
+
+/**
+ * Whether to automatically scroll the scroll-containers during event drag-and-drop and date selecting.
+ * 
+ * https://fullcalendar.io/docs/dragScroll
+ * @param {boolean} value 
+ */
+function DragScroll(value) {
+    calendar.setOption("dragScroll", value);
+}
+
+/**
+ * Determines if external draggable elements or events from other calendars can be dropped onto the calendar.
+ * 
+ * https://fullcalendar.io/docs/droppable
+ * @param {boolean} value 
+ */
+function Droppable(value) {
+    calendar.setOption("droppable", value);
+}
+
+/**
+ * Determines whether the events on the calendar can be modified.
+ * 
+ * https://fullcalendar.io/docs/editable
+ * @param {boolean} value 
+ */
+function Editable(value) {
+    calendar.setOption("editable", value);
+}
+
+/**
+ * Sets the background color for all events on the calendar.
+ * You can use any of the CSS color formats such #f00, #ff0000, rgb(255,0,0), or red.
+ * 
+ * https://fullcalendar.io/docs/eventBackgroundColor
+ * @param {string} color The background color for all events on the calendar.
+ */
+function EventBackgroundColor(color) {
+    calendar.setOption("eventBackgroundColor", color);
+}
+
+/**
+ * Sets the border color for all events on the calendar.
+ * You can use any of the CSS color formats such #f00, #ff0000, rgb(255,0,0), or red.
+ * 
+ * https://fullcalendar.io/docs/eventBorderColor
+ * @param {string} color The border color for all events on the calendar.
+ */
+function EventBorderColor(color) {
+    calendar.setOption("eventBorderColor", color);
+}
+
+/**
+ * Sets the background and border colors for all events on the calendar.
+ * You can use any of the CSS color formats such #f00, #ff0000, rgb(255,0,0), or red.
+ * 
+ * https://fullcalendar.io/docs/eventColor
+ * @param {string} color The background and border colors for all events on the calendar.
+ */
+function EventColor(color) {
+    calendar.setOption("eventColor", color);
+}
+
+/**
+ * Controls which preset rendering style events use.
+ * 
+ * https://fullcalendar.io/docs/eventDisplay
+ * @param {string} display The preset rendering style events use.
+ */
+function EventDisplay(display) {
+    calendar.setOption("eventDisplay", display);
+}
+
+/**
+ * How many pixels the user’s mouse/touch must move before an event drag activates.
+ * 
+ * https://fullcalendar.io/docs/eventDragMinDistance
+ * @param {number} distance The distance in pixel. 
+ */
+function EventDragMinDistance(distance) {
+    calendar.setOption("eventDragMinDistance", distance);
+}
+
+/**
+ * Allow events’ durations to be editable through resizing.
+ * 
+ * https://fullcalendar.io/docs/eventDurationEditable
+ * @param {boolean} value 
+ */
+function EventDurationEditable(value) {
+    calendar.setOption("eventDurationEditable", value);
+}
+
+/**
  * For touch devices, the amount of time the user must hold down before an event becomes draggable.
  *
  * https://fullcalendar.io/docs/eventLongPressDelay
@@ -269,6 +478,47 @@ function EventLongPressDelay(delay) {
 }
 
 /**
+ * Whether the user can resize an event from its starting edge.
+ * 
+ * https://fullcalendar.io/docs/eventResizableFromStart
+ * @param {boolean} value 
+ */
+function EventResizableFromStart(value) {
+    calendar.setOption("eventResizableFromStart", value);
+}
+
+/**
+ * Determines whether the user can drag events between resources.
+ * 
+ * https://fullcalendar.io/docs/eventResourceEditable
+ * @param {boolean} value 
+ */
+function EventResourceEditable(value) {
+    calendar.setOption("eventResourceEditable", value);
+}
+
+/**
+ * Allow events’ start times to be editable through dragging.
+ * 
+ * https://fullcalendar.io/docs/eventStartEditable
+ * @param {boolean} value 
+ */
+function EventStartEditable(value) {
+    calendar.setOption("eventStartEditable", value);
+}
+
+/**
+ * Sets the text color for all events on the calendar.
+ * You can use any of the CSS color formats such #f00, #ff0000, rgb(255,0,0), or red.
+ * 
+ * https://fullcalendar.io/docs/eventTextColor
+ * @param {string} color The text color for all events on the calendar.
+ */
+function EventTextColor(color) {
+    calendar.setOption("eventTextColor", color);
+}
+
+/**
  * If the rows of a given view don't take up the entire height, they will expand to fit.
  * 
  * https://fullcalendar.io/docs/expandRows
@@ -276,6 +526,16 @@ function EventLongPressDelay(delay) {
  */
 function ExpandRows(expand) {
     calendar.setOption("expandRows", expand);
+}
+
+/**
+ * When this setting is activated, only resources that have associated events will be displayed.
+ * 
+ * https://fullcalendar.io/docs/filterResourcesWithEvents
+ * @param {boolean} filter 
+ */
+function FilterResourcesWithEvents(filter) {
+    calendar.setOption("filterResourcesWithEvents", filter);
 }
 
 /**
@@ -442,6 +702,16 @@ function Next() {
 }
 
 /**
+ * When an event’s end time spans into another day, the minimum time it must be in order for it to render as if it were on that day.
+ * 
+ * https://fullcalendar.io/docs/nextDayThreshold
+ * @param {Duration} threshold 
+ */
+function NextDayThreshold(threshold) {
+    calendar.setOption("nextDayThreshold", threshold);
+}
+
+/**
  * Moves the calendar forward one year.
  * 
  * https://fullcalendar.io/docs/Calendar-nextYear
@@ -493,12 +763,41 @@ function PrevYear() {
 }
 
 /**
+ * When to render multiple asynchronous event sources in an individual or batched manner.
+ * 
+ * https://fullcalendar.io/docs/progressiveEventRendering
+ * @param {boolean} value 
+ */
+function ProgressiveEventRendering(value) {
+    calendar.setOption("progressiveEventRendering", value);
+}
+
+/**
+ * Causes the resource data to be fetched and freshly rerendered.
+ * 
+ * https://fullcalendar.io/docs/refetchResources
+ */
+function RefetchResources() {
+    calendar.refetchResources();
+}
+
+/**
  * Will initially render a calendar, or if it is already rendered, will rerender it.
  * 
  * https://fullcalendar.io/docs/render
  */
 function Render() {
     calendar.render();
+}
+
+/**
+ * Determines the ordering of the resource list.
+ * 
+ * https://fullcalendar.io/docs/resourceOrder
+ * @param {string} order The ordering of the resource list.
+ */
+function ResourceOrder(order) {
+    cale.setOption("resourceOrder", order);
 }
 
 /**
@@ -659,6 +958,16 @@ function SlotMaxTime(maxTime) {
  */
 function SlotMinTime(minTime) {
     calendar.setOption("slotMinTime", minTime);
+}
+
+/**
+ * The time interval at which a dragged event will snap to the time axis. Also affects the granularity at which selections can be made.
+ * 
+ * https://fullcalendar.io/docs/snapDuration
+ * @param {string} duration The time interval at which a dragged event will snap to the time axis.
+ */
+function SnapDuration(duration) {
+    calendar.setOption("snapDuration", duration);
 }
 
 /**

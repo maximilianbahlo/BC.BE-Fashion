@@ -334,7 +334,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                 PurchOrderErr: Label 'Only at advice an purchase order possible.';
             begin
                 // Check if Source Document is Purchase Order or Advice
-                if not (("Source Document" = "Source Document"::"Purchase Order") or ("BET FN Source Document Fashion" = "BET FN Source Document Fashion"::Advice)) then
+                if not (("Source Document" = "Source Document"::"Purchase Order") or ("Source Document" = "Source Document"::Advice)) then
                     Error(PurchOrderErr);
 
                 WhseRcptLineFunctions_LC.CheckQuantities_FN(Rec);
@@ -464,16 +464,6 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             DecimalPlaces = 0 : 5;
         }
         #endregion [edi]
-        #region [advice]
-        field(5232603; "BET FN Source Document Fashion"; Option)
-        {
-            DataClassification = CustomerContent;
-            Caption = 'Source Document FN';
-            Editable = false;
-            OptionCaption = ',Advice';
-            OptionMembers = ,Advice;
-        }
-        #endregion [advice]
     }
 
     keys

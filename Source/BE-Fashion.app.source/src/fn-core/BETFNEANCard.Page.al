@@ -6,13 +6,12 @@ page 5079220 "BET FN EAN Card"
 {
     // BEDAV USC 14.10.15 diverse Felder ein- und ausgeblendet
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'EAN Card';
     DataCaptionFields = "Code", "Item No.";
     Editable = false;
     PageType = Card;
     SourceTable = "BET FN EAN";
+    UsageCategory = None;
 
     layout
     {

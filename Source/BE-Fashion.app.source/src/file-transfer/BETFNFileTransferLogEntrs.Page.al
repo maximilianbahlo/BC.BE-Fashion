@@ -7,7 +7,7 @@ page 5407801 "BET FN File Transfer Log Entrs"
     // beterna StK 13.10.17 - Erstellt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'File Transfer Log Entries';
     DelayedInsert = false;
     DeleteAllowed = false;

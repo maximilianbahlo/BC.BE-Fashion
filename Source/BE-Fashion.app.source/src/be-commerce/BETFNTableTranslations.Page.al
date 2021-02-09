@@ -7,7 +7,7 @@ page 5407560 "BET FN Table Translations"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Table Translations';
     PageType = List;
     SourceTable = "BET FN Table Translation";

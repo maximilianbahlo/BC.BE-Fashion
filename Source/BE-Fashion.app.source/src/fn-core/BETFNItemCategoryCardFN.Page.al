@@ -9,12 +9,11 @@ page 5079410 "BET FN Item Category Card FN"
     // beterna CLI 09.12.2018 Feld "Manage Product Groups" im Zuge Upgrade auf BC 130 CU1 entfernt
     // beterna KWE 12.07.19 - Action Produktgruppe entfernt
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Item Category Card';
     DataCaptionFields = "Code", Description;
     PageType = Card;
     SourceTable = "Item Category";
+    UsageCategory = None;
 
     layout
     {

@@ -5,7 +5,7 @@
 page 5232718 "BET FN Pickg Prpsl Presel Dtl"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Picking Proposal Presel. Det.';
     Editable = false;
     PageType = List;

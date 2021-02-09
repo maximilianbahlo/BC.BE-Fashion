@@ -13,7 +13,7 @@ page 5138637 "BET FN Planning Layout Tmplts"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Planning Layout Tmplt";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

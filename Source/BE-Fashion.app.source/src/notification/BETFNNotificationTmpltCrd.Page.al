@@ -6,11 +6,10 @@ page 5407546 "BET FN Notification Tmplt Crd"
 {
     // BEDAV SF 16.02.16 PArt NOT Text Link auf Notification gesetzt
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Notification Template View';
     PageType = Card;
     SourceTable = "BET FN Notification Tmplt Hdr";
+    UsageCategory = None;
 
     layout
     {

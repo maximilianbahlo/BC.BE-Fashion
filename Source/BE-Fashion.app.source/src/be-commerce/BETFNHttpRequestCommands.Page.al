@@ -7,10 +7,10 @@ page 5407601 "BET FN Http Request Commands"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'HTTP Request Commands';
     PageType = List;
-    SourceTable = "BET FN Http Request Command";
+    SourceTable = "BET FN HTTP Request Command";
 
     layout
     {

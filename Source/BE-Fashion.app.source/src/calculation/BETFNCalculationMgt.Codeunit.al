@@ -612,12 +612,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
             ProductionBOMLine_LT.SetRange("BET FN Base BOM", false);
             // beterna CLI 21.02.19...
             //statt:
-            //  ProductionBOMLine_LT.SetFilter("Ingredient Size Run",ProductionBOMHeader_LT.GETFILTER("Model Size Run Filter"));
-            //  ProductionBOMLine_LT.SetFilter("Ingredient Size",ProductionBOMHeader_LT.GETFILTER("Model Size Filter"));
-            //  ProductionBOMLine_LT.SetFilter("Ingredient Colour",ProductionBOMHeader_LT.GETFILTER("Model Colour Filter"));
-            ProductionBOMLine_LT.SetFilter("BET FN Model Size Run", ProductionBOMHeader_LT.GETFILTER("BET FN Model Size Run Filter"));
-            ProductionBOMLine_LT.SetFilter("BET FN Model Size", ProductionBOMHeader_LT.GETFILTER("BET FN Model Size Filter"));
-            ProductionBOMLine_LT.SetFilter("BET FN Model Colour", ProductionBOMHeader_LT.GETFILTER("BET FN Model Colour Filter"));
+            //  ProductionBOMLine_LT.SetFilter("Ingredient Size Run",ProductionBOMHeader_LT.GetFilter("Model Size Run Filter"));
+            //  ProductionBOMLine_LT.SetFilter("Ingredient Size",ProductionBOMHeader_LT.GetFilter("Model Size Filter"));
+            //  ProductionBOMLine_LT.SetFilter("Ingredient Colour",ProductionBOMHeader_LT.GetFilter("Model Colour Filter"));
+            ProductionBOMLine_LT.SetFilter("BET FN Model Size Run", ProductionBOMHeader_LT.GetFilter("BET FN Model Size Run Filter"));
+            ProductionBOMLine_LT.SetFilter("BET FN Model Size", ProductionBOMHeader_LT.GetFilter("BET FN Model Size Filter"));
+            ProductionBOMLine_LT.SetFilter("BET FN Model Colour", ProductionBOMHeader_LT.GetFilter("BET FN Model Colour Filter"));
             // ...beterna CLI 21.02.19
         end;
         Window_L.Open(LineLbl);

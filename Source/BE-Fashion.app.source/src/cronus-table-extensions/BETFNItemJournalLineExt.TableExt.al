@@ -1,11 +1,10 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [be-commerce] [sales-bonus] [intercompany] [consignment]
 /// </summary>
 tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line"
 {
     // Fashion Keys:  Item No.,Variant Code
-    // [sales-bonus], [intercompany], [consignment], WHS
     // 
     // BEDAV FL 26.09.14 Brutto VK-Preis (MW) aus der VK-Preistabelle über die "Lagerort Preisgruppe" am Lagerort
     // BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe für Umlagerung befüllen
@@ -771,6 +770,14 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             Editable = false;
         }
         #endregion [consignment]
+        #region [be-commerce]
+        field(5232664; "BET FN WS item"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Webshop Item';
+            Editable = false;
+        }
+        #endregion [be-commerce]
     }
 
     var

@@ -4,11 +4,9 @@
 /// </summary>
 table 5407573 "BET FN WS Availability"
 {
-    // [be-commerce]
-    // 
     // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
 
-    Caption = 'E-Commerce Availability';
+    Caption = 'Webshop Availability';
     DataCaptionFields = "Webshop Channel Code", "Item No.", "Item Variant";
     DrillDownPageID = "BET FN WS Daily Sales Prices";
     LookupPageID = "BET FN WS Daily Sales Prices";

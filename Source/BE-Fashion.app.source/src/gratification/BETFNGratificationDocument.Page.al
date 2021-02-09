@@ -6,12 +6,11 @@ page 5079244 "BET FN Gratification Document"
 {
     // BEDAV THK 23.04.14 - komplett überarbeitet
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Gratification Document';
     DataCaptionFields = "No.", Description;
     PageType = Document;
     SourceTable = "BET FN Gratification Header";
+    UsageCategory = None;
 
     layout
     {

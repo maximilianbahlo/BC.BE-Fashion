@@ -5,7 +5,7 @@
 report 5079349 "BET FN Sales Bonus Entries"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesBonusEntries.rdlc';
     Caption = 'Sales Bonus Entries';

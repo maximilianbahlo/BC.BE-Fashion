@@ -6,11 +6,10 @@ page 5407799 "BET FN File Transfer"
 {
     // beterna StK 13.10.17 - Erstellt
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'File Transfer';
     PageType = Document;
     SourceTable = "BET FN File Transfer Header";
+    UsageCategory = None;
 
     layout
     {

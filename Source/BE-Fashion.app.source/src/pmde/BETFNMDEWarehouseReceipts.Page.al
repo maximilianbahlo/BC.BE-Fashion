@@ -114,7 +114,7 @@ page 5407717 "BET FN MDE Warehouse Receipts"
 
                     trigger OnAction()
                     begin
-                        PAGE.Run(PAGE::"Warehouse Receipt", Rec);
+                        Page.Run(Page::"Warehouse Receipt", Rec);
                     end;
                 }
             }

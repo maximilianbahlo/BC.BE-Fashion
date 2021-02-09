@@ -5,7 +5,7 @@
 page 5079357 "BET FN Stock Depr Item Cat Lt"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Stockt. Depr. Item Category';
     CardPageID = "BET FN Stock Depr Item Cat";
     DataCaptionFields = "No.", Description;

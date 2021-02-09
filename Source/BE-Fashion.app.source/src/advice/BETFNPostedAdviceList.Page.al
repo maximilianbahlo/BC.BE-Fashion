@@ -7,12 +7,12 @@ page 5232562 "BET FN Posted Advice List"
     // BEDAV LT 14.08.15 Menge
 
     ApplicationArea = All;
-    Caption = 'Posted Advice List';
+    Caption = 'Posted Advices';
     CardPageID = "BET FN Posted Advice";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Posted Advice Header";
-    UsageCategory = Lists;
+    UsageCategory = History;
 
     layout
     {

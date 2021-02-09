@@ -4,11 +4,10 @@
 /// </summary>
 table 5407558 "BET FN WS Daily Sales Price"
 {
-    // [be-commerce]
     // BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
     // BEDAV SF 16.02.16 new field Price Includes VAT
 
-    Caption = 'E-Commerce Daily Sales Price';
+    Caption = 'Webshop Daily Sales Price';
     DataCaptionFields = "Webshop Channel Code", "Item No.", "Item Variant", "Sales Code";
     DrillDownPageID = "BET FN WS Daily Sales Prices";
     LookupPageID = "BET FN WS Daily Sales Prices";

@@ -5,7 +5,7 @@
 page 5079349 "BET FN Sales Bonus Entries"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Sales Bonus Entries';
     Editable = false;
     PageType = List;

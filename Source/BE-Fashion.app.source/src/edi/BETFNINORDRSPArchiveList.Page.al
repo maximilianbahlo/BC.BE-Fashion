@@ -7,7 +7,7 @@ page 5079483 "BET FN IN ORDRSP Archive List"
     // BEDAV BL 02.02.2017 Layout
 
     ApplicationArea = All;
-    Caption = 'IN ORDRSP Archive List';
+    Caption = 'IN ORDRSP Archives';
     CardPageID = "BET FN IN ORDRSP Archive";
     DeleteAllowed = false;
     Editable = false;

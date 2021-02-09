@@ -7,7 +7,7 @@ page 5232534 "BET FN Warehouse Doc Stats"
     // beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "CalculateValues" angepasst
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = ReportsAndAnalysis;
     Caption = 'Whse. Doc. Statistics';
     Editable = false;
     PageType = Card;

@@ -906,6 +906,32 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 }
             }
         }
+
+        addlast("F&unctions")
+        {
+            group(Print)
+            {
+                Caption = 'Print';
+                action("BET FN Create Shipping Label")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Create Shipping Label';
+                    Tooltip = 'Create Shipping Label';
+                    Image = BarCode;
+                    Promoted = true;
+                    PromotedCategory = Process;
+                    PromotedIsBig = true;
+                    PromotedOnly = true;
+
+                    trigger OnAction()
+                    var
+                        SalMgt_LC: Codeunit "BET FN Shpg Agt Lbl Mgt";
+                    begin
+                        SalMgt_LC.CreateShipment_SalesHeader(Rec, true);
+                    end;
+                }
+            }
+        }
     }
 
     var

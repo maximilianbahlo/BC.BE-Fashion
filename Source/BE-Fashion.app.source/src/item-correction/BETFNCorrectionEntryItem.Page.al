@@ -5,7 +5,7 @@
 page 5232556 "BET FN Correction Entry Item"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Correction Entry Item';
     Editable = false;
     PageType = List;

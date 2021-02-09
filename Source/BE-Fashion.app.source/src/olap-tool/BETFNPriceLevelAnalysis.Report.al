@@ -5,7 +5,7 @@
 report 5407619 "BET FN Price Level Analysis"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PriceLevelAnalysis.rdlc';
     Caption = 'Price Level Analysis';

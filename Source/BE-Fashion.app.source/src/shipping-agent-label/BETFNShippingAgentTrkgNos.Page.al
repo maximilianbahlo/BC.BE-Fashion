@@ -1,14 +1,12 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 page 5407843 "BET FN Shipping Agent Trkg Nos"
 {
-    // beterna bsf 07.11.2018 Objekt angelegt
-
     ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'Shipping Agent Tacking Nos.';
+    UsageCategory = Lists;
+    Caption = 'Shipping Agent Tracking Nos.';
     PageType = List;
     SourceTable = "BET FN Shipping Agent Trkg No";
 
@@ -18,87 +16,87 @@ page 5407843 "BET FN Shipping Agent Trkg Nos"
         {
             repeater(Group)
             {
-                field("Shipping Agent Code"; "Shipping Agent Code")
+                field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Code.';
                 }
-                field("Tracking-ID"; "Tracking-ID")
+                field("Tracking-ID"; Rec."Tracking-ID")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tracking-ID.';
                 }
-                field("Shipping Agent Service Code"; "Shipping Agent Service Code")
+                field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipping Agent Service Code.';
                 }
-                field("Source Document"; "Source Document")
+                field("Source Document"; Rec."Source Document")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source Document.';
                 }
-                field("Source No."; "Source No.")
+                field("Source No."; Rec."Source No.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Source No.';
                 }
-                field("Shipment Date"; "Shipment Date")
+                field("Shipment Date"; Rec."Shipment Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Date.';
                 }
-                field("Estimated Delivery Date"; "Estimated Delivery Date")
+                field("Estimated Delivery Date"; Rec."Estimated Delivery Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Estimated Delivery Date.';
                 }
-                field(Delivered; Delivered)
+                field(Delivered; Rec.Delivered)
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies if the tracking number was delivered.';
                 }
-                field("Event Code"; "Event Code")
+                field("Event Code"; Rec."Event Code")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Event Code.';
                 }
-                field("Shipment Number"; "Shipment Number")
+                field("Shipment Number"; Rec."Shipment Number")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Shipment Number.';
                 }
-                field("Tracking Status"; "Tracking Status")
+                field("Tracking Status"; Rec."Tracking Status")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tracking Status.';
                 }
-                field("Tracking Date"; "Tracking Date")
+                field("Tracking Date"; Rec."Tracking Date")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tracking Date.';
                 }
-                field("Tracking Time"; "Tracking Time")
+                field("Tracking Time"; Rec."Tracking Time")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tracking Time.';
                 }
-                field("Tracking City"; "Tracking City")
+                field("Tracking City"; Rec."Tracking City")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tracking City.';
                 }
-                field("Tracking Country"; "Tracking Country")
+                field("Tracking Country"; Rec."Tracking Country")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tracking Country.';
                 }
-                field("Tracking Recipient"; "Tracking Recipient")
+                field("Tracking Recipient"; Rec."Tracking Recipient")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tracking Recipient.';
                 }
-                field("Tracking Recipient Descr."; "Tracking Recipient Descr.")
+                field("Tracking Recipient Descr."; Rec."Tracking Recipient Descr.")
                 {
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Tracking Recipient Description.';

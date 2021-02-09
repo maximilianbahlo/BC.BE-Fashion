@@ -5,7 +5,7 @@
 report 5079332 "BET FN Freight Document List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/FreightDocumentList.rdlc';
     Caption = 'Load List';

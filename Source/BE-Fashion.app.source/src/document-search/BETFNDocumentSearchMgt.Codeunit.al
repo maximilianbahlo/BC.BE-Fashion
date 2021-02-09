@@ -4145,8 +4145,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
             PostedAdviceHeader_LT.SetFilter("Vendor Invoice No.", GetFilterString(DocumentSearch_PT.GetFilter("Vendor Invoice No. Filter")));
 
         /* ML THK 13.04.12
-        IF SearchTable_PT.GETFILTER("Season Filter") <> '' then begin
-          PostedAdviceHeader_LT.SetFilter("Order Season",GetFilterString(SearchTable_PT.GETFILTER("Season Filter")));
+        IF SearchTable_PT.GetFilter("Season Filter") <> '' then begin
+          PostedAdviceHeader_LT.SetFilter("Order Season",GetFilterString(SearchTable_PT.GetFilter("Season Filter")));
         end;
         */
 

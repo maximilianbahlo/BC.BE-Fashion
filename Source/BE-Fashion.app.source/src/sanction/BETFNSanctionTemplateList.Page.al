@@ -5,7 +5,7 @@
 page 5407671 "BET FN Sanction Template List"
 {
     ApplicationArea = All;
-    Caption = 'Sanct. Template List';
+    Caption = 'Sanct. Templates';
     CardPageID = "BET FN Sanction Template Card";
     Editable = false;
     PageType = List;

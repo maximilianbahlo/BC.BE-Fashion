@@ -5,7 +5,7 @@
 page 5079381 "BET FN Fashion Dimension 5"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Fashion Dimension 5';
     PageType = List;
     SourceTable = "BET FN Fashion Dimension 5";

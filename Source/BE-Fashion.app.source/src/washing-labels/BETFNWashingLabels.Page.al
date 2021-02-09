@@ -9,7 +9,7 @@ page 5079344 "BET FN Washing Labels"
     // beterna KWE 25.04.19 - Code-Isolierung: OnInsertRecord - CreateBitmap() entfernt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Washing Labels';
     PageType = List;
     SourceTable = "BET FN Washing Labels";

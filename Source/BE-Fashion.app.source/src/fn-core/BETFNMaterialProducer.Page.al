@@ -5,7 +5,7 @@
 page 5138718 "BET FN Material Producer"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Material Producer';
     PageType = List;
     SourceTable = "BET FN Material Producer";

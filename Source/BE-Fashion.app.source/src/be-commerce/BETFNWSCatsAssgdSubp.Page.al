@@ -4,7 +4,6 @@
 /// </summary>
 page 5407564 "BET FN WS Cats Assgd Subp"
 {
-    // [be-commerce]
 
     Caption = 'Webshop Categories Assigned Sub';
     PageType = ListPart;

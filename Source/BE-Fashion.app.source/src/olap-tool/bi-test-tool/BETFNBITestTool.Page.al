@@ -6,7 +6,7 @@ page 5407618 "BET FN BI Test Tool"
 {
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'BI Test Tool';
     PageType = Card;
     SourceTable = "BET FN BI Test Tool Parameter";

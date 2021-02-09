@@ -5,7 +5,7 @@
 page 5079386 "BET FN Fashion Dimension 10"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Fashion Dimension 10';
     PageType = List;
     SourceTable = "BET FN Fashion Dimension 10";

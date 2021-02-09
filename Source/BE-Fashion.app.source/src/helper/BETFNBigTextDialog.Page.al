@@ -10,7 +10,7 @@ page 5232592 "BET FN BigText Dialog"
     // beterna KWE 11.07.19 - .NET Funktionalitäten entfernt (geringerer Funktionsumfang bis AL-Konvertierung)
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     LinksAllowed = false;
     PromotedActionCategories = 'New,Process,Report,Insert,Find Text';
     ShowFilter = false;

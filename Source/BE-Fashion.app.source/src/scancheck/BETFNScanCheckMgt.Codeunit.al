@@ -33,38 +33,38 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         RecordRef_LRR.GetTable(Variant_PV);
 
         case RecordRef_LRR.Number of
-            DATABASE::"Transfer Header":
+            Database::"Transfer Header":
                 begin
                     RecordRef_LRR.SetTable(TransferHeader_LT);
-                    DocumentNo_L := CheckHeaderCreated(DATABASE::"Transfer Header", 0, TransferHeader_LT."No.", '');
+                    DocumentNo_L := CheckHeaderCreated(Database::"Transfer Header", 0, TransferHeader_LT."No.", '');
                     if DocumentNo_L = '' then
                         DocumentNo_L := CreateDocumentFromTransferOrder(TransferHeader_LT);
                 end;
-            DATABASE::"Transfer Receipt Header":
+            Database::"Transfer Receipt Header":
                 begin
                     RecordRef_LRR.SetTable(TransferReceiptHeader_LT);
-                    DocumentNo_L := CheckHeaderCreated(DATABASE::"Transfer Receipt Header", 0, TransferReceiptHeader_LT."No.", '');
+                    DocumentNo_L := CheckHeaderCreated(Database::"Transfer Receipt Header", 0, TransferReceiptHeader_LT."No.", '');
                     if DocumentNo_L = '' then
                         DocumentNo_L := CreateDocumentFromTransferReceipt(TransferReceiptHeader_LT);
                 end;
-            DATABASE::"Warehouse Receipt Header":
+            Database::"Warehouse Receipt Header":
                 begin
                     RecordRef_LRR.SetTable(WarehouseReceiptHeader_LT);
-                    DocumentNo_L := CheckHeaderCreated(DATABASE::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_LT."No.", '');
+                    DocumentNo_L := CheckHeaderCreated(Database::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_LT."No.", '');
                     if DocumentNo_L = '' then
                         DocumentNo_L := CreateDocumentFromWarehouseReceipt(WarehouseReceiptHeader_LT);
                 end;
-            DATABASE::"BET FN Label Print Job Header":
+            Database::"BET FN Label Print Job Header":
                 begin
                     RecordRef_LRR.SetTable(LabelPrintJobHeader_LT);
-                    DocumentNo_L := CheckHeaderCreated(DATABASE::"BET FN Label Print Job Header", 0, LabelPrintJobHeader_LT."No.", '');
+                    DocumentNo_L := CheckHeaderCreated(Database::"BET FN Label Print Job Header", 0, LabelPrintJobHeader_LT."No.", '');
                     if DocumentNo_L = '' then
                         DocumentNo_L := CreateDocumentFromPrintjob(LabelPrintJobHeader_LT);
                 end;
-            DATABASE::"Phys. Invt. Record Header":
+            Database::"Phys. Invt. Record Header":
                 begin
                     RecordRef_LRR.SetTable(PhysInvtRecordingHeader_LT);
-                    DocumentNo_L := CheckHeaderCreated(DATABASE::"Phys. Invt. Record Header", PhysInvtRecordingHeader_LT."Recording No.", PhysInvtRecordingHeader_LT."Order No.", '');
+                    DocumentNo_L := CheckHeaderCreated(Database::"Phys. Invt. Record Header", PhysInvtRecordingHeader_LT."Recording No.", PhysInvtRecordingHeader_LT."Order No.", '');
                     if DocumentNo_L = '' then
                         DocumentNo_L := CreateDocumentFromPhysInvRecording(PhysInvtRecordingHeader_LT);
                 end;
@@ -91,7 +91,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ItemTrackingDocManagement_LC: Codeunit "Item Tracking Doc. Management";
         LineNo_L: Integer;
     begin
-        ScanCheckSourceTable_LT.Get(DATABASE::"Transfer Header");
+        ScanCheckSourceTable_LT.Get(Database::"Transfer Header");
 
         TransferLine_LT.Reset;
         TransferLine_LT.SetRange("Document No.", TransferHeader_PT."No.");
@@ -99,7 +99,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if not ScanCheckSourceTable_LT."Create also for empty document" then
                 exit('');
 
-        CreateDocumentHeader(ScanCheckHeader_LT, DATABASE::"Transfer Header", 0, TransferHeader_PT."No.", '');
+        CreateDocumentHeader(ScanCheckHeader_LT, Database::"Transfer Header", 0, TransferHeader_PT."No.", '');
 
         ScanCheckHeader_LT."Document Location Code" := TransferHeader_PT."Transfer-from Code";
         ScanCheckHeader_LT."New Document Location Code" := TransferHeader_PT."Transfer-to Code";
@@ -120,8 +120,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 //Prüfe Identnummern - nicht in Schritt 1
                 /*
                 IF TransferReceiptLine_LT."Ident Numbers Type" IN [TransferReceiptLine_LT."Ident Numbers Type"::"Single Ident",TransferReceiptLine_LT."Ident Numbers Type"::"Group Ident"] THEN BEGIN
-                  RetrieveEntriesFromShptRcpt(ItemLedgerEntry_LTT,DATABASE::"Transfer Receipt Line",0,TransferReceiptLine_LT."Document No.",'',0,TransferReceiptLine_LT."Line No.");
-                  IF ItemLedgerEntry_LTT.FINDSET THEN BEGIN
+                  RetrieveEntriesFromShptRcpt(ItemLedgerEntry_LTT,Database::"Transfer Receipt Line",0,TransferReceiptLine_LT."Document No.",'',0,TransferReceiptLine_LT."Line No.");
+                  IF ItemLedgerEntry_LTT.FindSet() THEN BEGIN
                     REPEAT
                       IF CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,TransferReceiptLine_LT."Item No.",TransferReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
                                     ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,TransferReceiptLine_LT."Line No.",LineNo_L) THEN BEGIN
@@ -159,7 +159,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ItemTrackingDocManagement_LC: Codeunit "Item Tracking Doc. Management";
         LineNo_L: Integer;
     begin
-        ScanCheckSourceTable_LT.Get(DATABASE::"Transfer Receipt Header");
+        ScanCheckSourceTable_LT.Get(Database::"Transfer Receipt Header");
 
         TransferReceiptLine_LT.Reset;
         TransferReceiptLine_LT.SetRange("Document No.", TransferReceiptHeader_PT."No.");
@@ -167,7 +167,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if not ScanCheckSourceTable_LT."Create also for empty document" then
                 exit('');
 
-        CreateDocumentHeader(ScanCheckHeader_LT, DATABASE::"Transfer Receipt Header", 0, TransferReceiptHeader_PT."No.", '');
+        CreateDocumentHeader(ScanCheckHeader_LT, Database::"Transfer Receipt Header", 0, TransferReceiptHeader_PT."No.", '');
 
         ScanCheckHeader_LT."Document Location Code" := TransferReceiptHeader_PT."Transfer-from Code";
         ScanCheckHeader_LT."New Document Location Code" := TransferReceiptHeader_PT."Transfer-to Code";
@@ -187,7 +187,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                 //Prüfe Identnummern
                 if TransferReceiptLine_LT."BET FN Identification Nos Type" in [TransferReceiptLine_LT."BET FN Identification Nos Type"::"Single Ident", TransferReceiptLine_LT."BET FN Identification Nos Type"::"Group Ident"] then begin
-                    RetrieveEntriesFromShptRcpt(ItemLedgerEntry_LTT, DATABASE::"Transfer Receipt Line", 0, TransferReceiptLine_LT."Document No.", '', 0, TransferReceiptLine_LT."Line No.");
+                    RetrieveEntriesFromShptRcpt(ItemLedgerEntry_LTT, Database::"Transfer Receipt Line", 0, TransferReceiptLine_LT."Document No.", '', 0, TransferReceiptLine_LT."Line No.");
                     if ItemLedgerEntry_LTT.FindSet then begin
                         repeat
                             if CreateSKULine(ScanCheckLine_LT, ScanCheckHeader_LT, TransferReceiptLine_LT."Item No.", TransferReceiptLine_LT."Variant Code", ItemLedgerEntry_LTT."Serial No.",
@@ -225,7 +225,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ItemTrackingDocManagement_LC: Codeunit "Item Tracking Doc. Management";
         LineNo_L: Integer;
     begin
-        ScanCheckSourceTable_LT.Get(DATABASE::"Warehouse Receipt Header");
+        ScanCheckSourceTable_LT.Get(Database::"Warehouse Receipt Header");
 
         WarehouseReceiptLine_LT.Reset;
         WarehouseReceiptLine_LT.SetRange("No.", WarehouseReceiptHeader_PT."No.");
@@ -233,7 +233,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if not ScanCheckSourceTable_LT."Create also for empty document" then
                 exit('');
 
-        CreateDocumentHeader(ScanCheckHeader_LT, DATABASE::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_PT."No.", '');
+        CreateDocumentHeader(ScanCheckHeader_LT, Database::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_PT."No.", '');
 
         ScanCheckHeader_LT."Document Location Code" := WarehouseReceiptHeader_PT."Location Code";
         ScanCheckHeader_LT."Store Location Code" := WarehouseReceiptHeader_PT."Location Code";
@@ -255,7 +255,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 if Item_LT."BET FN Identification Nos Type" in [Item_LT."BET FN Identification Nos Type"::"Single Ident", Item_LT."BET FN Identification Nos Type"::"Group Ident"] then begin
                     Error('Identnummern für Wareneingang nicht implementiert');
                     /*
-                    IF ItemLedgerEntry_LTT.FINDSET THEN BEGIN
+                    IF ItemLedgerEntry_LTT.FindSet() THEN BEGIN
                       REPEAT
                         IF CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,WarehouseReceiptLine_LT."Item No.",WarehouseReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
                                       ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,WarehouseReceiptLine_LT."Line No.",LineNo_L) THEN BEGIN
@@ -284,7 +284,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
         ScanCheckSourceTable_LT: Record "BET FN Scan Check Source Table";
     begin
-        ScanCheckSourceTable_LT.Get(DATABASE::"BET FN Label Print Job Header");
+        ScanCheckSourceTable_LT.Get(Database::"BET FN Label Print Job Header");
 
         //Lagerort muss gefüllt sein, sonst keine Zuordnung im Store Manager möglich
         if Printjob_PT."Location Code" = '' then
@@ -294,7 +294,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if not ScanCheckSourceTable_LT."Create also for empty document" then
             exit('');
 
-        CreateDocumentHeader(ScanCheckHeader_LT, DATABASE::"BET FN Label Print Job Header", 0, Printjob_PT."No.", '');
+        CreateDocumentHeader(ScanCheckHeader_LT, Database::"BET FN Label Print Job Header", 0, Printjob_PT."No.", '');
 
         ScanCheckHeader_LT."Store Location Code" := Printjob_PT."Location Code";
         ScanCheckHeader_LT."Only Qty. Recorded avail." := true;
@@ -314,7 +314,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckSourceTable_LT: Record "BET FN Scan Check Source Table";
         LineNo_L: Integer;
     begin
-        ScanCheckSourceTable_LT.Get(DATABASE::"Phys. Invt. Record Header");
+        ScanCheckSourceTable_LT.Get(Database::"Phys. Invt. Record Header");
 
         PhysInvtRecordingLine_LT.Reset;
         PhysInvtRecordingLine_LT.SetRange("Order No.", PhysInvtRecordingHeader_PT."Order No.");
@@ -323,7 +323,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if not ScanCheckSourceTable_LT."Create also for empty document" then
                 exit('');
 
-        CreateDocumentHeader(ScanCheckHeader_LT, DATABASE::"Phys. Invt. Record Header", PhysInvtRecordingHeader_PT."Recording No.", PhysInvtRecordingHeader_PT."Order No.", '');
+        CreateDocumentHeader(ScanCheckHeader_LT, Database::"Phys. Invt. Record Header", PhysInvtRecordingHeader_PT."Recording No.", PhysInvtRecordingHeader_PT."Order No.", '');
 
         ScanCheckHeader_LT."Document Location Code" := PhysInvtRecordingHeader_PT."Location Code";
         ScanCheckHeader_LT."Store Location Code" := PhysInvtRecordingHeader_PT."Location Code";
@@ -344,8 +344,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 //Prüfe Identnummern - nicht in Schritt 1
                 /*
                 IF TransferReceiptLine_LT."Ident Numbers Type" IN [TransferReceiptLine_LT."Ident Numbers Type"::"Single Ident",TransferReceiptLine_LT."Ident Numbers Type"::"Group Ident"] THEN BEGIN
-                  RetrieveEntriesFromShptRcpt(ItemLedgerEntry_LTT,DATABASE::"Transfer Receipt Line",0,TransferReceiptLine_LT."Document No.",'',0,TransferReceiptLine_LT."Line No.");
-                  IF ItemLedgerEntry_LTT.FINDSET THEN BEGIN
+                  RetrieveEntriesFromShptRcpt(ItemLedgerEntry_LTT,Database::"Transfer Receipt Line",0,TransferReceiptLine_LT."Document No.",'',0,TransferReceiptLine_LT."Line No.");
+                  IF ItemLedgerEntry_LTT.FindSet() THEN BEGIN
                     REPEAT
                       IF CreateSKULine(ScanCheckLine_LT,ScanCheckHeader_LT,TransferReceiptLine_LT."Item No.",TransferReceiptLine_LT."Variant Code",ItemLedgerEntry_LTT."Serial No.",
                                     ItemLedgerEntry_LTT."Lot No.",ItemLedgerEntry_LTT.Quantity,TransferReceiptLine_LT."Line No.",LineNo_L) THEN BEGIN
@@ -621,7 +621,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
 
         case TableID_L of
-            DATABASE::"BET FN Identification Card":
+            Database::"BET FN Identification Card":
                 begin
                     IdentCard_LT.Get(Barcode_P);
 
@@ -635,7 +635,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                         ScanCheckLine_LT.SetRange("Lot No.", Barcode_P);
                     end;
                 end;
-            DATABASE::"BET FN EAN":
+            Database::"BET FN EAN":
                 begin
                     ScanCheckLine_LT.SetRange("Serial No.", '');
                     ScanCheckLine_LT.SetRange("Lot No.", '');
@@ -693,7 +693,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
 
         case TableID_P of
-            DATABASE::"BET FN Identification Card":
+            Database::"BET FN Identification Card":
                 begin
                     IdentCard_LT.Get(Barcode_P);
                     if IdentCard_LT."Ident Numbers Type" = IdentCard_LT."Ident Numbers Type"::"Single Ident" then begin
@@ -704,7 +704,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                         LotNo_L := IdentCard_LT."No.";
                     end;
                 end;
-            DATABASE::"BET FN EAN":
+            Database::"BET FN EAN":
                 begin
                     EAN_L := Barcode_P;
                 end;
@@ -773,16 +773,16 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 exit;
 
         case ScanCheckHeader_PT."Source Type" of
-            DATABASE::"Transfer Header":
+            Database::"Transfer Header":
                 Error('Noch zu programmieren');
-            DATABASE::"Transfer Receipt Header":
+            Database::"Transfer Receipt Header":
                 CheckApprovalTransferReceipt(ScanCheckHeader_PT);
-            DATABASE::"Warehouse Receipt Header":
+            Database::"Warehouse Receipt Header":
                 CheckApprovalWarehouseReceipt(ScanCheckHeader_PT);
-            //DATABASE::"POS Omnichannel Header": ERROR('Noch zu programmieren');
-            DATABASE::"BET FN Label Print Job Header":
+            //Database::"POS Omnichannel Header": ERROR('Noch zu programmieren');
+            Database::"BET FN Label Print Job Header":
                 CheckApprovalPrintjob(ScanCheckHeader_PT);
-            DATABASE::"Phys. Invt. Record Header":
+            Database::"Phys. Invt. Record Header":
                 CheckApprovalPhysInvRecording(ScanCheckHeader_PT);
         end;
 
@@ -931,16 +931,16 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 exit;
 
         case ScanCheckHeader_PT."Source Type" of
-            DATABASE::"Transfer Header":
+            Database::"Transfer Header":
                 Error('Noch zu programmieren');
-            DATABASE::"Transfer Receipt Header":
+            Database::"Transfer Receipt Header":
                 PostScanDocTransferReceipt(ScanCheckHeader_PT);
-            DATABASE::"Warehouse Receipt Header":
+            Database::"Warehouse Receipt Header":
                 PostScanDocWarehouseReceipt(ScanCheckHeader_PT);
-            //DATABASE::"POS Omnichannel Header": ERROR('Noch zu programmieren');
-            DATABASE::"BET FN Label Print Job Header":
+            //Database::"POS Omnichannel Header": ERROR('Noch zu programmieren');
+            Database::"BET FN Label Print Job Header":
                 PostScanDocPrintjob(ScanCheckHeader_PT);
-            DATABASE::"Phys. Invt. Record Header":
+            Database::"Phys. Invt. Record Header":
                 PostScanDocPhysInvRecording(ScanCheckHeader_PT);
         end;
 
@@ -1120,13 +1120,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         Text002_L: Label 'Verarbeite Zeilen';
     begin
         //wird gerade umgestellt
-        // Printjob_LT.GET(ScanCheckHeader_PT."Source ID");
+        // Printjob_LT.Get(ScanCheckHeader_PT."Source ID");
         // ScanCheckLine_LT.RESET;
         // ScanCheckLine_LT.SETRANGE("Document No.",ScanCheckHeader_PT."Document No.");
         // ScanCheckLine_LT.SETRANGE("Line Type",ScanCheckLine_LT."Line Type"::SKU);
-        // ScanCheckLine_LT.SETFILTER("Qty. Recorded",'<>%1',0);
+        // ScanCheckLine_LT.SetFilter("Qty. Recorded",'<>%1',0);
         // ScanCheckLine_LT.SETRANGE("Line processed",FALSE);
-        // IF ScanCheckLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        // IF ScanCheckLine_LT.FindSet(TRUE,FALSE) THEN BEGIN
         //  CLEAR(DialogMgt_LC);
         //  DialogMgt_LC.OpenDialog(ScanCheckLine_LT.COUNT,Text002_L);
         //  REPEAT
@@ -1222,7 +1222,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckHeader_LT.SetRange("Source Subtype", SourceSubType_P);
         ScanCheckHeader_LT.FilterGroup(0);
 
-        PAGE.Run(0, ScanCheckHeader_LT);
+        Page.Run(0, ScanCheckHeader_LT);
     end;
 
     #endregion Beleg öffnen

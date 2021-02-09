@@ -5,7 +5,7 @@
 page 5079488 "BET FN OUT ORDRSP List"
 {
     ApplicationArea = All;
-    Caption = 'OUT ORDRSP List';
+    Caption = 'OUT ORDRSPs';
     CardPageID = "BET FN OUT ORDRSP";
     DeleteAllowed = false;
     Editable = false;

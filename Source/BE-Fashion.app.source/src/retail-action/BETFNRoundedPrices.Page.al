@@ -5,7 +5,7 @@
 page 5079235 "BET FN Rounded Prices"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Rounded Prices';
     DataCaptionFields = "Code";
     PageType = ListPlus;

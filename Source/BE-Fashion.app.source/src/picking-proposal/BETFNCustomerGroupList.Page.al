@@ -5,7 +5,7 @@
 page 5079267 "BET FN Customer Group List"
 {
     ApplicationArea = All;
-    Caption = 'Customer Group List';
+    Caption = 'Customer Groups';
     PageType = List;
     SourceTable = "BET FN Customer Group";
     UsageCategory = Lists;

@@ -1,6 +1,6 @@
 /// <summary>
-/// [controladdin]
 /// Defines a control add-in to set focus on a specific element.
+/// Modules: [controladdin]
 /// </summary>
 controladdin "BET FN FocusHandler"
 {

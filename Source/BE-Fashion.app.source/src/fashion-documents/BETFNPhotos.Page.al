@@ -8,7 +8,7 @@ page 5079338 "BET FN Photos"
     // beterna KWE 26.04.19 - Code-Isolierung: OnAfterGetCurrRecord() entfernt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Local Documents';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -118,7 +118,7 @@ page 5079338 "BET FN Photos"
                 FilterGroup(2);
                 SetRange(Path, UserSetup_GT."BET FN Photo Camera Path");
                 SetRange("Is a file", true);
-                //SETFILTER(Name,'%1|%2','@' + '*.jpg','@' + '*.jpeg');
+                //SetFilter(Name,'%1|%2','@' + '*.jpg','@' + '*.jpeg');
                 if Find('-') then;
                 FilterGroup(0);
             end else begin
@@ -132,7 +132,7 @@ page 5079338 "BET FN Photos"
                 FilterGroup(2);
                 SetRange(Path, PDMSetup_GT."Photo Path");
                 SetRange("Is a file", true);
-                //SETFILTER(Name,'%1|%2','@' + ItemNo_G + '*.jpg','@' + ItemNo_G + '*.jpeg');
+                //SetFilter(Name,'%1|%2','@' + ItemNo_G + '*.jpg','@' + ItemNo_G + '*.jpeg');
                 if Find('-') then;
                 FilterGroup(0);
             end else begin
@@ -203,7 +203,7 @@ page 5079338 "BET FN Photos"
         
           SETRANGE(Path,UserSetup_GT."Photo Camera Path");
           SETRANGE("Is a file",TRUE);
-          SETFILTER(Name,'%1|%2','@' + '*.jpg','@' + '*.jpeg');
+          SetFilter(Name,'%1|%2','@' + '*.jpg','@' + '*.jpeg');
           IF Find('-') THEN;
           FILTERGROUP(0);
         END ELSE
@@ -247,7 +247,7 @@ page 5079338 "BET FN Photos"
           FILTERGROUP(2);
           SETRANGE(Path,UserSetup_GT."Photo Camera Path");
           SETRANGE("Is a file",TRUE);
-          SETFILTER(Name,'%1|%2','@' + '*.jpg','@' + '*.jpeg');
+          SetFilter(Name,'%1|%2','@' + '*.jpg','@' + '*.jpeg');
           IF Find('-') THEN;
           FILTERGROUP(0);
         end else begin
@@ -264,7 +264,7 @@ page 5079338 "BET FN Photos"
             //           FILTERGROUP(2);
             //           SETRANGE(Path,PDMSetup_GT."Photo Path");
             //           SETRANGE("Is a file",TRUE);
-            //           SETFILTER(Name,'%1|%2','@' + ItemNo_G + '*.jpg','@' + ItemNo_G + '*.jpeg');
+            //           SetFilter(Name,'%1|%2','@' + ItemNo_G + '*.jpg','@' + ItemNo_G + '*.jpeg');
             //           IF Find('-') THEN;
             //           FILTERGROUP(0);
             //         end else begin
@@ -279,7 +279,7 @@ page 5079338 "BET FN Photos"
             //               FILTERGROUP(2);
             //               SETRANGE(Path,PDMSetup_GT."Photo Path");
             //               SETRANGE("Is a file",TRUE);
-            //               SETFILTER(Name,'%1|%2','@_' + VendItemNo_G + '_' + OrderNo_G + '*.jpg',
+            //               SetFilter(Name,'%1|%2','@_' + VendItemNo_G + '_' + OrderNo_G + '*.jpg',
             //                                      '@_' + VendItemNo_G + '_' + OrderNo_G + '*.jpeg');
             //               IF Find('-') THEN;
             //               FILTERGROUP(0);

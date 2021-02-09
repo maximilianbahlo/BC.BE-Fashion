@@ -8,6 +8,7 @@ page 5407719 "BET FN MDE Picking Carriages"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN Picking Carriage Header";
+    UsageCategory = None;
 
     layout
     {

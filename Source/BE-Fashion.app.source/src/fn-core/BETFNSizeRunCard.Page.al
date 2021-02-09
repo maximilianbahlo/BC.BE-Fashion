@@ -7,7 +7,7 @@ page 5079207 "BET FN Size Run Card"
     // FN ROP 25.06.18 #1139, Action Ländergrößen
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Size Run Card';
     PageType = ListPlus;
     SourceTable = "BET FN Size Runs Total";

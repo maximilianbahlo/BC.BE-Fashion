@@ -5,7 +5,7 @@
 page 5232714 "BET FN Picking Proposal Lines"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Picking Proposal Lines';
     DeleteAllowed = false;
     InsertAllowed = false;

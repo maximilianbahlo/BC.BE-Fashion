@@ -250,7 +250,6 @@ table 5079353 "BET FN Stocktaking Depr Invt"
     {
     }
 
-    [Scope('OnPrem')]
     procedure CalculateValue()
     begin
         "Value after Depreciation" := (1 - "Item Category Depreciation %" / 100) * "Value before Depreciation";

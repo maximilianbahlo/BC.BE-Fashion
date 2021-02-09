@@ -5,7 +5,7 @@
 page 5232634 "BET FN Commission Entries"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Commission Entries';
     DeleteAllowed = false;
     Editable = false;

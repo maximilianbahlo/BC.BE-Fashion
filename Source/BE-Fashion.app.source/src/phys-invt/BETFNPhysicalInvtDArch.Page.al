@@ -5,7 +5,7 @@
 page 5407532 "BET FN Physical Invt D Arch"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Phys. Inventory Date Archive';
     DeleteAllowed = false;
     Editable = false;

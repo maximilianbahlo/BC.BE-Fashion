@@ -6,13 +6,12 @@ page 5232560 "BET FN Posted Advice"
 {
     // BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Posted Advice';
     DeleteAllowed = false;
     Editable = false;
     PageType = Document;
     SourceTable = "BET FN Posted Advice Header";
+    UsageCategory = None;
 
     layout
     {

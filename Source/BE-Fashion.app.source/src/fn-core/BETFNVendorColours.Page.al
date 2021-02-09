@@ -8,7 +8,7 @@ page 5079214 "BET FN Vendor Colours"
     // beterna DAN 09.11.17 #1024 Kreditorfarbe als Interne Farbe
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Vendor Colours';
     PageType = List;
     SourceTable = "BET FN Vendor Colour";

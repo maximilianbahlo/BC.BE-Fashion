@@ -6,21 +6,18 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
 {
     layout
     {
-        addfirst(Control1)
-        {
-            field("Attached to Company"; "BET FN Attached To Company")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Company where the location is attached to.';
-                Editable = false;
-            }
-        }
         addafter(Code)
         {
             field(Description; "BET FN Description")
             {
                 ApplicationArea = All;
                 Tooltip = 'Specifies the Description.';
+            }
+            field("Attached to Company"; "BET FN Attached To Company")
+            {
+                ApplicationArea = All;
+                Tooltip = 'Specifies the Company where the location is attached to.';
+                Editable = false;
             }
         }
         addlast(Control1)

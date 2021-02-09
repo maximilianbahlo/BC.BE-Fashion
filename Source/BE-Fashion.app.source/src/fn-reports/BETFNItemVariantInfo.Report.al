@@ -5,7 +5,7 @@
 report 5079362 "BET FN Item Variant Info"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ItemVariantInformation.rdlc';
     Caption = 'Item Variant Information';

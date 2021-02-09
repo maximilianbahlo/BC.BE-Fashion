@@ -5,7 +5,7 @@
 page 5079274 "BET FN Redistribution Reqt"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Redistribution Requirement';
     DataCaptionFields = "Document No.", "Item No.";
     Editable = false;

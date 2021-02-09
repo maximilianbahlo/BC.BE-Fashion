@@ -5,7 +5,7 @@
 report 5079301 "BET FN Quality Check Report"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/QualityCheckReport.rdlc';
     Caption = 'Inspection Report';

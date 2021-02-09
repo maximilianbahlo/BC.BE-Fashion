@@ -4,8 +4,8 @@
 /// </summary>
 codeunit 5407827 "BET FN T14LocationEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::Location, 'OnAfterModifyEvent', '', false, false)]
-    local procedure OnAfterModifyEvent_FN(var Rec: Record Location; var xRec: Record Location; RunTrigger: Boolean)
+    [EventSubscriber(ObjectType::Table, Database::Location, 'OnBeforeModifyEvent', '', false, false)]
+    local procedure OnBeforeModifyEvent_FN(var Rec: Record Location; var xRec: Record Location; RunTrigger: Boolean)
     var
         WebshopMgt_LC: Codeunit "BET FN WS Mgt";
     begin

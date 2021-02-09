@@ -15,15 +15,6 @@ pageextension 5407826 "BET FN Pstd Whse Rcpt Subp Ext" extends "Posted Whse. Rec
             }
         }
 
-        addafter("Source Document")
-        {
-            field("Source Document FN"; "BET FN Source Document Fashion")
-            {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Be-Fashion Source Document FN.';
-            }
-        }
-
         addafter("Variant Code")
         {
             field(Colour; "BET FN Colour")

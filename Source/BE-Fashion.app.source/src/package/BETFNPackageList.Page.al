@@ -7,7 +7,7 @@ page 5232552 "BET FN Package List"
     // BEDAV BSF 31.03.16 - Versandlabel erstellen / löschen
 
     ApplicationArea = All;
-    Caption = 'Package List';
+    Caption = 'Packages';
     CardPageID = "BET FN Package";
     Editable = false;
     PageType = List;

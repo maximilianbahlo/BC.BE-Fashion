@@ -62,6 +62,37 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             DataClassification = CustomerContent;
             Caption = 'Create thumbnail';
         }
+        field(9; "Basic Auth"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Basic Authentication';
+        }
+        field(10; "HTTP Request Password"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'HTTP Request Password';
+        }
+        field(11; "HTTP Request User"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'HTTP Request User';
+        }
+        field(12; "Default Windows Auth"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Default Windows Authentication';
+        }
+        field(13; "Timeout"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Timeout';
+            MinValue = 0;
+        }
+        field(4; "Storage Type"; Enum "BET FN Fashion Doc. Storage Type")
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Storage Type';
+        }
     }
 
     keys

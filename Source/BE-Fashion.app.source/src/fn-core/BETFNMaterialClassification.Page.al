@@ -8,7 +8,7 @@ page 5079340 "BET FN Material Classification"
     Caption = 'Material Class';
     PageType = List;
     SourceTable = "BET FN Material Classification";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

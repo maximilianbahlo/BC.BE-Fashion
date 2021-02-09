@@ -8,7 +8,7 @@ page 5138709 "BET FN Property Template"
     Caption = 'Property Template';
     PageType = List;
     SourceTable = "BET FN Property Template";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

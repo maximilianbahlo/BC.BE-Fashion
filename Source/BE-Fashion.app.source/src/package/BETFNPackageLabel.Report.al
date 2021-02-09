@@ -10,7 +10,7 @@ report 5407507 "BET FN Package Label"
     // beterna CLI 05.03.19 Code-Isolierung: Variable FormatAddress_LC in Trigger "Package Header - OnAfterGetRecord" angepasst (COD365 -> COD5079419)
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PackageLabel.rdlc';
 

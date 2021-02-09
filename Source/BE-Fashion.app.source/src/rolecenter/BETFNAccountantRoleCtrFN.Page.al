@@ -245,8 +245,8 @@ page 5232604 "BET FN Accountant Role Ctr FN"
                 action("User Personalization")
                 {
                     ApplicationArea = All;
-                    Caption = 'User Personalization';
-                    Tooltip = 'User Personalization';
+                    Caption = 'User Personalizations';
+                    Tooltip = 'User Personalizations';
                     RunObject = Page "User Personalization List";
                 }
             }

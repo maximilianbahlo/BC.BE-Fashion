@@ -6,7 +6,7 @@ page 5407663 "BET FN BI Test Tool List"
 {
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'BI Test Tool List';
     CardPageID = "BET FN BI Test Tool";
     PageType = List;

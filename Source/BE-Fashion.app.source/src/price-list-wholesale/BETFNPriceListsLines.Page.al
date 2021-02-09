@@ -5,7 +5,7 @@
 page 5079406 "BET FN Price Lists Lines"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Price Lists Lines';
     CardPageID = "BET FN Price List Line As Card";
     PageType = List;

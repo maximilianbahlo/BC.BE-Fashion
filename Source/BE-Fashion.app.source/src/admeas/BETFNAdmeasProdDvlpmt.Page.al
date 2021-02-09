@@ -9,7 +9,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
     // beterna FD 22.06.17  - #859 Nicht verwendete Funktionen entfernt (Werte kopieren), da Maske nur noch zur Auswertung benötigt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Admeas. Prod. Development';
     DelayedInsert = true;
     InsertAllowed = false;

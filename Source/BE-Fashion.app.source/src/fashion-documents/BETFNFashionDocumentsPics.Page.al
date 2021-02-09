@@ -6,7 +6,7 @@ page 5079201 "BET FN Fashion Documents Pics"
 {
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Fashion Documents Pictures';
     DataCaptionExpression = Caption();
@@ -69,22 +69,27 @@ page 5079201 "BET FN Fashion Documents Pics"
                     Editable = false;
                     Visible = false;
                 }
-                field("Last Date Modified"; "Last Date Modified")
+                field(SystemModifiedAt; Rec.SystemModifiedAt)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the last modification date.';
+                    Tooltip = 'Indicates the time at which the data record was modifed.';
+                }
+                field(SystemModifiedBy; Rec.SystemModifiedBy)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the user who modified the data record.';
                     Visible = false;
                 }
-                field("Last Time Modified"; "Last Time Modified")
+                field(SystemCreatedAt; Rec.SystemCreatedAt)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the last modification time.';
+                    Tooltip = 'Indicates the time at which the data record was created.';
                     Visible = false;
                 }
-                field("Last User Modified"; "Last User Modified")
+                field(SystemCreatedBy; Rec.SystemCreatedBy)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the modifying user.';
+                    Tooltip = 'Specifies the user who created the data record.';
                     Visible = false;
                 }
             }
@@ -162,11 +167,11 @@ page 5079201 "BET FN Fashion Documents Pics"
                 var
                     FileNotExtErr: Label 'File is not external.';
                 begin
-                    if "Storage Type" <> "Storage Type"::External then
+                    if Rec."Storage Type" <> Rec."Storage Type"::External then
                         Error(FileNotExtErr);
 
-                    testfield("Storage Pointer");
-                    Hyperlink("Storage Pointer");
+                    Rec.TestField("Storage Pointer");
+                    Hyperlink(Rec."Storage Pointer");
                 end;
             }
         }

@@ -1414,7 +1414,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         ItemLedgerEntry_LT.SetCurrentKey("Item No.",Open);
         ItemLedgerEntry_LT.SetRange("Item No.",ItemNo_P);
         ItemLedgerEntry_LT.SetRange(Open,TRUE);
-        ItemLedgerEntry_LT.SetFilter("Location Code",InventoryMatrixFilter_PT.GETFILTER("Location Filter"));
+        ItemLedgerEntry_LT.SetFilter("Location Code",InventoryMatrixFilter_PT.GetFilter("Location Filter"));
         
         IF Colour_P <> '' THEN
           ItemLedgerEntry_LT.SetRange(Colour,Colour_P);

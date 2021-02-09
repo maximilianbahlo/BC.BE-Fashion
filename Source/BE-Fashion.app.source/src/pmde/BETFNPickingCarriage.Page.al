@@ -7,6 +7,7 @@ page 5407697 "BET FN Picking Carriage"
     Caption = 'Picking Carriage Card';
     PageType = Document;
     SourceTable = "BET FN Picking Carriage Header";
+    UsageCategory = None;
 
     layout
     {

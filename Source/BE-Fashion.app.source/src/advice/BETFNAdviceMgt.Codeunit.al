@@ -1057,8 +1057,8 @@ codeunit 5079203 "BET FN Advice Mgt"
         WhseRqst_LT: Record "Warehouse Request";
         GetSourceAdvices_LR: Report "BET FN Get Source Advices";
         WhseReceiptCreated_L: Boolean;
-        CreateWhseRecQst: Label 'Would you like to create a whs. receipt for Advice %1?', Comment = '%1';
-        CancelledByUserErr: Label 'Canceled from User.';
+        CreateWhseRecQst: Label 'Would you like to create a whs. receipt for advice %1?', Comment = '%1';
+        CancelledByUserErr: Label 'Canceled by user.';
     begin
         if AskConfirm_P then
             if not Confirm(StrSubstNo(CreateWhseRecQst, AdviceHeader_PT."No.")) then
@@ -1298,16 +1298,53 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
     end;
 
-    procedure SetCreateAdviceFlag(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var xWarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; CurrFieldNo_P: Integer)
-    var
-        Location_LT: Record Location;
+    /// <summary>
+    /// Sets the "Create Advice" flag after location code validation on a warehouse receipt header.
+    /// </summary>
+    /// <param name="WarehouseReceiptHeader_PT">The record that will be modified</param>
+    procedure SetCreateAdviceFlagOnValidate(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var xWarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
-        // beterna KWE 27.08.2019
-        // Übernommen aus TAB7316 "Warehouse Receipt Header" Location Code - OnValidate().
-        Location_LT.Get(WarehouseReceiptHeader_PT."Location Code");
+        if (WarehouseReceiptHeader."Location Code" <> xWarehouseReceiptHeader."Location Code")
+            AND (WarehouseReceiptHeader."Location Code" <> '') then
+            SetCreateAdviceFlag(WarehouseReceiptHeader);
+    end;
 
-        if Location_LT."BET FN Advice Def Target Loc" <> '' then
-            WarehouseReceiptHeader_PT."BET FN Create Advice" := true;
+    /// <summary>
+    /// Sets the "Create Advice" flag on a warehouse receipt header.
+    /// </summary>
+    /// <param name="WarehouseReceiptHeader_PT">The record that will be modified</param>
+    procedure SetCreateAdviceFlag(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    var
+        Location: Record Location;
+    begin
+        if WarehouseReceiptHeader."Location Code" = '' then
+            exit;
+
+        Location.Get(WarehouseReceiptHeader."Location Code");
+
+        if Location."BET FN Advice Def Target Loc" = '' then
+            WarehouseReceiptHeader."BET FN Create Advice" := false
+        else
+            WarehouseReceiptHeader."BET FN Create Advice" := true
+    end;
+
+    /// <summary>
+    /// Creates a notification if the location is an advice location.
+    /// </summary>
+    /// <param name="WarehouseReceiptHeader_PT">The record that will be modified</param>
+    procedure CreateNotificationIfAdviceLocAssigned(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    var
+        MyNotification: Notification;
+        Location: Record Location;
+        AdviceLocationMsg: Label 'A target advice location %1 is assigned to the location %2.', Comment = '%1 %2';
+    begin
+        if WarehouseReceiptHeader."BET FN Create Advice" = false then begin
+            Location.Get(WarehouseReceiptHeader."Location Code");
+            if Location."BET FN Advice Def Target Loc" <> '' then begin
+                MyNotification.Message := StrSubstNo(AdviceLocationMsg, Location."BET FN Advice Def Target Loc", WarehouseReceiptHeader."Location Code");
+                MyNotification.Send();
+            end;
+        end;
     end;
 
     local procedure FindWarehouseRequestForAdvice_FN(var WhseRqst_PT: Record "Warehouse Request"; AdviceHeader_PT: Record "BET FN Advice Header")

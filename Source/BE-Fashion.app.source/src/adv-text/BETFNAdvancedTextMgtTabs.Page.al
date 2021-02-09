@@ -5,7 +5,7 @@
 page 5232640 "BET FN Advanced Text Mgt Tabs"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Text Management Tables';
     PageType = List;
     SourceTable = "BET FN Advanced Text Mgt Tab";

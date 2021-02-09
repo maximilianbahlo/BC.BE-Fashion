@@ -8,7 +8,7 @@ page 5138716 "BET FN Ingredient Content"
     Caption = 'Ingredient Content';
     PageType = List;
     SourceTable = "BET FN Ingredient Content";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

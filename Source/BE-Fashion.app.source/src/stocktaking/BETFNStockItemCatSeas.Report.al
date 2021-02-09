@@ -5,7 +5,7 @@
 report 5079353 "BET FN Stock Item Cat Seas"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/StocktakingItemCatSeason.rdlc';
     Caption = 'Stocktaking Item Cat/Season';

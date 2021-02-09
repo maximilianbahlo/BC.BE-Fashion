@@ -5,7 +5,7 @@
 report 5407618 "BET FN Daily Sales Comparison"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/DailySalesComparison.rdlc';
     Caption = 'Daily Sales Comparison';

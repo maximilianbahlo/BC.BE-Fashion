@@ -5,7 +5,7 @@
 page 5079317 "BET FN Shop Class Assgd"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Shop Classes Assigned';
     PageType = List;
     SourceTable = "BET FN Shop Class Assgd";

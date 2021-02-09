@@ -145,7 +145,7 @@ page 5407556 "BET FN WS Role Center"
                 ApplicationArea = All;
                 Caption = 'Webshop Items';
                 Tooltip = 'Webshop Items';
-                RunObject = Page "BET FN WS Item List";
+                RunObject = Page "BET FN WS Items";
             }
             action("Webshop Documents")
             {
@@ -173,7 +173,7 @@ page 5407556 "BET FN WS Role Center"
                     ApplicationArea = All;
                     Caption = 'Webshop Channels';
                     Tooltip = 'Webshop Channels';
-                    RunObject = Page "BET FN WS Channel";
+                    RunObject = Page "BET FN WS Channels";
                 }
                 action("Webshop Categories")
                 {
@@ -201,20 +201,20 @@ page 5407556 "BET FN WS Role Center"
                     ApplicationArea = All;
                     Caption = 'Items';
                     Tooltip = 'Items';
-                    RunObject = Page "BET FN WS Item List";
+                    RunObject = Page "BET FN WS Items";
                 }
                 action(Division)
                 {
                     ApplicationArea = All;
-                    Caption = 'Division';
-                    Tooltip = 'Division';
+                    Caption = 'Divisions';
+                    Tooltip = 'Divisions';
                     RunObject = Page "BET FN Division";
                 }
                 action("Main Waregroup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Main Waregroup';
-                    Tooltip = 'Main Waregroup';
+                    Caption = 'Main Waregroups';
+                    Tooltip = 'Main Waregroups';
                     RunObject = Page "BET FN Main Waregroup";
                 }
                 action("Item Categories")
@@ -344,7 +344,7 @@ page 5407556 "BET FN WS Role Center"
                     ApplicationArea = All;
                     Caption = 'HTTP Setup';
                     Tooltip = 'HTTP Setup';
-                    RunObject = Page "BET FN Http Setup List";
+                    RunObject = Page "BET FN Http Setups";
                 }
             }
             group("Control Lines")

@@ -5,7 +5,7 @@
 page 5079362 "BET FN Sets"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Sets';
     DataCaptionFields = "No.";
     PageType = ListPlus;

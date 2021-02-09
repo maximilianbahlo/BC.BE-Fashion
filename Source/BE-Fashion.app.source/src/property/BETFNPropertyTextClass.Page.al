@@ -10,7 +10,7 @@ page 5138713 "BET FN Property Text Class"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Property Text Class";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

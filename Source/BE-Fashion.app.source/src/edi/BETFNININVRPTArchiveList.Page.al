@@ -8,7 +8,7 @@ page 5407782 "BET FN IN INVRPT Archive List"
     // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
-    Caption = 'IN INVRPT Archive List';
+    Caption = 'IN INVRPT Archives';
     CardPageID = "BET FN IN INVRPT Archive";
     DeleteAllowed = false;
     Editable = false;

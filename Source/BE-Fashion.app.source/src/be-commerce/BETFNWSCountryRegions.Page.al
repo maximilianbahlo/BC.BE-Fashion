@@ -12,7 +12,7 @@ page 5407597 "BET FN WS Country Regions"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "Country/Region";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

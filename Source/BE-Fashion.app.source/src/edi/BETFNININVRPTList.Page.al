@@ -7,7 +7,7 @@ page 5079474 "BET FN IN INVRPT List"
     // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
-    Caption = 'IN INVRPT List';
+    Caption = 'IN INVRPTs';
     CardPageID = "BET FN IN INVRPT";
     DeleteAllowed = false;
     Editable = false;

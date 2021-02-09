@@ -35,27 +35,5 @@ codeunit 5232588 "BET FN Return Shpt Ln Funcs"
         PurchaseLine_PT."Return Qty. Shipped (Base)" := ReturnShipmentLine_PT."Quantity (Base)" - ReturnShipmentLine_PT."Qty. Invoiced (Base)";
 
     end;
-
-    [Scope('OnPrem')]
-    procedure CalcQtyForInvoiceLince(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var PurchaseLine_PT: Record "Purchase Line"; var IsHandled_P: Boolean)
-    begin
-        // beterna KWE 02.09.2019
-        // Übernommen aus TAB6651 "Return Shipment Line" InsertInvLineFromRetShptLine().
-        if (Abs(ReturnShipmentLine_PT.Quantity) - Abs(ReturnShipmentLine_PT."BET FN Quantity In Cr Memo")) > 0 then begin
-            PurchaseLine_PT.Validate(Quantity, ReturnShipmentLine_PT.Quantity - ReturnShipmentLine_PT."BET FN Quantity In Cr Memo");
-            IsHandled_P := true;
-        end;
-    end;
-
-    [Scope('OnPrem')]
-    procedure CheckIfInvoiceLineShouldBeInserted(var PurchLine_PT: Record "Purchase Line"; var PurchOrderLine_PT: Record "Purchase Line"; var ReturnShipmentLine_PT: Record "Return Shipment Line"; var IsHandled_P: Boolean)
-    begin
-        // beterna KWE 02.09.2019
-        // Übernommen aus TAB6651 "Return Shipment Line" InsertInvLineFromRetShptLine().
-        if (Abs(ReturnShipmentLine_PT.Quantity) - Abs(ReturnShipmentLine_PT."BET FN Quantity In Cr Memo")) > 0 then
-            IsHandled_P := false
-        else
-            IsHandled_P := true // skip line
-    end;
 }
 

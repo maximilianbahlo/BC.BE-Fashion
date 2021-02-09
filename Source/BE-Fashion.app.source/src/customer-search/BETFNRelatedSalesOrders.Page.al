@@ -5,7 +5,7 @@
 page 5407523 "BET FN Related Sales Orders"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Related Orders';
     DeleteAllowed = false;
     Editable = false;

@@ -5,7 +5,7 @@
 page 5079498 "BET FN OUT DESADV List"
 {
     ApplicationArea = All;
-    Caption = 'OUT DESADV List';
+    Caption = 'OUT DESADVs';
     CardPageID = "BET FN OUT DESADV";
     DeleteAllowed = false;
     Editable = false;

@@ -6,12 +6,11 @@ page 5138687 "BET FN Model Procedure Card"
 {
     // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'Model Procedur Card';
+    Caption = 'Model Procedure Card';
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "BET FN Model Procedure Line";
+    UsageCategory = None;
 
     layout
     {

@@ -5,7 +5,7 @@
 page 5079222 "BET FN Vendor Oversizes"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Vendor Oversizes';
     DataCaptionFields = "Vendor No.", "Size Run";
     PageType = List;

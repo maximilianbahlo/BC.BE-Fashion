@@ -11,7 +11,7 @@ report 5079399 "BET FN Transfer Receipt FN"
     // beterna ROP 14.06.18 #1141, Anp. Transfer Receipt Header - OnAfterGetRecord()
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferReceiptFN.rdlc';
 

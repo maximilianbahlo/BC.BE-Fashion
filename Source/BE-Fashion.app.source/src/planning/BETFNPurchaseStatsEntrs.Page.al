@@ -5,7 +5,7 @@
 page 5138636 "BET FN Purchase Stats Entrs"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Purchase Statistic Entries';
     Editable = false;
     PageType = List;

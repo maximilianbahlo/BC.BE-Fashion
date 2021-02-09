@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-table-extensions]
-/// Modules: 
+/// Modules: [advice]
 /// </summary>
 tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receipt Header"
 {
@@ -299,6 +299,14 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         {
             DataClassification = CustomerContent;
             Caption = 'Create Advice';
+
+            trigger OnValidate()
+            var
+                AdviceMgt: Codeunit "BET FN Advice Mgt";
+            begin
+                // [advice]
+                AdviceMgt.CreateNotificationIfAdviceLocAssigned(Rec);
+            end;
         }
         field(5079450; "BET FN Source Type"; Integer)
         {

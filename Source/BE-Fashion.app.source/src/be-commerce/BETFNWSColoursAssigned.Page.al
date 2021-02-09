@@ -8,7 +8,7 @@ page 5407578 "BET FN WS Colours Assigned"
     // beterna KWE 26.04.19 - Code-Isolierung: RGB Value OnAssistEdit() entfernt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Assigned Colours';
     DataCaptionFields = "Item No.", "Colour Code";
     PageType = List;

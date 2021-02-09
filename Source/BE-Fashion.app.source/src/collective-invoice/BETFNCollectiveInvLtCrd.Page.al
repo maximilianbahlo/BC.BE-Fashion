@@ -6,12 +6,11 @@ page 5407840 "BET FN Collective Inv Lt Crd"
 {
     // beterna MTH 25.10.2018 Objekt erstellt
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Collective Invoice List Card';
     PageType = Document;
     RefreshOnActivate = true;
     SourceTable = "BET FN Collective Inv Lt Hdr";
+    UsageCategory = None;
 
     layout
     {

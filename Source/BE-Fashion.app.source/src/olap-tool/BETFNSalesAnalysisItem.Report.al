@@ -9,7 +9,7 @@ report 5407610 "BET FN Sales Analysis Item"
     // FN CLI 27.01.16 Ausführungsmodus geändert
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesAnalysisItem.rdlc';
 

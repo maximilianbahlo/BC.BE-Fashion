@@ -7,7 +7,7 @@ page 5407589 "BET FN WS Documents Lines Arch"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Webshop Documents Lines Arch.';
     DeleteAllowed = false;
     InsertAllowed = false;

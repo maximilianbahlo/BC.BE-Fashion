@@ -13,6 +13,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
     SourceTable = "Warehouse Activity Header";
     SourceTableTemporary = true;
     SourceTableView = WHERE(Type = CONST(Pick));
+    UsageCategory = None;
 
     layout
     {

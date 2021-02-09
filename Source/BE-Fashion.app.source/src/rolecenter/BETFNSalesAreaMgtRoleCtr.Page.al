@@ -205,22 +205,22 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
             action("NOS Replenishment")
             {
                 ApplicationArea = All;
-                Caption = 'NOS Replenishment';
-                Tooltip = 'NOS Replenishment';
+                Caption = 'NOS Replenishments';
+                Tooltip = 'NOS Replenishments';
                 RunObject = Page "BET FN Replenishment List";
             }
             action("Price Management")
             {
                 ApplicationArea = All;
-                Caption = 'Price Management';
-                Tooltip = 'Price Management';
+                Caption = 'Price Managements';
+                Tooltip = 'Price Managements';
                 RunObject = Page "BET FN Price Mgt List";
             }
             action("Item Distribution List")
             {
                 ApplicationArea = All;
-                Caption = 'Item Distribution List';
-                Tooltip = 'Item Distribution List';
+                Caption = 'Item Distributions';
+                Tooltip = 'Item Distributions';
                 RunObject = Page "BET FN Item Distribution List";
             }
             action(Stores)
@@ -261,8 +261,8 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
             action("Models List")
             {
                 ApplicationArea = All;
-                Caption = 'Models List';
-                Tooltip = 'Models List';
+                Caption = 'Models';
+                Tooltip = 'Models';
                 RunObject = Page "BET FN Model List";
             }
             action("Item Journals")
@@ -311,22 +311,22 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 action(Action5079225)
                 {
                     ApplicationArea = All;
-                    Caption = 'Price Management';
-                    Tooltip = 'Price Management';
+                    Caption = 'Price Managements';
+                    Tooltip = 'Price Managements';
                     RunObject = Page "BET FN Price Mgt List";
                 }
                 action("EAN List")
                 {
                     ApplicationArea = All;
-                    Caption = 'EAN List';
-                    Tooltip = 'EAN List';
+                    Caption = 'EANs';
+                    Tooltip = 'EANs';
                     RunObject = Page "BET FN EAN List";
                 }
                 action("Brands List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Brands List';
-                    Tooltip = 'Brands List';
+                    Caption = 'Brands';
+                    Tooltip = 'Brands';
                     RunObject = Page "BET FN Brands List";
                 }
                 action("Price Class")

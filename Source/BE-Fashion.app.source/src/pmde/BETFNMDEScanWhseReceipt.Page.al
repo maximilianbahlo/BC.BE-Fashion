@@ -10,6 +10,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     Caption = 'MDE Scan Whse. Receipt';
     PageType = Document;
+    UsageCategory = None;
 
     layout
     {

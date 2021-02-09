@@ -11,7 +11,7 @@ report 5079326 "BET FN Create Commission Calcu"
     // beterna MTH 02.05.18 Währungsfaktor vom Beleg - nicht neu rechnen
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Create Commission Calculation';
     ProcessingOnly = true;
 
@@ -214,7 +214,7 @@ report 5079326 "BET FN Create Commission Calcu"
     var
         SumComLine_GT: Record "BET FN Commission Calcu Ln";
         DialogManagement_GC: Codeunit "BET FN Dialog Mgt";
-        DocNo_G: Code[10];
+        DocNo_G: Code[20];
         DocType_G: Option "Sales Invoice","Sales Credit Memo","Purchas Invoice","Purchase Credit Memo";
         Amt_G: Decimal;
         AmtLCY_G: Decimal;

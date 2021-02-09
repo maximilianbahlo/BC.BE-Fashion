@@ -16,19 +16,19 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", 'OnInsertInvLineFromRetRcptLineOnBeforeValidateSalesLineQuantity', '', false, false)]
     local procedure OnInsertInvLineFromRetRcptLineOnBeforeValidateSalesLineQuantity(var ReturnReceiptLine: Record "Return Receipt Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
-        ReturnReceiptLineFunctions_LC: Codeunit "BET FN Return Receipt Ln Funcs";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         // [cronus-object-functions] Calc outstanding quantitiy for invoice line.
-        ReturnReceiptLineFunctions_LC.CalcQtyForInvoiceLince(ReturnReceiptLine, SalesLine, IsHandled);
+        BETFNInvoicedQtyMgt.CalcQtyForInvoiceLince(ReturnReceiptLine, SalesLine, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", 'OnBeforeInsertInvLineFromRetRcptLine', '', false, false)]
     local procedure OnBeforeInsertInvLineFromRetRcptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var ReturnReceiptLine: Record "Return Receipt Line"; var IsHandled: Boolean)
     var
-        ReturnReceiptLineFunctions_LC: Codeunit "BET FN Return Receipt Ln Funcs";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
-        // [cronus-object-functions] Check if invoice line should be inserted.
-        ReturnReceiptLineFunctions_LC.CheckIfInvoiceLineShouldBeInserted(SalesLine, SalesOrderLine, ReturnReceiptLine, IsHandled);
+        // [invoiced-qty] Check if invoice line should be inserted.
+        BETFNInvoicedQtyMgt.CheckIfInvoiceLineShouldBeInserted(SalesLine, SalesOrderLine, ReturnReceiptLine, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", 'OnAftertInsertInvLineFromRetRcptLine', '', false, false)]
@@ -46,7 +46,7 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
         CommissionMgt_LC.CopySalesDocCommToDocComm(SalesOrderLine, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, 6661, 'OnInsertInvLineFromRetRcptLineOnBeforeInitSalesLine', '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", 'OnInsertInvLineFromRetRcptLineOnBeforeInitSalesLine', '', false, false)]
     local procedure OnInsertInvLineFromRetRcptLineOnBeforeInitSalesLine(var ReturnReceiptLine: Record "Return Receipt Line"; SalesLine: Record "Sales Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -56,5 +56,15 @@ codeunit 5232638 "BET FN T6661ReturnReceiptLnEH"
         SalesCommentLineFunctions_LC.CopyDiffDocsCommentLines_FN(SalesCommentLine_LT."Document Type"::"Return Order", SalesLine."Document Type",
              ReturnReceiptLine."Return Order No.", SalesLine."Document No.");
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Return Receipt Line", 'OnAfterInitFromSalesLine', '', false, false)]
+    local procedure OnAfterInitFromSalesLine(ReturnRcptHeader: Record "Return Receipt Header"; SalesLine: Record "Sales Line"; var ReturnRcptLine: Record "Return Receipt Line")
+    var
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
+    begin
+        // [invoiced-qty] Bei direkter Verkaufsgutschriftsbuchung ohne Lieferbezug auch Quantity in Cr. Memo füllen
+        BETFNInvoicedQtyMgt.SetQtyInCrMemoFields(ReturnRcptLine, SalesLine);
+    end;
+
 }
 

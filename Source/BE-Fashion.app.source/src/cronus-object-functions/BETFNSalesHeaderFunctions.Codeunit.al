@@ -217,7 +217,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         SalesLine_LT: Record "Sales Line";
         Item_LT: Record Item;
-        CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         SlsLineMatrix_LP: Page "BET FN Sales Line Matrix 2";
         NextLineNo_L: Integer;
     begin
@@ -254,14 +253,9 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT."Document Type" := SalesHeader_PT."Document Type";
         SalesLine_LT."Document No." := SalesHeader_PT."No.";
         SalesLine_LT."Line No." := NextLineNo_L;
-        SalesLine_LT.Insert(true);
-
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.Validate("No.", Item_LT."No.");
-        SalesLine_LT.Modify();
-
-        if SalesLine_LT."BET FN Agent No" <> '' then
-            CommissionMgt_LC.CreateSalesCommissionLines(SalesLine_LT);
+        SalesLine_LT.Insert(true);
 
         if OpenMatrix_P then begin
             Commit();

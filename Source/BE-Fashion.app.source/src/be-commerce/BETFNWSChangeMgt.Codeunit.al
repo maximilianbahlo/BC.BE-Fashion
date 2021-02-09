@@ -4,190 +4,243 @@
 /// </summary>
 codeunit 5407547 "BET FN WS Change Mgt"
 {
-    // Fashion [be-commerce]
-    // // TODO nach Einbau BE.Pos() die Funktionen, die mit Voucher und DiscountReason arbeiten, wieder aktivieren
-    // BEDAV BC CW  11.05.15 WebshopChannel durchweg auf Code20
-    // BEDAV SF 22.03.16 Senden optimieren (Sperren)
-    // beterna KWE 06.06.19 - Code-Isolierung: HTTPHelperFunctions ersetzt
-    // beterna KWE 11.07.19 - .NET Codeunit entfernt
-
 
     trigger OnRun()
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
-        HTTPSetup_LT: Record "BET FN Http Setup";
     begin
-        // HandleWebshopChangeQueue(true);   // für NAS
         if WebshopChannel_LT.FindSet() then
             repeat
-                if HTTPSetup_LT.Get(WebshopChannel_LT.Code) and HTTPSetup_LT."Send HTTP-Requests" then
-                    HandleWebshopChangeQueue(true, HTTPSetup_LT.Code);   // für NAS
+                HandleWebshopChangeQueue(WebshopChannel_LT.Code);
             until WebshopChannel_LT.Next() = 0;
+
+        OnAfterRun();
     end;
 
     var
-        HTTPRequestCommand_GT: Record "BET FN Http Request Command";
-        HTTPSetup_GT: Record "BET FN Http Setup";
+        HTTPRequestCommand_GT: Record "BET FN HTTP Request Command";
+        HTTPSetup_GT: Record "BET FN HTTP Setup";
         EventJournalMgt_GC: Codeunit "BET FN Event Journal Mgt";
-        WebRequestErr: Label 'The web request has returned an error.';
+        NotificationSend_G: Boolean;
 
-    [Scope('OnPrem')]
-    procedure HandleWebshopChangeQueue(ProgressBar_P: Boolean; WebshopChannel_P: Code[20])
+    #region processing
+
+    /// <summary>
+    /// Skip duplicate webshop change queue entries.
+    /// </summary>
+    procedure SetSkipForDuplicates(var BETFNWSChangeQueue: Record "BET FN WS Change Queue"; ShowNotification: Boolean)
     var
+        BETFNWSChangeQueue2: Record "BET FN WS Change Queue";
+        MyNotification: Notification;
+        DuplicatesMsg: Label 'Skipped unprocessed duplicates.';
+    begin
+        if WebshopChangeQueueEntryHasDuplicates(BETFNWSChangeQueue) then begin
+            BETFNWSChangeQueue2.Reset();
+            BETFNWSChangeQueue2.SetFilter("Entry No.", '<>%1', BETFNWSChangeQueue."Entry No.");
+            BETFNWSChangeQueue2.setrange("Table ID", BETFNWSChangeQueue."Table ID");
+            BETFNWSChangeQueue2.setrange(Code, BETFNWSChangeQueue.Code);
+            if BETFNWSChangeQueue."Code 2" <> '' then
+                BETFNWSChangeQueue2.setrange("Code 2", BETFNWSChangeQueue."Code 2");
+            if BETFNWSChangeQueue."Code 3" <> '' then
+                BETFNWSChangeQueue2.setrange("Code 3", BETFNWSChangeQueue."Code 3");
+            BETFNWSChangeQueue2.setrange("Webshop Channel Code", BETFNWSChangeQueue."Webshop Channel Code");
+            BETFNWSChangeQueue2.setrange(Skip, false);
+            BETFNWSChangeQueue2.setrange(Processed, false);
+            BETFNWSChangeQueue2.LockTable();
+
+            if not BETFNWSChangeQueue2.IsEmpty then begin
+                BETFNWSChangeQueue2.ModifyAll(Skip, true);
+                if ShowNotification then begin
+                    MyNotification.Message := StrSubstNo(DuplicatesMsg);
+                    MyNotification.Send();
+                end;
+            end;
+        end;
+    end;
+
+    /// <summary>
+    /// Check if webshop change queue entry has duplicates.
+    /// </summary>
+    /// <param name="BETFNWSChangeQueue"></param>
+    /// <returns></returns>
+    procedure WebshopChangeQueueEntryHasDuplicates(BETFNWSChangeQueue: Record "BET FN WS Change Queue"): Boolean
+    var
+        BETFNRemoveWSCQDuplicates: Query "BET FN Remove WS CQ Duplicates";
+    begin
+        BETFNRemoveWSCQDuplicates.SetRange(TableID, BETFNWSChangeQueue."Table ID");
+        BETFNRemoveWSCQDuplicates.SetRange(Code, BETFNWSChangeQueue.Code);
+        BETFNRemoveWSCQDuplicates.SetRange(Code2, BETFNWSChangeQueue."Code 2");
+        BETFNRemoveWSCQDuplicates.SetRange(Code3, BETFNWSChangeQueue."Code 3");
+        BETFNRemoveWSCQDuplicates.SetRange(WebshopChannelCode, BETFNWSChangeQueue."Webshop Channel Code");
+        BETFNRemoveWSCQDuplicates.SetRange(Skip, false);
+        BETFNRemoveWSCQDuplicates.SetRange(Processed, false);
+        BETFNRemoveWSCQDuplicates.Open();
+        exit(BETFNRemoveWSCQDuplicates.Read());
+    end;
+
+    /// <summary>
+    /// Process all open webshop change queue entries.
+    /// </summary>
+    /// <param name="ProgressBar_P">Specifies if a progress bar will be shown.</param>
+    /// <param name="WebshopChannel_P">Specifies the webshop channel and for which the outstanding changes are processed.</param>
+    procedure HandleWebshopChangeQueue(WebshopChannel_P: Code[20])
+    var
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
+        WebshopChangeQueue2_LT: Record "BET FN WS Change Queue";
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NoOfRequest_L: Integer;
         NoOfRequestPerChannel_L: Integer;
-        IntegerInMS_L: Integer;
-        BreakTime_L: Time;
-        FilterDateTimeBreak_L: DateTime;
+        MissingHTTPSetup: Label 'Missing HTTP Setup for Webshop Channel %1', Comment = '%1';
         SendingRequestsTxt: Label 'Sending requests';
     begin
-        // offene Queue Einträge abarbeiten
-        WebshopChangeQueue_LT.Reset();
-        WebshopChangeQueue_LT.SetCurrentKey("Sent Count", Skip);
-        WebshopChangeQueue_LT.SetRange("Sent Count", 0);
-        WebshopChangeQueue_LT.SetRange(Skip, false);
-
-        if WebshopChannel_P <> '' then
-            WebshopChangeQueue_LT.SetRange("Webshop Channel Code", WebshopChannel_P);
-
-        if HTTPSetup_LT.Get(WebshopChannel_P) then begin
-            NoOfRequestPerChannel_L := HTTPSetup_LT."Max No.of http request channel";
-
-            //BEDAV SF 22.03.16...Nicht die neu geschriebenen DS senden...
-            if HTTPSetup_LT."Sleep Time between requests" > 0 then begin
-
-                BreakTime_L := 000000T + HTTPSetup_LT."Sleep Time between requests";    //neue Zeit in Integer
-
-                IntegerInMS_L := Time() - BreakTime_L;       //aktuelle Zeit minus Pause abziehen
-                BreakTime_L := 000000T + IntegerInMS_L;    //neue Zeit
-
-                FilterDateTimeBreak_L := CreateDateTime(WorkDate(), BreakTime_L);
-                WebshopChangeQueue_LT.SetFilter("Date Time", '..%1', FilterDateTimeBreak_L);
-            end;
-            //...BEDAV SF 22.03.16
-
-        end;
-        NoOfRequest_L := 0;
-
-        if not WebshopChangeQueue_LT.FindSet() then
+        if WebshopChannel_P = '' then
             exit;
 
-        if ProgressBar_P then
+        if not HTTPSetup_LT.Get(WebshopChannel_P) then
+            Error(MissingHTTPSetup, WebshopChannel_P);
+
+        if not HTTPSetup_LT."Send HTTP Requests" then
+            exit;
+
+        NoOfRequestPerChannel_L := HTTPSetup_LT."Max No. of HTTP Requests";
+        NoOfRequest_L := 0;
+
+        if GuiAllowed then
             DialogMgt_LC.OpenDialog(WebshopChangeQueue_LT.Count(), SendingRequestsTxt);
 
-        repeat
-            if ProgressBar_P then
-                DialogMgt_LC.UpdateDialog(0);
-            Process(WebshopChangeQueue_LT);
-            NoOfRequest_L += 1;
-        until (WebshopChangeQueue_LT.Next() = 0) or (NoOfRequest_L >= NoOfRequestPerChannel_L);
+        WebshopChangeQueue_LT.Reset();
+        WebshopChangeQueue_LT.SetCurrentKey("No. of HTTP Requests", Skip);
+        WebshopChangeQueue_LT.SetRange("No. of HTTP Requests", 0);
+        WebshopChangeQueue_LT.SetRange(Skip, false);
+        if WebshopChangeQueue_LT.FindSet() then
+            repeat
+                if GuiAllowed then
+                    DialogMgt_LC.UpdateDialog(0);
 
-        if ProgressBar_P then
+                if HTTPSetup_LT."Sleep Time between Requests" > 0 then
+                    sleep(HTTPSetup_LT."Sleep Time between Requests");
+
+                WebshopChangeQueue2_LT.locktable;
+                WebshopChangeQueue2_LT.get(WebshopChangeQueue_LT.Code);
+                Process(WebshopChangeQueue_LT, false);
+
+                NoOfRequest_L := NoOfRequest_L + 1;
+            until (WebshopChangeQueue_LT.Next() = 0) or (NoOfRequest_L >= NoOfRequestPerChannel_L);
+
+        if GuiAllowed then
             DialogMgt_LC.CloseDialog();
     end;
 
-    [Scope('OnPrem')]
-    procedure Process(WebshopChangeQueue_PT: Record "BET FN WS Change Queue")
+    /// <summary>
+    /// Processes a single webshop change queue entry.
+    /// </summary>
+    /// <param name="WebshopChangeQueue_PT">Specifies the entry that will be processed.</param>
+    procedure Process(WebshopChangeQueue_PT: Record "BET FN WS Change Queue"; ShowNotification: Boolean)
     var
-        WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        Item_LT: Record Item;
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        SalesLine_LT: Record "Sales Line";
-        ItemVariant_LT: Record "Item Variant";
         DynamicAttribute_LT: Record "BET FN Dynamic Attribute";
         TempDynamicAttribute_LTT: Record "BET FN Dynamic Attribute" temporary;
-        WebshopCategory_LT: Record "BET FN WS Category";
-        TempWebshopCategory_LTT: Record "BET FN WS Category" temporary;
-        Contact_LT: Record Contact;
-        TempContact_LTT: Record Contact temporary;
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-        WebshopDailySalesPrice_LT: Record "BET FN WS Daily Sales Price";
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        WebshopAvailability_LT: Record "BET FN WS Availability";
-        WebshopDocumentHeader_LT: Record "BET FN WS Document Header";
-        WebshopDocumentHeaderArch_LT: Record "BET FN WS Document Header Arch";
-        Location_LT: Record Location;
         FreeTextAttribute_LT: Record "BET FN Free Text Attribute";
         TempFreeTextAttribute_LTT: Record "BET FN Free Text Attribute" temporary;
+        WebshopAvailability_LT: Record "BET FN WS Availability";
+        TempWebshopCategory_LTT: Record "BET FN WS Category" temporary;
+        WebshopCategory_LT: Record "BET FN WS Category";
+        WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
         WebshopChannel_LT: Record "BET FN WS Channel";
+        WebshopDailySalesPrice_LT: Record "BET FN WS Daily Sales Price";
+        WebshopDocumentHeader_LT: Record "BET FN WS Document Header";
+        WebshopDocumentHeaderArch_LT: Record "BET FN WS Document Header Arch";
+        Contact_LT: Record Contact;
+        TempContact_LTT: Record Contact temporary;
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        Location_LT: Record Location;
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
+        SalesHeader_LT: Record "Sales Header";
+        SalesHeaderArchive_LT: Record "Sales Header Archive";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        SalesLine_LT: Record "Sales Line";
+        BETFNBrand: Record "BET FN Brand";
         BLOBTextEditMgt_LC: Codeunit "BET FN Blob Text Editor Mgt";
         RecordRef_LRR: RecordRef;
-        Response_L: BigText;
-        Option_L: Option Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+        IsHandled: Boolean;
+        Successfull_L: Boolean;
         Code_L: Code[20];
         DateTime_L: DateTime;
-        Successfull_L: Boolean;
-        ResponseText_L: Text[10];
         RequestUnknownTxt: Label 'Request %1 is unknown.', Comment = '%1';
+        Option_L: Option Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+        Response_L: Text[10];
     begin
-        // todo Successfull_L := VERARBEITUNG(WebshopChangeQueue_PT);
-        // Request senden
-        HTTPSetup_GT.Get(WebshopChangeQueue_PT."Webshop Channel Code");
-        // STATT:HTTPSetup_GT.GET;
+        //skip duplicates
+        SetSkipForDuplicates(WebshopChangeQueue_PT, ShowNotification);
 
-        Clear(WebshopChangeQueue_LT);
-
-        // if HTTPSetup_GT."Sleep Time between requests" <= 0 then begin //BEDAv SF 22.03.16
-        //     WebshopChangeQueue_LT.LockTable();
-        //     WebshopChangeQueue_LT.FindLast();
-        // end; //BEDAV SF 22.03.16
-
-        WebshopChangeQueue_PT.Get(WebshopChangeQueue_PT."Entry No.");
         WebshopChangeQueue_PT.TestField(Request);
         WebshopChangeQueue_PT.TestField(Skip, false);
 
         // Prüfen und Holen der Daten
         case WebshopChangeQueue_PT."Table ID" of
-            // 14
+
+            // Table ID 14
             Database::Location:
                 Item_LT.Get(WebshopChangeQueue_PT.Code);
-            // 27
+
+            // Table ID 27
             Database::Item:
                 Item_LT.Get(WebshopChangeQueue_PT.Code);  // muss existieren
-            // 32
+
+            // Table ID 32
             Database::"Item Ledger Entry":
                 begin
-                    ItemLedgerEntry_LT.Reset();
-                    Evaluate(ItemLedgerEntry_LT."Entry No.", WebshopChangeQueue_PT.Code);
-                    ItemLedgerEntry_LT.Find('=');  // muss existieren
-                end;
-            // 36
-            Database::"Sales Header":
-                begin
-                    SalesHeader_LT.Reset();
-                    Evaluate(SalesHeader_LT."Document Type", WebshopChangeQueue_PT.Code);
-                    SalesHeader_LT."No." := WebshopChangeQueue_PT."Code 2";
-
-                    if not SalesHeader_LT.Find('=') then begin
-                        SalesHeaderArchive_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-                        SalesHeaderArchive_LT.SetRange("No.", SalesHeader_LT."No.");
-
-                        SalesHeaderArchive_LT.FindLast(); // muss existieren
-                        SalesHeader_LT.TransferFields(SalesHeaderArchive_LT);
+                    IsHandled := false;
+                    OnBeforeFindItemLedgerEntry(WebshopChangeQueue_PT, ItemVariant_LT, IsHandled);
+                    If not IsHandled then begin
+                        ItemVariant_LT.get(WebshopChangeQueue_PT.Code, WebshopChangeQueue_PT."Code 2")
                     end;
                 end;
-            // 37
+
+            // Table ID 36
+            Database::"Sales Header":
+                begin
+                    IsHandled := false;
+                    OnBeforeFindSalesHeader(WebshopChangeQueue_PT, SalesHeader_LT, IsHandled);
+                    If not IsHandled then begin
+                        SalesHeader_LT.Reset();
+                        Evaluate(SalesHeader_LT."Document Type", WebshopChangeQueue_PT.Code);
+                        SalesHeader_LT."No." := WebshopChangeQueue_PT."Code 2";
+
+                        if not SalesHeader_LT.Find('=') then begin
+                            SalesHeaderArchive_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
+                            SalesHeaderArchive_LT.SetRange("No.", SalesHeader_LT."No.");
+
+                            SalesHeaderArchive_LT.FindLast(); // muss existieren
+                            SalesHeader_LT.TransferFields(SalesHeaderArchive_LT);
+                        end;
+                    end;
+                end;
+
+            // Table ID 37
             Database::"Sales Line":
                 begin
+                    IsHandled := false;
+                    OnBeforeFindSalesLine(WebshopChangeQueue_PT, SalesLine_LT, IsHandled);
+                    If not IsHandled then begin
+                        Evaluate(Option_L, WebshopChangeQueue_PT.Code);
+                        Evaluate(Code_L, WebshopChangeQueue_PT."Code 2");
 
-                    Evaluate(Option_L, WebshopChangeQueue_PT.Code);
-                    Evaluate(Code_L, WebshopChangeQueue_PT."Code 2");
-
-                    SalesLine_LT.SetRange("Document Type", Option_L);
-                    SalesLine_LT.SetRange("Document No.", Code_L);
-                    SalesLine_LT.Find('-');
+                        SalesLine_LT.Reset();
+                        SalesLine_LT.SetRange("Document Type", Option_L);
+                        SalesLine_LT.SetRange("Document No.", Code_L);
+                        SalesLine_LT.FindLast();
+                    end;
                 end;
-            // 5401
+
+            // Table ID 5401
             Database::"Item Variant":
                 ItemVariant_LT.Get(WebshopChangeQueue_PT.Code, WebshopChangeQueue_PT."Code 2");  // muss existieren
 
+            // Table ID 5407548
             Database::"BET FN Dynamic Attribute":
                 if DynamicAttribute_LT.Get(WebshopChangeQueue_PT.Code) then
                     if not TempDynamicAttribute_LTT.Get(DynamicAttribute_LT.Code) then begin
@@ -203,6 +256,7 @@ codeunit 5407547 "BET FN WS Change Mgt"
                             TempDynamicAttribute_LTT.Insert();
                         end;
 
+            // Table ID 5407552
             Database::"BET FN Free Text Attribute":
                 if FreeTextAttribute_LT.Get(WebshopChangeQueue_PT.Code) then
                     if not TempFreeTextAttribute_LTT.Get(DynamicAttribute_LT.Code) then begin
@@ -217,7 +271,7 @@ codeunit 5407547 "BET FN WS Change Mgt"
                             TempFreeTextAttribute_LTT.Code := WebshopChangeQueue_PT.Code;
                             TempFreeTextAttribute_LTT.Insert();
                         end;
-
+            // Table ID 5407546
             Database::"BET FN WS Category":
                 if WebshopCategory_LT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopChangeQueue_PT.Code) then
                     if not TempWebshopCategory_LTT.Get(WebshopChangeQueue_PT."Webshop Channel Code", WebshopCategory_LT.Code) then begin
@@ -235,6 +289,7 @@ codeunit 5407547 "BET FN WS Change Mgt"
                             TempWebshopCategory_LTT.Insert();
                         end;
 
+            // Table ID 5050
             Database::Contact:
                 if Contact_LT.Get(WebshopChangeQueue_PT.Code) then
                     if not TempContact_LTT.Get(Contact_LT."No.") then begin
@@ -251,14 +306,19 @@ codeunit 5407547 "BET FN WS Change Mgt"
                             TempContact_LTT.Insert();
                         end;
 
+            // Table ID 6661
             Database::"Return Receipt Line":
                 begin
-                    ReturnReceiptLine_LT.Reset();
+                    IsHandled := false;
+                    OnBeforeReturnReceiptLine(WebshopChangeQueue_PT, ReturnReceiptLine_LT, IsHandled);
+                    If not IsHandled then begin
+                        ReturnReceiptLine_LT.Reset();
 
-                    Evaluate(Code_L, WebshopChangeQueue_PT.Code);
-                    ReturnReceiptLine_LT.SetRange("Document No.", Code_L);
-                    ReturnReceiptLine_LT.SetFilter(Type, '<>%1', ReturnReceiptLine_LT.Type::" ");
-                    ReturnReceiptLine_LT.Find('-');
+                        Evaluate(Code_L, WebshopChangeQueue_PT.Code);
+                        ReturnReceiptLine_LT.SetRange("Document No.", Code_L);
+                        ReturnReceiptLine_LT.SetFilter(Type, '<>%1', ReturnReceiptLine_LT.Type::" ");
+                        ReturnReceiptLine_LT.Find('-');
+                    end;
                 end;
 
             /*
@@ -272,110 +332,129 @@ codeunit 5407547 "BET FN WS Change Mgt"
             end;
             */
 
+            // Table ID 115
             Database::"Sales Cr.Memo Line":
                 begin
-                    SalesCrMemoLine_LT.Reset();
+                    IsHandled := false;
+                    OnBeforeFindSalesCrMemoLine(WebshopChangeQueue_PT, SalesCrMemoLine_LT, IsHandled);
+                    If not IsHandled then begin
+                        SalesCrMemoLine_LT.Reset();
 
-                    Evaluate(Code_L, WebshopChangeQueue_PT.Code);
-                    SalesCrMemoLine_LT.SetRange("Document No.", Code_L);
-                    SalesCrMemoLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::" ");
-                    SalesCrMemoLine_LT.Find('-');
+                        Evaluate(Code_L, WebshopChangeQueue_PT.Code);
+                        SalesCrMemoLine_LT.SetRange("Document No.", Code_L);
+                        SalesCrMemoLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::" ");
+                        SalesCrMemoLine_LT.FindLast;
+                    end;
                 end;
 
+            // Table ID 5407558
             Database::"BET FN WS Daily Sales Price":
                 begin
-                    // EVALUATE(PriceOption_L, WebshopChangeQueue_PT."Code 2");
-                    WebshopDailySalesPrice_LT.Reset();
-                    WebshopDailySalesPrice_LT.SetRange("Item No.", WebshopChangeQueue_PT.Code);
-                    WebshopDailySalesPrice_LT.SetRange("Webshop Channel Code", WebshopChangeQueue_PT."Webshop Channel Code");
-                    // WebshopDailySalesPrice_LT.SetRange("Sales Type",PriceOption_L);
-                    // WebshopDailySalesPrice_LT.SetRange("Sales Code",WebshopChangeQueue_PT."Code 3");
-                    WebshopDailySalesPrice_LT.FindSet();
+                    IsHandled := false;
+                    OnBeforeFindDailySalesPrice2(WebshopChangeQueue_PT, WebshopDailySalesPrice_LT, IsHandled);
+                    If not IsHandled then begin
+                        WebshopDailySalesPrice_LT.Reset();
+                        WebshopDailySalesPrice_LT.SetRange("Item No.", WebshopChangeQueue_PT.Code);
+                        WebshopDailySalesPrice_LT.SetRange("Webshop Channel Code", WebshopChangeQueue_PT."Webshop Channel Code");
+                        OnBeforeFindWebshopDailySalesPrice(WebshopChangeQueue_PT, WebshopDailySalesPrice_LT);
+                        WebshopDailySalesPrice_LT.FindSet();
+                    end;
                 end;
 
-            // Gebuchter WA
+            // Table ID 7323
             Database::"Posted Whse. Shipment Line":
                 PostedWhseShipmentHeader_LT.Get(WebshopChangeQueue_PT.Code);
 
+            // Table ID 5407573
             Database::"BET FN WS Availability":
                 begin
-                    WebshopAvailability_LT.Reset();
-                    WebshopAvailability_LT.SetRange("Webshop Channel Code", WebshopChangeQueue_PT."Webshop Channel Code");
-                    WebshopAvailability_LT.SetRange("Item No.", WebshopChangeQueue_PT.Code);
-                    WebshopAvailability_LT.FindSet();
+                    IsHandled := false;
+                    OnBeforeFindWSAvailability(WebshopChangeQueue_PT, WebshopAvailability_LT, IsHandled);
+                    If not IsHandled then begin
+                        WebshopAvailability_LT.Reset();
+                        WebshopAvailability_LT.SetRange("Webshop Channel Code", WebshopChangeQueue_PT."Webshop Channel Code");
+                        WebshopAvailability_LT.SetRange("Item No.", WebshopChangeQueue_PT.Code);
+                        WebshopAvailability_LT.FindSet();
+                    end;
                 end;
 
+            // Table ID 5407560
             Database::"BET FN WS Document Header":
                 if not WebshopDocumentHeader_LT.Get(WebshopChangeQueue_PT.Code) then begin
                     WebshopDocumentHeaderArch_LT.Get(WebshopChangeQueue_PT.Code);
                     WebshopDocumentHeader_LT.TransferFields(WebshopDocumentHeaderArch_LT);
                 end;
 
-            //BEDAV bf SF 11.09.15...
+            // Table ID 113
             Database::"Sales Invoice Line":
                 begin
-                    SalesInvoiceLine_LT.Reset();
+                    IsHandled := false;
+                    OnBeforeFindSalesInvoiceLine(WebshopChangeQueue_PT, SalesInvoiceLine_LT, IsHandled);
+                    If not IsHandled then begin
+                        SalesInvoiceLine_LT.Reset();
 
-                    Evaluate(Code_L, WebshopChangeQueue_PT.Code);
-                    SalesInvoiceLine_LT.SetRange("Document No.", Code_L);
-                    SalesInvoiceLine_LT.SetFilter(Type, '<>%1', SalesInvoiceLine_LT.Type::" ");
-                    SalesInvoiceLine_LT.Find('-');
+                        Evaluate(Code_L, WebshopChangeQueue_PT.Code);
+                        SalesInvoiceLine_LT.SetRange("Document No.", Code_L);
+                        SalesInvoiceLine_LT.SetFilter(Type, '<>%1', SalesInvoiceLine_LT.Type::" ");
+                        SalesInvoiceLine_LT.FindLast();
+                    end;
                 end;
-        //...BEDAv bf SF 11.09.15
-
-        // hier weitere Prüfungen
+            Database::"BET FN Brand":
+                begin
+                    BETFNBrand.Get(WebshopChangeQueue_PT.Code);
+                end;
+            else
+                OnAfterGetSourceDataForWebshopChangeQueue(WebshopChangeQueue_PT);
         end;
-
 
         // Request senden
         HTTPSetup_GT.Get(WebshopChangeQueue_PT."Webshop Channel Code");
-        //STATT:HTTPSetup_GT.GET;
-
         Successfull_L := false;
 
         case WebshopChangeQueue_PT.Request of
             // Artikel
             HTTPSetup_GT."Update Item Command":
-                Successfull_L := Send_UpdateItem(Item_LT, Response_L);
+                Successfull_L := Send_UpdateItem(Item_LT, WebshopChangeQueue_PT, Response_L);
+
             // Bestand
             HTTPSetup_GT."Update Stock Command":
-                Successfull_L := Send_UpdateStock(ItemLedgerEntry_LT, Response_L);
+                Successfull_L := Send_UpdateStock(ItemVariant_LT, WebshopChangeQueue_PT, Response_L);
 
-            // Bestand/Verfüg Dokument
+            // Bestand/Verfügbarkeit Dokument
             HTTPSetup_GT."Update Stock Doc. Command":
-                Successfull_L := Send_UpdateStockFromDocument(WebshopAvailability_LT, Response_L);
+                Successfull_L := Send_UpdateStockFromDocument(WebshopAvailability_LT, WebshopChangeQueue_PT, Response_L);
 
             // Preis
             HTTPSetup_GT."Update Price Command":
-                Successfull_L := Send_UpdatePrice(WebshopDailySalesPrice_LT, Response_L);
+                Successfull_L := Send_UpdatePrice(WebshopDailySalesPrice_LT, WebshopChangeQueue_PT, Response_L);
 
             // Dyn. Attribute
             HTTPSetup_GT."Update Dyn.Attribute Command":
-                Successfull_L := Send_UpdateDynamicAttribut(TempDynamicAttribute_LTT, Response_L);
+                Successfull_L := Send_UpdateDynamicAttribut(TempDynamicAttribute_LTT, WebshopChangeQueue_PT, Response_L);
 
             // Freitextattribute
             HTTPSetup_GT."Update Freetext Attr. Command":
-                Successfull_L := Send_UpdateFreetextAttribut(TempFreeTextAttribute_LTT, Response_L);
+                Successfull_L := Send_UpdateFreetextAttribut(TempFreeTextAttribute_LTT, WebshopChangeQueue_PT, Response_L);
 
             // Store Kategorien
-            HTTPSetup_GT."Update Store Category Command":
-                Successfull_L := Send_UpdateWebshopCategory(TempWebshopCategory_LTT, Response_L);
+            HTTPSetup_GT."Update Shop Category Command":
+                Successfull_L := Send_UpdateWebshopCategory(TempWebshopCategory_LTT, WebshopChangeQueue_PT, Response_L);
 
             // Kontakt
             HTTPSetup_GT."Update Contact Command":
-                Successfull_L := Send_UpdateContact(TempContact_LTT, Response_L);
+                Successfull_L := Send_UpdateContact(TempContact_LTT, WebshopChangeQueue_PT, Response_L);
 
             // Verkauf Storno
             HTTPSetup_GT."Update Sale Cancel Command":
-                Successfull_L := Send_UpdateSaleCancel(SalesLine_LT, Response_L);
+                Successfull_L := Send_UpdateSaleCancel(SalesLine_LT, WebshopChangeQueue_PT, Response_L);
 
             // Verkauf Storno reaktivieren
             HTTPSetup_GT."Update Sale Cancel Res.Command":
-                Successfull_L := Send_UpdateSaleCancelReset(SalesLine_LT, Response_L);
+                Successfull_L := Send_UpdateSaleCancelReset(SalesLine_LT, WebshopChangeQueue_PT, Response_L);
 
             // Verkaufsreklamation
             HTTPSetup_GT."Update Sale Return Command":
-                Successfull_L := Send_UpdateSaleReturn(ReturnReceiptLine_LT, Response_L);
+                Successfull_L := Send_UpdateSaleReturn(ReturnReceiptLine_LT, WebshopChangeQueue_PT, Response_L);
 
             /*
             // TODO
@@ -392,64 +471,60 @@ codeunit 5407547 "BET FN WS Change Mgt"
 
             // Gutschriftsbuchung
             HTTPSetup_GT."Update CreditMemo Post Command":
-                Successfull_L := Send_UpdateCreditMemoPost(SalesCrMemoLine_LT, Response_L);
+                Successfull_L := Send_UpdateCreditMemoPost(SalesCrMemoLine_LT, WebshopChangeQueue_PT, Response_L);
 
-            // geb. WA
+            // Geb. WA
             HTTPSetup_GT."Update Sale Shipped Command":
-                Successfull_L := Send_UpdatePostedWhseShipment(PostedWhseShipmentHeader_LT, Response_L);
+                Successfull_L := Send_UpdatePostedWhseShipment(PostedWhseShipmentHeader_LT, WebshopChangeQueue_PT, Response_L);
 
-            // verarbeiteter Beleg
+            // Verarbeiteter Beleg
             HTTPSetup_GT."Update Web Doc Process Command":
-                Successfull_L := Send_UpdateWebDocProcessed(WebshopDocumentHeader_LT, Response_L);
+                Successfull_L := Send_UpdateWebDocProcessed(WebshopDocumentHeader_LT, WebshopChangeQueue_PT, Response_L);
 
             HTTPSetup_GT."Update Location Command":
-                Successfull_L := Send_UpdateLocation(Location_LT, Response_L);
+                Successfull_L := Send_UpdateLocation(Location_LT, WebshopChangeQueue_PT, Response_L);
 
-            //BEDAV bf SF 11.09.15...
-            // geb. Rechnung
+            // Geb. Rechnung
             HTTPSetup_GT."Update Sale Invoiced Command":
-                Successfull_L := Send_UpdateSalesInvoiced(SalesInvoiceLine_LT, Response_L);
-            //...BEDAV bf SF 11.09.15
+                Successfull_L := Send_UpdateSalesInvoiced(SalesInvoiceLine_LT, WebshopChangeQueue_PT, Response_L);
+
+            // Marke
+            HTTPSetup_GT."Update Brand Command":
+                Successfull_L := Send_UpdateBrand(BETFNBrand, WebshopChangeQueue_PT, Response_L);
 
 
-            // hier Anpassung bei weiteren Requests
+            // #todo event hier Anpassung bei weiteren Requests
 
             else
-                Error(RequestUnknownTxt, WebshopChangeQueue_PT.Request);
+                OnAfterSendRequestType(HTTPSetup_GT, WebshopChangeQueue_PT, Successfull_L)
         end;
 
+        if Successfull_L then
+            if (HTTPSetup_GT."Successful Endpoint Response" <> '') and (Response_L <> HTTPSetup_GT."Successful Endpoint Response") then
+                Successfull_L := false;
 
-        if Successfull_L then begin
-            // erfolgreiche Verarbeitung festhalten
+        WebshopChangeQueue_PT."No. of HTTP Requests" := WebshopChangeQueue_PT."No. of HTTP Requests" + 1;
 
-            //Wenn Shop eine Response zurück schickt, welche am Kanal übereinstimmt, dann wird die Erfolgsmeldung geschrieben
-            WebshopChannel_LT.Get(WebshopChangeQueue_PT."Webshop Channel Code");
-            Response_L.GetSubText(ResponseText_L, 1, MaxStrLen(WebshopChannel_LT."Successful Response"));
-            if (WebshopChannel_LT."Successful Response" = ResponseText_L) or (WebshopChannel_LT."Successful Response" = '') then begin
-
-                WebshopChangeQueue_PT."Sent Count" := WebshopChangeQueue_PT."Sent Count" + 1;
-                DateTime_L := CurrentDateTime();
-                WebshopChangeQueue_PT."Last Date Sent" := DT2Date(DateTime_L);
-                WebshopChangeQueue_PT."Last Time Sent" := DT2Time(DateTime_L);
-            end;
-
-            // Response vermerken
-            RecordRef_LRR.GetTable(WebshopChangeQueue_PT);
-            BLOBTextEditMgt_LC.TextToBlob(RecordRef_LRR, WebshopChangeQueue_PT.FieldNo(Response), Response_L, false, true);
-            RecordRef_LRR.SetTable(WebshopChangeQueue_PT);
-
-            WebshopChangeQueue_PT.Modify();
-        end;
+        DateTime_L := CurrentDateTime();
+        WebshopChangeQueue_PT."Last Send Date" := DT2Date(DateTime_L);
+        WebshopChangeQueue_PT."Last Send Time" := DT2Time(DateTime_L);
+        WebshopChangeQueue_PT."Latest Endpoint Response" := Response_L;
+        WebshopChangeQueue_PT."Latest Request Successful" := Successfull_L;
+        WebshopChangeQueue_PT.Processed := true;
+        OnBeforeInsertWebshopChangeQueue(WebshopChangeQueue_PT);
+        WebshopChangeQueue_PT.Modify();
 
         Commit();
-
     end;
 
-    [Scope('OnPrem')]
+    #endregion processing
+
+    #region create requests
+
     procedure CreateQueue_UpdateItem(Item_PT: Record Item; WebshopChannel_P: Code[20])
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         HTTPSetup_LT.Get(WebshopChannel_P);
         if HTTPSetup_LT."Activate Item Request" then
@@ -457,21 +532,20 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::Item;
         WebshopChangeQueue_LT.Code := Item_PT."No.";
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Item Command";
+        OnBeforeInsertCreateQueueUpdateItem(WebshopChangeQueue_LT, Item_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateStock(ItemLedgerEntry_PT: Record "Item Ledger Entry"; WebshopChannel_P: Code[20])
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
         Item_LT: Record Item;
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         Item_LT.Get(ItemLedgerEntry_PT."Item No.");
         if not Item_LT."BET FN WS Item" then
@@ -483,20 +557,46 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Item Ledger Entry";
-        WebshopChangeQueue_LT.Code := Format(ItemLedgerEntry_PT."Entry No.");
+        WebshopChangeQueue_LT.Code := ItemLedgerEntry_PT."Item No.";
+        WebshopChangeQueue_LT."Code 2" := ItemLedgerEntry_PT."Variant Code";
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Stock Command";
+        OnBeforeInsertCreateQueueUpdateStock(WebshopChangeQueue_LT, ItemLedgerEntry_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
+    procedure CreateQueue_UpdateStockFromInternalWhseMovement(WarehouseJournalLine: Record "Warehouse Journal Line"; WebshopChannel_P: Code[20])
+    var
+        WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
+        Item_LT: Record Item;
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
+    begin
+        Item_LT.Get(WarehouseJournalLine."Item No.");
+        if not Item_LT."BET FN WS Item" then
+            exit;
+
+        HTTPSetup_LT.Get(WebshopChannel_P);
+        if HTTPSetup_LT."Activate Stock Request" then
+            HTTPSetup_LT.TestField("Update Stock Command")
+        else
+            exit;
+
+        WebshopChangeQueue_LT.Init();
+        WebshopChangeQueue_LT."Table ID" := Database::"Warehouse Journal Line";
+        WebshopChangeQueue_LT.Code := WarehouseJournalLine."Item No.";
+        WebshopChangeQueue_LT."Code 2" := WarehouseJournalLine."Variant Code";
+        WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
+        WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Stock Command";
+        OnBeforeInsertCreateQueueUpdateStockFromInternalWhseMovement(WebshopChangeQueue_LT, WarehouseJournalLine, HTTPSetup_LT);
+        WebshopChangeQueue_LT.Insert(true);
+    end;
+
     procedure CreateQueue_UpdateSalesPrice(WebshopChannel_P: Code[20]; Item_PT: Record Item)
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         HTTPSetup_LT.Get(WebshopChannel_P);
         if HTTPSetup_LT."Activate Price Request" then
@@ -504,41 +604,39 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"BET FN WS Daily Sales Price";
         WebshopChangeQueue_LT.Code := Item_PT."No.";
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Price Command";
+        OnBeforeInsertCreateQueueUpdateSalesPrice(WebshopChangeQueue_LT, Item_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateWebshopCategory(WebshopCategory_PT: Record "BET FN WS Category")
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         HTTPSetup_LT.Get(WebshopCategory_PT."Webshop Channel Code");
-        if HTTPSetup_LT."Activate StoreCategory Request" then
-            HTTPSetup_LT.TestField("Update Store Category Command")
+        if HTTPSetup_LT."Activate ShopCategory Request" then
+            HTTPSetup_LT.TestField("Update Shop Category Command")
         else
             exit;
-
 
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"BET FN WS Category";
         WebshopChangeQueue_LT.Code := WebshopCategory_PT.Code;
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopCategory_PT."Webshop Channel Code";
-        WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Store Category Command";
+        WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Shop Category Command";
+        OnBeforeInsertCreateQueueUpdateWebshopCategory(WebshopChangeQueue_LT, WebshopCategory_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateDynamicAttribute(WebshopChannel_P: Code[20]; DynamicAttribute_PT: Record "BET FN Dynamic Attribute")
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         HTTPSetup_LT.Get(WebshopChannel_P);
         if HTTPSetup_LT."Activate Dyn.Attribute Request" then
@@ -546,20 +644,19 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"BET FN Dynamic Attribute";
         WebshopChangeQueue_LT.Code := DynamicAttribute_PT.Code;
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Dyn.Attribute Command";
+        OnBeforeInsertCreateQueueUpdateDynamicAttribute(WebshopChangeQueue_LT, DynamicAttribute_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateFreeTextAttribute(WebshopChannel_P: Code[20]; FreeTextAttribute_PT: Record "BET FN Free Text Attribute")
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         HTTPSetup_LT.Get(WebshopChannel_P);
         if HTTPSetup_LT."Activate Freetext Attr.Request" then
@@ -567,20 +664,19 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"BET FN Free Text Attribute";
         WebshopChangeQueue_LT.Code := FreeTextAttribute_PT.Code;
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Freetext Attr. Command";
+        OnBeforeInsertCreateQueueUpdateFreeTextAttribute(WebshopChangeQueue_LT, FreeTextAttribute_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateLocation(WebshopChannel_P: Code[20]; Location_PT: Record Location)
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         HTTPSetup_LT.Get(WebshopChannel_P);
         if HTTPSetup_LT."Activate Location Request" then
@@ -588,20 +684,19 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::Location;
         WebshopChangeQueue_LT.Code := Location_PT.Code;
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Location Command";
+        OnBeforeInsertCreateQueueUpdateLocation(WebshopChangeQueue_LT, Location_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateBrand(WebshopChannel_P: Code[20]; Brand_PT: Record "BET FN Brand")
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         HTTPSetup_LT.Get(WebshopChannel_P);
         if HTTPSetup_LT."Activate Brand Request" then
@@ -609,20 +704,19 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"BET FN Brand";
         WebshopChangeQueue_LT.Code := Brand_PT.Code;
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Brand Command";
+        OnBeforeInsertCreateQueueUpdateBrand(WebshopChangeQueue_LT, Brand_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateContact(WebshopChannel_P: Code[20]; Contact_PT: Record Contact)
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         HTTPSetup_LT.Get(WebshopChannel_P);
         if HTTPSetup_LT."Activate Contact Request" then
@@ -630,52 +724,48 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::Contact;
         WebshopChangeQueue_LT.Code := Contact_PT."No.";
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Contact Command";
+        OnBeforeInsertCreateQueueUpdateContact(WebshopChangeQueue_LT, Contact_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
-    procedure CreateQueue_UpdateWebDocProcessed(WebshopDocumentHeader_LT: Record "BET FN WS Document Header"; WebshopChannel_P: Code[20])
+    procedure CreateQueue_UpdateWebDocProcessed(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; WebshopChannel_P: Code[20])
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
-        // todo
         HTTPSetup_LT.Get(WebshopChannel_P);
         if HTTPSetup_LT."Activate Web Doc Process Req." then
             HTTPSetup_LT.TestField("Update Web Doc Process Command")
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"BET FN WS Document Header";
-        WebshopChangeQueue_LT.Code := WebshopDocumentHeader_LT."No.";
+        WebshopChangeQueue_LT.Code := WebshopDocumentHeader_PT."No.";
         WebshopChangeQueue_LT."Code 2" := '';
         WebshopChangeQueue_LT."Code 3" := '';
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Web Doc Process Command";
+        OnBeforeInsertCreateQueueUpdateWebDocProcessed(WebshopChangeQueue_LT, WebshopDocumentHeader_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
+
     procedure CreateQueue_UpdateSalesLineCancel(SalesLine_PT: Record "Sales Line"; WebshopChannel_P: Code[20])
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
-        // todo
         HTTPSetup_LT.Get(WebshopChannel_P);
         if HTTPSetup_LT."Activate Sales Cancel Request" then
             HTTPSetup_LT.TestField("Update Sale Cancel Command")
         else
             exit;
-
 
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Sales Line";
@@ -684,14 +774,14 @@ codeunit 5407547 "BET FN WS Change Mgt"
         // WebshopChangeQueue_LT."Code 3" := Format(SalesLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Cancel Command";
+        OnBeforeInsertCreateQueueUpdateSalesLineCancel(WebshopChangeQueue_LT, SalesLine_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateSalesLineResetCancel(SalesLine_PT: Record "Sales Line"; WebshopChannel_P: Code[20])
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         // todo        // Trennung zu Cancel über Sendeart
         HTTPSetup_LT.Get(WebshopChannel_P);
@@ -700,7 +790,6 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Sales Line";
         WebshopChangeQueue_LT.Code := Format(SalesLine_PT."Document Type");
@@ -708,14 +797,14 @@ codeunit 5407547 "BET FN WS Change Mgt"
         // WebshopChangeQueue_LT."Code 3" := Format(SalesLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Cancel Res.Command";
+        OnBeforeInsertCreateQueueUpdateSalesLineResetCancel(WebshopChangeQueue_LT, SalesLine_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateShip(PostedWhseShipmentLine_PT: Record "Posted Whse. Shipment Line"; WebshopChannel_P: Code[20])
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         // todo
         HTTPSetup_LT.Get(WebshopChannel_P);
@@ -724,21 +813,20 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Posted Whse. Shipment Line";
         WebshopChangeQueue_LT.Code := PostedWhseShipmentLine_PT."No.";
         // WebshopChangeQueue_LT."Code 2" := Format(PostedWhseShipmentLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Shipped Command";
+        OnBeforeInsertCreateQueueUpdateShip(WebshopChangeQueue_LT, PostedWhseShipmentLine_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateInvoice(SalesInvoiceLine_PT: Record "Sales Invoice Line"; WebshopChannel_P: Code[20])
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         //BEDAV bf SF 11.09.15
         HTTPSetup_LT.Get(WebshopChannel_P);
@@ -747,29 +835,26 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Sales Invoice Line";
         WebshopChangeQueue_LT.Code := SalesInvoiceLine_PT."Document No.";
         // WebshopChangeQueue_LT."Code 2" := Format(SalesInvoiceLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Invoiced Command";
+        OnBeforeInsertCreateQueueUpdateInvoice(WebshopChangeQueue_LT, SalesInvoiceLine_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateReturn(ReturnReceiptLine_PT: Record "Return Receipt Line"; WebshopChannel_P: Code[20])
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
-        // todo
         HTTPSetup_LT.Get(WebshopChannel_P);
         if HTTPSetup_LT."Activate Sale Return Request" then
             HTTPSetup_LT.TestField("Update Sale Return Command")
         else
             exit;
-
 
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Return Receipt Line";
@@ -777,14 +862,14 @@ codeunit 5407547 "BET FN WS Change Mgt"
         // WebshopChangeQueue_LT."Code 2" := Format(ReturnReceiptLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Sale Return Command";
+        OnBeforeInsertCreateQueueUpdateReturn(WebshopChangeQueue_LT, ReturnReceiptLine_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateCrMemo(SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; WebshopChannel_P: Code[20])
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         // todo
         HTTPSetup_LT.Get(WebshopChannel_P);
@@ -793,17 +878,16 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Sales Cr.Memo Line";
         WebshopChangeQueue_LT.Code := SalesCrMemoLine_PT."Document No.";
         // WebshopChangeQueue_LT."Code 2" := Format(SalesCrMemoLine_PT."Line No.");   // je nach dem auf Welcher Ebene der Webshop informiert werden soll
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopChannel_P;
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update CreditMemo Post Command";
+        OnBeforeInsertCreateQueueUpdateUpdateCrMemo(WebshopChangeQueue_LT, SalesCrMemoLine_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateVoucher(WebshopChannel_P: Code[20])
     // var
     //     WebshopChangeQueue_LT: Record "Webshop Change Queue";
@@ -826,10 +910,8 @@ codeunit 5407547 "BET FN WS Change Mgt"
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Voucher Command";
         WebshopChangeQueue_LT.Insert(true);
         */
-
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateDiscountReason(WebshopChannel_P: Code[20])
     // var
     //     WebshopChangeQueue_LT: Record "Webshop Change Queue";
@@ -842,8 +924,7 @@ codeunit 5407547 "BET FN WS Change Mgt"
         IF HTTPSetup_LT."Activate Disc.Reason Request" THEN
           HTTPSetup_LT.TestField("Update Discount Reason Command")
         ELSE
-          exit;
-        
+          exit;        
         
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"Discount Reason";
@@ -852,15 +933,13 @@ codeunit 5407547 "BET FN WS Change Mgt"
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Discount Reason Command";
         WebshopChangeQueue_LT.Insert(true);
         */
-
     end;
 
-    [Scope('OnPrem')]
     procedure CreateQueue_UpdateStockFromDocument(WebshopAvailability_PT: Record "BET FN WS Availability")
     var
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
         Item_LT: Record Item;
-        HTTPSetup_LT: Record "BET FN Http Setup";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
     begin
         Item_LT.Get(WebshopAvailability_PT."Item No.");
 
@@ -873,869 +952,363 @@ codeunit 5407547 "BET FN WS Change Mgt"
         else
             exit;
 
-
         WebshopChangeQueue_LT.Init();
         WebshopChangeQueue_LT."Table ID" := Database::"BET FN WS Availability";
         WebshopChangeQueue_LT.Code := WebshopAvailability_PT."Item No.";
         // WebshopChangeQueue_LT."Code 2" := WebshopAvailability_PT."Item Variant";
         WebshopChangeQueue_LT."Webshop Channel Code" := WebshopAvailability_PT."Webshop Channel Code";
         WebshopChangeQueue_LT.Request := HTTPSetup_LT."Update Stock Doc. Command";
+        OnBeforeInsertCreateQueueUpdateStockFromDocument(WebshopChangeQueue_LT, WebshopAvailability_PT, HTTPSetup_LT);
         WebshopChangeQueue_LT.Insert(true);
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateItem(Item_PT: Record Item; var Response_P: BigText): Boolean
+    #endregion create requests
+
+    #region send requests
+    procedure Send_UpdateItem(Item_PT: Record Item; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        Clear(Response_P);
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Item Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Item Command");
+
         Parameter_L := Item_PT."No.";
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT, HTTPSetup_GT, HTTPSetup_GT."Update Item Command", Parameter_L);
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Item Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Item Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Item Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateStock(ItemLedgerEntry_PT: Record "Item Ledger Entry"; var Response_P: BigText): Boolean
+    procedure Send_UpdateStock(ItemVariant: Record "Item Variant"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
+        Parameter2_L: Text[250];
     begin
-        Clear(Response_P);
-        Parameter_L := ItemLedgerEntry_PT."Item No.";
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT, HTTPSetup_GT, HTTPSetup_GT."Update Stock Command", Parameter_L);
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Stock Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Stock Command");
+
+        Parameter_L := ItemVariant."Item No.";
+        Parameter2_L := ItemVariant.Code;
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Stock Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Stock Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Stock Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, Parameter2_L, '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdatePrice(WebshopDailySalesPrice_PT: Record "BET FN WS Daily Sales Price"; var Response_P: BigText): Boolean
+    procedure Send_UpdatePrice(WebshopDailySalesPrice_PT: Record "BET FN WS Daily Sales Price"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        Clear(Response_P);
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Price Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Price Command");
+
         Parameter_L := WebshopDailySalesPrice_PT."Item No.";
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT, HTTPSetup_GT, HTTPSetup_GT."Update Price Command", Parameter_L);
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Price Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Price Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Price Command");
-
-
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateDynamicAttribut(DynamicAttribute_PT: Record "BET FN Dynamic Attribute"; var Response_P: BigText): Boolean
+    procedure Send_UpdateDynamicAttribut(DynamicAttribute_PT: Record "BET FN Dynamic Attribute"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        Clear(Response_P);
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Dyn.Attribute Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Dyn.Attribute Command");
+
         Parameter_L := DynamicAttribute_PT.Code;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT, HTTPSetup_GT, HTTPSetup_GT."Update Dyn.Attribute Command", Parameter_L);
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Dyn.Attribute Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and HTTPSetup_GT."Activate Dyn.Attribute Request"
-
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField(HTTPSetup_GT."Update Freetext Attr. Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateFreetextAttribut(FreeTextAttribute_PT: Record "BET FN Free Text Attribute"; var Response_P: BigText): Boolean
+    procedure Send_UpdateFreetextAttribut(FreeTextAttribute_PT: Record "BET FN Free Text Attribute"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        Clear(Response_P);
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Freetext Attr.Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Freetext Attr. Command");
+
         Parameter_L := FreeTextAttribute_PT.Code;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT, HTTPSetup_GT, HTTPSetup_GT."Update Freetext Attr. Command", Parameter_L);
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Freetext Attr. Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Freetext Attr.Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Freetext Attr. Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateWebshopCategory(WebshopCategory_PTT: Record "BET FN WS Category"; var Response_P: BigText): Boolean
+    procedure Send_UpdateWebshopCategory(WebshopCategory_PTT: Record "BET FN WS Category"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        Clear(Response_P);
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate ShopCategory Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Shop Category Command");
+
         Parameter_L := WebshopCategory_PTT.Code;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT, HTTPSetup_GT, HTTPSetup_GT."Update Store Category Command", Parameter_L);
-        HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Store Category Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate StoreCategory Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Store Category Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Shop Category Command");
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateContact(Contact_PTT: Record Contact; var Response_P: BigText): Boolean
+    procedure Send_UpdateContact(Contact_PTT: Record Contact; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        Parameter_L := Contact_PTT."No.";/*'/Contact/' +*/
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Contact Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
 
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Contact Command",
-                                                          Parameter_L);
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Contact Command");
 
+        Parameter_L := Contact_PTT."No.";
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Contact Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();     //Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Contact Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Contact Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
-
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateLocation(Location_PTT: Record Location temporary; var Response_P: BigText): Boolean
+    procedure Send_UpdateBrand(BETFNBrand: Record "BET FN Brand"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        Parameter_L := Location_PTT.Code;/*'/Contact/' +*/
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Brand Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
 
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Location Command",
-                                                          Parameter_L);
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Brand Command");
 
+        Parameter_L := BETFNBrand.Code;
+        HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Brand Command");
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
+    end;
+
+    procedure Send_UpdateLocation(Location_PTT: Record Location temporary; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
+    var
+        Parameter_L: Text[250];
+    begin
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Location Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Location Command");
+
+        Parameter_L := Location_PTT.Code;
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Location Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Contact Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Location Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
-
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateWebDocProcessed(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; var Response_P: BigText): Boolean
+    procedure Send_UpdateWebDocProcessed(WebshopDocumentHeader_PT: Record "BET FN WS Document Header"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + Format(SalesLine_PT."Line No.") ; //OrderNo,LineNo,Qty,CancelReason,Date
-        //Parameter_L := WebshopDocumentHeader_PT.orderId;
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Web Doc Process Req.") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Web Doc Process Command");
+
         Parameter_L := GetCorrectionSourceNo(WebshopDocumentHeader_PT.orderId);
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Web Doc Process Command",
-                                                          Parameter_L);
-
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Web Doc Process Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Web Doc Process Req."
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Web Doc Process Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateSaleCancel(SalesLine_PT: Record "Sales Line"; var Response_P: BigText): Boolean
+    procedure Send_UpdateSaleCancel(SalesLine_PT: Record "Sales Line"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + Format(SalesLine_PT."Line No.") ;  // OrderNo,LineNo,Qty,CancelReason,Date
-        //Parameter_L := SalesLine_PT."Document No.";   //
-        Parameter_L := GetCorrectionSourceNo(SalesLine_PT."Document No.");
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Sale Cancel Command",
-                                                          Parameter_L);
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Sales Cancel Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
 
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Sale Cancel Command");
+
+        Parameter_L := GetCorrectionSourceNo(SalesLine_PT."Document No.");
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Sale Cancel Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Sales Cancel Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Sale Cancel Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateSaleCancelReset(SalesLine_PT: Record "Sales Line"; var Response_P: BigText): Boolean
+    procedure Send_UpdateSaleCancelReset(SalesLine_PT: Record "Sales Line"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        // Parameter_L := '/Order_LineNo_Cancel/' + SalesLine_PT."Document No." + Format(SalesLine_PT."Line No.") ; //OrderNo,LineNo,Qty,CancelReason,Date
-        //Parameter_L := SalesLine_PT."Document No.";
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate SaleCancReset Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Sale Cancel Res.Command");
+
         Parameter_L := GetCorrectionSourceNo(SalesLine_PT."Document No.");
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Sale Cancel Res.Command",
-                                                          Parameter_L);
-
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Sale Cancel Res.Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate SaleCancReset Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Sale Cancel Res.Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateSaleShipped(SalesLine_PT: Record "Sales Line"; var Response_P: BigText): Boolean
-    // var
-    //     HTTPRequestEventJournal_LT: Record "HTTP Request Event Journal";
-    //     HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-    //     InStream_L: InStream;
-    //     Parameter_L: Text[1024];
-    begin
-        Error('wird nicht mehr verwendet, da Request pro GWA versendet wird.');
-        // Parameter_L := '/Order_LineNo_Shipped/' + SalesLine_PT."Document No." + Format(SalesLine_PT."Line No."); //OrderNo,LineNo,Qty,Tracking No., Rechnungsnr.
-
-        // // HTTPSetup_GT.GET;
-        // EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-        //                                                   HTTPSetup_GT,
-        //                                                   HTTPSetup_GT."Update Sale Shipped Command",
-        //                                                   Parameter_L);
-
-        // HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Sale Shipped Command");
-
-        // if HTTPSetup_GT."COMMIT Befor Send" then
-        //     Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        // if HTTPSetup_GT."Send HTTP-Requests" and
-        //    HTTPSetup_GT."Activate Sale Shipped Request"
-        // then begin
-
-        //     HTTPSetup_GT.TestField("HTTP-Request Url");
-        //     HTTPSetup_GT.TestField("Update Sale Shipped Command");
-
-        //     HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-        //     HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-        //     HttpWebRequestMgt_LC.SetMethod('GET');
-        //     HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-        //     if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-        //         Error(WebRequestErr);
-        //     InStream_L.Read(Response_P);
-        // end;
-
-        // EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        // if HTTPSetup_GT."COMMIT Befor Send" then
-        //     Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        // exit(true);
-    end;
-
-    [Scope('OnPrem')]
-    procedure Send_UpdateSaleReturn(ReturnReceiptLine_PT: Record "Return Receipt Line"; var Response_P: BigText): Boolean
+    procedure Send_UpdateSaleReturn(ReturnReceiptLine_PT: Record "Return Receipt Line"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        // Parameter_L := '/Order_LineNo_Return/' + ReturnReceiptLine_PT."Document No." + Format(ReturnReceiptLine_PT."Line No.") ;  // OrderNo,LineNo,Qty,Tracking No., Rechnungsnr.
-        //Parameter_L := ReturnReceiptLine_PT."Returned Sales Order No.";
-        Parameter_L := GetCorrectionSourceNo(ReturnReceiptLine_PT."BET FN Returned Sales Order No");
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Sale Return Command",
-                                                          Parameter_L);
-
-        HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Sale Return Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Sale Return Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Sale Return Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Sale Return Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
         end;
 
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Sale Return Command");
 
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        Parameter_L := GetCorrectionSourceNo(ReturnReceiptLine_PT."BET FN Returned Sales Order No");
+        HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Sale Return Command");
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateVoucher(var Response_P: BigText): Boolean
-    // var
-    //     HttpMethod_L: Option GET,POST;
-    //     HTTPRequestEventJournal_LT: Record "HTTP Request Event Journal";
-    //     Parameter_L: Text[1024];
-    //     ErrorText_L: Text[250];
+    procedure Send_UpdateVoucher(WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
+    var
+        Parameter_L: Text[250];
     begin
-        /*
         // TODO
         // ersten Parameter Voucher_PT wieder einbauen
-        Parameter_L := {'/Voucher/' +} Voucher_PT."Voucher No.";
-        
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Voucher Command",
-                                                          Parameter_L);
-        
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Voucher Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Voucher Command");
+
+        //Parameter_L := Voucher_PT."Voucher No.";
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Voucher Command");
-        
-        IF HTTPSetup_GT."COMMIT Befor Send" THEN
-          Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-        
-        IF HTTPSetup_GT."Send HTTP-Requests" AND
-           HTTPSetup_GT."Activate Voucher Request"
-        then begin
-        
-          HTTPSetup_GT.TestField("HTTP-Request Url");
-          HTTPSetup_GT.TestField("Update Voucher Command");
-        
-          HttpHelperFunctions_GC.SendHttpRequestDotNet(HTTPSetup_GT."HTTP-Request Url"
-                                                       + HTTPRequestCommand_GT."Request Command"
-                                                       + Parameter_L
-                                                       ,Response_P
-                                                       ,HTTPSetup_GT."HTTP-Request User"
-                                                       ,HTTPSetup_GT."HTTP-Request Password"
-                                                       ,HTTPSetup_GT."HTTP-Request BasicAuth"
-                                                       ,HttpMethod_L::GET);
-        end;
-        
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-        
-        IF HTTPSetup_GT."COMMIT Befor Send" THEN
-          Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-        
-        exit(true);
-        */
-
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateDiscountReason(var Response_P: BigText): Boolean
-    // var
-    //     HttpMethod_L: Option GET,POST;
-    //     HTTPRequestEventJournal_LT: Record "HTTP Request Event Journal";
-    //     Parameter_L: Text[1024];
-    //     ErrorText_L: Text[250];
+
+    procedure Send_UpdateDiscountReason(WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
+    var
+        Parameter_L: Text[250];
     begin
-        /*
-        // TODO
-        // ersten Parameter DiscountReason_PT wieder einbauen
-        Parameter_L := {'/DiscountReason/' +} DiscountReason_PT."Discount Code";
-        
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Discount Reason Command",
-                                                          Parameter_L);
-        
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Disc.Reason Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Discount Reason Command");
+
+        // Parameter_L := DiscountReason_PT."Discount Code";
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Discount Reason Command");
-        
-        IF HTTPSetup_GT."COMMIT Befor Send" THEN
-          Commit();   //  Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-        
-        IF HTTPSetup_GT."Send HTTP-Requests" AND
-           HTTPSetup_GT."Activate Disc.Reason Request"
-        then begin
-        
-          HTTPSetup_GT.TestField("HTTP-Request Url");
-          HTTPSetup_GT.TestField("Update Discount Reason Command");
-        
-          HttpHelperFunctions_GC.SendHttpRequestDotNet(HTTPSetup_GT."HTTP-Request Url"
-                                                       + HTTPRequestCommand_GT."Request Command"
-                                                       + Parameter_L
-                                                       ,Response_P
-                                                       ,HTTPSetup_GT."HTTP-Request User"
-                                                       ,HTTPSetup_GT."HTTP-Request Password"
-                                                       ,HTTPSetup_GT."HTTP-Request BasicAuth"
-                                                       ,HttpMethod_L::GET);
-        end;
-        
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-        
-        IF HTTPSetup_GT."COMMIT Befor Send" THEN
-          Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-        
-        exit(true);
-        */
-
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateCreditMemoPost(SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; var Response_P: BigText): Boolean
+    procedure Send_UpdateCreditMemoPost(SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        // Parameter_L := '/Order_LineNo_creditMemp/' + SalesCrMemoLine_PT."Document No." + Format(SalesCrMemoLine_PT."Line No.") ; // OrderNo,LineNo,Qty,Tracking No., Rechnungsnr.
-        //Parameter_L := SalesCrMemoLine_PT."Returned Sales Order No.";
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Credit Memo Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update CreditMemo Post Command");
+
         Parameter_L := GetCorrectionSourceNo(SalesCrMemoLine_PT."BET FN Returned Sales Order No");
-
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update CreditMemo Post Command",
-                                                          Parameter_L);
-
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update CreditMemo Post Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Credit Memo Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update CreditMemo Post Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdatePostedWhseShipment(PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header"; var Response_P: BigText): Boolean
+    procedure Send_UpdatePostedWhseShipment(PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        // Parameter_L := '/Order_LineNo_Shipped/' + PostedWhseShipmentHeader_LT."Source No.";
-        //Parameter_L := PostedWhseShipmentHeader_LT."Source No.";
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Sale Shipped Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Sale Shipped Command");
+
         Parameter_L := GetCorrectionSourceNo(PostedWhseShipmentHeader_LT."BET FN Source No");
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Sale Shipped Command",
-                                                          Parameter_L);
-
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Sale Shipped Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Sale Shipped Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Sale Shipped Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateSalesInvoiced(SalesInvoiceLine_PT: Record "Sales Invoice Line"; var Response_P: BigText): Boolean
+    procedure Send_UpdateSalesInvoiced(SalesInvoiceLine_PT: Record "Sales Invoice Line"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        Parameter_L: Text[250];
     begin
-        //BEDAV bf SF 11.09.15
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Sale Invoiced Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
+        end;
+
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Sale Invoiced Command");
+
         Parameter_L := GetCorrectionSourceNo(SalesInvoiceLine_PT."Order No.");
-
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Sale Invoiced Command",
-                                                          Parameter_L);
-
         HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Sale Invoiced Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Sale Invoiced Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Sale Invoiced Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
-        end;
-
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure Send_UpdateStockFromDocument(WebshopAvailability_PT: Record "BET FN WS Availability"; var Response_P: BigText): Boolean
+    procedure Send_UpdateStockFromDocument(WebshopAvailability_PT: Record "BET FN WS Availability"; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
     var
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        HttpWebRequestMgt_LC: Codeunit "Http Web Request Mgt.";
-        InStream_L: InStream;
-        Parameter_L: Text[1024];
+        HTTPRequestEventJournal_LT: Record "BET FN HTTP Request Entry";
+        Parameter_L: Text[250];
     begin
-        Parameter_L := WebshopAvailability_PT."Item No."; /*'/artnum_Stock/' +*/
-
-        // HTTPSetup_GT.GET;
-        EventJournalMgt_GC.CreateHTTPRequestEventJnlEntry(HTTPRequestEventJournal_LT,
-                                                          HTTPSetup_GT,
-                                                          HTTPSetup_GT."Update Stock Doc. Command",
-                                                          Parameter_L);
-
-        HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Stock Doc. Command");
-
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
-
-        if HTTPSetup_GT."Send HTTP-Requests" and
-           HTTPSetup_GT."Activate Stock Doc. Request"
-        then begin
-
-            HTTPSetup_GT.TestField("HTTP-Request Url");
-            HTTPSetup_GT.TestField("Update Stock Doc. Command");
-
-            HttpWebRequestMgt_LC.Initialize(HTTPSetup_GT."HTTP-Request Url" + HTTPRequestCommand_GT."Request Command" + Parameter_L);
-            HttpWebRequestMgt_LC.AddBasicAuthentication(HTTPSetup_GT."HTTP-Request User", HTTPSetup_GT."HTTP-Request Password");
-            HttpWebRequestMgt_LC.SetMethod('GET');
-            HttpWebRequestMgt_LC.CreateInstream(InStream_L);
-            if not HttpWebRequestMgt_LC.GetResponseStream(InStream_L) then
-                Error(WebRequestErr);
-            InStream_L.Read(Response_P);
+        if (not HTTPSetup_GT."Send HTTP Requests") or (not HTTPSetup_GT."Activate Stock Doc. Request") then begin
+            ShowNotificationRequestsDisabled();
+            exit(false);
         end;
 
-        EventJournalMgt_GC.SetHTTPRequestSent(HTTPRequestEventJournal_LT);
+        HTTPSetup_GT.TestField("HTTP Request URL");
+        HTTPSetup_GT.TestField("Update Stock Doc. Command");
 
-        if HTTPSetup_GT."COMMIT Befor Send" then
-            Commit();   // evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
-
-        exit(true);
-
+        Parameter_L := WebshopAvailability_PT."Item No.";
+        HTTPRequestCommand_GT.Get(HTTPSetup_GT."Update Stock Doc. Command");
+        exit(Send_Update(HTTPRequestCommand_GT, Parameter_L, '', '', WSChangeQueue_PT, Response_P));
     end;
 
-    [Scope('OnPrem')]
-    procedure CopyHTTPSetupToOtherChannel(SourceHTTPSetup_PT: Record "BET FN Http Setup")
+    #endregion send requests
+
+    #region misc
+
+    procedure CopyHTTPSetupToOtherChannel(SourceHTTPSetup_PT: Record "BET FN HTTP Setup")
     var
         WebshopChannel_LT: Record "BET FN WS Channel";
-        HTTPSetup_LT: Record "BET FN Http Setup";
-        WebshopChannel_LP: Page "BET FN WS Channel";
+        HTTPSetup_LT: Record "BET FN HTTP Setup";
+        WebshopChannel_LP: Page "BET FN WS Channels";
         CancelledByUserErr: Label 'Canceled by User.';
-        CopySetupQst: Label 'Do you want to copy the http Setup for the marked Webshopchannels %1?\Continue.', Comment = '%1';
+        CopySetupQst: Label 'Do you want to copy the HTTP Setup for the marked Webshop Channels %1?.', Comment = '%1';
         CopyingFinishedMsg: Label 'Copying finished.';
     begin
         WebshopChannel_LT.Reset();
-        WebshopChannel_LT.SetFilter(Code, '<>%1', SourceHTTPSetup_PT.Code);
+        WebshopChannel_LT.SetFilter(Code, '<>%1', SourceHTTPSetup_PT."Webshop Channel Code");
 
         Clear(WebshopChannel_LP);
         WebshopChannel_LP.LookupMode(true);
@@ -1756,7 +1329,7 @@ codeunit 5407547 "BET FN WS Change Mgt"
 
             HTTPSetup_LT.Init();
             HTTPSetup_LT.TransferFields(SourceHTTPSetup_PT);
-            HTTPSetup_LT.Code := WebshopChannel_LT.Code;
+            HTTPSetup_LT."Webshop Channel Code" := WebshopChannel_LT."Code";
             HTTPSetup_LT.Insert(true);
         until WebshopChannel_LT.Next() = 0;
 
@@ -1764,75 +1337,13 @@ codeunit 5407547 "BET FN WS Change Mgt"
         Message(CopyingFinishedMsg);
     end;
 
-    [Scope('OnPrem')]
-    procedure ShowHTTPResponse(WebshopChangeQueue_PT: Record "BET FN WS Change Queue")
-    var
-        BLOBTextEditMgt_LC: Codeunit "BET FN Blob Text Editor Mgt";
-        BigtextDialog_LP: Page "BET FN BigText Dialog";
-        RecRef_LRR: RecordRef;
-        BigText_L: BigText;
-    begin
-        RecRef_LRR.GetTable(WebshopChangeQueue_PT);
-        BLOBTextEditMgt_LC.BLOBtoText(BigText_L, RecRef_LRR, WebshopChangeQueue_PT.FieldNo(Response), false);
-        BigtextDialog_LP.AddBigText(BigText_L);
-        if BigtextDialog_LP.RunModal() = Action::OK then
-            BigtextDialog_LP.GetBigText(BigText_L);
-    end;
-
-    [Scope('OnPrem')]
-    procedure ShowRequestsSentFromItem(ItemNo_P: Code[20])
-    var
-        HTTPSetup_LT: Record "BET FN Http Setup";
-        HTTPRequestEventJournal_LT: Record "BET FN Http Request Event Jnl";
-        TempHTTPRequestCommand_LTT: Record "BET FN Http Request Command" temporary;
-        HTTPRequestEventJournal_LP: Page "BET FN Http Request Event Jnl";
-        Filter_L: Text;
-        TextTxt: Label '%1|%2', Comment = '%1 %2';
-    begin
-        Clear(HTTPSetup_LT);
-        if HTTPSetup_LT.FindSet() then
-            repeat
-                if HTTPSetup_LT."Update Item Command" <> '' then
-                    if not TempHTTPRequestCommand_LTT.Get(HTTPSetup_LT."Update Item Command") then begin
-                        TempHTTPRequestCommand_LTT.Init();
-                        TempHTTPRequestCommand_LTT.Request := HTTPSetup_LT."Update Item Command";
-                        TempHTTPRequestCommand_LTT.Insert();
-                    end;
-                if HTTPSetup_LT."Update Price Command" <> '' then
-                    if not TempHTTPRequestCommand_LTT.Get(HTTPSetup_LT."Update Price Command") then begin
-                        TempHTTPRequestCommand_LTT.Init();
-                        TempHTTPRequestCommand_LTT.Request := HTTPSetup_LT."Update Price Command";
-                        TempHTTPRequestCommand_LTT.Insert();
-                    end;
-            until HTTPSetup_LT.Next() = 0;
-
-        if TempHTTPRequestCommand_LTT.FindSet() then
-            repeat
-                if StrLen(Filter_L + TempHTTPRequestCommand_LTT.Request) < 1024 then
-                    if Filter_L <> '' then
-                        Filter_L := StrSubstNo(TextTxt, Filter_L, TempHTTPRequestCommand_LTT.Request)
-                    else
-                        Filter_L := TempHTTPRequestCommand_LTT.Request;
-            until TempHTTPRequestCommand_LTT.Next() = 0;
-
-        if Filter_L <> '' then begin
-            Clear(HTTPRequestEventJournal_LT);
-            HTTPRequestEventJournal_LT.SetFilter(Request, Filter_L);
-            HTTPRequestEventJournal_LT.SetRange(Parameter, ItemNo_P);
-
-            Clear(HTTPRequestEventJournal_LP);
-            HTTPRequestEventJournal_LP.Editable(false);
-            HTTPRequestEventJournal_LP.SetTableView(HTTPRequestEventJournal_LT);
-            HTTPRequestEventJournal_LP.Run();
-        end;
-    end;
-
-    [Scope('OnPrem')]
     procedure SetSkipSignAtChangeQueue(WebshopChangeQueue_PT: Record "BET FN WS Change Queue"; Skip_P: Boolean)
     begin
         WebshopChangeQueue_PT.Skip := Skip_P;
         WebshopChangeQueue_PT.Modify();
     end;
+
+    #endregion misc
 
     local procedure GetCorrectionSourceNo(SalesOrderNo_P: Code[20]): Code[20]
     var
@@ -1855,5 +1366,254 @@ codeunit 5407547 "BET FN WS Change Mgt"
 
         exit(SalesOrderNo_P);
     end;
+
+    procedure Send_Update(HTTPRequestCommand_PT: Record "BET FN HTTP Request Command"; Parameter_P: Text[250]; Parameter2_P: Text[250]; Parameter3_P: Text[250]; WSChangeQueue_PT: Record "BET FN WS Change Queue"; var Response_P: Text[10]): Boolean
+    var
+        Base64Convert: Codeunit "Base64 Convert";
+        TempBlob: Codeunit "Temp Blob";
+        Success_L: Boolean;
+        HttpClient: HttpClient;
+        HttpResponseMessage: HttpResponseMessage;
+        InStream: InStream;
+        InStream_L: InStream;
+        Format1Lbl: Label '%1:%2', Locked = true;
+        Format2Lbl: Label 'Basic %1', Locked = true;
+        OutStream: OutStream;
+        Response_L: Text;
+        URL_L: Text[250];
+        IsHandled_L: Boolean;
+    begin
+        IsHandled_L := false;
+        OnBeforeSendUpdate(HTTPRequestCommand_PT, Parameter_P, Parameter2_P, Parameter3_P, WSChangeQueue_PT, Response_P, IsHandled_L);
+        if IsHandled_L then
+            exit;
+
+        Clear(Response_P);
+
+        // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+        CommitBeforeSending();
+
+        URL_L := HTTPSetup_GT."HTTP Request URL" + StrSubstNo(HTTPRequestCommand_PT."Request Command", Parameter_P, Parameter2_P, Parameter3_P);
+
+        if HTTPSetup_GT."Basic Auth" then
+            if (HTTPSetup_GT."HTTP Request User" <> '') and (HTTPSetup_GT."HTTP Request Password" <> '') then begin
+                TempBlob.CreateInStream(InStream);
+                TempBlob.CreateOutStream(OutStream);
+                OutStream.WriteText(StrSubstNo(Format1Lbl, HTTPSetup_GT."HTTP Request User", HTTPSetup_GT."HTTP Request Password"));
+                HttpClient.DefaultRequestHeaders().Add('Authorization', StrSubstNo(Format2Lbl, Base64Convert.ToBase64(InStream)));
+            end;
+
+        if HTTPSetup_GT."Default Windows Auth" then
+            HttpClient.UseDefaultNetworkWindowsAuthentication();
+
+        if HTTPSetup_GT.Timeout > 0 then
+            HttpClient.Timeout(HTTPSetup_GT.Timeout);
+
+        if not HttpClient.Get(URL_L, HttpResponseMessage) then
+            Success_L := false;
+
+        if HttpResponseMessage.IsSuccessStatusCode() then begin
+            HttpResponseMessage.Content().ReadAs(InStream_L);
+            InStream_L.Read(Response_L);
+            Response_P := CopyStr(Response_L, 1, 10);
+            Success_L := true
+        end else
+            Success_L := false;
+
+        EventJournalMgt_GC.CreateHTTPRequestEntry(WSChangeQueue_PT, URL_L, Response_P, HttpResponseMessage);
+
+        // Evtl. später auftretende Fehler dürfen das gesendet nicht zurücksetzen
+        CommitBeforeSending();
+
+        OnAfterSendUpdate(HTTPRequestCommand_PT, Parameter_P, Parameter2_P, Parameter3_P, WSChangeQueue_PT, Response_P);
+
+        if Success_L then
+            exit(true)
+        else
+            exit(false);
+    end;
+
+    local procedure CommitBeforeSending()
+    begin
+        if HTTPSetup_GT."COMMIT Before Sending" then
+            Commit();  // Damit bekannt ist, welche Request überhaupt gesendet werden sollten
+    end;
+
+    local procedure ShowNotificationRequestsDisabled()
+    var
+        MyNotification: Notification;
+        RequDisabled: Label 'HTTP Requests are not enabled. Please check the HTTP Setup for this webshop channel.';
+    begin
+        MyNotification.Message := RequDisabled;
+        MyNotification.Scope := NotificationScope::LocalScope;
+        MyNotification.Send();
+        NotificationSend_G := true;
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterRun()
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterGetSourceDataForWebshopChangeQueue(WebshopChangeQueue: Record "BET FN WS Change Queue")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterSendRequestType(HTTPSetup: Record "BET FN HTTP Setup"; WebshopChangeQueue: Record "BET FN WS Change Queue"; var Successfull: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertWebshopChangeQueue(var WebshopChangeQueue: Record "BET FN WS Change Queue")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateItem(var WebshopChangeQueue: Record "BET FN WS Change Queue"; Item: Record Item; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateStock(var WebshopChangeQueue: Record "BET FN WS Change Queue"; ItemLedgerEntry: Record "Item Ledger Entry"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateStockFromInternalWhseMovement(var WebshopChangeQueue: Record "BET FN WS Change Queue"; WarehouseJournalLine: Record "Warehouse Journal Line"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateSalesPrice(var WebshopChangeQueue: Record "BET FN WS Change Queue"; Item: Record "Item"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateWebshopCategory(var WebshopChangeQueue: Record "BET FN WS Change Queue"; WebshopCategory: Record "BET FN WS Category"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateDynamicAttribute(var WebshopChangeQueue: Record "BET FN WS Change Queue"; DynamicAttribute: Record "BET FN Dynamic Attribute"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)] //
+    local procedure OnBeforeInsertCreateQueueUpdateFreeTextAttribute(var WebshopChangeQueue: Record "BET FN WS Change Queue"; FreeTextAttribute: Record "BET FN Free Text Attribute"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateLocation(var WebshopChangeQueue: Record "BET FN WS Change Queue"; Location: Record Location; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateBrand(var WebshopChangeQueue: Record "BET FN WS Change Queue"; Brand: Record "BET FN Brand"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateContact(var WebshopChangeQueue: Record "BET FN WS Change Queue"; Contact: Record Contact; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateWebDocProcessed(var WebshopChangeQueue: Record "BET FN WS Change Queue"; WebshopDocumentHeader: Record "BET FN WS Document Header"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateSalesLineCancel(var WebshopChangeQueue: Record "BET FN WS Change Queue"; SalesLine: Record "Sales Line"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateSalesLineResetCancel(var WebshopChangeQueue: Record "BET FN WS Change Queue"; SalesLine: Record "Sales Line"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateShip(var WebshopChangeQueue: Record "BET FN WS Change Queue"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateInvoice(var WebshopChangeQueue: Record "BET FN WS Change Queue"; SalesInvoiceLine: Record "Sales Invoice Line"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateReturn(var WebshopChangeQueue: Record "BET FN WS Change Queue"; ReturnReceiptLine: Record "Return Receipt Line"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateUpdateCrMemo(var WebshopChangeQueue: Record "BET FN WS Change Queue"; SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeInsertCreateQueueUpdateStockFromDocument(var WebshopChangeQueue: Record "BET FN WS Change Queue"; WebshopAvailability_PT: Record "BET FN WS Availability"; HTTPSetup: Record "BET FN HTTP Setup")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeSendUpdate(HTTPRequestCommand_PT: Record "BET FN HTTP Request Command"; Parameter: Text[250]; Parameter2: Text[250]; Parameter3: Text[250]; WSChangeQueue: Record "BET FN WS Change Queue"; var Response: Text[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnAfterSendUpdate(HTTPRequestCommand_PT: Record "BET FN HTTP Request Command"; Parameter: Text[250]; Parameter2: Text[250]; Parameter3: Text[250]; WSChangeQueue: Record "BET FN WS Change Queue"; var Response: Text[10])
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeFindItemLedgerEntry(WSChangeQueue: Record "BET FN WS Change Queue"; var ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeFindSalesHeader(WSChangeQueue: Record "BET FN WS Change Queue"; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeFindSalesLine(WSChangeQueue: Record "BET FN WS Change Queue"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeReturnReceiptLine(WSChangeQueue: Record "BET FN WS Change Queue"; var ReturnReceiptLine: Record "Return Receipt Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeFindSalesCrMemoLine(WSChangeQueue: Record "BET FN WS Change Queue"; var SalesCrMemoLine: Record "Sales Cr.Memo Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeFindWebshopDailySalesPrice(WSChangeQueue: Record "BET FN WS Change Queue"; var WebshopDailySalesPrice: Record "BET FN WS Daily Sales Price")
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeFindDailySalesPrice2(WSChangeQueue: Record "BET FN WS Change Queue"; var WebshopDailySalesPrice: Record "BET FN WS Daily Sales Price"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeFindWSAvailability(WSChangeQueue: Record "BET FN WS Change Queue"; var WebshopAvailability: Record "BET FN WS Availability"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeFindSalesInvoiceLine(WSChangeQueue: Record "BET FN WS Change Queue"; var SalesInvoiceLine: Record "Sales Invoice Line"; var IsHandled: Boolean)
+    begin
+    end;
+
 }
 

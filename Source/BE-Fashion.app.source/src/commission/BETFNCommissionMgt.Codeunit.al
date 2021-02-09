@@ -659,38 +659,27 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
         DocumentCommissionLine2_LT: Record "BET FN Document Commission Ln";
     begin
-        DocumentCommissionLine_LT.Reset();
-        DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
-        DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Sale);
-        DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
-        DocumentCommissionLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
-        DocumentCommissionLine_LT.SetRange("Document Line No.", SalesLine_PT."Line No.");
-        if DocumentCommissionLine_LT.FindSet(true, false) then
-            case ChangedFieldName of
-                SalesLine_PT.FieldName("BET FN Commission Code"):
-                repeat
-                    DocumentCommissionLine_LT.Validate("Commission Code", SalesLine_PT."BET FN Commission Code");
-                    DocumentCommissionLine_LT.Modify();
-                until DocumentCommissionLine_LT.Next() = 0;
-                SalesLine_PT.FieldName("BET FN Agent No"):
-                repeat
-                    // change primary key
-                    if not DocumentCommissionLine2_LT.Get(DocumentCommissionLine_LT.Type,
-                                DocumentCommissionLine_LT."Document Type",
-                                DocumentCommissionLine_LT."Document No.",
-                                DocumentCommissionLine_LT."Document Line No.",
-                                SalesLine_PT."BET FN Agent No")
-                                then
-                        DocumentCommissionLine_LT.Rename(DocumentCommissionLine_LT.Type,
-                                                        DocumentCommissionLine_LT."Document Type",
-                                                        DocumentCommissionLine_LT."Document No.",
-                                                        DocumentCommissionLine_LT."Document Line No.",
-                                                        SalesLine_PT."BET FN Agent No");
-                until DocumentCommissionLine_LT.Next() = 0;
-            end
-        else
-            // create lines if not existing
-            CreateSalesCommissionLines(SalesLine_PT);
+        case ChangedFieldName of
+            SalesLine_PT.FieldName("BET FN Commission Code"):
+                begin
+                    DocumentCommissionLine_LT.Reset;
+                    DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");
+                    DocumentCommissionLine_LT.SetRange(Type, DocumentCommissionLine_LT.Type::Sale);
+                    DocumentCommissionLine_LT.SetRange("Document Type", SalesLine_PT."Document Type");
+                    DocumentCommissionLine_LT.SetRange("Document No.", SalesLine_PT."Document No.");
+                    DocumentCommissionLine_LT.SetRange("Document Line No.", SalesLine_PT."Line No.");
+                    if DocumentCommissionLine_LT.FindSet(true, false) then begin
+                        repeat
+                            DocumentCommissionLine_LT.Validate("Commission Code", SalesLine_PT."BET FN Commission Code");
+                            DocumentCommissionLine_LT.Modify;
+                        until DocumentCommissionLine_LT.Next() = 0;
+                    end;
+                end;
+            SalesLine_PT.FieldName("BET FN Agent No"):
+                begin
+                    CreateSalesCommissionLines(SalesLine_PT);
+                end;
+        end;
     end;
 
     [Scope('OnPrem')]

@@ -5,7 +5,7 @@
 page 5079265 "BET FN Opening Times"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Opening Times';
     DataCaptionFields = "Location Code";
     PageType = List;

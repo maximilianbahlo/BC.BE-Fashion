@@ -33,7 +33,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
     // beterna CLI 02.10.19 Entfernung OPP-Modul, Globale Variablen (OPPDisc2_G..OPPDisc5_G) angelegt, Dataset angepasst, Code auskommentiert
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesInvoiceFN.rdlc';
 

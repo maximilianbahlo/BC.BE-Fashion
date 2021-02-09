@@ -190,11 +190,6 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     ApplicationArea = All;
                     Tooltip = 'Specifies the Ring.';
                 }
-                field("Collective Delivery"; "BET FN Collective Delivery")
-                {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Collective Delivery is used.';
-                }
                 field("Per Order one Whs.Shipment"; "BET FN Per Order One Whse Shpt")
                 {
                     ApplicationArea = All;

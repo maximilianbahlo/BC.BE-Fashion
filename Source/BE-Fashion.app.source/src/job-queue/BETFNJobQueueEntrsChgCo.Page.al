@@ -5,7 +5,7 @@
 page 5407552 "BET FN Job Queue Entrs Chg Co "
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = false;
     Caption = 'Job Queue Entries';
     DataCaptionExpression = ThisCompany_G;

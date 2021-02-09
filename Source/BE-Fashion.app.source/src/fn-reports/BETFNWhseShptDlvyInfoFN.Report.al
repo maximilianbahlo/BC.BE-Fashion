@@ -7,7 +7,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
     // BEDAV HW 12.09.16 Anp. "Warehouse Shipment Header" - OnAfterGetRecord
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/WhsShipDeliveryInfFN.rdlc';
 

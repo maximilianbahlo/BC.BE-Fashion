@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for report 5753 "Get Source Documents".
-/// Modules: [cronus-object-functions]
+/// Modules: [cronus-object-functions] [advice]
 /// </summary>
 codeunit 5232615 "BET FN R5753GetSourceDocsEH"
 {
@@ -56,6 +56,15 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
     begin
         // [cronus-object-functions] Sort warehouse document.
         GetSourceDocumentsMgt_LC.SortWhseDoc(WarehouseShipmentHeader, WarehouseRequest);
+    end;
+
+    [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", 'OnBeforeWhseReceiptHeaderInsert', '', false, false)]
+    local procedure OnBeforeWhseReceiptHeaderInsert_FN(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WarehouseRequest: Record "Warehouse Request")
+    var
+        AdviceMgt: Codeunit "BET FN Advice Mgt";
+    begin
+        // [advice]
+        AdviceMgt.SetCreateAdviceFlag(WarehouseReceiptHeader);
     end;
 
 }

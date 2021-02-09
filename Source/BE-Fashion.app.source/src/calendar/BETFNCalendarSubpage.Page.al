@@ -143,7 +143,7 @@ page 5079448 "BET FN Calendar Subpage"
     trigger OnOpenPage()
     begin
         Reset();
-        // USC SETFILTER("Period Start",'>%1',31120000D);
+        // USC SetFilter("Period Start",'>%1',31120000D);
     end;
 
     var

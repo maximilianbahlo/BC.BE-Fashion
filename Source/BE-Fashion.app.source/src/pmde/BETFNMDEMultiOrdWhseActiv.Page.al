@@ -12,6 +12,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     ModifyAllowed = false;
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Information';
+    UsageCategory = None;
 
     layout
     {

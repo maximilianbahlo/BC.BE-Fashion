@@ -5,7 +5,7 @@
 page 5407772 "BET FN OUT INVRPT Entries"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'OUT INVRPT Entries';
     Editable = false;
     PageType = List;

@@ -5,7 +5,7 @@
 page 5079276 "BET FN Redistribution List"
 {
     ApplicationArea = All;
-    Caption = 'Redistribution List';
+    Caption = 'Redistributions';
     CardPageID = "BET FN Redistribution Document";
     DataCaptionFields = "No.";
     Editable = false;

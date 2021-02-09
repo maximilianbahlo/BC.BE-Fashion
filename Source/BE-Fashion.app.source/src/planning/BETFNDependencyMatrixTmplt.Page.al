@@ -4,11 +4,11 @@
 /// </summary>
 page 5138660 "BET FN Dependency Matrix Tmplt"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Dependency Matrix Template';
     PageType = Card;
     SourceTable = "BET FN Dependency Matrix Tmplt";
+    UsageCategory = None;
 
     layout
     {

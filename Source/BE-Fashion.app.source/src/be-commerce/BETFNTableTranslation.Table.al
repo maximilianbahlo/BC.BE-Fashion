@@ -18,7 +18,7 @@ table 5407544 "BET FN Table Translation"
             DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Table ID';
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
         }
         field(2; "Code"; Code[20])
         {

@@ -20,7 +20,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     begin
         //Steuerung TEMP extern
 
-        MDEProcess_PT."Source Table" := DATABASE::"Warehouse Activity Header";
+        MDEProcess_PT."Source Table" := Database::"Warehouse Activity Header";
         MDEProcess_PT."Source Document Type" := WarehouseActivityHeader_PT.Type::Pick;
         MDEProcess_PT.Type := MDEProcess_PT.Type::"One Item Picking";
 

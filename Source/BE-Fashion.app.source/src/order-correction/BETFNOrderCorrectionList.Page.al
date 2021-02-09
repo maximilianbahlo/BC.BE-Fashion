@@ -5,7 +5,7 @@
 page 5079263 "BET FN Order Correction List"
 {
     ApplicationArea = All;
-    Caption = 'Correction Document List';
+    Caption = 'Correction Documents';
     CardPageID = "BET FN Order Correction";
     Editable = false;
     PageType = List;

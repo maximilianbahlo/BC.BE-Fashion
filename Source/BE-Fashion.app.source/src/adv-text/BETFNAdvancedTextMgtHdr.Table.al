@@ -22,7 +22,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Source Table';
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
 
             trigger OnValidate()
             begin
@@ -195,7 +195,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         {
             DataClassification = CustomerContent;
             Caption = 'Originally Table No.';
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
         }
         field(101; "Sales Quote"; Boolean)
         {

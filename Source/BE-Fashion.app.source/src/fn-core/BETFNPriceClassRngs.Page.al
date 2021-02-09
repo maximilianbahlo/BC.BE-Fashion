@@ -5,7 +5,7 @@
 page 5079241 "BET FN Price Class Rngs"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Price Class Ranges';
     DataCaptionFields = "Price Class Code";
     PageType = List;

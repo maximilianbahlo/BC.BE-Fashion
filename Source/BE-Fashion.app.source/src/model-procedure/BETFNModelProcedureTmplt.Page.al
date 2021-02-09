@@ -8,7 +8,7 @@ page 5138683 "BET FN Model Procedure Tmplt"
     Caption = 'Model Procedur Template';
     PageType = List;
     SourceTable = "BET FN Model Procedure Tmplt";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

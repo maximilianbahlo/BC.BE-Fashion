@@ -4,12 +4,12 @@
 /// </summary>
 page 5079270 "BET FN Redistribution Document"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Redistribution Document';
     DataCaptionFields = "No.";
     PageType = Document;
     SourceTable = "BET FN Redistribution Document";
+    UsageCategory = None;
 
     layout
     {

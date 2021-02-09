@@ -5,7 +5,7 @@
 page 5407768 "BET FN EDI Export Handler List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'EDI Export Handler List';
     DeleteAllowed = false;
     Editable = false;

@@ -5,7 +5,7 @@
 page 5232569 "BET FN Package Archive List"
 {
     ApplicationArea = All;
-    Caption = 'Package Archive List';
+    Caption = 'Package Archives';
     CardPageID = "BET FN Package Archive";
     Editable = false;
     PageType = List;

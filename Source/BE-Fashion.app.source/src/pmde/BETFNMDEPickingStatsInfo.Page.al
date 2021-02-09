@@ -6,6 +6,7 @@ page 5407726 "BET FN MDE Picking Stats Info"
 {
     Caption = 'MDE Bin Information';
     Editable = false;
+    UsageCategory = None;
 
     layout
     {

@@ -7,8 +7,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
     // #347 BEDAV FL 01.12.16 Objekt NEU
     // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Sales per Location an Period';
     DataCaptionExpression = SalesPerLocAndPeriodLbl;
     DeleteAllowed = false;
@@ -20,6 +18,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
     SourceTable = Location;
     SourceTableView = WHERE("BET FN Active" = CONST(true),
                             "BET FN Shop" = CONST(true));
+    UsageCategory = None;
 
     layout
     {
@@ -549,7 +548,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         QtyType_G := 0;
 
         // AttachedToCompany_G := CompanyName();
-        // SETFILTER("Attached to Company",AttachedToCompany_G);
+        // SetFilter("Attached to Company",AttachedToCompany_G);
 
         StartCalculation_G := false;
     end;

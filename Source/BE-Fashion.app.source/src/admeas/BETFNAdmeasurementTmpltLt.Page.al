@@ -12,7 +12,7 @@ page 5138701 "BET FN Admeasurement Tmplt Lt"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Admeasurement Template";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

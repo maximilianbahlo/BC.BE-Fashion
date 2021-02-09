@@ -1134,8 +1134,8 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt FN"
     begin
         // beterna SKe 08.05.2020
         // Fill fn fields in COD5760 CreatePostedRcptLine()
-        if WarehouseReceiptLine_PT."BET FN Source Document Fashion" = WarehouseReceiptLine_PT."BET FN Source Document Fashion"::Advice then
-            PostedWhseReceiptLine_PT."BET FN Posted Source Doc FN" := PostedWhseReceiptLine_PT."BET FN Posted Source Doc FN"::"Posted Advice";
+        if WarehouseReceiptLine_PT."Source Document" = WarehouseReceiptLine_PT."Source Document"::Advice then
+            PostedWhseReceiptLine_PT."Posted Source Document" := PostedWhseReceiptLine_PT."Posted Source Document"::"Posted Advice";
 
         PostedWhseReceiptLine_PT."BET FN Amount" := WarehouseReceiptLine_PT."BET FN Amount Quantity To Rc";
         PostedWhseReceiptLine_PT."BET FN Amount LCY" := WarehouseReceiptLine_PT."BET FN Amount LCY Qty To Rc";

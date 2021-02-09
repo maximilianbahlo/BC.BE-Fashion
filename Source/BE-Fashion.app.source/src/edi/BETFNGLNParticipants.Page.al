@@ -10,7 +10,7 @@ page 5407753 "BET FN GLN Participants"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN GLN Participants";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

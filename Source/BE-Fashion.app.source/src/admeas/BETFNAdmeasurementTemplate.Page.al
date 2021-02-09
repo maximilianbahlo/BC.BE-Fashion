@@ -8,7 +8,7 @@ page 5138702 "BET FN Admeasurement Template"
     // BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Admeasurement Template';
     PageType = ListPlus;
     SourceTable = "BET FN Admeasurement Template";

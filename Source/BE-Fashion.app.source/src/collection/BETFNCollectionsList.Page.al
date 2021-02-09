@@ -12,7 +12,7 @@ page 5138724 "BET FN Collections List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Collection Header";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

@@ -5,7 +5,7 @@
 page 5079376 "BET FN NOS Proposal List"
 {
     ApplicationArea = All;
-    Caption = 'NOS Proposal List';
+    Caption = 'NOS Proposals';
     CardPageID = "BET FN NOS Proposal";
     Editable = false;
     PageType = List;

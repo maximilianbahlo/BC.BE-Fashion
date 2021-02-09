@@ -113,7 +113,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             SalesLine_LT."Document Type" := SalesHeader_PT."Document Type";
             SalesLine_LT."Document No." := SalesHeader_PT."No.";
             SalesLine_LT."Line No." := NextLineNo_L;
-            SalesLine_LT.Insert(true);
 
             SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
             // beterna DAN 27.09.17..
@@ -128,7 +127,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
             if ReturnReason_P <> '' then
                 SalesLine_LT.Validate("Return Reason Code", ReturnReason_P);
-            SalesLine_LT.Modify();
+            SalesLine_LT.Insert(true);
 
             if OpenMatrix_G then begin
                 Commit();

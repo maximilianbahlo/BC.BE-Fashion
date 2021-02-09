@@ -4,8 +4,7 @@
 /// </summary>
 page 5079486 "BET FN OUT ORDRSP"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'OUT ORDRSP';
     DeleteAllowed = false;
     Editable = false;
@@ -13,6 +12,7 @@ page 5079486 "BET FN OUT ORDRSP"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN OUT ORDRSP Header";
+    UsageCategory = None;
 
     layout
     {

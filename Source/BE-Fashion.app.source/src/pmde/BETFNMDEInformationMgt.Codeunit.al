@@ -82,7 +82,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
             WarehouseActivityHeader_PT.SetRange("Assigned User ID", '');
             MDEGeneralMgt_LC.CollectWhseActivityHeaders(WarehouseActivityHeader_LTT, WarehouseActivityHeader_PT, DocsCounter_L, EnoughDocs_L, NoOfDocumentsAllow_L);
 
-            if not (PAGE.RunModal(PAGE::"BET FN MDE Warehouse Activ Lt", WarehouseActivityHeader_LTT) = ACTION::LookupOK) then begin
+            if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", WarehouseActivityHeader_LTT) = Action::LookupOK) then begin
                 Clear(WarehouseActivityHeader_PT);
                 exit(false);
             end;
@@ -105,7 +105,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
         end else begin
 
             WarehouseShipmentHeader_PT.Reset();
-            if not (PAGE.RunModal(PAGE::"Warehouse Shipment List", WarehouseShipmentHeader_PT) = ACTION::LookupOK) then begin
+            if not (Page.RunModal(Page::"Warehouse Shipment List", WarehouseShipmentHeader_PT) = Action::LookupOK) then begin
                 Clear(WarehouseActivityHeader_PT);
                 Clear(WarehouseActivityHeader_PT);
                 exit(false);
@@ -152,7 +152,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
         until WarehouseActivityLine_LT.Next() = 0;
 
 
-        if not (PAGE.RunModal(PAGE::"BET FN MDE Warehouse Activ Lt", WarehouseActivityHeader_LTT) = ACTION::LookupOK) then begin
+        if not (Page.RunModal(Page::"BET FN MDE Warehouse Activ Lt", WarehouseActivityHeader_LTT) = Action::LookupOK) then begin
             Clear(WarehouseActivityHeader_PT);
             exit(false);
         end;
@@ -250,7 +250,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
             end;
 
         WarehouseActivityLine_LTT.Reset();
-        PAGE.RunModal(PAGE::"BET FN MDE Whse Activitiy Lns", WarehouseActivityLine_LTT);
+        Page.RunModal(Page::"BET FN MDE Whse Activitiy Lns", WarehouseActivityLine_LTT);
     end;
 
     local procedure UpdateValues(var WarehouseActivityLine_PTT: Record "Warehouse Activity Line" temporary)

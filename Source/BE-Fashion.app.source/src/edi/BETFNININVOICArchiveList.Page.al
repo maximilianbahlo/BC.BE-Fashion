@@ -8,7 +8,7 @@ page 5079484 "BET FN IN INVOIC Archive List"
     // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
-    Caption = 'IN INVOIC Archive List';
+    Caption = 'IN INVOIC Archives';
     CardPageID = "BET FN IN INVOIC Archive";
     DeleteAllowed = false;
     Editable = false;

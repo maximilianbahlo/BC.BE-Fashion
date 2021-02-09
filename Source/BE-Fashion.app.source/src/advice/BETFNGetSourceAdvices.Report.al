@@ -9,10 +9,9 @@ report 5079201 "BET FN Get Source Advices"
 
     // Report ist used as replacement for Cronus-report "Get Source Documents" when the source document for a warehouse receipt is an advice.
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Get Source Advices';
     ProcessingOnly = true;
+    UsageCategory = None;
 
     dataset
     {
@@ -36,7 +35,12 @@ report 5079201 "BET FN Get Source Advices"
                         if WhseCreateSourceDocAdvice_LC.CheckIfAdviceLine2RecptLine_FN("Advice Line") then begin
                             if not OneHeaderCreated and not WhseHeaderCreated then begin
                                 // use cronus function to create warehouse receipt header
+                                Clear(GetSourceDocuments_LR);
+                                GetSourceDocuments_LR.UseRequestPage(false);
+                                GetSourceDocuments_LR.SetTableView("Warehouse Request");
+                                GetSourceDocuments_LR.SetHideDialog(true);
                                 GetSourceDocuments_LR.SetSuppressCommit(true);
+                                GetSourceDocuments_LR.RunModal(); // Damit Warehouse Request gesetzt ist
                                 GetSourceDocuments_LR.CreateReceiptHeader();
                                 GetSourceDocuments_LR.GetLastReceiptHeader(WhseReceiptHeader);
                                 ActivitiesCreated := ActivitiesCreated + 1;

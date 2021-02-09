@@ -637,8 +637,8 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         IF TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Phys. Invt. Order" then begin
           PhysInventoryOrderLine_LT.Reset();
           PhysInventoryOrderLine_LT.SetRange("Document No.",TempPhysInventoryDeviances_PTT."Source Doc. No");
-          IF TempPhysInventoryDeviances_PTT.GETFILTER("Item No. Filter") <> '' THEN
-            PhysInventoryOrderLine_LT.SetFilter("Item No.",TempPhysInventoryDeviances_PTT.GETFILTER("Item No. Filter"));
+          IF TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter") <> '' THEN
+            PhysInventoryOrderLine_LT.SetFilter("Item No.",TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter"));
           IF TempPhysInventoryDeviances_PTT."Variant Code" <> '' THEN
             PhysInventoryOrderLine_LT.SetRange("Variant Code",TempPhysInventoryDeviances_PTT."Variant Code");
           IF PhysInventoryOrderLine_LT.FindSet() then begin
@@ -661,8 +661,8 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         END ELSE IF TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Post. Phys. Invt. Order" then begin
           PhysInventoryLedgerEntry_LT.Reset();
           PhysInventoryLedgerEntry_LT.SetRange("Document No.",TempPhysInventoryDeviances_PTT."Source Doc. No");
-          IF TempPhysInventoryDeviances_PTT.GETFILTER("Item No. Filter") <> '' THEN
-            PhysInventoryLedgerEntry_LT.SetFilter("Item No.",TempPhysInventoryDeviances_PTT.GETFILTER("Item No. Filter"));
+          IF TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter") <> '' THEN
+            PhysInventoryLedgerEntry_LT.SetFilter("Item No.",TempPhysInventoryDeviances_PTT.GetFilter("Item No. Filter"));
           IF TempPhysInventoryDeviances_PTT."Variant Code" <> '' THEN
             PhysInventoryLedgerEntry_LT.SetRange("Variant Code",TempPhysInventoryDeviances_PTT."Variant Code");
           IF PhysInventoryLedgerEntry_LT.FindSet() then begin

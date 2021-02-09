@@ -10,6 +10,7 @@ page 5407725 "BET FN MDE Picking Carrg Info"
     ModifyAllowed = false;
     SourceTable = "BET FN Picking Carriage Header";
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {

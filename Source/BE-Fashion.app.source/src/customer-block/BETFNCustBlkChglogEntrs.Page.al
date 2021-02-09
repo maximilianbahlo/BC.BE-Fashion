@@ -5,7 +5,7 @@
 page 5232580 "BET FN Cust Blk Chglog Entrs"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Cust. Block Changelog Entries';
     DeleteAllowed = false;
     Editable = false;

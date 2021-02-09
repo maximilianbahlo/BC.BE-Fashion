@@ -5,10 +5,10 @@
 page 5138705 "BET FN Attachment Type"
 {
     ApplicationArea = All;
-    Caption = 'Attachment Type';
+    Caption = 'Fashion Document Attachment Types';
     PageType = List;
     SourceTable = "BET FN Attachment Type";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

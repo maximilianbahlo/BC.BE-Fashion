@@ -5,7 +5,7 @@
 page 5407787 "BET FN VERPAC"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'VERPAC';
     Editable = false;
     PageType = List;

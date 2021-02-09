@@ -7,7 +7,7 @@ report 5407806 "BET FN Item Description PDM"
     // beterna KWE 25.04.19 - Code-Isolierung: Dateizugriff und .NET entfernt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ItemDescriptionPDM.rdlc';
 
@@ -385,22 +385,23 @@ report 5407806 "BET FN Item Description PDM"
     var
         NextEntryNo_L: Integer;
     begin
-        TempTempBlob_GTT.Reset();
-        if TempTempBlob_GTT.FindLast() then
-            NextEntryNo_L := TempTempBlob_GTT."Primary Key"
-        else
-            NextEntryNo_L := 0;
+        // TempTempBlob_GTT.Reset();
+        // if TempTempBlob_GTT.FindLast() then
+        //     NextEntryNo_L := TempTempBlob_GTT."Primary Key"
+        // else
+        //     NextEntryNo_L := 0;
 
-        if FashionDocument_PT."Storage Type" = FashionDocument_PT."Storage Type"::Embedded then begin
-            FashionDocument_PT.CalcFields(Attachment);
-            if not FashionDocument_PT.Attachment.HasValue() then
-                exit;
+        // if FashionDocument_PT."Storage Type" = FashionDocument_PT."Storage Type"::Embedded then begin
+        //     FashionDocument_PT.CalcFields(Attachment);
+        //     if not FashionDocument_PT.Attachment.HasValue() then
+        //         exit;
 
-            TempTempBlob_GTT.Init();
-            TempTempBlob_GTT."Primary Key" := NextEntryNo_L + 1;
-            TempTempBlob_GTT.Blob := FashionDocument_PT.Attachment;
-            TempTempBlob_GTT.Insert();
-        end;
+        //     TempTempBlob_GTT.Init();
+        //     TempTempBlob_GTT."Primary Key" := NextEntryNo_L + 1;
+        //     TempTempBlob_GTT.Blob := FashionDocument_PT.Attachment;
+        //     TempTempBlob_GTT.Insert();
+        // end;
+        // #todo
     end;
 }
 

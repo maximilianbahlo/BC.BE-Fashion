@@ -5,7 +5,7 @@
 page 5079325 "BET FN Commission List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Commission List';
     PageType = List;
     SourceTable = "BET FN Commission";

@@ -9,7 +9,7 @@ page 5079445 "BET FN EDI Colour Conversion"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN EDI Colour Conversion";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

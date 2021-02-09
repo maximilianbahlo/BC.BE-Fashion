@@ -14,6 +14,7 @@ page 5407694 "BET FN MDE Package Statistic"
     PageType = Document;
     SourceTable = "Integer";
     SourceTableView = WHERE(Number = CONST(1));
+    UsageCategory = None;
 
     layout
     {

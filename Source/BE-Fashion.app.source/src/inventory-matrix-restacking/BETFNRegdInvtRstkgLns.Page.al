@@ -5,7 +5,7 @@
 page 5407806 "BET FN Regd Invt Rstkg Lns"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Reg. Inv. Restacking Lines';
     Editable = false;
     PageType = List;

@@ -65,7 +65,6 @@ table 5079346 "BET FN Stock Depr Age Group"
     {
     }
 
-    [Scope('OnPrem')]
     procedure CheckDate(AgeGroup_PT: Record "BET FN Stock Depr Age Group")
     var
         AgeGroup_LT: Record "BET FN Stock Depr Age Group";

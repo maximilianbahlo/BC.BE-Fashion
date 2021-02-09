@@ -7,7 +7,7 @@ page 5079469 "BET FN IN SLSRPT List"
     // beterna BL 30.07.2018 : Layout
 
     ApplicationArea = All;
-    Caption = 'IN SLSRPT List';
+    Caption = 'IN SLSRPTs';
     CardPageID = "BET FN IN SLSRPT";
     DeleteAllowed = false;
     Editable = false;

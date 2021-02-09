@@ -5,7 +5,7 @@
 page 5407668 "BET FN Sanction Template Card"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Sanction Template Card';
     SourceTable = "BET FN Sanction Template Hdr";
 

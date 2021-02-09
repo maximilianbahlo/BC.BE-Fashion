@@ -8,7 +8,7 @@ page 5407752 "BET FN GLN List"
     Caption = 'GLNs';
     PageType = List;
     SourceTable = "BET FN GLN";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

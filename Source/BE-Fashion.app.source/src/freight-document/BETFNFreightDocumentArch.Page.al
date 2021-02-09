@@ -6,14 +6,13 @@ page 5407856 "BET FN Freight Document Arch"
 {
     // Cancel_G = ist vorgesehen, aber nicht umgesetzt
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Freight Document Archive';
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
     PageType = Document;
     SourceTable = "BET FN Freight Doc Hdr Arch";
+    UsageCategory = None;
 
     layout
     {

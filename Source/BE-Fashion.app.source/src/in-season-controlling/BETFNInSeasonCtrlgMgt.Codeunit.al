@@ -2272,7 +2272,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             CalcProfit(GrossSalesProfit_R, InSeasonControllingMatrix_PT."Current Gr. Sales Price", InSeasonControllingMatrix_PT."Reference Price");
         // else begin
         /*ToDo kumulierte Kalkulation
-        ItemSalesView_LT.SetRange("Company Name",InSeasonControllingMatrix_PT.GETFILTER("Company Filter"));
+        ItemSalesView_LT.SetRange("Company Name",InSeasonControllingMatrix_PT.GetFilter("Company Filter"));
         ItemSalesView_LT.SetRange("Item No.",InSeasonControllingMatrix_PT."Item No.");
         ItemSalesView_LT.SetFilter("Colour Code",InSeasonControllingMatrix_PT."Colour Code");
         ItemSalesView_LT.CALCSUMS("Cost Amount","Realized Gross Sales Amount");

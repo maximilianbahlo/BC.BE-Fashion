@@ -373,7 +373,7 @@ table 5079410 "BET FN Purchase Order Stats"
         Clear(PurchaseOrderStatistic_LQ);
 
         //BEDAV LT 21.06.16...
-        //PurchaseOrderStatistic_LQ.SetFilter(Document_Type_Filter,PurchHeader_LT.GETFILTER("Document Type"));
+        //PurchaseOrderStatistic_LQ.SetFilter(Document_Type_Filter,PurchHeader_LT.GetFilter("Document Type"));
         PurchaseOrderStatistic_LQ.SetRange(Document_Type_Filter, PurchaseOrderStatisticFilter_PT."Document Type"::Order);
         //...BEDAV LT 21.06.16
 
@@ -383,7 +383,7 @@ table 5079410 "BET FN Purchase Order Stats"
         PurchaseOrderStatistic_LQ.SetFilter(Order_Season_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Order Season Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Status_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Status Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(ItemNo_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Item No. Filter"));
-        //PurchaseOrderStatistic_LQ.SetFilter(ItemNo_2_Filter,PurchaseOrderStatisticFilter_PT.GETFILTER("Item No. 2 Filter"));
+        //PurchaseOrderStatistic_LQ.SetFilter(ItemNo_2_Filter,PurchaseOrderStatisticFilter_PT.GetFilter("Item No. 2 Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Colour_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Colour Filter"));
         PurchaseOrderStatistic_LQ.SetFilter(Size_Run_Filter, PurchaseOrderStatisticFilter_PT.GetFilter("Size Run Filter"));
         //!!PurchaseOrderStatistic_LQ.setfilter(Season_Filter,

@@ -6,6 +6,7 @@ page 5407680 "BET FN MDE Information"
 {
     Caption = 'MDE Information';
     DataCaptionExpression = DataCaptionExpr_G;
+    UsageCategory = None;
 
     layout
     {

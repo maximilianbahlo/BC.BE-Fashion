@@ -12,7 +12,7 @@ page 5138689 "BET FN Model List"
     // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
 
     ApplicationArea = All;
-    Caption = 'Model List';
+    Caption = 'Models';
     CardPageID = "BET FN Model Card";
     Editable = false;
     PageType = List;

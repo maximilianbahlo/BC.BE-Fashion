@@ -1,9 +1,5 @@
 /// <summary>
 /// [fn-core]
-/// Modules: 
-/// </summary>
-/// <summary>
-/// 
 /// Modules: [scancheck]
 /// </summary>
 page 5079200 "BET FN Fashion Setup"
@@ -35,6 +31,7 @@ page 5079200 "BET FN Fashion Setup"
     // beterna KWE 06.12.2019 - Fields "Allow Whse. Ship. Del. Before", "Allow Whse. Rcpt. Del. Before" added
     // beterna KWE 09.12.2019 - Fields "Allow Trans. Ship. Del. Before", "Allow Trans. Rcpt. Del. Before", "Allow Assembly Del. Before", "Allow Phys. Invt. Mod. Before", "Allow Phys. Invt. Del. Before" added
 
+    ApplicationArea = All;
     Caption = 'Fashion Setup';
     DataCaptionFields = "Key";
     DeleteAllowed = false;
@@ -896,6 +893,24 @@ page 5079200 "BET FN Fashion Setup"
                     Tooltip = 'Reorganize statistic tables';
                     Image = StatisticsDocument;
                     RunObject = Page "BET FN Reorganize Stats Tabs";
+                }
+            }
+            group("Upgrade")
+            {
+                Caption = 'Upgrade';
+                action("Move Brand Pictures")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Move Brand Pictures';
+                    Tooltip = 'Move Brand Pictures';
+                    Image = Process;
+
+                    trigger OnAction()
+                    var
+                        BETFNUpgradeMgt: Codeunit "BET FN Upgrade Mgt";
+                    begin
+                        BETFNUpgradeMgt.MoveBrandPictures();
+                    end;
                 }
             }
         }

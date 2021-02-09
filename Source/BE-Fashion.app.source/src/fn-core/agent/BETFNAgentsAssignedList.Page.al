@@ -5,7 +5,7 @@
 page 5232633 "BET FN Agents Assigned List"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Agents Assigned';
     PageType = List;
     SourceTable = "BET FN Agents Assigned";

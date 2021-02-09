@@ -167,9 +167,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             end;
 
         FashionDocument_LT."Storage Type" := FashionDocument_LT."Storage Type"::External;
+        if URL_P <> '' then
+            FashionDocument_LT.validate("Storage Pointer", URL_P);
         FashionDocument_LT.Insert(true);
-        FashionDocument_LT.validate("Storage Pointer", URL_P);
-        FashionDocument_LT.Modify();
     end;
 
     /// <summary>
@@ -205,7 +205,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
     begin
-        FashionDocument_PT.testfield("Source Table", Database::Item);
+        FashionDocument_PT.TestField("Source Table", Database::Item);
         ColoursAssigned_LT.Get(FashionDocument_PT."Source Field 1", FashionDocument_PT."Colour Code");
         if not IsNullGuid(ColoursAssigned_LT."Picture (Media)".MediaId()) then begin
             Clear(ColoursAssigned_LT."Picture (Media)");
@@ -233,19 +233,35 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <param name="FashionDocument_PT">The Fashion document that should be exported.</param>
     procedure ExportDocumentToClientFile(FashionDocument_PT: Record "BET FN Fashion Document")
     var
-        FileManagement_LC: Codeunit "File Management";
-        ExportPath_L: Text;
-        ToFile_L: Text;
+        TenantMedia: Record "Tenant Media";
+        DataCompression: Codeunit "Data Compression";
+        TempBlob: Codeunit "Temp Blob";
+        PicInStream, ZipInStream : InStream;
+        ZipOutStream: OutStream;
+        ZipFileName: Text;
+        Index, PicCount : Integer;
     begin
-        // Export embedded file
-        FashionDocument_PT.TestField("Storage Type", FashionDocument_PT."Storage Type"::Embedded);
+        ZipFileName := FashionDocument_PT."File Name" + '.zip';
+        DataCompression.CreateZipArchive();
 
-        if not IsNullGuid(FashionDocument_PT.Media.MediaId()) then begin
-            ToFile_L := FashionDocument_PT."Original File Name";
-            ExportPath_L := TemporaryPath() + FashionDocument_PT."Original File Name";
-            FashionDocument_PT.Media.ExportFile(ExportPath_L);
-            FileManagement_LC.ExportImage(ExportPath_L, ToFile_L);
+        if FashionDocument_PT.Media.Count() > 0 then begin
+            for Index := 1 to 1 do begin // Fashion Documents sollten nur 1 Datei beinhalten.
+                PicCount := PicCount + 1;
+                if TenantMedia.Get(FashionDocument_PT.Media.Item(Index)) then begin
+                    TenantMedia.CalcFields(Content);
+                    if TenantMedia.Content.HasValue() then begin
+                        TenantMedia.Content.CreateInStream(PicInstream);
+                        DataCompression.AddEntry(PicInStream, FashionDocument_PT."File Name");
+                    end;
+                end;
+            end;
         end;
+
+        TempBlob.CreateOutStream(ZipOutStream);
+        DataCompression.SaveZipArchive(ZipOutStream);
+        DataCompression.CloseZipArchive();
+        TempBlob.CreateInStream(ZipInStream);
+        DownloadFromStream(ZipInStream, 'Download zip file', '', '', ZipFileName);
     end;
 
     /// <summary>
@@ -430,12 +446,18 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure GetImageFromURLForFashionDocument(var FashionDocument_PT: Record "BET FN Fashion Document")
     var
         FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
+        Base64Convert: Codeunit "Base64 Convert";
+        TempBlob: Codeunit "Temp Blob";
+        IsHandled_L: Boolean;
         Client_L: HttpClient;
         Response_L: HttpResponseMessage;
+        InStream: InStream;
         InStream_L: InStream;
+        Format1Lbl: Label '%1:%2', Locked = true;
+        Format2Lbl: Label 'Basic %1', Locked = true;
         HttpRespErr: Label 'Http GET Error.', Comment = '%1';
         HttpStatusErr: Label 'Http status: %1.', Comment = '%1';
-        IsHandled_L: Boolean;
+        OutStream: OutStream;
     begin
         IsHandled_L := false;
         OnBeforeGetImageFromURLForFashionDocument(FashionDocument_PT, IsHandled_L);
@@ -447,7 +469,21 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             exit;
 
         Client_L.Clear();
-        Client_L.Timeout(5000);
+
+        if FashionDocTypesAssigned_LT."Basic Auth" then
+            if (FashionDocTypesAssigned_LT."HTTP Request User" <> '') and (FashionDocTypesAssigned_LT."HTTP Request Password" <> '') then begin
+                TempBlob.CreateInStream(InStream);
+                TempBlob.CreateOutStream(OutStream);
+                OutStream.WriteText(StrSubstNo(Format1Lbl, FashionDocTypesAssigned_LT."HTTP Request User", FashionDocTypesAssigned_LT."HTTP Request Password"));
+                Client_L.DefaultRequestHeaders().Add('Authorization', StrSubstNo(Format2Lbl, Base64Convert.ToBase64(InStream)));
+            end;
+
+        if FashionDocTypesAssigned_LT."Default Windows Auth" then
+            Client_L.UseDefaultNetworkWindowsAuthentication();
+
+        if FashionDocTypesAssigned_LT.Timeout > 0 then
+            Client_L.Timeout(FashionDocTypesAssigned_LT.Timeout);
+
         if not Client_L.Get(FashionDocument_PT."Storage Pointer", Response_L) then
             Error(HttpRespErr);
         if not Response_L.IsSuccessStatusCode() then
@@ -527,10 +563,12 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         OutStream_L: OutStream;
     begin
         TempBlob_PC.CreateOutStream(OutStream_L);
-        TenantMedia_LT.get(FashionDocument_PT.Media.ITEM(1));
-        TenantMedia_LT.CalcFields(Content);
-        TenantMedia_LT.Content.CreateInStream(InStream_L);
-        CopyStream(OutStream_L, InStream_L);
+        if FashionDocument_PT.Media.Count() > 1 then begin
+            TenantMedia_LT.get(FashionDocument_PT.Media.ITEM(1));
+            TenantMedia_LT.CalcFields(Content);
+            TenantMedia_LT.Content.CreateInStream(InStream_L);
+            CopyStream(OutStream_L, InStream_L);
+        end;
     end;
 
     /// <summary>
@@ -607,6 +645,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         TenantMedia_LT: Record "Tenant Media";
         TenantMediaSet_LT: Record "Tenant Media Set";
         MimeType_L: Text[100];
+        BETFNMediaMgt: Codeunit "BET FN Media Mgt";
     begin
         if IsNullGuid(FashionDocument_PT.Media.MediaId()) then
             exit(false);
@@ -616,7 +655,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
             repeat
                 TenantMedia_LT.get(TenantMediaSet_LT."Media ID".MediaId());
                 MimeType_L := TenantMedia_LT."Mime Type";
-                if not MimeTypeIsImage(MimeType_L) then
+                if not BETFNMediaMgt.MimeTypeIsImage(MimeType_L) then
                     exit(false);
             until TenantMediaSet_LT.Next() = 0;
         exit(true);
@@ -830,40 +869,30 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <returns>True if file was imported.</returns>
     local procedure ImportNewFile(var FashionDocument_PT: Record "BET FN Fashion Document"): Boolean
     var
-        FashionDocumentSourceTables_LT: Record "BET FN Fashion Doc Src Tabs";
-        FileManagement_LC: Codeunit "File Management";
-        FileName_L: Text;
-        ClientFileName_L: Text;
-        FileuploadSupportBlobOnlyErr: Label 'File upload is only supported for fashion document source tables with storage type = embedded.';
+        FileManagement: Codeunit "File Management";
+        FileName: Text;
+        ClientFileName: Text;
         SelectPictureTxt: Label 'Select a file to upload';
     begin
         FashionDocument_PT.TestField("Read Only", false);
-
-        // Get source table configuration
-        FashionDocumentSourceTables_LT.Get(FashionDocument_PT."Source Table");
-        FashionDocument_PT."Storage Type" := FashionDocumentSourceTables_LT."Document Storage Type";
-
-        // Only embedded storage allowed
-        if FashionDocument_PT."Storage Type" <> FashionDocument_PT."Storage Type"::Embedded then
-            Error(FileuploadSupportBlobOnlyErr);
+        FashionDocument_PT."Storage Type" := FashionDocument_PT."Storage Type"::Embedded;
 
         // Media import
-        ClientFileName_L := '';
-        FileName_L := FileManagement_LC.UploadFile(SelectPictureTxt, ClientFileName_L);
-        if FileName_L = '' then
+        ClientFileName := '';
+        FileName := FileManagement.UploadFile(SelectPictureTxt, ClientFileName);
+        if FileName = '' then
             exit(false);
 
-        FashionDocument_PT."File Name" := FileManagement_LC.GetFileName(FileName_L);
+        FashionDocument_PT."File Name" := FileManagement.GetFileName(FileName);
         FashionDocument_PT."Original File Name" := FashionDocument_PT."File Name";
         if FashionDocument_PT.Description = '' then
             FashionDocument_PT.Description := FashionDocument_PT."File Name";
         FashionDocument_PT."Storage Pointer" := '';
         Clear(FashionDocument_PT.Media);
-        FashionDocument_PT.Media.ImportFile(FileName_L, ClientFileName_L);
+        FashionDocument_PT.Media.ImportFile(FileName, ClientFileName);
         FashionDocument_PT.Modify(true);
 
-
-        if FileManagement_LC.DeleteServerFile(FileName_L) then;
+        if FileManagement.DeleteServerFile(FileName) then;
         exit(true);
     end;
 
@@ -931,23 +960,6 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
                     end;
                 end;
             until TenantMediaSet_LT.Next() = 0;
-    end;
-
-    /// <summary>
-    /// Check if MimeType is an image (bmp, jpeg, gif, png).
-    /// </summary>
-    /// <param name="MimeType">The MimeType that will be checked.</param>
-    /// <returns></returns>
-    local procedure MimeTypeIsImage(MimeType: Text[100]): Boolean
-    begin
-        // Check if mime type is an image mime type
-        if (MimeType = 'image/bmp')
-        or (MimeType = 'image/jpeg')
-        or (MimeType = 'image/gif')
-        or (MimeType = 'image/png') then
-            exit(true);
-
-        exit(false);
     end;
 
     procedure CheckURL(URL_P: Text)

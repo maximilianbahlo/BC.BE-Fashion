@@ -6,7 +6,7 @@ page 5232627 "BET FN Price Mgt Dates"
 {
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Price Management Dates';
     Editable = false;
     PageType = List;

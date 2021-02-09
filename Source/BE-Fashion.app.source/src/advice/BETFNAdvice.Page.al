@@ -8,13 +8,12 @@ page 5232557 "BET FN Advice"
     // BEDAV FD 18.03.16 Action zum Aufruf von Wareneingangszeilen
     // BEDAV DAN 22.11.16 Parameter für FinishAdvice ergänzt
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Advice';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Document;
     SourceTable = "BET FN Advice Header";
+    UsageCategory = None;
 
     layout
     {
@@ -340,11 +339,11 @@ page 5232557 "BET FN Advice"
                         AdviceMgt_LC.UndoReceiptFromAdvice(Rec);
                     end;
                 }
-                action("Lagerbewegung erstellen")
+                action("Create Whse Request")
                 {
                     ApplicationArea = All;
-                    Caption = 'Lagerbewegung erstellen';
-                    Tooltip = 'Lagerbewegung erstellen';
+                    Caption = 'Create Whse. Request';
+                    Tooltip = 'Create Whse. Request';
                     Image = Warehouse;
                     Promoted = true;
                     PromotedCategory = Process;

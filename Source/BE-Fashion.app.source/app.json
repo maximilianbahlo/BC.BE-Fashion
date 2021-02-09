@@ -1,46 +1,48 @@
 {
-  "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
-  "name": "BE-Fashion",
-  "publisher": "BE-terna GmbH",
-  "version": "17.2.19367.19735",
-  "brief": "BE-Fashion",
-  "description": "BE-Fashion",
-  "privacyStatement": "https://www.be-terna.com/de/datenschutz/",
-  "EULA": "https://www.be-terna.com/be-fashion/eula/",
-  "help": "https://www.be-terna.com/be-fashion/manual/",
-  "url": "https://www.be-terna.com/be-fashion/",
-  "logo": "images/logo.png",
-  "dependencies": [
-  ],
-  "screenshots": [],
-  "platform": "17.0.0.0",
-  "application": "17.1.0.0",
-  "idRanges": [
-    {
-      "from": 5079200,
-      "to": 5079499
-    },
-    {
-      "from": 5138632,
-      "to": 5138731
-    },
-    {
-      "from": 5232532,
-      "to": 5232731
-    },
-    {
-      "from": 5407507,
-      "to": 5407906
-    }
-  ],
-  "target": "OnPrem",
-  "contextSensitiveHelpUrl": "https://www.be-terna.com/en/services/support/",
-  "supportedLocales": [
-    "de-DE"
-  ],
-  "showMyCode": true,
-  "runtime": "6.1",
-  "features": [
-    "TranslationFile"
-  ]
+    "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
+    "name": "BE-Fashion",
+    "publisher": "BE-terna GmbH",
+    "version": "17.2.19367.19735",
+    "brief": "BE-Fashion",
+    "description": "BE-Fashion",
+    "privacyStatement": "https://www.be-terna.com/de/datenschutz/",
+    "EULA": "https://www.be-terna.com/be-fashion/eula/",
+    "help": "https://www.be-terna.com/be-fashion/manual/",
+    "url": "https://www.be-terna.com/be-fashion/",
+    "logo": "images/logo.png",
+    "dependencies": [],
+    "screenshots": [],
+    "platform": "17.0.0.0",
+    "application": "17.2.0.0",
+    "idRanges": [{
+            "from": 5079200,
+            "to": 5079499
+        },
+        {
+            "from": 5138632,
+            "to": 5138731
+        },
+        {
+            "from": 5232532,
+            "to": 5232731
+        },
+        {
+            "from": 5407507,
+            "to": 5407906
+        },
+        {
+            "from": 5581062,
+            "to": 5581561
+        }
+    ],
+    "target": "OnPrem",
+    "contextSensitiveHelpUrl": "https://www.be-terna.com/en/services/support/",
+    "supportedLocales": [
+        "de-DE"
+    ],
+    "showMyCode": true,
+    "runtime": "6.1",
+    "features": [
+        "TranslationFile"
+    ]
 }

@@ -470,7 +470,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end else begin
             if not FindCustomerFromContact(Contact_LT, Customer_LT) then begin
                 WebshopChannel_LT.Get(WebshopDocumentHeader_PT."Webshop Channel Code");
-                if not WebshopChannel_LT."Allow Create/Update Contact" then begin
+                if not WebshopChannel_LT."Allow Contact Modification" then begin
                     WriteError(WebshopDocumentHeader_PT, CreateNewContactNotAllowedErr, false);
                     exit(false);
                 end else begin
@@ -741,14 +741,14 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             exit(false);
 
         // Prüfung ob Update auf Debitor erlaubt ist und ob überhaupt was geändert wurde
-        if not WebshopChannel_LT."Allow Create/Update Contact" and ChangedFieldsOnCustomer(WebshopDocumentHeader_PT, Customer_LT) then begin
+        if not WebshopChannel_LT."Allow Contact Modification" and ChangedFieldsOnCustomer(WebshopDocumentHeader_PT, Customer_LT) then begin
             WriteError(WebshopDocumentHeader_PT, ChangedValuesOnContactNotAllowedErr, false);
             exit(false);
         end;
 
         //BEDAV SF 16.02.16...
         //Prüfung ob Update auf Ship-to erlaubt ist und ob überhaupt was geändert wurde!
-        if not WebshopChannel_LT."Allow Create/Update Contact" and ChangedFieldsOnShipTo(WebshopDocumentHeader_PT) then begin
+        if not WebshopChannel_LT."Allow Contact Modification" and ChangedFieldsOnShipTo(WebshopDocumentHeader_PT) then begin
             WriteError(WebshopDocumentHeader_PT, ChangedValuesOnShipToAddressNotAllowedErr, false);
             exit(false);
         end;
@@ -1769,7 +1769,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end;
 
         // Prüfung ob Update auf Debitor erlaubt ist und ob überhaupt was geändert wurde
-        if not WebshopChannel_LT."Allow Create/Update Contact" and ChangedFieldsOnCustomer(WebshopDocumentHeader_PT, Customer_LT) then begin
+        if not WebshopChannel_LT."Allow Contact Modification" and ChangedFieldsOnCustomer(WebshopDocumentHeader_PT, Customer_LT) then begin
             WriteError(WebshopDocumentHeader_PT, ChangedValuesOnContactAreNotAllowedErr, false);
             exit(false);
         end;
@@ -2358,7 +2358,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
             Address_L := WebshopDocumentHeader_PT.street;
 
         WebshopChannel_LT.Get(WebshopDocumentHeader_PT."Webshop Channel Code");
-        if not WebshopChannel_LT."Allow Create/Update Contact" then
+        if not WebshopChannel_LT."Allow Contact Modification" then
             exit(false);
 
         WebshopPropertiesAssigned_LT.Get(Database::"BET FN WS Channel",
@@ -2571,7 +2571,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         end;
 
         // Prüfung ob Update auf Debitor erlaubt ist und ob überhaupt was geändert wurde
-        if not WebshopChannel_LT."Allow Create/Update Contact" and ChangedFieldsOnBilltoCustomer(WebshopDocumentHeader_PT, Customer_LT) then begin
+        if not WebshopChannel_LT."Allow Contact Modification" and ChangedFieldsOnBilltoCustomer(WebshopDocumentHeader_PT, Customer_LT) then begin
             WriteError(WebshopDocumentHeader_PT, ChangedValuesOnContactNotAllowedErr, false);
             exit(false);
         end;
@@ -2634,7 +2634,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
         AvailabilityQty_L: Decimal;
         AvailabilityAndQuantityIsErr: Label 'Availability is %1. The Sale Quantity is %2.', Comment = '%1 %2';
     begin
-        if not WebshopChannel_PT."Check Availability by Import" then
+        if not WebshopChannel_PT."Check Availability On Import" then
             exit(true);
 
         if WebshopDocumentHeader_PT."Ignore Availability" then
@@ -3821,7 +3821,7 @@ codeunit 5407552 "BET FN WS Document Import Mgt"
     begin
         //BEDAV SF 16.02.16
         WebshopChannel_LT.Get(WebshopDocumentHeader_PT."Webshop Channel Code");
-        if not WebshopChannel_LT."Allow Create/Update Contact" then
+        if not WebshopChannel_LT."Allow Contact Modification" then
             exit(false);
 
         if WebshopDocumentHeader_PT."housenumber (Shipping)" <> '' then

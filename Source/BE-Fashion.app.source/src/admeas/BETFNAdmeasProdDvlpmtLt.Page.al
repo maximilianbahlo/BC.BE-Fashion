@@ -8,7 +8,7 @@ page 5138694 "BET FN Admeas Prod Dvlpmt Lt"
     // beterna FD 21.06.17  - #859 Primärschlüssel
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Admeas. Prod. Development List';
     CardPageID = "BET FN Admeas Prod Dvlpmt";
     Editable = false;

@@ -8,6 +8,7 @@ page 5407713 "BET FN MDE Phys Invt Rcdgs"
     Editable = false;
     PageType = List;
     SourceTable = "Phys. Invt. Record Line";
+    UsageCategory = None;
 
     layout
     {

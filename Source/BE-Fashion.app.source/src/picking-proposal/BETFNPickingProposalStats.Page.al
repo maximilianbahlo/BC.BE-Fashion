@@ -4,12 +4,12 @@
 /// </summary>
 page 5232716 "BET FN Picking Proposal Stats"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Picking Proposal Statistics';
     Editable = false;
     PageType = Card;
     SourceTable = "BET FN Picking Proposal Header";
+    UsageCategory = None;
 
     layout
     {

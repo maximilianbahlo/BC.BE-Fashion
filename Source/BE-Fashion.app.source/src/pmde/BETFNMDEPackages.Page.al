@@ -11,6 +11,7 @@ page 5407702 "BET FN MDE Packages"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Package Header";
+    UsageCategory = None;
 
     layout
     {

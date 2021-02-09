@@ -5,7 +5,7 @@
 report 5138646 "BET FN Component Usage"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/ComponentUsage.rdlc';
     Caption = 'Component Usage';

@@ -9,7 +9,7 @@ page 5407574 "BET FN WS Colours"
     DataCaptionFields = "Code";
     PageType = List;
     SourceTable = "BET FN WS Colour";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

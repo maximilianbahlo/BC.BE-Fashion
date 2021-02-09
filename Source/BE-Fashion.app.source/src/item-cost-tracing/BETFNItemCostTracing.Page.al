@@ -5,7 +5,7 @@
 page 5407749 "BET FN Item Cost Tracing"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Item Cost Tracing';
     DeleteAllowed = false;
     InsertAllowed = false;

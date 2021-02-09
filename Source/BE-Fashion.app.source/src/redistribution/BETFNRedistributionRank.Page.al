@@ -5,7 +5,7 @@
 page 5079271 "BET FN Redistribution Rank"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Redistribution Rank';
     DataCaptionFields = "Document No.", "Item No.";
     Editable = false;

@@ -9,7 +9,7 @@ page 5138720 "BET FN Accessory Class"
     Caption = 'Accessory Classe';
     PageType = List;
     SourceTable = "BET FN Accessory Class";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

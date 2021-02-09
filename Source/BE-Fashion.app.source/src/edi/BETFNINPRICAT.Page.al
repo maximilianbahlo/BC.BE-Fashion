@@ -6,8 +6,6 @@ page 5079450 "BET FN IN PRICAT"
 {
     // beterna BL 10.05.2017 : nicht editierbar
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'IN PRICAT';
     DeleteAllowed = false;
     Editable = false;
@@ -15,6 +13,7 @@ page 5079450 "BET FN IN PRICAT"
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Mapping';
     SourceTable = "BET FN IN PRICAT Header";
+    UsageCategory = None;
 
     layout
     {

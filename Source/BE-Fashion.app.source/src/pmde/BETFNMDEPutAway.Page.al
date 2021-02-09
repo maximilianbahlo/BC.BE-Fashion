@@ -9,6 +9,7 @@ page 5407676 "BET FN MDE Put Away"
 
     Caption = 'MDE Put Away';
     PageType = Document;
+    UsageCategory = None;
 
     layout
     {

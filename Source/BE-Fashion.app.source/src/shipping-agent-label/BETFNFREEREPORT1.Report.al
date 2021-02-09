@@ -1,11 +1,11 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 report 5079461 "BET FN FREE REPORT 1"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'FASHION FREIER Report 1';
     ProcessingOnly = true;
 

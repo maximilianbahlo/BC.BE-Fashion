@@ -5,7 +5,7 @@
 page 5232535 "BET FN Season Colour"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Season Colour';
     DelayedInsert = true;
     PageType = List;

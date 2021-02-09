@@ -9,6 +9,7 @@ page 5407688 "BET FN MDE Picture Preview"
     PageType = Card;
     SourceTable = Item;
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {
@@ -54,7 +55,6 @@ page 5407688 "BET FN MDE Picture Preview"
 
     local procedure InitXpansionMDE()
     var
-        Text001_L: Label 'https://www.schulbilder.org/malvorlage-schuh-dm27155.jpg';
         Base64Img_L: BigText;
         Buffer_L: Text;
         Lenght_L: Integer;
@@ -108,19 +108,18 @@ page 5407688 "BET FN MDE Picture Preview"
     var
         TenantMedia_LT: Record "Tenant Media";
         TenantMediaSet_LT: Record "Tenant Media Set";
-        DotNetFunctions_LC: Codeunit "DotNet Exception Handler";
+        FashionDocument_LT: Record "BET FN Fashion Document";
         FileManagement_LC: Codeunit "File Management";
         FullPictureFileName_L: Text;
         OutStream_L: OutStream;
         PK_L: array[4] of Text;
         EntryNo_L: Integer;
-        FashionDocument_LT: Record "BET FN Fashion Document";
         I_L: Integer;
         Text001_L: Label 'No Item Picture for %1 %2 exists.';
     begin
         FashionDocument_PT.Reset();
         FashionDocument_PT.SetCurrentKey("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Default Picture");
-        FashionDocument_PT.SetRange("Source Table", DATABASE::Item);
+        FashionDocument_PT.SetRange("Source Table", Database::Item);
         FashionDocument_PT.Ascending(false);
         FashionDocument_PT.SetRange("Source Field 1", Item_PTT."No.");
         PictureCount_G := FashionDocument_PT.Count;

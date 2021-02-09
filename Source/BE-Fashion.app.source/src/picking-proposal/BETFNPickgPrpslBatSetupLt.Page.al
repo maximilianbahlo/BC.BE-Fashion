@@ -7,7 +7,7 @@ page 5407853 "BET FN PickgPrpsl Bat Setup Lt"
     // beterna MTH 28.09.2018 Objekt angelegt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Picking Proposal Batch Setup List';
     CardPageID = "BET FN PickgPrpsl Bat SetupCrd";
     Editable = false;

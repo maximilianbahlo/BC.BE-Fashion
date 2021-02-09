@@ -7,8 +7,6 @@ page 5232626 "BET FN Posted Pr Mgt Dtl Lns"
     // BEDAV CZ Mai 2013 komplett überarbeitet
     // BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Posted Price Management Detail Lines';
     DelayedInsert = false;
     DeleteAllowed = false;
@@ -17,6 +15,7 @@ page 5232626 "BET FN Posted Pr Mgt Dtl Lns"
     ModifyAllowed = false;
     PageType = List;
     SourceTable = "BET FN Posted Price Mgt Dtl Ln";
+    UsageCategory = None;
 
     layout
     {

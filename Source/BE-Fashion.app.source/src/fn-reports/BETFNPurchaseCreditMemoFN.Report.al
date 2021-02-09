@@ -16,7 +16,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     // beterna CLI 05.11.2018 #1087 PrintSize
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseCreditMemoFN.rdlc';
 

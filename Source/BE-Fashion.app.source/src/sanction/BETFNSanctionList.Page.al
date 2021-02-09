@@ -5,7 +5,7 @@
 page 5407667 "BET FN Sanction List"
 {
     ApplicationArea = All;
-    Caption = 'Sanction List';
+    Caption = 'Sanctions';
     CardPageID = "BET FN Sanction Card";
     Editable = false;
     PageType = List;

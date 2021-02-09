@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 83 "Item Journal Line".
-/// Modules: [cronus-object-functions] [consignment] [sales-bonus]
+/// Modules: [cronus-object-functions] [consignment] [sales-bonus] [be-commerce]
 /// </summary>
 codeunit 5407850 "BET FN T83ItemJournalLineEH"
 {
@@ -47,9 +47,13 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
     local procedure OnValidateItemNoOnAfterGetItem_FN(var ItemJournalLine: Record "Item Journal Line"; Item: Record Item)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
+        BETFNWSMgt: Codeunit "BET FN WS Mgt";
     begin
         // [cronus-object-functions] Fill FN fields on item journal line from item.
         ItemJournalLineFunctions_LC.FillFNFieldsInItemJnlLineFromItem(ItemJournalLine, Item);
+
+        // [be-commerce]
+        BETFNWSMgt.SetWebshopItemFlagOnItemJnlLine(ItemJournalLine, Item);
     end;
 
 
@@ -70,7 +74,6 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
     begin
-        // beterna SKe 28.01.2020
         // [cronus-object-functions] Create FN dimensions for item no.
         ItemJournalLineFunctions_LC.CreateFNDimForItemNo(Rec);
 

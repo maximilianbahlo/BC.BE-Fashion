@@ -6,7 +6,7 @@ page 5138707 "BET FN Fashion Documents"
 {
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Fashion Documents';
     DataCaptionExpression = Caption();
@@ -28,18 +28,18 @@ page 5138707 "BET FN Fashion Documents"
                 field("Attachment Type"; "Attachment Type")
                 {
                     ApplicationArea = All;
-                    Visible = HasDocType_G;
                     ToolTip = 'Specifies the attachment type for the fashion document.';
+                    ShowMandatory = true;
 
                     trigger OnValidate()
                     begin
+                        CurrPage.SaveRecord();
                         AttachmentTypeOnAfterValidate();
                     end;
                 }
                 field("Attachment Type Description"; "Attachment Type Description")
                 {
                     ApplicationArea = All;
-                    Visible = HasDocType_G;
                     ToolTip = 'Specifies the attachment type description for the fashion document.';
                 }
                 field("Default Picture"; "Default Picture")
@@ -86,6 +86,11 @@ page 5138707 "BET FN Fashion Documents"
                     ApplicationArea = All;
                     Editable = IsExternal_G;
                     ToolTip = 'Specifies the url of an external stored file.';
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.SaveRecord();
+                    end;
                 }
                 field("File Name"; "File Name")
                 {
@@ -148,20 +153,28 @@ page 5138707 "BET FN Fashion Documents"
                     Visible = Source4Visible_G;
                     ToolTip = 'Specifies the primary key field 4 of the source table.';
                 }
-                field("Last Date Modified"; "Last Date Modified")
+                field(SystemModifiedAt; Rec.SystemModifiedAt)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the last modification date.';
+                    Tooltip = 'Indicates the time at which the data record was modifed.';
                 }
-                field("Last Time Modified"; "Last Time Modified")
+                field(SystemModifiedBy; Rec.SystemModifiedBy)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the last modification time.';
+                    Tooltip = 'Specifies the user who modified the data record.';
+                    Visible = false;
                 }
-                field("Last User Modified"; "Last User Modified")
+                field(SystemCreatedAt; Rec.SystemCreatedAt)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the last modification user.';
+                    Tooltip = 'Indicates the time at which the data record was created.';
+                    Visible = false;
+                }
+                field(SystemCreatedBy; Rec.SystemCreatedBy)
+                {
+                    ApplicationArea = All;
+                    Tooltip = 'Specifies the user who created the data record.';
+                    Visible = false;
                 }
             }
         }
@@ -189,18 +202,34 @@ page 5138707 "BET FN Fashion Documents"
     {
         area(processing)
         {
-            action(MovePictures)
+            action("Upload File")
             {
                 ApplicationArea = All;
-                Caption = 'Move Pictures';
-                Tooltip = 'Move Pictures';
-                Image = Picture;
+                Caption = 'Upload';
+                Ellipsis = true;
+                Image = Import;
+                ToolTip = 'Upload file and store as embedded fashion document.';
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                 begin
-                    FashionDocumentMgt.MovePictures();
+                    FashionDocumentMgt_LC.ImportNewFileWithSourceArray(SourceArray_G, TableNo_G);
+                    CurrPage.Update();
+                end;
+            }
+            action("New Ext. File Doc.")
+            {
+                ApplicationArea = All;
+                Caption = 'New (External)';
+                Image = New;
+                ToolTip = 'Create new fashion document that is stored external (URL).';
+
+                trigger OnAction()
+                var
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                begin
+                    FashionDocumentMgt_LC.CreateNewFNDocWithSourceArrayForExternalFile(SourceArray_G, TableNo_G, '');
                 end;
             }
             action(TakePicture)
@@ -209,6 +238,7 @@ page 5138707 "BET FN Fashion Documents"
                 Caption = 'Take Picture';
                 Image = Camera;
                 ToolTip = 'Activate the camera on the device.';
+                visible = false;
 
                 trigger OnAction()
                 var
@@ -226,22 +256,6 @@ page 5138707 "BET FN Fashion Documents"
                         Media.ImportStream(InStream_L, 'Camera')
                 end;
             }
-            action("Upload File")
-            {
-                ApplicationArea = All;
-                Caption = 'Upload';
-                Ellipsis = true;
-                Image = Import;
-                ToolTip = 'Upload file and store as embedded fashion document.';
-
-                trigger OnAction()
-                var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                begin
-                    FashionDocumentMgt_LC.ImportNewFileWithSourceArray(SourceArray_G, TableNo_G);
-                    CurrPage.Update();
-                end;
-            }
             action("Upload Camera Dir.")
             {
                 ApplicationArea = All;
@@ -249,6 +263,7 @@ page 5138707 "BET FN Fashion Documents"
                 Ellipsis = true;
                 Image = Import;
                 ToolTip = 'Upload all files that are stored in the defined photo camera directory.';
+                visible = false;
 
                 trigger OnAction()
                 var
@@ -268,14 +283,14 @@ page 5138707 "BET FN Fashion Documents"
                     Photos_LP.RunModal();
                 end;
             }
-            action("E&xport")
+            action("Download")
             {
                 ApplicationArea = All;
-                Caption = 'E&xport';
+                Caption = 'Download';
                 Ellipsis = true;
                 Image = Export;
                 ShortCutKey = 'Shift+Ctrl+L';
-                ToolTip = 'Export embedded file.';
+                ToolTip = 'Download embedded file.';
 
                 trigger OnAction()
                 var
@@ -284,13 +299,13 @@ page 5138707 "BET FN Fashion Documents"
                     FashionDocumentMgt_LC.ExportDocumentToClientFile(Rec);
                 end;
             }
-            action(Remove)
+            action(Delete)
             {
                 ApplicationArea = All;
-                Caption = 'Remove';
+                Caption = 'Delete';
                 Ellipsis = true;
                 Image = Delete;
-                ToolTip = 'Remove fashion document.';
+                ToolTip = 'Delete fashion document.';
 
                 trigger OnAction()
                 var
@@ -299,18 +314,24 @@ page 5138707 "BET FN Fashion Documents"
                     FashionDocumentMgt_LC.RemoveDocument(Rec, true);
                 end;
             }
-            action("New Ext. File Doc.")
+            action(OpenURL)
             {
                 ApplicationArea = All;
-                Caption = 'New (External)';
-                Image = New;
-                ToolTip = 'Create new fashion document that is stored external (URL).';
+                Image = DocInBrowser;
+                Caption = 'Open URL';
+                Promoted = true;
+                PromotedCategory = Process;
+                ToolTip = 'Open URL in default browser';
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
+                    FileNotExtErr: Label 'File is not external.';
                 begin
-                    FashionDocumentMgt_LC.CreateNewFNDocWithSourceArrayForExternalFile(SourceArray_G, TableNo_G, '');
+                    if Rec."Storage Type" <> Rec."Storage Type"::External then
+                        Error(FileNotExtErr);
+
+                    Rec.TestField("Storage Pointer");
+                    Hyperlink(Rec."Storage Pointer");
                 end;
             }
         }
@@ -327,7 +348,6 @@ page 5138707 "BET FN Fashion Documents"
     end;
 
     var
-        HasDocType_G: Boolean;
         Source1Visible_G: Boolean;
         Source2Visible_G: Boolean;
         Source3Visible_G: Boolean;
@@ -378,7 +398,6 @@ page 5138707 "BET FN Fashion Documents"
     begin
         FashionDocTypesAssigned_LT.Reset();
         FashionDocTypesAssigned_LT.SetRange("Source Table", RecRef_PRR.Number());
-        HasDocType_G := not FashionDocTypesAssigned_LT.IsEmpty();
 
         FashionDocumentSourceTables_LT.Get(RecRef_PRR.Number());
         ShowColour_G := FashionDocumentSourceTables_LT."Show Colour Code";

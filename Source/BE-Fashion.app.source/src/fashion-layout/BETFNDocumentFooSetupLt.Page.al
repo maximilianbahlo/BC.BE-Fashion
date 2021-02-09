@@ -5,7 +5,7 @@
 page 5407828 "BET FN Document Foo Setup Lt"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Document Footer Setup List';
     CardPageID = "BET FN Document Foo Setup Crd";
     PageType = List;

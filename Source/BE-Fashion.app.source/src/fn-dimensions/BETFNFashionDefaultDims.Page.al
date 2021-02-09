@@ -5,7 +5,7 @@
 page 5079361 "BET FN Fashion Default Dims"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Fashion Default Dimensions';
     PageType = List;
     SourceTable = "BET FN Fashion Default Dim";

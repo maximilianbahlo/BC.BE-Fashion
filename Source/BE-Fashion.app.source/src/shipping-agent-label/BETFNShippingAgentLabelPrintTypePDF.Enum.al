@@ -1,0 +1,41 @@
+/// <summary>
+/// Defines the shipping agent label print types of PDF.
+/// 
+/// Modules: [shipping-agent-label]
+/// </summary>
+enum 5079213 "BET FN Shipping Agent Label Print Type PDF"
+{
+    Extensible = true;
+
+    /// <summary>
+    /// Windows defined program.
+    /// </summary>
+    value(0; "Windows Def. Prog.")
+    {
+        Caption = 'Windows Def. Prog.';
+    }
+
+    /// <summary>
+    /// Adobe Acrobat.
+    /// </summary>
+    value(1; Acrobat)
+    {
+        Caption = 'Acrobat';
+    }
+
+    /// <summary>
+    /// Ghostscript.
+    /// </summary>
+    value(2; Ghostscript)
+    {
+        Caption = 'Ghostscript';
+    }
+
+    /// <summary>
+    /// Sumatra PDF.
+    /// </summary>
+    value(3; "Sumatra PDF")
+    {
+        Caption = 'Sumatra PDF';
+    }
+}

@@ -5,7 +5,7 @@
 page 5079423 "BET FN OUT INVOIC List"
 {
     ApplicationArea = All;
-    Caption = 'OUT INVOIC List';
+    Caption = 'OUT INVOICs';
     CardPageID = "BET FN OUT INVOIC";
     DeleteAllowed = false;
     Editable = false;

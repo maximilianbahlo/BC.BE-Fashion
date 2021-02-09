@@ -7,7 +7,7 @@ page 5079234 "BET FN ID No Rem Qty"
     // FN CLI 15.12.15 Textlänge für Variable LocName_G geändert Text 30 -> Text 50
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Ident No. Remaining Quantity';
     DataCaptionFields = "Lot No.";
     Editable = false;

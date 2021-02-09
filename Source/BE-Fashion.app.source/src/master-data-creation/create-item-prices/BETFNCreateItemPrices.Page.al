@@ -9,7 +9,7 @@ page 5232573 "BET FN Create Item Prices"
     // beterna MTH 27.11.17 aus camano
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Create Item Prices';
     DeleteAllowed = false;
     InsertAllowed = false;

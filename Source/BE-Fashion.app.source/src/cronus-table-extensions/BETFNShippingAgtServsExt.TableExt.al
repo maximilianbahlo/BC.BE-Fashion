@@ -1,6 +1,6 @@
 /// <summary>
-/// [cronus-table-extensions]
-/// Modules: 
+/// 
+/// Modules: [cronus-table-extensions]
 /// </summary>
 tableextension 5232678 "BET FN Shipping Agt Servs Ext" extends "Shipping Agent Services"
 {

@@ -5,7 +5,7 @@
 page 5079390 "BET FN Consignment Invoice Ent"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Consignment Invoice Entry';
     Editable = false;
     PageType = List;

@@ -40,7 +40,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     var
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
-        PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         if not Rec.IsTemporary() then
             if RunTrigger then begin
@@ -50,11 +50,11 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
                 // [intercompany] Check if action is allowed for linked IC document.
                 ICPostingMgt_LC.PurchLineCheckChange(Rec, 0);
 
-                // [cronus-object-functions] Reset "Quantity in Invoice" on purchase receipt line.
-                PurchaseLineFunctions_LC.ResetQuantityInInvoice(Rec);
+                // [[invoiced-qty] Reset "Quantity in Invoice" on purchase receipt line.
+                BETFNInvoicedQtyMgt.ResetQuantityInInvoice(Rec);
 
-                // [cronus-object-functions] Reset "Quantity in Cr. Memo" on return shipment line.
-                PurchaseLineFunctions_LC.ResetQuantityInCrMemo(Rec);
+                // [invoiced-qty] Reset "Quantity in Cr. Memo" on return shipment line.
+                BETFNInvoicedQtyMgt.ResetQuantityInCrMemo(Rec);
             end;
     end;
 
@@ -184,16 +184,17 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     local procedure OnAfterValidateQuantity_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+        BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
     begin
         if not Rec.IsTemporary() then begin
             // [component-providing] Set "Amount (LCY)" to zero if amount/quantity is zero.
             PurchaseLineFunctions_LC.ResetAmountLCY(Rec);
 
-            // [cronus-object-functions] Update "Quantity in Invoice" on.
-            PurchaseLineFunctions_LC.UpdateQuantityInInvoice(Rec, xRec);
+            // [invoiced-qty] Update "Quantity in Invoice" on.
+            BETFNInvoicedQtyMgt.UpdateQuantityInInvoice(Rec, xRec);
 
-            // [cronus-object-functions] Update "Quantity in Cr. Memo".
-            PurchaseLineFunctions_LC.UpdateQuantityInCrMemo(Rec, xRec);
+            // [invoiced-qty] Update "Quantity in Cr. Memo".
+            BETFNInvoicedQtyMgt.UpdateQuantityInCrMemo(Rec, xRec);
         end;
     end;
 

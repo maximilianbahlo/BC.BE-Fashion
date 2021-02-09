@@ -1,6 +1,6 @@
 /// <summary>
 /// Codeunit contains event subscribers for table 7311 "Warehouse Journal Line".
-/// Modules: [cronus-object-functions]
+/// Modules: [cronus-object-functions] [be-commerce]
 /// </summary>
 codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
 {
@@ -35,9 +35,17 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
     local procedure OnAfterValidateItemNo(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     var
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
+        BETFNWSMgt: Codeunit "BET FN WS Mgt";
+        Item: Record Item;
     begin
-        // [cronus-object-functions]
-        WhseJnlLineFunctions_LC.OnAfterValidateItemNo_FN(Rec, xRec, CurrFieldNo);
+        // Get records for following subscribers
+        WhseJnlLineFunctions_LC.GetItem(Item, Rec, xRec, CurrFieldNo);
+
+        // [cronus-object-functions] fill fn fields.
+        WhseJnlLineFunctions_LC.FillFNFieldsOnWhseJnlLineFromItem(Rec, xRec, CurrFieldNo, Item);
+
+        // [be-commerce] set webshop item flag.
+        BETFNWSMgt.SetWebshopItemFlagOnWhseJnlLine(Rec, xRec, CurrFieldNo, Item);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", 'OnAfterValidateEvent', 'Variant Code', false, false)]

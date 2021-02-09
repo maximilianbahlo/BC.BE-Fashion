@@ -7,7 +7,7 @@ report 5079415 "BET FN Package Content Label"
     // beterna CLI 05.03.19 Code-Isolierung: Anpassung Variable FormatAddr_LC in Trigger "Package Header - OnAfterGetRecord" (COD365 -> COD5079419)
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PackageContentLabel.rdlc';
 

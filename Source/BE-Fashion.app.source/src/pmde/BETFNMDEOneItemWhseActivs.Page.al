@@ -10,6 +10,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     ModifyAllowed = false;
     PageType = Document;
     PromotedActionCategories = 'New,Process,Report,Information';
+    UsageCategory = None;
 
     layout
     {

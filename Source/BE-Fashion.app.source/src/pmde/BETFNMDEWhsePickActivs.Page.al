@@ -8,6 +8,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
     DataCaptionExpression = Text001_G;
     Editable = false;
     SourceTable = "BET FN MDE Cue";
+    UsageCategory = None;
 
     layout
     {

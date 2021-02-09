@@ -50,18 +50,6 @@ codeunit 5079410 "BET FN Item Functions"
     end;
 
     [Scope('OnPrem')]
-    procedure WebshopCallUpdateItem(var Item_PT: Record Item; var xItem_PT: Record Item)
-    var
-        WebshopMgt_LC: Codeunit "BET FN WS Mgt";
-    begin
-        // beterna OST 12.01.18
-        if Item_PT.IsTemporary() then
-            exit;
-
-        WebshopMgt_LC.CallUpdateItemFromItem(Item_PT, xItem_PT, '');  // Fashion [be-commerce]
-    end;
-
-    [Scope('OnPrem')]
     procedure UpdateWeights(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";

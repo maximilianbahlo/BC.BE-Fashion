@@ -5,7 +5,7 @@
 page 5138725 "BET FN Collection Line"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Collection Line';
     PageType = List;
     SourceTable = "BET FN Collection Line";

@@ -2529,7 +2529,6 @@ codeunit 5079202 "BET FN Matrix Mgt"
                 SalesLine_LT."Document Type" := "Sales Document Type".FromInteger(MatrixBuffer_PT."Source Subtype");
                 SalesLine_LT."Document No." := MatrixBuffer_PT."Source No.";
                 SalesLine_LT."Line No." := NextLineNo_L;
-                SalesLine_LT.Insert(true);
 
                 SalesLine_LT.SetHideValidationDialog(true);
                 SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
@@ -2547,7 +2546,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     SalesLine_LT.Validate("BET FN Suggested Retail Price", MatrixBuffer_PT."Price 2");
                 SalesLine_LT.Validate("Shipment Date", MatrixBuffer_PT."Delivery Date");
                 SalesLine_LT."BET FN Latest Shipment Date" := MatrixBuffer_PT."Delivery Date 2";
-                SalesLine_LT.Modify(true);
+                SalesLine_LT.Insert(true);
             end;
     end;
 

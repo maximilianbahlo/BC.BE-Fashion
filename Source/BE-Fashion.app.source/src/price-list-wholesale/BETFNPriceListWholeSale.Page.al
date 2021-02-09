@@ -5,7 +5,7 @@
 page 5079397 "BET FN Price List Whole Sale"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Price List Whole Sale';
     PageType = Document;
     SourceTable = "BET FN Price List Whole Sale";

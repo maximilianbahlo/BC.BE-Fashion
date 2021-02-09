@@ -4,10 +4,10 @@
 /// </summary>
 page 5079339 "BET FN Photo Confirmation"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Photo Confirmation';
     PageType = Card;
+    UsageCategory = None;
 
     layout
     {

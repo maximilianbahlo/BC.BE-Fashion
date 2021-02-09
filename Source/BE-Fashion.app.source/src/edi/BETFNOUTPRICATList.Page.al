@@ -5,7 +5,7 @@
 page 5079455 "BET FN OUT PRICAT List"
 {
     ApplicationArea = All;
-    Caption = 'OUT PRICAT List';
+    Caption = 'OUT PRICATs';
     CardPageID = "BET FN OUT PRICAT";
     DeleteAllowed = false;
     Editable = false;

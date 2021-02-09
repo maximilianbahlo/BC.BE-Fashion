@@ -8,7 +8,7 @@ page 5232700 "BET FN Posted Grat Doc"
     // BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = History;
     Caption = 'Posted Gratification Document';
     DataCaptionFields = "No.", Description;
     DeleteAllowed = false;

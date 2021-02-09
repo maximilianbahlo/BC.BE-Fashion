@@ -11,7 +11,7 @@ page 5138731 "BET FN Status Colours"
     DataCaptionFields = Status;
     PageType = List;
     SourceTable = "BET FN Status Colours";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

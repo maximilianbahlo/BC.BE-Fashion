@@ -495,8 +495,8 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
             action("BET FN Advices")
             {
                 ApplicationArea = All;
-                Caption = 'Advices';
-                Tooltip = 'Advices';
+                Caption = 'Posted Advices';
+                Tooltip = 'Posted Advices';
                 Image = ViewPostedOrder;
                 RunObject = Page "BET FN Posted Advice List";
                 RunPageLink = "First Order No." = FIELD("No.");

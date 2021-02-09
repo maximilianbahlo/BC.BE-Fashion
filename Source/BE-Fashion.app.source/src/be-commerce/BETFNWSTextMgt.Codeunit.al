@@ -26,11 +26,11 @@ codeunit 5407544 "BET FN WS Text Mgt"
         UseInternalEditor_L: Boolean;
         ConfirmExtTypeConversion_L: Boolean;
         Caption_L: Text;
-        WebChannelMustBeEnteredErr: Label 'Webchannel must be filled.';
+        WebshopChannelMustBeEnteredErr: Label 'Webshop Channel must be filled.';
     begin
         // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
         if WebshopChannel_P = '' then
-            Error(WebChannelMustBeEnteredErr);
+            Error(WebshopChannelMustBeEnteredErr);
 
         WebshopChannel_LT.Get(WebshopChannel_P);
         UseInternalEditor_L := WebshopChannel_LT."Use Internal Editor";
@@ -215,12 +215,12 @@ codeunit 5407544 "BET FN WS Text Mgt"
     [Scope('OnPrem')]
     procedure FindOrCreateText(Item_PT: Record Item; ColourCode_P: Code[35]; LanguageCode_P: Code[10]; Type_P: Integer; WebshopChannel_P: Code[20]; var TableTranslation_PT: Record "BET FN Table Translation")
     var
-        WebChannelMustBeFilledErr: Label 'Webchannel must be filled.';
+        WebshopChannelMustBeFilledErr: Label 'Webshop Channel must be filled.';
     begin
         // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
 
         if WebshopChannel_P = '' then
-            Error(WebChannelMustBeFilledErr);
+            Error(WebshopChannelMustBeFilledErr);
 
         if not GetText(Item_PT, ColourCode_P, LanguageCode_P, Type_P, WebshopChannel_P, TableTranslation_PT) then begin
             Clear(TableTranslation_PT);

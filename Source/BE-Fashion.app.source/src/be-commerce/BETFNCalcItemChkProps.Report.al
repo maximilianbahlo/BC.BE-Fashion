@@ -5,7 +5,7 @@
 report 5407541 "BET FN Calc Item Chk Props"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     ProcessingOnly = true;
     UseRequestPage = true;
 

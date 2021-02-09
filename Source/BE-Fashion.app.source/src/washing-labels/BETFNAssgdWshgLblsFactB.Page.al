@@ -6,7 +6,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
 {
     // BEDAV FD 17.03.16 Editable = No
 
-    Caption = 'Model assigned Washing Labels';
+    Caption = 'Assigned Washing Labels';
     CardPageID = "BET FN Assgd Wshg Lbls FactB";
     Editable = false;
     PageType = ListPart;

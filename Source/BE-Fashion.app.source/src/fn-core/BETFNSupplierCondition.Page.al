@@ -4,12 +4,12 @@
 /// </summary>
 page 5079256 "BET FN Supplier Condition"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Supplier Condition';
     DataCaptionFields = "Source No.";
     PageType = Card;
     SourceTable = "BET FN Supplier Condition";
+    UsageCategory = None;
 
     layout
     {

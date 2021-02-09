@@ -9,7 +9,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
     // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (xColour_G, IngredientColour_G, MATRIX_CellData, ... Code10 => Code35)
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Prod. BOM Colour Matrix';
     DeleteAllowed = false;
     InsertAllowed = false;

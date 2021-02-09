@@ -11,7 +11,7 @@ page 5232704 "BET FN Control Line Co Setup"
     Caption = 'Controll Line Company Setup';
     PageType = List;
     SourceTable = "BET FN Control Line Co Setup";
-    UsageCategory = Lists;
+    UsageCategory = Administration;
 
     layout
     {

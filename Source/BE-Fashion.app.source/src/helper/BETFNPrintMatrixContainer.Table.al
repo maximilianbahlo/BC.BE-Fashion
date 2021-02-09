@@ -1171,7 +1171,7 @@ table 5079403 "BET FN Print Matrix Container"
 
             Caption = 'Source Table';
             DataClassification = CustomerContent;
-            TableRelation = Object.ID WHERE(Type = CONST(Table));
+            TableRelation = AllObj."Object ID" WHERE("Object Type" = CONST(Table));
         }
     }
 

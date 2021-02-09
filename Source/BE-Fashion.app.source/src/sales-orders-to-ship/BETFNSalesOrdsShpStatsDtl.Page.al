@@ -7,7 +7,7 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
     // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'SalesOrdersToShipStatiDetail';
     DeleteAllowed = false;
     InsertAllowed = false;

@@ -7,7 +7,7 @@ page 5079492 "BET FN IN INVOIC Lines"
     // BEDAV SK 26.03.12 BTE V.15: Neu Felder 1043..1062
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'IN INVOIC Lines';
     DeleteAllowed = false;
     Editable = false;

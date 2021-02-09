@@ -8,7 +8,7 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
     // beterna CLI 27.03.18 benutzerdefinierter Code im RDLC angepasst
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PrintRegInvRestLine.rdlc';
 

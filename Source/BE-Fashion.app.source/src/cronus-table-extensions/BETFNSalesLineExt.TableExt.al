@@ -418,7 +418,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
             begin
                 // [commission]
-                CommissionMgt_LC.UpdateSalesCommissionLines(FieldCaption("BET FN Commission Code"), Rec);
+                CommissionMgt_LC.UpdateSalesCommissionLines(FieldName("BET FN Commission Code"), Rec);
             end;
         }
         field(5079368; "BET FN No Of Commission Lines"; Integer)

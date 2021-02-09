@@ -5,7 +5,7 @@
 report 5138634 "BET FN Planning Fin Yr 12 Mths"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PlanningFinYear12Months.rdlc';
     Caption = 'Planning Fin. Year 12 Monaths';

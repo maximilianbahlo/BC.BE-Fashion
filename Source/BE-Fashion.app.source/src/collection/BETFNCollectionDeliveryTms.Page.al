@@ -5,7 +5,7 @@
 page 5138730 "BET FN Collection Delivery Tms"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Collection Delivery Terms';
     DelayedInsert = true;
     PageType = List;

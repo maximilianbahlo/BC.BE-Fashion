@@ -5,7 +5,7 @@
 page 5079456 "BET FN IN PRICAT NewVendItemNo"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'IN PRICAT New Vendor Item No.';
     DeleteAllowed = false;
     Editable = false;

@@ -6,6 +6,7 @@ page 5407720 "BET FN MDE SKU Information"
 {
     Caption = 'MDE SKU Information';
     Editable = false;
+    UsageCategory = None;
 
     layout
     {

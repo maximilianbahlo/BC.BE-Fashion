@@ -13,6 +13,7 @@ page 5407681 "BET FN Scan Check List"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Scan Check Header";
+    UsageCategory = None;
 
     layout
     {

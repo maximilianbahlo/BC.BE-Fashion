@@ -7,7 +7,7 @@ page 5079283 "BET FN ID No Reserv Entrs"
     // BEDAV USC 12.04.12 BOM Journal Line entfernt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Reservation Entries';
     DataCaptionExpression = TextCaption();
     InsertAllowed = false;

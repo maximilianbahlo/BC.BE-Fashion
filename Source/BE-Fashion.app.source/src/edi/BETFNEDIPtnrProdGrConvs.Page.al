@@ -7,7 +7,7 @@ page 5407775 "BET FN EDI Ptnr Prod Gr Convs"
     // BEDAV BL 10.03.2016 : erstellt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'EDI Product Group Conversions';
     DelayedInsert = true;
     PageType = List;

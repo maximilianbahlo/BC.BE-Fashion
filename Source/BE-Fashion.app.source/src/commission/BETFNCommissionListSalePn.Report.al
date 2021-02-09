@@ -8,7 +8,7 @@ report 5079373 "BET FN Commission List SalePn"
 
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/CommissionListSalesperson.rdlc';
 

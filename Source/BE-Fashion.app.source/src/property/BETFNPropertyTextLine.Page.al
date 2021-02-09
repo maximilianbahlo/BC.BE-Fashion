@@ -5,7 +5,7 @@
 page 5138710 "BET FN Property Text Line"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Property Text Line';
     DataCaptionFields = "Text Code";

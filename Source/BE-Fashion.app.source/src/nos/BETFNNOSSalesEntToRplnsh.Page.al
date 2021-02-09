@@ -11,7 +11,7 @@ page 5079365 "BET FN NOS Sales Ent To Rplnsh"
     Editable = false;
     PageType = List;
     SourceTable = "BET FN NOS Sales Ent To Rplnsh";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

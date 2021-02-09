@@ -9,7 +9,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
     Caption = 'Fashion Document Source Tables';
     PageType = List;
     SourceTable = "BET FN Fashion Doc Src Tabs";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {
@@ -27,18 +27,12 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                         CurrPage.Update();
                     end;
                 }
-                field(TableCaption; TableCaption_G)
+                field("Source Table Name"; "Source Table Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the caption of the source table.';
-                    Caption = 'Table Caption';
+                    ToolTip = 'Specifies the name of the source table.';
+                    Caption = 'Table Name';
                     Editable = false;
-                    Enabled = false;
-                }
-                field("Document Storage Type"; "Document Storage Type")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the storage type of the file.';
                 }
                 field("Show Colour Code"; "Show Colour Code")
                 {
@@ -54,6 +48,11 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies if the default image will also be stored on the media field of the item an colours assigned table.';
+                }
+                field("No. of Assigned Att. Types"; "No. of Assigned Att. Types")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the number of assigned attachment types.';
                 }
             }
         }
@@ -74,63 +73,56 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
     {
         area(navigation)
         {
-            group("Fashion Doc. Source Tables")
+            action(DocTypes)
             {
-                Caption = 'Fashion Doc. Source Tables';
-                action(DocTypes)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Assigned Attachment Types';
-                    Image = EditList;
-                    Promoted = true;
-                    PromotedOnly = true;
-                    PromotedCategory = Process;
-                    PromotedIsBig = true;
-                    ToolTip = 'Show the assigned attachment types.';
+                ApplicationArea = All;
+                Caption = 'Assigned Attachment Types';
+                Image = EditList;
+                Promoted = true;
+                PromotedOnly = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                ToolTip = 'Show the assigned attachment types.';
 
-                    trigger OnAction()
-                    var
-                        FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
-                        FashionDocTypesAssigned_LP: Page "BET FN Fashion Doc Typ Assgd";
-                    begin
-                        if "Source Table No." = 0 then
-                            exit;
+                trigger OnAction()
+                var
+                    FashionDocTypesAssigned_LT: Record "BET FN Fashion Doc Typ Assgd";
+                    FashionDocTypesAssigned_LP: Page "BET FN Fashion Doc Typ Assgd";
+                begin
+                    if "Source Table No." = 0 then
+                        exit;
 
-                        FashionDocTypesAssigned_LT.Reset();
-                        FashionDocTypesAssigned_LT.FilterGroup(2);
-                        FashionDocTypesAssigned_LT.SetRange("Source Table", "Source Table No.");
-                        FashionDocTypesAssigned_LT.FilterGroup(0);
-                        FashionDocTypesAssigned_LP.SetTableView(FashionDocTypesAssigned_LT);
-                        FashionDocTypesAssigned_LP.RunModal();
-                    end;
-                }
+                    FashionDocTypesAssigned_LT.Reset();
+                    FashionDocTypesAssigned_LT.FilterGroup(2);
+                    FashionDocTypesAssigned_LT.SetRange("Source Table", "Source Table No.");
+                    FashionDocTypesAssigned_LT.FilterGroup(0);
+                    FashionDocTypesAssigned_LP.SetTableView(FashionDocTypesAssigned_LT);
+                    FashionDocTypesAssigned_LP.RunModal();
+                end;
+            }
+            action("All Tables")
+            {
+                ApplicationArea = All;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Caption = 'All Tables';
+                RunObject = Page "All Objects";
+                RunPageLink = "Object Type" = CONST(Table);
+                Image = Table;
+            }
+            action("All Tables2")
+            {
+                ApplicationArea = All;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                Caption = 'All Tables';
+                RunObject = Page "Customer List";
+                Image = Table;
             }
         }
     }
 
-    trigger OnAfterGetRecord()
-    begin
-        GetTableCaption();
-        IsNotEmbed_G := "Document Storage Type" <> "Document Storage Type"::Embedded;
-    end;
-
-    var
-        TableCaption_G: Text[250];
-        IsNotEmbed_G: Boolean;
-
-    [Scope('OnPrem')]
-    procedure GetTableCaption()
-    var
-        Object_LT: Record "Object";
-    begin
-        Clear(TableCaption_G);
-        Object_LT.Reset();
-        Object_LT.SetRange(Type, Object_LT.Type::Table);
-        Object_LT.SetRange(ID, "Source Table No.");
-        if Object_LT.FindFirst() then begin
-            Object_LT.CalcFields(Caption);
-            TableCaption_G := Object_LT.Caption;
-        end;
-    end;
 }
 

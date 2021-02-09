@@ -1,3 +1,7 @@
+/// <summary>
+/// Creates a toggle field.
+/// Modules: [controladdin]
+/// </summary>
 controladdin "BET FN ToggleSwitch"
 {
     RequestedHeight = 30;

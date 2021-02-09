@@ -2535,7 +2535,6 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         SalesLine_LT."Document Type" := SalesHeader_LT."Document Type";
                         SalesLine_LT."Document No." := SalesHeader_LT."No.";
                         SalesLine_LT."Line No." := LineNo_L;
-                        SalesLine_LT.Insert(true);
 
                         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
                         SalesLine_LT.Validate("No.", BranchDistributionLine_LT."Item No.");
@@ -2543,7 +2542,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         SalesLine_LT.Validate("BET FN Size Run", BranchDistributionLine_LT."Size Run");
                         SalesLine_LT.Validate("BET FN Size", Size_L);
                         SalesLine_LT.Validate(Quantity, Qty_L);
-                        SalesLine_LT.Modify();
+                        SalesLine_LT.Insert(true);
                     end;
                 end;
                 BranchDistributionLine_LT.Stored := true;

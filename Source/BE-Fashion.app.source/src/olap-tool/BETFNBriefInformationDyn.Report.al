@@ -10,7 +10,7 @@ report 5407612 "BET FN Brief Information Dyn"
     // FN CLI 27.01.16 Fkt. CheckDetailGroupingFilter eingefügt
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/BriefInfoDynamic.rdlc';
 

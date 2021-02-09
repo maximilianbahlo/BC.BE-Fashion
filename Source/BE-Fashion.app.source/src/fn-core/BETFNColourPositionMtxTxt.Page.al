@@ -5,7 +5,7 @@
 page 5138682 "BET FN Colour Position Mtx Txt"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Colour Position Matrix Text';
     DelayedInsert = true;

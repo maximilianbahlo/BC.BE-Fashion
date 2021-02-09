@@ -906,8 +906,6 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         SalesLine_LT."Document Type" := SalesHeader_PT."Document Type";
         SalesLine_LT."Document No." := SalesHeader_PT."No.";
         SalesLine_LT."Line No." := NextLineNo_L;
-        SalesLine_LT.Insert(true);
-
         SalesLine_LT.SetHideValidationDialog(true); //BEDAV BL 13.07.2016
 
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
@@ -927,7 +925,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         if EDIPartner_LT."Use IN ORDERS Prices" then
             SalesLine_LT.Validate("Unit Price", INORDERSLine_PT."Net Price (internal)");
 
-        SalesLine_LT.Modify();
+        SalesLine_LT.Insert(true);
     end;
 
     [Scope('OnPrem')]

@@ -5,7 +5,7 @@
 page 5407838 "BET FN Purchase Comp Lns Lt"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Purchase Component Lines';
     DeleteAllowed = false;
     Editable = false;

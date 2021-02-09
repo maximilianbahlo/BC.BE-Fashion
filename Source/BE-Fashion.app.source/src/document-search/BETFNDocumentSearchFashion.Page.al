@@ -7,7 +7,7 @@ page 5407525 "BET FN Document Search Fashion"
     // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'BE-Fashion Document Search';
     DataCaptionExpression = DocumentSearchLbl;
     DeleteAllowed = false;

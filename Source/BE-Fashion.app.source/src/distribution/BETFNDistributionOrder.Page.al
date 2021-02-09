@@ -6,13 +6,12 @@ page 5079293 "BET FN Distribution Order"
 {
     // BEDAV DAN #790 13.12.2016 Optimierung Modul
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Distribution Order';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Document;
     SourceTable = "BET FN Distribution Hdr Sale";
+    UsageCategory = None;
 
     layout
     {

@@ -8,6 +8,7 @@ page 5407723 "BET FN MDE Package Information"
     Editable = false;
     SourceTable = "BET FN Package Header";
     SourceTableTemporary = true;
+    UsageCategory = None;
 
     layout
     {

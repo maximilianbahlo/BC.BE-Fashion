@@ -9,8 +9,6 @@ page 5407784 "BET FN IN ORDERS Archive"
     // BEDAV BL 01.02.2017 : Page Layout vereinheitlichen
     // beterna BL 30.07.2018 : Layout
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'IN ORDERS Archive';
     DeleteAllowed = false;
     Editable = false;
@@ -18,6 +16,7 @@ page 5407784 "BET FN IN ORDERS Archive"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN IN ORDERS Header Arch";
+    UsageCategory = None;
 
     layout
     {

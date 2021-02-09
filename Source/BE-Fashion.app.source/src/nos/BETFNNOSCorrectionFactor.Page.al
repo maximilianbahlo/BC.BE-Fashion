@@ -10,7 +10,7 @@ page 5079225 "BET FN NOS Correction Factor"
     Caption = 'NOS Correction Factor';
     PageType = List;
     SourceTable = "BET FN NOS Correction Factor";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

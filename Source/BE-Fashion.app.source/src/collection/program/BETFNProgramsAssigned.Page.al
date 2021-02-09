@@ -5,7 +5,7 @@
 page 5079229 "BET FN Programs Assigned"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Programs Assigned';
     DataCaptionFields = "Vendor No.", Brand;
     PageType = List;

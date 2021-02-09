@@ -8,8 +8,6 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     // BEDAV USC 13.07.16 Netto-Werte nicht negativ darstellen (Ticket 720)
     // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Sales per Location an Period';
     DataCaptionExpression = SalesPerLocationAndPeriodLbl;
     DeleteAllowed = false;
@@ -21,6 +19,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     ShowFilter = true;
     SourceTable = Location;
     SourceTableView = WHERE("BET FN Active" = CONST(true));
+    UsageCategory = None;
 
     layout
     {

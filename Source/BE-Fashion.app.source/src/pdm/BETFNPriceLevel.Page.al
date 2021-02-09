@@ -8,7 +8,7 @@ page 5138698 "BET FN Price Level"
     Caption = 'Price Level';
     PageType = List;
     SourceTable = "BET FN Price Level";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

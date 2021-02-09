@@ -8,7 +8,7 @@ page 5079433 "BET FN IN DESADV Archive List"
     // BEDAV BL 02.02.2017 : Layout
 
     ApplicationArea = All;
-    Caption = 'IN DESADV Archive List';
+    Caption = 'IN DESADV Archives';
     CardPageID = "BET FN IN DESADV Archive";
     DeleteAllowed = false;
     Editable = false;

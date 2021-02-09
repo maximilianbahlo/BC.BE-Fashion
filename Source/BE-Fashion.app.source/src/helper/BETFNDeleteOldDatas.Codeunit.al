@@ -37,12 +37,14 @@ codeunit 5407528 "BET FN Delete Old Datas"
             WebshopEventJournal_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure ClearWebshopChangeQueue()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        HTTPRequestEntry: Record "BET FN HTTP Request Entry";
         WebshopChangeQueue_LT: Record "BET FN WS Change Queue";
         DeleteDate_L: Date;
+        DeleteDateTime2_L: DateTime;
+        DeleteDateTime_L: DateTime;
     begin
         FashionSetup_LT.Get();
         if Format(FashionSetup_LT."Delete Formular WebshopChange") = '' then
@@ -53,13 +55,20 @@ codeunit 5407528 "BET FN Delete Old Datas"
             exit;
 
         WebshopChangeQueue_LT.Reset();
-        WebshopChangeQueue_LT.SetCurrentKey("Last Date Sent");
-        WebshopChangeQueue_LT.SetRange("Last Date Sent", 0D, DeleteDate_L);
-        if WebshopChangeQueue_LT.FindSet(true, true) then
-            repeat
-                if (WebshopChangeQueue_LT."Sent Count" > 0) or (WebshopChangeQueue_LT.Skip) then
-                    WebshopChangeQueue_LT.Delete(true);
-            until WebshopChangeQueue_LT.Next() = 0;
+        WebshopChangeQueue_LT.SetRange("Last Send Date", 0D, DeleteDate_L);
+        WebshopChangeQueue_LT.SetFilter("No. of HTTP Requests", '>%1', 0);
+        WebshopChangeQueue_LT.SetRange("Latest Request Successful", true);
+        WebshopChangeQueue_LT.LockTable();
+        WebshopChangeQueue_LT.DeleteAll();
+
+        DeleteDateTime_L := CREATEDATETIME(DeleteDate_L, 0T);
+        DeleteDateTime2_L := CREATEDATETIME(0D, 0T);
+
+        HTTPRequestEntry.Reset();
+        HTTPRequestEntry.SetRange(SystemCreatedAt, DeleteDateTime2_L, DeleteDateTime_L);
+        HTTPRequestEntry.SetRange("HTTP Status Successful", true);
+        WebshopChangeQueue_LT.LockTable();
+        WebshopChangeQueue_LT.DeleteAll();
     end;
 
     [Scope('OnPrem')]

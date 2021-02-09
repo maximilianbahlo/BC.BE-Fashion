@@ -7,7 +7,7 @@ report 5079270 "BET FN Prepare Redistribution"
     // //BE-terna TK 05.07.2017 aus Findfirst ein Findset
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Prepare Redistribution';
     ProcessingOnly = true;
 

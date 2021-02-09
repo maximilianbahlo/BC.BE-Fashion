@@ -5,7 +5,7 @@
 page 5079224 "BET FN EAN Remaining Quantity"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'EAN Remaining Quantity';
     DataCaptionFields = "BET FN EAN Code";
     Editable = false;

@@ -4,8 +4,7 @@
 /// </summary>
 page 5079424 "BET FN OUT SLSRPT"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'OUT SLSRPT';
     DeleteAllowed = false;
     Editable = false;
@@ -13,6 +12,7 @@ page 5079424 "BET FN OUT SLSRPT"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN OUT SLSRPT Header";
+    UsageCategory = None;
 
     layout
     {

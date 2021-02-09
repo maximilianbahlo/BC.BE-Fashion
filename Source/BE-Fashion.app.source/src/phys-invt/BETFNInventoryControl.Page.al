@@ -5,7 +5,7 @@
 page 5407533 "BET FN Inventory Control"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Inventory Control';
     PageType = Worksheet;
     SourceTable = "BET FN Inventory Control";

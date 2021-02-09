@@ -5,7 +5,7 @@
 page 5138633 "BET FN Planning Entries DWH"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Planning Entries (DWH)';
     DeleteAllowed = false;
     Editable = false;

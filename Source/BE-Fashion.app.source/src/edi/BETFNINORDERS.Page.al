@@ -10,15 +10,14 @@ page 5079458 "BET FN IN ORDERS"
     // BEDAV BL 01.02.2017 : einheitliches Pagelayout für EDI Belege
     // beterna BL 30.07.2018 : Layout
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'IN ORDERS';
+    Caption = 'IN ORDER';
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN IN ORDERS Header";
+    UsageCategory = None;
 
     layout
     {

@@ -9,7 +9,7 @@ page 5079444 "BET FN EDI Size Conversion"
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN EDI Size Conversion";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

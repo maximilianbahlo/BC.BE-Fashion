@@ -5,7 +5,7 @@
 report 5079377 "BET FN Phys Invt Loc Item Cat"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PhysInvListLocItemCat.rdlc';
     Caption = 'Phys. Inv. List Loc./Item Cat.';

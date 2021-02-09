@@ -5,7 +5,7 @@
 page 5138684 "BET FN Model Proc Tmplt Ln"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     AutoSplitKey = true;
     Caption = 'Model Procedur Template Line';
     DataCaptionFields = "Code";

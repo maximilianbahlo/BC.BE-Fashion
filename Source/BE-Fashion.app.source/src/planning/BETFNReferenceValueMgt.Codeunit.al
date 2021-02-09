@@ -1455,19 +1455,19 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         //### 3. Summenzeile für ursprüngliche Planwerte:
         FILTERGROUP := 2;
         PlanStat_LT.Reset();
-        PlanStat_LT.SetRange("Planning Document No.", GETFILTER("Planning Document No."));
+        PlanStat_LT.SetRange("Planning Document No.", GetFilter("Planning Document No."));
         
         IF Date <> 0D THEN
-          PlanStat_LT.SetFilter(DateFilter, GETFILTER(Date))
+          PlanStat_LT.SetFilter(DateFilter, GetFilter(Date))
         ELSE
           PlanStat_LT.SetRange(DateFilter);
         
-        PlanStat_LT.SetFilter("Index 1", GETFILTER("Index 1"));
-        PlanStat_LT.SetFilter("Index 2", GETFILTER("Index 2"));
-        PlanStat_LT.SetFilter("Index 3", GETFILTER("Index 3"));
-        PlanStat_LT.SetFilter("Index 4", GETFILTER("Index 4"));
-        PlanStat_LT.SetFilter("Index 5", GETFILTER("Index 5"));
-        PlanStat_LT.SetFilter("Index 6", GETFILTER("Index 6"));
+        PlanStat_LT.SetFilter("Index 1", GetFilter("Index 1"));
+        PlanStat_LT.SetFilter("Index 2", GetFilter("Index 2"));
+        PlanStat_LT.SetFilter("Index 3", GetFilter("Index 3"));
+        PlanStat_LT.SetFilter("Index 4", GetFilter("Index 4"));
+        PlanStat_LT.SetFilter("Index 5", GetFilter("Index 5"));
+        PlanStat_LT.SetFilter("Index 6", GetFilter("Index 6"));
         
         PlanStat_LT.CALCFIELDS("Plan VK Umsatz"
                               ,"Plan VK Rabatt"
@@ -1512,7 +1512,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
           PlanDocDateRef_LT.Reset();
           PlanDocDateRef_LT.SetRange("Planning Document No.", "Planning Document No.");
           IF Date <> 0D THEN
-            PlanDocDateRef_LT.SetFilter(Date, GETFILTER(Date))
+            PlanDocDateRef_LT.SetFilter(Date, GetFilter(Date))
           ELSE
             PlanDocDateRef_LT.SetRange(Date);
           DateFilter_L := Format(PlanDoc_LT."Start Date");

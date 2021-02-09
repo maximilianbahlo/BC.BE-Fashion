@@ -5,7 +5,7 @@
 page 5079352 "BET FN Stock Depr Item Cat"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Stockt. Depr. Item Category';
     DataCaptionFields = "No.";
     DeleteAllowed = false;

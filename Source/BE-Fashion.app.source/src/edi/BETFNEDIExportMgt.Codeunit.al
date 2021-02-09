@@ -770,20 +770,20 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                 if EDIExportHandler_PT."Source Subtype" = PurchaseHeader_LT."Document Type"::Order.AsInteger() then
                     //Errichtung Beleg für EK-Bestellung....
                     //nur wenn dieser in Status "Freigegeben" ist, wird auch OUT ORDERS Beleg erstellt....
-                    if PurchaseHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then
+                    if PurchaseHeader_LT.Get(EDIExportHandler_PT."Source Subtype", EDIExportHandler_PT."Source No.") then begin
                         if OUTORDERSMgt_LC.CheckEDIInformation(EDIExportHandler_PT, PurchaseHeader_LT) then begin
                             OUTORDERSMgt_LC.CreateORDERSFromPurchaseOrder(PurchaseHeader_LT, EDIExportHandler_PT);
                             UpdateStatusEdiExportHandler(EDIExportHandler_PT."Entry No.", EDIExportHandler_PT.Status::Export);
                         end
-                        else begin
-                            Clear(EDIMgt_LC);
-                            EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
-                            EDIErrorCodesSetup_LT.Get();
-                            EDIExportHandler_PT."Has Error" := true;
-                            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
-                            EDIExportHandler_PT.Modify();
-                        end;
+                    end else begin
+                        Clear(EDIMgt_LC);
+                        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
+                        EDIErrorCodesSetup_LT.Get();
+                        EDIExportHandler_PT."Has Error" := true;
+                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                            EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(PurchaseOrderDoesNotExistErr, EDIExportHandler_PT."Source No."), '');
+                        EDIExportHandler_PT.Modify();
+                    end;
         end;
     end;
 

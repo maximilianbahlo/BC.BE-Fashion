@@ -50,9 +50,7 @@ function setValue(value) {
             }
     }
     numpadValue = formatValue(numpadValue);
-
     numpadInput.value = numpadValue;
-
     Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("OnValidate", [numpadValue]);
 }
 
@@ -82,22 +80,6 @@ function formatValue(string) {
 
 function insertBetween(string, start, end, substring) {
     return string.substr(0, start) + substring + string.substr(start, end);
-}
-
-function handleKeyPress(e) {
-    let element = (e.target || e.srcElement);
-
-    if (Keycode.indexOf(e.keyCode) !== -1) {
-        forEach(document.querySelectorAll("button"), (index, button) => {
-            if (button.value === String.fromCharCode(e.keyCode)) {
-                element = button;
-                return;
-            }
-        });
-        document.dispatchEvent(new CustomEvent("click", {
-            detail: element
-        }));
-    }
 }
 
 function createButton(i) {
@@ -135,4 +117,15 @@ function createButton(i) {
     }
 
     return button;
+}
+
+function handleKeyPress(e) {
+    if (Object.values(Keycode).includes(e.keyCode)) {
+        document.querySelectorAll("button").forEach((button) => {
+            if (button.value === String.fromCharCode(e.keyCode)) {
+                setValue(button.value)
+                return;
+            }
+        });
+    }
 }

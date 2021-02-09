@@ -12,7 +12,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
     begin
     end;
 
-    [Scope('OnPrem')]
     procedure InitFileTransferHeader(var FileTransferHeader_PT: Record "BET FN File Transfer Header"; xFileTransferHeader_PT: Record "BET FN File Transfer Header")
     var
         FileTransferSetup_LT: Record "BET FN File Transfer Setup";
@@ -34,7 +33,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         FileTransferHeader_PT.Sequence := GetLastSequenceNo();
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteFileTransferLines(var FileTransferHeader_PT: Record "BET FN File Transfer Header")
     var
         FileTransferLine_LT: Record "BET FN File Transfer Line";
@@ -46,7 +44,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
             FileTransferLine_LT.DeleteAll();
     end;
 
-    [Scope('OnPrem')]
     procedure ShowErrorMessage(var FileTransferHeader_PT: Record "BET FN File Transfer Header")
     var
         Message_L: Text;
@@ -71,13 +68,11 @@ codeunit 5407720 "BET FN File Transfer Mgt"
             exit(FileTransferJournal_LT."Error Text");
     end;
 
-    [Scope('OnPrem')]
     procedure OnHold(var FileTransferHeader_PT: Record "BET FN File Transfer Header")
     begin
         SetStatus(FileTransferHeader_PT, FileTransferHeader_PT.Status::"On Hold");
     end;
 
-    [Scope('OnPrem')]
     procedure Restart(var FileTransferHeader_PT: Record "BET FN File Transfer Header")
     begin
         SetStatus(FileTransferHeader_PT, FileTransferHeader_PT.Status::"On Hold");
@@ -98,7 +93,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         FileTransferHeader_PT.Modify();
     end;
 
-    [Scope('OnPrem')]
     procedure TestStatusOnHold(FileTransferNo_P: Code[20])
     var
         FileTransferHeader_LT: Record "BET FN File Transfer Header";
@@ -107,7 +101,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         FileTransferHeader_LT.TestField(Status, FileTransferHeader_LT.Status::"On Hold");
     end;
 
-    [Scope('OnPrem')]
     procedure SetUserModified(var FileTransferHeader_PT: Record "BET FN File Transfer Header")
     var
         DateFilterCalc_LC: Codeunit "DateFilter-Calc";
@@ -118,7 +111,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         FileTransferHeader_PT."Last Modification User ID" := UserId();
     end;
 
-    [Scope('OnPrem')]
     procedure SetUserModifiedLine(var FileTransferLine_PT: Record "BET FN File Transfer Line")
     var
         DateFilterCalc_LC: Codeunit "DateFilter-Calc";
@@ -129,7 +121,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         FileTransferLine_PT."Last Modification User ID" := UserId();
     end;
 
-    [Scope('OnPrem')]
     procedure CheckFileTransfer(var FileTransferHeader_PT: Record "BET FN File Transfer Header")
     var
         FileTransferLine_LT: Record "BET FN File Transfer Line";
@@ -160,7 +151,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure InitFileTransferLine(var FileTransferLine_PT: Record "BET FN File Transfer Line")
     var
         FileTransferHeader_LT: Record "BET FN File Transfer Header";
@@ -228,7 +218,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
             end;
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastSequenceNo(): Integer
     var
         FileTransferHeader_LT: Record "BET FN File Transfer Header";
@@ -273,7 +262,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
             Page.Run(0, JobQueueEntry_LT);
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastEntryNo(): Integer
     var
         FileTransferJournal_LT: Record "BET FN File Transfer Log Entry";
@@ -337,8 +325,8 @@ codeunit 5407720 "BET FN File Transfer Mgt"
     procedure GetRemoteServerDirectoryFilesList(var NameValueBuffer_PTT: Record "Name/Value Buffer" temporary; DirectoryPath_P: Text; Username_P: Text; Password_P: Text)
     var
         FtpManagement_LC: Codeunit "BET FN Ftp Mgt";
-        DotNet_Regex_LC: Codeunit DotNet_Regex;
-        DotNet_Array_LC: Codeunit DotNet_Array;
+        Regex_LC: Codeunit Regex;
+        ArrayList_L: List of [Text];
         I_L: Integer;
         FileName_L: Text;
         ResponseText_L: Text;
@@ -347,10 +335,10 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         NameValueBuffer_PTT.DeleteAll();
 
         FtpManagement_LC.ListDirectory(ResponseText_L, DirectoryPath_P, '', Username_P, Password_P);
-        DotNet_Regex_LC.Split(ResponseText_L, '\r\n', DotNet_Array_LC);
-        for I_L := 1 to DotNet_Array_LC.Length() do begin
+        Regex_LC.Split(ResponseText_L, '\r\n', ArrayList_L);
+        for I_L := 1 to ArrayList_L.Count() do begin
             NameValueBuffer_PTT.ID := I_L;
-            Evaluate(FileName_L, DotNet_Array_LC.GetValueAsText(I_L - 1));
+            Evaluate(FileName_L, ArrayList_L.Get(I_L));
             NameValueBuffer_PTT.Name := FileName_L; // COPYSTR(FileName_L,1,StrLen(DirectoryPath_P) + 1);
                                                     // NameValueBuffer_PTT.Value := COPYSTR(FileManagement_LC.GetFileNameWithoutExtension(NameValueBuffer.Name),1,250);
             NameValueBuffer_PTT.Value := DirectoryPath_P + '/' + FileName_L; // COPYSTR(FileTransfer_PDNET.GetMD5Checksum(DirectoryPath_P + '/' + NameValueBuffer_PTT.Name,TRUE),1,MaxStrLen(NameValueBuffer_PTT.Value()));
@@ -361,22 +349,9 @@ codeunit 5407720 "BET FN File Transfer Mgt"
     [Scope('OnPrem')]
     procedure GetLocalServerDirectoryFilesList(var NameValueBuffer_PTT: Record "Name/Value Buffer" temporary; DirectoryPath_P: Text)
     var
-        DotNet_Array_LC: Codeunit DotNet_Array;
-        DotNetDirectory_LDNET: DotNet Directory;
-        I_L: Integer;
-        FileName_L: Text;
+        FileManagement: Codeunit "File Management";
     begin
-        NameValueBuffer_PTT.Reset();
-        NameValueBuffer_PTT.DeleteAll();
-
-        DotNet_Array_LC.SetArray(DotNetDirectory_LDNET.GetFiles(DirectoryPath_P));
-        for I_L := 1 to DotNet_Array_LC.Length() do begin
-            NameValueBuffer_PTT.ID := I_L;
-            Evaluate(FileName_L, DotNet_Array_LC.GetValueAsText(I_L - 1));
-            NameValueBuffer_PTT.Name := CopyStr(FileName_L, StrLen(DirectoryPath_P) + 1, MaxStrLen(NameValueBuffer_PTT.Name));
-            NameValueBuffer_PTT.Value := FileName_L;// COPYSTR(GetFileNameWithoutExtension(NameValueBuffer.Name),1,250);
-            NameValueBuffer_PTT.Insert();
-        end;
+        FileManagement.GetServerDirectoryFilesList(NameValueBuffer_PTT, DirectoryPath_P);
     end;
 
     [Scope('OnPrem')]
@@ -400,7 +375,6 @@ codeunit 5407720 "BET FN File Transfer Mgt"
         ModifyTime_P := DT2Time(ModifyDateTime_L);
     end;
 
-    [Scope('OnPrem')]
     procedure GetLocalMD5Checksum(var InStream_P: InStream; FullFileName_P: Text[1024]): Text[250]
     var
         FtpManagement_LC: Codeunit "BET FN Ftp Mgt";

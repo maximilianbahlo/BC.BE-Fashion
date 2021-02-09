@@ -8,7 +8,7 @@ page 5232630 "BET FN Document Commission Lns"
     // BEDAV DP 30.05.16 manuelle Prov. Felder nicht editierbar (erstellt von etc.)
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Document Commission Lines';
     PageType = List;
     SourceTable = "BET FN Document Commission Ln";

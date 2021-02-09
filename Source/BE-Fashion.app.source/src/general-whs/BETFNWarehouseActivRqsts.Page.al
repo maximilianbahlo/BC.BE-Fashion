@@ -5,7 +5,7 @@
 page 5079300 "BET FN Warehouse Activ Rqsts"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Warehouse Activity Requests';
     Editable = false;
     PageType = List;

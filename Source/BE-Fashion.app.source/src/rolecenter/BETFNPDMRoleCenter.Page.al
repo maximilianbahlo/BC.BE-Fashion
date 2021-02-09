@@ -168,8 +168,8 @@ page 5232618 "BET FN PDM Role Center"
             action("Models List")
             {
                 ApplicationArea = All;
-                Caption = 'Models List';
-                Tooltip = 'Models List';
+                Caption = 'Models';
+                Tooltip = 'Models';
                 RunObject = Page "BET FN Model List";
             }
             action(Ingredients)
@@ -276,8 +276,8 @@ page 5232618 "BET FN PDM Role Center"
                 action("EAN List")
                 {
                     ApplicationArea = All;
-                    Caption = 'EAN List';
-                    Tooltip = 'EAN List';
+                    Caption = 'EANs';
+                    Tooltip = 'EANs';
                     RunObject = Page "BET FN EAN List";
                 }
                 action(Bundles)
@@ -297,8 +297,8 @@ page 5232618 "BET FN PDM Role Center"
                 action("Stockkeeping Unit List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Stockkeeping Unit List';
-                    Tooltip = 'Stockkeeping Unit List';
+                    Caption = 'Stockkeeping Units';
+                    Tooltip = 'Stockkeeping Units';
                     RunObject = Page "Stockkeeping Unit List";
                 }
             }
@@ -309,15 +309,15 @@ page 5232618 "BET FN PDM Role Center"
                 action(Division)
                 {
                     ApplicationArea = All;
-                    Caption = 'Division';
-                    Tooltip = 'Division';
+                    Caption = 'Divisions';
+                    Tooltip = 'Divisions';
                     RunObject = Page "BET FN Division";
                 }
                 action("Main Waregroup")
                 {
                     ApplicationArea = All;
-                    Caption = 'Main Waregroup';
-                    Tooltip = 'Main Waregroup';
+                    Caption = 'Main Waregroups';
+                    Tooltip = 'Main Waregroups';
                     RunObject = Page "BET FN Main Waregroup";
                 }
                 action("Item Categories")
@@ -330,15 +330,15 @@ page 5232618 "BET FN PDM Role Center"
                 action("Brands List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Brands List';
-                    Tooltip = 'Brands List';
+                    Caption = 'Brands';
+                    Tooltip = 'Brands';
                     RunObject = Page "BET FN Brands List";
                 }
                 action("Size Runs List")
                 {
                     ApplicationArea = All;
-                    Caption = 'Size Runs List';
-                    Tooltip = 'Size Runs List';
+                    Caption = 'Size Runs';
+                    Tooltip = 'Size Runs';
                     RunObject = Page "BET FN Size Run List";
                 }
                 action("Country Size Translation")
@@ -438,8 +438,8 @@ page 5232618 "BET FN PDM Role Center"
                 action(Collection)
                 {
                     ApplicationArea = All;
-                    Caption = 'Collection';
-                    Tooltip = 'Collection';
+                    Caption = 'Collections';
+                    Tooltip = 'Collections';
                     RunObject = Page "BET FN Collections List";
                 }
                 action(Action5079239)
@@ -569,8 +569,8 @@ page 5232618 "BET FN PDM Role Center"
                 action(Material)
                 {
                     ApplicationArea = All;
-                    Caption = 'Material';
-                    Tooltip = 'Material';
+                    Caption = 'Materials';
+                    Tooltip = 'Materials';
                     RunObject = Page "BET FN Material List";
                 }
                 action("Accessory Classes")

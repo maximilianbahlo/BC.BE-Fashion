@@ -4,13 +4,13 @@
 /// </summary>
 page 5407611 "BET FN WS Contact Archive"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Webshop Contact Archive';
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Card;
     SourceTable = "BET FN WS Contact Archive";
+    UsageCategory = None;
 
     layout
     {

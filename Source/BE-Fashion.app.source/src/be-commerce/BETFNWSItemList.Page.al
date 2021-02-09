@@ -2,18 +2,19 @@
 /// [be-commerce]
 /// Modules: 
 /// </summary>
-page 5407557 "BET FN WS Item List"
+page 5407557 "BET FN WS Items"
 {
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'Webshop Item List';
+    UsageCategory = Lists;
+    Caption = 'Webshop Items';
     CardPageID = "BET FN WS Item Card";
     Editable = false;
     PageType = List;
     SourceTable = Item;
     PromotedActionCategories = 'New,Process,Report,Item,History,Special Prices & Discounts,Request Approval,Periodic Activities,Inventory,Attributes';
+
 
     layout
     {
@@ -137,26 +138,6 @@ page 5407557 "BET FN WS Item List"
     {
         area(navigation)
         {
-            action("Item Card")
-            {
-                ApplicationArea = All;
-                Caption = 'Item Card';
-                Tooltip = 'Item Card';
-                Image = ViewPage;
-                Promoted = true;
-                PromotedOnly = true;
-                PromotedCategory = Process;
-
-                trigger OnAction()
-                begin
-                    case "BET FN Item Type" of
-                        "BET FN Item Type"::Production:
-                            Page.Run(Page::"BET FN Model Card", Rec);
-                        else
-                            Page.Run(Page::"Item Card", Rec);
-                    end;
-                end;
-            }
             group(Availability)
             {
                 Caption = 'Availability';
@@ -1002,8 +983,8 @@ page 5407557 "BET FN WS Item List"
                 action(Action5079235)
                 {
                     ApplicationArea = All;
-                    Caption = 'Availability';
-                    Tooltip = 'Availability';
+                    Caption = 'WS Availability';
+                    Tooltip = 'WS Availability';
                     Image = ItemAvailability;
                     RunObject = Page "BET FN WS Availabilities";
                     RunPageLink = "Item No." = FIELD("No.");
@@ -1011,11 +992,36 @@ page 5407557 "BET FN WS Item List"
                 action(Price)
                 {
                     ApplicationArea = All;
-                    Caption = 'Price';
-                    Tooltip = 'Price';
+                    Caption = 'WS Sales Prices';
+                    Tooltip = 'WS Sales Prices';
                     Image = SalesPrices;
                     RunObject = Page "BET FN WS Daily Sales Prices";
                     RunPageLink = "Item No." = FIELD("No.");
+                }
+                action("Change Queue unsent")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Change Queue unsent';
+                    Tooltip = 'Change Queue unsent';
+                    Image = Start;
+                    RunObject = Page "BET FN WS Change Queue";
+                    RunPageLink = "Table ID" = FILTER(27 | 70917),
+                                  Code = FIELD("No."),
+                                  Skip = CONST(false),
+                                  "No. of HTTP Requests" = CONST(0);
+                }
+                action("Change Queue sent")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Change Queue sent';
+                    Tooltip = 'Change Queue sent';
+                    Image = Start;
+                    Promoted = true;
+                    RunObject = Page "BET FN WS Change Queue";
+                    RunPageLink = "Table ID" = FILTER(27 | 70917),
+                                  Code = FIELD("No."),
+                                  Skip = CONST(false),
+                                  "No. of HTTP Requests" = Filter('>0');
                 }
             }
         }
@@ -1025,11 +1031,11 @@ page 5407557 "BET FN WS Item List"
             {
                 Caption = 'F&unctions';
                 Image = "Action";
-                action("Copy Webshop Properties to Channel (Item Selection)")
+                action("Copy Properties (Selection)")
                 {
                     ApplicationArea = All;
-                    Caption = 'Copy Webshop Properties to Channel (Item Selection)';
-                    Tooltip = 'Copy Webshop Properties to Channel (Item Selection)';
+                    Caption = 'Copy Properties (Selection)';
+                    Tooltip = 'Copy the webshop properties of the selected items like description or attributes to another webshop channel.';
                     Image = Copy;
                     Promoted = true;
 
@@ -1041,101 +1047,6 @@ page 5407557 "BET FN WS Item List"
                         Clear(WebshopMgt_LC);
                         CurrPage.SetSelectionFilter(Item_LT);
                         WebshopMgt_LC.CopyWebshopPropertiesFromBatchItemsToChannel(Item_LT);
-                    end;
-                }
-                action(Export)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Export';
-                    Tooltip = 'Export';
-                    Image = XMLFile;
-
-                    trigger OnAction()
-                    var
-                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
-                        ItemExport_LX: XMLport "BET FN Item Export";
-                    begin
-                        Clear(WebshopItemSelection_LT);
-                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
-                        ItemExport_LX.SetTableView(WebshopItemSelection_LT);
-                        ItemExport_LX.Run();
-                    end;
-                }
-                action("Export List")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Export List';
-                    Tooltip = 'Export List';
-                    Image = XMLFile;
-
-                    trigger OnAction()
-                    var
-                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
-                        ItemListExport_LX: XMLport "BET FN Item List Export";
-                    begin
-                        Clear(WebshopItemSelection_LT);
-                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
-                        ItemListExport_LX.SetTableView(WebshopItemSelection_LT);
-                        ItemListExport_LX.Run();
-                    end;
-                }
-                action("Export Inventory")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Export Inventory';
-                    Tooltip = 'Export Inventory';
-                    Image = XMLFile;
-
-                    trigger OnAction()
-                    var
-                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
-                        InventoryExport_LX: XMLport "BET FN Inventory Export";
-                    begin
-                        Clear(WebshopItemSelection_LT);
-                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
-                        InventoryExport_LX.SetTableView(WebshopItemSelection_LT);
-                        InventoryExport_LX.Run();
-                    end;
-                }
-                action(Action5079227)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Export Inventory';
-                    Tooltip = 'Export Inventory';
-                    Image = XMLFile;
-
-                    trigger OnAction()
-                    var
-                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
-                        BranchInventoryExport_LX: XMLport "BET FN Branch Inventory Export";
-                    begin
-                        Clear(WebshopItemSelection_LT);
-                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
-                        BranchInventoryExport_LX.SetTableView(WebshopItemSelection_LT);
-                        BranchInventoryExport_LX.Run();
-                    end;
-                }
-                action("Export Sales Prices")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Export Sales Prices';
-                    Tooltip = 'Export Sales Prices';
-                    Image = XMLFile;
-
-                    trigger OnAction()
-                    var
-                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
-                        PriceExport_LX: XMLport "BET FN Price Export";
-                    begin
-                        Clear(WebshopItemSelection_LT);
-                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
-                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
-                        PriceExport_LX.SetTableView(WebshopItemSelection_LT);
-                        PriceExport_LX.Run();
                     end;
                 }
                 action("&Create Stockkeeping Unit")
@@ -1206,6 +1117,85 @@ page 5407557 "BET FN WS Item List"
                 RunPageLink = Type = CONST(Item),
                               Code = FIELD("No.");
                 RunPageView = SORTING(Type, Code);
+            }
+            group("XML Exports")
+            {
+                action(Item)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Item';
+                    Tooltip = 'Item';
+                    Image = XMLFile;
+
+                    trigger OnAction()
+                    var
+                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
+                        ItemExport_LX: XMLport "BET FN Item Export";
+                    begin
+                        Clear(WebshopItemSelection_LT);
+                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
+                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        ItemExport_LX.SetTableView(WebshopItemSelection_LT);
+                        ItemExport_LX.Run();
+                    end;
+                }
+                action("Items")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Items';
+                    Tooltip = 'Items';
+                    Image = XMLFile;
+
+                    trigger OnAction()
+                    var
+                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
+                        ItemListExport_LX: XMLport "BET FN Item List Export";
+                    begin
+                        Clear(WebshopItemSelection_LT);
+                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
+                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        ItemListExport_LX.SetTableView(WebshopItemSelection_LT);
+                        ItemListExport_LX.Run();
+                    end;
+                }
+                action("Export Inventory")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Inventory';
+                    Tooltip = 'Inventory';
+                    Image = XMLFile;
+
+                    trigger OnAction()
+                    var
+                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
+                        InventoryExport_LX: XMLport "BET FN Inventory Export";
+                    begin
+                        Clear(WebshopItemSelection_LT);
+                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
+                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        InventoryExport_LX.SetTableView(WebshopItemSelection_LT);
+                        InventoryExport_LX.Run();
+                    end;
+                }
+                action("Export Sales Prices")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Sales Prices';
+                    Tooltip = 'Sales Prices';
+                    Image = XMLFile;
+
+                    trigger OnAction()
+                    var
+                        WebshopItemSelection_LT: Record "BET FN WS Item Selection";
+                        PriceExport_LX: XMLport "BET FN Price Export";
+                    begin
+                        Clear(WebshopItemSelection_LT);
+                        WebshopItemSelection_LT.SetRange("Source Type", Database::Item);
+                        WebshopItemSelection_LT.SetRange("Source Code 1", "No.");
+                        PriceExport_LX.SetTableView(WebshopItemSelection_LT);
+                        PriceExport_LX.Run();
+                    end;
+                }
             }
         }
     }

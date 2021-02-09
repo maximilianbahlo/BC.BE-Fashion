@@ -6,11 +6,10 @@ page 5138721 "BET FN Accessory Card"
 {
     // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Accessory';
     PageType = ListPlus;
     SourceTable = "BET FN Accessory";
+    UsageCategory = None;
 
     layout
     {

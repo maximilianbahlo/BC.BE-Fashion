@@ -4,11 +4,11 @@
 /// </summary>
 page 5079321 "BET FN Label Print Job"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'Label Print Job';
     PageType = Card;
     SourceTable = "BET FN Label Print Job Header";
+    UsageCategory = None;
 
     layout
     {

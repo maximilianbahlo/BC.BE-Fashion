@@ -9,7 +9,7 @@ page 5138714 "BET FN Property Definition"
     PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Property Definition";
-    UsageCategory = Administration;
+    UsageCategory = Lists;
 
     layout
     {

@@ -197,11 +197,11 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
 
         addafter("Vendor - Detail Trial Balance")
         {
-            action("BET FN &External Procedures")
+            action("BET FN &External Documents")
             {
                 ApplicationArea = All;
-                Caption = '&External Procedures';
-                Tooltip = '&External Procedures';
+                Caption = '&External Documents';
+                Tooltip = '&External Documents';
                 Image = ExternalDocument;
                 Promoted = true;
                 PromotedCategory = Process;

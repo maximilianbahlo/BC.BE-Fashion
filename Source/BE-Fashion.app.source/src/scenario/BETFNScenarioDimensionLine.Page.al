@@ -5,7 +5,7 @@
 page 5138656 "BET FN Scenario Dimension Line"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Scenario Dimension Line';
     DeleteAllowed = false;
     InsertAllowed = false;

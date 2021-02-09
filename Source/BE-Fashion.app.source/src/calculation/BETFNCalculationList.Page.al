@@ -5,7 +5,7 @@
 page 5138675 "BET FN Calculation List"
 {
     ApplicationArea = All;
-    Caption = 'Calculation List';
+    Caption = 'Calculations';
     CardPageID = "BET FN Calculation";
     Editable = false;
     PageType = List;

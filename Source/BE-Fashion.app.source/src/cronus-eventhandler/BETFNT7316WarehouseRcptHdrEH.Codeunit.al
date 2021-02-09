@@ -29,7 +29,7 @@ codeunit 5407785 "BET FN T7316WarehouseRcptHdrEH"
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
     begin
         // [advice]
-        AdviceMgt_LC.SetCreateAdviceFlag(Rec, xRec, CurrFieldNo);
+        AdviceMgt_LC.SetCreateAdviceFlagOnValidate(Rec, xRec);
     end;
 }
 

@@ -7,7 +7,7 @@ page 5079249 "BET FN Gratification Dtl Lns"
     // BEDAV THK 23.04.14 - komplett überarbeitet
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Gratification Detail Lines';
     DataCaptionFields = "Document No.";
     Editable = false;

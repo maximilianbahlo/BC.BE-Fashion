@@ -9,7 +9,7 @@ page 5232691 "BET FN Advanced Inventory Info"
     // beterna ROP 13.06.18 - #1141 "Value 21".."Value 40"
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Tasks;
     Caption = 'Advanced Inventory Information';
     DataCaptionExpression = AdvancedInventoryInformationLbl;
     DeleteAllowed = false;

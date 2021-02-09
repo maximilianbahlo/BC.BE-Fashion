@@ -10,7 +10,7 @@ page 5079216 "BET FN Assigned Colours"
     // beterna DAN 16.04.18 Funktion für externe Dokumente
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Assigned Colours';
     DataCaptionFields = "Item No.", "Colour Code";
     PageType = List;

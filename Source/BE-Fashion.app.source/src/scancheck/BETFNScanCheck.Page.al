@@ -12,6 +12,7 @@ page 5407682 "BET FN Scan Check"
     InsertAllowed = false;
     PageType = Document;
     SourceTable = "BET FN Scan Check Header";
+    UsageCategory = None;
 
     layout
     {
@@ -66,7 +67,7 @@ page 5407682 "BET FN Scan Check"
                             Clear(Barcode_G);
                             Cancel_G := false;
                             CurrPage.Update(false);
-                            //CurrPage.SubPage.PAGE.UpdateSubPage;
+                            //CurrPage.SubPage.Page.UpdateSubPage;
 
                             // CurrPage.PingPong.Ping(0);
                         end;
@@ -107,7 +108,7 @@ page 5407682 "BET FN Scan Check"
 
                 //     trigger Pong()
                 //     begin
-                //         CurrPage.FocusHandler.SelectControl(PAGE::"Scan Check", 5079217);
+                //         CurrPage.FocusHandler.SelectControl(Page::"Scan Check", 5079217);
                 //     end;
                 // }
             }
@@ -390,7 +391,7 @@ page 5407682 "BET FN Scan Check"
     trigger OnAfterGetRecord()
     begin
         if xNo_G <> "Document No." then begin
-            CurrPage.SubPage.PAGE.UpdateSubFilter("Source Type");
+            CurrPage.SubPage.Page.UpdateSubFilter("Source Type");
             xNo_G := "Document No.";
             SetGlobals(Rec);
         end;

@@ -5,7 +5,7 @@
 page 5138646 "BET FN Planning Doc Lvl Buf"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Planning Document Level';
     DeleteAllowed = false;
     InsertAllowed = false;

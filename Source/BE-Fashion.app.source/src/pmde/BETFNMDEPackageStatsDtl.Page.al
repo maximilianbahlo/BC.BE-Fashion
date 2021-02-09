@@ -9,6 +9,7 @@ page 5407695 "BET FN MDE Package Stats Dtl"
     Editable = false;
     PageType = Document;
     SourceTable = "BET FN Package Line";
+    UsageCategory = None;
 
     layout
     {

@@ -8,11 +8,10 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
     // //Timer aus alter Version - prüfen ob Funktionalität notwendig
     // //Prüfen subpage temporär
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Inventory Matrix Restacking';
     PageType = Document;
     SourceTable = Item;
+    UsageCategory = None;
 
     layout
     {

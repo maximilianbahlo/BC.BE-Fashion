@@ -1,3 +1,7 @@
+/// <summary>
+/// Creates a clickable button.
+/// Modules: [controladdin]
+/// </summary>
 controladdin "BET FN Button"
 {
     RequestedHeight = 38;

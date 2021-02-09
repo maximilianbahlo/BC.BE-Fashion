@@ -7,7 +7,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
     // FN CLI 14.11.17 Report aus Schortmann-DB (ID=64216) übernommen und angepasst
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferReceiptBarcode.rdlc';
 

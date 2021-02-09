@@ -5,7 +5,7 @@
 page 5079343 "BET FN Material Season Colours"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Material Season Colours';
     DataCaptionFields = "Material Code";
     PageType = List;

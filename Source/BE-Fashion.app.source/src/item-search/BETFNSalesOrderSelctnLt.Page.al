@@ -454,7 +454,7 @@ page 5079392 "BET FN Sales Order Selctn Lt"
                     var
                         WorkflowsEntriesBuffer: Record "Workflows Entries Buffer";
                     begin
-                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId, DATABASE::"Sales Header", "Document Type".AsInteger(), "No.");
+                        WorkflowsEntriesBuffer.RunWorkflowEntriesPage(RecordId, Database::"Sales Header", "Document Type".AsInteger(), "No.");
                     end;
                 }
                 action("Co&mments")

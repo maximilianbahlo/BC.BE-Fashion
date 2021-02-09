@@ -8,8 +8,6 @@ page 5232576 "BET FN Model Picture"
     // BEDAV DAN 08.11.16 Vereinheitlichung Funktionen für NAV 2017
     // beterna FD 21.06.17  - ShowCaption von PreviewPicture auf No gestellt
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Picture';
     DeleteAllowed = false;
     Editable = false;
@@ -17,6 +15,7 @@ page 5232576 "BET FN Model Picture"
     LinksAllowed = false;
     PageType = Card;
     SourceTable = Item;
+    UsageCategory = None;
 
     layout
     {

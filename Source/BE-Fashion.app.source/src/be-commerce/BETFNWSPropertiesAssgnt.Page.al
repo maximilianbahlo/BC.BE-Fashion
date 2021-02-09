@@ -7,7 +7,7 @@ page 5407577 "BET FN WS Properties Assgnt"
     // [be-commerce]
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Webshop Properties Assignments';
     DataCaptionFields = "Source Type Description", "Source Code 1";
     PageType = List;

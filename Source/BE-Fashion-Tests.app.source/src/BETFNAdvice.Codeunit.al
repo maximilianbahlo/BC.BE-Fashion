@@ -190,7 +190,7 @@ codeunit 92014 "BET FN Advice"
         PostedWhseReceiptLine.SetRange("No.", PostedWhseReceiptHeader."No.");
         PostedWhseReceiptLine.FindSet();
         repeat
-            PostedWhseReceiptLine.TestField("BET FN Posted Source Doc FN", PostedWhseReceiptLine."BET FN Posted Source Doc FN"::"Posted Advice");
+            PostedWhseReceiptLine.TestField("Posted Source Document", PostedWhseReceiptLine."Posted Source Document"::"Posted Advice");
         until PostedWhseReceiptLine.Next() = 0;
 
         // [THEN] Die Artikel müssen vom Avislagerort an Ziellagerort umgelagert sein ToDo
@@ -336,7 +336,7 @@ codeunit 92014 "BET FN Advice"
         PostedWhseReceiptLine.SetRange("No.", PostedWhseReceiptHeader."No.");
         PostedWhseReceiptLine.FindSet();
         repeat
-            PostedWhseReceiptLine.TestField("BET FN Source Document Fashion", PostedWhseReceiptLine."BET FN Source Document Fashion"::Advice);
+            PostedWhseReceiptLine.TestField("Source Document", PostedWhseReceiptLine."Source Document"::Advice);
 
             // Transfer - Neg Adj.
             ItemLedgerEntry.Reset();
@@ -501,7 +501,7 @@ codeunit 92014 "BET FN Advice"
         PostedWhseReceiptLine.SetRange("No.", PostedWhseReceiptHeader."No.");
         PostedWhseReceiptLine.FindSet();
         repeat
-            PostedWhseReceiptLine.TestField("BET FN Source Document Fashion", PostedWhseReceiptLine."BET FN Source Document Fashion"::Advice);
+            PostedWhseReceiptLine.TestField("Source Document", PostedWhseReceiptLine."Source Document"::Advice);
 
             // [THEN] Transfer - Negative Adjustment must be posted
             ItemLedgerEntry.Reset();
@@ -550,14 +550,14 @@ codeunit 92014 "BET FN Advice"
     [HandlerFunctions('AdviceCardConfirmHandler,WhseRecPageHandler,WhseRecCreatedMsgHandler')]
     procedure CreateWhseReceiptFromAdvicePage()
     var
-        AdviceHeader: Record "BET FN Advice Header";
+        BETFNAdviceHeader: Record "BET FN Advice Header";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         Vendor: Record Vendor;
         WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        AdvicePage: TestPage "BET FN Advice";
+        BETFNAdvicePage: TestPage "BET FN Advice";
     begin
         // beterna SKe 10.08.2020
         // [FEATURE] [Purchase] [Advice]
@@ -590,22 +590,63 @@ codeunit 92014 "BET FN Advice"
         LibraryPurchaseFN.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
         // Avis suchen
-        AdviceHeader.Reset();
-        AdviceHeader.SetRange("Whse. Receipt No.", WarehouseReceiptHeader."No.");
-        AdviceHeader.FindFirst();
+        BETFNAdviceHeader.Reset();
+        BETFNAdviceHeader.SetRange("Whse. Receipt No.", WarehouseReceiptHeader."No.");
+        BETFNAdviceHeader.FindFirst();
 
         // [WHEN] Call "Create Advice" on advice card
-        AdviceHeader.FindLast();
-        AdviceHeader.SetRecFilter();
-        AdvicePage.OpenView();
-        AdvicePage.GotoRecord(AdviceHeader);
-        AdvicePage."Create Whs. Receipt".Invoke();
+        BETFNAdviceHeader.FindLast();
+        BETFNAdviceHeader.SetRecFilter();
+        BETFNAdvicePage.OpenView();
+        BETFNAdvicePage.GotoRecord(BETFNAdviceHeader);
+        BETFNAdvicePage."Create Whs. Receipt".Invoke();
 
         // [THEN] Warehouse receipt must exist
         WarehouseReceiptLine.Reset();
-        WarehouseReceiptLine.SetRange("Source No.", AdviceHeader."No.");
+        WarehouseReceiptLine.SetRange("Source No.", BETFNAdviceHeader."No.");
         Assert.RecordIsNotEmpty(WarehouseReceiptLine);
+        WarehouseReceiptLine.FindFirst();
+        WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
+        WarehouseReceiptHeader.TestField("Location Code", BETFNAdviceHeader."Target Location Code");
     end;
+
+    [Test]
+    procedure CheckCreateAdviceFlag()
+    var
+        Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        Vendor: Record Vendor;
+        WarehouseEmployee: Record "Warehouse Employee";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+    begin
+        // [FEATURE] [Purchase] [advice]
+        // [SCENARIO] Einkaufsbestellung für Avis-Lagerort anlegen, WE erstellen und prüfen WE das Kennzeichen "Create Advice".
+
+        // [GIVEN] FN Test Setup.
+        Initialize();
+
+        // [GIVEN] EK-Bestellung für Avislagerort anlegen
+        LibraryAdviceFN.CreateVendorWithAdviceLocation(Vendor);
+        Location.Get(Vendor."Location Code");
+        LibraryPurchaseFN.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
+
+        // lagermitarbeiter anlegen
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, FALSE);
+        // Nr. für Geb. Einkaufslieferung zwischenspeichern
+        // EK- Bestellung freigeben
+        LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        // Wareneingang erstellen
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
+
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("Source No.", PurchaseHeader."No.");
+        WarehouseReceiptLine.FindFirst();
+
+        WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
+        WarehouseReceiptHeader.TestField("BET FN Create Advice", true);
+    end;
+
 
     #region handler
 

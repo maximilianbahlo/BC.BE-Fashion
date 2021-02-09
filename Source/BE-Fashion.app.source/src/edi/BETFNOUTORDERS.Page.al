@@ -2,20 +2,19 @@
 /// [edi]
 /// Modules: 
 /// </summary>
-page 5079461 "BET FN OUT ORDERS "
+page 5079461 "BET FN OUT ORDER"
 {
     // BEDAV BL 27.05.2016 : Aktion "Exportiere in Datei"
     // beterna BL 30.07.2018 : Layout
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
-    Caption = 'OUT ORDERS';
+    Caption = 'OUT ORDER';
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN OUT ORDERS Header";
+    UsageCategory = None;
 
     layout
     {

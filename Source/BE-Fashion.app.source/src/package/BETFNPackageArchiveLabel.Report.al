@@ -134,7 +134,7 @@ report 5079462 "BET FN Package Archive Label"
                 CustomerNo_G := PostedWhseShipmentHeader_GT."BET FN Destination No";
 
                 //BEDAV LT 09.07.15...
-                //Customer_GT.GET(WhseShipmentHeader_GT."Destination No.");
+                //Customer_GT.Get(WhseShipmentHeader_GT."Destination No.");
                 case PostedWhseShipmentHeader_GT."BET FN Destination Type" of
                     PostedWhseShipmentHeader_GT."BET FN Destination Type"::Customer:
                         begin

@@ -5,7 +5,7 @@
 report 5079304 "BET FN Sales Price List Export"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesPriceListExport.rdlc';
     Caption = 'Sales Price List';

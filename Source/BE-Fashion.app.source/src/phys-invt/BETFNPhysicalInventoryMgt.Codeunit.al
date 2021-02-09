@@ -1329,8 +1329,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
         PhysInventoryItemLocation_LQ.SetFilter(ItemNo_Filter, Item_PT.GetFilter("No."));
         PhysInventoryItemLocation_LQ.SetFilter(ItemNo2_Filter, Item_PT.GetFilter("No. 2"));
-        //PhysInventoryItemLocation_LQ.SetFilter(DTBItemGroup_Filter,Item_PT.GETFILTER("Additional Item Level 3"));
-        //PhysInventoryItemLocation_LQ.SetFilter(ItemCategoryCode_Filter,Item_PT.GETFILTER("Item Category Code"));
+        //PhysInventoryItemLocation_LQ.SetFilter(DTBItemGroup_Filter,Item_PT.GetFilter("Additional Item Level 3"));
+        //PhysInventoryItemLocation_LQ.SetFilter(ItemCategoryCode_Filter,Item_PT.GetFilter("Item Category Code"));
         PhysInventoryItemLocation_LQ.SetRange(LocationCode_Filter, PhysInventoryOrderHeader_PT."Location Code");
         PhysInventoryItemLocation_LQ.SetRange(PostingDate_Filter, 0D, PhysInventoryOrderHeader_PT."Posting Date");
 

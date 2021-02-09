@@ -1,3 +1,7 @@
+/// <summary>
+/// Creates a calendar / planning table.
+/// Modules: [controladdin]
+/// </summary>
 controladdin "BET FN Scheduler"
 {
     RequestedHeight = 480;
@@ -21,41 +25,101 @@ controladdin "BET FN Scheduler"
 
     event OnReady()
 
-    event OnDateClick(Value: JsonObject)
+    event OnDateClick(DateObject: JsonObject)
 
-    event OnDrop(Value: JsonObject)
+    event OnDrop(Droppable: JsonObject)
 
-    event OnEventAdd(Value: JsonObject)
+    event OnEventAdd(EventObject: JsonObject)
 
-    event OnEventChange(Value: JsonObject)
+    event OnEventChange(EventObject: JsonObject)
 
-    event OnEventClick(Value: JsonObject)
+    event OnEventClick(EventObject: JsonObject)
 
-    event OnEventDragStart(Value: JsonObject)
+    event OnEventDragStart(EventObject: JsonObject)
 
-    event OnEventDragStop(Value: JsonObject)
+    event OnEventDragStop(EventObject: JsonObject)
 
-    event OnEventDrop(Value: JsonObject)
+    event OnEventDrop(EventObject: JsonObject)
 
-    event OnEventLeave(Value: JsonObject)
+    event OnEventLeave(EventObject: JsonObject)
 
-    event OnEventReceive(Value: JsonObject)
+    event OnEventMouseEnter(EventObject: JsonObject)
 
-    event OnEventRemove(Value: JsonObject)
+    event OnEventMouseLeave(EventObject: JsonObject)
 
-    event OnEventResize(Value: JsonObject)
+    event OnEventReceive(EventObject: JsonObject)
 
-    event OnEventResizeStart(Value: JsonObject)
+    event OnEventRemove(EventObject: JsonObject)
 
-    event OnEventResizeEnd(Value: JsonObject)
+    event OnEventResize(EventObject: JsonObject)
 
-    event OnEventsSet(Value: JsonObject)
+    event OnEventResizeStart(EventObject: JsonObject)
 
-    event OnSelect(Value: JsonObject)
+    event OnEventResizeEnd(EventObject: JsonObject)
 
-    event OnUnSelect(Value: JsonObject)
+    event OnEventsSet(Events: JsonArray)
 
-    event OnWindowResize(Value: JsonObject)
+    event OnResourceAdd(Resource: JsonObject)
+
+    event OnResourceChange(Resource: JsonObject)
+
+    event OnResourceRemove(Resource: JsonObject)
+
+    event OnResourcesSet(Resources: JsonArray)
+
+    event OnSelect(Selection: JsonObject)
+
+    event OnUnSelect(Selection: JsonObject)
+
+    event OnWindowResize(ViewObject: JsonObject)
+
+    /// <summary>
+    /// Adds a new event to the calendar.
+    /// 
+    /// https://fullcalendar.io/docs/Calendar-addEvent
+    /// </summary>
+    /// <param name="EventArray">The event to add to the calendar.</param>
+    procedure AddEvent(EventObject: JsonObject)
+
+    /// <summary>
+    /// Adds new events to the calendar.
+    /// 
+    /// https://fullcalendar.io/docs/Calendar-addEvent
+    /// </summary>
+    /// <param name="EventArray">The events to add to the calendar.</param>
+    procedure AddEvents(EventArray: JsonArray)
+
+    /// <summary>
+    /// Dynamically adds an event source.
+    /// 
+    /// https://fullcalendar.io/docs/Calendar-addEventSource
+    /// </summary>
+    /// <param name="EventSource"></param>
+    procedure AddEventSource(EventSource: Text)
+
+    /// <summary>
+    /// Allows programmatic rendering of a new resource on the calendar after the initial set of resources has already been displayed.
+    /// 
+    /// https://fullcalendar.io/docs/addResource
+    /// </summary>
+    /// <param name="ResourceObject">The resource to add to the calendar.</param>
+    procedure AddResource(ResourceObject: JsonObject)
+
+    /// <summary>
+    /// Allows programmatic rendering of a new resource on the calendar after the initial set of resources has already been displayed.
+    /// 
+    /// https://fullcalendar.io/docs/addResource
+    /// </summary>
+    /// <param name="ResourceArray">The resources to add to the calendar.</param>
+    procedure AddResources(ResourceArray: JsonArray)
+
+    /// <summary>
+    /// Determines how an event’s duration should be mutated when it is dragged from a timed section to an all-day section and vice versa.
+    /// 
+    /// https://fullcalendar.io/docs/allDayMaintainDuration
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure AllDayMaintainDuration(Value: Boolean)
 
     /// <summary>
     /// Sets the width-to-height aspect ratio of the calendar.
@@ -143,12 +207,52 @@ controladdin "BET FN Scheduler"
     procedure DayHeaders(Show: Boolean)
 
     /// <summary>
+    /// The max number of stacked event levels within a given day. This includes the +more link if present. The rest will show up in a popover.
+    /// 
+    /// https://fullcalendar.io/docs/dayMaxEventRows
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure DayMaxEventRows(Value: Boolean)
+
+    /// <summary>
+    /// The max number of stacked event levels within a given day. This includes the +more link if present. The rest will show up in a popover.
+    /// 
+    /// https://fullcalendar.io/docs/dayMaxEventRows
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure DayMaxEventRows(Value: Integer)
+
+    /// <summary>
+    /// The max number of events within a given day, not counting the +more link. The rest will show up in a popover.
+    /// 
+    /// https://fullcalendar.io/docs/dayMaxEvents
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure DayMaxEvents(Value: Boolean)
+
+    /// <summary>
+    /// The max number of events within a given day, not counting the +more link. The rest will show up in a popover.
+    /// 
+    /// https://fullcalendar.io/docs/dayMaxEvents
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure DayMaxEvents(Value: Integer)
+
+    /// <summary>
     /// If specified, when the calendar gets narrow enough where day cells can no longer meet their dayMinWidth, horizontal scrollbars will appear.
     /// 
     /// https://fullcalendar.io/docs/dayMinWidth
     /// </summary>
     /// <param name="MinWidth"></param>
     procedure DayMinWidth(MinWidth: Integer)
+
+    /// <summary>
+    /// Determines the date format of title of the popover created by the moreLinkClick option.
+    /// 
+    /// https://fullcalendar.io/docs/dayPopoverFormat
+    /// </summary>
+    /// <param name="Format">The date format of title of the popover created by the moreLinkClick option.</param>
+    procedure DayPopoverFormat(Format: JsonObject)
 
     /// <summary>
     /// Determines the default value for each Event Object’s allDay property when it is unspecified.
@@ -201,6 +305,105 @@ controladdin "BET FN Scheduler"
     procedure Direction(Direction: Text)
 
     /// <summary>
+    /// Whether or not to display an event’s end time.
+    /// 
+    /// https://fullcalendar.io/docs/displayEventEnd
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure DisplayEventEnd(Value: Boolean)
+
+    /// <summary>
+    /// Whether or not to display the text for an event’s date/time.
+    /// 
+    /// https://fullcalendar.io/docs/displayEventTime
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure DisplayEventTime(Value: Boolean)
+
+    /// <summary>
+    /// Time it takes for an event to revert to its original position after an unsuccessful drag.
+    /// 
+    /// https://fullcalendar.io/docs/dragRevertDuration
+    /// </summary>
+    /// <param name="Duration">Time to revert in ms.</param>
+    procedure DragRevertDuration(Duration: Integer)
+
+    /// <summary>
+    /// Whether to automatically scroll the scroll-containers during event drag-and-drop and date selecting.
+    /// 
+    /// https://fullcalendar.io/docs/dragScroll
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure DragScroll(Value: Boolean)
+
+    /// <summary>
+    /// Determines if external draggable elements or events from other calendars can be dropped onto the calendar.
+    /// 
+    /// https://fullcalendar.io/docs/droppable
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure Droppable(Value: Boolean)
+
+    /// <summary>
+    /// Determines whether the events on the calendar can be modified.
+    /// 
+    /// https://fullcalendar.io/docs/editable
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure Editable(Value: Boolean)
+
+    /// <summary>
+    /// Sets the background color for all events on the calendar.
+    /// You can use any of the CSS color formats such #f00, #ff0000, rgb(255,0,0), or red.
+    /// 
+    /// https://fullcalendar.io/docs/eventBackgroundColor
+    /// </summary>
+    /// <param name="Color">The background color for all events on the calendar.</param>
+    procedure EventBackgroundColor(Color: Text)
+
+    /// <summary>
+    /// Sets the border color for all events on the calendar.
+    /// You can use any of the CSS color formats such #f00, #ff0000, rgb(255,0,0), or red.
+    /// 
+    /// https://fullcalendar.io/docs/eventBorderColor
+    /// </summary>
+    /// <param name="Color">The border color for all events on the calendar.</param>
+    procedure EventBorderColor(Color: Text)
+
+    /// <summary>
+    /// Sets the background and border colors for all events on the calendar.
+    /// You can use any of the CSS color formats such #f00, #ff0000, rgb(255,0,0), or red.
+    /// 
+    /// https://fullcalendar.io/docs/eventColor
+    /// </summary>
+    /// <param name="Color">The background and border colors for all events on the calendar.</param>
+    procedure EventColor(Color: Text)
+
+    /// <summary>
+    /// Controls which preset rendering style events use.
+    /// 
+    /// https://fullcalendar.io/docs/eventDisplay
+    /// </summary>
+    /// <param name="Display">The preset rendering style events use.</param>
+    procedure EventDisplay(Display: Text)
+
+    /// <summary>
+    /// How many pixels the user’s mouse/touch must move before an event drag activates.
+    /// 
+    /// https://fullcalendar.io/docs/eventDragMinDistance
+    /// </summary>
+    /// <param name="Distance">The distance in pixel.</param>
+    procedure EventDragMinDistance(Distance: Integer)
+
+    /// <summary>
+    /// Allow events’ durations to be editable through resizing.
+    /// 
+    /// https://fullcalendar.io/docs/eventDurationEditable
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure EventDurationEditable(Value: Boolean)
+
+    /// <summary>
     /// For touch devices, the amount of time the user must hold down before an event becomes draggable.
     /// 
     /// https://fullcalendar.io/docs/eventLongPressDelay
@@ -209,12 +412,53 @@ controladdin "BET FN Scheduler"
     procedure EventLongPressDelay(Delay: Integer)
 
     /// <summary>
+    /// Whether the user can resize an event from its starting edge.
+    /// 
+    /// https://fullcalendar.io/docs/eventResizableFromStart
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure EventResizableFromStart(Value: Boolean)
+
+    /// <summary>
+    /// Determines whether the user can drag events between resources.
+    /// 
+    /// https://fullcalendar.io/docs/eventResourceEditable
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure EventResourceEditable(Value: Boolean)
+
+    /// <summary>
+    /// Allow events’ start times to be editable through dragging.
+    /// 
+    /// https://fullcalendar.io/docs/eventStartEditable
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure EventStartEditable(Value: Boolean)
+
+    /// <summary>
+    /// Sets the text color for all events on the calendar.
+    /// You can use any of the CSS color formats such #f00, #ff0000, rgb(255,0,0), or red.
+    /// 
+    /// https://fullcalendar.io/docs/eventTextColor
+    /// </summary>
+    /// <param name="Color">The text color for all events on the calendar.</param>
+    procedure EventTextColor(Color: Text)
+
+    /// <summary>
     /// If the rows of a given view don't take up the entire height, they will expand to fit.
     /// 
     /// https://fullcalendar.io/docs/expandRows
     /// </summary>
     /// <param name="Expand"></param>
     procedure ExpandRows(Expand: Boolean)
+
+    /// <summary>
+    /// When this setting is activated, only resources that have associated events will be displayed.
+    /// 
+    /// https://fullcalendar.io/docs/filterResourcesWithEvents
+    /// </summary>
+    /// <param name="Filter"></param>
+    procedure FilterResourcesWithEvents(Filter: Boolean)
 
     /// <summary>
     /// The day that each week begins.
@@ -334,6 +578,14 @@ controladdin "BET FN Scheduler"
     procedure Next()
 
     /// <summary>
+    /// When an event’s end time spans into another day, the minimum time it must be in order for it to render as if it were on that day.
+    /// 
+    /// https://fullcalendar.io/docs/nextDayThreshold
+    /// </summary>
+    /// <param name="Threshold"></param>
+    procedure NextDayThreshold(Threshold: Text)
+
+    /// <summary>
     /// Moves the calendar forward one year.
     /// 
     /// https://fullcalendar.io/docs/Calendar-nextYear
@@ -379,11 +631,34 @@ controladdin "BET FN Scheduler"
     procedure PrevYear()
 
     /// <summary>
+    /// When to render multiple asynchronous event sources in an individual or batched manner.
+    /// 
+    /// https://fullcalendar.io/docs/progressiveEventRendering
+    /// </summary>
+    /// <param name="Value"></param>
+    procedure ProgressiveEventRendering(Value: Boolean)
+
+    /// <summary>
+    /// Causes the resource data to be fetched and freshly rerendered.
+    /// 
+    /// https://fullcalendar.io/docs/refetchResources
+    /// </summary>
+    procedure RefetchResources()
+
+    /// <summary>
     /// Will initially render a calendar, or if it is already rendered, will rerender it.
     /// 
     /// https://fullcalendar.io/docs/render
     /// </summary>
     procedure Render()
+
+    /// <summary>
+    /// Determines the ordering of the resource list.
+    /// 
+    /// https://fullcalendar.io/docs/resourceOrder
+    /// </summary>
+    /// <param name="Order">The ordering of the resource list.</param>
+    procedure ResourceOrder(Order: Text)
 
     /// <summary>
     /// Determines how far forward the scroll pane is initially scrolled.
@@ -546,6 +821,14 @@ controladdin "BET FN Scheduler"
     /// </summary>
     /// <param name="MinTime">The first time slot that will be displayed for each day.</param>
     procedure SlotMinTime(MinTime: Text)
+
+    /// <summary>
+    /// The time interval at which a dragged event will snap to the time axis. Also affects the granularity at which selections can be made.
+    /// 
+    /// https://fullcalendar.io/docs/snapDuration
+    /// </summary>
+    /// <param name="Duration">The time interval at which a dragged event will snap to the time axis.</param>
+    procedure SnapDuration(Duration: Text)
 
     /// <summary>
     /// Whether to fix the view’s horizontal scrollbar to the bottom of the viewport while scrolling.

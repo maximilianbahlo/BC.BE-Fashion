@@ -5,7 +5,7 @@
 page 5079355 "BET FN Stocktaking Depr Div"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Stockt. Depr. Division';
     DataCaptionFields = "No.";
     DeleteAllowed = false;

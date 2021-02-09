@@ -4,8 +4,7 @@
 /// </summary>
 page 5079421 "BET FN OUT INVOIC"
 {
-    ApplicationArea = All;
-    UsageCategory = Administration;
+
     Caption = 'OUT INVOIC';
     DelayedInsert = true;
     DeleteAllowed = false;
@@ -14,6 +13,7 @@ page 5079421 "BET FN OUT INVOIC"
     ModifyAllowed = false;
     PageType = Document;
     SourceTable = "BET FN OUT INVOIC Header";
+    UsageCategory = None;
 
     layout
     {

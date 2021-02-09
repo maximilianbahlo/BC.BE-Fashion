@@ -5,7 +5,7 @@
 page 5407535 "BET FN Inventory Journal Bat"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Inventory Journal Batches';
     DataCaptionExpression = DataCaption();
     PageType = List;

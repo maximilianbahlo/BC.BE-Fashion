@@ -5,7 +5,7 @@
 page 5079223 "BET FN Item Oversizes"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Item Oversizes';
     DataCaptionFields = "Item No.", "Size Run";
     PageType = List;

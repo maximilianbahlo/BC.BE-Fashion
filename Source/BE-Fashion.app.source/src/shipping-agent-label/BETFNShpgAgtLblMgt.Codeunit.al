@@ -1,16 +1,10 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 {
-    // beterna YB 31.08.17 für Post CH "Create Label"
-    // beterna MTH 07.03.17 Anp. GetCountryIsoCode
-    // beterna bsf 02.10.2018 - neue Option "Interface Type"::"DHL Express"
-    // beterna CLI 07.12.18 Code im Zuge Upgrade auf BC 130 CU1 in Funktion "FindPrinter" auskommentiert
-    // beterna KWE 09.05.19 - Code-Isolierung: XML gekapselt
-    // beterna KWE 12.07.19 - HttpWebRequest gekapselt
-
+    Access = Internal;
 
     trigger OnRun()
     var
@@ -74,7 +68,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                         Error(ErrorInInterfaceErr, SalBufferHeader_PTT."Interface Type", GetLastErrorText());
                     ShipAgLabelDHLI_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
                 end;
-            SalBufferHeader_PTT."Interface Type"::"DHL Versenden":
+            SalBufferHeader_PTT."Interface Type"::"DHL Shipping":
                 begin
                     if SalBufferHeader_PTT."Shipment Date" < Today() then
                         Error(DeliveryDateCannotBeInThePastErr, SalBufferHeader_PTT."Shipment Date");
@@ -103,7 +97,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                         Error(ErrorInInterfaceErr, SalBufferHeader_PTT."Interface Type", GetLastErrorText());
                     ShipAgLabelDPDCloud_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
                 end;
-            SalBufferHeader_PTT."Interface Type"::"Core DPD":
+            SalBufferHeader_PTT."Interface Type"::"DPD Core":
                 begin
                     if SalBufferHeader_PTT."Shipment Date" < Today() then
                         Error(DeliveryDateCannotBeInThePastErr, SalBufferHeader_PTT."Shipment Date");
@@ -140,7 +134,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             SalBufferHeader_PTT."Interface Type"::GLS:
                 Error('Schnittstelle %1 nicht eingebaut', SalBufferHeader_PTT."Interface Type");
             // beterna YB 01.09.17 ...
-            SalBufferHeader_PTT."Interface Type"::"Post CH":
+            SalBufferHeader_PTT."Interface Type"::"Swiss Post":
                 begin
                     if SalBufferHeader_PTT."Shipment Date" < Today() then
                         Error(DeliveryDateCannotBeInThePastErr, SalBufferHeader_PTT."Shipment Date");
@@ -679,7 +673,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                         Error(ErrorInInterfaceErr, SalBufferHeader_PTT."Interface Type", GetLastErrorText());
                     ShipAgLabelDHLI_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
                 end;
-            SalBufferHeader_PTT."Interface Type"::"DHL Versenden":
+            SalBufferHeader_PTT."Interface Type"::"DHL Shipping":
                 begin
                     ShipAgLabelDHLV_LC.SetMode_GetLabel(SalBufferHeader_PTT, SalBufferLine_PTT);
                     if not ShipAgLabelDHLV_LC.Run() then
@@ -696,7 +690,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 end;
             // ...beterna bsf 02.10.2018
             // beterna YB 31.08.17 ...
-            SalBufferHeader_PTT."Interface Type"::"Post CH":
+            SalBufferHeader_PTT."Interface Type"::"Swiss Post":
                 begin
                     ShipAgLabelPCH_LC.SetMode_GenerateLabel(SalBufferHeader_PTT, SalBufferLine_PTT);
                     if not ShipAgLabelPCH_LC.Run() then
@@ -706,7 +700,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             // ... beterna YB 31.08.17
             SalBufferHeader_PTT."Interface Type"::"DPD Cloud":
                 Error('Schnittstelle %1 nicht eingebaut', SalBufferHeader_PTT."Interface Type");
-            SalBufferHeader_PTT."Interface Type"::"Core DPD":
+            SalBufferHeader_PTT."Interface Type"::"DPD Core":
                 Error('Schnittstelle %1 nicht eingebaut', SalBufferHeader_PTT."Interface Type");
             SalBufferHeader_PTT."Interface Type"::UPS:
                 begin
@@ -750,12 +744,12 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     procedure GetLabel_PackageArchive(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; PrintLabel_P: Boolean)
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        InterfaceType_L: Option " ","DHL Intraship",DPD,UPS,GLS;
+        InterfaceType_L: Enum "BET FN Shipping Agent";
     begin
         // beterna LF JU 04.04.18 #167
         GetShippingAgentPackageType(PackageHeaderArchive_PT, InterfaceType_L);
         case true of
-            InterfaceType_L = InterfaceType_L::" ":
+            InterfaceType_L = InterfaceType_L::Default:
                 PackageHeaderArchivePrintDefaultLabel(PackageHeaderArchive_PT, true);
             else begin
                     PackageHeaderArchive_PT.TestField("Shipment No.");
@@ -950,7 +944,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                         Error(ErrorInInterfaceErr, SalBufferHeader_PTT."Interface Type", GetLastErrorText());
                     ShipAgLabelDHLI_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
                 end;
-            SalBufferHeader_PTT."Interface Type"::"DHL Versenden":
+            SalBufferHeader_PTT."Interface Type"::"DHL Shipping":
                 begin
                     ShipAgLabelDHLV_LC.SetMode_DeleteShipmentOrder(SalBufferHeader_PTT, SalBufferLine_PTT);
                     if not ShipAgLabelDHLV_LC.Run() then
@@ -973,7 +967,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 // vernichten. Es folgen keine Konsequenzen, außer dass eine Paketscheinnummer aus dem von DPD dem
                 // Versender zugeteilten Paketscheinnummernkreis umsonst verbraucht wurde.
                 Error(CancellationOfDpdParcelLabelNotNecessaryErr);
-            SalBufferHeader_PTT."Interface Type"::"Core DPD":
+            SalBufferHeader_PTT."Interface Type"::"DPD Core":
                 // Die Stornierung eines Paketscheins ist nicht nötig. Dieser wird dem Versender niemals in Rechnung gestellt,
                 // solange der DPD Zusteller den Paketschein nicht einscannt.
                 // Wenn Sie einen fälschlicherweise erstellten Paketschein nicht benötigen, können Sie diesen einfach
@@ -989,7 +983,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 end;
             SalBufferHeader_PTT."Interface Type"::GLS:
                 Error('Schnittstelle %1 nicht eingebaut', SalBufferHeader_PTT."Interface Type");
-            SalBufferHeader_PTT."Interface Type"::"Post CH":
+            SalBufferHeader_PTT."Interface Type"::"Swiss Post":
                 Error('Schnittstelle %1 nicht eingebaut', SalBufferHeader_PTT."Interface Type");
             // beterna YB 01.09.17
             else
@@ -1119,7 +1113,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         case SalBufferHeader_PTT."Interface Type" of
             SalBufferHeader_PTT."Interface Type"::"DHL Intraship":
                 Error(ParcelTrackingNotAvailableForInterfaceErr, SalBufferHeader_PTT."Interface Type");
-            SalBufferHeader_PTT."Interface Type"::"DHL Versenden":
+            SalBufferHeader_PTT."Interface Type"::"DHL Shipping":
                 begin
                     ShipAgLabelDHLV_LC.SetMode_Sendungsverfolgung(SalBufferHeader_PTT, SalBufferLine_PTT);
                     if not ShipAgLabelDHLV_LC.Run() then
@@ -1145,7 +1139,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                     ShipAgLabelDPDCloud_LC.GetResponseLabelBuffer(SalBufferHeader_PTT, SalBufferLine_PTT);
                     ShipAgLabelDPDCloud_LC.GetResponseTrackingBuffer(SalTracking_PTT);
                 end;
-            SalBufferHeader_PTT."Interface Type"::"Core DPD":
+            SalBufferHeader_PTT."Interface Type"::"DPD Core":
                 begin
                     ShipAgLabelDPDCore_LC.SetMode_getTrackingData(SalBufferHeader_PTT, SalBufferLine_PTT);
                     if not ShipAgLabelDPDCore_LC.Run() then
@@ -1163,7 +1157,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 end;
             SalBufferHeader_PTT."Interface Type"::GLS:
                 Error(ParcelTrackingNotAvailableForInterfaceErr, SalBufferHeader_PTT."Interface Type");
-            SalBufferHeader_PTT."Interface Type"::"Post CH":
+            SalBufferHeader_PTT."Interface Type"::"Swiss Post":
                 Error(ParcelTrackingNotAvailableForInterfaceErr, SalBufferHeader_PTT."Interface Type");
             else
                 Error(UnknownInterfaceTypeErr, SalBufferHeader_PTT."Interface Type");
@@ -1404,13 +1398,11 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         FashionDocument_LT: Record "BET FN Fashion Document";
         ShippingAgent_LT: Record "Shipping Agent";
         FileName_L: Text;
-        InterfaceType_L: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express";
     begin
         ShipAgLabelSetup_LT.Get();
 
         if not ShippingAgent_LT.Get(WarehouseShipmentHeader_PT."Shipping Agent Code") then
             Clear(ShippingAgent_LT);
-        InterfaceType_L := ShippingAgent_LT."BET FN Interface Type";
 
         PackageHeader_LT.Reset();
         PackageHeader_LT.SetCurrentKey("Shipment No.");
@@ -1426,7 +1418,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 FashionDocument_LT.SetRange("Tracking-ID", PackageHeader_LT."Tracking ID");
                 if FashionDocument_LT.FindLast() then
                     //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
-                    PrintFile(ShipAgLabelSetup_LT, FileName_L, '', ShipAgLabelSetup_LT."DHL Label File Type Intras.", InterfaceType_L, false);
+                    PrintFile(ShipAgLabelSetup_LT, FileName_L, '', ShipAgLabelSetup_LT."DHL Intraship Label File Type", ShippingAgent_LT."BET FN Interface Type", false);
             until PackageHeader_LT.Next() = 0
         else
             if WarehouseShipmentHeader_PT."BET FN Last Tracking ID" <> '' then begin
@@ -1437,7 +1429,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 FashionDocument_LT.SetRange("Tracking-ID", WarehouseShipmentHeader_PT."BET FN Last Tracking ID");
                 if not FashionDocument_LT.IsEmpty() then
                     //      FashionDocumentMgt_LC.GetDocument(FashionDocument_LT,FileName_L);
-                    PrintFile(ShipAgLabelSetup_LT, FileName_L, '', ShipAgLabelSetup_LT."DHL Label File Type Intras.", InterfaceType_L, false);
+                    PrintFile(ShipAgLabelSetup_LT, FileName_L, '', ShipAgLabelSetup_LT."DHL Intraship Label File Type", ShippingAgent_LT."BET FN Interface Type", false);
             end;
     end;
 
@@ -1459,7 +1451,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         Error('Funktion muss zunächst realisiert werden.');
     end;
 
-    [Scope('OnPrem')]
     procedure GetFileName(Path_P: Text; Name_P: Text; Ext_P: Text; WithTimeStamp_P: Boolean): Text[250]
     var
         TimeStamp_L: Text;
@@ -1481,7 +1472,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         exit(CopyStr(TimeStamp_L + Name_P + Ext_P, 1, 250));
     end;
 
-    [Scope('OnPrem')]
     procedure DelFromBigText(TextToDelete_P: Text; var ResponseText_P: BigText)
     var
         BigPart1_L: BigText;
@@ -1496,7 +1486,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure StrRScan(Value: Text; What: Text[1]): Integer
     var
         i: Integer;
@@ -1508,7 +1497,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 exit(i);
     end;
 
-    [Scope('OnPrem')]
     procedure NextStrPos(String_P: Text; SubString_P: Text; StartPos_P: Integer): Integer
     var
         Part1_L: Text;
@@ -1531,7 +1519,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             exit(StrLen(Part1_L) + SubStrPos_L);
     end;
 
-    [Scope('OnPrem')]
     procedure SplitText(var Text1_P: Text; var Text2_P: Text; NewMaxLen_P: Integer)
     var
         Buffer_L: Text;
@@ -1573,7 +1560,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         Text2_P := CopyStr(Buffer_L, NewMaxLen_P + 1, NewMaxLen_P);
     end;
 
-    [Scope('OnPrem')]
     procedure DeleteNonPrintableCharacters(String_P: Text) NewString_R: Text
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -1610,7 +1596,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure DownloadFileFromStream(var InStream_P: InStream; FileName_P: Text)
     var
         ToFolder_L: Text;
@@ -1627,7 +1612,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             Message(DownloadFailedErr);
     end;
 
-    [Scope('OnPrem')]
     procedure GetCountryIsoCode(CountryCode_P: Code[10]): Text[250]
     var
         CountryRegion_LT: Record "Country/Region";
@@ -1642,7 +1626,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         exit(CountryRegion_LT."ISO Code");
     end;
 
-    [Scope('OnPrem')]
     procedure DecUsFormat(Input_P: Decimal) Output_R: Text[250]
     begin
         Output_R := Format(Input_P);
@@ -1655,7 +1638,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         Output_R := ConvertStr(Output_R, '#', ',');
     end;
 
-    [Scope('OnPrem')]
     procedure StrConvUs2Dec(Input_P: Text): Text
     var
         TestDec_L: Decimal;
@@ -1757,8 +1739,8 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     var
         AttachmentType_LT: Record "BET FN Attachment Type";
     begin
-        ShipAgLabelSetup_PT."Print Type PDF" := ShipAgLabelSetup_PT."Print Type PDF"::"Ghost Script";
-        ShipAgLabelSetup_PT."Ghost Script Path" := 'GHOST';
+        ShipAgLabelSetup_PT."Print Type PDF" := ShipAgLabelSetup_PT."Print Type PDF"::"Ghostscript";
+        ShipAgLabelSetup_PT."Ghostscript Path" := 'GHOST';
         SetUrl('GHOST', '');
         ShipAgLabelSetup_PT."Create Event Jnl. Entries" := true;
 
@@ -1777,44 +1759,44 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
         ShipAgLabelSetup_PT."Attachment Type for Label" := 'RET_LABEL';
         // DHL Intraship -----
-        ShipAgLabelSetup_PT."DHL Application ID Intras." := 'BeFashion_1';
-        ShipAgLabelSetup_PT."DHL Application Token Intras." := 'pvvXCxERQGxMoTf6hAwxarvpwRbIGs';
-        ShipAgLabelSetup_PT."DHL Url Intras." := 'DHL_URL';
+        ShipAgLabelSetup_PT."DHL Intraship Application ID" := 'BeFashion_1';
+        ShipAgLabelSetup_PT."DHL Intras. Application Token" := 'pvvXCxERQGxMoTf6hAwxarvpwRbIGs';
+        ShipAgLabelSetup_PT."DHL Intraship Url" := 'DHL_URL';
         SetUrl('DHL_URL', 'https://cig.dhl.de/services/production/soap');
-        ShipAgLabelSetup_PT."DHL Test Url Intras." := 'DHL_TEST_URL';
+        ShipAgLabelSetup_PT."DHL Intraship Test Url" := 'DHL_TEST_URL';
         SetUrl('DHL_TEST_URL', 'https://cig.dhl.de/services/sandbox/soap');
-        ShipAgLabelSetup_PT."DHL Test Cis User Intras." := 'geschaeftskunden_api';
-        ShipAgLabelSetup_PT."DHL Test Cis Signature Intras." := 'Dhl_ep_test1';
-        ShipAgLabelSetup_PT."DHL Test Cis EKP Intras." := '5000000000';
-        ShipAgLabelSetup_PT."DHL Test Cis Partner ID Intras" := '01';
-        ShipAgLabelSetup_PT."DHL Label File Type Intras." := ShipAgLabelSetup_PT."DHL Label File Type Intras."::PDF;
-        ShipAgLabelSetup_PT."DHL Label Report No. Intras." := 5232727;
-        ShipAgLabelSetup_PT."DHL def. Pack. Weight Intras." := 3;
+        ShipAgLabelSetup_PT."DHL Intraship Test Cis User" := 'geschaeftskunden_api';
+        ShipAgLabelSetup_PT."DHL Intras. Test Cis Signature" := 'Dhl_ep_test1';
+        ShipAgLabelSetup_PT."DHL Intraship Test Cis EKP" := '5000000000';
+        ShipAgLabelSetup_PT."DHL Intra. Test Cis Partner ID" := '01';
+        ShipAgLabelSetup_PT."DHL Intraship Label File Type" := ShipAgLabelSetup_PT."DHL Intraship Label File Type"::PDF;
+        ShipAgLabelSetup_PT."DHL Intraship Label Report No." := 5232727;
+        ShipAgLabelSetup_PT."DHL Intras. Def. Pack. Weight" := 3;
         // DHL Versenden -----
-        ShipAgLabelSetup_PT."DHL Application ID Vers." := 'BeFashion_2_1';
-        ShipAgLabelSetup_PT."DHL Application Token Vers." := 'LZQVlD2bSNF3iZ68zrEFwbeLexmdeE';
-        ShipAgLabelSetup_PT."DHL Url Vers. SOAP" := 'DHL_URL2';
+        ShipAgLabelSetup_PT."DHL Shipping Application ID" := 'BeFashion_2_1';
+        ShipAgLabelSetup_PT."DHL Shipping Application Token" := 'LZQVlD2bSNF3iZ68zrEFwbeLexmdeE';
+        ShipAgLabelSetup_PT."DHL Shipping Url SOAP" := 'DHL_URL2';
         SetUrl('DHL_URL2', 'https://cig.dhl.de/services/production/soap');
-        ShipAgLabelSetup_PT."DHL Test Url Vers. SOAP" := 'DHL_TEST_URL2';
+        ShipAgLabelSetup_PT."DHL Shipping Test Url SOAP" := 'DHL_TEST_URL2';
         SetUrl('DHL_TEST_URL2', 'https://cig.dhl.de/services/sandbox/soap');
-        ShipAgLabelSetup_PT."DHL Test Cis User Vers." := '2222222222_01';
-        ShipAgLabelSetup_PT."DHL Test Cis Signature Vers." := 'pass';
-        ShipAgLabelSetup_PT."DHL Test Cis EKP Vers." := '2222222222';
-        ShipAgLabelSetup_PT."DHL Label File Type Vers." := ShipAgLabelSetup_PT."DHL Label File Type Intras."::PDF;
-        ShipAgLabelSetup_PT."DHL Label Report No. Vers." := 5232727;
-        ShipAgLabelSetup_PT."DHL def. Pack. Weight Vers." := 3;
+        ShipAgLabelSetup_PT."DHL Shipping Test Cis User" := '2222222222_01';
+        ShipAgLabelSetup_PT."DHL Shpg. Test Cis Signature" := 'pass';
+        ShipAgLabelSetup_PT."DHL Shipping Test Cis EKP" := '2222222222';
+        ShipAgLabelSetup_PT."DHL Shipping Label File Type" := ShipAgLabelSetup_PT."DHL Intraship Label File Type"::PDF;
+        ShipAgLabelSetup_PT."DHL Shipping Label Report No." := 5232727;
+        ShipAgLabelSetup_PT."DHL Shipping Def. Pack. Weight" := 3;
         // beterna bsf 02.10.2018
         // DHL Express -----
         // WSDL https://wsbexpress.dhl.com:443/sndpt/expressRateBook?WSDL
-        ShipAgLabelSetup_PT."DHL Test Username Express" := 'DeveloperTest';
-        ShipAgLabelSetup_PT."DHL Test Password Express" := 'G!7sI^0dC^7w';
-        ShipAgLabelSetup_PT."DHL Url Express" := 'DHL_URL3';
+        ShipAgLabelSetup_PT."DHL Express Test Username" := 'DeveloperTest';
+        ShipAgLabelSetup_PT."DHL Express Test Password" := 'G!7sI^0dC^7w';
+        ShipAgLabelSetup_PT."DHL Express Url" := 'DHL_URL3';
         SetUrl('DHL_URL3', '');
-        ShipAgLabelSetup_PT."DHL Test Url Express" := 'DHL_TEST_URL3';
+        ShipAgLabelSetup_PT."DHL Express Test Url" := 'DHL_TEST_URL3';
         SetUrl('DHL_TEST_URL3', 'https://wsbexpress.dhl.com:443/sndpt');
-        ShipAgLabelSetup_PT."DHL Label File Type Express" := ShipAgLabelSetup_PT."DHL Label File Type Express"::PDF;
-        ShipAgLabelSetup_PT."DHL Label Report No. Express" := 5232727;
-        ShipAgLabelSetup_PT."DHL def. Pack. Weight Express" := 3;
+        ShipAgLabelSetup_PT."DHL Express Label File Type" := ShipAgLabelSetup_PT."DHL Express Label File Type"::PDF;
+        ShipAgLabelSetup_PT."DHL Express Label Report No." := 5232727;
+        ShipAgLabelSetup_PT."DHL Express def. Pack. Weight" := 3;
         // ...beterna bsf 02.10.2018
         // UPS -------
         ShipAgLabelSetup_PT."UPS Url" := 'UPS_URL';
@@ -1862,7 +1844,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
     procedure GetSalUrl(Code_P: Code[20]): Text
     var
         ShipAgLabelUrl_LT: Record "BET FN Shpg Agt Lbl URL";
@@ -1874,7 +1855,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         exit(ShipAgLabelUrl_LT.URL);
     end;
 
-    [Scope('OnPrem')]
     procedure SetUrl(Code_P: Code[20]; Url_P: Text[250])
     var
         ShipAgLabelUrl_LT: Record "BET FN Shpg Agt Lbl URL";
@@ -2158,7 +2138,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         // exit(CODAmount_RP);
     end;
 
-    [Scope('OnPrem')]
     procedure StrReplace(Text_P: Text; Replace_P: Text; With_P: Text): Text
     begin
         if StrPos(With_P, Replace_P) > 0 then
@@ -2169,8 +2148,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         exit(Text_P);
     end;
 
-    [Scope('OnPrem')]
-    procedure ConvChar(Value_P: Text[50]; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") ConvValue_R: Text[50]
+    procedure ConvChar(Value_P: Text[50]; InterfaceType_P: Enum "BET FN Shipping Agent") ConvValue_R: Text[50]
     var
         ConvValue_L: Text;
     begin
@@ -2178,15 +2156,15 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         case InterfaceType_P of
             InterfaceType_P::"DHL Intraship":
                 ;
-            InterfaceType_P::"DHL Versenden":
+            InterfaceType_P::"DHL Shipping":
                 ;
             InterfaceType_P::"DHL Express":
                 ;
             InterfaceType_P::"DPD Cloud":
                 ;
-            InterfaceType_P::"Core DPD":
+            InterfaceType_P::"DPD Core":
                 ;
-            InterfaceType_P::"Post CH":
+            InterfaceType_P::"Swiss Post":
                 ;
             InterfaceType_P::UPS:
                 begin
@@ -2414,7 +2392,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
-    [Scope('OnPrem')]
     procedure CheckMailAddr(MailInput_P: Text[80]) CheckedMail_R: Text[80]
     var
         EmailNotValidErr: Label 'E-Mail %1 is not valid.', Comment = '%1';
@@ -2434,7 +2411,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
-    procedure GetShippingAgentPackageType(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; var InterfaceType_P: Option)
+    procedure GetShippingAgentPackageType(PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; var InterfaceType_P: Enum "BET FN Shipping Agent")
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         ShippingAgent_LT: Record "Shipping Agent";
@@ -2627,7 +2604,106 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         end;
     end;
 
+    /// <summary>
+    /// Sends a HTTP web request.
+    /// </summary>
+    /// <param name="Url">The URL of the web service.</param>
+    /// <param name="RequestBody">The request content.</param>
+    /// <param name="Response">The web response returned.</param>
+    /// <param name="Username">The user name to authenticate.</param>
+    /// <param name="Password">The credential of the user name.</param>
+    /// <param name="BasicAuth">Whether to use basic authentication.</param>
+    /// <param name="HttpMethod">The HTTP method.</param>
+    /// <param name="TempRqstHdrValue"></param>
+    /// <param name="ContentType">The content type of the web request.</param>
+    /// <param name="ShowError">Whether to display errors.</param>
+    /// <param name="ConvertCodePage">Whether to convert codepage.</param>
+    /// <param name="WebRequestHost">The web request host.</param>
+    /// <returns>TRUE if successful, FALSE on error.</returns>
+    procedure SendHttpRequest(Url: Text; RequestBody: BigText; var Response: BigText; Username: Text[50]; Password: Text[30]; BasicAuth: Boolean; HttpMethod: Option GET,POST; var TempRqstHdrValue: Record "Name/Value Buffer" temporary; ContentType: Text; ShowError: Boolean; ConvertCodePage: Boolean; WebRequestHost: Text): Boolean
+    var
+        Uri: Codeunit "Uri";
+        Base64Convert: Codeunit "Base64 Convert";
+        TempBlob: Codeunit "Temp Blob";
+        HttpClient: HttpClient;
+        HttpContent: HttpContent;
+        HttpRequestHeaders, HttpContentHeaders : HttpHeaders;
+        HttpRequestMessage: HttpRequestMessage;
+        HttpResponseMessage: HttpResponseMessage;
+        InStream: InStream;
+        OutStream: OutStream;
+        JsonResponse: JsonObject;
+        ResponseText: Text;
+        Format1Lbl: Label '%1:%2', Locked = true;
+        Format2Lbl: Label 'Basic %1', Locked = true;
+        ErrorMsg: Label 'The web service returned an error message:\\Status code: %1\Description: %2', Comment = '%1: value of status code, %2: description';
+    begin
+        Clear(Response);
+        LastHttpStatus_G := 0;
+        if Url = '' then
+            exit;
+
+        if not (HttpMethod in [HttpMethod::GET, HttpMethod::POST]) then
+            exit;
+
+        TempBlob.CreateOutStream(OutStream);
+        RequestBody.Write(OutStream);
+        TempBlob.CreateInStream(InStream);
+        HttpContent.WriteFrom(InStream);
+        HttpContent.GetHeaders(HttpContentHeaders);
+        HttpContentHeaders.Clear();
+
+        HttpRequestMessage.SetRequestUri(Url);
+
+        // if BasicAuth then
+        //     if (Username <> '') and (Password <> '') then begin
+        //         TempBlob.CreateOutStream(OutStream);
+        //         OutStream.WriteText(StrSubstNo(Format1Lbl, Username, Password));
+        //         TempBlob.CreateInStream(InStream);
+        //         HttpHeaders.Add('Authorization', StrSubstNo(Format2Lbl, Base64Convert.ToBase64(InStream)));
+        //     end;
+
+        if ContentType <> '' then
+            HttpContentHeaders.Add('Content-Type', ContentType);
+
+        if TempRqstHdrValue.FindSet() then
+            repeat
+                HttpContentHeaders.Add(TempRqstHdrValue.Name, TempRqstHdrValue.Value);
+            until TempRqstHdrValue.Next() = 0;
+
+        case HttpMethod of
+            HttpMethod::GET:
+                HttpRequestMessage.Method('GET');
+            HttpMethod::POST:
+                begin
+                    HttpRequestMessage.Method('POST');
+                    // TempBlob.CreateInStream(InStream);
+                    // RequestBody.Read(InStream);
+                    // HttpContent.WriteFrom(InStream);
+                end;
+            else
+                exit;
+        end;
+
+        HttpRequestMessage.Content := HttpContent;
+        HttpClient.Send(HttpRequestMessage, HttpResponseMessage);
+
+        if not HttpResponseMessage.IsSuccessStatusCode() then
+            Error(ErrorMsg, HttpResponseMessage.HttpStatusCode(), HttpResponseMessage.ReasonPhrase());
+
+        TempBlob.CreateInStream(InStream);
+        HttpResponseMessage.Content().ReadAs(InStream);
+        while not InStream.EOS() do begin
+            InStream.ReadText(ResponseText);
+            Message(ResponseText);
+            Response.AddText(ResponseText);
+        end;
+
+        exit(true);
+    end;
+
     [Scope('OnPrem')]
+    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
     procedure SendHttpRequestDotNet_DHL_Intra(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -2647,6 +2723,8 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
         DotNet_Uri_LC.EscapeUriString(URL_P);
         HttpWebRequestMgt_LC.Initialize(URL_P);
+
+        Message('%1;%2', User_P, Pwd_P);
 
         if RqstHdrValue_PTT.FindSet() then
             repeat
@@ -2727,6 +2805,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
+    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
     procedure SendHttpRequestDotNet_DHL_Versenden(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean; WebRequestHost_P: Text): Boolean
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -2829,6 +2908,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
+    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
     procedure SendHttpRestRequest_DHL_Versenden(URL_P: Text; MsgType_P: Text; RequestParameter_P: Text; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean; WebRequestHost_P: Text): Boolean
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -2854,6 +2934,8 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         DotNet_Uri_LC.EscapeUriString(URL_P);
         HttpWebRequestMgt_LC.Initialize(URL_P);
         HttpWebRequestMgt_LC.AddSecurityProtocolTls12();
+
+        Message('%1: %2', User_P, Pwd_P);
 
         // beterna KWE 12.07.19 - existiert nicht für HttpWebRequestMgt.
         // IF WebRequestHost_P <> '' THEN
@@ -2943,6 +3025,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
+    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
     procedure SendHttpRequestDotNet_DHL_Express(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -3035,6 +3118,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
+    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
     procedure SendHttpRequestDotNet_UPS(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -3125,6 +3209,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
+    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
     procedure SendHttpRequestDotNet_DPD_Cloud(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -3214,6 +3299,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
+    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
     procedure SendHttpRequestDotNet_DPD_Core(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -3303,6 +3389,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
+    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
     procedure SendHttpRequestDotNet_PostCh(URL_P: Text; RequestBody_P: BigText; var Response_P: BigText; User_P: Text[50]; Pwd_P: Text[30]; BasicAuth_P: Boolean; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -3412,6 +3499,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
+    [Obsolete('This procedure is obsolete. Use the procedure ''SendHttpRequest'' instead', '17.0')]
     procedure SendHttpRequestDotNet_Labelary(URL_P: Text; RequestBody_P: BigText; NewFilePath_P: Text; HttpMethod_P: Option GET,POST; var RqstHdrValue_PTT: Record "Name/Value Buffer" temporary; ContentType_P: Text; ShowError_P: Boolean; ConvertCodePage_P: Boolean): Boolean
     var
         TempBlob_LC: Codeunit "Temp Blob";
@@ -3508,7 +3596,6 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         exit(true);
     end;
 
-    [Scope('OnPrem')]
     procedure SetRequestHeaderValue(var HeaderValue_PTT: Record "Name/Value Buffer" temporary; Name_P: Text[250]; Value_P: Text[250])
     begin
         if (Name_P = '') or (Value_P = '') then
@@ -3523,14 +3610,13 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         HeaderValue_PTT.Insert();
     end;
 
-    [Scope('OnPrem')]
     procedure GetLastHttpStatus(): Integer
     begin
         exit(LastHttpStatus_G);
     end;
 
     [Scope('OnPrem')]
-    procedure SaveRequestToFile(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileNamePart_P: Text; var RequestText_P: BigText; FileExt_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") FileName_R: Text[250]
+    procedure SaveRequestToFile(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileNamePart_P: Text; var RequestText_P: BigText; FileExt_P: Text; InterfaceType_P: Enum "BET FN Shipping Agent") FileName_R: Text[250]
     var
         TempBlob_LC: Codeunit "Temp Blob";
         InStream_L: InStream;
@@ -3545,10 +3631,10 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         LastUpdate_L: DateTime;
         Window_L: Dialog;
         SaveRequestLbl: Label 'Save request "%1"', Comment = '%1';
-        FormatTxt: Label '<%1%2>', Comment = '%1 %2';
-        Format2Txt: Label '</%1>', Comment = '%1';
-        Format3Txt: Label '<%1%3>%2</%1>', Comment = '%1 %2 %3';
-        Format4Txt: Label '<%1%2/>', Comment = '%1 %2';
+        FormatTxt: Label '<%1%2>', Comment = '%1 %2', Locked = true;
+        Format2Txt: Label '</%1>', Comment = '%1', Locked = true;
+        Format3Txt: Label '<%1%3>%2</%1>', Comment = '%1 %2 %3', Locked = true;
+        Format4Txt: Label '<%1%2/>', Comment = '%1 %2', Locked = true;
     begin
         Clear(RequestText_P);
         FileName_R := '';
@@ -3571,7 +3657,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                     LastUpdate_L := CurrentDateTime();
                 end;
                 Indent_L := GetIndent(Buffer_PTT);
-                Attributes_L := GetAtributes(Buffer_PTT);
+                Attributes_L := GetAttributes(Buffer_PTT);
                 if Buffer_PTT."Is big Value Node" then begin
                     Buffer_PTT.CalcFields(Buffer_PTT."Big Value");
                     Buffer_PTT."Big Value".CreateInStream(InStream2_L);
@@ -3612,7 +3698,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
-    procedure SaveRestRequestToFile(var Parameter_P: Text; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileNamePart_P: Text; FileExt_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") FileName_R: Text[250]
+    procedure SaveRestRequestToFile(var Parameter_P: Text; SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FileNamePart_P: Text; FileExt_P: Text; InterfaceType_P: Enum "BET FN Shipping Agent") FileName_R: Text[250]
     var
         TempBlob_LC: Codeunit "Temp Blob";
         InStream_L: InStream;
@@ -3635,14 +3721,12 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             DownloadFileFromStream(InStream_L, FileName_R);
     end;
 
-    [Scope('OnPrem')]
     procedure GetIndent(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary): Text
     begin
         exit(PadStr('', Buffer_PTT.Level * 2, ' '));
     end;
 
-    [Scope('OnPrem')]
-    procedure GetAtributes(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary) return: Text
+    procedure GetAttributes(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary) return: Text
     begin
         if Buffer_PTT."Attribute Count" > 0 then
             return := ' ' + Buffer_PTT."Attribute 1";
@@ -3659,13 +3743,34 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
     end;
 
-    [Scope('OnPrem')]
-    procedure InsNode(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; LineType_P: Integer; NodeName_P: Text[250]; Value_P: Text[250])
+    procedure StartNode(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; NodeName_P: Text[250])
+    begin
+        InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Start, NodeName_P, '');
+    end;
+
+    procedure EndNode(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; NodeName_P: Text[250])
+    begin
+        InsNode(Buffer_PTT, Buffer_PTT."Line Type"::"End", NodeName_P, '');
+    end;
+
+    procedure EmptyNode(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; NodeName_P: Text[250])
+    begin
+        InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Empty, NodeName_P, '');
+    end;
+
+    procedure ValueNode(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; NodeName_P: Text[250]; Value_P: Text[250])
+    begin
+        InsNode(Buffer_PTT, Buffer_PTT."Line Type"::Value, NodeName_P, Value_P);
+    end;
+
+    procedure InsNode(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; LineType_P: Enum "BET FN Shipping Agent Label XML Line Type"; NodeName_P: Text[250]; Value_P: Text[250])
     var
         EntryNo_L: Integer;
         Level_L: Integer;
         OutStream_L: OutStream;
     begin
+        Value_P := ConvertStr(Value_P, '&', 'u');
+
         Buffer_PTT.Reset();
         if Buffer_PTT.FindLast() then begin
             EntryNo_L := Buffer_PTT."Entry No.";
@@ -3694,89 +3799,32 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             Buffer_PTT.Value := Value_P;
 
         Buffer_PTT.Insert();
-
     end;
 
-    [Scope('OnPrem')]
-    procedure FindNodeNS(var DotNet_XmlDocument_PC: Codeunit "BET FN DotNet XmlDocument FN"; var DotNet_XmlNode_PC: Codeunit "BET FN DotNet XmlNode FN"; NodePath_P: Text[250]; var DotNet_XmlNamespaceManager_PC: Codeunit "BET FN DotNet XmlNamespcMgr FN"): Boolean
-    begin
-        if DotNet_XmlDocument_PC.IsDotNetNull() then
-            exit(false);
-        DotNet_XmlDocument_PC.SelectSingleNode(DotNet_XmlNode_PC, DotNet_XmlNamespaceManager_PC, NodePath_P);
-        if DotNet_XmlNode_PC.IsDotNetNull() then
-            exit(false);
-        exit(true);
-    end;
-
-    [Scope('OnPrem')]
-    procedure FindNodeByXmlDocument(var DotNet_XmlDocument_PC: Codeunit "BET FN DotNet XmlDocument FN"; var DotNet_XmlNode_PC: Codeunit "BET FN DotNet XmlNode FN"; NodePath_P: Text): Boolean
+    procedure SetAttrib(var Buffer_PTT: Record "BET FN Shpg Agt Lbl XML Buf" temporary; NewAttribute_P: Text[250])
     var
-        DotNet_XmlNamespaceManager_LC: Codeunit "BET FN DotNet XmlNamespcMgr FN";
+        MaxAttributesErr: Label 'A maximum %1 attributes can be stored per node.\\ Node %2 \Attribute %3', Comment = '%1 %2 %3';
     begin
-        if DotNet_XmlDocument_PC.IsDotNetNull() then
-            exit(false);
-        DotNet_XmlDocument_PC.SelectSingleNode(DotNet_XmlNode_PC, DotNet_XmlNamespaceManager_LC, NodePath_P);
-        if DotNet_XmlNode_PC.IsDotNetNull() then
-            exit(false);
-        exit(true);
+        case Buffer_PTT."Attribute Count" of
+            0:
+                Buffer_PTT."Attribute 1" := NewAttribute_P;
+            1:
+                Buffer_PTT."Attribute 2" := NewAttribute_P;
+            2:
+                Buffer_PTT."Attribute 3" := NewAttribute_P;
+            3:
+                Buffer_PTT."Attribute 4" := NewAttribute_P;
+            4:
+                Buffer_PTT."Attribute 5" := NewAttribute_P;
+            5:
+                Buffer_PTT."Attribute 6" := NewAttribute_P;
+            else
+                Error(MaxAttributesErr, Buffer_PTT."Attribute Count", Buffer_PTT."Node Name", NewAttribute_P);
+        end;
+        Buffer_PTT."Attribute Count" += 1;
+        Buffer_PTT.Modify();
     end;
 
-    [Scope('OnPrem')]
-    procedure FindNode(var DotNet_XmlNode_PC: Codeunit "BET FN DotNet XmlNode FN"; var DotNet_XmlNode2_PC: Codeunit "BET FN DotNet XmlNode FN"; NodePath_P: Text): Boolean
-    var
-        DotNet_XmlNamespaceManager_LC: Codeunit "BET FN DotNet XmlNamespcMgr FN";
-    begin
-        if DotNet_XmlNode_PC.IsDotNetNull() then
-            exit(false);
-        DotNet_XmlNode_PC.SelectSingleNode(DotNet_XmlNode2_PC, DotNet_XmlNamespaceManager_LC, NodePath_P);
-        if DotNet_XmlNode2_PC.IsDotNetNull() then
-            exit(false);
-        exit(true);
-    end;
-
-    [Scope('OnPrem')]
-    procedure FindNodeListNs(var DotNet_XmlDocument_PC: Codeunit "BET FN DotNet XmlDocument FN"; var DotNet_XmlNodeList_PC: Codeunit "BET FN DotNet XmlNodeList FN"; var DotNet_XmlNameTable_PC: Codeunit "BET FN DotNet XmlNameTable FN"; NodePath_P: Text): Boolean
-    var
-        DotNet_XmlNamespaceManager_LC: Codeunit "BET FN DotNet XmlNamespcMgr FN";
-    begin
-        if DotNet_XmlDocument_PC.IsDotNetNull() then
-            exit(false);
-
-        DotNet_XmlNamespaceManager_LC.XmlNamespaceManager(DotNet_XmlNameTable_PC);
-        DotNet_XmlDocument_PC.SelectNodes(NodePath_P, DotNet_XmlNamespaceManager_LC, DotNet_XmlNodeList_PC);
-
-        if DotNet_XmlNodeList_PC.IsDotNetNull() then
-            exit(false);
-
-        exit(true);
-    end;
-
-    [Scope('OnPrem')]
-    procedure FindNodeList(var DotNet_XmlDocument_PC: Codeunit "BET FN DotNet XmlDocument FN"; var DotNet_XmlNodeList_PC: Codeunit "BET FN DotNet XmlNodeList FN"; NodePath_P: Text): Boolean
-    var
-        DotNet_XmlNamespaceManager_LC: Codeunit "BET FN DotNet XmlNamespcMgr FN";
-    begin
-        if DotNet_XmlDocument_PC.IsDotNetNull() then
-            exit(false);
-
-        DotNet_XmlDocument_PC.SelectNodes(NodePath_P, DotNet_XmlNamespaceManager_LC, DotNet_XmlNodeList_PC);
-
-        if DotNet_XmlNodeList_PC.IsDotNetNull() then
-            exit(false);
-
-        exit(true);
-    end;
-
-    [Scope('OnPrem')]
-    procedure FindAttribute(var DotNet_XmlNode_PC: Codeunit "BET FN DotNet XmlNode FN"; var DotNet_XmlAttribute_PC: Codeunit "BET FN DotNet XmlAttribute FN"; AttributeName_P: Text): Boolean
-    begin
-        if DotNet_XmlNode_PC.IsDotNetNull() then
-            exit(false);
-        DotNet_XmlNode_PC.GetNamedItem(AttributeName_P, DotNet_XmlAttribute_PC);
-        exit(not DotNet_XmlAttribute_PC.IsDotNetNull());
-    end;
-
-    [Scope('OnPrem')]
     procedure XmlEncodeSpecialChars(InputString_P: Text): Text
     var
         NewString_L: Text;
@@ -3833,7 +3881,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         UnknownReturnProductCodeErr: Label 'Unknown return product code %1.', Comment = '%1';
     begin
         ShippingAgent_LT.Get(SalBufferHeader_PTT."Shipping Agent Code");
-        if ShippingAgent_LT."BET FN Interface Type" = ShippingAgent_LT."BET FN Interface Type"::" " then begin
+        if ShippingAgent_LT."BET FN Interface Type" = ShippingAgent_LT."BET FN Interface Type"::Default then begin
             if ShowError_P then
                 ShippingAgent_LT.TestField("BET FN Interface Type");
             exit(false);
@@ -3859,7 +3907,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                         SalBufferHeader_PTT.TestField(SalBufferHeader_PTT."To Contact");
                 end;
 
-            SalBufferHeader_PTT."Interface Type"::"DHL Versenden":
+            SalBufferHeader_PTT."Interface Type"::"DHL Shipping":
                 begin
                     StreetNo_L := SalBufferHeader_PTT."To Street No.";
                     GetStreetNumber(SalBufferHeader_PTT."To Address", StreetNo_L);
@@ -3978,7 +4026,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                     end;
                 end;
 
-            SalBufferHeader_PTT."Interface Type"::"Core DPD":
+            SalBufferHeader_PTT."Interface Type"::"DPD Core":
                 begin
                     if SalBufferHeader_PTT."To Country/Region Code" = '' then
                         SalBufferHeader_PTT."To Country/Region Code" := 'DE';
@@ -4126,7 +4174,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                         end;
                     end;
                 end;
-            SalBufferHeader_PTT."Interface Type"::"Post CH":
+            SalBufferHeader_PTT."Interface Type"::"Swiss Post":
                 begin
                     SalBufferHeader_PTT."From Phone" := DelChr(SalBufferHeader_PTT."From Phone", '=', '-,./\|');
                     SalBufferHeader_PTT."To Phone" := DelChr(SalBufferHeader_PTT."To Phone", '=', '-,./\|');
@@ -4160,8 +4208,8 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                     if SalBufferLine_PTT."Pack. Weight" = 0 then begin
                         // DHL kann nur KG
                         SalSetup_LT.Get();
-                        SalSetup_LT.TestField("DHL def. Pack. Weight Intras.");
-                        SalBufferLine_PTT."Pack. Weight" := SalSetup_LT."DHL def. Pack. Weight Intras.";
+                        SalSetup_LT.TestField("DHL Intras. Def. Pack. Weight");
+                        SalBufferLine_PTT."Pack. Weight" := SalSetup_LT."DHL Intras. Def. Pack. Weight";
                         // DHL benötigt das/irgendein Paketgewicht
                     end;
                     if SalBufferLine_PTT."Pack. Weight" > 31.5 then begin
@@ -4170,13 +4218,13 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                         exit(false);
                     end;
                 end;
-            SalBufferHeader_PTT."Interface Type"::"DHL Versenden":
+            SalBufferHeader_PTT."Interface Type"::"DHL Shipping":
                 begin
                     if SalBufferLine_PTT."Pack. Weight" = 0 then begin
                         // DHL kann nur KG
                         SalSetup_LT.Get();
-                        SalSetup_LT.TestField("DHL def. Pack. Weight Vers.");
-                        SalBufferLine_PTT."Pack. Weight" := SalSetup_LT."DHL def. Pack. Weight Vers.";
+                        SalSetup_LT.TestField("DHL Shipping Def. Pack. Weight");
+                        SalBufferLine_PTT."Pack. Weight" := SalSetup_LT."DHL Shipping Def. Pack. Weight";
                         // DHL benötigt das/irgendein Paketgewicht
                     end;
                     if SalBufferLine_PTT."Pack. Weight" > 31.5 then begin
@@ -4190,23 +4238,23 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                 begin
                     if SalBufferLine_PTT."Pack. Weight" = 0 then begin
                         SalSetup_LT.Get();
-                        SalSetup_LT.TestField("DHL def. Pack. Weight Express");
-                        SalBufferLine_PTT."Pack. Weight" := SalSetup_LT."DHL def. Pack. Weight Express";
+                        SalSetup_LT.TestField("DHL Express def. Pack. Weight");
+                        SalBufferLine_PTT."Pack. Weight" := SalSetup_LT."DHL Express def. Pack. Weight";
                     end;
                     if SalBufferLine_PTT."Pack. Length" = 0 then begin
                         SalSetup_LT.Get();
-                        SalSetup_LT.TestField("DHL Def. Pack. Length");
-                        SalBufferLine_PTT."Pack. Length" := SalSetup_LT."DHL Def. Pack. Length";
+                        SalSetup_LT.TestField("DHL Express Def. Pack. Length");
+                        SalBufferLine_PTT."Pack. Length" := SalSetup_LT."DHL Express Def. Pack. Length";
                     end;
                     if SalBufferLine_PTT."Pack. Width" = 0 then begin
                         SalSetup_LT.Get();
-                        SalSetup_LT.TestField("DHL Def. Pack. Width");
-                        SalBufferLine_PTT."Pack. Width" := SalSetup_LT."DHL Def. Pack. Width";
+                        SalSetup_LT.TestField("DHL Express Def. Pack. Width");
+                        SalBufferLine_PTT."Pack. Width" := SalSetup_LT."DHL Express Def. Pack. Width";
                     end;
                     if SalBufferLine_PTT."Pack. Height" = 0 then begin
                         SalSetup_LT.Get();
-                        SalSetup_LT.TestField("DHL Def. Pack. Height");
-                        SalBufferLine_PTT."Pack. Height" := SalSetup_LT."DHL Def. Pack. Height";
+                        SalSetup_LT.TestField("DHL Express Def. Pack. Height");
+                        SalBufferLine_PTT."Pack. Height" := SalSetup_LT."DHL Express Def. Pack. Height";
                     end;
                 end;
             // ...beterna bsf 02.10.2018
@@ -4260,7 +4308,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                         exit(false);
                     end;
                 end;
-            SalBufferHeader_PTT."Interface Type"::"Core DPD":
+            SalBufferHeader_PTT."Interface Type"::"DPD Core":
                 begin
                     if SalBufferLine_PTT."Pack. Weight" = 0 then begin
                         SalSetup_LT.Get();
@@ -4275,7 +4323,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                     end;
                 end;
             // beterna YB 01.09.17 ...
-            SalBufferHeader_PTT."Interface Type"::"Post CH":
+            SalBufferHeader_PTT."Interface Type"::"Swiss Post":
                 if SalBufferLine_PTT."Pack. Weight" = 0 then begin
                     SalSetup_LT.Get();
                     SalSetup_LT.TestField("PCH def. Pack. Weight");
@@ -4528,20 +4576,20 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
-    procedure GetPrinter(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express") Printer_R: Text
+    procedure GetPrinter(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; InterfaceType_P: Enum "BET FN Shipping Agent") Printer_R: Text
     var
         ReportId_L: Integer;
     begin
         case InterfaceType_P of
             InterfaceType_P::"DHL Intraship":
-                ReportId_L := SalSetup_PT."DHL Label Report No. Intras.";
-            InterfaceType_P::"DHL Versenden":
-                ReportId_L := SalSetup_PT."DHL Label Report No. Vers.";
+                ReportId_L := SalSetup_PT."DHL Intraship Label Report No.";
+            InterfaceType_P::"DHL Shipping":
+                ReportId_L := SalSetup_PT."DHL Shipping Label Report No.";
             InterfaceType_P::"DHL Express":
-                ReportId_L := SalSetup_PT."DHL Label Report No. Express";  // beterna bsf 02.10.2018
+                ReportId_L := SalSetup_PT."DHL Express Label Report No.";  // beterna bsf 02.10.2018
             InterfaceType_P::"DPD Cloud":
                 ReportId_L := SalSetup_PT."DPD Cloud Label Report No.";
-            InterfaceType_P::"Core DPD":
+            InterfaceType_P::"DPD Core":
                 ReportId_L := SalSetup_PT."DPD Core Label Report No.";
             InterfaceType_P::UPS:
                 ReportId_L := SalSetup_PT."UPS Label Report No.";
@@ -4571,8 +4619,8 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
 
         // beterna bsf 02.10.2018
         if ((InterfaceType_P = InterfaceType_P::UPS) and (SalSetup_PT."UPS Label File Type" = SalSetup_PT."UPS Label File Type"::ZPL)) or
-           ((InterfaceType_P = InterfaceType_P::"DHL Express") and (SalSetup_PT."DHL Label File Type Express" = SalSetup_PT."DHL Label File Type Express"::ZPL)) or
-           ((InterfaceType_P = InterfaceType_P::"Core DPD") and (SalSetup_PT."DPD Core Label File Type" = SalSetup_PT."DPD Core Label File Type"::ZPL)) then
+           ((InterfaceType_P = InterfaceType_P::"DHL Express") and (SalSetup_PT."DHL Express Label File Type" = SalSetup_PT."DHL Express Label File Type"::ZPL)) or
+           ((InterfaceType_P = InterfaceType_P::"DPD Core") and (SalSetup_PT."DPD Core Label File Type" = SalSetup_PT."DPD Core Label File Type"::ZPL)) then
             Printer_R := FindPrinterPath(ReportId_L)
         else
             // Printer_R := AppMgt_LC.FindPrinter(ReportId_L);  // beterna CLI 07.12.18
@@ -4599,7 +4647,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
             exit(PrinterSelection."Printer Name"); // hier neues Feld "Printer Path" zurückgeben
     end;
 
-    local procedure PrintFile_GhostScript(PdfPath_P: Text; Printer_P: Text; GhostPath_P: Text; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden"): Boolean
+    local procedure PrintFile_GhostScript(PdfPath_P: Text; Printer_P: Text; GhostPath_P: Text; InterfaceType_P: Enum "BET FN Shipping Agent"): Boolean
     var
         [RunOnClient]
         Process_LDN: DotNet Process;
@@ -4609,7 +4657,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         PdfPath_P := StrSubstNo('"%1"', PdfPath_P);
         GhostPath_P := StrSubstNo('"%1"', GhostPath_P);
 
-        if InterfaceType_P = InterfaceType_P::"DHL Versenden" then
+        if InterfaceType_P = InterfaceType_P::"DHL Shipping" then
             Command_L := '-G -dNoCancel=true -P ' + Printer_P + ' -F ' + PdfPath_P + ' /N 256'
         else
             Command_L := '-G -dNoCancel=true -P ' + Printer_P + ' -F ' + PdfPath_P;
@@ -4706,7 +4754,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         DotNetPicturePath_G := '';
     end;
 
-    local procedure PrintFile_NavReport(InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express"; FilePath_P: Text; Preview_P: Boolean)
+    local procedure PrintFile_NavReport(InterfaceType_P: Enum "BET FN Shipping Agent"; FilePath_P: Text; Preview_P: Boolean)
     var
         ShipAgentLabelUPS_LR: Report "BET FN Shpg Agt Lbl UPS";
         PrintPerNavReportNotAvailableErr: Label 'Print per NAV report not available for %1.', Comment = '%1';
@@ -4762,7 +4810,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     end;
 
     [Scope('OnPrem')]
-    procedure PrintFile(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FilePath_P: Text; Printer_P: Text; LabelFileType_P: Option PDF,GIF,JPG,PNG,ZPL; InterfaceType_P: Option " ","DHL Intraship","DPD Cloud",UPS,GLS,"Core DPD","DHL Versenden","Post CH","DHL Express"; Preview_P: Boolean)
+    procedure PrintFile(SalSetup_PT: Record "BET FN Shipping Agt Lbl Setup"; FilePath_P: Text; Printer_P: Text; LabelFileType_P: Enum "BET FN Shipping Agent Label File Type"; InterfaceType_P: Enum "BET FN Shipping Agent"; Preview_P: Boolean)
     var
         DefaultPrinter_L: Text;
         TestPrinter_L: Text;
@@ -4791,12 +4839,12 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
                             end;
                         SalSetup_PT."Print Type PDF"::Acrobat:
                             PrintFile_Acrobat(FilePath_P, Printer_P, true);
-                        SalSetup_PT."Print Type PDF"::"Ghost Script":
+                        SalSetup_PT."Print Type PDF"::"Ghostscript":
                             begin
-                                SalSetup_PT.TestField("Ghost Script Path");
+                                SalSetup_PT.TestField("Ghostscript Path");
                                 if Printer_P = '' then
                                     Printer_P := 'STD';
-                                PrintFile_GhostScript(FilePath_P, Printer_P, GetSalUrl(SalSetup_PT."Ghost Script Path"), InterfaceType_P);
+                                PrintFile_GhostScript(FilePath_P, Printer_P, GetSalUrl(SalSetup_PT."Ghostscript Path"), InterfaceType_P);
                             end;
                         // beterna YB 01.09.17 ...
                         SalSetup_PT."Print Type PDF"::"Sumatra PDF":
@@ -4839,7 +4887,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         RecordLink_LT: Record "Record Link";
         RecordRef_L: RecordRef;
         FileName_L: Text;
-        FileType_L: Option PDF,GIF,JPG,PNG,ZPL;
+        FileType_L: Enum "BET FN Shipping Agent Label File Type";
         FoundDoc_L: Boolean;
         TableCaption_L: Text;
         DocumentNo_L: Text;
@@ -4857,14 +4905,14 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         ShipAgLabelSetup_LT."Interface Type" := ShippingAgent_LT."BET FN Interface Type";
         case ShipAgLabelSetup_LT."Interface Type" of
             ShipAgLabelSetup_LT."Interface Type"::"DHL Intraship":
-                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Intras.";
-            ShipAgLabelSetup_LT."Interface Type"::"DHL Versenden":
-                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Vers.";
+                FileType_L := ShipAgLabelSetup_LT."DHL Intraship Label File Type";
+            ShipAgLabelSetup_LT."Interface Type"::"DHL Shipping":
+                FileType_L := ShipAgLabelSetup_LT."DHL Shipping Label File Type";
             ShipAgLabelSetup_LT."Interface Type"::"DHL Express":
-                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Express";  // beterna bsf 02.10.2018
+                FileType_L := ShipAgLabelSetup_LT."DHL Express Label File Type";
             ShipAgLabelSetup_LT."Interface Type"::"DPD Cloud":
                 FileType_L := ShipAgLabelSetup_LT."DPD Cloud Label File Type";
-            ShipAgLabelSetup_LT."Interface Type"::"Core DPD":
+            ShipAgLabelSetup_LT."Interface Type"::"DPD Core":
                 FileType_L := ShipAgLabelSetup_LT."DPD Core Label File Type";
             ShipAgLabelSetup_LT."Interface Type"::UPS:
                 FileType_L := ShipAgLabelSetup_LT."UPS Label File Type";
@@ -5015,7 +5063,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         RecordLink_LT: Record "Record Link";
         RecordRef_L: RecordRef;
         FileName_L: Text;
-        FileType_L: Option PDF,GIF,JPG,PNG,ZPL;
+        FileType_L: Enum "BET FN Shipping Agent Label File Type";
         FoundDoc_L: Boolean;
         TableCaption_L: Text;
         DocumentNo_L: Text;
@@ -5033,16 +5081,16 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
         ShipAgLabelSetup_LT."Interface Type" := ShippingAgent_LT."BET FN Interface Type";
         case ShipAgLabelSetup_LT."Interface Type" of
             ShipAgLabelSetup_LT."Interface Type"::"DHL Intraship":
-                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Intras.";
-            ShipAgLabelSetup_LT."Interface Type"::"DHL Versenden":
-                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Vers.";
+                FileType_L := ShipAgLabelSetup_LT."DHL Intraship Label File Type";
+            ShipAgLabelSetup_LT."Interface Type"::"DHL Shipping":
+                FileType_L := ShipAgLabelSetup_LT."DHL Shipping Label File Type";
             ShipAgLabelSetup_LT."Interface Type"::"DHL Express":
-                FileType_L := ShipAgLabelSetup_LT."DHL Label File Type Express";  // beterna bsf 02.10.2018
+                FileType_L := ShipAgLabelSetup_LT."DHL Express Label File Type";
             ShipAgLabelSetup_LT."Interface Type"::UPS:
                 FileType_L := ShipAgLabelSetup_LT."UPS Label File Type";
             ShipAgLabelSetup_LT."Interface Type"::"DPD Cloud":
                 FileType_L := ShipAgLabelSetup_LT."DPD Cloud Label File Type";
-            ShipAgLabelSetup_LT."Interface Type"::"Core DPD":
+            ShipAgLabelSetup_LT."Interface Type"::"DPD Core":
                 FileType_L := ShipAgLabelSetup_LT."DPD Core Label File Type";
             else
                 Error(ReprintOfShippingLabelsForInterfaceTypeNotProvidedErr, ShippingAgent_LT."BET FN Interface Type");
@@ -5908,7 +5956,7 @@ codeunit 5232715 "BET FN Shpg Agt Lbl Mgt"
     begin
         //PrintDoc_G := TRUE;
         TempShipAgLabelBufferHeader_LTT."Ship. Reference No." := 'WA11';
-        TempShipAgLabelBufferHeader_LTT."Interface Type" := TempShipAgLabelBufferHeader_LTT."Interface Type"::"Post CH";
+        TempShipAgLabelBufferHeader_LTT."Interface Type" := TempShipAgLabelBufferHeader_LTT."Interface Type"::"Swiss Post";
         TempShipAgLabelBufferHeader_LTT."From Name" := 'NB';
         TempShipAgLabelBufferHeader_LTT."From Address" := 'TestStraße 1';
         TempShipAgLabelBufferHeader_LTT."From Post Code" := '2587';

@@ -7,7 +7,7 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
     // Fashion WHS
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Whse. Journal Batches Inventory';
     DelayedInsert = true;
     PageType = List;

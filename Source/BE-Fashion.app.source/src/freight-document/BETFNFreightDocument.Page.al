@@ -8,11 +8,10 @@ page 5079332 "BET FN Freight Document"
     // beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
     // beterna KWE 05.06.19 - Code-Isolierung: QuickEntry auf FALSE gesetzt (außer Scanfield)
 
-    ApplicationArea = All;
-    UsageCategory = Administration;
     Caption = 'Freight Document';
     PageType = Document;
     SourceTable = "BET FN Freight Document Header";
+    UsageCategory = None;
 
     layout
     {

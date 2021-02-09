@@ -11,7 +11,7 @@ report 5407614 "BET FN Sales Analysis Item Pic"
     // BEDAV HW 12.09.16 Results Sales Analysis Item - Picture angepasst
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesAnalysisItemPicture.rdlc';
 

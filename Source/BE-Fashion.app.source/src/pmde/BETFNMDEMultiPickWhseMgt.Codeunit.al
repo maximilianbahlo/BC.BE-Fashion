@@ -19,7 +19,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     begin
         //Steuerung TEMP extern
 
-        MDEProcess_PT."Source Table" := DATABASE::"Warehouse Activity Header";
+        MDEProcess_PT."Source Table" := Database::"Warehouse Activity Header";
         MDEProcess_PT."Source Document Type" := WarehouseActivityHeader_PT.Type::Pick;
         MDEProcess_PT.Type := MDEProcess_PT.Type::"Multi Picking";
 
@@ -111,7 +111,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                     PickingCarriageHeader_PT.SetRange(Type, PickingCarriageHeader_PT.Type::"One Item Order");
             end;
 
-            if not (PAGE.RunModal(PAGE::"BET FN MDE Picking Carriages", PickingCarriageHeader_PT) = ACTION::LookupOK) then begin
+            if not (Page.RunModal(Page::"BET FN MDE Picking Carriages", PickingCarriageHeader_PT) = Action::LookupOK) then begin
                 exit(false);
             end;
         end;
@@ -137,7 +137,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 Clear(Item_PT);
 
         end else begin
-            if not (PAGE.RunModal(0, EAN_LT) = ACTION::LookupOK) then begin
+            if not (Page.RunModal(0, EAN_LT) = Action::LookupOK) then begin
                 Clear(EAN_PT);
                 exit(false);
             end;
@@ -162,7 +162,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             end;
         end else begin
             Clear(PickingCarriageLine_PT);
-            if not (PAGE.RunModal(0, PickingCarriageLine_PT) = ACTION::LookupOK) then begin
+            if not (Page.RunModal(0, PickingCarriageLine_PT) = Action::LookupOK) then begin
                 exit(false);
             end;
         end;

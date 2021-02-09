@@ -1,10 +1,11 @@
 /// <summary>
-/// [shipping-agent-label]
-/// Modules: 
+/// 
+/// Modules: [shipping-agent-label]
 /// </summary>
 table 5232730 "BET FN Shpg Agt Lbl XML Buf"
 {
-    Caption = 'Ship. Agent Label XML Buffer';
+    Caption = 'Shipping Agent Label XML Buffer';
+    TableType = Temporary;
 
     fields
     {
@@ -13,11 +14,10 @@ table 5232730 "BET FN Shpg Agt Lbl XML Buf"
             DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
-        field(20; "Line Type"; Option)
+        field(20; "Line Type"; Enum "BET FN Shipping Agent Label XML Line Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Line Type';
-            OptionMembers = Declaration,Start,"End",Value,Empty;
         }
         field(30; Value; Text[250])
         {

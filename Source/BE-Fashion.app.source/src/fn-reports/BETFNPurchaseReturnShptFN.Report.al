@@ -14,7 +14,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
     // FN ROP 15.06.18 #1141, Anp. Return Shipment Header - OnAfterGetRecord()
 
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseReturnShipmentFN.rdlc';
 

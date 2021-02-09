@@ -5,7 +5,7 @@
 report 5079463 "BET FN EAN Import Protocol"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/EANImportProtocol.rdlc';
     Caption = 'EAN Import Protocol';

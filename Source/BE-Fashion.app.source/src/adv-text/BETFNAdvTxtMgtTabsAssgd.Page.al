@@ -5,7 +5,7 @@
 page 5232642 "BET FN Adv Txt Mgt Tabs Assgd"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     Caption = 'Text Management Tables Categories Assigned';
     DataCaptionExpression = '';
     DataCaptionFields = "Source Table", "Category Code";

@@ -5,6 +5,7 @@
 page 5407704 "BET FN Scnp Repack Multi Order"
 {
     Caption = 'Scan Page Repack Multi Order';
+    UsageCategory = None;
 
     layout
     {
@@ -66,7 +67,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
                 //     trigger AddInReady()
                 //     begin
-                //         CurrPage.FocusHandler.SelectControl(PAGE::"Scan Page Repack Multi Order", 5079235);
+                //         CurrPage.FocusHandler.SelectControl(Page::"Scan Page Repack Multi Order", 5079235);
                 //     end;
 
                 //     trigger Pong()
@@ -403,7 +404,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
                 GetCustomer;
                 UpdateQuantities;
-                CurrPage.PackageLines.PAGE.SetPackageNoFilter(PackageHeader_GT."No.");
+                CurrPage.PackageLines.Page.SetPackageNoFilter(PackageHeader_GT."No.");
                 ClearValues(9); // --> nur Input
                 Hint_G := StrSubstNo(ContainerNoLbl, PickingCarriageLine_GT.Barcode);
                 exit;
@@ -461,7 +462,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                 exit;
             end;
             if PackageHeader_LT.Count > 1 then begin
-                if PAGE.RunModal(0, PackageHeader_LT) <> ACTION::LookupOK then begin
+                if Page.RunModal(0, PackageHeader_LT) <> Action::LookupOK then begin
                     SetError(CanceldChooseManPackageErr);
                     ClearValues(1);
                     exit;
@@ -502,10 +503,10 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         Customer_GT.ChangeCompany(CustFromCompany_L);
         if not Customer_GT.Get(CustNo_L) then begin
             Clear(Customer_GT);
-            CurrPage.CustShipCommentsFactBox.PAGE.SetCustomerFilter('');
+            CurrPage.CustShipCommentsFactBox.Page.SetCustomerFilter('');
             ShowCustShipComments_G := false;
         end else begin
-            CurrPage.CustShipCommentsFactBox.PAGE.SetCustomerFilter(Customer_GT."No.");
+            CurrPage.CustShipCommentsFactBox.Page.SetCustomerFilter(Customer_GT."No.");
 
             CommentLine_LT.Reset();
             CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::Customer);
@@ -761,7 +762,7 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
     local procedure InitPackageFilter()
     begin
-        CurrPage.PackageLines.PAGE.SetPackageNoFilter('XXXyy');
+        CurrPage.PackageLines.Page.SetPackageNoFilter('XXXyy');
     end;
 }
 

@@ -43,7 +43,7 @@ codeunit 5407798 "BET FN C22ItemJnlPostLineEH"
         ReplenishmentMgt_LC.InsertSalesQtyToReplenish(true, ItemLedgerEntry, ReplenishmentLineDummy_LT);
 
         // [be-commerce] Webshop Verfügbarkeitsänderung
-        WebshopMgt_LC.SetUpdateStock(ItemLedgerEntry);
+        WebshopMgt_LC.SetUpdateStock(ItemLedgerEntry, ItemJournalLine);
 
         // [advice] [LDIFF] Lieferdifferenzen errichten
         AdviceMgt_LC.UpdateStatisticTables(ItemLedgerEntry);

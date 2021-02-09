@@ -5,7 +5,7 @@
 report 5138632 "BET FN Planning Document Cmpsn"
 {
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = Lists;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PlanningDocumentComparison.rdlc';
     Caption = 'Planning Document Comparison';
