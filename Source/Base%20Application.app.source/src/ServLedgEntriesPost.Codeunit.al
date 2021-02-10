@@ -796,6 +796,7 @@ codeunit 5912 "ServLedgEntries-Post"
                         "Gen. Prod. Posting Group" := ServLine."Gen. Prod. Posting Group";
                         Open := false;
                         Description := ServLine.Description;
+                        OnCreateCreditEntryOnBeforeServLedgEntryInsertFromServiceHeader(ServLedgEntry, ServHeader, ServLine);
                         Insert;
 
                         NextServLedgerEntryNo += 1;

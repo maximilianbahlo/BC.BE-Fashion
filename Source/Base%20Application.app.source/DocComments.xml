@@ -4,9 +4,174 @@
         <id>437dbf0e-84ff-417a-965d-ed2bb9650972</id>
         <name>Base Application</name>
         <publisher>Microsoft</publisher>
-        <version>17.2.19367.19735</version>
+        <version>17.3.20469.20605</version>
     </application>
     <members>
+        <member name="O:Table::CSV Buffer">
+            <summary>
+            Table to store CSV (comma-separated values).
+            </summary>
+        </member>
+        <member name="M:Table::CSV Buffer.InsertEntry(Integer,Integer,Text[250])">
+            <summary>
+            Inserts an entry to the record.
+            </summary>
+            <param name="LineNo">The line number on which to insert the value.</param>
+            <param name="FieldNo">The field number (or position) on which to insert the value.</param>
+            <param name="FieldValue">The value to insert.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.LoadData(Text,Text[1],Text)">
+            <summary>
+            Loads data from a file.
+            </summary>
+            <remark>
+            Reads the content of the file by lines and separate values using <paramref name="CSVFieldSeparator"/>.
+            All the characters in <paramref name="CSVCharactersToTrim"/> will be removed from the beginning and the end of the read values.
+            </remark>
+            <param name="CSVFileName">The name of the file from which to laod data.</param>
+            <param name="CSVFieldSeparator">The separator to use to split the values.</param>
+            <param name="CSVCharactersToTrim">Characters to trim from the beginning and the end of the read values.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.LoadData(Text,Text[1])">
+            <summary>
+            Loads data from a file.
+            </summary>
+            <remark>
+            Reads the content of the file by lines and separate values using <paramref name="CSVFieldSeparator"/>.
+            </remark>
+            <param name="CSVFileName">The name of the file from which to load data.</param>
+            <param name="CSVFieldSeparator">The character to use to split the values.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.LoadDataFromStream(InStream,Text[1],Text)">
+            <summary>
+            Loads data from a stream.
+            </summary>
+            <remark>
+            Reads the content of the stream by lines and separate values using <paramref name="CSVFieldSeparator"/>.
+            All the characters in <paramref name="CSVCharactersToTrim"/> will be omitted from the read values.
+            </remark>
+            <param name="CSVInStream">The stream from which to laod data.</param>
+            <param name="CSVFieldSeparator">The character to use to split the values.</param>
+            <param name="CSVCharactersToTrim">Characters to trim from the beginning and the end of the read values.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.LoadDataFromStream(InStream,Text[1])">
+            <summary>
+            Loads data from a stream.
+            </summary>
+            <remark>
+            Reads the content of the stream by lines and separate values using <paramref name="CSVFieldSeparator"/>.
+            </remark>
+            <param name="CSVInStream">The stream from which to laod data.</param>
+            <param name="CSVFieldSeparator">The character to use to split the values.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.SaveData(Text,Text[1])">
+            <summary>
+            Saves the data stored in the record to a file.
+            </summary>
+            <param name="CSVFileName">The name of the output file.</param>
+            <param name="CSVFieldSeparator">The character to use as separator.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.SaveDataToBlob(Codeunit::Temp Blob@,Text[1])">
+            <summary>
+            Saves the data stored in the record to a BLOB.
+            </summary>
+            <param name="TempBlob">The BLOB in which to save the data.</param>
+            <param name="CSVFieldSeparator">The character to use as separator.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.InitializeReader(Text,Text[1])">
+            <summary>
+            Initializes the CSV buffer.
+            </summary>
+            <remarks>
+            No data is inserted into the buffer.
+            </remarks>
+            <param name="CSVFileName">The name of the file from which to read data.</param>
+            <param name="CSVFieldSeparator">The character to use to split the values.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.InitializeReader(Text,Text[1],Text)">
+            <summary>
+            Initializes the CSV buffer.
+            </summary>
+            <remarks>
+            No data is inserted into the buffer.
+            </remarks>
+            <param name="CSVFileName">The name of the file from which to read data.</param>
+            <param name="CSVFieldSeparator">The character to use to split the values.</param>
+            <param name="CSVCharactersToTrim">Characters to trim from the beginning and the end of the read values.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.InitializeReaderFromStream(InStream,Text[1],Text)">
+            <summary>
+            Initializes the CSV buffer.
+            </summary>
+            <remarks>
+            No data is inserted into the buffer.
+            </remarks>
+            <param name="CSVInStream">The stream from which to read data.</param>
+            <param name="CSVFieldSeparator">The character to use to split the values.</param>
+            <param name="CSVCharactersToTrim">Characters to trim from the beginning and the end of the read values.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.InitializeReaderFromStream(InStream,Text[1])">
+            <summary>
+            Initializes the CSV buffer.
+            </summary>
+            <remarks>
+            No data is inserted into the buffer.
+            </remarks>
+            <param name="CSVInStream">The stream from which to read data.</param>
+            <param name="CSVFieldSeparator">The character to use to split the values.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.ReadLines(Integer):Boolean">
+            <summary>
+            Populated the CSV buffer with entries.
+            </summary>
+            <remarks>
+            The entries are read from the stream with which the CSV buffer was initialized.
+            </remarks>
+            <param name="NumberOfLines">The number of lines to read. If called with 0 or less, the function will read all of the data.</param>
+            <returns>True if there were any read lines; otherwise - false.</returns>
+        </member>
+        <member name="M:Table::CSV Buffer.ResetFilters">
+            <summary>
+            Resets the filters on the record.
+            </summary>
+        </member>
+        <member name="M:Table::CSV Buffer.GetValue(Integer,Integer):Text[250]">
+            <summary>
+            Gets a value from the record.
+            </summary>
+            <param name="LineNo">The line number to identify the value.</param>
+            <param name="FieldNo">The field number (or position) to identify the value.</param>
+            <error>The field in line %1 with index %2 does not exist. The data could not be retrieved.</error>
+            <returns>The value stored on line <paramref name="LineNo"/> and field <paramref name="FieldNo"/>.</returns>
+        </member>
+        <member name="M:Table::CSV Buffer.GetCSVLinesWhere(Integer,Text,CSV Buffer@)">
+            <summary>
+            Gets all the lines that contain a specific value on a specific field/position.
+            </summary>
+            <param name="FilterFieldNo">The field number (or position) of the value.</param>
+            <param name="FilterValue">The value to filter on.</param>
+            <param name="TempResultCSVBuffer">Out parameter to store the result.</param>
+        </member>
+        <member name="M:Table::CSV Buffer.GetValueOfLineAt(Integer):Text[250]">
+            <summary>
+            Gets the value on the current line with a specific field number (or position).
+            </summary>
+            <error>The field in line %1 with index %2 does not exist. The data could not be retrieved.</error>
+            <param name="FieldNo">The field number (or posistion) to identify the value.</param>
+            <returns>The value on the current line and field number <paramref name="FieldNo"/></returns>
+        </member>
+        <member name="M:Table::CSV Buffer.GetNumberOfColumns:Integer">
+            <summary>
+            Gets the number of columns store in the record.
+            </summary>
+            <returns>The number of fields for every line.</returns>
+        </member>
+        <member name="M:Table::CSV Buffer.GetNumberOfLines:Integer">
+            <summary>
+            Gets the number of lines stored in the record.
+            </summary>
+            <returns>The number of lines stored in the record.</returns>
+        </member>
         <member name="M:.Price Asset.GetNo(Price Asset@)">
             <summary>
             
@@ -841,6 +1006,14 @@
             <param name="CurrentRecord">Current record that we want to get a previous version of.</param>
             <param name="PreviousRecordRef">Previous record.</param>
             <returns>A boolean that indicates whether the previous record exists.</returns>
+        </member>
+        <member name="M:Codeunit::Sync#Dep#Fld-Utilities.IsFieldSynchronizationDisabled:Boolean">
+            <summary>
+            Check if synchronization is disabled.
+            By default is disabled when install or upgrade is in progress.
+            In that cases is not suitable to run synchronization.
+            </summary>
+            <returns>A boolean that indicates whether the synchronization is disabled.</returns>
         </member>
         <member name="O:Codeunit::What's New Notifier">
             <summary>

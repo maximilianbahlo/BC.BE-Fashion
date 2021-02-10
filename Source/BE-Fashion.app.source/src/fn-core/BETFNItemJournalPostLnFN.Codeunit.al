@@ -14,13 +14,13 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         IsHandled_L: Boolean;
     begin
         // FN Buchungsfunktion - Buchung einer Item Journal Line mit zugehöriger Warehouse Journal Line
-        PostItemJnlLine_L := IsNotInternalWhseMovement(Rec);
+        PostItemJnlLine_L := IsNotInternalWhseMovementBETFN(Rec);
         // Item Journal Line buchen
         if PostItemJnlLine_L then
             PostItemJnlLine(Rec);
 
         // Umlagerung innerhalb eines Lagerorts
-        if (not PostItemJnlLine_L) and not (IsNotInternalWhseMovement(Rec)) then begin
+        if (not PostItemJnlLine_L) and not (IsNotInternalWhseMovementBETFN(Rec)) then begin
             PostOnlyInternalWarehouse_FN(Rec, 0);
             PostOnlyInternalWarehouse_FN(Rec, 1);
         end;
@@ -49,7 +49,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         GlobalItemLedgEntry_G := ItemJournalLine_PT."Item Shpt. Entry No.";
     end;
 
-    local procedure IsNotInternalWhseMovement(ItemJnlLine: Record "Item Journal Line"): Boolean
+    local procedure IsNotInternalWhseMovementBETFN(ItemJnlLine: Record "Item Journal Line"): Boolean
     begin
         // beterna SKe 30.04.2019
         // Prüfung auf Umlagerung innerhalb eines Lagerorts

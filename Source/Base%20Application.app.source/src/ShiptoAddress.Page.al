@@ -204,7 +204,7 @@ page 300 "Ship-to Address"
             exit;
 
         IsHandled := false;
-        OnBeforeOnNewRecord(Customer, IsHandled);
+        OnBeforeOnNewRecord(Customer, IsHandled, Rec);
         if IsHandled then
             exit;
 
@@ -217,7 +217,7 @@ page 300 "Ship-to Address"
         "Post Code" := Customer."Post Code";
         Validate(Contact, Customer.Contact);
 
-        OnAfterOnNewRecord(Customer);
+        OnAfterOnNewRecord(Customer, Rec);
     end;
 
     trigger OnOpenPage()
@@ -231,12 +231,12 @@ page 300 "Ship-to Address"
         IsCountyVisible: Boolean;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterOnNewRecord(var Customer: Record Customer)
+    local procedure OnAfterOnNewRecord(var Customer: Record Customer; var ShipToAddress: Record "Ship-to Address")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeOnNewRecord(var Customer: Record Customer; var IsHandled: Boolean)
+    local procedure OnBeforeOnNewRecord(var Customer: Record Customer; var IsHandled: Boolean; var ShipToAddress: Record "Ship-to Address")
     begin
     end;
 }
